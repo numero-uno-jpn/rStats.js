@@ -21,18 +21,19 @@
             "type": "matrix",
             "required": true,
             "tsType": "readonly (readonly number[])[]",
-            "description": "Predictor matrix with one observation per row and one predictor per column.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "y",
@@ -40,18 +41,19 @@
             "type": "numeric-vector",
             "required": true,
             "tsType": "readonly number[]",
-            "description": "Response values; numeric responses are used for gaussian, binomial, and poisson families, while labels are accepted for binomial and multinomial fits.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "options",
@@ -59,7 +61,6 @@
             "type": "typescript-type",
             "required": false,
             "tsType": "(GlmnetOptions & { family?: \"binomial\" | \"gaussian\" | \"poisson\"; }) | undefined",
-            "description": "Family, elastic-net penalty, lambda path, observation weights, offsets, coefficient constraints, and convergence controls.",
             "options": [
               {
                 "id": "family",
@@ -651,14 +652,16 @@
               }
             ],
             "provenance": {
-              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           }
         ],
         "tsSignature": "(x: readonly (readonly number[])[], y: readonly number[], options?: GlmnetOptions & { family?: \"binomial\" | \"gaussian\" | \"poisson\"; }): GlmnetScalarResult",
@@ -680,18 +683,19 @@
             "type": "matrix",
             "required": true,
             "tsType": "readonly (readonly number[])[]",
-            "description": "Predictor matrix with one observation per row and one predictor per column.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "y",
@@ -699,18 +703,19 @@
             "type": "string-vector",
             "required": true,
             "tsType": "readonly string[]",
-            "description": "Response values; numeric responses are used for gaussian, binomial, and poisson families, while labels are accepted for binomial and multinomial fits.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "options",
@@ -718,7 +723,6 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "GlmnetOptions & { family: \"binomial\"; }",
-            "description": "Family, elastic-net penalty, lambda path, observation weights, offsets, coefficient constraints, and convergence controls.",
             "options": [
               {
                 "id": "family",
@@ -1309,14 +1313,16 @@
               }
             ],
             "provenance": {
-              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           }
         ],
         "tsSignature": "(x: readonly (readonly number[])[], y: readonly string[], options: GlmnetOptions & { family: \"binomial\"; }): GlmnetScalarResult",
@@ -1338,18 +1344,19 @@
             "type": "matrix",
             "required": true,
             "tsType": "readonly (readonly number[])[]",
-            "description": "Predictor matrix with one observation per row and one predictor per column.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "y",
@@ -1357,18 +1364,19 @@
             "type": "string-vector",
             "required": true,
             "tsType": "readonly string[]",
-            "description": "Response values; numeric responses are used for gaussian, binomial, and poisson families, while labels are accepted for binomial and multinomial fits.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "options",
@@ -1376,7 +1384,6 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "GlmnetOptions & { family: \"multinomial\"; }",
-            "description": "Family, elastic-net penalty, lambda path, observation weights, offsets, coefficient constraints, and convergence controls.",
             "options": [
               {
                 "id": "family",
@@ -1967,14 +1974,16 @@
               }
             ],
             "provenance": {
-              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           }
         ],
         "tsSignature": "(x: readonly (readonly number[])[], y: readonly string[], options: GlmnetOptions & { family: \"multinomial\"; }): GlmnetMultinomialResult",

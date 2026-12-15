@@ -748,11 +748,11 @@
     "mcreg": [165,"446995543282"],
     "metabias": [414,"381276c64005"],
     "metabin": [1059,"5e640d5d3ea6"],
-    "metacont": [695,"27373e7d38c6"],
+    "metacont": [695,"5fc300a4f43a"],
     "metacor": [776,"e4345436a25e"],
     "metacum": [1538,"a7314b10206e"],
     "metagen": [624,"421e9c2d8a64"],
-    "metainc": [925,"c4ab509ab165"],
+    "metainc": [925,"2464fa92c4a4"],
     "metainf": [1536,"1e46ea8220b2"],
     "metamean": [1037,"3e6eae0658af"],
     "metaprop": [1206,"7bcbe10ed1ba"],
@@ -844,6 +844,7 @@
     "geePredict": [58,"9ef50eada147"],
     "glmnet": [133,"fb6a50885e4c"],
     "mle": [222,"a8f7c9e99978"],
+    "mleProfile": [209,"005e0b0dcbc1"],
     "nls": [761,"577d46be1198"],
     "nlsConfint": [129,"999da991c966"],
     "polr": [40,"25e9bf6fd02b"],
@@ -894,12 +895,11 @@
     "wilcoxTest": [235,"d43900b6b34e"],
     "wilcoxTOST": [24,"283d7c760028"],
     "autoArima": [6,"37eb63dd2e01"],
-    "fourier": [36,"ed1cc1075276"],
-    "invBoxCox": [3,"6d30acfb3d38"],
-    "seasonaldummy": [36,"2c1650fc0f5e"],
-    "mleProfile": [209,"005e0b0dcbc1"],
     "bizdays": [274,"6b08857105c5"],
     "easter": [174,"be873db7d199"],
-    "monthdays": [112,"2f998f77384a"]
+    "fourier": [36,"ed1cc1075276"],
+    "invBoxCox": [3,"6d30acfb3d38"],
+    "monthdays": [112,"2f998f77384a"],
+    "seasonaldummy": [36,"2c1650fc0f5e"]
   }
 }

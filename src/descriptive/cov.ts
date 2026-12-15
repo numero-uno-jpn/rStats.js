@@ -123,10 +123,6 @@ function compute(x: Input, y: Input | undefined, options: CovOptions, correlatio
  * Covariance of two vectors, or covariance matrix of the columns of a matrix (or between the columns of `x` and `y`).
  * Equivalent to R's `cov()`.
  *
- * @param x First vector, or a matrix whose columns are variables.
- * @param y Optional second vector or matrix; when omitted, the covariance matrix of `x` is returned.
- * @param options Covariance method and missing-value handling policy.
- *
  * @example
  * ```ts
  * cov([1, 2, 3, 4], [2, 4, 5, 9]);       // 3.6666666666666665
@@ -136,12 +132,6 @@ function compute(x: Input, y: Input | undefined, options: CovOptions, correlatio
  * @category Descriptive statistics
  */
 export function cov(x: Sample, y: Sample, options?: CovOptions): number;
-/** Covariance of vectors or matrix columns.
- * @param x First vector or matrix of observations.
- * @param y Optional second vector or matrix; omit it to compute a covariance matrix.
- * @param options Covariance method and missing-value handling policy.
- * @category Descriptive statistics
- */
 export function cov(x: Sample | readonly (readonly number[])[], y?: Sample | readonly (readonly number[])[], options?: CovOptions): number | number[][];
 export function cov(x: Sample | readonly (readonly number[])[], y?: Sample | readonly (readonly number[])[] | CovOptions, options: CovOptions = {}): number | number[][]
  {
@@ -158,10 +148,6 @@ export function cov(x: Sample | readonly (readonly number[])[], y?: Sample | rea
  * `y`). Equivalent to R's `cor()`. Pearson correlations are computed in double-double, so they can be slightly more
  * accurate than R's (exactly 1 for perfectly correlated data).
  *
- * @param x First vector, or a matrix whose columns are variables.
- * @param y Optional second vector or matrix; when omitted, the correlation matrix of `x` is returned.
- * @param options Correlation method and missing-value handling policy.
- *
  * @example
  * ```ts
  * cor([1, 2, 3, 4], [2, 4, 5, 9]);                         // 0.9647638212377322
@@ -171,12 +157,6 @@ export function cov(x: Sample | readonly (readonly number[])[], y?: Sample | rea
  * @category Descriptive statistics
  */
 export function cor(x: Sample, y: Sample, options?: CovOptions): number;
-/** Correlation of vectors or matrix columns.
- * @param x First vector or matrix of observations.
- * @param y Optional second vector or matrix; omit it to compute a correlation matrix.
- * @param options Correlation method and missing-value handling policy.
- * @category Descriptive statistics
- */
 export function cor(x: Sample | readonly (readonly number[])[], y?: Sample | readonly (readonly number[])[], options?: CovOptions): number | number[][];
 export function cor(x: Sample | readonly (readonly number[])[], y?: Sample | readonly (readonly number[])[] | CovOptions, options: CovOptions = {}): number | number[][]
  {

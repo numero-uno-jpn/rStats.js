@@ -380,6 +380,7 @@
   "verification": {
     "tests": [
       "test/check1351Fixes-p2f.test.ts",
+      "test/cs145Lib.test.ts",
       "test/fuzz1351-timeseries-urtest.test.ts",
       "test/stl.test.ts",
       "test/tsEdge120.test.ts"

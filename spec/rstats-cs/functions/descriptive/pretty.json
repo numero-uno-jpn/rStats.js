@@ -625,6 +625,7 @@
   },
   "verification": {
     "tests": [
+      "test/cs145Lib.test.ts",
       "test/fuzz135-descdist.test.ts",
       "test/fuzz1351-descriptive-basic.test.ts",
       "test/issue330.test.ts",

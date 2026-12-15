@@ -21,18 +21,19 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "RqResult",
-            "description": "Result returned by {@link rq}.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "newdata",
@@ -40,18 +41,19 @@
             "type": "data-frame",
             "required": true,
             "tsType": "DataFrame",
-            "description": "Data frame of predictor values for which conditional quantiles are requested.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           }
         ],
         "tsSignature": "(fit: RqResult, newdata: DataFrame): number[] | number[][]",

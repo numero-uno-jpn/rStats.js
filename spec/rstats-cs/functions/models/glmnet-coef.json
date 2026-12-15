@@ -21,18 +21,19 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "GlmnetScalarResult",
-            "description": "Fitted glmnet result containing the coefficient path.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "s",
@@ -40,7 +41,6 @@
             "type": "numeric-scalar-or-vector",
             "required": false,
             "tsType": "number | readonly number[] | undefined",
-            "description": "Penalty value(s) at which to extract coefficients; omitted selects the fit's default penalty values.",
             "constraints": [
               {
                 "kind": "range",
@@ -57,13 +57,15 @@
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           }
         ],
         "tsSignature": "(fit: GlmnetScalarResult, s?: number | readonly number[]): number[][]",
@@ -85,18 +87,19 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "GlmnetMultinomialResult",
-            "description": "Fitted multinomial glmnet result.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "s",
@@ -104,7 +107,6 @@
             "type": "numeric-scalar-or-vector",
             "required": false,
             "tsType": "number | readonly number[] | undefined",
-            "description": "Penalty value(s) at which to extract coefficients.",
             "constraints": [
               {
                 "kind": "range",
@@ -121,13 +123,15 @@
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           }
         ],
         "resultType": "typescript-type",
@@ -145,7 +149,7 @@
     ]
   },
   "semantics": {
-    "summary": "Extract coefficients at selected penalty values. Equivalent to R's `coef.glmnet()`.\nExtract coefficients for each class of a multinomial glmnet fit.",
+    "summary": "Extract coefficients at selected penalty values. Equivalent to R's `coef.glmnet()`.",
     "details": [
       "s may be a single number or an array of numbers; each element must be a positive finite lambda value.",
       "When s is omitted, the penalty values stored in the fit are used.",

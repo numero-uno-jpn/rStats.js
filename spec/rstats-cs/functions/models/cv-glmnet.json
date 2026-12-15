@@ -604,18 +604,19 @@
             "type": "matrix",
             "required": true,
             "tsType": "readonly (readonly number[])[]",
-            "description": "Predictor matrix with one observation per row and one predictor per column.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "y",
@@ -623,18 +624,19 @@
             "type": "string-vector",
             "required": true,
             "tsType": "readonly string[]",
-            "description": "Class labels for the binomial or multinomial response.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "options",
@@ -642,7 +644,6 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "CvGlmnetOptions & { family: \"binomial\" | \"multinomial\"; }",
-            "description": "Model family, penalty path, fold assignment, loss measure, weights, offsets, and fitting controls.",
             "options": [
               {
                 "id": "foldid",
@@ -1153,14 +1154,16 @@
               }
             ],
             "provenance": {
-              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           }
         ],
         "tsSignature": "(x: readonly (readonly number[])[], y: readonly string[], options: CvGlmnetOptions & { family: \"binomial\" | \"multinomial\"; }): CvGlmnetResult",
@@ -1176,7 +1179,7 @@
     ]
   },
   "semantics": {
-    "summary": "Cross-validate a penalized generalized linear model. Equivalent to R's `cv.glmnet()`.\nCross-validate a binomial or multinomial penalized model.",
+    "summary": "Cross-validate a penalized generalized linear model. Equivalent to R's `cv.glmnet()`.",
     "details": [
       "foldid is required, must have the length of y, must contain no NaN, and must define at least three folds; the same checks apply on the multinomial path.",
       "Non-numeric y (string labels) requires family \"binomial\" or \"multinomial\", and a binomial factor response must have exactly two classes.",

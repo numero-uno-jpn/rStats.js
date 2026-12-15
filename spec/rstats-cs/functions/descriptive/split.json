@@ -21,18 +21,19 @@
             "type": "data-frame",
             "required": true,
             "tsType": "DataFrame",
-            "description": "Values or data-frame rows to partition into groups.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "f",
@@ -40,18 +41,19 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "GroupingLabels | readonly GroupingLabels[]",
-            "description": "One grouping-label vector, or one label vector per grouping factor.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "options",
@@ -59,7 +61,6 @@
             "type": "typescript-type",
             "required": false,
             "tsType": "SplitOptions | undefined",
-            "description": "Whether to drop empty combinations and the separator used to join multi-factor group names.",
             "options": [
               {
                 "id": "drop",
@@ -105,14 +106,16 @@
               }
             ],
             "provenance": {
-              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           }
         ],
         "tsSignature": "(x: DataFrame, f: GroupingLabels | readonly GroupingLabels[], options?: SplitOptions): Map<string, DataFrame>",
@@ -134,18 +137,19 @@
             "type": "numeric-vector",
             "required": true,
             "tsType": "Float64Array<ArrayBufferLike>",
-            "description": "Numeric values to partition into groups.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "f",
@@ -153,18 +157,19 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "GroupingLabels | readonly GroupingLabels[]",
-            "description": "Group labels, or one label vector per grouping factor.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "options",
@@ -172,7 +177,6 @@
             "type": "typescript-type",
             "required": false,
             "tsType": "SplitOptions | undefined",
-            "description": "Whether to drop empty combinations and the separator used to join multi-factor group names.",
             "options": [
               {
                 "id": "drop",
@@ -218,14 +222,16 @@
               }
             ],
             "provenance": {
-              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           }
         ],
         "tsSignature": "(x: Float64Array, f: GroupingLabels | readonly GroupingLabels[], options?: SplitOptions): Map<string, number[]>",
@@ -357,7 +363,7 @@
     ]
   },
   "semantics": {
-    "summary": "The values of `x` (or the rows of a data frame) divided into groups. Equivalent to R's `split(x, f, drop, sep)`.\n\n`f` is one array of group labels or an array of such arrays, one per factor. The result is a `Map` from the group's\nname to its values, in R's order: with one factor its levels; with several every combination of their levels (the\nfirst factor varying fastest), named by joining the levels with `sep`, the empty ones included unless `drop`.\nValues whose label is missing are left out.\nSplit a typed numeric vector into groups.",
+    "summary": "The values of `x` (or the rows of a data frame) divided into groups. Equivalent to R's `split(x, f, drop, sep)`.\n\n`f` is one array of group labels or an array of such arrays, one per factor. The result is a `Map` from the group's\nname to its values, in R's order: with one factor its levels; with several every combination of their levels (the\nfirst factor varying fastest), named by joining the levels with `sep`, the empty ones included unless `drop`.\nValues whose label is missing are left out.",
     "details": [
       "With one grouping factor the result has one entry per level, keyed by the level name; with several factors it has one entry per combination of levels, named by joining the levels with `sep` and with the first factor varying fastest.",
       "Combinations without any row are kept as empty groups unless `drop` is true, and rows whose label is missing are left out of every group.",

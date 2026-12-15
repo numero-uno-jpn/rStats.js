@@ -21,18 +21,19 @@
             "type": "string",
             "required": true,
             "tsType": "string",
-            "description": "Formula describing the response columns and grouping variables.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "data",
@@ -40,18 +41,19 @@
             "type": "data-frame",
             "required": true,
             "tsType": "DataFrame",
-            "description": "Data frame containing the formula variables.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "fun",
@@ -59,18 +61,19 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "(values: number[]) => AggregateValue",
-            "description": "Function applied to each group's values in each response column.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, fun: (values: number[]) => AggregateValue): DataFrame",
@@ -92,18 +95,19 @@
             "type": "data-frame",
             "required": true,
             "tsType": "DataFrame",
-            "description": "Data frame whose numeric columns are summarised.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "by",
@@ -111,18 +115,19 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "Readonly<Record<string, GroupingLabels>>",
-            "description": "Named grouping-label columns, one label per row.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "fun",
@@ -130,18 +135,19 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "(values: number[]) => AggregateValue",
-            "description": "Function applied to each group's values in each response column.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           }
         ],
         "tsSignature": "(x: DataFrame, by: Readonly<Record<string, GroupingLabels>>, fun: (values: number[]) => AggregateValue): DataFrame",
@@ -157,7 +163,7 @@
     ]
   },
   "semantics": {
-    "summary": "The function applied to the values of each group, as a data frame. Equivalent to R's `aggregate()`.\n\nFormula form, `aggregate(formula, data, fun)`: `\"y ~ g\"`, `\"y ~ g + h\"`, `\"cbind(y, z) ~ g\"` or `\". ~ g\"` (every\ncolumn not on the right). The grouping variables are all the variables of the right-hand side in order of first\nappearance, whatever its operators (`\"y ~ g:h\"` and `\"y ~ g * h\"` group by g and h); `\"y ~ .\"` groups by every\ncolumn not summarised, and `\"y ~ 1\"` gives one row without a grouping column. The rows with a missing value in any\nvariable of the formula are dropped first. Data frame form, `aggregate(x, by, fun)`: the columns of `x` summarised\nby the label columns of `by` (its keys name them); only the rows with a missing label are dropped, so `fun` sees the\nmissing values of `x`.\n\nThe result has the grouping columns first (with the labels as in the data), then one column per summarised column,\nand one row per non-empty combination of the groups (the first factor varying fastest). When `fun` returns k > 1\nvalues, a summarised column `y` becomes `y.1`, ..., `y.k` (an array) or `y.<name>` (an object of numbers).\nData-frame form of aggregation by one or more label columns.",
+    "summary": "The function applied to the values of each group, as a data frame. Equivalent to R's `aggregate()`.\n\nFormula form, `aggregate(formula, data, fun)`: `\"y ~ g\"`, `\"y ~ g + h\"`, `\"cbind(y, z) ~ g\"` or `\". ~ g\"` (every\ncolumn not on the right). The grouping variables are all the variables of the right-hand side in order of first\nappearance, whatever its operators (`\"y ~ g:h\"` and `\"y ~ g * h\"` group by g and h); `\"y ~ .\"` groups by every\ncolumn not summarised, and `\"y ~ 1\"` gives one row without a grouping column. The rows with a missing value in any\nvariable of the formula are dropped first. Data frame form, `aggregate(x, by, fun)`: the columns of `x` summarised\nby the label columns of `by` (its keys name them); only the rows with a missing label are dropped, so `fun` sees the\nmissing values of `x`.\n\nThe result has the grouping columns first (with the labels as in the data), then one column per summarised column,\nand one row per non-empty combination of the groups (the first factor varying fastest). When `fun` returns k > 1\nvalues, a summarised column `y` becomes `y.1`, ..., `y.k` (an array) or `y.<name>` (an object of numbers).",
     "details": [
       "In formula form, rows with a missing value in any formula variable are dropped before grouping; in data-frame form only rows with a missing label are dropped, so fun receives the missing values of x.",
       "In formula form the grouping variables are all right-hand-side variables in order of first appearance, whatever operators join them (for example : or *).",

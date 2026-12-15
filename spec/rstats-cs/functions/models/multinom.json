@@ -800,6 +800,7 @@
   },
   "verification": {
     "tests": [
+      "test/cs145Lib.test.ts",
       "test/degenerate134-followups.test.ts",
       "test/degenerate134-models2.test.ts",
       "test/formula122.test.ts",

@@ -644,6 +644,7 @@
   },
   "verification": {
     "tests": [
+      "test/cs145Lib.test.ts",
       "test/degenerate134c-htest2.test.ts",
       "test/fuzz1351-tests-Bss.test.ts",
       "test/numerics15.test.ts",

@@ -1322,6 +1322,7 @@
   "verification": {
     "tests": [
       "test/check1351Fixes-p3b.test.ts",
+      "test/cs145Lib.test.ts",
       "test/degenerate134b-followups.test.ts",
       "test/fuzz1351-regression-mle.test.ts",
       "test/guide09.test.ts",

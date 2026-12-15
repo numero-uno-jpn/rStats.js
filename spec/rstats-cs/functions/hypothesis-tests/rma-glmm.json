@@ -1873,6 +1873,7 @@
   "verification": {
     "tests": [
       "test/check1351Fixes.test.ts",
+      "test/cs145Lib.test.ts",
       "test/debug144.test.ts",
       "test/fixes135.test.ts",
       "test/fuzz1351-tests-meta.test.ts",

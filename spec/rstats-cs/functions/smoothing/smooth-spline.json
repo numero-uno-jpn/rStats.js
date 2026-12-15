@@ -1217,6 +1217,7 @@
   "verification": {
     "tests": [
       "test/check1351Fixes-p2c.test.ts",
+      "test/cs145Lib.test.ts",
       "test/degenerate134-mvsmooth.test.ts",
       "test/degenerate134c-smooth.test.ts",
       "test/fuzz1351-smoothing-models.test.ts",

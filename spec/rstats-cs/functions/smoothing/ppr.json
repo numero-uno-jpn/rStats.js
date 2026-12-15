@@ -1436,6 +1436,7 @@
   },
   "verification": {
     "tests": [
+      "test/cs145Lib.test.ts",
       "test/degenerate134c-smooth.test.ts",
       "test/fuzz1351-smoothing-ppr.test.ts",
       "test/guide11.test.ts",

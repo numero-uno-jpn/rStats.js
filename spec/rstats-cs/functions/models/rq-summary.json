@@ -21,18 +21,19 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "RqResult",
-            "description": "Result returned by {@link rq}.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "options",
@@ -41,7 +42,6 @@
             "required": false,
             "tsType": "RqSummaryOptions",
             "default": {},
-            "description": "See {@link RqSummaryOptions}; selects the standard-error method, interval level, and optional covariance output.",
             "options": [
               {
                 "id": "se",
@@ -141,14 +141,16 @@
             ],
             "provenance": {
               "default": "typescript",
-              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           }
         ],
         "tsSignature": "(fit: RqResult, options?: RqSummaryOptions): RqSummaryResult",

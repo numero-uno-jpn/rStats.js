@@ -141,6 +141,7 @@
   },
   "verification": {
     "tests": [
+      "test/cs145Lib.test.ts",
       "test/extremeAccuracy.test.ts",
       "test/extremeParameters.test.ts",
       "test/fuzz1351-na-elem.test.ts",

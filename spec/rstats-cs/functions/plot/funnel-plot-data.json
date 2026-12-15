@@ -566,6 +566,7 @@
   },
   "verification": {
     "tests": [
+      "test/cs145Lib.test.ts",
       "test/options134.test.ts",
       "test/plot.test.ts",
       "test/plotEdge121.test.ts",

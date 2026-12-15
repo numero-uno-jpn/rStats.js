@@ -21,18 +21,19 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "RqResult",
-            "description": "Fitted quantile-regression result returned by {@link rq}.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           }
         ],
         "tsSignature": "(fit: RqResult): RqWaldResult",
@@ -54,18 +55,19 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "RqResult",
-            "description": "Fitted quantile-regression result returned by {@link rq}.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "joint",
@@ -73,7 +75,6 @@
             "type": "boolean",
             "required": true,
             "tsType": "true",
-            "description": "For a multiple-tau fit, whether to test all slope restrictions jointly.",
             "constraints": [
               {
                 "kind": "enum",
@@ -90,13 +91,15 @@
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           }
         ],
         "tsSignature": "(fit: RqResult, joint: true): RqWaldResult",
@@ -118,18 +121,19 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "RqResult",
-            "description": "Fitted quantile-regression result returned by {@link rq}.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "joint",
@@ -137,7 +141,6 @@
             "type": "boolean",
             "required": true,
             "tsType": "false",
-            "description": "For a multiple-tau fit, whether to test all slope restrictions jointly; false returns one test per slope.",
             "constraints": [
               {
                 "kind": "enum",
@@ -154,13 +157,15 @@
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           }
         ],
         "tsSignature": "(fit: RqResult, joint: false): RqWaldResult[]",
@@ -248,18 +253,19 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "RqResult",
-            "description": "Fitted quantile-regression result returned by {@link rq}.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "reduced",
@@ -267,18 +273,19 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "RqResult",
-            "description": "Strictly nested reduced-model fit, using the same single quantile, observations, and weights as `fit`.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           }
         ],
         "tsSignature": "(fit: RqResult, reduced: RqResult): RqWaldResult",

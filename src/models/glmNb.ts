@@ -418,13 +418,6 @@ function mlCore(d: ThetaData, name: string): { theta: number; se: number } {
   return { theta, se: thetaSe(p, theta) };
 }
 
-
-/**
- * Fitted-model overload.
- *
- * @param fit A fitted generalized linear model; its response, fitted means, and prior weights are used.
- */
-export function thetaMl(fit: GlmResult): ThetaMlResult;
 /**
  * The maximum likelihood estimate of the shape theta of a negative binomial for given means, with its standard
  * error. Equivalent to R's `MASS::theta.ml(y, mu, weights = )`. A fitted `glm` in place of the data is `theta.ml(fit)`, with the fit's prior weights (R's takes the weights as 1 there).
@@ -436,7 +429,6 @@ export function thetaMl(fit: GlmResult): ThetaMlResult;
  *
  * @param y The counts (non-negative), or a fitted `glm` (its responses, fitted means and prior weights are used).
  * @param mu The means (positive), one per count.
- * @param options See {@link ThetaOptions}; supplies the prior weights for the data-input form.
  * @throws RangeError if the lengths differ, a value is out of range, or all the counts are zero.
  *
  * @example
@@ -448,6 +440,7 @@ export function thetaMl(fit: GlmResult): ThetaMlResult;
  *
  * @category Generalized linear models
  */
+export function thetaMl(fit: GlmResult): ThetaMlResult;
 export function thetaMl(y: Sample, mu: Sample, options?: ThetaOptions): ThetaMlResult;
 export function thetaMl(first: Sample | GlmResult, mu?: Sample, options?: ThetaOptions): ThetaMlResult {
   checkOptions(options, THETA_ML_KEYS, "thetaMl"); // generated: option-keys.mjs
@@ -476,13 +469,6 @@ function dfrOf(d: { dfr?: number }, dfr: number | undefined, name: string): numb
   return v;
 }
 
-
-/**
- * Fitted-model overload.
- *
- * @param fit A fitted generalized linear model; its response, fitted means, and prior weights are used.
- */
-export function thetaMd(fit: GlmResult): ThetaResult;
 /**
  * The estimate of theta that makes the deviance equal to the residual degrees of freedom. Equivalent to R's
  * `MASS::theta.md(y, mu, dfr, weights = )`. A fitted `glm` in place of the data is `theta.md(fit)`, with the fit's prior weights (R's takes the weights as 1 there).
@@ -492,7 +478,6 @@ export function thetaMd(fit: GlmResult): ThetaResult;
  * @param y The counts, or a fitted `glm`.
  * @param mu The means.
  * @param dfr The residual degrees of freedom.
- * @param options See {@link ThetaOptions}; supplies the prior weights for the data-input form.
  * @throws RangeError if the lengths differ or a value is out of range.
  *
  * @example
@@ -503,6 +488,7 @@ export function thetaMd(fit: GlmResult): ThetaResult;
  *
  * @category Generalized linear models
  */
+export function thetaMd(fit: GlmResult): ThetaResult;
 export function thetaMd(y: Sample, mu: Sample, dfr: number, options?: ThetaOptions): ThetaResult;
 export function thetaMd(first: Sample | GlmResult, mu?: Sample, dfr?: number, options?: ThetaOptions): ThetaResult {
   checkOptions(options, THETA_MD_KEYS, "thetaMd"); // generated: option-keys.mjs
@@ -524,13 +510,6 @@ export function thetaMd(first: Sample | GlmResult, mu?: Sample, dfr?: number, op
   return reported("thetaMd", increasingRoot((t) => deviance(t) - df));
 }
 
-
-/**
- * Fitted-model overload.
- *
- * @param fit A fitted generalized linear model; its response, fitted means, and prior weights are used.
- */
-export function thetaMm(fit: GlmResult): ThetaResult;
 /**
  * The moment estimate of theta: the value at which the Pearson statistic, the sum of w (y - mu)^2 / V with the
  * variance V = mu + mu^2 / theta, equals the residual degrees of freedom. Equivalent to R's `MASS::theta.mm(y, mu, dfr, weights = )`. A fitted `glm`
@@ -539,7 +518,6 @@ export function thetaMm(fit: GlmResult): ThetaResult;
  * @param y The counts, or a fitted `glm`.
  * @param mu The means.
  * @param dfr The residual degrees of freedom.
- * @param options See {@link ThetaOptions}; supplies the prior weights for the data-input form.
  * @throws RangeError if the lengths differ or a value is out of range.
  *
  * @example
@@ -550,6 +528,7 @@ export function thetaMm(fit: GlmResult): ThetaResult;
  *
  * @category Generalized linear models
  */
+export function thetaMm(fit: GlmResult): ThetaResult;
 export function thetaMm(y: Sample, mu: Sample, dfr: number, options?: ThetaOptions): ThetaResult;
 export function thetaMm(first: Sample | GlmResult, mu?: Sample, dfr?: number, options?: ThetaOptions): ThetaResult {
   checkOptions(options, THETA_MM_KEYS, "thetaMm"); // generated: option-keys.mjs

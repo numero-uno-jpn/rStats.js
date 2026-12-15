@@ -579,6 +579,7 @@
   "verification": {
     "tests": [
       "test/check1351Fixes-p3b.test.ts",
+      "test/cs145Lib.test.ts",
       "test/fuzz1351-regression-loglin.test.ts",
       "test/loglin.test.ts",
       "test/regression117Edge.test.ts"

@@ -1506,6 +1506,7 @@
   "verification": {
     "tests": [
       "test/check1351Fixes.test.ts",
+      "test/cs145Lib.test.ts",
       "test/debug144.test.ts",
       "test/fuzz1351-tests-Cmvpost.test.ts",
       "test/fuzz1351-tests-metamv.test.ts",

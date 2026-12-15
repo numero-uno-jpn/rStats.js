@@ -21,7 +21,6 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "readonly (boolean | number)[]",
-            "description": "- the binary treatment assignment, one value per unit.",
             "constraints": [
               {
                 "kind": "range",
@@ -60,13 +59,15 @@
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "verified",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "covariates",
@@ -74,18 +75,19 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "Readonly<Record<string, CovariateColumn>>",
-            "description": "- named numeric or categorical covariate columns.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "options",
@@ -94,7 +96,6 @@
             "required": false,
             "tsType": "WeightitOptions",
             "default": {},
-            "description": "- weighting method, estimand, link, stabilization, and solver controls.",
             "options": [
               {
                 "id": "method",
@@ -217,14 +218,16 @@
             ],
             "provenance": {
               "default": "typescript",
-              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           }
         ],
         "tsSignature": "(tr: readonly (boolean | number)[], covariates: Readonly<Record<string, CovariateColumn>>, options?: WeightitOptions): WeightitResult",

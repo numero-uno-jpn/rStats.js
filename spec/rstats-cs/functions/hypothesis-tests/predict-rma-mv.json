@@ -418,6 +418,7 @@
   },
   "verification": {
     "tests": [
+      "test/cs145Lib.test.ts",
       "test/fuzz1351-tests-Cmvpost.test.ts",
       "test/meta127.test.ts",
       "test/options134.test.ts",

@@ -538,6 +538,7 @@
   },
   "verification": {
     "tests": [
+      "test/cs145Lib.test.ts",
       "test/fuzz1351-distributions-random.test.ts",
       "test/fuzz1351-na-elem.test.ts",
       "test/glm1443-random.test.ts",

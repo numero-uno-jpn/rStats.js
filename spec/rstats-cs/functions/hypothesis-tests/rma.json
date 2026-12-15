@@ -1633,6 +1633,7 @@
   "verification": {
     "tests": [
       "test/check1351Fixes.test.ts",
+      "test/cs145Lib.test.ts",
       "test/degenerate134-mixmeta.test.ts",
       "test/fitState.test.ts",
       "test/fix135-meta.test.ts",

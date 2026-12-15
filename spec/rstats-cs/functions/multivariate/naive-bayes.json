@@ -59,7 +59,6 @@
             "type": "typescript-type",
             "required": false,
             "tsType": "NaiveBayesOptions | undefined",
-            "description": "- Laplace smoothing, explicit categorical levels, and missing-value handling.",
             "options": [
               {
                 "id": "laplace",
@@ -142,14 +141,16 @@
               }
             ],
             "provenance": {
-              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: NaiveBayesOptions): NaiveBayesFit",
@@ -171,18 +172,19 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "DataFrame | readonly (readonly number[])[]",
-            "description": "- predictor columns, or a numeric matrix with one row per training observation.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "y",
@@ -190,18 +192,19 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "readonly Cell[]",
-            "description": "- the class label for each row of `x`.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "options",
@@ -209,7 +212,6 @@
             "type": "typescript-type",
             "required": false,
             "tsType": "(NaiveBayesOptions & { names?: readonly string[]; }) | undefined",
-            "description": "- optional categorical level order, Laplace smoothing, and missing-value handling.",
             "options": [
               {
                 "id": "laplace",
@@ -312,14 +314,16 @@
               }
             ],
             "provenance": {
-              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           }
         ],
         "tsSignature": "(x: DataFrame | readonly (readonly number[])[], y: readonly Cell[], options?: NaiveBayesOptions & { names?: readonly string[]; }): NaiveBayesFit",

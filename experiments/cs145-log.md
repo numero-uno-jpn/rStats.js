@@ -148,3 +148,12 @@
 - ライブラリ側の候補 (未調査): 落ちる pretty・tabulate、正しい範囲の値でエンジンの "Invalid array length" (smoothSpline nknots、
   diffinv lag・differences)、「無効のはずの値を受け付けた」約 110 件 (多くは R も NaN を返す挙動の可能性、R の probe で仕分ける)、
   試走の mvrnorm n・pairs ref・clmm nAGQ の非整数。
+
+## 2026-12-15 (セッション 83) — 候補の仕分けの後、取り込みの文書の誤り
+
+- 仕分けと修正 (エージェント、320da744・b3edeb2d・dc555c0a、記録 experiments/cs145-lib-log.md): LB1〜LB18、差異 D1475〜D1480。
+  エージェントは全体の試験の 7 件の落ちを「既存」と報告したが、main では 4 ファイルとも通る → 取り込み (A1) の誤り。元のブランチが
+  後の overload に TSDoc を足し、@category と R の名前の文が 2〜3 個になった (glmnet・rq・naiveBayes・trimWeights・cov・cor・split・
+  kernapply・powerRocTest)、thetaMl・thetaMd・thetaMm の overload の順を変えた。計算のない 8 ファイルを main の版に戻し、rocVar.ts
+  は LB15 を残して誤った 2 つの文書だけ外した。metacont・metainc の網羅の todo は選択肢の鍵の並び (option-keys の再生成) で
+  hash が変わっただけ → fuzz-coverage.mjs --write-todo。scaffold を作り直し (TSDoc の @param が減った分)、spec:validate・typecheck 通過。

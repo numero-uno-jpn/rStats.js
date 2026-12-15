@@ -21,18 +21,19 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "RqResult",
-            "description": "Result returned by {@link rq}.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "newdata",
@@ -40,18 +41,19 @@
             "type": "data-frame",
             "required": true,
             "tsType": "DataFrame",
-            "description": "Data frame of predictor values for which conditional quantiles and intervals are requested.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "options",
@@ -60,7 +62,6 @@
             "required": false,
             "tsType": "RqPredictOptions",
             "default": {},
-            "description": "See {@link RqPredictOptions}; selects interval type, method, and confidence level.",
             "options": [
               {
                 "id": "interval",
@@ -175,14 +176,16 @@
             ],
             "provenance": {
               "default": "typescript",
-              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           }
         ],
         "tsSignature": "(fit: RqResult, newdata: DataFrame, options?: RqPredictOptions): RqPredictResult",

@@ -2608,6 +2608,7 @@
       "test/arrows135.test.ts",
       "test/arrows135edge.test.ts",
       "test/check1351Fixes-emmixed.test.ts",
+      "test/cs145Lib.test.ts",
       "test/debug144-emmeans.test.ts",
       "test/degenerate134b-emmeans.test.ts",
       "test/emmeans123.test.ts",

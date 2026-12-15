@@ -487,8 +487,8 @@
   "uncoveredValues": 265,
   "pairs": 486287,
   "uncoveredPairs": 98890,
-  "triples": 181607,
-  "uncoveredTriples": 66773,
+  "triples": 183977,
+  "uncoveredTriples": 67542,
   "axisGaps": 3482,
   "functionsWithAxisGaps": 603
  },
@@ -642,8 +642,8 @@
    "uncoveredValues": 0,
    "pairs": 61589,
    "uncoveredPairs": 7338,
-   "triples": 27414,
-   "uncoveredTriples": 2499,
+   "triples": 28314,
+   "uncoveredTriples": 2708,
    "axisGaps": 57,
    "functionsWithAxisGaps": 45
   },
@@ -698,8 +698,8 @@
    "uncoveredValues": 0,
    "pairs": 59075,
    "uncoveredPairs": 296,
-   "triples": 14870,
-   "uncoveredTriples": 81,
+   "triples": 16340,
+   "uncoveredTriples": 641,
    "axisGaps": 204,
    "functionsWithAxisGaps": 27
   }
@@ -4284,7 +4284,7 @@
    ],
    "metacont": [
     695,
-    "27373e7d38c6"
+    "5fc300a4f43a"
    ],
    "metacor": [
     776,
@@ -4300,7 +4300,7 @@
    ],
    "metainc": [
     925,
-    "c4ab509ab165"
+    "2464fa92c4a4"
    ],
    "metainf": [
     1536,
@@ -4660,6 +4660,10 @@
     222,
     "a8f7c9e99978"
    ],
+   "mleProfile": [
+    209,
+    "005e0b0dcbc1"
+   ],
    "nls": [
     761,
     "577d46be1198"
@@ -4860,6 +4864,14 @@
     6,
     "37eb63dd2e01"
    ],
+   "bizdays": [
+    274,
+    "6b08857105c5"
+   ],
+   "easter": [
+    174,
+    "be873db7d199"
+   ],
    "fourier": [
     36,
     "ed1cc1075276"
@@ -4867,6 +4879,10 @@
    "invBoxCox": [
     3,
     "6d30acfb3d38"
+   ],
+   "monthdays": [
+    112,
+    "2f998f77384a"
    ],
    "seasonaldummy": [
     36,
@@ -22340,14 +22356,14 @@
     "single"
    ],
    "factors": 17,
-   "groups": 0,
+   "groups": 1,
    "pairs": {
     "total": 982,
     "uncovered": 168
    },
    "triples": {
-    "total": 0,
-    "uncovered": 0
+    "total": 900,
+    "uncovered": 209
    }
   },
   "mleSummary": {
@@ -32991,16 +33007,19 @@
    "direct": 132,
    "via": 0,
    "keys": {
+    "sm": 70,
     "methodTau": 73,
     "methodRandomCi": 79,
     "methodTauCi": 74,
     "level": 69,
     "levelMa": 72,
     "levelPredict": 71,
-    "levelHetstat": 78,
-    "sm": 70
+    "levelHetstat": 78
    },
    "values": {
+    "sm=MD": 22,
+    "sm=ROM": 21,
+    "sm=SMD": 27,
     "methodTau=DL": 14,
     "methodTau=EB": 6,
     "methodTau=HE": 6,
@@ -33013,10 +33032,7 @@
     "methodRandomCi=classic": 29,
     "methodTauCi=BJ": 18,
     "methodTauCi=J": 22,
-    "methodTauCi=QP": 34,
-    "sm=MD": 22,
-    "sm=ROM": 21,
-    "sm=SMD": 27
+    "methodTauCi=QP": 34
    },
    "axes": {
     "na": 12,
@@ -33262,18 +33278,22 @@
    "direct": 102,
    "via": 0,
    "keys": {
+    "sm": 49,
+    "method": 50,
+    "incr": 56,
     "methodTau": 49,
     "methodRandomCi": 53,
     "methodTauCi": 52,
     "level": 64,
     "levelMa": 65,
     "levelPredict": 61,
-    "levelHetstat": 54,
-    "sm": 49,
-    "method": 50,
-    "incr": 56
+    "levelHetstat": 54
    },
    "values": {
+    "sm=IRD": 17,
+    "sm=IRR": 32,
+    "method=Inverse": 19,
+    "method=MH": 31,
     "methodTau=DL": 4,
     "methodTau=EB": 8,
     "methodTau=HE": 5,
@@ -33286,11 +33306,7 @@
     "methodRandomCi=classic": 30,
     "methodTauCi=BJ": 20,
     "methodTauCi=J": 14,
-    "methodTauCi=QP": 18,
-    "sm=IRD": 17,
-    "sm=IRR": 32,
-    "method=Inverse": 19,
-    "method=MH": 31
+    "methodTauCi=QP": 18
    },
    "axes": {
     "na": 12,
@@ -41034,14 +41050,14 @@
     "optionsCombined"
    ],
    "factors": 5,
-   "groups": 0,
+   "groups": 1,
    "pairs": {
     "total": 209,
     "uncovered": 18
    },
    "triples": {
-    "total": 0,
-    "uncovered": 0
+    "total": 685,
+    "uncovered": 274
    }
   },
   "boxCox": {
@@ -41628,14 +41644,14 @@
     "optionsCombined"
    ],
    "factors": 5,
-   "groups": 0,
+   "groups": 1,
    "pairs": {
     "total": 158,
     "uncovered": 15
    },
    "triples": {
-    "total": 0,
-    "uncovered": 0
+    "total": 490,
+    "uncovered": 174
    }
   },
   "ets": {
@@ -42771,14 +42787,14 @@
     "optionsCombined"
    ],
    "factors": 4,
-   "groups": 0,
+   "groups": 1,
    "pairs": {
     "total": 107,
     "uncovered": 12
    },
    "triples": {
-    "total": 0,
-    "uncovered": 0
+    "total": 295,
+    "uncovered": 112
    }
   },
   "mstl": {

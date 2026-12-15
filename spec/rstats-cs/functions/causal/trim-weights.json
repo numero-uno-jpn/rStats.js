@@ -21,18 +21,19 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "WeightitResult",
-            "description": "- a fitted `WeightitResult` or a vector of weights.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "options",
@@ -40,7 +41,6 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "TrimWeightsOptions",
-            "description": "- the upper-tail trimming quantile, optional lower-tail trimming, and treatment groups.",
             "options": [
               {
                 "id": "at",
@@ -115,14 +115,16 @@
               }
             ],
             "provenance": {
-              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           }
         ],
         "tsSignature": "(w: WeightitResult, options: TrimWeightsOptions): WeightitResult",
@@ -144,18 +146,19 @@
             "type": "numeric-vector",
             "required": true,
             "tsType": "readonly number[]",
-            "description": "- the weights to trim, one per unit.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "options",
@@ -163,7 +166,6 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "TrimWeightsOptions",
-            "description": "- the trimming quantile, optional lower-tail trimming, and treatment groups.",
             "options": [
               {
                 "id": "at",
@@ -238,14 +240,16 @@
               }
             ],
             "provenance": {
-              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           }
         ],
         "resultType": "numeric-vector",
@@ -263,7 +267,7 @@
     ]
   },
   "semantics": {
-    "summary": "Trims (winsorises) extreme weights: those above a quantile, and with `lower` those below the opposite one, are set to\nit. Equivalent to `WeightIt::trim()` in R. The call followed is `trim(w, at, lower = TRUE)` for a weightit result or a\nvector of weights.\n\nThe quantile is R's type 3 of the weights that are not fixed by the estimand: all units for ATE and ATO, the controls\nfor ATT, the treated for ATC. The other weights do not change (no renormalisation). For a weightit result the\nreturned object is a copy with the trimmed weights.\nTrim a plain vector of weights using the same quantile rule as the fitted-result overload.",
+    "summary": "Trims (winsorises) extreme weights: those above a quantile, and with `lower` those below the opposite one, are set to\nit. Equivalent to `WeightIt::trim()` in R. The call followed is `trim(w, at, lower = TRUE)` for a weightit result or a\nvector of weights.\n\nThe quantile is R's type 3 of the weights that are not fixed by the estimand: all units for ATE and ATO, the controls\nfor ATT, the treated for ATC. The other weights do not change (no renormalisation). For a weightit result the\nreturned object is a copy with the trimmed weights.",
     "details": [
       "The quantile is type 3 of the weights not fixed by the estimand: all units for ATE and ATO, the controls for ATT, and the treated for ATC.",
       "Weights above the cap are set to it; with lower = true, weights below the lower cap are raised to it. Other weights are unchanged and no renormalisation is done.",

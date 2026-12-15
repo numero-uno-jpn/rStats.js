@@ -786,8 +786,6 @@ function newdataMatrix(fit: RqResult, newdata: DataFrame): number[][] {
 /**
  * Predict conditional quantiles for new observations. Equivalent to `quantreg::predict.rq()` in R.
  *
- * @param fit Result returned by {@link rq}.
- * @param newdata Data frame of predictor values for which conditional quantiles are requested.
  * @category Regression
  */
 export function rqPredict(fit: RqResult, newdata: DataFrame): number[] | number[][] {
@@ -1179,8 +1177,6 @@ function rqRankIntervals(model: RqModel, beta: readonly number[], tau: number, l
 
 /** Coefficient summary with Hall–Sheather bandwidth and the nid sandwich covariance. Equivalent to R's `summary.rq()`.
  *
- * @param fit Result returned by {@link rq}.
- * @param options See {@link RqSummaryOptions}; selects the standard-error method, interval level, and optional covariance output.
  * @category Regression
  */
 export function rqSummary(fit: RqResult, options: RqSummaryOptions = {}): RqSummaryResult {
@@ -1232,9 +1228,6 @@ export function rqSummary(fit: RqResult, options: RqSummaryOptions = {}): RqSumm
 
 /** Confidence intervals for conditional quantile predictions using nid or direct quantile refits. Equivalent to R's `predict.rq()`.
  *
- * @param fit Result returned by {@link rq}.
- * @param newdata Data frame of predictor values for which conditional quantiles and intervals are requested.
- * @param options See {@link RqPredictOptions}; selects interval type, method, and confidence level.
  * @category Regression
  */
 export function rqPredictInterval(fit: RqResult, newdata: DataFrame, options: RqPredictOptions = {}): RqPredictResult {
@@ -1281,41 +1274,18 @@ export function rqPredictInterval(fit: RqResult, newdata: DataFrame, options: Rq
   return { fit: predicted, lower, upper, level, type };
 }
 
-/**
- * Wald comparisons for nested models or slopes across multiple quantiles. Equivalent to R's `anova.rq()`.
+/** Wald test of equality of slopes across the quantiles in a multiple-tau fit. Equivalent to R's `anova.rq()`.
  *
- * @param fit Fitted quantile-regression result returned by {@link rq}.
- * @param joint For a multiple-tau fit, whether to test all slope restrictions jointly; false returns one test per slope.
- * @param reduced Strictly nested reduced-model fit, using the same single quantile, observations, and weights as `fit`.
  * @category Regression
  */
-/**
- * @param fit Fitted quantile-regression result returned by {@link rq}.
+/** Wald comparisons for nested models or slopes across multiple quantiles. Equivalent to R's `anova.rq()`.
+ *
+ * @category Regression
  */
 export function rqAnova(fit: RqResult): RqWaldResult;
-/**
- * @param fit Fitted quantile-regression result returned by {@link rq}.
- * @param joint For a multiple-tau fit, whether to test all slope restrictions jointly.
- */
 export function rqAnova(fit: RqResult, joint: true): RqWaldResult;
-/**
- * Wald comparisons for nested models or slopes across multiple quantiles. Equivalent to R's `anova.rq()`.
- *
- * @param fit Fitted quantile-regression result returned by {@link rq}.
- * @param joint For a multiple-tau fit, whether to test all slope restrictions jointly; false returns one test per slope.
- * @param reduced Strictly nested reduced-model fit, using the same single quantile, observations, and weights as `fit`.
- * @category Regression
- */
 export function rqAnova(fit: RqResult, joint: false): RqWaldResult[];
 export function rqAnova(fit: RqResult, joint: boolean): RqWaldResult | RqWaldResult[];
-/**
- * Wald comparisons for nested models or slopes across multiple quantiles. Equivalent to R's `anova.rq()`.
- *
- * @param fit Fitted quantile-regression result returned by {@link rq}.
- * @param joint For a multiple-tau fit, whether to test all slope restrictions jointly; false returns one test per slope.
- * @param reduced Strictly nested reduced-model fit, using the same single quantile, observations, and weights as `fit`.
- * @category Regression
- */
 export function rqAnova(fit: RqResult, reduced: RqResult): RqWaldResult;
 export function rqAnova(fit: RqResult, reducedOrJoint?: RqResult | boolean): RqWaldResult | RqWaldResult[] {
   if (typeof reducedOrJoint === "object" && reducedOrJoint !== null) {

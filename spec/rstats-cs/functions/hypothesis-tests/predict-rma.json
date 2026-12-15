@@ -385,6 +385,7 @@
   },
   "verification": {
     "tests": [
+      "test/cs145Lib.test.ts",
       "test/fix135-meta.test.ts",
       "test/fuzz135-meta.test.ts",
       "test/guide05.test.ts",

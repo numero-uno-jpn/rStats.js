@@ -227,6 +227,7 @@
       "test/ciCoords.test.ts",
       "test/cluster138.test.ts",
       "test/core129distributions.test.ts",
+      "test/cs145Lib.test.ts",
       "test/debug144-na-options.test.ts",
       "test/degenerate134b-causal.test.ts",
       "test/degenerate134c-dist.test.ts",

@@ -21,18 +21,19 @@
             "type": "glm-result",
             "required": true,
             "tsType": "GlmResult",
-            "description": "A fitted generalized linear model; its response, fitted means, and prior weights are used.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           }
         ],
         "tsSignature": "(fit: GlmResult): ThetaResult",
@@ -54,18 +55,19 @@
             "type": "numeric-vector",
             "required": true,
             "tsType": "Sample",
-            "description": "The counts, or a fitted `glm`.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "mu",
@@ -73,18 +75,19 @@
             "type": "numeric-vector",
             "required": true,
             "tsType": "Sample",
-            "description": "The means.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "dfr",
@@ -92,18 +95,19 @@
             "type": "number",
             "required": true,
             "tsType": "number",
-            "description": "The residual degrees of freedom.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "options",
@@ -111,7 +115,6 @@
             "type": "typescript-type",
             "required": false,
             "tsType": "ThetaOptions | undefined",
-            "description": "See {@link ThetaOptions}; supplies the prior weights for the data-input form.",
             "options": [
               {
                 "id": "weights",
@@ -148,14 +151,16 @@
               }
             ],
             "provenance": {
-              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           }
         ],
         "tsSignature": "(y: Sample, mu: Sample, dfr: number, options?: ThetaOptions): ThetaResult",
@@ -171,7 +176,7 @@
     ]
   },
   "semantics": {
-    "summary": "Fitted-model overload.\nThe estimate of theta that makes the deviance equal to the residual degrees of freedom. Equivalent to R's\n`MASS::theta.md(y, mu, dfr, weights = )`. A fitted `glm` in place of the data is `theta.md(fit)`, with the fit's prior weights (R's takes the weights as 1 there).\nThe deviance increases with theta up to the Poisson deviance: when that does not exceed `dfr` there is no root, and\nthe estimate is `Infinity` with a warning (R returns 0 with \"estimate truncated at zero\").",
+    "summary": "The estimate of theta that makes the deviance equal to the residual degrees of freedom. Equivalent to R's\n`MASS::theta.md(y, mu, dfr, weights = )`. A fitted `glm` in place of the data is `theta.md(fit)`, with the fit's prior weights (R's takes the weights as 1 there).\nThe deviance increases with theta up to the Poisson deviance: when that does not exceed `dfr` there is no root, and\nthe estimate is `Infinity` with a warning (R returns 0 with \"estimate truncated at zero\").",
     "details": [
       "The fitted-model overload (sig-01) takes the response, fitted means and prior weights from the GlmResult; no options are accepted there.",
       "The data overload (sig-02) uses options.weights as prior weights, one per observation, with a default of 1.",

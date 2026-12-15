@@ -1084,6 +1084,7 @@
   "verification": {
     "tests": [
       "test/check1351Fixes-p3b.test.ts",
+      "test/cs145Lib.test.ts",
       "test/debug144-emmeans.test.ts",
       "test/degenerate134-followups.test.ts",
       "test/degenerate134-models2.test.ts",

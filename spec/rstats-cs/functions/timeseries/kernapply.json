@@ -21,18 +21,19 @@
             "type": "numeric-vector",
             "required": true,
             "tsType": "readonly number[]",
-            "description": "Input series, matrix of series, or first kernel to convolve.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "k",
@@ -40,18 +41,19 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "Kernel",
-            "description": "Kernel applied to the series or second kernel in a convolution.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "options",
@@ -59,7 +61,6 @@
             "type": "typescript-type",
             "required": false,
             "tsType": "KernapplyOptions | undefined",
-            "description": "Whether the series is treated as circular at its boundaries.",
             "options": [
               {
                 "id": "circular",
@@ -84,14 +85,16 @@
               }
             ],
             "provenance": {
-              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           }
         ],
         "tsSignature": "(x: readonly number[], k: Kernel, options?: KernapplyOptions): number[]",
@@ -113,18 +116,19 @@
             "type": "matrix",
             "required": true,
             "tsType": "readonly (readonly number[])[]",
-            "description": "Matrix with one time series per column.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "k",
@@ -132,18 +136,19 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "Kernel",
-            "description": "Smoothing kernel.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "constraints": "llm",
-              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           },
           {
             "id": "options",
@@ -151,7 +156,6 @@
             "type": "typescript-type",
             "required": false,
             "tsType": "KernapplyOptions | undefined",
-            "description": "Whether the series is treated as circular at its boundaries.",
             "options": [
               {
                 "id": "circular",
@@ -176,14 +180,16 @@
               }
             ],
             "provenance": {
-              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "description"
+            ]
           }
         ],
         "resultType": "matrix",
@@ -257,7 +263,7 @@
     ]
   },
   "semantics": {
-    "summary": "Smooths a series (or each column) with a kernel: r[i] = sum_j k[j] x[i + j], or convolves two kernels. Equivalent to\nR's `kernapply()`. Without `circular` the result has n - 2m values (the window of the first is x[0..2m]); with it, n\nvalues centred on each x[i]. The sums are direct: a missing value makes NaN only the values whose window holds it (R:\nevery value, through fft).\nSmooth each column of a matrix with a kernel.",
+    "summary": "Smooths a series (or each column) with a kernel: r[i] = sum_j k[j] x[i + j], or convolves two kernels. Equivalent to\nR's `kernapply()`. Without `circular` the result has n - 2m values (the window of the first is x[0..2m]); with it, n\nvalues centred on each x[i]. The sums are direct: a missing value makes NaN only the values whose window holds it (R:\nevery value, through fft).",
     "details": [
       "Each output value is the direct weighted sum r[i] = sum_j k[j] x[i + j] over the kernel window, so a missing value makes NaN only the outputs whose window contains it.",
       "Without circular the result has n - 2m values, one for each window that lies inside the series; with circular it has n values centred on each x[i].",
