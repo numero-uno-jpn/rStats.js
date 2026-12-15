@@ -79,10 +79,13 @@ try {
   check("GLMM comparison returns a finite likelihood-ratio statistic",
     glmerResult.Chisq.length === 2 && Number.isFinite(glmerResult.Chisq[1]), JSON.stringify(glmerResult.Chisq));
 
-  const nlsFormulaInput = page.getByLabel("Formula");
-  const nlsStartInput = page.getByLabel("Start");
+  const nlsSettings = page.locator("#nls-settings");
+  const nlsFormulaInput = nlsSettings.getByLabel("Formula");
   await nlsFormulaInput.fill("rate ~ Vm * conc / (K + conc)");
+  await nlsFormulaInput.press("Tab");
+  const nlsStartInput = nlsSettings.getByLabel("Start");
   await nlsStartInput.fill('{"Vm":200,"K":0.05}');
+  await nlsStartInput.press("Tab");
   await page.click("#run-nls");
   await page.waitForTimeout(150);
   const firstNlsText = await page.locator("#nls-result").textContent();
@@ -90,8 +93,17 @@ try {
     const fields = await page.locator("#nls-settings label").evaluateAll((items) => items.map((item) => item.textContent));
     throw new Error("First NLS fit failed: " + firstNlsText + "; form labels: " + JSON.stringify(fields) + "; browser errors: " + pageErrors.join(" | "));
   }
-  await nlsFormulaInput.fill("rate ~ (Vm + delV * treated) * conc / (K + conc)");
-  await nlsStartInput.fill('{"Vm":160,"delV":40,"K":0.05}');
+  const nestedFormula = "rate ~ (Vm + delV * treated) * conc / (K + conc)";
+  await nlsSettings.getByLabel("Formula").fill(nestedFormula);
+  await nlsSettings.getByLabel("Formula").press("Tab");
+  await nlsSettings.getByLabel("Start").fill('{"Vm":160,"delV":40,"K":0.05}');
+  await nlsSettings.getByLabel("Start").press("Tab");
+  const committedFormula = await nlsSettings.getByLabel("Formula").inputValue();
+  const committedStart = await nlsSettings.getByLabel("Start").inputValue();
+  if (committedFormula !== nestedFormula || committedStart !== '{"Vm":160,"delV":40,"K":0.05}') {
+    throw new Error("NLS form did not retain the second model inputs: " +
+      JSON.stringify({ committedFormula, committedStart }) + "; browser errors: " + pageErrors.join(" | "));
+  }
   await page.click("#run-nls");
   await page.waitForTimeout(150);
   const secondNlsText = await page.locator("#nls-result").textContent();
