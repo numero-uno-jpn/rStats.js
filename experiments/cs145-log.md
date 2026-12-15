@@ -130,3 +130,21 @@
   など 7 関数) の選択肢も展開され、入力欄が二重になった → llm-fill の controlsOf は最後の選択肢の引数だけを展開、7 関数の
   interface を戻して埋め直した。test-bootstrap の変異「保留の欄に LLM の値」は details がもう保留でないので保留に戻してから。
 - spec:validate 通過 (条件式 4779)。
+
+## 2026-12-15 (セッション 83) — A4 全件
+
+- verify-claims を全件に流したら、165 関数目の後の pretty で Node ごと落ちた (n < 2^31 の主張の内側の値 ≈ 2^31 で V8 の
+  "invalid table size")。worker のヒープ上限だけでは防げないので verify-all.mjs (40 関数ずつ別プロセス、落ちた塊は 1 関数ずつ、
+  それでも落ちる関数は crashed と記録)。crashed: pretty、tabulate。
+- 結果 (experiments/cs145-verify-summary.md): 表示名 4262 / 選択肢 1353 は機械の検査で全通過、出す条件 確かめ済み 156・誤り 7・
+  確かめられず 2607 (大半は "always")、値の範囲 516・230・341、エラーの条件 2092・43・182、details 833 は確かめられず。
+  1 回目の 165 関数の分の誤り (範囲 2・エラー 2) は表に入っていない (その回に消えた)。
+- 直した: verify-claims が「LLM が空と答えたエラーの条件」も保留に戻し、出所を消したため 177 件で spec:validate が落ちた → 消した
+  ときだけ保留に戻し機械の印 (scaffold)。177 件を修復 (167 件は llm の空に戻し、10 件は保留)。build-ui-metadata は契約の選択肢を
+  manifest の形 (value・label・help・message ID) に写す (localized・provenance で manifest の schema が落ちた)。
+- UI の不足 (spec:ui-gaps): 不足のある入力欄 5417 → 1749、表示名が引数名のまま 5397 → 1240、型だけ 5012 → 516、説明なし 343。
+  残りの表示名は (1) options などの入れ物の欄そのもの (約 700、llm-fill は入れ物を除いた)、(2) 契約の overload と manifest の
+  overload が対応しない入力欄 (source typescript、約 500: emmeans sig-02 など)。B (rstats-ui) で manifest の対応づけと合わせて直す。
+- ライブラリ側の候補 (未調査): 落ちる pretty・tabulate、正しい範囲の値でエンジンの "Invalid array length" (smoothSpline nknots、
+  diffinv lag・differences)、「無効のはずの値を受け付けた」約 110 件 (多くは R も NaN を返す挙動の可能性、R の probe で仕分ける)、
+  試走の mvrnorm n・pairs ref・clmm nAGQ の非整数。

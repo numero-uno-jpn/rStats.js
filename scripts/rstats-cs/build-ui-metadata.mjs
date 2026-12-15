@@ -311,7 +311,11 @@ function flattenControls(parameters, contractArguments, hints) {
       help: hint?.help ?? descriptor?.description ?? description ?? "",
       ...(hint?.labelMessageId ? { labelMessageId: hint.labelMessageId } : {}),
       ...(hint?.helpMessageId ? { helpMessageId: hint.helpMessageId } : {}),
-      ...(hint?.choices ? { choices: hint.choices } : {}),
+      // the manifest's choice descriptor (value, label, help, message IDs); the contract's localized texts and
+      // provenance stay in the contract (the UI package builds its locale catalogue from them)
+      ...(hint?.choices ? { choices: hint.choices.map(({ value, label, help, labelMessageId, helpMessageId }) => ({
+        value, ...(label !== undefined ? { label } : {}), ...(help !== undefined ? { help } : {}),
+        ...(labelMessageId ? { labelMessageId } : {}), ...(helpMessageId ? { helpMessageId } : {}) })) } : {}),
       required: descriptor?.required ?? required,
       ...(defaultSource ? { defaultValue: effectiveDefault, defaultSource } : {}),
       ...(hasDocumentedDefault ? { documentedDefaultValue: documentedDefault } : {}),
