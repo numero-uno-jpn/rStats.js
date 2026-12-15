@@ -481,6 +481,8 @@ describe("framework-neutral UI metadata", () => {
       literals: ["matrix"],
     })).toBe(true);
     expect(() => evaluateUiCondition("window.alert(1)", { overload: "formula" })).toThrow();
+    expect(evaluateUiCondition('value > "2"', { values: { value: "10" } })).toBe(false);
+    expect(() => evaluateUiCondition("value > 2", { values: { value: "10" } })).toThrow(/same number or string type/);
   });
 
 
