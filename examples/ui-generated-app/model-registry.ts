@@ -41,7 +41,7 @@ export const EMMEANS_CONSUMER_MODEL_KINDS = {
  */
 export const NA_RESID_FIT_KINDS = [
   ...EMMEANS_FIT_KINDS,
-  "ar", "arima", "betareg", "btm", "crr", "cuminc", "ets", "forecastArima",
+  "ar", "arima", "betareg", "btm", "crr", "ets",
   "free1way", "gee", "glmnet", "hclust", "holtWinters", "lda", "loglm",
   "loess", "mle", "multinom", "naiveBayes", "netmeta", "nls", "ppr",
   "prcomp", "princomp", "rlm", "rma", "rmaMh", "rmaMv", "rq",
