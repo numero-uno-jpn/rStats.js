@@ -405,3 +405,11 @@
 - いずれも固定パスで判定できる条件に限定し、optional option は requires に指定して未指定時に誤警告しないようにした。smoothRoc の method の選択肢検査や、計算・データ形状依存条件は変更していない。
 - 4 式は pending。trigger / baseline の再検証と Node/npm 自己試験は未実行。
 - クリーンルーム確認: 条件・入力 JSON、公開契約・TSDoc、DSL のみを参照。R / R パッケージ / GPL ソース、関数本体・ソース抜粋は参照していない。
+
+
+## 区切り C — timeseries-1 の scalar guard 拡張 (2026-12-16)
+
+- 条件入力と単一 overload の引数定義を照合し、固定パスで表せる **22 条件**を unsupported から pending expression に変更: arima0 (frequency 2)、boxTest (lag)、cpgram (frequency)、forecastFromArima (h)、fourier (K と frequency)、kalmanForecast (nAhead / mod.h)、kpssStatistic (lag 3)、ma (order 2)、nsdiffs (frequency 2)、predictAr (nAhead 2)、predictArima (nAhead)、predictHoltWinters (nAhead)、seasonaldummy (frequency)、specTaper (p)、supsmu (span)。
+- NaN / 非数値の判定は更新済みの isFinite を使用。各 optional path は requires に列挙し、未指定時は条件非適用となるようにした。配列・モデル状態・系列長・オプション名の検査は、固定パスで表せないものを残した。
+- 今回の 22 式は pending。trigger / baseline verifier と Node/npm 自己試験は未実行であり、verified とは扱わない。
+- クリーンルーム確認: 条件・入力 JSON、公開契約・TSDoc、DSL のみを参照。R / R パッケージ / GPL ソース、関数本体・ソース抜粋は参照していない。
