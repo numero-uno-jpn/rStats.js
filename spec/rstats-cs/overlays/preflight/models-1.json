@@ -2389,9 +2389,16 @@
         {
           "index": 2,
           "when": "a prior weight is negative",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          "preflight": {
+            "overloads": [
+              "sig-02"
+            ],
+            "expression": "not allNonNegativeFinite(options.weights)",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
