@@ -70,6 +70,35 @@
               "evidence": "Group labels, parallel to `x`.\n\nThere is also a formula form, `flignerTest(\"y ~ g\", data)` (next overload)."
             }
           }
+        },
+        {
+          "overload": "sig-02",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "`\"y ~ g\"` (one variable on each side)."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "group",
+              "acceptedScales": [
+                "nominal",
+                "ordinal",
+                "binary"
+              ],
+              "evidence": "`\"y ~ g\"` (one variable on each side)."
+            }
+          ]
         }
       ]
     },
@@ -140,6 +169,41 @@
               "evidence": "Coarsen a numeric response into nbins + 1 classes of about equal size before the fit (as R's): the breaks are the\nresponse's quantiles (R's default type 7, of every row without a missing value, also t…"
             }
           }
+        }
+      ]
+    },
+    {
+      "function": "friedmanTest",
+      "file": "functions/hypothesis-tests/friedman-test.json",
+      "overloads": [
+        {
+          "overload": "sig-02",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "`\"y ~ w | b\"` (one variable on each side of `|`)."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "group",
+              "acceptedScales": [
+                "nominal",
+                "ordinal",
+                "binary"
+              ],
+              "evidence": "`\"y ~ w | b\"` (one variable on each side of `|`)."
+            }
+          ]
         }
       ]
     },
@@ -297,6 +361,35 @@
               "evidence": "Group labels, parallel to `x`.\n\nThere is also a formula form, `kruskalTest(\"y ~ g\", data)` (next overload)."
             }
           }
+        },
+        {
+          "overload": "sig-02",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "`\"y ~ g\"` (one variable on each side)."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "group",
+              "acceptedScales": [
+                "nominal",
+                "ordinal",
+                "binary"
+              ],
+              "evidence": "`\"y ~ g\"` (one variable on each side)."
+            }
+          ]
         }
       ]
     },
@@ -314,6 +407,40 @@
               ],
               "evidence": "Request exact p-value; omission selects exactness according to sample sizes and ties."
             }
+          },
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Formula of the form y ~ g, where g has exactly two levels."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "group",
+              "acceptedScales": [
+                "nominal",
+                "ordinal",
+                "binary"
+              ],
+              "evidence": "Formula of the form y ~ g, where g has exactly two levels."
+            }
+          ],
+          "keys": {
+            "options.levels": [
+              {
+                "appliesTo": "the grouping column of y ~ g",
+                "role": "group"
+              }
+            ]
           }
         }
       ]
@@ -496,6 +623,50 @@
               ],
               "evidence": "Numeric sample; `NaN` values are omitted. At least 5 observations are required."
             }
+          }
+        }
+      ]
+    },
+    {
+      "function": "lm",
+      "file": "functions/hypothesis-tests/lm.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "A formula such as `\"y ~ A * B + x\"`."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "predictor",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "A formula such as `\"y ~ A * B + x\"`."
+            }
+          ],
+          "keys": {
+            "options.levels": [
+              {
+                "appliesTo": "a factor on the right-hand side",
+                "role": "predictor"
+              }
+            ]
           }
         }
       ]
