@@ -162,25 +162,48 @@
         {
           "index": 3,
           "when": "n is infinite",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "pAdjust condition 3 (n is infinite): the needed value is not available through a stable, named input path in this overload."
+          "preflight": {
+            "overloads": [
+              "vectorized"
+            ],
+            "expression": "not isFinite(options.n)",
+            "requires": [
+              "options.n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 4,
           "when": "method is Hommel and n is not an integer",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "pAdjust condition 4 (method is Hommel and n is not an integer): the needed value is not available through a stable, named input path in this overload."
+          "preflight": {
+            "overloads": [
+              "vectorized"
+            ],
+            "expression": "options.method == \"Hommel\" and not isInteger(options.n)",
+            "requires": [
+              "options.method",
+              "options.n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 5,
           "when": "method is Hommel and n exceeds 65536",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "pAdjust condition 5 (method is Hommel and n exceeds 65536): the needed value is not available through a stable, named input path in this overload."
+          "preflight": {
+            "overloads": [
+              "vectorized"
+            ],
+            "expression": "options.method == \"Hommel\" and options.n > 65536",
+            "requires": [
+              "options.method",
+              "options.n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
