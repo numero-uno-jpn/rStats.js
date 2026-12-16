@@ -966,3 +966,7 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   R の index.dropped と同じ行) を 0 始まりで。型・仕様 (data-drop-reason)・表示の 8 言語 (usageUnmatched、TSV にも)・日本語の API・
   CHANGELOG・試験 (test/match.test.ts: 再現 3 例と R の全ケースで不変式と index.dropped との一致)。
 - ユーザーの決定: ChatGPT に深い 2 回目のレビューを頼む (危ない所を 2〜3 ファイルずつ逐語的に)。
+- ChatGPT への依頼を 2 つ用意 (ユーザーが渡す): 深い 2 回目のレビュー (chatgpt/levels-146-review2 03e0ff4e、4 回: 仕組みの中心は
+  ファイル全体、生存時間・当てはめ・検定の補助は差分と関数の全体) と、(c)・(d) の仕様の側 (chatgpt/levels-146-spec 62b46fca、
+  区切り A 仕組み → B 役割と尺度 → C 判定式。入力は experiments/levels146/11-cd/ に 44 ファイルと base-calls.json (814 関数・1225 の呼び出し))。
+  ChatGPT は契約を直接書かず overlays に書き、私が写すスクリプトと検査を流して check-<番号>.md をブランチに置く往復。
