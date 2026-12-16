@@ -739,6 +739,7 @@ const messages: Record<string, string> = {
   rmaFixed: "固定效应模型(k = {k})",
   rmaRandom: "随机效应模型(k = {k}；tau² 估计方法: {method})",
   heterogeneityTest: "异质性检验: Q(自由度 {df}) = {value}，p = {p}",
+  metaHeterogeneityTest: "异质性检验: Q(自由度 {df}) = {value}，p = {p}",
   moderatorsTest: "调节变量检验: QM(自由度 {df}) = {value}，p = {p}",
   modelResults: "模型结果:",
   arimaFit: "sigma² = {sigma2}，对数似然 = {loglik}，AIC = {aic}",
