@@ -418,7 +418,7 @@ export function metainf(m: MetaResult, options: Omit<MetaCommonOptions, "studlab
   checkOptions(options, METAINF_KEYS, "metainf"); // generated: option-keys.mjs
   // one step per study; omitting a study without weight gives the full fit (meta: experiments/check134-meta-log.md, 1, 3)
   const all = m.TE.map((_, i) => i);
-  return reported("metainf", { ...sequenceOf(m, all.map((i) => all.filter((j) => j !== i)), options.pooled ?? "common", options), studlab: m.studlab ?? all.map((i) => String(i + 1)), action: "omit", sm: m.sm }, m);
+  return reported("metainf", { ...sequenceOf(m, all.map((i) => all.filter((j) => j !== i)), options.pooled ?? "common", options), studlab: m.studlab ?? all.map((i) => String(i + 1)), action: "omit", ...(m.sm !== undefined ? { sm: m.sm } : {}) }, m);
 }
 
 /**
@@ -438,7 +438,7 @@ export function metacum(m: MetaResult, options: Omit<MetaCommonOptions, "studlab
   // one step per study; adding a study without weight repeats the step before (NaN when there is none yet: meta,
   // experiments/check134-meta-log.md, 1, 3)
   const all = m.TE.map((_, i) => i);
-  return reported("metacum", { ...sequenceOf(m, all.map((j) => all.filter((i) => i <= j)), options.pooled ?? "common", options), studlab: m.studlab ?? all.map((i) => String(i + 1)), action: "add", sm: m.sm }, m);
+  return reported("metacum", { ...sequenceOf(m, all.map((j) => all.filter((i) => i <= j)), options.pooled ?? "common", options), studlab: m.studlab ?? all.map((i) => String(i + 1)), action: "add", ...(m.sm !== undefined ? { sm: m.sm } : {}) }, m);
 }
 
 /**
@@ -559,7 +559,7 @@ export function trimfill(m: MetaResult, options: Omit<MetaCommonOptions, "studla
   // 1.44.3 (K3): the interval method and levelMa of m too, as meta's trimfill (it was classic at 0.95)
   const meta = metaCore(TE, seTE, { methodTau: options.methodTau ?? m.methodTau, methodRandomCi: m.methodRandomCi, levelMa: m.levelMa, ...options });
   const studlab = [...(m.studlab ? idx.map((i) => m.studlab![i]!) : idx.map((i) => String(i + 1))), ...Array.from({ length: k0 }, (_, i) => `Filled study ${i + 1}`)];
-  const metaWithLabels = { ...meta, studlab, sm: m.sm };
+  const metaWithLabels = { ...meta, studlab, ...(m.sm !== undefined ? { sm: m.sm } : {}) };
   return reported("trimfill", { k0, side, TE, seTE, studlab, filled: TE.map((_, i) => i >= k), meta: metaWithLabels, warnings: [...(m.warnings ?? []), ...droppedNote(m)] }, m);
 }
 
