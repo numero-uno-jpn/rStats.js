@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cuminc } from "../src/entries/competingRisks.js";
+import { cuminc } from "../src/entries/tests.js";
 import { format, localeJa, toBlocks } from "../src/entries/format.js";
 import { metaSubgroup } from "../src/meta/metaextra.js";
 import { metagen } from "../src/meta/metagen.js";
