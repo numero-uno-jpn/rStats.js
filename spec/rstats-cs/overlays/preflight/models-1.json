@@ -129,9 +129,16 @@
         {
           "index": 5,
           "when": "a case weight is negative",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -431,9 +438,16 @@
         {
           "index": 5,
           "when": "a case weight is negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -662,9 +676,16 @@
         {
           "index": 4,
           "when": "a weight is negative",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -823,16 +844,16 @@
           "index": 0,
           "when": "An options object contains an unrecognized top-level or nested family/link key",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
           }
         },
         {
           "index": 1,
           "when": "naAction is not omit, exclude, or fail",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
           }
         },
         {
@@ -862,41 +883,81 @@
         {
           "index": 5,
           "when": "Prior weights contain negative values",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          "preflight": {
+            "overloads": [
+              "formula",
+              "matrix"
+            ],
+            "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 6,
           "when": "epsilon is non-positive or non-finite",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          "preflight": {
+            "overloads": [
+              "formula",
+              "matrix"
+            ],
+            "expression": "not (isFinite(options.epsilon) and options.epsilon > 0)",
+            "requires": [
+              "options.epsilon"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 7,
           "when": "maxit is non-positive or non-finite",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          "preflight": {
+            "overloads": [
+              "formula",
+              "matrix"
+            ],
+            "expression": "not (isFinite(options.maxit) and options.maxit > 0)",
+            "requires": [
+              "options.maxit"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 8,
           "when": "Prior weights contain a non-finite value",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          "preflight": {
+            "overloads": [
+              "formula",
+              "matrix"
+            ],
+            "expression": "not allFinite(options.weights)",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 9,
           "when": "An offset contains a non-finite value",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          "preflight": {
+            "overloads": [
+              "formula",
+              "matrix"
+            ],
+            "expression": "not allFinite(options.offset)",
+            "requires": [
+              "options.offset"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1490,9 +1551,16 @@
         {
           "index": 3,
           "when": "a weight is negative",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1980,17 +2048,31 @@
         {
           "index": 0,
           "when": "the tuning constant c is zero or negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.c <= 0",
+            "requires": [
+              "options.c"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "the tuning constant c is infinite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.c)",
+            "requires": [
+              "options.c"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -2032,9 +2114,16 @@
         {
           "index": 1,
           "when": "the tuning constant k is negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.k < 0",
+            "requires": [
+              "options.k"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2048,9 +2137,16 @@
         {
           "index": 3,
           "when": "the tuning constant k is infinite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.k)",
+            "requires": [
+              "options.k"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
