@@ -24,6 +24,16 @@ assert.equal(evaluatePreflightExpression("anyDuplicated(x)", { x: [1, 2, 3] }), 
 assert.equal(evaluatePreflightExpression("anyDuplicated(x)", { x: [NaN, NaN] }), true);
 assert.equal(evaluatePreflightExpression("anyDuplicated(x)", { x: [0, -0] }), false);
 assert.equal(evaluatePreflightExpression("anyDuplicated(x)", { x: [0, 0] }), true);
+assert.equal(evaluatePreflightExpression("countFinite(x)", { x: [1, NaN, Infinity, null, 2] }), 2);
+assert.equal(evaluatePreflightExpression("countFinite(x)", { x: [[1, 2], [NaN, 3]] }), 3);
+assert.equal(evaluatePreflightExpression("countFinite(x)", { x: [1, "2"] }), undefined);
+assert.equal(evaluatePreflightExpression("anyGreater(x, n)", { x: [1, 4, 2], n: [2, 3, 2] }), true);
+assert.equal(evaluatePreflightExpression("anyGreater(x, n)", { x: [1, 2], n: [2, 3] }), false);
+assert.equal(evaluatePreflightExpression("anyGreater(x, n)", { x: [1, NaN], n: [2, 3] }), undefined);
+assert.equal(evaluatePreflightExpression("isGiven(options.x)", { options: {} }), false);
+assert.equal(evaluatePreflightExpression("isGiven(options.x)", { options: { x: null } }), true);
+assert.equal(evaluatePreflightExpression("isGiven(options.x)", { options: { x: undefined } }), false);
+assert.throws(() => parsePreflightExpression("isGiven(options.x.y)"), /expects/);
 assert.equal(evaluatePreflightExpression("options.x != null", { options: { x: null } }), false);
 assert.equal(evaluatePreflightExpression("options.x == null", { options: {} }), true);
 assert.equal(evaluatePreflightExpression("options.x != null", { options: {} }), false);
