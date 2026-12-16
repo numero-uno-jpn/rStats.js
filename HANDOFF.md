@@ -5,38 +5,44 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態 (2026-12-16、セッション 85: 1.46.0 段階 (a) の rStats.js 側と仕様まで完成、未公開)
+## 今の状態 (2026-12-16、セッション 86: 1.46.0 段階 (a)・(b) 完成、(c)・(d) の仕様の側を ChatGPT が作業中、未公開)
 
 作業ブランチ **dev/levels-1.46** (手元だけ、worktree `.claude/worktrees/levels146`、node_modules は本体への symlink、土台 origin/main
-13732bbd)。記録 **experiments/levels146-log.md** (時系列、決定もここ)、設計 briefs/levels/design-a-levels.ja.md・design-b-datausage.ja.md・
-datausage-audit.md。本体の node_modules は npm ci 済み (ajv・@typescript/typescript6 が抜けていた)。
-- 段階 (a) levels: 2 値 27・多値 37 関数に `levels`、既存の約 16 関数の型を数・論理値に (エージェント)。R との照合
-  experiments/levels146/01〜05、差異 D1488〜D1492、手引き 16 章。Choices C1〜C7・B1・B2・A1・E1・S1・S2・L1〜L5 はユーザーが
-  1 件ずつ決定 (L3 = roc・rocTest の型は ③ と一緒、L7 = factor-level-map は削除)。
-- 網羅の配列 (fuzz1351) は不要 (ユーザーの判断): 代わりに R なしの新旧一致の試験 test/levels146Same.test.ts (levels を持つ 87 関数を
-  src から数え、抜けがあれば落ちる)。todo.json の levels 60 件は exempt.json へ。
-- 私が直した誤り: frdAllPairsConoverTest が levels を黙って無視、**EM1** (公開済みの誤り、1.23.0 から): levels で因子にした数の列の
-  emmeans が止まる (bugs.json)、glmNb の行列の形の levels のエラーが glm の名前、tapply・aggregate の @param options。
-- 仕様: spec:validate 通過 (前は 176 件)、共通の型 level-list・level-list-map (80 関数・116 欄)、llm-fill は haiku-5.5 で $0.05。
-- 試験: 全体 Node 24 通過 (b9d38322 の時点、13225 件)、その後は関係するファイルだけ。Node 22・Linux はエージェントの時点。
+13732bbd)。記録 **experiments/levels146-log.md** (時系列、決定もここ。段階 (b) は「# 1.46.0 段階 (b)」の節から)。設計
+briefs/levels/design-a-levels・design-b-datausage・design-c-roles・design-d-preflight (.ja.md)。
 
-- 独立レビュー (Sonnet、experiments/levels146-review.md) の確認 5 件を直した (L1〜L5、記録は levels146-log.md の末尾)。L3 は
-  ユーザーの決定で「式の levels の鍵がデータの列にないとき警告」(エラーにすると 1 つの辞書の使い回しが壊れた)。全体 Node 24 通過 (8971c897)。
+- **段階 (a) levels**: 完成 (セッション 85、独立レビュー L1〜L5 まで)。差異 D1488〜D1492、手引き 16 章、EM1。
+- **段階 (b) dataUsage**: 完成。エージェント 3 体 (src・表示と仕様と文書と契約の監査・範囲外の修正)、対象 299 関数、表示 8 言語、
+  仕様 297 契約、手引き 14 章 7 節。範囲外の修正: metamean の NaN の平均をエラー (D1425 を保つ)、pageTest の式に naAction、coxph の
+  式に id (配列の形の start なしの robust 分散の公開済みの誤り DU2 も)、qccGroups の NaN の id (D1494)。Choices U1〜U31 はすべて
+  ユーザーが決定 (U3・U12 だけ推奨と違い単位 cell・group を足した)。ChatGPT の独立レビュー 2 回 (浅い 1 回 + 深い 4 回分):
+  B1 (match の unmatched を新しい理由に) と C3-1 (emm_list の型から dataUsage を外す) を直し、C2-1 は約束どおりで記録だけ。
+  全体 Node 24 通過は 3 体目の時点 (9eea1a11b、13298 件)。その後の修正 (B1・C3-1) は関係するファイルだけ → 全体を流し直し中。
+- **(c) 役割と尺度・(d) preflight**: 設計書の下書きは ChatGPT。決定 R1〜R9・P1〜P9 は推奨、**P10 は「1.46.0 で全 2597 件の
+  エラーの条件に判定式か判定できない理由」**。仕様の側の実装を ChatGPT が一時ブランチ **chatgpt/levels-146-spec** で作業中:
+  区切り A (仕組み: schema・apply-overlays・評価器 lib/preflight-expr.mjs・verify-preflight) 完了、B (役割と尺度: 728 欄・
+  columnRoles 96・mapKey role 38) 完了、C (判定式) は 1104/2597 件 (式 247、確認済み 217)。検査は私が一時 worktree
+  `$CLAUDE_JOB_DIR/tmp/spec-wt` で `$CLAUDE_JOB_DIR/tmp/run-checks.sh <outdir>` を流し、`experiments/levels146/11-cd/check-<番号>.md` を
+  そのブランチに push する往復 (check-5 まで)。契約の JSON は ChatGPT が直接書かず overlays に書き、取り込むときに私が
+  apply-overlays.mjs を流してコミットする。
 
-**段階 (b) dataUsage (セッション 86)**: src と試験は 1 体目のエージェントが完成 (82853181e、記録は levels146-log.md の
-「# 1.46.0 段階 (b)」)。対象 299 関数 (検定 109・当てはめ 55・派生 135、experiments/levels146/06-datausage の targets.json)、
-全体 Node 24 通過 (13310 件)、既存の試験の書き換え 20 ファイル。持ち越しの「naAction "fail" と並びにない値」は R と同じくエラーに。
-Choices U1〜U19 はユーザーの確認待ち。
+**ChatGPT との作業の決まり** (ユーザーの決定、記憶 feedback-chatgpt-report-into-branch): 一時ブランチ chatgpt/** (Actions は動かない)
+を作業ツリーに触れず一時的なインデックスで作って push (`$CLAUDE_JOB_DIR/tmp/chatgpt/mkbranch.sh`)、指示書 briefs/levels/chatgpt-*.ja.md、
+依頼文は experiments/levels146-chatgpt-request-*.ja.md に残す。報告もブランチのファイルに書かせ、チャットには SHA だけ。
+一時ブランチ: chatgpt/levels-146-design (済み)・-review (済み)・-review2 (済み)・-spec (作業中)。消すのはユーザーに聞いてから。
 
 **次にやること:**
-1. Choices U1〜U19 の決定 → 段階 (b) の 2 体目 (format の 1 行 8 言語・仕様 data-usage・日本語の API・手引き・CHANGELOG・
-   契約の監査に dataUsage の検査) → **(b2) format の改善** (rStats Studio の依頼 6 件 + {rows, cols, values} の表の 6 関数、
-   ユーザーの決定 2026-12-16。原文・読んだ結果 ~/.claude/plans/levels-146/studio-format-request.ja.md) → (c) 役割と尺度 →
-   ③ rstats-ui の部品 (level-pair-picker・level-order-picker・入力エラー、仕様の Choice L3 = roc・rocTest の型も) → (d) preflight →
-   公開 (rstats-ui 0.2.0 と一緒)。段階ごとに独立レビュー。
-2. (b2) の決定: 比の指標の表示は meta の既定どおり既定で指数変換、format の選択肢で止める (私が決定、Studio に返事は求めない)。
-   glmSummary は項の名前の欄を足し共分散は既定で出さない、meta の関数に studlab を足し metainf・metacum・trimfill まで引き継ぐ。
-3. 規模の大きな項目は実行の前に必要性をユーザーに確かめる (2026-12-16 の指摘)。
+1. ChatGPT が区切り C を終える → 検査 (check-6 以降) → chatgpt/levels-146-spec を dev/levels-1.46 に取り込む (apply-overlays を
+   流して契約をコミット)。Choices Q1〜Q3 (Q3 = 評価器の述語の追加) はユーザーの確認待ちになる。
+2. **(b2) format の改善** を ChatGPT に (指示書はこれから。R の print の手本は `$CLAUDE_JOB_DIR/tmp/chatgpt/b2/print-reference.{R,txt}`、
+   repo へは experiments/levels146/10-format-b2/ として入れる): rStats Studio の依頼 6 件 + {rows, cols, values} の表の 6 関数。決定:
+   比の指標は meta の既定どおり既定で指数変換し format の選択肢で止める、glmSummary は項の名前の欄を足し共分散は既定で出さない、
+   meta の関数に studlab を足し metainf・metacum・trimfill まで引き継ぐ。Studio への返事の文案 ~/.claude/plans/levels-146/
+   reply-to-studio-format.ja.md (ユーザーが渡す)。
+3. rstats-ui の側 (preflight・列の尺度の推定 R9・役割と尺度での絞り込み・③ level-pair-picker / level-order-picker・入力エラー、
+   仕様の Choice L3 = roc・rocTest の型も) を ChatGPT に。
+4. 公開 (rstats-ui 0.2.0 と一緒): Node 22・Linux の試験、公開の手順 (下)。
+5. 規模の大きな項目は実行の前に必要性をユーザーに確かめる。範囲外の小さな所見 (levels146-log.md の 3 体目の節の 5 件) は未決。
 
 ## 前の状態 (2026-12-16、セッション 84 の終わり: 1.45.1 公開済み、rstats-ui 0.1.1 公開済み)
 
