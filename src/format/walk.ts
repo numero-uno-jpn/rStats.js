@@ -6,7 +6,7 @@ import { withoutStateFields } from "../internal/fitState.js";
 import { isMarkedData, markData } from "../internal/dataMark.js";
 import type { Block } from "./ir.js";
 import { FAMILIES, htestExplanations } from "./families.js";
-import { generic, LIST_KEYS, matrixBlock, objectTable, rowsBlock } from "./generic.js";
+import { dataUsageOf, generic, LIST_KEYS, matrixBlock, objectTable, rowsBlock, usageLine } from "./generic.js";
 import { type Ctx, type Obj, type WalkOptions, isMatrix, isNumArray, isObj, isScalar, makeCtx, scalarText } from "./shape.js";
 
 export type { WalkOptions } from "./shape.js";
@@ -34,7 +34,15 @@ export function walk(x0: unknown, o: WalkOptions): Block[] {
 /** The result without its fields of state; the user's data as it is (a column may have a state field's name) */
 const stateless = (x: Obj): Obj => (isMarkedData(x) ? x : withoutStateFields(x));
 
-function walkObject(x: Obj, o: WalkOptions, ctx: Ctx): Block[] {
+function walkObject(x0: Obj, o: WalkOptions, ctx: Ctx, showUsage = true): Block[] {
+  // The counts of the observations used and left out (dataUsage, 1.46.0): one line at the end of the result's text
+  // (before its lists of warnings and the hints for the programmer). The result is laid out as it was without them
+  // (a result made of columns stays a table, a list of results a list)
+  const usage = dataUsageOf(x0);
+  const x = usage === undefined ? x0 : Object.fromEntries(Object.entries(x0).filter(([k]) => k !== "dataUsage"));
+  const line = showUsage && usage !== undefined ? usageLine(usage) : undefined;
+  const ended = (blocks: Block[]): Block[] => (line === undefined ? blocks : withLineAtEnd(blocks, line));
+  const shown = usage !== undefined;
   // a table on its own (a data frame, an analysis-of-variance table, a named matrix)
   const t = objectTable(x, ctx);
   if (t !== undefined) {
@@ -45,7 +53,7 @@ function walkObject(x: Obj, o: WalkOptions, ctx: Ctx): Block[] {
       const items = Array.isArray(v) ? v.filter((w): w is string => typeof w === "string" && w !== "") : typeof v === "string" && v !== "" ? [v] : [];
       if (items.length > 0 && !inTable(t, k)) lists.push({ type: "list", title: { label: k }, items });
     }
-    return [...limitRows(t, o.full), ...lists];
+    return ended([...limitRows(t, o.full), ...lists]);
   }
   for (const f of FAMILIES) {
     let fits = false;
@@ -57,7 +65,8 @@ function walkObject(x: Obj, o: WalkOptions, ctx: Ctx): Block[] {
     if (!fits) continue;
     try {
       const l = f.layout(x, ctx);
-      const blocks = [...l.head, ...generic(x, l.used, ctx, { brief: true, depth: 0, ...(l.only !== undefined && { only: l.only }) }), ...(l.tail ?? [])];
+      // (the counts' line before the explanations)
+      const blocks = ended([...l.head, ...generic(x, l.used, ctx, { brief: true, depth: 0, usageShown: shown, ...(l.only !== undefined && { only: l.only }) }), ...(l.tail ?? [])]);
       if (o.explain && f.name === "htest") blocks.push(htestExplanations(x));
       return moveNoteLast(blocks);
     } catch {
@@ -68,13 +77,26 @@ function walkObject(x: Obj, o: WalkOptions, ctx: Ctx): Block[] {
   // 1.44.2 such a list printed nothing in brief (its parts are objects, which brief leaves out)
   const parts = Object.keys(x).filter((k) => x[k] !== undefined && x[k] !== null);
   if (parts.length > 0 && parts.length <= 8 && parts.every((k) => isResult(x[k], ctx))) {
-    return parts.flatMap((k): Block[] => {
+    // (the parts' counts once at the end when they are the same, as the grids and contrasts of one fit; each part's
+    // line otherwise)
+    const counts = parts.map((k) => dataUsageOf(x[k] as Obj)).filter((u) => u !== undefined);
+    const once = line === undefined && counts.length > 0 && counts.every((u) => JSON.stringify(u) === JSON.stringify(counts[0]));
+    const blocks = parts.flatMap((k): Block[] => {
       const v = x[k] as Obj;
       ctx.seen.add(v);
-      return [{ type: "fields", title: isMarkedData(x) ? k : { label: k }, rows: [] }, ...walkObject(stateless(v), o, ctx)];
+      return [{ type: "fields", title: isMarkedData(x) ? k : { label: k }, rows: [] }, ...walkObject(stateless(v), o, ctx, !once && line === undefined)];
     });
+    return once ? withLineAtEnd(blocks, usageLine(counts[0]!)) : ended(blocks);
   }
-  return generic(x, new Set(), ctx, { brief: false, depth: 0 });
+  return ended(generic(x, new Set(), ctx, { brief: false, depth: 0, usageShown: shown }));
+}
+
+/** The blocks with `line` put after the result's text: before the lists (warnings, messages) and the hints at the end */
+function withLineAtEnd(blocks: Block[], line: Block): Block[] {
+  let i = blocks.length;
+  const after = (b: Block): boolean => b.type === "list" || (b.type === "note" && b.developer === true);
+  while (i > 0 && after(blocks[i - 1]!)) i--;
+  return [...blocks.slice(0, i), line, ...blocks.slice(i)];
 }
 
 /** Whether v is a result that a layout of its own shows (a family's: a list of plain tables stays as before) */

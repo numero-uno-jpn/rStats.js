@@ -46,7 +46,9 @@ describe("analysis guide 14: missing values and naAction", () => {
     close(fo.coefficients, r.coef);
     expect(fo.naAction!.omitted.map((i) => i + 1)).toEqual(r.omitted);
     expect(fo.residuals).toHaveLength(r.lenResidOmit);
-    expect(format(fo)).toContain(`(${r.omitted.length} observations deleted due to missingness)`);
+    // (1.46.0: the line of dataUsage, in place of R's naprint line "(42 observations deleted due to missingness)")
+    expect(format(fo)).toContain(`n = ${aq.Ozone!.length - r.omitted.length} (${r.omitted.length} rows left out for missing values: `);
+    expect(format(fo)).not.toContain("observations deleted");
     const fe = lm(F, aq as DataFrame, { naAction: "exclude" });
     close(fe.coefficients, r.coefExclude);
     const res = naResid(fe, fe.residuals) as number[];

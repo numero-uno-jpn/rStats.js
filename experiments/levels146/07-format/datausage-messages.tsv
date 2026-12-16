@@ -1,0 +1,37 @@
+# 1.46.0 (b): the messages of format()'s line of dataUsage (key, en, ja, zh-Hans, ko, es, de, fr, pt-BR); translated by
+# the agent of stage (b) (no external API). Merged by scripts/format-labels-merge.mjs <tsv> <column> <file> messages
+usageLine	{n} ({detail})	{n} ({detail})	{n} ({detail})	{n} ({detail})	{n} ({detail})	{n} ({detail})	{n} ({detail})	{n} ({detail})
+usageN	n = {n}	n = {n}	n = {n}	n = {n}	n = {n}	n = {n}	n = {n}	n = {n}
+usageNUnit	n = {units}	n = {units}	n = {units}	n = {units}	n = {units}	n = {units}	n = {units}	n = {units}
+usageNone	none left out	除外なし	无排除	제외 없음	sin exclusiones	keine Ausschlüsse	aucune exclusion	nenhuma exclusão
+usageDetail	{drop}: {vars}	{drop}: {vars}	{drop}: {vars}	{drop}: {vars}	{drop}: {vars}	{drop}: {vars}	{drop} : {vars}	{drop}: {vars}
+usageVar	{units} in {vars}	{vars} {units}	{vars} {units}	{vars} {units}	{units} en {vars}	{units} in {vars}	{units} dans {vars}	{units} em {vars}
+usageItemSep	, 	、	、	, 	, 	, 	, 	, 
+usageVarSep	 and 	・	 和 	 및 	 y 	 und 	 et 	 e 
+usageReasonSep	; 	; 	；	; 	; 	; 	 ; 	; 
+usageUnitRow	{n} rows	{n} 行	{n} 行	행 {n}개	{n} filas	{n} Zeilen	{n} lignes	{n} linhas
+usageUnitRow1	{n} row	{n} 行	{n} 行	행 {n}개	{n} fila	{n} Zeile	{n} ligne	{n} linha
+usageUnitPair	{n} pairs	{n} 対	{n} 对	쌍 {n}개	{n} pares	{n} Paare	{n} paires	{n} pares
+usageUnitPair1	{n} pair	{n} 対	{n} 对	쌍 {n}개	{n} par	{n} Paar	{n} paire	{n} par
+usageUnitBlock	{n} blocks	{n} ブロック	{n} 个区组	블록 {n}개	{n} bloques	{n} Blöcke	{n} blocs	{n} blocos
+usageUnitBlock1	{n} block	{n} ブロック	{n} 个区组	블록 {n}개	{n} bloque	{n} Block	{n} bloc	{n} bloco
+usageUnitStudy	{n} studies	{n} 研究	{n} 项研究	연구 {n}건	{n} estudios	{n} Studien	{n} études	{n} estudos
+usageUnitStudy1	{n} study	{n} 研究	{n} 项研究	연구 {n}건	{n} estudio	{n} Studie	{n} étude	{n} estudo
+usageUnitSubject	{n} subjects	対象者 {n} 人	{n} 个对象	대상자 {n}명	{n} sujetos	{n} Probanden	{n} sujets	{n} sujeitos
+usageUnitSubject1	{n} subject	対象者 {n} 人	{n} 个对象	대상자 {n}명	{n} sujeto	{n} Proband	{n} sujet	{n} sujeito
+usageUnitSeries	{n} series	{n} 系列	{n} 个序列	계열 {n}개	{n} series	{n} Reihen	{n} séries	{n} séries
+usageUnitSeries1	{n} series	{n} 系列	{n} 个序列	계열 {n}개	{n} serie	{n} Reihe	{n} série	{n} série
+usageUnitCell	{n} cells	{n} セル	{n} 个单元格	셀 {n}개	{n} celdas	{n} Zellen	{n} cellules	{n} células
+usageUnitCell1	{n} cell	{n} セル	{n} 个单元格	셀 {n}개	{n} celda	{n} Zelle	{n} cellule	{n} célula
+usageUnitGroup	{n} groups	{n} 群	{n} 组	그룹 {n}개	{n} grupos	{n} Gruppen	{n} groupes	{n} grupos
+usageUnitGroup1	{n} group	{n} 群	{n} 组	그룹 {n}개	{n} grupo	{n} Gruppe	{n} groupe	{n} grupo
+usageMissing	{units} left out for missing values	欠測で {units}を除外	因缺失值排除 {units}	결측값으로 {units} 제외	exclusión de {units} por valores faltantes	{units} wegen fehlender Werte ausgeschlossen	exclusion de {units} pour valeurs manquantes	exclusão de {units} por valores ausentes
+usageMissingWeight	{units} left out for missing weights	重みの欠測で {units}を除外	因权重缺失排除 {units}	가중치 결측으로 {units} 제외	exclusión de {units} por pesos faltantes	{units} wegen fehlender Gewichte ausgeschlossen	exclusion de {units} pour poids manquants	exclusão de {units} por pesos ausentes
+usageZeroWeight	{units} of weight 0 left out	重み 0 の {units}を除外	排除权重为 0 的 {units}	가중치가 0인 {units} 제외	exclusión de {units} con peso 0	{units} mit Gewicht 0 ausgeschlossen	exclusion de {units} de poids 0	exclusão de {units} com peso 0
+usageNonFinite	{units} left out for infinite values	無限大の値で {units}を除外	因无穷值排除 {units}	무한대 값으로 {units} 제외	exclusión de {units} por valores infinitos	{units} wegen unendlicher Werte ausgeschlossen	exclusion de {units} pour valeurs infinies	exclusão de {units} por valores infinitos
+usageMissingLabel	{units} left out for missing group labels	群名の欠測で {units}を除外	因组标签缺失排除 {units}	그룹 레이블 결측으로 {units} 제외	exclusión de {units} por etiquetas de grupo faltantes	{units} wegen fehlender Gruppenbezeichnungen ausgeschlossen	exclusion de {units} pour étiquettes de groupe manquantes	exclusão de {units} por rótulos de grupo ausentes
+usageNotInLevels	{units} left out for values not among the levels	水準にない値で {units}を除外	因值不在水平中排除 {units}	수준에 없는 값으로 {units} 제외	exclusión de {units} por valores fuera de los niveles	{units} wegen Werten außerhalb der Stufen ausgeschlossen	exclusion de {units} pour valeurs hors des modalités	exclusão de {units} por valores fora dos níveis
+usageIncompletePair	{units} left out as incomplete	不完全な {units}を除外	排除不完整的 {units}	불완전한 {units} 제외	exclusión de {units} por datos incompletos	{units} als unvollständig ausgeschlossen	exclusion de {units} pour données incomplètes	exclusão de {units} por dados incompletos
+usageIncompleteBlock	{units} left out as incomplete	不完全な {units}を除外	排除不完整的 {units}	불완전한 {units} 제외	exclusión de {units} por datos incompletos	{units} als unvollständig ausgeschlossen	exclusion de {units} pour données incomplètes	exclusão de {units} por dados incompletos
+usageEmptyGroup	{units} left out with the whole of their group	群ごと {units}を除外	随所在组整体排除 {units}	그룹 전체와 함께 {units} 제외	exclusión de {units} junto con todo su grupo	{units} mit ihrer ganzen Gruppe ausgeschlossen	exclusion de {units} avec tout leur groupe	exclusão de {units} junto com todo o seu grupo
+usageInvalidValue	{units} left out for invalid values	無効な値で {units}を除外	因无效值排除 {units}	유효하지 않은 값으로 {units} 제외	exclusión de {units} por valores no válidos	{units} wegen ungültiger Werte ausgeschlossen	exclusion de {units} pour valeurs non valides	exclusão de {units} por valores inválidos

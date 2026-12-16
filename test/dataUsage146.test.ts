@@ -248,7 +248,7 @@ describe("dataUsage: counting without R", () => {
     expect(u.nUsed).toBe(3);
   });
 
-  it("format shows no generic field for it (the output is unchanged)", () => {
+  it("format shows no generic field for it (its own line: test/formatDataUsage146.test.ts)", () => {
     const text = format(tTest([1, 2, NaN, 4, 5]));
     expect(text).not.toContain("dataUsage");
     expect(text).not.toContain("nInput");

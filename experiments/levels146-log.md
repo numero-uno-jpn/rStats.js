@@ -621,3 +621,38 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   「与えた数の個数」で、行と呼ぶと表示が紛らわしい。
 - 試験: test/dataUsage146.test.ts に単位の試験 1 件 (cell 4 関数・row の対照・group 7 関数)、lmer の parts は group に。
   関係する 25 ファイル (200 件) と typecheck が通る。
+
+### 区切り 2: 表示 (format・toBlocks の 1 行、8 言語)
+- `src/format/generic.ts` に `usageLine(u)` (行の Block) と `dataUsageOf(x)` (形を確かめて読む。利用者のデータの印がある物は
+  対象外)。`src/format/walk.ts` の `walkObject` が、結果の dataUsage を外してから形を判定し (表の結果は表のまま、結果のリストは
+  リストのまま)、最後に 1 行を足す。置き場所は結果の本文の後、警告などのリストと開発者向けの注の前 (`withLineAtEnd`)。
+  explain の説明 (fields) はこの行の後。generic は `usageShown` のとき naDeleted の行を出さない (決定 (b)-3: 重なるときは新しい
+  行だけ)。toBlocks では `{ type: "line", text: { msg: "usageLine", ... } }` の 1 ブロック。
+- 例: 「n = 48 (欠測で 2 行を除外: x 1 行、group 1 行)」「n = 48 (2 rows left out for missing values: 1 row in x, 1 row in
+  group)」「n = 50 (除外なし)」「n = 4 セル (除外なし)」「n = 3 対 (不完全な 2 対を除外: x 1 対、y 1 対)」
+  「n = 5 (欠測で 2 行を除外: y 1 行、x 1 行; 重みの欠測で 1 行を除外; 重み 0 の 2 行を除外)」。
+- 辞書: 35 の message (行の型 usageLine・usageN・usageNUnit・usageNone・usageDetail・usageVar、区切り 3、単位 8 × 単複 2、
+  理由 10) を自分で訳して `experiments/levels146/07-format/datausage-messages.tsv` (列は en・ja・zh-Hans・ko・es・de・fr・pt-BR)
+  に書き、`scripts/format-labels-merge.mjs` で 8 つの辞書に入れた。スクリプトは messages と注釈の文 (5 番目の引数) を受けるよう
+  小さく直した。ロマンス語は性数の一致を避けて名詞句 ("exclusion de 2 lignes pour valeurs manquantes")、incomplete は
+  "por datos incompletos" の形。英語との placeholder の一致は formatLocales の試験が見る ({units} と {vars} を全言語で使う)。
+- 試験: 新しい `test/formatDataUsage146.test.ts` (7 件: 設計書の例の日英、naDeleted と重ならない (8 言語)、単位と単数、理由の順と
+  重みの名前、toBlocks のブロックと警告の前、dataUsage のない結果 (power・データ) には出ない、8 言語の全キーと英語が残らない)。
+  format・formatLocales のスナップショットを更新 (差は「n = …」の行の追加と naDeleted の行の置き換えだけを機械で確かめた)。
+  手引き 12 章 (英日) の出力のブロックを format から作り直した (10 行の追加だけ)。手引き 14 章の試験と本文のコメントは
+  naDeleted の行 → 新しい行に。関係する 35 ファイル (1926 件) と typecheck が通る。
+- 1 回目の試験の外れ: toBlocks を 2 回呼んでブロックを includes で探した (別の物なので -1)。wilcoxTest は警告を出さなかった
+  ので、小さな表の chisqTest (近似の警告) に替えた。
+
+### Choices (区切り 2)
+- **U21 1 行の形**: 推奨 = 「n = 使った数」の後に括弧で理由ごとの除外。単位は行なら書かず (設計書の例のまま)、行以外は
+  「n = 4 セル」と書く。理由が 1 組の変数だけなら変数名だけ (「欠測で 1 群を除外: x」)、複数なら変数ごとの数。重みの理由
+  (missingWeight・zeroWeight) は変数名 "(weights)" を書かない。理由の順は固定 (欠測・群名・水準・無限大・無効・対・ブロック・
+  群ごと・重みの欠測・重み 0)。上の段だけを出し、parts (標本・群・当てはめ・対象者) は出さない。他の案 = 単位をいつも書く、
+  parts も出す。理由: 例の形に合わせ、1 行に収める。
+- **U22 置き場所**: 推奨 = 結果の本文の後、警告などのリストと explain の説明の前。結果のリスト (emmeans の {emmeans,
+  contrasts}) は、部分の数が同じなら最後に 1 回、違えば部分ごと。他の案 = naDeleted の今の位置 (fields の直後)。理由: 「末尾」
+  の行がリストの項目に見えないように。
+- **U23 形の判定**: 推奨 = dataUsage を外してから表・族・結果のリストを判定する。他の案 = 今のまま (dataUsage があると表だけの
+  結果 (confint など) が表と判定されず、generic の表示に変わっていた)。理由: 1.45 までの表示を保つ (「表示のほかの部分は
+  変えない」)。結果のリストの判定でも dataUsage を部分に数えない。

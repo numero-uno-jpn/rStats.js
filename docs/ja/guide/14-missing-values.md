@@ -81,7 +81,7 @@ kruskalTest(aq.Temp, month);  // 統計量 71.747、自由度 4、p 9.7051e-15 (
 fit.coefficients;              // [-64.342, 0.059821, -3.3336, 1.6521]
 fit.naAction;                  // { type: "omit", omitted: [4, 5, 9, 10, 24, ...] (42 行), nInput: 153 }
 fit.residuals.length;          // 111: 使った行ごとに 1 つ
-format(fit);                   // ... "(42 observations deleted due to missingness)"
+format(fit);                   // ... "n = 111 (42 rows left out for missing values: ...)"
 
 naResid(fe, fe.residuals);     // 153 個: [7.9545, 1.0013, -12.823, -0.47523, NaN, NaN, -9.2614, 25.950, ...]
 lmRstandard(fe);               // [0.38373, 0.047848, -0.60997, -0.023289, NaN, NaN, -0.45255, 1.2542, ...]
