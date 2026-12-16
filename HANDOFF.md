@@ -23,10 +23,19 @@ datausage-audit.md。本体の node_modules は npm ci 済み (ajv・@typescript
 - 独立レビュー (Sonnet、experiments/levels146-review.md) の確認 5 件を直した (L1〜L5、記録は levels146-log.md の末尾)。L3 は
   ユーザーの決定で「式の levels の鍵がデータの列にないとき警告」(エラーにすると 1 つの辞書の使い回しが壊れた)。全体 Node 24 通過 (8971c897)。
 
+**段階 (b) dataUsage (セッション 86)**: src と試験は 1 体目のエージェントが完成 (82853181e、記録は levels146-log.md の
+「# 1.46.0 段階 (b)」)。対象 299 関数 (検定 109・当てはめ 55・派生 135、experiments/levels146/06-datausage の targets.json)、
+全体 Node 24 通過 (13310 件)、既存の試験の書き換え 20 ファイル。持ち越しの「naAction "fail" と並びにない値」は R と同じくエラーに。
+Choices U1〜U19 はユーザーの確認待ち。
+
 **次にやること:**
-1. 段階 (b) dataUsage (設計 briefs/levels/design-b-datausage.ja.md、決定済み) → (c) 役割と尺度 → ③ rstats-ui の部品
-   (level-pair-picker・level-order-picker・入力エラー、仕様の Choice L3 = roc・rocTest の型も) → (d) preflight → 公開 (rstats-ui 0.2.0 と一緒)。
-2. 段階 (b) に回したもの: 式で naAction "fail" と並びにない値が重なるとき (R はエラー、今は欠測で落とす)。
+1. Choices U1〜U19 の決定 → 段階 (b) の 2 体目 (format の 1 行 8 言語・仕様 data-usage・日本語の API・手引き・CHANGELOG・
+   契約の監査に dataUsage の検査) → **(b2) format の改善** (rStats Studio の依頼 6 件 + {rows, cols, values} の表の 6 関数、
+   ユーザーの決定 2026-12-16。原文・読んだ結果 ~/.claude/plans/levels-146/studio-format-request.ja.md) → (c) 役割と尺度 →
+   ③ rstats-ui の部品 (level-pair-picker・level-order-picker・入力エラー、仕様の Choice L3 = roc・rocTest の型も) → (d) preflight →
+   公開 (rstats-ui 0.2.0 と一緒)。段階ごとに独立レビュー。
+2. (b2) の決定: 比の指標の表示は meta の既定どおり既定で指数変換、format の選択肢で止める (私が決定、Studio に返事は求めない)。
+   glmSummary は項の名前の欄を足し共分散は既定で出さない、meta の関数に studlab を足し metainf・metacum・trimfill まで引き継ぐ。
 3. 規模の大きな項目は実行の前に必要性をユーザーに確かめる (2026-12-16 の指摘)。
 
 ## 前の状態 (2026-12-16、セッション 84 の終わり: 1.45.1 公開済み、rstats-ui 0.1.1 公開済み)

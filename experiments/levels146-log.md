@@ -584,3 +584,11 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   使うので part の nInput を超えてよい。subject の parts は水準の番号)。naAction があるとき、zeroWeight 以外の rows の
   和集合 = naAction.omitted。
 - 既存の試験の補助 `test/helpers/ignoreDataUsage.ts` (import 1 行で、そのファイルの toEqual が dataUsage を無視する)。
+
+## 2026-12-16 (セッション 86、メイン) — rStats Studio の format() の依頼を (b2) に
+
+- Studio の依頼 6 件 (glmSummary の項名と共分散・forecast の表・cuminc の表と Gray 検定・metainf/metacum の研究名 (studlab)・
+  metaSubgroup の内部名・trimfill の補完後の推定値と backtransf) は、ユーザーの決定で 1.46.0 の段階 (b) の後に段階 (b2)
+  「format の改善」として入れる (選択肢・欄を足すので minor)。1.45.1 の残り ({rows, cols, values} の表を並べない 6 関数) も一緒に。
+- 原文と読んだ結果 (origin/main の src、format は動かしていない): ~/.claude/plans/levels-146/studio-format-request.ja.md。
+- backtransf はユーザーの指示で私が決定 (Studio に返事を求めない): meta の既定どおり、比の指標は既定で指数変換、選択肢で止める。
