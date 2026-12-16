@@ -157,7 +157,7 @@
           "when": "n is infinite",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "The condition input has no verified trigger call, so a failing invocation is unavailable to ground this expression."
+            "description": "pAdjust condition 3 (n is infinite): the needed value is not available through a stable, named input path in this overload."
           }
         },
         {
@@ -165,7 +165,7 @@
           "when": "method is Hommel and n is not an integer",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "The condition input has no verified trigger call, so a failing invocation is unavailable to ground this expression."
+            "description": "pAdjust condition 4 (method is Hommel and n is not an integer): the needed value is not available through a stable, named input path in this overload."
           }
         },
         {
@@ -173,7 +173,7 @@
           "when": "method is Hommel and n exceeds 65536",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "The condition input has no verified trigger call, so a failing invocation is unavailable to ground this expression."
+            "description": "pAdjust condition 5 (method is Hommel and n exceeds 65536): the needed value is not available through a stable, named input path in this overload."
           }
         }
       ]
