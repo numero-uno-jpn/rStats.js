@@ -49,31 +49,38 @@
           "when": "covmat is not square",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "covmat is not square: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The supplied covariance matrix must have the same number of columns in every row as it has rows. The DSL can inspect the outer array length but cannot inspect each nested row length or compare all rows."
           }
         },
         {
           "index": 5,
           "when": "covmat contains a non-finite value",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "covmat contains a non-finite value: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(options.covmat)",
+            "requires": [
+              "options.covmat"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 6,
           "when": "a diagonal element of covmat is not positive",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "a diagonal element of covmat is not positive: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "code": "requires-computation",
+            "description": "The condition depends on diagonal matrix entries of covmat being positive; the DSL has no indexed matrix access, diagonal extraction, or elementwise comparison for nested matrices."
           }
         },
         {
           "index": 7,
           "when": "covmat is not symmetric",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "covmat is not symmetric: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "code": "requires-computation",
+            "description": "Symmetry requires comparing each off-diagonal matrix entry with its transposed counterpart. The DSL has no matrix transpose, indexed cell access, or pairwise matrix comparison."
           }
         }
       ]
@@ -185,9 +192,18 @@
         {
           "index": 0,
           "when": "the observation, treatment and block vectors differ in length",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "the observation, treatment and block vectors differ in length: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-02"
+            ],
+            "expression": "not sameLength(x, groups) or not sameLength(x, blocks)",
+            "requires": [
+              "x",
+              "groups",
+              "blocks"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -210,17 +226,32 @@
         {
           "index": 2,
           "when": "a treatment or block label is NaN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "a treatment or block label is NaN: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-02"
+            ],
+            "expression": "anyMissing(groups) or anyMissing(blocks)",
+            "requires": [
+              "groups",
+              "blocks"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 3,
           "when": "fewer than two treatments are present in the long form",
-          "preflightUnsupported": {
-            "code": "requires-computation",
-            "description": "fewer than two treatments are present in the long form: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-02"
+            ],
+            "expression": "countDistinct(groups) < 2",
+            "requires": [
+              "groups"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -236,7 +267,7 @@
           "when": "the matrix contains a missing (NaN) value",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "the matrix contains a missing (NaN) value: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The condition is NaN-specific within a nested matrix. anyMissing only scans a flat vector, while allFinite recursively scans matrices but also rejects Infinity; neither can isolate NaN in this nested input."
           }
         },
         {
@@ -244,7 +275,7 @@
           "when": "the matrix contains an infinite value",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "the matrix contains an infinite value: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The condition is Infinity-specific within a nested matrix. allFinite recursively detects non-finite cells but also rejects NaN, and the DSL has no Infinity-only predicate."
           }
         },
         {
@@ -318,17 +349,24 @@
         {
           "index": 1,
           "when": "there is only one group",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "there is only one group: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "countDistinct(g) < 2",
+            "requires": [
+              "g"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 2,
           "when": "the alternative option is null",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "the alternative option is null: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "code": "choice-validation",
+            "description": "The alternative hypothesis is a finite named choice; null is not an accepted label and should be rejected by the form's ordinary choice validator."
           }
         },
         {
@@ -343,16 +381,16 @@
           "index": 4,
           "when": "there are no residual degrees of freedom (one observation per group)",
           "preflightUnsupported": {
-            "code": "requires-fit",
-            "description": "there are no residual degrees of freedom (one observation per group): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "code": "requires-computation",
+            "description": "Residual degrees of freedom depend on the per-group observation counts and the pooled model degrees of freedom; these require aggregating group membership rather than reading a fixed scalar input."
           }
         },
         {
           "index": 5,
           "when": "the pooled within-group sum of squares is zero",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "the pooled within-group sum of squares is zero: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "code": "requires-computation",
+            "description": "The pooled within-group sum of squares requires calculating each group's deviations from its own mean and summing squared residuals; no such groupwise statistic is exposed by the DSL."
           }
         }
       ]
@@ -364,9 +402,16 @@
         {
           "index": 0,
           "when": "fewer than two distinct groups are given",
-          "preflightUnsupported": {
-            "code": "requires-computation",
-            "description": "fewer than two distinct groups are given: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "countDistinct(g) < 2",
+            "requires": [
+              "g"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
