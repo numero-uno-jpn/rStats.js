@@ -107,3 +107,11 @@
 - 未判定: それ以外の 63 関数と残る欄。fit / model object、formula data-frame、係数・推定値・診断結果などは列役割を直接割り当てていない。
 - 検査: apply / schema validate / scaffold check は未実行。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、入力一覧と当該 repo の契約・TSDoc の説明のみを根拠にした。関数本体・ソース抜粋は参照していない。
+
+## 区切り B — timeseries-1 (2026-12-16)
+
+- 対象: `inputs/timeseries-1.json` (95 関数)。明示された時系列観測・数値系列・予測誤差・応答ベクトル・予測子行列を対象にした。
+- 付与: **51 欄 / 47 関数**。系列の観測値は continuous response、回帰入力は predictor / response として根拠文を保持。
+- 未判定: その他の関数・欄。モデル object、予測 horizon、季節周期、係数・フィルタ設定などは対象外。
+- 検査: apply / schema validate / scaffold check は未実行。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、入力一覧と当該 repo の契約・TSDoc の説明のみを根拠にした。関数本体・ソース抜粋は参照していない。
