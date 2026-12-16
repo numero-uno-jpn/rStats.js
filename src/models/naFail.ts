@@ -88,6 +88,33 @@ export function testFormulaData<T>(formula: string, data: object, naAction: unkn
   return { value, usage };
 }
 
+/**
+ * Records in `sink` (or a new sink for the rows of the data) the reasons of the rows left out by a fit whose model
+ * frame does not record them (its own frame): a missing value in a column of the data that the formula uses, and a
+ * missing weight in the column `weights` names. Rows already recorded keep their reasons. A formula the parser does not
+ * take records nothing.
+ */
+export function formulaMissing(formula: string, data: object, sink?: Usage, weights?: unknown): Usage {
+  const n = frameRows(data) ?? 0;
+  const u = sink ?? new Usage("row", n);
+  if (u.nInput < 0) u.nInput = n;
+  if (u.nInput !== n) return u;
+  let named: string[];
+  try {
+    named = formulaColumns(formula, Object.keys(data));
+  } catch {
+    return u;
+  }
+  const miss = (v: unknown): boolean => v === null || v === undefined || (typeof v === "number" && Number.isNaN(v));
+  const cols = data as Record<string, ArrayLike<unknown>>;
+  for (let i = 0; i < n; i++) {
+    if (u.has(i)) continue;
+    for (const k of named) if (miss(cols[k]![i])) u.drop(i, "missing", k);
+    if (!u.has(i) && typeof weights === "string" && Object.hasOwn(cols, weights) && miss(cols[weights]![i])) u.drop(i, "missingWeight", "(weights)");
+  }
+  return u;
+}
+
 /** The counts of the rows of a paired test's formula form as pairs (each row a pair; a missing member: an incomplete pair) */
 export function asPairs(usage: Usage): DataUsage {
   const u = usage.build();

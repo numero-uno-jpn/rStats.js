@@ -154,10 +154,13 @@ export function withNaAction<T extends object>(
   data: object,
   fn: string,
   rows?: readonly number[] | (() => readonly number[] | undefined),
+  explain?: (sink: Usage) => void,
 ): T {
   const nInput = frameRows(data);
   const sink = typeof fit === "function" ? new Usage("row", -1) : currentUsage();
   const value = typeof fit === "function" ? withUsage(sink, fit as () => T) : fit;
+  // (the reasons of the rows a fit's own frame leaves out without recording them: from the formula's columns)
+  if (explain !== undefined && sink !== undefined) explain(sink);
   // (rows given as a function: read after the fit, which fills them)
   const given = typeof rows === "function" ? rows() : rows;
   return finishNaAction(value, naActionOption(options?.naAction, fn), nInput, given ?? rowsUsed(value), sink);
