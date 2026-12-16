@@ -1,7 +1,7 @@
 function isRecord(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value) && !ArrayBuffer.isView(value);
 }
-function matchesType(typeId, value, seen = new Set()) {
+function matchesType(typeId, value, typeDefinitions, seen = new Set()) {
   if (value === undefined) return true;
   if (value === null) return false;
   const definition = typeDefinitions.get(typeId);
@@ -25,7 +25,7 @@ function matchesType(typeId, value, seen = new Set()) {
       return isRecord(value);
     case "semantic":
       if (Array.isArray(definition.variants) && definition.variants.length) {
-        return definition.variants.some((variant) => matchesType(variant, value, new Set(seen)));
+        return definition.variants.some((variant) => matchesType(variant, value, typeDefinitions, new Set(seen)));
       }
       if (Array.isArray(definition.acceptedValues)) return definition.acceptedValues.includes(value);
       return true;
