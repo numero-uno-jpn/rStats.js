@@ -637,20 +637,20 @@ function metaSummary(x: Obj, ctx: Ctx): Block[] {
   const rows = pooled.filter((p) => num0(x[`TE.${p}`]) && num0(x[`lower.${p}`]) && num0(x[`upper.${p}`]));
   const head: Block[] = [];
   if (num0(x.k)) head.push(line(msg("numberStudies", { k: ctx.num(x.k) })));
-  const het = [x.tau2,x.lower.tau2,x.upper.tau2,x.tau,x.lower.tau,x.upper.tau,x.I2,x.lower.I2,x.upper.I2,x.H,x.lower.H,x.upper.H];
+  const het = [x["tau2"],x["lower.tau2"],x["upper.tau2"],x["tau"],x["lower.tau"],x["upper.tau"],x["I2"],x["lower.I2"],x["upper.I2"],x["H"],x["lower.H"],x["upper.H"]];
   if (het.every((v) => typeof v === "number" && Number.isFinite(v))) {
     head.push({type:"table",title:msg("heterogeneity"),columns:[{label:"estimate"},{label:"confInt"}],
       rowNames:[{label:"tau2"},{label:"tau"},{label:"I2"},{label:"H"}],
       cells:[
-        [ctx.num(x.tau2 as number),`[${ctx.num(x.lower.tau2 as number)}; ${ctx.num(x.upper.tau2 as number)}]`],
-        [ctx.num(x.tau as number),`[${ctx.num(x.lower.tau as number)}; ${ctx.num(x.upper.tau as number)}]`],
+        [ctx.num(x.tau2 as number),`[${ctx.num(x["lower.tau2"] as number)}; ${ctx.num(x["upper.tau2"] as number)}]`],
+        [ctx.num(x.tau as number),`[${ctx.num(x["lower.tau"] as number)}; ${ctx.num(x["upper.tau"] as number)}]`],
         [`${ctx.num(100*(x.I2 as number))}%`,`[${ctx.num(100*(x.lower.I2 as number))}%; ${ctx.num(100*(x.upper.I2 as number))}%]`],
-        [ctx.num(x.H as number),`[${ctx.num(x.lower.H as number)}; ${ctx.num(x.upper.H as number)}]`],
+        [ctx.num(x.H as number),`[${ctx.num(x["lower.H"] as number)}; ${ctx.num(x["upper.H"] as number)}]`],
       ]});
   }
-  if ([x.Q,x.df.Q,x.pval.Q].every((v) => typeof v === "number" && Number.isFinite(v))) {
+  if ([x["Q"],x["df.Q"],x["pval.Q"]].every((v) => typeof v === "number" && Number.isFinite(v))) {
     head.push({type:"table",title:msg("heterogeneityTest"),columns:[{label:"statistic"},{label:"df"},{label:"pValue"}],
-      rowNames:[{label:"Q"}],cells:[[ctx.num(x.Q as number),ctx.num(x.df.Q as number),ctx.pval(x.pval.Q as number)]]});
+      rowNames:[{label:"Q"}],cells:[[ctx.num(x.Q as number),ctx.num(x["df.Q"] as number),ctx.pval(x["pval.Q"] as number)]]});
   }
   if (rows.length) head.push({ type: "table", title: msg("pooledEstimates"),
     columns: [{ term: measure }, { label: "confInt" }, { label: "statistic" }, { label: "pValue" }],
