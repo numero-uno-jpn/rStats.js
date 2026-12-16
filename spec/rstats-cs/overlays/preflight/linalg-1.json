@@ -38,7 +38,7 @@
           "when": "x is not square",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "chol condition 0 (x is not square): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "A square-matrix check requires comparing the outer row count with every row's length. The DSL has no matrix-dimension or all-row-length predicate."
           }
         },
         {
@@ -557,7 +557,7 @@
           "when": "the QR decomposition was computed with lapack: true",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "qrFitted condition 0 (the QR decomposition was computed with lapack: true): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The `lapack` flag is stored in the QR decomposition object. The condition depends on that fitted object's construction metadata, not a scalar call argument."
           }
         }
       ]
@@ -615,7 +615,7 @@
           "when": "b is omitted and a is not square",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "qrSolve condition 1 (b is omitted and a is not square): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "This condition combines an omitted right-hand side `b` with a non-square matrix `a`. The DSL can test whether `b` is omitted, but cannot determine whether a nested matrix is square."
           }
         },
         {
@@ -623,7 +623,7 @@
           "when": "a is a LAPACK QR decomposition with some |R[k][k]| not greater than tol * |R[0][0]|",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "qrSolve condition 2 (a is a LAPACK QR decomposition with some |R[k][k]| not greater than tol * |R[0][0]|): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The check inspects each diagonal element of the stored R factor and compares its absolute magnitude with `tol * |R[0][0]|`. It requires QR-object access, matrix indexing, and an element-wise threshold scan."
           }
         }
       ]
@@ -893,7 +893,7 @@
           "when": "the number of steps implied by by exceeds 2^31",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "seq condition 7 (the number of steps implied by by exceeds 2^31): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The sequence length is derived from the quotient of the endpoints and step, including direction and floating-point endpoint rounding. The restricted DSL has no sequence-length operation that reproduces those generation semantics safely."
           }
         }
       ]
@@ -915,7 +915,7 @@
           "when": "a is not square",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "solve condition 1 (a is not square): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "Determining whether `a` is square requires comparing its row count with every nested row length; no matrix-shape predicate is available."
           }
         },
         {

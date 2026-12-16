@@ -10,7 +10,7 @@
           "when": "method is linear and fewer than two non-NA pairs remain",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "approx condition 0 (method is linear and fewer than two non-NA pairs remain): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The guard counts paired x/y observations remaining after removing rows with a missing value in either vector. This requires aligned pairwise filtering, not independent length or missing-value checks."
           }
         },
         {
@@ -18,7 +18,7 @@
           "when": "method is constant and no non-NA points remain",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "approx condition 1 (method is constant and no non-NA points remain): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The constant interpolation method requires at least one usable x/y pair after pairwise missing-value removal. The DSL cannot count aligned complete pairs."
           }
         },
         {
@@ -110,7 +110,7 @@
           "when": "an evaluation point lies outside the range of the nodes",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "barylag condition 1 (an evaluation point lies outside the range of the nodes): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "Each evaluation point must be compared with the minimum and maximum of the node vector. The DSL has no min/max reduction over an input vector."
           }
         }
       ]
@@ -124,7 +124,7 @@
           "when": "the starting value is not strictly inside the feasible region",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "constrOptim condition 0 (the starting value is not strictly inside the feasible region): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The initial parameter vector must satisfy every linear inequality row of `ui * theta - ci` strictly. This requires matrix-vector multiplication and an all-rows positivity check."
           }
         },
         {
@@ -297,7 +297,7 @@
           "when": "absTol is zero and relTol is below the minimum attainable tolerance",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "integrate condition 4 (absTol is zero and relTol is below the minimum attainable tolerance): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "When absTol is zero, relTol is compared with the runtime's minimum attainable relative tolerance, which is tied to machine precision. Reproducing the exact platform tolerance requires runtime numeric-environment metadata."
           }
         },
         {
@@ -474,7 +474,7 @@
           "when": "a lower bound is greater than the matching upper bound",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "nlminb condition 3 (a lower bound is greater than the matching upper bound): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "Each lower-bound element must be compared with the upper-bound element at the same index. The DSL has no paired element-wise vector comparison."
           }
         },
         {
@@ -830,7 +830,7 @@
           "when": "no pair of x and y is free of NA",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "spline condition 4 (no pair of x and y is free of NA): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The guard needs to know whether at least one x/y pair is jointly non-missing. The DSL cannot zip two vectors and count complete pairs."
           }
         }
       ]
@@ -861,7 +861,7 @@
           "when": "x is not strictly increasing (a repeated or decreasing value, or a difference that is not greater than zero)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "splinefunH condition 1 (x is not strictly increasing (a repeated or decreasing value, or a difference that is not greater than zero)): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "Strict increase requires comparing every x[i] with its successor x[i+1]. The DSL has no adjacent-element or monotonic-sequence predicate."
           }
         }
       ]
@@ -875,7 +875,7 @@
           "when": "no non-NA points remain after removing NA values from x and y",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "splinefun condition 0 (no non-NA points remain after removing NA values from x and y): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The check counts jointly non-missing x/y pairs after pairwise deletion. Separate missingness predicates cannot establish whether any aligned pair remains."
           }
         },
         {

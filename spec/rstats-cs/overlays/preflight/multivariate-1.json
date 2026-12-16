@@ -327,7 +327,7 @@
           "when": "k is not an integer in the range 1 to n - 1 (here k equals n, the number of objects)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "cmdscale condition 0 (k is not an integer in the range 1 to n - 1 (here k equals n, the number of objects)): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The upper bound for k is the number of objects represented by the distance object minus one. That object count is metadata, not the distance vector's ordinary length."
           }
         },
         {
@@ -358,7 +358,7 @@
           "when": "the input has fewer than two objects",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "cmdscale condition 3 (the input has fewer than two objects): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The check needs the number of original objects represented by the distance object; the condensed distance-vector length does not directly provide a fixed object-count field."
           }
         },
         {
@@ -565,7 +565,7 @@
           "when": "the dist object has fewer than 2 objects",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "hclust condition 1 (the dist object has fewer than 2 objects): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The minimum-size check uses the number of original objects represented by the distance object, which is stored as distance-object metadata rather than a fixed numeric argument."
           }
         },
         {
@@ -611,7 +611,7 @@
           "when": "k is not an integer, is below 1, or is not less than the number of objects n",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "isoMDS condition 0 (k is not an integer, is below 1, or is not less than the number of objects n): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The lower bound on k is scalar, but the upper bound depends on the number of objects represented by the distance object. That object count is not exposed as a stable scalar path."
           }
         },
         {
@@ -755,7 +755,7 @@
           "when": "Hartigan-Wong is used with as many clusters as observations",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "kmeans condition 5 (Hartigan-Wong is used with as many clusters as observations): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The condition compares the requested cluster count with the number of observations while also checking the Hartigan-Wong algorithm. The cluster count may be a scalar or an initial-centers matrix, so its meaning cannot be inferred from a single fixed path."
           }
         },
         {
@@ -1026,7 +1026,7 @@
           "when": "lambda is JCA",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "mjca condition 0 (lambda is JCA): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The `lambda = JCA` mode selects a joint correspondence-analysis calculation based on the full indicator table. Whether this mode is supported depends on the data transformation and algorithm path, not a standalone scalar validity check."
           }
         },
         {
@@ -1280,7 +1280,7 @@
           "when": "k is not an integer, is less than 1, or is not less than the number of objects n",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "sammon condition 0 (k is not an integer, is less than 1, or is not less than the number of objects n): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The upper bound for k is the number of objects in the distance representation minus one; that object count is not available as a fixed scalar field."
           }
         },
         {
@@ -1386,7 +1386,7 @@
           "when": "the number of clusters entries differs from the number of observations in d",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "silhouette condition 2 (the number of clusters entries differs from the number of observations in d): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The cluster-label vector must be compared with the number of original observations represented by distance object d. The condensed distance length is not the observation count, and the DSL has no distance-object metadata accessor."
           }
         },
         {

@@ -39,7 +39,7 @@
           "when": "the spline is not strictly monotone (it has an interior turning point)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "backSpline condition 1 (the spline is not strictly monotone (it has an interior turning point)): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "Strict monotonicity is determined from the spline's derivative and interior turning points. This requires evaluating the fitted spline across its domain, not inspecting a fixed scalar argument."
           }
         }
       ]
@@ -187,7 +187,7 @@
           "when": "rangeX is decreasing",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "ksmooth condition 1 (rangeX is decreasing): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The two endpoints of `rangeX` must be read by position and compared in order. The DSL has no vector-indexing predicate for this two-element range."
           }
         },
         {
@@ -262,7 +262,7 @@
           "when": "fewer than two usable x values remain",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "loessSmooth condition 2 (fewer than two usable x values remain): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The guard counts x values that remain usable after missing-value removal and any paired response filtering. The DSL cannot perform that row-aligned filtering and count."
           }
         },
         {
@@ -315,7 +315,7 @@
           "when": "more than four predictors are given",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "loess condition 3 (more than four predictors are given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The predictor count comes from the number of columns in matrix x or the number of formula terms resolved against data. The DSL cannot inspect matrix column count or formula terms."
           }
         },
         {
@@ -437,7 +437,7 @@
           "when": "the range of x is not below the period",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "periodicSpline condition 2 (the range of x is not below the period): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The condition compares max(x) - min(x) with the period. The DSL has no min/max reduction over the x vector."
           }
         },
         {
@@ -729,9 +729,16 @@
         {
           "index": 0,
           "when": "k is even",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "smoothEnds condition 0 (k is even): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "isInteger(k) and isInteger(k / 2)",
+            "requires": [
+              "k"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -951,7 +958,7 @@
           "when": "a derivs value is not less than ord",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "splineDesign condition 4 (a derivs value is not less than ord): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "Every requested derivative order must be compared with `ord`; this is a vector-wide bound check, and the DSL has no all-elements-less-than predicate."
           }
         },
         {
@@ -974,7 +981,7 @@
           "when": "x lies outside the inner knots and outerOk is not true",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "splineDesign condition 6 (x lies outside the inner knots and outerOk is not true): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The check scans x against the inner knot interval and also depends on `outerOk`. It requires deriving knot boundaries and testing every x value against them."
           }
         },
         {

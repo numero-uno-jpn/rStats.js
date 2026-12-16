@@ -233,7 +233,7 @@
           "when": "the AR part is not stationary",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "arimaSim condition 1 (the AR part is not stationary): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "Stationarity depends on the roots of the AR characteristic polynomial lying outside the unit circle. This requires polynomial-root computation, not a fixed input comparison."
           }
         },
         {
@@ -440,7 +440,7 @@
           "when": "the AR part has a root inside or on the unit circle",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "armaAcf condition 2 (the AR part has a root inside or on the unit circle): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The check requires computing roots of the AR polynomial and determining whether any root lies inside or on the unit circle."
           }
         },
         {
@@ -1043,7 +1043,7 @@
           "when": "h is larger than the number of forecast errors",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "dmTest condition 1 (h is larger than the number of forecast errors): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The horizon h is compared with the number of usable paired forecast errors after alignment and missing-value handling. That usable error count is not a fixed scalar input."
           }
         },
         {
@@ -1173,7 +1173,7 @@
           "when": "a seasonal component is requested with frequency 1 or less",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "ets condition 5 (a seasonal component is requested with frequency 1 or less): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "Whether the model requests a seasonal component is encoded in the ETS model specification, while frequency is a separate scalar. The model-code semantics must be decoded before this guard can be evaluated."
           }
         },
         {
@@ -1746,7 +1746,7 @@
           "when": "the series is shorter than the kernel window 2m + 1",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "kernapply condition 0 (the series is shorter than the kernel window 2m + 1): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The required window length is derived from the kernel's support parameter m as 2m + 1, then compared with the series length. The kernel support metadata is not exposed as a fixed scalar path in this overload."
           }
         },
         {
@@ -1754,7 +1754,7 @@
           "when": "the series is shorter than the kernel window 2m + 1 when circular is true",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "kernapply condition 1 (the series is shorter than the kernel window 2m + 1 when circular is true): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "For circular application, the same derived kernel window 2m + 1 is compared with the series length. This still requires extracting the kernel's support parameter from its object representation."
           }
         }
       ]
@@ -1983,7 +1983,7 @@
           "when": "the AR polynomial has a root inside or on the unit circle",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "makeArima condition 1 (the AR polynomial has a root inside or on the unit circle): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The stationarity check computes roots of the AR polynomial assembled from phi and tests their modulus against one; this requires polynomial-root computation."
           }
         },
         {
@@ -2042,7 +2042,7 @@
           "when": "seasonal series has at most two periods",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "mstl condition 1 (seasonal series has at most two periods): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The check compares the number of observations with two complete seasonal periods. Period/frequency information is derived from the time-series object and seasonal specification, not solely from a fixed scalar input."
           }
         },
         {
@@ -2981,7 +2981,7 @@
           "when": "fewer than 2 observed values are given",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "structTS condition 5 (fewer than 2 observed values are given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The check counts observed values after excluding missing entries from the series. The DSL can detect whether all values are missing, but cannot count the non-missing elements."
           }
         },
         {
@@ -2989,7 +2989,7 @@
           "when": "the series is constant",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "structTS condition 6 (the series is constant): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "Constancy is assessed after the time-series missing-value handling. A distinct-value count over the raw vector cannot safely distinguish a constant observed series from one containing missing values."
           }
         },
         {

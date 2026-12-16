@@ -237,7 +237,7 @@
           "when": "the cells to read exceed 2^27 cells and no smaller range is given",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "readXlsx condition 7 (the cells to read exceed 2^27 cells and no smaller range is given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The cell-count limit depends on the selected worksheet's used range and the parsed `range` selection. Those workbook dimensions and range geometry are file metadata, not fixed scalar paths available to preflight."
           }
         }
       ]

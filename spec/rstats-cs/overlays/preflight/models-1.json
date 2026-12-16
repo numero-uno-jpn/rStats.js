@@ -106,7 +106,7 @@
           "when": "a response value equals 0 or 1",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "betareg condition 1 (a response value equals 0 or 1): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The response column is selected through the model formula and must be scanned for exact boundary values 0 or 1. Formula-driven column resolution and value scanning are not fixed scalar paths."
           }
         },
         {
@@ -190,7 +190,7 @@
           "when": "the reference player is not among the players of the contests",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "btm condition 1 (the reference player is not among the players of the contests): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The reference player must be checked for membership in the dynamically assembled set of players appearing in the contest records; the DSL has no set-membership or record-iteration predicate."
           }
         },
         {
@@ -837,7 +837,7 @@
           "when": "the fits do not have the same number of observations",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "glmNbAnova condition 2 (the fits do not have the same number of observations): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The observation counts belong to two fitted model objects. Comparing their effective sample sizes requires reading fit metadata that is not exposed as a fixed scalar argument."
           }
         }
       ]
@@ -1275,7 +1275,7 @@
           "when": "fewer than two usable pairs remain",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "line condition 0 (fewer than two usable pairs remain): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The check counts rows where both x and y remain usable after pairwise missing-value removal. Independent vector lengths or missingness flags cannot determine the number of complete pairs."
           }
         },
         {
@@ -1789,7 +1789,7 @@
           "when": "the response has fewer than two classes",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "multinom condition 5 (the response has fewer than two classes): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The number of response classes is derived from the observed response values or factor levels after formula/data resolution; the DSL cannot enumerate those dynamic classes."
           }
         },
         {
@@ -2587,7 +2587,7 @@
           "when": "psi is \"hampel\" and the corners are not ordered 0 < a < b < c",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "rlm condition 6 (psi is \"hampel\" and the corners are not ordered 0 < a < b < c): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The rule depends on selecting the Hampel psi function and then checking the ordered tuning corners 0 < a < b < c. The psi input may be a function object, so its identity cannot be safely reduced to a fixed scalar path."
           }
         }
       ]

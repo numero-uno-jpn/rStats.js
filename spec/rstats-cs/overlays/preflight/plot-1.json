@@ -249,7 +249,7 @@
           "when": "the number of labels differs from the number of studies",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "forestPlotData condition 0 (the number of labels differs from the number of studies): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The label vector length must match the number of studies in the forest-plot input. The study count is derived from the supplied study records, not a separate fixed scalar field."
           }
         },
         {
