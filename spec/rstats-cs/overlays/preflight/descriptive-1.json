@@ -452,9 +452,16 @@
         {
           "index": 2,
           "when": "break points contain a duplicate value",
-          "preflightUnsupported": {
-            "code": "requires-computation",
-            "description": "break points contain a duplicate value: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyDuplicated(breaks)",
+            "requires": [
+              "breaks"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -617,9 +624,16 @@
         {
           "index": 0,
           "when": "x has no non-missing values after NaN values are dropped (for example, an empty array)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "x has no non-missing values after NaN values are dropped (for example, an empty array): this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "allMissing(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]

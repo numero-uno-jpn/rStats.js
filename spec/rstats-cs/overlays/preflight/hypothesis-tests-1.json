@@ -303,9 +303,16 @@
         {
           "index": 1,
           "when": "a factor name is repeated within the same factor list",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "a factor name is repeated within the same factor list: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyDuplicated(options.within)",
+            "requires": [
+              "options.within"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {

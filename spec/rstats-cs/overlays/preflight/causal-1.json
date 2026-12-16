@@ -207,9 +207,16 @@
         {
           "index": 6,
           "when": "tr contains only treated or only control observations",
-          "preflightUnsupported": {
-            "code": "requires-computation",
-            "description": "Determining whether a treatment vector has exactly two distinct values requires distinct-value computation."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "countDistinct(tr) != 2",
+            "requires": [
+              "tr"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -451,9 +458,16 @@
         {
           "index": 1,
           "when": "group does not have exactly two distinct levels",
-          "preflightUnsupported": {
-            "code": "requires-computation",
-            "description": "Counting distinct group levels requires computing the set of observed group values."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "countDistinct(group) != 2",
+            "requires": [
+              "group"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -623,9 +637,16 @@
         {
           "index": 4,
           "when": "the treatment vector has only one unique value",
-          "preflightUnsupported": {
-            "code": "requires-computation",
-            "description": "Determining the number of distinct treatment values requires distinct-value computation."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "countDistinct(tr) < 2",
+            "requires": [
+              "tr"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {

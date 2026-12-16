@@ -254,3 +254,9 @@
 - 式: 固定パスで完結し、baseline との対照を安全に確認できる式は見当たらず、推測で追加していない。
 - 検証: index / when を入力 shard と保持。Node/npm の再実行は未確認。
 - クリーンルーム確認: R / R パッケージ / GPL ソースは参照せず、条件・入力 JSON と公開契約のみを根拠にした。関数本体・ソース抜粋は参照していない。
+
+## Choice Q3 — 既存条件への述語適用 (2026-12-16)
+
+- 追加述語を既存条件へ適用: countDistinct 3 件 (match / tableOneSmd / weightit)、allMissing 1 件 (ecdf)、anyDuplicated 2 件 (cut / aovEz)。計 **6 条件**を unsupported から pending expression に変更。
+- sameLength / allLess は次の shard の長さ・行単位条件を確認して適用する。動的列名や行列内部の shape を固定パスと誤認しない。
+- 述語の件数は実装可能と判断した条件数であり、verified 件数ではない。trigger / baseline の再検証後にのみ verified となる。
