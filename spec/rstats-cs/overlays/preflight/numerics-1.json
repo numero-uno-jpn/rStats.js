@@ -10,7 +10,7 @@
           "when": "method is linear and fewer than two non-NA pairs remain",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "approx condition 0 (method is linear and fewer than two non-NA pairs remain): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -18,7 +18,7 @@
           "when": "method is constant and no non-NA points remain",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "approx condition 1 (method is constant and no non-NA points remain): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -26,7 +26,7 @@
           "when": "method is constant and f lies outside [0, 1]",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "approx condition 2 (method is constant and f lies outside [0, 1]): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -34,7 +34,7 @@
           "when": "n is infinite",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "approx condition 3 (n is infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -42,7 +42,7 @@
           "when": "n is not greater than zero",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "approx condition 4 (n is not greater than zero): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -58,7 +58,7 @@
           "when": "rule is a value other than 1 or 2, or the pair has more or fewer than two elements",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "approx condition 6 (rule is a value other than 1 or 2, or the pair has more or fewer than two elements): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         }
       ]
@@ -88,7 +88,7 @@
           "when": "an evaluation point lies outside the range of the nodes",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "barylag condition 1 (an evaluation point lies outside the range of the nodes): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         }
       ]
@@ -102,7 +102,7 @@
           "when": "the starting value is not strictly inside the feasible region",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "constrOptim condition 0 (the starting value is not strictly inside the feasible region): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -110,7 +110,7 @@
           "when": "a row of ui has a different length from theta",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+            "description": "constrOptim condition 1 (a row of ui has a different length from theta): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -118,7 +118,7 @@
           "when": "ci does not have one value per row of ui",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "constrOptim condition 2 (ci does not have one value per row of ui): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -126,7 +126,7 @@
           "when": "method is BFGS or CG and no grad is given",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "constrOptim condition 3 (method is BFGS or CG and no grad is given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -149,7 +149,7 @@
           "when": "the objective is not finite at the starting value",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "description": "constrOptim condition 5 (the objective is not finite at the starting value): the needed value is not available through a stable, named input path in this overload."
           }
         }
       ]
@@ -163,7 +163,7 @@
           "when": "the lengths of xi, yi and di differ (yi or di does not have length n = length of xi)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "hermiteInterp condition 0 (the lengths of xi, yi and di differ (yi or di does not have length n = length of xi)): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         }
       ]
@@ -185,7 +185,7 @@
           "when": "options.method is given as a value other than \"Richardson\", such as \"simple\"",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "hessian condition 1 (options.method is given as a value other than \"Richardson\", such as \"simple\"): the check requires enumerating or validating dynamic object keys."
           }
         }
       ]
@@ -199,7 +199,7 @@
           "when": "lower is NaN",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "integrate condition 0 (lower is NaN): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -207,7 +207,7 @@
           "when": "upper is NaN",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "integrate condition 1 (upper is NaN): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -245,7 +245,7 @@
           "when": "absTol is zero and relTol is below the minimum attainable tolerance",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "integrate condition 4 (absTol is zero and relTol is below the minimum attainable tolerance): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -289,7 +289,7 @@
           "when": "Richardson method with a coordinate whose step d |x| + eps is 0",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "description": "jacobian condition 1 (Richardson method with a coordinate whose step d |x| + eps is 0): the needed value is not available through a stable, named input path in this overload."
           }
         }
       ]
@@ -303,7 +303,7 @@
           "when": "the parameter vector p is empty",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "nlm condition 0 (the parameter vector p is empty): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -311,7 +311,7 @@
           "when": "a starting value in p is NaN",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "nlm condition 1 (a starting value in p is NaN): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -319,7 +319,7 @@
           "when": "the function value at the starting point is not finite",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "description": "nlm condition 2 (the function value at the starting point is not finite): the needed value is not available through a stable, named input path in this overload."
           }
         },
         {
@@ -363,7 +363,7 @@
           "when": "start is empty",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "nlminb condition 0 (start is empty): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -371,7 +371,7 @@
           "when": "scale is zero, negative, or not finite",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "nlminb condition 1 (scale is zero, negative, or not finite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -379,7 +379,7 @@
           "when": "a start value is NaN (missing)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "nlminb condition 2 (a start value is NaN (missing)): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -387,7 +387,7 @@
           "when": "a lower bound is greater than the matching upper bound",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "nlminb condition 3 (a lower bound is greater than the matching upper bound): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -395,7 +395,7 @@
           "when": "the objective is not finite at the start",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "description": "nlminb condition 4 (the objective is not finite at the start): the needed value is not available through a stable, named input path in this overload."
           }
         },
         {
@@ -403,7 +403,7 @@
           "when": "the hessian returns a NaN entry",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "description": "nlminb condition 5 (the hessian returns a NaN entry): the needed value is not available through a stable, named input path in this overload."
           }
         },
         {
@@ -411,7 +411,7 @@
           "when": "the gradient has the wrong length or contains missing values",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "description": "nlminb condition 6 (the gradient has the wrong length or contains missing values): the needed value is not available through a stable, named input path in this overload."
           }
         }
       ]
@@ -441,7 +441,7 @@
           "when": "times contains a non-finite value",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "ode condition 2 (times contains a non-finite value): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -471,7 +471,7 @@
           "when": "maxit is infinite or beyond the integer range",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "optim condition 1 (maxit is infinite or beyond the integer range): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -494,7 +494,7 @@
           "when": "tmax is less than 1 for SANN",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "optim condition 3 (tmax is less than 1 for SANN): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -502,7 +502,7 @@
           "when": "temp is not positive for SANN",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "optim condition 4 (temp is not positive for SANN): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -510,7 +510,7 @@
           "when": "method Brent is used with more than one parameter",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "optim condition 5 (method Brent is used with more than one parameter): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -518,7 +518,7 @@
           "when": "method Brent is used with an infinite lower or upper bound",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "optim condition 6 (method Brent is used with an infinite lower or upper bound): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -526,7 +526,7 @@
           "when": "method L-BFGS-B evaluates fn to a non-finite value",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "description": "optim condition 7 (method L-BFGS-B evaluates fn to a non-finite value): the needed value is not available through a stable, named input path in this overload."
           }
         }
       ]
@@ -540,7 +540,7 @@
           "when": "lower is not finite (including NaN)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "optimize condition 0 (lower is not finite (including NaN)): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -548,7 +548,7 @@
           "when": "upper is not finite (including NaN)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "optimize condition 1 (upper is not finite (including NaN)): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -556,7 +556,7 @@
           "when": "lower is not less than upper",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "optimize condition 2 (lower is not less than upper): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -564,7 +564,7 @@
           "when": "options.tol is not a positive finite number",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "optimize condition 3 (options.tol is not a positive finite number): the check requires enumerating or validating dynamic object keys."
           }
         },
         {
@@ -572,7 +572,7 @@
           "when": "lower is NaN",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "optimize condition 4 (lower is NaN): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         }
       ]
@@ -586,7 +586,7 @@
           "when": "a coefficient is missing (null)",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+            "description": "polyroot condition 0 (a coefficient is missing (null)): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
           }
         },
         {
@@ -594,7 +594,7 @@
           "when": "a coefficient is infinite",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+            "description": "polyroot condition 1 (a coefficient is infinite): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
           }
         }
       ]
@@ -623,7 +623,7 @@
           "when": "n is not finite (for example Infinity)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "spline condition 1 (n is not finite (for example Infinity)): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -639,7 +639,7 @@
           "when": "ties is \"ordered\" and x contains a repeated value",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "spline condition 3 (ties is \"ordered\" and x contains a repeated value): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -647,7 +647,7 @@
           "when": "no pair of x and y is free of NA",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "spline condition 4 (no pair of x and y is free of NA): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         }
       ]
@@ -678,7 +678,7 @@
           "when": "x is not strictly increasing (a repeated or decreasing value, or a difference that is not greater than zero)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "splinefunH condition 1 (x is not strictly increasing (a repeated or decreasing value, or a difference that is not greater than zero)): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         }
       ]
@@ -692,7 +692,7 @@
           "when": "no non-NA points remain after removing NA values from x and y",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "splinefun condition 0 (no non-NA points remain after removing NA values from x and y): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -700,7 +700,7 @@
           "when": "ties is \"ordered\" and x contains a repeated value",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "splinefun condition 1 (ties is \"ordered\" and x contains a repeated value): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -722,7 +722,7 @@
           "when": "tol is zero, negative, NaN or infinite",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "uniroot condition 0 (tol is zero, negative, NaN or infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -730,7 +730,7 @@
           "when": "lower is not less than upper",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "uniroot condition 1 (lower is not less than upper): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -738,7 +738,7 @@
           "when": "f(lower) and f(upper) have the same sign and the interval is not extended",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "description": "uniroot condition 2 (f(lower) and f(upper) have the same sign and the interval is not extended): the needed value is not available through a stable, named input path in this overload."
           }
         },
         {
@@ -746,7 +746,7 @@
           "when": "f(lower) evaluates to NaN",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "description": "uniroot condition 3 (f(lower) evaluates to NaN): the needed value is not available through a stable, named input path in this overload."
           }
         },
         {
@@ -769,7 +769,7 @@
           "when": "lower is infinite",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "description": "uniroot condition 5 (lower is infinite): the needed value is not available through a stable, named input path in this overload."
           }
         }
       ]
