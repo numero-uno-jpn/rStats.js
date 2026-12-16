@@ -16,7 +16,7 @@ describe("format 1.46.0 b2, stage 4", () => {
     const tf=trimfill(m,{side:"right"});
     const locales: Array<[FormatLocale,string,string,string]> = [
       [localeJa(),"研究ごとの推定値:","統合推定値:","右"],
-      [localeZh(),"各研究的估计值：","合并估计值：","左"],
+      [localeZh(),"各研究的估计值：","合并估计值：","右"],
       [localeKo(),"연구별 추정값:","통합 추정값:","오른쪽"],
       [localeEs(),"Estimaciones por estudio:","Estimaciones combinadas:","derecha"],
       [localeDe(),"Schätzungen je Studie:","Gepoolte Schätzungen:","rechts"],
@@ -35,8 +35,9 @@ describe("format 1.46.0 b2, stage 4", () => {
   });
 
   it("keeps the original study labels and adds unique labels for filled studies", () => {
-    const m=metagen([-0.3,-0.2,-0.1,0.1,0.2],[0.1,0.12,0.11,0.1,0.13],{studlab:["A","B","C","D","E"]});
-    const tf=trimfill(m,{side:"left"});
+    const m=metagen([-2,0.1,0.2,0.3,0.4],[0.1,0.1,0.1,0.1,0.1],{studlab:["A","B","C","D","E"]});
+    const tf=trimfill(m,{side:"right"});
+    expect(tf.k0).toBeGreaterThan(0);
     expect(tf.studlab.slice(0,5)).toEqual(["A","B","C","D","E"]);
     expect(tf.studlab.slice(5)).toEqual(Array.from({length:tf.k0},(_,i)=>`Filled study ${i+1}`));
   });
