@@ -24,6 +24,7 @@ import type { MixedModelStructure } from "./mixedStructure.js";
 import { add, columnScale, crossMul, identity, mul, scale, symInverse, trace, transpose, zeros, type Mat } from "./emmLinalg.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { attachState, stateOf } from "../internal/fitState.js";
+import { inheritUsage } from "../internal/dataUsage.js";
 
 /** A variance parameter's G = U S U' (U undefined: the identity, the residual variance) */
 interface Param {
@@ -86,7 +87,7 @@ const CACHE = "kenwardRoger";
  */
 export function kenwardRoger(fit: LmerResult): KenwardRoger {
   const cached = stateOf<KenwardRoger>(fit, CACHE);
-  if (cached !== undefined) return copyOf(cached);
+  if (cached !== undefined) return inheritUsage(copyOf(cached), [fit]);
   const internals = lmerInternals(fit);
   let reml = fit;
   if (!internals.reml) reml = unreported(() => lmer(fit.formula, internals.snapshot, { ...internals.options, REML: true }));
@@ -95,7 +96,7 @@ export function kenwardRoger(fit: LmerResult): KenwardRoger {
   kr.warnings = [...new Set([...fit.warnings, ...(reml === fit ? [] : reml.warnings)])];
   reported("kenwardRoger", kr, fit);
   attachState(fit, CACHE, kr);
-  return copyOf(kr);
+  return inheritUsage(copyOf(kr), [fit]);
 }
 
 /** A copy of the cached quantities (its matrices too): a caller that changes them does not change what later calls
