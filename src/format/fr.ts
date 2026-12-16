@@ -794,7 +794,7 @@ const messages: Record<string, string> = {
   studyEstimates: "Estimations par étude :",
   pooledEstimates: "Estimations combinées :",
   numberStudies: "Nombre d’études : k = {k}",
-  trimfillNote: "Trim-and-fill : {k0} études ajoutées du côté {side}.",
+  trimfillNote: "Trim-and-fill : {k0} études ajoutées à {side}.",
   commonEffectModel: "Modèle à effet commun",
   randomEffectsModel: "Modèle à effets aléatoires",
   subgroupBetweenCommon: "Entre les groupes (effet commun)",
