@@ -362,3 +362,12 @@
 - 追加述語で式にできた条件は **29 件**: sameLength 18、countDistinct 5、allMissing 4、anyDuplicated 2。allLess は実際の条件が動的列名 / 内部モデル構造に依存し、固定パスで安全に適用できる対象は 0 件だった。
 - timeseries-1 の convolve は type を options.type に修正。dmTest の time 参照と kalmanForecast の内部モデル参照は、入力契約から固定パスとして確認できないため式を撤回して未対応に戻した。
 - 上記 29 件は pending の式であり、verified を意味しない。
+
+## 区切り C — hypothesis-tests-3 の記録補完・全条件 coverage audit (2026-12-16)
+
+- 記録補完: `conditions/hypothesis-tests-3.json` は **295 条件**。31 件を pending expression、264 件を preflightUnsupported として収録済み。未対応理由は unsupported-structure 165、requires-computation 43、choice-validation 39、requires-fit 14、data-unavailable 3。
+- 全 shard の現行 overlay を再集計: **19 shard / 2,597 条件**。各 shard の条件数と disposition 数は一致し、未処理・未分類は 0 件。
+- 現行 disposition: **式 256 件 (pending)、未対応 2,341 件**。未対応理由は unsupported-structure 1,463、data-unavailable 290、choice-validation 285、requires-computation 160、requires-fit 143。
+- この集計は現行 overlay JSON の件数監査であり、Node/npm による `apply-overlays`・schema validation・scaffold check・verifier の再実行結果ではない。pending は verified を意味しない。特に check-5 の verifier 結果はユーザー側で再実行して確認する。
+- check-5 の修正内容は上記「check-5 対応」節のとおり。validate の formula/data-frame overload 判定、emmipData の columnRoles 除外、評価器の 5 述語と自己試験を現行 branch 上で確認した。
+- クリーンルーム確認: R / R パッケージ / GPL ソースは参照せず、指定された条件・入力 JSON、契約・TSDoc、設計書、既存検査出力だけを根拠にした。関数本体・ソース抜粋は参照していない。
