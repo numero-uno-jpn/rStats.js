@@ -513,17 +513,31 @@
         {
           "index": 0,
           "when": "type is 11, which is not supported",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "type is 11, which is not supported: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "type == 11",
+            "requires": [
+              "type"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "type is 20, which is not supported",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "type is 20, which is not supported: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "type == 20",
+            "requires": [
+              "type"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -711,17 +725,31 @@
         {
           "index": 3,
           "when": "a time base in T is zero or negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "a time base in T is zero or negative: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "T <= 0",
+            "requires": [
+              "T"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 4,
           "when": "r is negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "r is negative: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "r < 0",
+            "requires": [
+              "r"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -866,9 +894,16 @@
         {
           "index": 3,
           "when": "power is given outside the range 0 to 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "power is given outside the range 0 to 1: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "power < 0 or power > 1",
+            "requires": [
+              "power"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -882,9 +917,16 @@
         {
           "index": 5,
           "when": "betweenVar is negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "betweenVar is negative: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "betweenVar < 0",
+            "requires": [
+              "betweenVar"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1259,9 +1301,16 @@
         {
           "index": 1,
           "when": "pb is outside [0, 1]",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "pb is outside [0, 1]: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "pb < 0 or pb > 1",
+            "requires": [
+              "pb"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1305,17 +1354,31 @@
         {
           "index": 5,
           "when": "sigLevel is outside [0, 1]",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "sigLevel is outside [0, 1]: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "sigLevel < 0 or sigLevel > 1",
+            "requires": [
+              "sigLevel"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 6,
           "when": "nullOddsRatio is zero or negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "nullOddsRatio is zero or negative: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "nullOddsRatio <= 0",
+            "requires": [
+              "nullOddsRatio"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1375,9 +1438,16 @@
         {
           "index": 5,
           "when": "tol is not a positive finite number",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "tol is not a positive finite number: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(tol) and tol > 0)",
+            "requires": [
+              "tol"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1397,9 +1467,16 @@
         {
           "index": 0,
           "when": "n is zero or negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "n is zero or negative: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "n <= 0",
+            "requires": [
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2378,8 +2455,8 @@
           "index": 4,
           "when": "coding is not 0.5, 1 or 0",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "coding is not 0.5, 1 or 0: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "code": "choice-validation",
+            "description": "The coding parameter accepts only the literal choices 0.5, 1, and 0; this is finite-choice validation."
           }
         },
         {
@@ -2437,9 +2514,16 @@
         {
           "index": 1,
           "when": "level is not between 0 and 100 (exclusive)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "level is not between 0 and 100 (exclusive): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "level <= 0 or level >= 100",
+            "requires": [
+              "level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2486,8 +2570,8 @@
           "index": 7,
           "when": "sparse is not true or false",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "sparse is not true or false: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "code": "choice-validation",
+            "description": "The sparse parameter is boolean and should be validated as a primitive form field."
           }
         }
       ]
