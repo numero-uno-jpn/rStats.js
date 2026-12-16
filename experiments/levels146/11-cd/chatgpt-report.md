@@ -380,3 +380,12 @@
 - GitHub 上のソースと試験を確認した修正であり、この接続環境では Node/npm を実行できないため試験通過は未確認。ユーザー側で `node scripts/rstats-cs/test-preflight-expr.mjs` を再実行する。
 - coverage audit の shard 数は **20** (19 ではない)。合計 **2,597 / 2,597**、式 256 (pending)、未対応 2,341。未対応理由: unsupported-structure 1,463、data-unavailable 290、choice-validation 285、requires-computation 160、requires-fit 143。
 - クリーンルーム確認: R / R パッケージ / GPL ソースは参照せず、指定された設計書、入力 JSON、既存評価器・自己試験と検査出力のみを根拠にした。
+
+## verifier の overload 対応監査 (2026-12-16)
+
+- baseline 呼び出しを引数個数だけで overload に割り当てていたため、同じ arity を持つ formula / matrix 等の overload 間で、別 overload の正しい呼び出しを誤って検査する可能性があった。
+- common-types.json の kind / variants / acceptedValues に基づく保守的な引数形状照合を追加。trigger と baseline の双方を overload に照合し、複数 overload に一致する曖昧な baseline call は verified 判定に使わない。
+- `lib/preflight-overload.mjs` と `test-preflight-overload.mjs` を追加。samples / formula overload の区別を含む自己試験を用意。
+- 明示的な undefined は unknown とする仕様に合わせ、自己試験の期待値を統一。未指定 path は optional 条件非適用として false のまま。
+- 静的なコード確認のみ。Node/npm の実行結果は未取得であり、自己試験・全 verifier の再実行は未確認。
+- クリーンルーム確認: R / R パッケージ / GPL ソースは参照せず、common-types.json、契約、条件入力、設計書と既存 verifier のみを根拠にした。
