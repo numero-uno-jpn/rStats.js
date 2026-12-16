@@ -1,26 +1,5 @@
 [
   {
-    "file": "causal-1.json",
-    "function": "balTab",
-    "index": 1,
-    "triggerTrue": false,
-    "baselineResults": [
-      false
-    ],
-    "reason": "trigger-or-baseline-mismatch"
-  },
-  {
-    "file": "descriptive-1.json",
-    "function": "diff",
-    "index": 0,
-    "triggerTrue": false,
-    "baselineResults": [
-      false,
-      false
-    ],
-    "reason": "trigger-or-baseline-mismatch"
-  },
-  {
     "file": "descriptive-1.json",
     "function": "ewma",
     "index": 0,
@@ -48,37 +27,6 @@
   },
   {
     "file": "descriptive-1.json",
-    "function": "IQR",
-    "index": 0,
-    "triggerTrue": false,
-    "baselineResults": [
-      false
-    ],
-    "reason": "trigger-or-baseline-mismatch"
-  },
-  {
-    "file": "descriptive-1.json",
-    "function": "IQR",
-    "index": 1,
-    "triggerTrue": false,
-    "baselineResults": [
-      false
-    ],
-    "reason": "trigger-or-baseline-mismatch"
-  },
-  {
-    "file": "descriptive-1.json",
-    "function": "mean",
-    "index": 0,
-    "triggerTrue": false,
-    "baselineResults": [
-      false,
-      false
-    ],
-    "reason": "trigger-or-baseline-mismatch"
-  },
-  {
-    "file": "descriptive-1.json",
     "function": "medianChart",
     "index": 0,
     "triggerTrue": true,
@@ -86,55 +34,9 @@
     "reason": "no-baseline-call-for-overload"
   },
   {
-    "file": "descriptive-1.json",
-    "function": "medpolish",
-    "index": 2,
-    "triggerTrue": true,
-    "baselineResults": [
-      true
-    ],
-    "reason": "trigger-or-baseline-mismatch"
-  },
-  {
-    "file": "descriptive-1.json",
-    "function": "medpolish",
-    "index": 3,
-    "triggerTrue": true,
-    "baselineResults": [
-      true
-    ],
-    "reason": "trigger-or-baseline-mismatch"
-  },
-  {
-    "file": "descriptive-1.json",
-    "function": "quantile",
-    "index": 0,
-    "triggerTrue": false,
-    "baselineResults": [
-      false,
-      false,
-      false,
-      false
-    ],
-    "reason": "trigger-or-baseline-mismatch"
-  },
-  {
-    "file": "descriptive-1.json",
-    "function": "quantile",
-    "index": 2,
-    "triggerTrue": false,
-    "baselineResults": [
-      false,
-      false,
-      false,
-      false
-    ],
-    "reason": "trigger-or-baseline-mismatch"
-  },
-  {
     "file": "hypothesis-tests-1.json",
-    "function": "coefci",
-    "index": 2,
+    "function": "aovEz",
+    "index": 1,
     "triggerTrue": true,
     "baselineResults": [
       null
@@ -144,113 +46,10 @@
   {
     "file": "hypothesis-tests-1.json",
     "function": "coefci",
-    "index": 3,
+    "index": 2,
     "triggerTrue": false,
     "baselineResults": [
-      false
-    ],
-    "reason": "trigger-or-baseline-mismatch"
-  },
-  {
-    "file": "hypothesis-tests-1.json",
-    "function": "corTest",
-    "index": 0,
-    "triggerTrue": false,
-    "baselineResults": [
-      false,
-      false
-    ],
-    "reason": "trigger-or-baseline-mismatch"
-  },
-  {
-    "file": "hypothesis-tests-1.json",
-    "function": "corTest",
-    "index": 4,
-    "triggerTrue": false,
-    "baselineResults": [
-      false,
-      false,
-      false,
-      false
-    ],
-    "reason": "trigger-or-baseline-mismatch"
-  },
-  {
-    "file": "hypothesis-tests-1.json",
-    "function": "drop1",
-    "index": 0,
-    "triggerTrue": false,
-    "baselineResults": [
-      false
-    ],
-    "reason": "trigger-or-baseline-mismatch"
-  },
-  {
-    "file": "hypothesis-tests-2.json",
-    "function": "fisherTest",
-    "index": 3,
-    "triggerTrue": false,
-    "baselineResults": [
-      false,
-      false
-    ],
-    "reason": "trigger-or-baseline-mismatch"
-  },
-  {
-    "file": "hypothesis-tests-2.json",
-    "function": "grubbsTest",
-    "index": 1,
-    "triggerTrue": true,
-    "baselineResults": [
-      true,
-      true,
       true
-    ],
-    "reason": "trigger-or-baseline-mismatch"
-  },
-  {
-    "file": "hypothesis-tests-2.json",
-    "function": "mcnemarSampleSize",
-    "index": 1,
-    "triggerTrue": false,
-    "baselineResults": [
-      false
-    ],
-    "reason": "trigger-or-baseline-mismatch"
-  },
-  {
-    "file": "hypothesis-tests-3.json",
-    "function": "pAdjust",
-    "index": 3,
-    "triggerTrue": false,
-    "baselineResults": [
-      false,
-      false,
-      false
-    ],
-    "reason": "trigger-or-baseline-mismatch"
-  },
-  {
-    "file": "hypothesis-tests-3.json",
-    "function": "pAdjust",
-    "index": 4,
-    "triggerTrue": false,
-    "baselineResults": [
-      false,
-      false,
-      false
-    ],
-    "reason": "trigger-or-baseline-mismatch"
-  },
-  {
-    "file": "hypothesis-tests-3.json",
-    "function": "pAdjust",
-    "index": 5,
-    "triggerTrue": false,
-    "baselineResults": [
-      false,
-      false,
-      false
     ],
     "reason": "trigger-or-baseline-mismatch"
   },
@@ -264,37 +63,6 @@
   },
   {
     "file": "hypothesis-tests-3.json",
-    "function": "partialR",
-    "index": 0,
-    "triggerTrue": true,
-    "baselineResults": [
-      true
-    ],
-    "reason": "trigger-or-baseline-mismatch"
-  },
-  {
-    "file": "hypothesis-tests-3.json",
-    "function": "partialR",
-    "index": 2,
-    "triggerTrue": false,
-    "baselineResults": [
-      false
-    ],
-    "reason": "trigger-or-baseline-mismatch"
-  },
-  {
-    "file": "hypothesis-tests-3.json",
-    "function": "poissonTest",
-    "index": 0,
-    "triggerTrue": true,
-    "baselineResults": [
-      null,
-      false
-    ],
-    "reason": "baseline-undetermined"
-  },
-  {
-    "file": "hypothesis-tests-3.json",
     "function": "powerFree1wayTest",
     "index": 0,
     "triggerTrue": true,
@@ -305,11 +73,51 @@
     "reason": "baseline-undetermined"
   },
   {
-    "file": "hypothesis-tests-3.json",
-    "function": "powerPaired2x2",
-    "index": 0,
+    "file": "hypothesis-tests-4.json",
+    "function": "survfit",
+    "index": 2,
+    "triggerTrue": true,
+    "baselineResults": [
+      false,
+      null,
+      false,
+      false,
+      false,
+      false
+    ],
+    "reason": "baseline-undetermined"
+  },
+  {
+    "file": "hypothesis-tests-4.json",
+    "function": "survregPredict",
+    "index": 2,
     "triggerTrue": false,
     "baselineResults": [
+      false
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "hypothesis-tests-4.json",
+    "function": "vcalc",
+    "index": 6,
+    "triggerTrue": false,
+    "baselineResults": [
+      false
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "hypothesis-tests-4.json",
+    "function": "wilcoxTest",
+    "index": 1,
+    "triggerTrue": false,
+    "baselineResults": [
+      false,
+      true,
+      true,
+      false,
+      false,
       false
     ],
     "reason": "trigger-or-baseline-mismatch"
