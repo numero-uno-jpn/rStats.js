@@ -772,6 +772,7 @@
     "tests": [
       "test/check1351Fixes-p3b.test.ts",
       "test/guide03.test.ts",
+      "test/levels146Same.test.ts",
       "test/ordinal125.test.ts",
       "test/ordinal125edge.test.ts",
       "test/regression1443b.test.ts"

@@ -18,7 +18,7 @@
           {
             "id": "x",
             "position": 1,
-            "type": "numeric-vector-or-rows",
+            "type": "numeric-matrix-or-vector",
             "required": true,
             "tsType": "MatrixInput | Sample",
             "description": "Predictor vector or numeric design matrix, with one row per observation.",
@@ -37,10 +37,10 @@
           {
             "id": "y",
             "position": 2,
-            "type": "numeric-vector",
+            "type": "typescript-type",
             "required": true,
-            "tsType": "Sample",
-            "description": "Numeric response vector, parallel to the rows of `x`.",
+            "tsType": "Sample | readonly (boolean | null | number | string)[]",
+            "description": "Numeric response vector, parallel to the rows of `x` (with `levels.y`, binomial, any two labels).",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
@@ -112,6 +112,24 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values of a binomial response in order, `{ y: [<failure value>, <success value>] }`, as {@link glm}'s\n(R's `svyglm(factor(y, levels = ...) ~ x, family = quasibinomial())`); `y` may then hold strings or booleans.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               },
               {
                 "id": "link",
@@ -186,7 +204,7 @@
             }
           }
         ],
-        "tsSignature": "(x: MatrixInput | Sample, y: Sample, options: SvyglmOptions): SvyglmResult",
+        "tsSignature": "(x: MatrixInput | Sample, y: Sample | readonly (boolean | null | number | string)[], options: SvyglmOptions): SvyglmResult",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -685,6 +703,8 @@
       "test/fuzz1351-tests-Bsvy.test.ts",
       "test/glmnb142generics.test.ts",
       "test/iptwEdge.test.ts",
+      "test/levels146Binary.test.ts",
+      "test/levels146Same.test.ts",
       "test/svyglm.test.ts"
     ],
     "fixtures": [

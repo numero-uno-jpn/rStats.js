@@ -207,3 +207,45 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
 - **ユーザーの決定 (6 節の範囲)**: ① 仕様の契約を levels に追いつかせる (CI の spec:validate) と ② 共通の型 level-list は今。
   ③ rstats-ui の部品 (level-pair-picker・level-order-picker・8 言語の入力エラー) は段階 (c) の「役割と尺度」の後に
   (式の列の候補の取り方が決まってから 1 回で作る。rstats-ui 0.2.0 はどのみち 1.46.0 と一緒)。
+
+## 2026-12-16 — 仕様の追随と level-list (エージェント)
+
+土台 22841f8fa (dev/levels-1.46)。範囲はユーザーの決定どおり ① 契約の追随と ② 共通の型 level-list だけ (③ rstats-ui の部品は
+段階 (c) の後)。
+
+### ① 契約の追随 (scaffold と手書きの 5 関数)
+
+- 前: `npm run spec:validate` は check-exports で 176 件 (79 関数) の食い違い。
+- 比較の土台: 1.45.1 の記録 13732bbd4 を git archive で /tmp に出し、同じ手順 (spec:ui-metadata → scaffold.mjs --check) を
+  流した。既存の差は 1 ファイルだけ: loglm の levels の説明 (1.45.1 の OR6 で TSDoc を「数の列は数の順」に直した後に scaffold
+  していない)。tTest の paired の drift 警告 1 件も既存 (ファイルは変わらない)。
+- `npm run spec:scaffold`: 89 ファイルを更新、drift の警告 40 件 (エラー 0)。
+  - 39 件は「署名が変わった、機械でない欄を見よ」と、手書きの 5 関数 (tTest・wilcoxTest・ksTest・chisqTest・glm) に levels が
+    「手書きの一覧にないので足さない」。選択肢が消えたものはない (--accept-drift は使っていない)。
+  - 新しい保留の欄: levels の欄の conditional と constraints が 76 欄ずつ、説明のない新しい options 引数 3 (aggregate の
+    2 overload と tapply、TSDoc に @param options がない)。
+  - levels と関係のない 75 関数以外の 10 ファイルは、検証の参照 (新しい試験 levels146Same・emmeansLevels146・guide16 など) が
+    増えただけ。loglm の既存の差もこの書き直しに入った。
+  - **間接の変化 (Choice S1)**: 型の学習 (手書きの契約の引数の型を tsType ごとに、全員一致のものだけ) で、glm の y の tsType が
+    変わったため `MatrixInput | Sample` が glm の x だけの全員一致になり、6 引数 (lm・svyglm・glmNb の x、mahalanobis の x、
+    princompPredict・predictionBandData) の型が numeric-vector-or-rows (preset) から numeric-matrix-or-vector に。どちらも
+    variants は numeric-vector と matrix で、check-exports は通る。推奨: このまま (scaffold を変えない)。
+- 手書きの 5 関数 (scaffold は足さない): 選択肢 levels と共通の型の欄を手で足した。
+  - 新しい共通の型 5: `level-value` (semantic: string・number・boolean)、`level-list` (その vector)、`level-list-map`
+    (map → level-list)、`level-input-vector` (levels が符号化する入力、null は欠測)、`numeric-vector-matrix-or-level-input`
+    (glm の行列の形の y)。
+  - t-test-options・wilcox-test-options・ks-test-options・chisq-test-options・glm-options に levels (level-list-map)、
+    glm-formula-options の levels を factor-level-map から level-list-map に (factor-level-map は使われなくなったが、仕様は
+    加えるだけの方針なので残した)。
+  - tTest・wilcoxTest・ksTest は式の形の鍵 (群の列)、配列の形は appliesTo "formula overload only"。chisqTest は factors の形、
+    counts は appliesTo "factors overload only"。glm は行列の形に levels.y (binomial)、式の形の説明を値の型の拡張に合わせた。
+  - 入力欄 (interface.controls) を手書きで英日: 「Group order / 群の順序」「Row and column order / 行と列の順序」。glm の
+    levels の欄は visibleWhen (formula だけ) を外した。
+- **機械でない欄の見直し (Choice S2)**: 署名の変わった引数の、確かめ済み (verified) の値の制約のうち、0/1 に限るもの
+  (balTab・match・weightit の tr、rmst2 の arm: `value == 0 or value == 1`・`isInteger(value)` など) は levels で任意の 2 値を
+  受けるので、すべての呼び出しには成り立たない。制約の式は levels を参照できない (識別子は value・family・link だけ) ので、
+  空にして手書き (由来の記録なし) にした。ui-metadata はこの制約から min/max/integer を作り、levels つきの文字の tr を入力欄で
+  弾いていたはず。推奨: 空にする (今の作業)。他の欄 (説明・エラーの条件・details) は levels なしの呼び出しについて正しいので
+  そのまま。
+- 後: spec:validate 通過、scaffold.mjs --check は差なし (tTest の paired の既存の警告 1 件だけ)、spec:ui-metadata の schema
+  通過 (契約と対応しない overload は scaffold 前の 8 → 0)。

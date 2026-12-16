@@ -199,6 +199,24 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly LevelValue[]>>",
+                "description": "The values of the status column in order, keyed by its name: `{ status: [<censored value>, <event value>] }`\n(exactly two, values matched by their text, the empty string missing) writes the event as 0/1 by them, as R's\n`Surv(time, status == <event value>)`; a value not listed is missing (NaN on the last piece), as a value of\n`factor(status, levels = ...)` not among the levels. Only for a status given as a column name.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               }
             ],
             "provenance": {
@@ -693,6 +711,8 @@
       "test/fuzz1351-tests-Csurv.test.ts",
       "test/guide04.test.ts",
       "test/levels1451.test.ts",
+      "test/levels146Binary.test.ts",
+      "test/levels146Same.test.ts",
       "test/survival126.test.ts",
       "test/survival126edge.test.ts"
     ],

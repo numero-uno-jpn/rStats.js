@@ -291,9 +291,27 @@
             "position": 4,
             "type": "typescript-type",
             "required": false,
-            "tsType": "SurvivalOptions | undefined",
+            "tsType": "SurvivalPilotOptions | undefined",
             "description": "Significance level.",
             "options": [
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values of the pilot data's columns in order, as R's `factor(x, levels = ...)` (values matched by their text,\nso `1` and `\"1\"` are one value; the empty string is missing): `\"pilot.status\": [<censored value>, <event value>]`\nand `\"pilot.group\": [<control value>, <experimental value>]` (ssizeCT, powerCT), `\"pilot.x1\": [<0 value>, <1\nvalue>]` and `\"pilot.failureFlag\": [<alive value>, <failure value>]` (ssizeEpi, powerEpi, numDEpi). The columns\nmay then hold any two labels; any value not listed and not missing is an error.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
               {
                 "id": "alpha",
                 "type": "number",
@@ -340,7 +358,7 @@
           }
         ],
         "resultType": "typescript-type",
-        "tsSignature": "(pilot: EpiPilot, power: number, theta: number, options?: SurvivalOptions): NumDEpiPilotResult",
+        "tsSignature": "(pilot: EpiPilot, power: number, theta: number, options?: SurvivalPilotOptions): NumDEpiPilotResult",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -699,6 +717,8 @@
       "test/check1351Fixes.test.ts",
       "test/degenerate134c-htest2.test.ts",
       "test/fuzz1351-tests-pilot.test.ts",
+      "test/levels146Binary.test.ts",
+      "test/levels146Same.test.ts",
       "test/numerics15.test.ts",
       "test/power135Edge.test.ts",
       "test/powerSurvEpi2.test.ts",

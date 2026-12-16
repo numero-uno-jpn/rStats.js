@@ -180,6 +180,24 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing): the first is the control group of the many-to-one tests\n(otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every\nlabel must be listed (any other is an error); a listed label without observations has no group.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               }
             ],
             "provenance": {
@@ -700,6 +718,8 @@
   "verification": {
     "tests": [
       "test/guide06.test.ts",
+      "test/levels146Order.test.ts",
+      "test/levels146Same.test.ts",
       "test/tests128.test.ts",
       "test/tests128edge.test.ts",
       "test/tests1443c.test.ts"

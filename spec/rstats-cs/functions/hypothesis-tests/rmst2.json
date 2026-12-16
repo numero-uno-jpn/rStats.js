@@ -51,8 +51,8 @@
             "position": 2,
             "type": "typescript-type",
             "required": true,
-            "tsType": "readonly (boolean | number)[]",
-            "description": "The event indicator, coded as R's `Surv()` reads it within each arm: 0/1 (1 an event), 1/2 (2 an event;\nthe coding when the arm's largest value is 2) or true/false (true an event). Values no coding defines are omitted\nwith a warning (as survRM2). The default tau reads the events with the same coding (survRM2 counts a 1 as an event\nthere, also in a 1/2-coded arm).",
+            "tsType": "readonly (boolean | null | number | string)[]",
+            "description": "The event indicator, coded as R's `Surv()` reads it within each arm: 0/1 (1 an event), 1/2 (2 an event;\nthe coding when the arm's largest value is 2) or true/false (true an event). Values no coding defines are omitted\nwith a warning (as survRM2). The default tau reads the events with the same coding (survRM2 counts a 1 as an event\nthere, also in a 1/2-coded arm). With `levels.status`, any two values.",
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "description": "tsdoc",
@@ -71,46 +71,10 @@
             "position": 3,
             "type": "typescript-type",
             "required": true,
-            "tsType": "readonly (boolean | number)[]",
-            "description": "Treatment indicator (0 or 1; booleans are also accepted).",
-            "constraints": [
-              {
-                "kind": "range",
-                "expression": "value >= 0 and value <= 1",
-                "message": "arm must be >= 0 and <= 1",
-                "provenance": {
-                  "expression": "verified",
-                  "kind": "verified",
-                  "message": "verified"
-                },
-                "llmModel": "anthropic/claude-haiku-5.5"
-              },
-              {
-                "kind": "domain",
-                "expression": "isInteger(value)",
-                "message": "arm must be an integer",
-                "provenance": {
-                  "expression": "verified",
-                  "kind": "verified",
-                  "message": "verified"
-                },
-                "llmModel": "anthropic/claude-haiku-5.5"
-              },
-              {
-                "kind": "enum",
-                "expression": "value == 0 or value == 1",
-                "message": "arm must be one of 0, 1",
-                "provenance": {
-                  "expression": "verified",
-                  "kind": "verified",
-                  "message": "verified"
-                },
-                "llmModel": "anthropic/claude-haiku-5.5"
-              }
-            ],
-            "llmModel": "anthropic/claude-haiku-5.5",
+            "tsType": "readonly (boolean | null | number | string)[]",
+            "description": "Treatment indicator (0 or 1; booleans are also accepted; with `levels.arm`, any two values).",
+            "constraints": [],
             "provenance": {
-              "constraints": "verified",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -218,6 +182,24 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values of the inputs in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value; the empty string is missing): `status: [<censored value>, <event value>]` and `arm: [<arm 0\nvalue>, <arm 1 value>]` (survRM2 with the data recoded to 0/1). Any value not listed and not missing is then an\nerror. Without it, the codings described for `status` and `arm` apply.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               }
             ],
             "provenance": {
@@ -232,7 +214,7 @@
             }
           }
         ],
-        "tsSignature": "(time: readonly number[], status: readonly (boolean | number)[], arm: readonly (boolean | number)[], options?: Rmst2Options): Rmst2Result",
+        "tsSignature": "(time: readonly number[], status: readonly (boolean | null | number | string)[], arm: readonly (boolean | null | number | string)[], options?: Rmst2Options): Rmst2Result",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -916,6 +898,8 @@
       "test/check1351Fixes-p3u.test.ts",
       "test/fuzz1351-tests-Crmst.test.ts",
       "test/levels1451.test.ts",
+      "test/levels146Binary.test.ts",
+      "test/levels146Same.test.ts",
       "test/survival-numerical-audit.test.ts",
       "test/survival2.fixture.test.ts",
       "test/survival2.test.ts"

@@ -18,7 +18,7 @@
           {
             "id": "x",
             "position": 1,
-            "type": "numeric-vector-or-rows",
+            "type": "numeric-matrix-or-vector",
             "required": true,
             "tsType": "MatrixInput | Sample",
             "description": "Rows of observations; a vector is treated as one row.",

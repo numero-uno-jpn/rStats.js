@@ -71,6 +71,24 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The long form (x, groups, blocks): the hypothesised order of the treatments, `{ groups: [...] }`, as R's\n`factor(groups, levels = ...)` (values matched by their text; the empty string is missing). Every label must be\nlisted. Without it, the treatments are in sorted order.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               }
             ],
             "provenance": {
@@ -191,6 +209,24 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The long form (x, groups, blocks): the hypothesised order of the treatments, `{ groups: [...] }`, as R's\n`factor(groups, levels = ...)` (values matched by their text; the empty string is missing). Every label must be\nlisted. Without it, the treatments are in sorted order.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               }
             ],
             "provenance": {
@@ -292,6 +328,24 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The long form (x, groups, blocks): the hypothesised order of the treatments, `{ groups: [...] }`, as R's\n`factor(groups, levels = ...)` (values matched by their text; the empty string is missing). Every label must be\nlisted. Without it, the treatments are in sorted order.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               }
             ],
             "provenance": {
@@ -884,6 +938,8 @@
   "verification": {
     "tests": [
       "test/fuzz1351-tests-htestAfrd.test.ts",
+      "test/levels146Order.test.ts",
+      "test/levels146Same.test.ts",
       "test/numerics19.test.ts",
       "test/pageTest.test.ts",
       "test/tests1443.test.ts"

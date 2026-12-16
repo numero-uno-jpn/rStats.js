@@ -39,8 +39,8 @@
             "position": 2,
             "type": "typescript-type",
             "required": true,
-            "tsType": "readonly (boolean | number)[]",
-            "description": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\nthe largest value is 2) or true/false (true an event). Any other value is an error. (R's survivalROC reads 1 as\nthe event whatever the coding, so its 1/2 results differ.)",
+            "tsType": "readonly (boolean | null | number | string)[]",
+            "description": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\nthe largest value is 2) or true/false (true an event); any other value is an error. With `levels.status`, any two\nvalues. (R's survivalROC reads 1 as the event whatever the coding, so its 1/2 results differ.)",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
@@ -97,6 +97,24 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values of `status` in order, `{ status: [<censored value>, <event value>] }`, as R's `factor(x, levels = ...)`\n(values matched by their text, so `1` and `\"1\"` are one value; the empty string is missing): survivalROC with the\nstatus recoded to 0/1. Any value not listed and not missing is then an error. Without it, Surv()'s codings apply.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               },
               {
                 "id": "cutValues",
@@ -232,7 +250,7 @@
             }
           }
         ],
-        "tsSignature": "(time: readonly number[], status: readonly (boolean | number)[], marker: readonly number[], options: SurvivalROCOptions): SurvivalROCResult",
+        "tsSignature": "(time: readonly number[], status: readonly (boolean | null | number | string)[], marker: readonly number[], options: SurvivalROCOptions): SurvivalROCResult",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -999,6 +1017,8 @@
     "tests": [
       "test/fuzz1351-tests-surv.test.ts",
       "test/levels1451.test.ts",
+      "test/levels146Binary.test.ts",
+      "test/levels146Same.test.ts",
       "test/resultWarnings134b.test.ts",
       "test/survivalRocNne.test.ts",
       "test/survivalRocNneEdge.test.ts",

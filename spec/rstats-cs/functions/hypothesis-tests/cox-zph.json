@@ -685,7 +685,8 @@
       "test/fitState.test.ts",
       "test/formula122.test.ts",
       "test/fuzz135-survival.test.ts",
-      "test/guide04.test.ts"
+      "test/guide04.test.ts",
+      "test/levels146Same.test.ts"
     ],
     "fixtures": [
       "test/fixtures/coxZph.json"

@@ -20,8 +20,8 @@
             "position": 1,
             "type": "typescript-type",
             "required": true,
-            "tsType": "readonly (boolean | number)[]",
-            "description": "The case indicator, coded as R's `Surv()` reads clogit's response: 0/1 (1 a case), 1/2 (2 a case; the coding\nwhen the largest value is 2) or true/false (true a case). Any other value is an error.",
+            "tsType": "readonly (boolean | null | number | string)[]",
+            "description": "The case indicator, coded as R's `Surv()` reads clogit's response: 0/1 (1 a case), 1/2 (2 a case; the coding\nwhen the largest value is 2) or true/false (true a case); any other value is an error. With `levels.y`, any two\nvalues (such as `\"control\"` and `\"case\"`).",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
@@ -108,6 +108,24 @@
                 }
               },
               {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values of `y` in order, `{ y: [<control value>, <case value>] }`, as R's `factor(x, levels = ...)` (values\nmatched by their text, so `1` and `\"1\"` are one value; the empty string is missing): R's `clogit(y == <case value>\n~ ...)`. Any value not listed and not missing is then an error. Without it, Surv()'s codings apply.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
                 "id": "confLevel",
                 "type": "number",
                 "required": false,
@@ -160,7 +178,7 @@
             }
           }
         ],
-        "tsSignature": "(y: readonly (boolean | number)[], x: readonly (readonly number[])[], strata: readonly Label[], options?: ClogitOptions): ClogitResult",
+        "tsSignature": "(y: readonly (boolean | null | number | string)[], x: readonly (readonly number[])[], strata: readonly Label[], options?: ClogitOptions): ClogitResult",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -646,6 +664,8 @@
       "test/clogit.test.ts",
       "test/fuzz1351-tests-Csurv.test.ts",
       "test/levels1451.test.ts",
+      "test/levels146Binary.test.ts",
+      "test/levels146Same.test.ts",
       "test/resultWarnings134b.test.ts"
     ],
     "fixtures": [

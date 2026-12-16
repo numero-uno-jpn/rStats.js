@@ -609,6 +609,8 @@
     "tests": [
       "test/diag135RocEdge.test.ts",
       "test/fuzz1351-tests-roc.test.ts",
+      "test/levels146Same.test.ts",
+      "test/levels146Widen.test.ts",
       "test/multiclassRoc.test.ts",
       "test/tests1443d.test.ts"
     ],

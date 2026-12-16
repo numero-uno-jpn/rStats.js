@@ -63,6 +63,24 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The form of two samples: the order of the categories, `{ x: [...], y: [...] }` (Bowker's test matches the rows\nand columns by position, so give both the same order), as R's `mcnemar.test(factor(x, levels = ...),\nfactor(y, levels = ...))` (values matched by their text; the empty string is missing). Every value must be listed\n(any other is an error); a listed level without data is a row or column of zeros, as in R.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               }
             ],
             "provenance": {
@@ -104,6 +122,24 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The form of two samples: the order of the categories, `{ x: [...], y: [...] }` (Bowker's test matches the rows\nand columns by position, so give both the same order), as R's `mcnemar.test(factor(x, levels = ...),\nfactor(y, levels = ...))` (values matched by their text; the empty string is missing). Every value must be listed\n(any other is an error); a listed level without data is a row or column of zeros, as in R.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               }
             ],
             "provenance": {
@@ -441,6 +477,8 @@
       "test/issue140.test.ts",
       "test/issue268.test.ts",
       "test/issue45.test.ts",
+      "test/levels146Order.test.ts",
+      "test/levels146Same.test.ts",
       "test/numberLevels.test.ts",
       "test/review59.test.ts",
       "test/tableTests.test.ts"

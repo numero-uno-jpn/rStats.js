@@ -88,6 +88,25 @@
                 }
               },
               {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "Levels per factor, as in {@link modelMatrix }: the keys are columns, the values in order (numbers and booleans may\nbe given; values not listed are missing, their rows dropped, as in R). On a binomial response the first level is\nthe failure (R's `factor(y, levels = ...)`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
                 "id": "weights",
                 "type": "typescript-type",
                 "required": false,
@@ -169,25 +188,6 @@
                 "required": false,
                 "tsType": "Record<string, import(\"./modelMatrix.js\").ContrastName> | undefined",
                 "description": "Contrast per factor, as in {@link modelMatrix }.",
-                "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [],
-                "provenance": {
-                  "conditional": "llm",
-                  "constraints": "llm",
-                  "description": "tsdoc",
-                  "id": "typescript",
-                  "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
-                }
-              },
-              {
-                "id": "levels",
-                "type": "typescript-type",
-                "required": false,
-                "tsType": "Record<string, readonly string[]> | undefined",
-                "description": "Levels per factor, as in {@link modelMatrix }.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -284,7 +284,7 @@
           {
             "id": "x",
             "position": 1,
-            "type": "numeric-vector-or-rows",
+            "type": "numeric-matrix-or-vector",
             "required": true,
             "tsType": "MatrixInput | Sample",
             "description": "Predictors: a matrix (array of rows) or a vector (one predictor).",
@@ -364,6 +364,24 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "Matrix form: the values of a binomial response in order, `{ y: [<failure value>, <success value>] }`, as R's\n`glm(factor(y, levels = ...) ~ x, family = binomial)` (values matched by their text, so `1` and `\"1\"` are one\nvalue; the empty string is missing); `y` may then hold strings or booleans. Any value not listed and not missing\nis an error. The binomial and quasibinomial families only. Formula form: see {@link GlmFormulaOptions}.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               },
               {
                 "id": "weights",
@@ -1131,7 +1149,8 @@
       "test/glmnb142.test.ts",
       "test/glmnb142edge.test.ts",
       "test/glmnb142generics.test.ts",
-      "test/guide13.test.ts"
+      "test/guide13.test.ts",
+      "test/levels146Same.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/na.json",

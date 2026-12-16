@@ -38,7 +38,7 @@
           {
             "id": "newdata",
             "position": 2,
-            "type": "numeric-vector-or-rows",
+            "type": "numeric-matrix-or-vector",
             "required": true,
             "tsType": "MatrixInput | Sample",
             "constraints": [],

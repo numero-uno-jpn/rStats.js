@@ -415,15 +415,15 @@
               },
               {
                 "id": "levels",
-                "type": "factor-level-map",
+                "type": "level-list-map",
                 "required": false,
-                "description": "Explicit levels per factor.",
+                "description": "Explicit levels per factor, keyed by column, in order (R's `factor(x, levels = ...)`): values may be strings, numbers or booleans, matched by their text, and values not listed are missing (their rows dropped). On a binomial response the first level is the failure and the others success.",
                 "gui": {
                   "widget": "advanced-object",
                   "group": "factor-coding",
                   "order": 9
                 },
-                "tsType": "Record<string, readonly string[]> | undefined",
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "provenance": {
                   "tsType": "typescript"
                 }
@@ -460,11 +460,11 @@
           {
             "id": "y",
             "position": 2,
-            "type": "numeric-vector-or-matrix",
+            "type": "numeric-vector-matrix-or-level-input",
             "required": true,
-            "description": "Numeric response vector, or a two-column successes/failures matrix for binomial families. NaN values mark rows handled by naAction.",
+            "description": "Numeric response vector, or a two-column successes/failures matrix for binomial families; with `levels.y` (binomial and quasibinomial families), a vector of any two labels. NaN values mark rows handled by naAction.",
             "allowNaN": true,
-            "tsType": "MatrixInput | Sample",
+            "tsType": "MatrixInput | Sample | readonly (boolean | null | number | string)[]",
             "provenance": {
               "tsType": "typescript"
             }
@@ -843,6 +843,21 @@
                 "provenance": {
                   "tsType": "typescript"
                 }
+              },
+              {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "description": "Binomial and quasibinomial families: the values of the response in order, `{ y: [<failure value>, <success value>] }`, as R's `glm(factor(y, levels = ...) ~ x)`; y may then hold strings, numbers or booleans. Values are matched by their text (the empty string is missing); any value not listed and not missing is an error.",
+                "gui": {
+                  "widget": "advanced-object",
+                  "group": "data",
+                  "order": 10
+                },
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
             ],
             "tsType": "GlmOptions | undefined",
@@ -852,7 +867,7 @@
           }
         ],
         "resultType": "glm-result",
-        "tsSignature": "(x: MatrixInput | Sample, y: MatrixInput | Sample, options?: GlmOptions): GlmResult",
+        "tsSignature": "(x: MatrixInput | Sample, y: MatrixInput | Sample | readonly (boolean | null | number | string)[], options?: GlmOptions): GlmResult",
         "provenance": {
           "tsSignature": "typescript"
         }
@@ -1290,8 +1305,7 @@
         "group": "factor-coding",
         "order": 13,
         "advanced": true,
-        "visibleWhen": "overload == formula",
-        "help": "Explicit levels per factor."
+        "help": "Explicit level order per factor (formula form), or the failure and success values of a binomial response given as labels (matrix form)."
       }
     ]
   },

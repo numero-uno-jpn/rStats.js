@@ -175,6 +175,24 @@
                 }
               },
               {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values of `y` in order, as R's `glmnet(x, factor(y, levels = ...))` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing, an error as any missing `y`): binomial `{ y: [<0 value>, <1\nvalue>] }` (exactly two), multinomial `{ y: [...] }` the order of the classes (that of `classes`, the\ncoefficients and the predictions). Any value not listed is an error. Without it, the classes are sorted (numbers\nin numeric order).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
                 "id": "typeMultinomial",
                 "type": "string",
                 "required": false,
@@ -621,9 +639,9 @@
           {
             "id": "y",
             "position": 2,
-            "type": "string-vector",
+            "type": "typescript-type",
             "required": true,
-            "tsType": "readonly string[]",
+            "tsType": "readonly (boolean | null | number | string)[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
@@ -754,6 +772,24 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values of `y` in order, as R's `glmnet(x, factor(y, levels = ...))` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing, an error as any missing `y`): binomial `{ y: [<0 value>, <1\nvalue>] }` (exactly two), multinomial `{ y: [...] }` the order of the classes (that of `classes`, the\ncoefficients and the predictions). Any value not listed is an error. Without it, the classes are sorted (numbers\nin numeric order).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               },
               {
                 "id": "typeMultinomial",
@@ -1166,7 +1202,7 @@
             ]
           }
         ],
-        "tsSignature": "(x: readonly (readonly number[])[], y: readonly string[], options: CvGlmnetOptions & { family: \"binomial\" | \"multinomial\"; }): CvGlmnetResult",
+        "tsSignature": "(x: readonly (readonly number[])[], y: readonly (boolean | null | number | string)[], options: CvGlmnetOptions & { family: \"binomial\" | \"multinomial\"; }): CvGlmnetResult",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -2220,6 +2256,8 @@
       "test/check1351Fixes-p3b.test.ts",
       "test/degenerate134-followups.test.ts",
       "test/glmnet.test.ts",
+      "test/levels146Binary.test.ts",
+      "test/levels146Same.test.ts",
       "test/levelsOrder1451.test.ts",
       "test/regression1443b.test.ts",
       "test/regression18-oracle-all.test.ts",

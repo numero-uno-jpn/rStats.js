@@ -90,6 +90,24 @@
                 }
               },
               {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values of `y` in order, as R's `glmnet(x, factor(y, levels = ...))` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing, an error as any missing `y`): binomial `{ y: [<0 value>, <1\nvalue>] }` (exactly two), multinomial `{ y: [...] }` the order of the classes (that of `classes`, the\ncoefficients and the predictions). Any value not listed is an error. Without it, the classes are sorted (numbers\nin numeric order).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
                 "id": "typeMultinomial",
                 "type": "string",
                 "required": false,
@@ -700,9 +718,9 @@
           {
             "id": "y",
             "position": 2,
-            "type": "string-vector",
+            "type": "typescript-type",
             "required": true,
-            "tsType": "readonly string[]",
+            "tsType": "readonly (boolean | null | number | string)[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
@@ -751,656 +769,12 @@
                 ]
               },
               {
-                "id": "typeMultinomial",
-                "type": "string",
+                "id": "levels",
+                "type": "typescript-type",
                 "required": false,
-                "tsType": "GlmnetMultiType",
-                "description": "Penalty structure used for a multinomial fit.",
-                "acceptedValues": [
-                  "ungrouped",
-                  "grouped"
-                ],
-                "conditional": "family == \"multinomial\"",
-                "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [],
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values of `y` in order, as R's `glmnet(x, factor(y, levels = ...))` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing, an error as any missing `y`): binomial `{ y: [<0 value>, <1\nvalue>] }` (exactly two), multinomial `{ y: [...] }` the order of the classes (that of `classes`, the\ncoefficients and the predictions). Any value not listed is an error. Without it, the classes are sorted (numbers\nin numeric order).",
                 "provenance": {
-                  "acceptedValues": "typescript",
-                  "conditional": "verified",
-                  "constraints": "llm",
-                  "description": "tsdoc",
-                  "id": "typescript",
-                  "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
-                }
-              },
-              {
-                "id": "alpha",
-                "type": "number",
-                "required": false,
-                "tsType": "number",
-                "description": "Elastic-net mixing parameter between ridge and lasso penalties.",
-                "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [
-                  {
-                    "kind": "range",
-                    "expression": "value >= 0 and value <= 1",
-                    "message": "options.alpha must be >= 0 and <= 1",
-                    "provenance": {
-                      "expression": "verified",
-                      "kind": "verified",
-                      "message": "verified"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  }
-                ],
-                "provenance": {
-                  "conditional": "llm",
-                  "constraints": "verified",
-                  "description": "tsdoc",
-                  "id": "typescript",
-                  "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
-                }
-              },
-              {
-                "id": "lambda",
-                "type": "numeric-vector",
-                "required": false,
-                "tsType": "readonly number[]",
-                "description": "Penalty values defining the fitted regularization path (fitted in decreasing order, as R sorts them).",
-                "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [
-                  {
-                    "kind": "range",
-                    "expression": "value > 0",
-                    "message": "options.lambda must be > 0",
-                    "provenance": {
-                      "expression": "verified",
-                      "kind": "verified",
-                      "message": "verified"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  }
-                ],
-                "provenance": {
-                  "conditional": "llm",
-                  "constraints": "verified",
-                  "description": "tsdoc",
-                  "id": "typescript",
-                  "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
-                }
-              },
-              {
-                "id": "nlambda",
-                "type": "number",
-                "required": false,
-                "tsType": "number",
-                "description": "Requested number of penalty values in the automatic path.",
-                "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [
-                  {
-                    "kind": "range",
-                    "expression": "value >= 1",
-                    "message": "options.nlambda must be >= 1",
-                    "provenance": {
-                      "expression": "verified",
-                      "kind": "verified",
-                      "message": "verified"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  },
-                  {
-                    "kind": "domain",
-                    "expression": "isInteger(value)",
-                    "message": "options.nlambda must be an integer",
-                    "provenance": {
-                      "expression": "verified",
-                      "kind": "verified",
-                      "message": "verified"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  }
-                ],
-                "provenance": {
-                  "conditional": "llm",
-                  "constraints": "verified",
-                  "description": "tsdoc",
-                  "id": "typescript",
-                  "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
-                }
-              },
-              {
-                "id": "lambdaMinRatio",
-                "type": "number",
-                "required": false,
-                "tsType": "number",
-                "description": "Ratio of the final to initial penalty in the automatic path.",
-                "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [
-                  {
-                    "kind": "range",
-                    "expression": "value > 0 and value <= 1",
-                    "message": "options.lambdaMinRatio must be > 0 and <= 1",
-                    "provenance": {
-                      "expression": "verified",
-                      "kind": "verified",
-                      "message": "verified"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  }
-                ],
-                "provenance": {
-                  "conditional": "llm",
-                  "constraints": "verified",
-                  "description": "tsdoc",
-                  "id": "typescript",
-                  "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
-                }
-              },
-              {
-                "id": "standardize",
-                "type": "boolean",
-                "required": false,
-                "tsType": "boolean",
-                "description": "Whether predictor columns are standardized before fitting: each divided by its weighted standard deviation about\nits weighted mean, also without an intercept (where the columns are not centered), as R.",
-                "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [],
-                "provenance": {
-                  "conditional": "llm",
-                  "constraints": "llm",
-                  "description": "tsdoc",
-                  "id": "typescript",
-                  "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
-                }
-              },
-              {
-                "id": "intercept",
-                "type": "boolean",
-                "required": false,
-                "tsType": "boolean",
-                "description": "Whether an unpenalized intercept is included.",
-                "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [],
-                "provenance": {
-                  "conditional": "llm",
-                  "constraints": "llm",
-                  "description": "tsdoc",
-                  "id": "typescript",
-                  "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
-                }
-              },
-              {
-                "id": "weights",
-                "type": "numeric-vector",
-                "required": false,
-                "tsType": "readonly number[]",
-                "description": "Nonnegative prior observation weights.",
-                "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [
-                  {
-                    "kind": "range",
-                    "expression": "value >= 0",
-                    "message": "options.weights must be >= 0",
-                    "provenance": {
-                      "expression": "verified",
-                      "kind": "verified",
-                      "message": "verified"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  }
-                ],
-                "provenance": {
-                  "conditional": "llm",
-                  "constraints": "verified",
-                  "description": "tsdoc",
-                  "id": "typescript",
-                  "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
-                }
-              },
-              {
-                "id": "offset",
-                "type": "numeric-vector",
-                "required": false,
-                "tsType": "readonly number[]",
-                "description": "Known contribution to the linear predictor.",
-                "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [],
-                "provenance": {
-                  "conditional": "llm",
-                  "constraints": "llm",
-                  "description": "tsdoc",
-                  "id": "typescript",
-                  "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
-                }
-              },
-              {
-                "id": "penaltyFactor",
-                "type": "numeric-vector",
-                "required": false,
-                "tsType": "readonly number[]",
-                "description": "Nonnegative coefficient-specific penalty multipliers (`Infinity` excludes the variable: its coefficient is 0, as R).",
-                "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [
-                  {
-                    "kind": "range",
-                    "expression": "value >= 0",
-                    "message": "options.penaltyFactor must be >= 0",
-                    "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  }
-                ],
-                "provenance": {
-                  "conditional": "llm",
-                  "constraints": "llm",
-                  "description": "tsdoc",
-                  "id": "typescript",
-                  "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
-                }
-              },
-              {
-                "id": "lowerLimits",
-                "type": "numeric-scalar-or-vector",
-                "required": false,
-                "tsType": "number | readonly number[]",
-                "description": "Lower bounds imposed on coefficient values (each at most 0: R's error \"Lower limits should be non-positive\").",
-                "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [
-                  {
-                    "kind": "range",
-                    "expression": "value <= 0",
-                    "message": "options.lowerLimits must be <= 0",
-                    "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  }
-                ],
-                "provenance": {
-                  "conditional": "llm",
-                  "constraints": "llm",
-                  "description": "tsdoc",
-                  "id": "typescript",
-                  "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
-                }
-              },
-              {
-                "id": "upperLimits",
-                "type": "numeric-scalar-or-vector",
-                "required": false,
-                "tsType": "number | readonly number[]",
-                "description": "Upper bounds imposed on coefficient values (each at least 0: R's error \"Upper limits should be non-negative\").",
-                "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [
-                  {
-                    "kind": "range",
-                    "expression": "value >= 0",
-                    "message": "options.upperLimits must be >= 0",
-                    "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  }
-                ],
-                "provenance": {
-                  "conditional": "llm",
-                  "constraints": "llm",
-                  "description": "tsdoc",
-                  "id": "typescript",
-                  "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
-                }
-              },
-              {
-                "id": "dfmax",
-                "type": "number",
-                "required": false,
-                "tsType": "number",
-                "description": "Maximum number of active coefficients: an automatic path (no `lambda` given) ends after the first lambda, from the\n5th on (as R's mnlam), with more nonzero coefficients; a path of given lambdas is not ended by it (as R).",
-                "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [
-                  {
-                    "kind": "range",
-                    "expression": "value >= 1",
-                    "message": "options.dfmax must be >= 1",
-                    "provenance": {
-                      "expression": "verified",
-                      "kind": "verified",
-                      "message": "verified"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  },
-                  {
-                    "kind": "domain",
-                    "expression": "isInteger(value)",
-                    "message": "options.dfmax must be an integer",
-                    "provenance": {
-                      "expression": "verified",
-                      "kind": "verified",
-                      "message": "verified"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  }
-                ],
-                "provenance": {
-                  "conditional": "llm",
-                  "constraints": "verified",
-                  "description": "tsdoc",
-                  "id": "typescript",
-                  "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
-                }
-              },
-              {
-                "id": "pmax",
-                "type": "number",
-                "required": false,
-                "tsType": "number",
-                "description": "Maximum number of ever-active coefficients: the path ends before the lambda where more coefficients have been\nnonzero, with R's warning (\"... exceeds pmax=... at ...th lambda value; solutions for larger lambdas returned\"); an\nerror when that is the first lambda (R returns an empty model).",
-                "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [
-                  {
-                    "kind": "range",
-                    "expression": "value >= 1",
-                    "message": "options.pmax must be >= 1",
-                    "provenance": {
-                      "expression": "verified",
-                      "kind": "verified",
-                      "message": "verified"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  },
-                  {
-                    "kind": "domain",
-                    "expression": "isInteger(value)",
-                    "message": "options.pmax must be an integer",
-                    "provenance": {
-                      "expression": "verified",
-                      "kind": "verified",
-                      "message": "verified"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  }
-                ],
-                "provenance": {
-                  "conditional": "llm",
-                  "constraints": "verified",
-                  "description": "tsdoc",
-                  "id": "typescript",
-                  "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
-                }
-              },
-              {
-                "id": "fdev",
-                "type": "number",
-                "required": false,
-                "tsType": "number",
-                "description": "Minimum fractional deviance improvement used for path stopping (from the 5th lambda on, as R's mnlam).",
-                "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [
-                  {
-                    "kind": "range",
-                    "expression": "value >= 0",
-                    "message": "options.fdev must be >= 0",
-                    "provenance": {
-                      "expression": "verified",
-                      "kind": "verified",
-                      "message": "verified"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  }
-                ],
-                "provenance": {
-                  "conditional": "llm",
-                  "constraints": "verified",
-                  "description": "tsdoc",
-                  "id": "typescript",
-                  "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
-                }
-              },
-              {
-                "id": "devmax",
-                "type": "number",
-                "required": false,
-                "tsType": "number",
-                "description": "Maximum fraction of null deviance explained before path stopping (from the 5th lambda on, as R's mnlam).",
-                "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [
-                  {
-                    "kind": "range",
-                    "expression": "value > 0 and value <= 1",
-                    "message": "options.devmax must be > 0 and <= 1",
-                    "provenance": {
-                      "expression": "verified",
-                      "kind": "verified",
-                      "message": "verified"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  }
-                ],
-                "provenance": {
-                  "conditional": "llm",
-                  "constraints": "verified",
-                  "description": "tsdoc",
-                  "id": "typescript",
-                  "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
-                }
-              },
-              {
-                "id": "maxit",
-                "type": "number",
-                "required": false,
-                "tsType": "number",
-                "default": 100000,
-                "description": "Maximum number of coordinate-descent passes over the data per penalty value (default 100000; R's glmnet counts\nthem over the whole path).",
-                "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [
-                  {
-                    "kind": "range",
-                    "expression": "value >= 1",
-                    "message": "options.maxit must be >= 1",
-                    "provenance": {
-                      "expression": "verified",
-                      "kind": "verified",
-                      "message": "verified"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  },
-                  {
-                    "kind": "domain",
-                    "expression": "isInteger(value)",
-                    "message": "options.maxit must be an integer",
-                    "provenance": {
-                      "expression": "verified",
-                      "kind": "verified",
-                      "message": "verified"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  }
-                ],
-                "provenance": {
-                  "conditional": "llm",
-                  "constraints": "verified",
-                  "default": "tsdoc",
-                  "description": "tsdoc",
-                  "id": "typescript",
-                  "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
-                }
-              },
-              {
-                "id": "thresh",
-                "type": "number",
-                "required": false,
-                "tsType": "number",
-                "description": "Convergence tolerance for the penalized optimization.",
-                "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [
-                  {
-                    "kind": "range",
-                    "expression": "value > 0",
-                    "message": "options.thresh must be > 0",
-                    "provenance": {
-                      "expression": "verified",
-                      "kind": "verified",
-                      "message": "verified"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  }
-                ],
-                "provenance": {
-                  "conditional": "llm",
-                  "constraints": "verified",
-                  "description": "tsdoc",
-                  "id": "typescript",
-                  "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
-                }
-              }
-            ],
-            "provenance": {
-              "id": "typescript",
-              "options": "typescript",
-              "position": "typescript",
-              "required": "typescript",
-              "tsType": "typescript",
-              "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
-          }
-        ],
-        "tsSignature": "(x: readonly (readonly number[])[], y: readonly string[], options: GlmnetOptions & { family: \"binomial\"; }): GlmnetScalarResult",
-        "provenance": {
-          "arguments": "typescript",
-          "id": "scaffold",
-          "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
-      },
-      {
-        "id": "sig-03",
-        "arguments": [
-          {
-            "id": "x",
-            "position": 1,
-            "type": "matrix",
-            "required": true,
-            "tsType": "readonly (readonly number[])[]",
-            "constraints": [],
-            "llmModel": "anthropic/claude-haiku-5.5",
-            "provenance": {
-              "constraints": "llm",
-              "id": "typescript",
-              "position": "typescript",
-              "required": "typescript",
-              "tsType": "typescript",
-              "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
-          },
-          {
-            "id": "y",
-            "position": 2,
-            "type": "label-vector",
-            "required": true,
-            "tsType": "readonly (number | string)[]",
-            "constraints": [],
-            "llmModel": "anthropic/claude-haiku-5.5",
-            "provenance": {
-              "constraints": "llm",
-              "id": "typescript",
-              "position": "typescript",
-              "required": "typescript",
-              "tsType": "typescript",
-              "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
-          },
-          {
-            "id": "options",
-            "position": 3,
-            "type": "typescript-type",
-            "required": true,
-            "tsType": "GlmnetOptions & { family: \"multinomial\"; }",
-            "options": [
-              {
-                "id": "family",
-                "type": "string",
-                "required": true,
-                "tsType": "\"multinomial\"",
-                "description": "Response distribution used for the penalized fit.",
-                "acceptedValues": [
-                  "multinomial"
-                ],
-                "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [],
-                "provenance": {
-                  "acceptedValues": "typescript",
-                  "conditional": "llm",
-                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -1408,7 +782,8 @@
                   "type": "typescript"
                 },
                 "pending": [
-                  "default"
+                  "conditional",
+                  "constraints"
                 ]
               },
               {
@@ -1986,7 +1361,686 @@
             ]
           }
         ],
-        "tsSignature": "(x: readonly (readonly number[])[], y: readonly (number | string)[], options: GlmnetOptions & { family: \"multinomial\"; }): GlmnetMultinomialResult",
+        "tsSignature": "(x: readonly (readonly number[])[], y: readonly (boolean | null | number | string)[], options: GlmnetOptions & { family: \"binomial\"; }): GlmnetScalarResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-03",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "matrix",
+            "required": true,
+            "tsType": "readonly (readonly number[])[]",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "readonly (boolean | null | number | string)[]",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "GlmnetOptions & { family: \"multinomial\"; }",
+            "options": [
+              {
+                "id": "family",
+                "type": "string",
+                "required": true,
+                "tsType": "\"multinomial\"",
+                "description": "Response distribution used for the penalized fit.",
+                "acceptedValues": [
+                  "multinomial"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "default"
+                ]
+              },
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values of `y` in order, as R's `glmnet(x, factor(y, levels = ...))` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing, an error as any missing `y`): binomial `{ y: [<0 value>, <1\nvalue>] }` (exactly two), multinomial `{ y: [...] }` the order of the classes (that of `classes`, the\ncoefficients and the predictions). Any value not listed is an error. Without it, the classes are sorted (numbers\nin numeric order).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "typeMultinomial",
+                "type": "string",
+                "required": false,
+                "tsType": "GlmnetMultiType",
+                "description": "Penalty structure used for a multinomial fit.",
+                "acceptedValues": [
+                  "ungrouped",
+                  "grouped"
+                ],
+                "conditional": "family == \"multinomial\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "alpha",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "Elastic-net mixing parameter between ridge and lasso penalties.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 1",
+                    "message": "options.alpha must be >= 0 and <= 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "lambda",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "Penalty values defining the fitted regularization path (fitted in decreasing order, as R sorts them).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.lambda must be > 0",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "nlambda",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "Requested number of penalty values in the automatic path.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.nlambda must be >= 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.nlambda must be an integer",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "lambdaMinRatio",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "Ratio of the final to initial penalty in the automatic path.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value <= 1",
+                    "message": "options.lambdaMinRatio must be > 0 and <= 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "standardize",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "Whether predictor columns are standardized before fitting: each divided by its weighted standard deviation about\nits weighted mean, also without an intercept (where the columns are not centered), as R.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "intercept",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "Whether an unpenalized intercept is included.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "weights",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "Nonnegative prior observation weights.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.weights must be >= 0",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "offset",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "Known contribution to the linear predictor.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "penaltyFactor",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "Nonnegative coefficient-specific penalty multipliers (`Infinity` excludes the variable: its coefficient is 0, as R).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.penaltyFactor must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "lowerLimits",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "description": "Lower bounds imposed on coefficient values (each at most 0: R's error \"Lower limits should be non-positive\").",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value <= 0",
+                    "message": "options.lowerLimits must be <= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "upperLimits",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "description": "Upper bounds imposed on coefficient values (each at least 0: R's error \"Upper limits should be non-negative\").",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.upperLimits must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "dfmax",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "Maximum number of active coefficients: an automatic path (no `lambda` given) ends after the first lambda, from the\n5th on (as R's mnlam), with more nonzero coefficients; a path of given lambdas is not ended by it (as R).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.dfmax must be >= 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.dfmax must be an integer",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "pmax",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "Maximum number of ever-active coefficients: the path ends before the lambda where more coefficients have been\nnonzero, with R's warning (\"... exceeds pmax=... at ...th lambda value; solutions for larger lambdas returned\"); an\nerror when that is the first lambda (R returns an empty model).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.pmax must be >= 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.pmax must be an integer",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "fdev",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "Minimum fractional deviance improvement used for path stopping (from the 5th lambda on, as R's mnlam).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.fdev must be >= 0",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "devmax",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "Maximum fraction of null deviance explained before path stopping (from the 5th lambda on, as R's mnlam).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value <= 1",
+                    "message": "options.devmax must be > 0 and <= 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "maxit",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 100000,
+                "description": "Maximum number of coordinate-descent passes over the data per penalty value (default 100000; R's glmnet counts\nthem over the whole path).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.maxit must be >= 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.maxit must be an integer",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "thresh",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "Convergence tolerance for the penalized optimization.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.thresh must be > 0",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(x: readonly (readonly number[])[], y: readonly (boolean | null | number | string)[], options: GlmnetOptions & { family: \"multinomial\"; }): GlmnetMultinomialResult",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -2897,6 +2951,8 @@
       "test/degenerate134-models2.test.ts",
       "test/degenerate134b-models.test.ts",
       "test/glmnet.test.ts",
+      "test/levels146Binary.test.ts",
+      "test/levels146Same.test.ts",
       "test/levelsOrder1451.test.ts",
       "test/regression1443b.test.ts",
       "test/regression18-edge.test.ts",

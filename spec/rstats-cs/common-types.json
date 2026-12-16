@@ -78,6 +78,12 @@
           "type": "t-test-na-action",
           "required": false,
           "description": "Formula-form missing-row action."
+        },
+        {
+          "id": "levels",
+          "type": "level-list-map",
+          "required": false,
+          "description": "Formula-form order of the grouping column's two levels."
         }
       ]
     },
@@ -383,6 +389,12 @@
           "type": "na-action",
           "required": false,
           "description": "Missing-row action."
+        },
+        {
+          "id": "levels",
+          "type": "level-list-map",
+          "required": false,
+          "description": "Order of the two values of a binomial response given as labels."
         }
       ]
     },
@@ -447,7 +459,7 @@
         },
         {
           "id": "levels",
-          "type": "factor-level-map",
+          "type": "level-list-map",
           "required": false,
           "description": "Factor levels."
         }
@@ -3992,6 +4004,12 @@
           "type": "boolean",
           "required": false,
           "description": "Use Campbell's N-1 chi-squared statistic for contingency tables."
+        },
+        {
+          "id": "levels",
+          "type": "level-list-map",
+          "required": false,
+          "description": "Factor-form order of the rows (x) and columns (y)."
         }
       ]
     },
@@ -4300,6 +4318,12 @@
           "type": "boolean",
           "required": false,
           "description": "Request an exact p-value."
+        },
+        {
+          "id": "levels",
+          "type": "level-list-map",
+          "required": false,
+          "description": "Formula-form order of the grouping column's two levels."
         }
       ]
     },
@@ -4458,6 +4482,12 @@
           "type": "number",
           "required": false,
           "description": "Root-search tolerance."
+        },
+        {
+          "id": "levels",
+          "type": "level-list-map",
+          "required": false,
+          "description": "Formula-form order of the grouping column's two levels."
         }
       ]
     },
@@ -4600,6 +4630,44 @@
       "description": "Fallback for a value that no shared rStats-CS type describes yet. The argument or option carries its TypeScript type text in tsType (the overload in tsSignature); scripts/rstats-cs/scaffold.mjs writes it when no shared type fits, and a later step may replace it with a shared type.",
       "notes": [
         "Not a claim about the statistical meaning of the value: read tsType and the TypeScript declaration."
+      ]
+    },
+    {
+      "id": "level-value",
+      "kind": "semantic",
+      "description": "One value named in a levels list: a string, a number or a boolean, matched by its text as R's as.character writes it (a number as R prints it, to 15 significant digits; a boolean as TRUE or FALSE), so 1 and \"1\" are one value. Missing values (null, NaN, the empty string) cannot be listed.",
+      "variants": [
+        "string",
+        "number",
+        "boolean"
+      ]
+    },
+    {
+      "id": "level-list",
+      "kind": "vector",
+      "description": "The values of one input in order, as R's factor(x, levels = ...): distinct level-value items, none missing. Which order means what (the coding of two values, an ordinal scale, the reference first) and how values not listed are treated are stated by the contract that uses it.",
+      "itemType": "level-value"
+    },
+    {
+      "id": "level-list-map",
+      "kind": "map",
+      "description": "A levels option: level lists keyed by the input they order (an argument name such as status or g, a path into an argument such as pilot.status, or a data-frame column of a formula). The contract states the keys it accepts and the meaning of each list.",
+      "valueType": "level-list"
+    },
+    {
+      "id": "level-input-vector",
+      "kind": "vector",
+      "description": "The values of an input that a levels option codes: strings, numbers or booleans (matched by their text, as level-value), with null as a missing value.",
+      "itemType": "level-value"
+    },
+    {
+      "id": "numeric-vector-matrix-or-level-input",
+      "kind": "semantic",
+      "description": "A numeric response vector, a numeric matrix (such as two-column successes/failures), or a vector of labels coded by a levels option.",
+      "variants": [
+        "numeric-vector",
+        "matrix",
+        "level-input-vector"
       ]
     }
   ]

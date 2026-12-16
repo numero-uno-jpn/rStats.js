@@ -39,8 +39,8 @@
             "position": 2,
             "type": "typescript-type",
             "required": true,
-            "tsType": "readonly (boolean | number)[]",
-            "description": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\nthe largest value is 2) or true/false (true an event), with or without `start`. Any other value is an error.",
+            "tsType": "readonly (boolean | null | number | string)[]",
+            "description": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\nthe largest value is 2) or true/false (true an event), with or without `start`; any other value is an error. With\n`levels.status`, any two values (such as `\"alive\"` and `\"dead\"`).",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
@@ -97,6 +97,24 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values of the inputs in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value; the empty string is missing). Arrays: `status: [<censored value>, <event value>]` codes the status\n(R's `Surv(time, status == <event value>)`; any value not listed and not missing is an error). Formula: the keys\nare columns; the event column of `Surv()` takes `[<censored value>, <event value>]` (exactly two; a value not\nlisted is missing, its row dropped, as in R), a factor or `strata()` column the order of its levels (the first\nthe reference). Without it, the status is read by Surv()'s codings and factor levels are sorted.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               },
               {
                 "id": "id",
@@ -504,7 +522,7 @@
             }
           }
         ],
-        "tsSignature": "(time: readonly number[], status: readonly (boolean | number)[], x: readonly (readonly number[])[], options?: CoxphOptions): CoxphResult",
+        "tsSignature": "(time: readonly number[], status: readonly (boolean | null | number | string)[], x: readonly (readonly number[])[], options?: CoxphOptions): CoxphResult",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -664,6 +682,24 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values of the inputs in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value; the empty string is missing). Arrays: `status: [<censored value>, <event value>]` codes the status\n(R's `Surv(time, status == <event value>)`; any value not listed and not missing is an error). Formula: the keys\nare columns; the event column of `Surv()` takes `[<censored value>, <event value>]` (exactly two; a value not\nlisted is missing, its row dropped, as in R), a factor or `strata()` column the order of its levels (the first\nthe reference). Without it, the status is read by Surv()'s codings and factor levels are sorted.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               },
               {
                 "id": "ties",
@@ -2017,11 +2053,14 @@
       "test/fuzz1351-mixed-coxme.test.ts",
       "test/fuzz1351-tests-surv.test.ts",
       "test/guide04.test.ts",
+      "test/guide16.test.ts",
       "test/issue13.test.ts",
       "test/issue367.test.ts",
       "test/issue472.test.ts",
       "test/issue87.test.ts",
       "test/levels1451.test.ts",
+      "test/levels146Binary.test.ts",
+      "test/levels146Same.test.ts",
       "test/naaction143review.test.ts",
       "test/numberLevels.test.ts",
       "test/resultAliases.test.ts",

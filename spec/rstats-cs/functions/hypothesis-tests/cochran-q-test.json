@@ -18,10 +18,10 @@
           {
             "id": "y",
             "position": 1,
-            "type": "matrix",
+            "type": "typescript-type",
             "required": true,
-            "tsType": "readonly (readonly number[])[]",
-            "description": "Blocks as rows, treatments as columns, values 0 or 1. Rows with a missing value are dropped.",
+            "tsType": "readonly (readonly (boolean | null | number | string)[])[]",
+            "description": "Blocks as rows, treatments as columns, values 0 or 1 (any two labels with `levels.y`). Rows with a missing\nvalue are dropped.",
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "description": "tsdoc",
@@ -34,9 +34,48 @@
             "pending": [
               "constraints"
             ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "CochranQTestOptions",
+            "default": {},
+            "description": "See {@link CochranQTestOptions}.",
+            "options": [
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values of the responses in order, `{ y: [<0 value>, <1 value>] }`, as R's `factor(x, levels = ...)` (values\nmatched by their text, so `1` and `\"1\"` are one value; the empty string is missing): the test of the responses\nrecoded to 0/1 (any two labels). Any value not listed and not missing is an error.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
           }
         ],
-        "tsSignature": "(y: readonly (readonly number[])[]): ChisqStatTestResult",
+        "tsSignature": "(y: readonly (readonly (boolean | null | number | string)[])[], options?: CochranQTestOptions): ChisqStatTestResult",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -173,6 +212,8 @@
     "tests": [
       "test/degenerate134-htest.test.ts",
       "test/fuzz1351-tests-htestAprop.test.ts",
+      "test/levels146Binary.test.ts",
+      "test/levels146Same.test.ts",
       "test/moreTests.test.ts"
     ],
     "fixtures": [

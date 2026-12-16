@@ -184,7 +184,7 @@
                 "id": "levels",
                 "type": "typescript-type",
                 "required": false,
-                "tsType": "Record<string, readonly string[]>",
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "Explicit response and predictor levels.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -1093,6 +1093,8 @@
       "test/formatAnova1451.test.ts",
       "test/formula122.test.ts",
       "test/formula122edge2.test.ts",
+      "test/levels146Same.test.ts",
+      "test/levels146Widen.test.ts",
       "test/ordinal125.test.ts",
       "test/polr.test.ts",
       "test/regression1443b.test.ts"

@@ -63,6 +63,24 @@
             "description": "See {@link Free1wayOptions}; controls the model, link, and fitting procedure.",
             "options": [
               {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The order of the groups, `{ groups: [...] }`, as R's `factor(groups, levels = ...)` (values matched by their text,\nso `1` and `\"1\"` are one value; the empty string is missing): the first is the reference (control) group of the\neffects. Every label must be listed. Without it, the groups are sorted (numbers in numeric order).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
                 "id": "blocks",
                 "type": "label-vector",
                 "required": false,
@@ -949,6 +967,8 @@
       "test/degenerate134c-htest2.test.ts",
       "test/fuzz1351-tests-htestA2fw.test.ts",
       "test/guide11.test.ts",
+      "test/levels146Order.test.ts",
+      "test/levels146Same.test.ts",
       "test/rest133edge.test.ts",
       "test/rest133free1way.test.ts",
       "test/rest133free1way2.test.ts",

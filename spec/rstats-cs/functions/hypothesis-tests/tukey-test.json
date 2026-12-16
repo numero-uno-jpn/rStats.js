@@ -52,9 +52,48 @@
               "tsType": "typescript",
               "type": "typescript"
             }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "GroupLevelsOptions",
+            "default": {},
+            "description": "See {@link GroupLevelsOptions} (the order of the groups).",
+            "options": [
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing): the first is the control group of the many-to-one tests\n(otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every\nlabel must be listed (any other is an error); a listed label without observations has no group.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
           }
         ],
-        "tsSignature": "(x: Sample, g: readonly GroupLabel[]): PMCMRResult",
+        "tsSignature": "(x: Sample, g: readonly GroupLabel[], options?: GroupLevelsOptions): PMCMRResult",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -210,6 +249,8 @@
     "tests": [
       "test/degenerate134c-htest2.test.ts",
       "test/issue315.test.ts",
+      "test/levels146Order.test.ts",
+      "test/levels146Same.test.ts",
       "test/mcompPMCMR.test.ts",
       "test/rev60.test.ts",
       "test/review60.test.ts",

@@ -39,8 +39,8 @@
             "position": 2,
             "type": "typescript-type",
             "required": false,
-            "tsType": "readonly (boolean | number)[] | undefined",
-            "description": "The event indicator. Right and left censoring: coded as R's `Surv()` reads it, 0/1 (1 an event), 1/2 (2 an\nevent; the coding when the largest value is 2) or true/false (true an event), any other value an error. Interval\ndata: 0 = right, 1 = exact, 2 = left, 3 = interval censored.",
+            "tsType": "readonly (boolean | null | number | string)[] | undefined",
+            "description": "The event indicator. Right and left censoring: coded as R's `Surv()` reads it, 0/1 (1 an event), 1/2 (2 an\nevent; the coding when the largest value is 2) or true/false (true an event), any other value an error; with\n`levels.event`, any two values. Interval data: 0 = right, 1 = exact, 2 = left, 3 = interval censored.",
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "description": "tsdoc",
@@ -108,6 +108,24 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values of the inputs in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value; the empty string is missing). Arrays (right and left censoring): `event: [<censored value>, <event\nvalue>]` codes the event (R's `Surv(time, event == <event value>)`; any value not listed and not missing is an\nerror). Formula: the keys are columns; the event column of `Surv()` takes `[<censored value>, <event value>]`\n(exactly two; a value not listed is missing, its row dropped, as in R), a factor or `strata()` column the order\nof its levels. Without it, the event is read by Surv()'s codings and factor levels are sorted.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               },
               {
                 "id": "time2",
@@ -529,7 +547,7 @@
             }
           }
         ],
-        "tsSignature": "(time: readonly number[], event?: readonly (boolean | number)[], x?: readonly (readonly number[])[], options?: SurvregOptions): SurvregResult",
+        "tsSignature": "(time: readonly number[], event?: readonly (boolean | null | number | string)[], x?: readonly (readonly number[])[], options?: SurvregOptions): SurvregResult",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -656,6 +674,24 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values of the inputs in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value; the empty string is missing). Arrays (right and left censoring): `event: [<censored value>, <event\nvalue>]` codes the event (R's `Surv(time, event == <event value>)`; any value not listed and not missing is an\nerror). Formula: the keys are columns; the event column of `Surv()` takes `[<censored value>, <event value>]`\n(exactly two; a value not listed is missing, its row dropped, as in R), a factor or `strata()` column the order\nof its levels. Without it, the event is read by Surv()'s codings and factor levels are sorted.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               },
               {
                 "id": "init",
@@ -2153,6 +2189,8 @@
       "test/formula122edge2.test.ts",
       "test/fuzz135-survival.test.ts",
       "test/levels1451.test.ts",
+      "test/levels146Binary.test.ts",
+      "test/levels146Same.test.ts",
       "test/naaction143review.test.ts",
       "test/survreg.fixture.test.ts",
       "test/survreg.predict-residual.fixture.test.ts",

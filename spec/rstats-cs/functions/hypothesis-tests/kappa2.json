@@ -18,9 +18,9 @@
           {
             "id": "ratings",
             "position": 1,
-            "type": "matrix",
+            "type": "typescript-type",
             "required": true,
-            "tsType": "readonly (readonly number[])[]",
+            "tsType": "readonly (readonly (null | number | string)[])[]",
             "description": "- An n × 2 matrix (array of rows): the ratings of the two raters for each subject, with at least 2\ncomplete rows.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
@@ -75,6 +75,24 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The order of the rating categories, `{ ratings: [...] }` (values matched by their text, so `1` and `\"1\"` are one\nvalue; the empty string is missing): the order and the number of the categories of the weights, every listed\ncategory counted even without ratings; the ratings may then be labels (strings). Any value not listed is an error.\nWithout it, the categories are the ratings present sorted as text, as irr's (which ignores the levels of a factor:\na difference, differences/).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               }
             ],
             "provenance": {
@@ -89,7 +107,7 @@
             }
           }
         ],
-        "tsSignature": "(ratings: readonly (readonly number[])[], options?: Kappa2Options): Required<KappaResult>",
+        "tsSignature": "(ratings: readonly (readonly (null | number | string)[])[], options?: Kappa2Options): Required<KappaResult>",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -358,6 +376,8 @@
       "test/agreement.test.ts",
       "test/fuzz1351-tests-htestAagree.test.ts",
       "test/issue309.test.ts",
+      "test/levels146Order.test.ts",
+      "test/levels146Same.test.ts",
       "test/review48.test.ts"
     ],
     "fixtures": [

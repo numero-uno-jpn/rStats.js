@@ -20,24 +20,10 @@
             "position": 1,
             "type": "typescript-type",
             "required": true,
-            "tsType": "readonly (boolean | number)[]",
-            "description": "- the binary treatment assignment, one value per unit.",
-            "constraints": [
-              {
-                "kind": "enum",
-                "expression": "value == 0 or value == 1 or value == true or value == false",
-                "message": "tr must be one of 0, 1, true, false",
-                "provenance": {
-                  "expression": "verified",
-                  "kind": "verified",
-                  "message": "verified"
-                },
-                "llmModel": "anthropic/claude-haiku-5.5"
-              }
-            ],
-            "llmModel": "anthropic/claude-haiku-5.5",
+            "tsType": "readonly (boolean | null | number | string)[]",
+            "description": "- the binary treatment assignment, one value per unit (0/1 or booleans; with `levels.tr`, any two values).",
+            "constraints": [],
             "provenance": {
-              "constraints": "verified",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -161,8 +147,8 @@
                 "id": "levels",
                 "type": "typescript-type",
                 "required": false,
-                "tsType": "Readonly<Record<string, readonly string[]>>",
-                "description": "The order of the levels of string covariates (R's factor levels); default code-point order.",
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The order of the levels of string covariates (R's factor levels), keyed by the covariate's name; default\ncode-point order. The key `tr` (1.46.0) is the treatment instead, `{ tr: [<control value>, <treated value>] }`\n(values matched by their text, the empty string missing; any value not listed is an error).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -215,7 +201,7 @@
             }
           }
         ],
-        "tsSignature": "(tr: readonly (boolean | number)[], covariates: Readonly<Record<string, readonly number[] | readonly string[]>>, options?: BalTabOptions): BalTabResult",
+        "tsSignature": "(tr: readonly (boolean | null | number | string)[], covariates: Readonly<Record<string, readonly number[] | readonly string[]>>, options?: BalTabOptions): BalTabResult",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -934,6 +920,9 @@
       "test/degenerate134b-causal.test.ts",
       "test/fuzz1351-causal-fns.test.ts",
       "test/iptwEdge.test.ts",
+      "test/levels146Binary.test.ts",
+      "test/levels146Same.test.ts",
+      "test/levels146Widen.test.ts",
       "test/resultWarnings134b.test.ts",
       "test/weightit.test.ts"
     ],

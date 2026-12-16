@@ -94,6 +94,17 @@
                 "provenance": {
                   "tsType": "typescript"
                 }
+              },
+              {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "description": "Factor form (x, y): the order of the rows and columns, `{ x: [...], y: [...] }`, as R's `table(factor(x, levels = ...), factor(y, levels = ...))`. Values are matched by their text (numbers and booleans may be given; the empty string is missing); every value must be listed (any other is an error), and a listed level without data is a row or column of zeros.",
+                "appliesTo": "factors overload only",
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
             ],
             "tsType": "ChisqTestOptions | undefined",
@@ -203,6 +214,16 @@
                 "default": false,
                 "description": "Use Campbell's N-1 chi-squared statistic.",
                 "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              },
+              {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "description": "Factor form (x, y): the order of the rows and columns, `{ x: [...], y: [...] }`, as R's `table(factor(x, levels = ...), factor(y, levels = ...))`. Values are matched by their text (numbers and booleans may be given; the empty string is missing); every value must be listed (any other is an error), and a listed level without data is a row or column of zeros.",
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "provenance": {
                   "tsType": "typescript"
                 }
@@ -460,6 +481,19 @@
         "widget": "checkbox",
         "label": "N-1 statistic",
         "order": 9
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "label": "Row and column order",
+        "help": "Factor form: the categories of x (rows) and y (columns) in order.",
+        "localized": {
+          "ja": {
+            "label": "行と列の順序",
+            "help": "因子の形: x (行) と y (列) のカテゴリーの順序。"
+          }
+        },
+        "order": 10
       }
     ]
   },

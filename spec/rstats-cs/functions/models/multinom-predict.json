@@ -442,6 +442,7 @@
       "test/degenerate134-followups.test.ts",
       "test/formula122.test.ts",
       "test/formula122edge2.test.ts",
+      "test/levels146Same.test.ts",
       "test/multinomreg.test.ts",
       "test/regression1443.test.ts"
     ],

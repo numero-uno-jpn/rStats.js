@@ -839,6 +839,7 @@
       "test/formula122.test.ts",
       "test/formula122edge2.test.ts",
       "test/fuzz135-survival.test.ts",
+      "test/levels146Same.test.ts",
       "test/survreg.predict-residual.fixture.test.ts",
       "test/survreg.test.ts"
     ],
