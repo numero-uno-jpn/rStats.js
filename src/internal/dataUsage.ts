@@ -252,6 +252,24 @@ export function pairUsage(x: ArrayLike<number>, y: ArrayLike<number>, unit: Data
   return u;
 }
 
+/**
+ * The counts of the samples of a one- or two-sample test that leaves out missing values (NaN): pairs when `paired`
+ * (an incomplete pair left out), one sample, or the two samples apart (parts x and y). `keep` decides which values are
+ * used (default: those not NaN).
+ */
+export function sampleUsage(x: ArrayLike<number>, y?: ArrayLike<number>, paired = false, keep?: (v: number) => boolean): Usage {
+  if (paired && y !== undefined) return pairUsage(x, y, "pair");
+  if (y === undefined) {
+    const u = new Usage("row", x.length);
+    keptValues(x, u, "x", keep);
+    return u;
+  }
+  const u = Usage.ofSamples("row", { x: x.length, y: y.length });
+  keptValues(x, u.sample("x"), "x", keep);
+  keptValues(y, u.sample("y"), "y", keep);
+  return u;
+}
+
 /** The counts of an input of `n` units of which none was left out */
 export function fullUsage(n: number, unit: DataUsageUnit = "row"): DataUsage {
   return { unit, nInput: n, nUsed: n, dropped: [] };
