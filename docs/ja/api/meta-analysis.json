@@ -4263,5 +4263,10 @@
     "hash": "472a8e08ade3",
     "en": "The upper-tail chi-square p-value of Q.w.common.",
     "ja": "Q.w.common のカイ二乗分布の上側確率です。"
+  },
+  "MetaInfluenceResult.action#summary": {
+    "hash": "b5ae40250bab",
+    "en": "The operation represented by each row: omit one study or add one study.",
+    "ja": "各行が表す操作です。研究を1件除外するか、1件追加します。"
   }
 }

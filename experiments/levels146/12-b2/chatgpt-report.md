@@ -48,3 +48,5 @@
 - クリーンルーム確認: R・R パッケージ・GPL ソースは読まず、公開 help・repo・依頼者提供の print-reference.txt のみを使用。検索結果の他パッケージソース抜粋は使用していない。
 
 - 多言語仕上げ: subgroup 検定の行名、共通/変量効果モデル名、metainf/metacum の「除外/追加」ラベルを8言語で翻訳。研究ラベル本体は翻訳せず保持。
+
+- API 翻訳追補: MetaInfluenceResult.action の TSDoc と日本語 API 訳を追加。
