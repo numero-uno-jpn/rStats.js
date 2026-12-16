@@ -270,7 +270,7 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "allZero(prob)",
+            "expression": "length(prob) > 0 and allNonNegativeFinite(prob) and countNonZero(prob) == 0",
             "requires": [
               "prob"
             ],
