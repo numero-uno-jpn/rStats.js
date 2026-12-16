@@ -6,7 +6,7 @@ export const PREFLIGHT_UNKNOWN = Symbol("PREFLIGHT_UNKNOWN");
  * boolean operators, parentheses, and a fixed set of aggregate predicates.
  */
 const TOKEN = /\s*(?:([+-]?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(<=|>=|==|!=|<|>)|([A-Za-z_$][A-Za-z0-9_$]*(?:\.[A-Za-z_$][A-Za-z0-9_$]*)*)|(\()|(\))|(,))/gy;
-const FUNCTIONS = new Set(["length","isFinite","allFinite","allNonNegativeFinite","isInteger","allInteger","sameLength","countDistinct","allMissing","anyDuplicated","countNonZero","allZero"]);
+const FUNCTIONS = new Set(["length","isFinite","allFinite","allNonNegativeFinite","isInteger","allInteger","sameLength","countDistinct","allMissing","anyDuplicated","countNonZero"]);
 export function parsePreflightExpression(source) {
   if (typeof source !== "string" || !source.trim()) throw new SyntaxError("Expression must be a non-empty string");
   const sourceText = source.trim();
@@ -110,7 +110,7 @@ function evaluateNode(node, context) {
       case "allInteger": return list ? list.every((item) => typeof item === "number" && Number.isInteger(item)) : undefined;
       case "sameLength": return list && secondList ? list.length === secondList.length : undefined;
       case "countDistinct": return list ? new Set(list).size : undefined;
-      case "countNonZero": return list && list.every((item) => item === null || item === undefined || (typeof item === "number")) ? list.filter((item) => typeof item === "number" && !Number.isNaN(item) && item !== 0).length : undefined;\n      case "allZero": return list ? list.every((item) => typeof item === "number" && item === 0) : undefined;
+      case "countNonZero": return list && list.every((item) => item === null || item === undefined || (typeof item === "number")) ? list.filter((item) => typeof item === "number" && !Number.isNaN(item) && item !== 0).length : undefined;
       case "allMissing": return list ? list.every((item) => item === null || item === undefined || (typeof item === "number" && Number.isNaN(item))) : undefined;
       case "anyDuplicated": {
         if (!list) return undefined;
