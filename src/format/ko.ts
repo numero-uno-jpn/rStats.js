@@ -255,8 +255,6 @@ const labels: Record<string, string> = {
   methodRandomCi: "변량효과의 신뢰구간",
   methodTauCi: "tau²의 신뢰구간",
   levelMa: "통합 구간의 수준",
-  levelHetstat: "이질성 구간의 수준",
-  levelPredict: "예측 구간의 수준",
   sm: "요약 측도",
   emmean: "emmean",
   "lower.CL": "하한 CL",
