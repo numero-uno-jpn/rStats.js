@@ -45,6 +45,7 @@ describe("format 1.46.0 b2, stage 3", () => {
     expect(metaText).toContain("weights (common)");
     expect(metaText).toContain("weights (random)");
     expect(metaText).toContain("prediction");
+    expect(metaText).toContain("SE");
     expect(metaText).toContain("Details of meta-analysis methods");
     expect(metaText).toContain("tau² estimator");
     expect(metaText).toContain("CI of the random effects");
