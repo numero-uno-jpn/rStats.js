@@ -432,6 +432,32 @@ export function studyUsage(
   return u;
 }
 
+/**
+ * Adds to a mixed model's counts (unit "row") one part per grouping factor (by its name, `g` or `g1:g2` of the data's
+ * columns; a name that is not made of columns, such as a nested term's, gets none), with the unit "subject": the
+ * levels (distinct values, not missing, in the order of first appearance) with a row used are used, those all of
+ * whose rows were left out are left out (R's ngrps after its model frame). The fit is returned.
+ */
+export function withGroups<T extends object>(fit: T, data: object, groups: readonly string[]): T {
+  const u = usageOf(fit);
+  if (u === undefined || u.unit !== "row") return fit;
+  const out = new Set(u.dropped.filter((d) => d.reason !== "zeroWeight").flatMap((d) => d.rows));
+  const cols = data as Record<string, ArrayLike<unknown> | undefined>;
+  const parts: Record<string, DataUsage> = {};
+  for (const g of new Set(groups)) {
+    const names = g.split(":");
+    const columns = names.map((nm) => (Object.hasOwn(cols, nm) ? cols[nm] : undefined));
+    if (columns.some((c) => c === undefined || c.length !== u.nInput)) continue;
+    const id = Array.from({ length: u.nInput }, (_, i) => {
+      const vals = columns.map((c) => c![i]);
+      return vals.some(isMissingValue) ? null : vals.map((v) => `${typeof v}:${String(v)}`).join("\u0000");
+    });
+    parts[g] = subjectUsage(id, Array.from({ length: u.nInput }, (_, i) => i).filter((i) => !out.has(i)));
+  }
+  if (Object.keys(parts).length === 0) return fit;
+  return attachUsage(fit, { ...u, parts: { ...u.parts, ...parts } });
+}
+
 /** The counts of an input of `n` units of which none was left out */
 export function fullUsage(n: number, unit: DataUsageUnit = "row"): DataUsage {
   return { unit, nInput: n, nUsed: n, dropped: [] };
