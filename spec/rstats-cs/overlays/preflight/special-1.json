@@ -1,0 +1,83 @@
+{
+  "formatVersion": "0.1.0",
+  "functions": [
+    {
+      "function": "besselJ",
+      "file": "functions/special/bessel-j.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x is between nu and about 90.9 nu so that the continued fraction needs more than 2^25 terms",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "x is just below nu so that the recurrence needs more than 2^31 steps",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "choose",
+      "file": "functions/special/choose.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not recognised by the function",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "lchoose",
+      "file": "functions/special/lchoose.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not recognised by lchoose",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "psigamma",
+      "file": "functions/special/psigamma.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name not in the known option keys is passed in the options object",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "trigamma",
+      "file": "functions/special/trigamma.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known trigamma options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        }
+      ]
+    }
+  ]
+}
