@@ -7,7 +7,7 @@ import {
   survivalROC, survreg, survSplit, svyglm,
 } from "../src/index.js";
 import { coxme } from "../src/entries/mixed.js";
-import { cvGlmnet, geeglm, glmnet } from "../src/entries/regression.js";
+import { cvGlmnet, geeglm, glmnet, glmNb } from "../src/entries/regression.js";
 import { balTab, match, trimWeights, weightit } from "../src/entries/causal.js";
 import { btm } from "../src/models/bradleyterry.js";
 import { LevelsError } from "../src/internal/levels.js";
@@ -175,6 +175,8 @@ describe("binomial responses: glm, svyglm, glmnet, cvGlmnet, geeglm", () => {
     const s = svyglm(x1, yn, { weights: w, family: "quasibinomial", levels: { y: ["yes", "no"] } });
     close(s.coefficients, [1.19709726100323, -3.60558300227741], 1e-9);
     expect(() => glm(x1, yn, { levels: { y: ["yes", "no"] } })).toThrow(/binomial and quasibinomial families only/);
+    // glmNb's matrix form shares glm's options: its own error (1.46.0)
+    expect(() => glmNb(x1, x2, { levels: { y: ["yes", "no"] } })).toThrow(/glmNb: levels applies to the formula form only/);
     levelsError(() => glm(x1, yn, { family: "binomial", levels: { y: ["yes", "maybe"] } }), "levels.unlisted");
   });
   it("glmnet binomial and multinomial: the class order of R's factor(y, levels = ...)", () => {

@@ -344,3 +344,14 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   - L7 使われなくなった factor-level-map は残す (仕様は加えるだけの方針)。
   - L8 glm・glmer の式の 2 項の応答は reference-first・{min: 1} (3 水準以上でも 1 番目が失敗、残りが成功)、geeglm の 2 項の
     応答は TSDoc どおり 2 つちょうどで binary。tableOneSmd の group は count 2・ordered (SMD は向きによらない)。
+
+## 2026-12-16 (セッション 85) — 仕様の Choices とその後 (メインのセッション)
+
+- **ユーザーの決定 (1 件ずつ)**: S1・S2・L1・L2・L4・L5 は推奨どおり。L3 (roc・rocTest の型) は ③ と一緒に決める。
+  **L7 は推奨と違い「消す」**: 使われなくなった共通の型 factor-level-map を common-types.json から削除 (この repo と
+  rstats-ui に参照がないことを確かめた)。範囲の外の 2 件は今直す。
+- glmNb の行列の形に levels を渡すと glm の名前で "binomial and quasibinomial families only" が出ていた → glmNb の名前で
+  「levels は式の形だけ (行列の形の応答は数)」のエラーに (levels146Binary に試験)。
+- tapply と aggregate の TSDoc に @param options (英日の訳 3 件)。spec:scaffold を流し直して契約の保留が外れた。
+- spec:validate・scaffold --check (差 0、既存の tTest の paired の drift 警告だけ)・typecheck、関係する 16 ファイル
+  (1021 件) 通過。glmNb は入口の検査を足しただけなので全体の試験は省いた。

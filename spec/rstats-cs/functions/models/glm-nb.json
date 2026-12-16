@@ -1164,6 +1164,7 @@
       "test/glmnb142edge.test.ts",
       "test/glmnb142generics.test.ts",
       "test/guide13.test.ts",
+      "test/levels146Binary.test.ts",
       "test/levels146Same.test.ts"
     ],
     "fixtures": [

@@ -912,12 +912,6 @@
       "valueType": "design-contrast"
     },
     {
-      "id": "factor-level-map",
-      "kind": "map",
-      "description": "Map of factor column names to explicit category levels.",
-      "valueType": "string-vector"
-    },
-    {
       "id": "qr-decomposition-or-undefined",
       "kind": "semantic",
       "description": "QR decomposition result or undefined when the model has no design columns.",

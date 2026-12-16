@@ -127,18 +127,17 @@
                 }
               }
             ],
+            "description": "See {@link TapplyOptions} (the order of the groups).",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "<T, R>(x: Float64Array | readonly T[], index: GroupingLabels | readonly GroupingLabels[], fun: (values: T[]) => R, options?: TapplyOptions): TapplyResult<R>",

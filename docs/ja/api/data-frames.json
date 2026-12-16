@@ -289,6 +289,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "aggregate(0)#@param options": {
+    "hash": "abd982d18422",
+    "en": "See {@link AggregateOptions} (the order of the groups).",
+    "ja": "{@link AggregateOptions} を参照してください (群の順序)。"
+  },
   "aggregate(0)#summary": {
     "hash": "b827026f3cec",
     "en": "The function applied to the values of each group, as a data frame. Equivalent to R's `aggregate()`.\n\nFormula form, `aggregate(formula, data, fun)`: `\"y ~ g\"`, `\"y ~ g + h\"`, `\"cbind(y, z) ~ g\"` or `\". ~ g\"` (every\ncolumn not on the right). The grouping variables are all the variables of the right-hand side in order of first\nappearance, whatever its operators (`\"y ~ g:h\"` and `\"y ~ g * h\"` group by g and h); `\"y ~ .\"` groups by every\ncolumn not summarised, and `\"y ~ 1\"` gives one row without a grouping column. The rows with a missing value in any\nvariable of the formula are dropped first. Data frame form, `aggregate(x, by, fun)`: the columns of `x` summarised\nby the label columns of `by` (its keys name them); only the rows with a missing label are dropped, so `fun` sees the\nmissing values of `x`.\n\nThe result has the grouping columns first (with the labels as in the data), then one column per summarised column,\nand one row per non-empty combination of the groups (the first factor varying fastest). When `fun` returns k > 1\nvalues, a summarised column `y` becomes `y.1`, ..., `y.k` (an array) or `y.<name>` (an object of numbers).",
@@ -298,6 +303,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "aggregate(1)#@param options": {
+    "hash": "abd982d18422",
+    "en": "See {@link AggregateOptions} (the order of the groups).",
+    "ja": "{@link AggregateOptions} を参照してください (群の順序)。"
   },
   "aggregate(1)#summary": {
     "hash": "b827026f3cec",
@@ -503,6 +513,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "tapply#@param options": {
+    "hash": "1fe1a8b3dd93",
+    "en": "See {@link TapplyOptions} (the order of the groups).",
+    "ja": "{@link TapplyOptions} を参照してください (群の順序)。"
   },
   "tapply#summary": {
     "hash": "44bacecbeba9",

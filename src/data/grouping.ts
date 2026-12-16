@@ -198,6 +198,8 @@ export interface TapplyResult<R> {
  * tapply([1, 2, 3, 4], ["b", "a", "b", "a"], (v) => v.length); // { dim: [2], dimnames: [["a", "b"]], values: [2, 2] }
  * ```
  *
+ * @param options See {@link TapplyOptions} (the order of the groups).
+ *
  * @category Data frames
  */
 export function tapply<T, R>(x: readonly T[] | Float64Array, index: GroupingLabels | readonly GroupingLabels[], fun: (values: T[]) => R, options: TapplyOptions = {}): TapplyResult<R> {
@@ -448,6 +450,8 @@ function aggregateRows(
  * ```ts
  * aggregate("y ~ g", { y: [1, 2, 3, 4], g: ["b", "a", "b", "a"] }, mean); // { g: ["a", "b"], y: [3, 2] }
  * ```
+ *
+ * @param options See {@link AggregateOptions} (the order of the groups).
  *
  * @category Data frames
  */

@@ -666,6 +666,11 @@ export function glmNb(x: string | MatrixInput | Sample, y: DataFrame | Sample, o
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["start", "weights", "offset"]); // generated: na-normalize.mjs
+  // the matrix form shares glm's options, whose levels codes a binomial response (1.46.0): a count has none, and the
+  // error would otherwise come in glm's name
+  if (typeof x !== "string" && options.levels !== undefined) {
+    throw new RangeError("glmNb: levels applies to the formula form only (the response of the matrix form is a count, not two labels)");
+  }
   const { initTheta, maxit: maxitGiven, link, ...rest } = options;
   const maxit = Math.floor(maxitGiven ?? 100);
   if (!(maxit > 0 && maxit < Infinity)) throw new RangeError("maximum number of iterations must be > 0");
