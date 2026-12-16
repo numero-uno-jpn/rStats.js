@@ -3353,46 +3353,25 @@
         {
           "index": 0,
           "when": "k is not a number (including NaN)",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "not isFinite(k)",
-            "requires": [
-              "k"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires distinguishing a non-number from NaN; the current DSL has no type-test or NaN-only predicate for scalar inputs."
           }
         },
         {
           "index": 1,
           "when": "k is infinite",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "not isFinite(k)",
-            "requires": [
-              "k"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires distinguishing positive or negative infinity from NaN; the current DSL exposes finiteness but not an infinity-only predicate."
           }
         },
         {
           "index": 2,
           "when": "scale is not a number (including NaN)",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "not isFinite(scale)",
-            "requires": [
-              "scale"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires distinguishing a non-number from NaN; the current DSL has no type-test or NaN-only predicate for scalar inputs."
           }
         },
         {
