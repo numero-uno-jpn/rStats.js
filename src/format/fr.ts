@@ -781,6 +781,7 @@ const messages: Record<string, string> = {
   usageIncompleteBlock: "exclusion de {units} pour données incomplètes",
   usageEmptyGroup: "exclusion de {units} avec tout leur groupe",
   usageInvalidValue: "exclusion de {units} pour valeurs non valides",
+  usageUnmatched: "exclusion de {units} sans appariement",
 };
 
 /** The method names and names of estimates of the tests (the English strings the results carry) */

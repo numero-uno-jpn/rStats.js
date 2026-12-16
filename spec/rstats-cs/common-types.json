@@ -4785,7 +4785,7 @@
     {
       "id": "data-drop-reason",
       "kind": "semantic",
-      "description": "Why units were left out: a missing value (missing), a missing weight (missingWeight), a weight of 0 (zeroWeight: the row stays in a fit's rows and per-row outputs but is not counted as used, as R's nobs), an infinite value where only finite values are used (nonFinite), a missing group label (missingLabel), a value not among the levels of the option levels (notInLevels), a pair with a missing member (incompletePair), a block with a missing cell (incompleteBlock), the unit's group left out as a whole (emptyGroup), or a value outside the range the computation takes (invalidValue).",
+      "description": "Why units were left out: a missing value (missing), a missing weight (missingWeight), a weight of 0 (zeroWeight: the row stays in a fit's rows and per-row outputs but is not counted as used, as R's nobs), an infinite value where only finite values are used (nonFinite), a missing group label (missingLabel), a value not among the levels of the option levels (notInLevels), a pair with a missing member (incompletePair), a block with a missing cell (incompleteBlock), the unit's group left out as a whole (emptyGroup), a value outside the range the computation takes (invalidValue), or a unit to be matched that found no match and is in no pair (unmatched).",
       "acceptedValues": [
         "missing",
         "missingWeight",
@@ -4796,7 +4796,8 @@
         "incompletePair",
         "incompleteBlock",
         "emptyGroup",
-        "invalidValue"
+        "invalidValue",
+        "unmatched"
       ]
     },
     {

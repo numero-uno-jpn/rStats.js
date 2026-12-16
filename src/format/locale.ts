@@ -784,6 +784,7 @@ const messages: Record<string, string> = {
   usageIncompleteBlock: "{units} left out as incomplete",
   usageEmptyGroup: "{units} left out with the whole of their group",
   usageInvalidValue: "{units} left out for invalid values",
+  usageUnmatched: "{units} left out without a match",
 };
 
 /** English: the default locale, and the fallback of the others */

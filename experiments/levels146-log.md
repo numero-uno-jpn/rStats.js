@@ -956,3 +956,13 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
 - 3 体目のエージェントの Choices U28〜U31 はユーザーの確認待ち。
 - U28〜U31 はユーザーが推奨どおりに決定 (2026-12-16)。ChatGPT への 1 つ目の依頼 (段階 (b) のレビュー) は chatgpt/levels-146-review
   (6f5c7343、差分は experiments/levels146-review-b/ に 8 つに分けた) を push してユーザーに渡した。
+
+## 2026-12-16 (セッション 86、メイン) — ChatGPT のレビュー (1 回目) と B1 の修正
+
+- 報告 experiments/levels146-review-b-chatgpt.md (chatgpt/levels-146-review 71a98910 から取り込み)。所見 1 件 (B1、medium)。
+  ChatGPT 自身が「8 つの差分は全部取得したが、すべての変更を同じ深さで精読してはいない」と書いた (浅めのレビュー)。
+- **B1 (本物、実行して再現)**: match の dataUsage が、マッチの見つからなかった単位を数えず「除外なし」(0 組でも nUsed = nInput)。
+  ユーザーの決定 (推奨): 新しい理由 `unmatched` で除外に数える。どの対にも入らない単位 (caliper の有無によらず。caliper のとき
+  R の index.dropped と同じ行) を 0 始まりで。型・仕様 (data-drop-reason)・表示の 8 言語 (usageUnmatched、TSV にも)・日本語の API・
+  CHANGELOG・試験 (test/match.test.ts: 再現 3 例と R の全ケースで不変式と index.dropped との一致)。
+- ユーザーの決定: ChatGPT に深い 2 回目のレビューを頼む (危ない所を 2〜3 ファイルずつ逐語的に)。

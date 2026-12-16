@@ -48,8 +48,8 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
   counts (`unit`: rows, pairs of a paired test, blocks, studies of a meta-analysis, subjects, series, the cells of a
   table of counts, groups of counts of successes and trials or of a mixed model's grouping factor), how many units it
   was given (`nInput`) and used (`nUsed`), and those left out by reason (`missing`, `missingWeight`, `zeroWeight`,
-  `nonFinite`, `missingLabel`, `notInLevels`, `incompletePair`, `incompleteBlock`, `emptyGroup`, `invalidValue`) and
-  variable, with their 0-based rows (`dropped`), and the counts of each sample, group, fit of a comparison, subject or
+  `nonFinite`, `missingLabel`, `notInLevels`, `incompletePair`, `incompleteBlock`, `emptyGroup`, `invalidValue`, and
+  `unmatched`: the units `match` found no match for, in no pair) and variable, with their 0-based rows (`dropped`), and the counts of each sample, group, fit of a comparison, subject or
   grouping factor's levels (`parts`). Also when nothing was left out (`dropped: []`). Not an R object: its counts were
   compared with R's `nobs()`, `naprint(na.action)`, the degrees of freedom of the complete cases, `n.id` and `ngrps()`
   (experiments/levels146/06-datausage/01-counts). `nUsed` of a Cox model is the rows used (R's `fit$n`), not R's

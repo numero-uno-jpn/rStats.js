@@ -72,3 +72,33 @@ describe("match: inputs", () => {
     expect(fit.warnings).toEqual([fixture.match_none_within_caliper.warnings]);
   });
 });
+
+// 1.46.0 (b), ChatGPT's review B1: the units to be matched that found no match (and are in no pair) are left out of
+// dataUsage as "unmatched" (before, dataUsage reported every row as used)
+describe("match: dataUsage", () => {
+  it("leaves out the unmatched units, in R's index.dropped with a caliper", () => {
+    setSeed(1234);
+    expect(match([1, 0], [0, 100], { caliper: 0.0001 }).dataUsage).toEqual(
+      { unit: "row", nInput: 2, nUsed: 1, dropped: [{ reason: "unmatched", count: 1, rows: [0] }] });
+    setSeed(1234);
+    const fit = match([1, 1, 1, 0, 0, 0], [0.1, 0.5, 5, 0.12, 0.48, 0.9], { caliper: 0.5 });
+    expect(fit.indexDropped).toEqual([3]);
+    expect(fit.dataUsage).toEqual({ unit: "row", nInput: 6, nUsed: 5, dropped: [{ reason: "unmatched", count: 1, rows: [2] }] });
+    setSeed(1234);
+    expect(match([1, 1, 0, 0, 0], [0.1, 0.5, 0.12, 0.48, 0.9]).dataUsage).toEqual({ unit: "row", nInput: 5, nUsed: 5, dropped: [] });
+  });
+  it("counts the units of R's index.dropped and keeps nInput = nUsed + the dropped on R's cases", () => {
+    for (const key of keys) {
+      const { set, estimand, M, caliper } = parse(key);
+      const data = fixture.data[set];
+      setSeed(1234);
+      const fit = match(data.tr, data.X.map(Number), { estimand, M, ...(caliper === undefined ? {} : { caliper }) });
+      const du = fit.dataUsage!;
+      const left = du.dropped.reduce((s, d) => s + d.count, 0);
+      expect(du.nInput, key).toBe(du.nUsed + left);
+      const inPairs = new Set([...fit.indexTreated, ...fit.indexControl]);
+      for (const d of du.dropped) for (const r of d.rows) expect(inPairs.has(r + 1), key).toBe(false);
+      if (fit.indexDropped !== null) expect(du.dropped.flatMap((d) => d.rows).map((r) => r + 1), key).toEqual(fit.indexDropped);
+    }
+  });
+});

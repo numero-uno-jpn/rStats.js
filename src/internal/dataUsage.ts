@@ -39,7 +39,9 @@ export type DataUsageUnit = "row" | "pair" | "block" | "study" | "subject" | "se
  * - `"incompletePair"`: a pair with a missing value in either member;
  * - `"incompleteBlock"`: a block with a missing value in one of its cells;
  * - `"emptyGroup"`: the unit's group was left out as a whole;
- * - `"invalidValue"`: a value outside the range the computation takes.
+ * - `"invalidValue"`: a value outside the range the computation takes;
+ * - `"unmatched"`: a unit to be matched (`match`) that found no match (within the caliper, or none left without
+ *   replacement) and is in no pair.
  *
  * @category Hypothesis tests
  */
@@ -53,7 +55,8 @@ export type DataDropReason =
   | "incompletePair"
   | "incompleteBlock"
   | "emptyGroup"
-  | "invalidValue";
+  | "invalidValue"
+  | "unmatched";
 
 /**
  * Units left out for one reason (and one set of variables), in {@link DataUsage}'s `dropped`.

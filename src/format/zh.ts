@@ -781,6 +781,7 @@ const messages: Record<string, string> = {
   usageIncompleteBlock: "排除不完整的 {units}",
   usageEmptyGroup: "随所在组整体排除 {units}",
   usageInvalidValue: "因无效值排除 {units}",
+  usageUnmatched: "因无匹配排除 {units}",
 };
 
 /** The method names and names of estimates of the tests (the English strings the results carry) */

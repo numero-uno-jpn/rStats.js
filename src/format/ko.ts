@@ -781,6 +781,7 @@ const messages: Record<string, string> = {
   usageIncompleteBlock: "불완전한 {units} 제외",
   usageEmptyGroup: "그룹 전체와 함께 {units} 제외",
   usageInvalidValue: "유효하지 않은 값으로 {units} 제외",
+  usageUnmatched: "매칭 상대가 없어 {units} 제외",
 };
 
 /** The method names and names of estimates of the tests (the English strings the results carry) */

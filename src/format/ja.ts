@@ -779,6 +779,7 @@ const messages: Record<string, string> = {
   usageIncompleteBlock: "不完全な {units}を除外",
   usageEmptyGroup: "群ごと {units}を除外",
   usageInvalidValue: "無効な値で {units}を除外",
+  usageUnmatched: "マッチがなく {units}を除外",
 };
 
 /** The common method names and names of estimates of the tests (the English strings the results carry) */
