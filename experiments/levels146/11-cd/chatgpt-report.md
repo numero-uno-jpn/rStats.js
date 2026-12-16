@@ -91,3 +91,11 @@
 - 未判定: その他の関数・欄。検出力・標本サイズ計算の設定値、モデル object、推定結果等は除外。
 - 検査: apply / schema validate / scaffold check は未実行。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、入力一覧と当該 repo の契約・TSDoc の説明のみを根拠にした。関数本体・ソース抜粋は参照していない。
+
+## 区切り B — hypothesis-tests-5 (2026-12-16)
+
+- 対象: `inputs/hypothesis-tests-5.json`。説明に明示された生存時間・イベント・群・重み・共変量・サンプル・度数等を対象にした。
+- 付与: **41 欄 / 19 関数**。根拠説明を各 overlay 欄に保持。
+- 未判定: その他の関数・欄。survival model / fitted model、予測・残差の出力、検定オプション等は入力データ列として扱っていない。
+- 検査: apply / schema validate / scaffold check は未実行。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、入力一覧と当該 repo の契約・TSDoc の説明のみを根拠にした。関数本体・ソース抜粋は参照していない。
