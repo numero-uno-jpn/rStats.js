@@ -252,9 +252,17 @@
         {
           "index": 0,
           "when": "x and y have incompatible numbers of observations",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "x and y have incompatible numbers of observations: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "two-vectors"
+            ],
+            "expression": "not sameLength(x, y)",
+            "requires": [
+              "x",
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -276,9 +284,18 @@
         {
           "index": 3,
           "when": "use is all.obs and any input contains NaN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "use is all.obs and any input contains NaN: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "two-vectors"
+            ],
+            "expression": "options.use == \"all.obs\" and (anyMissing(x) or anyMissing(y))",
+            "requires": [
+              "x",
+              "y",
+              "options.use"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -314,9 +331,17 @@
         {
           "index": 0,
           "when": "x and y have incompatible numbers of observations",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "x and y have incompatible numbers of observations: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "two-vectors"
+            ],
+            "expression": "not sameLength(x, y)",
+            "requires": [
+              "x",
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -338,9 +363,18 @@
         {
           "index": 3,
           "when": "use is all.obs and any input contains NaN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "use is all.obs and any input contains NaN: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "two-vectors"
+            ],
+            "expression": "options.use == \"all.obs\" and (anyMissing(x) or anyMissing(y))",
+            "requires": [
+              "x",
+              "y",
+              "options.use"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -557,9 +591,16 @@
         {
           "index": 5,
           "when": "a weight is negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "a weight is negative: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -569,10 +610,10 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "length(options.weights) != length(x)",
+            "expression": "not sameLength(x, options.weights)",
             "requires": [
-              "options.weights",
-              "x"
+              "x",
+              "options.weights"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -766,7 +807,7 @@
           "when": "vec contains a NaN element",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "vec contains a NaN element: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+            "description": "The condition identifies NaN elements specifically. The available allFinite predicate also rejects positive and negative Infinity, so it cannot isolate NaN without conflating this error with distinct non-finite inputs."
           }
         },
         {
@@ -913,9 +954,17 @@
         {
           "index": 1,
           "when": "x contains NaN and naRm is false",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition distinguishes NaN from other non-finite values, but the current expression vocabulary only tests finiteness as a whole."
+          "preflight": {
+            "overloads": [
+              "vector"
+            ],
+            "expression": "options.naRm == false and anyMissing(x)",
+            "requires": [
+              "x",
+              "options.naRm"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1288,9 +1337,16 @@
         {
           "index": 0,
           "when": "the data is an empty list",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "the data is an empty list: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(data) == 0",
+            "requires": [
+              "data"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1316,7 +1372,7 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "options.confidenceLevel <= 0 or options.confidenceLevel >= 1",
+            "expression": "not (isFinite(options.confidenceLevel) and options.confidenceLevel > 0 and options.confidenceLevel < 1)",
             "requires": [
               "options.confidenceLevel"
             ],
@@ -1841,17 +1897,33 @@
         {
           "index": 1,
           "when": "a probability is outside [0, 1] by more than 100 machine epsilons",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "a probability is outside [0, 1] by more than 100 machine epsilons: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "single-probability"
+            ],
+            "expression": "probs < -0.00000000000002220446049250313 or probs > 1.00000000000002220446049250313",
+            "requires": [
+              "probs"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 2,
           "when": "x contains NaN and naRm is false",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition distinguishes NaN from other non-finite values, but the current expression vocabulary only tests finiteness as a whole."
+          "preflight": {
+            "overloads": [
+              "single-probability",
+              "probability-vector"
+            ],
+            "expression": "options.naRm == false and anyMissing(x)",
+            "requires": [
+              "x",
+              "options.naRm"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1917,7 +1989,7 @@
           "when": "options.center is an array whose length differs from the number of columns of x",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "options.center is an array whose length differs from the number of columns of x: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+            "description": "The expected length is the number of columns in matrix x, which is the length of each nested row; the DSL cannot index a row or inspect all row lengths to derive that column count."
           }
         },
         {
@@ -1925,7 +1997,7 @@
           "when": "options.scale is an array whose length differs from the number of columns of x",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "options.scale is an array whose length differs from the number of columns of x: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+            "description": "The expected length is the number of columns in matrix x, which is the length of each nested row; the DSL cannot index a row or inspect all row lengths to derive that column count."
           }
         }
       ]
@@ -2071,7 +2143,7 @@
           "when": "keep is a mask whose length differs from the number of rows in data",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "keep is a mask whose length differs from the number of rows in data: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+            "description": "The mask length must be compared with the row count of a data-frame object. The DSL has no data-frame row-count accessor, and length(data) would count columns rather than rows."
           }
         },
         {
@@ -2129,8 +2201,7 @@
           "when": "nbins is null",
           "preflight": {
             "overloads": [
-              "sig-01",
-              "sig-02"
+              "sig-01"
             ],
             "expression": "nbins == null",
             "requires": [
@@ -2145,7 +2216,7 @@
           "when": "nbins is NaN",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "nbins is NaN: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+            "description": "The condition identifies NaN specifically. The DSL's isFinite predicate returns false for both NaN and positive/negative Infinity, and no NaN-only predicate is available."
           }
         },
         {
@@ -2153,8 +2224,7 @@
           "when": "nbins truncated towards 0 is negative",
           "preflight": {
             "overloads": [
-              "sig-01",
-              "sig-02"
+              "sig-01"
             ],
             "expression": "nbins <= -1",
             "requires": [
@@ -2167,9 +2237,16 @@
         {
           "index": 3,
           "when": "nbins is 2^31 or larger",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "nbins is 2^31 or larger: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "nbins >= 2147483648",
+            "requires": [
+              "nbins"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
