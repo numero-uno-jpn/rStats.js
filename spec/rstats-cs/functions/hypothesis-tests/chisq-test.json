@@ -397,6 +397,12 @@
         "type": "string",
         "required": false,
         "description": "Null-value label field inherited from the shared test result type; not populated by chisqTest."
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0): the units counted, how many were given and used, and those left out by reason.",
+        "required": false
       }
     ]
   },

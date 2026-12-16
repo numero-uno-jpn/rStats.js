@@ -124,7 +124,7 @@
             }
           }
         ],
-        "tsSignature": "(residuals: readonly number[], options?: { frequency?: number; df?: number; }): { statistic: number; parameter: number; pValue: number; lag: number; warnings: string[]; }",
+        "tsSignature": "(residuals: readonly number[], options?: { frequency?: number; df?: number; }): DataUsageResult & { statistic: number; parameter: number; pValue: number; lag: number; warnings: string[]; }",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -149,7 +149,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"

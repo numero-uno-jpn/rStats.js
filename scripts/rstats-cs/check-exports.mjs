@@ -149,6 +149,10 @@ function matchesCommonType(type, typeId, active = new Set()) {
     if (constraint && constraint !== type) return matchesCommonType(constraint, typeId, active);
   }
   const definition = commonTypeById.get(typeId);
+  // A type met again inside its own check with the same TypeScript type matches (the outer check decides: a
+  // coinductive check of recursive records such as data-usage's parts and the syntax trees, 1.46.0); with another
+  // TypeScript type it is unverified, as before
+  if (definition && active.has(`${typeId}#${type.id}`)) return true;
   if (!definition || active.has(typeId)) return null;
   if (definition.kind === "scalar") {
     if (typeId === "undefined") return (type.flags & ts.TypeFlags.Undefined) !== 0;
@@ -176,6 +180,7 @@ function matchesCommonType(type, typeId, active = new Set()) {
       if (!item) return null;
       const nextActive = new Set(active);
       nextActive.add(typeId);
+      nextActive.add(`${typeId}#${type.id}`);
       return matchesCommonType(item, definition.itemType, nextActive);
     }
     const expected = vectorElementCategories.get(typeId);
@@ -209,6 +214,7 @@ function matchesCommonType(type, typeId, active = new Set()) {
     if (!valueType) return null;
     const nextActive = new Set(active);
     nextActive.add(typeId);
+    nextActive.add(`${typeId}#${type.id}`);
     return matchesCommonType(valueType, definition.valueType, nextActive);
   }
   if (definition.kind === "record" && Array.isArray(definition.fields)) {
@@ -218,6 +224,7 @@ function matchesCommonType(type, typeId, active = new Set()) {
     }
     const nextActive = new Set(active);
     nextActive.add(typeId);
+    nextActive.add(`${typeId}#${type.id}`);
     const properties = checker.getPropertiesOfType(type);
     const actualByName = new Map(properties.map((property) => [property.getName(), property]));
     let hasUnverifiedField = false;
@@ -247,6 +254,7 @@ function matchesCommonType(type, typeId, active = new Set()) {
 
   const nextActive = new Set(active);
   nextActive.add(typeId);
+  nextActive.add(`${typeId}#${type.id}`);
   const allowsNullish = definition.variants.some((variantId) => variantId === "undefined" || variantId === "null");
   const constituents = (type.flags & ts.TypeFlags.Union) !== 0
     ? type.types.filter((member) => allowsNullish || (member.flags & (ts.TypeFlags.Undefined | ts.TypeFlags.Null | ts.TypeFlags.Void)) === 0)

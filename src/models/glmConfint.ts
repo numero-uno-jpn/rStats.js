@@ -11,6 +11,7 @@
 // rounding, at most 100 iterations): the deviance is stationary at the estimate, so R's rule on its relative change
 // stops while the coefficients, the dispersion and the score statistic can still move by about sqrt(epsilon).
 
+import type { DataUsageResult } from "../internal/dataUsage.js";
 // generated: na-normalize.mjs (import)
 import { naOptions } from "../internal/missing.js";
 import { qnorm } from "../distributions/normal.js";
@@ -151,7 +152,7 @@ export function glmConfint(
   lower: number[];
   /** Upper limits, one per coefficient (R's second column, `97.5 %` by default). */
   upper: number[];
-} {
+} & DataUsageResult {
   checkOptions(options, GLM_CONFINT_KEYS, "glmConfint"); // generated: option-keys.mjs
   options = naOptions(options, ["parm"]); // generated: na-normalize.mjs
   // on the scaled fit (scaledView); the limits scaled back

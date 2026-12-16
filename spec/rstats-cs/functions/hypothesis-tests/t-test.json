@@ -397,6 +397,12 @@
         "id": "warnings",
         "type": "string-vector",
         "description": "Warnings emitted by the procedure; currently an empty array in the implementation."
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0): the units counted, how many were given and used, and those left out by reason.",
+        "required": false
       }
     ]
   },

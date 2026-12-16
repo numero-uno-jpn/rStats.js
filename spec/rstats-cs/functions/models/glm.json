@@ -1124,6 +1124,12 @@
         "description": "Frozen copy of options used for formula-model refitting; formula overload only.",
         "conditional": "overload == formula",
         "required": false
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0): the units counted, how many were given and used, and those left out by reason.",
+        "required": false
       }
     ]
   },

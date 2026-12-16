@@ -734,6 +734,7 @@
     "tests": [
       "test/degenerate134c-htest2.test.ts",
       "test/format.test.ts",
+      "test/formatDataUsage146.test.ts",
       "test/fuzz1351-tests-Bpower.test.ts",
       "test/guide15.test.ts",
       "test/issue197.test.ts",

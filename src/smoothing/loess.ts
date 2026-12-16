@@ -556,7 +556,7 @@ export function predictLoess(fit: LoessResult, newdata: readonly number[] | read
   residualScale?: number;
   /** The degrees of freedom one.delta^2 / two.delta (with `se`). */
   df?: number;
-} {
+} & DataUsageResult {
   checkOptions(options, PREDICT_LOESS_KEYS, "predictLoess"); // generated: option-keys.mjs
   newdata = naNumbers(newdata); // generated: na-normalize.mjs
   const st = typeof fit === "object" && fit !== null && typeof fit.loessState === "object" && fit.loessState !== null ? fit.loessState : undefined;

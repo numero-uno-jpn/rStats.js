@@ -656,3 +656,43 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
 - **U23 形の判定**: 推奨 = dataUsage を外してから表・族・結果のリストを判定する。他の案 = 今のまま (dataUsage があると表だけの
   結果 (confint など) が表と判定されず、generic の表示に変わっていた)。理由: 1.45 までの表示を保つ (「表示のほかの部分は
   変えない」)。結果のリストの判定でも dataUsage を部分に数えない。
+
+### 区切り 3: 仕様 (rStats-CS)
+- 調べたこと: 契約の結果の欄は `result: { type, fields: [{ id, type, description, required?, conditional?, provenance?,
+  pending? }] }`。対象 299 のうち 290 は scaffold の契約で `fields: []`・provenance fields "scaffold"・pending ["fields"]
+  (機械の値で毎回作り直される)。9 は手書き (draft) で、結果の型は共通の record 型 (t-test-result など、項目の集合が
+  TypeScript と一致することを check-exports が見る)。開始時、`spec:validate` は 33 件の不一致で落ちていた (前の段で HTest などに
+  dataUsage が入り、11 の record 型と食い違った)。生成物 (generated/ui-api-metadata.json) は 15:13 の古い物で、作り直した後の
+  `scaffold --check` は 38 ファイルの差 (試験の参照に dataUsage146 が加わる 25・formatDataUsage146 13、effectSize の既定値の
+  出どころ 3)。
+- 共通の型 (common-types.json): `data-usage` (record: unit・nInput・nUsed・dropped・parts?)、`data-usage-unit` (semantic、8 値)、
+  `data-drop-reason` (semantic、10 値)、`data-drop` (record)、`data-drop-vector`、`data-usage-map` (map、値は data-usage)。
+  12 の record 型 (t-test-result・glm-result など 11 と test-result) に `dataUsage` (任意) を足した。
+- 手書きの契約 9 つ: `result.fields` に dataUsage を足した (`experiments/levels146/07-format/spec-draft-fields.mjs`)。
+- scaffold の契約: `scripts/rstats-cs/scaffold.mjs` が、全 overload の結果 (object) が TypeScript で `dataUsage` を宣言して
+  いるとき、`result.fields` にその項目を書く (型 data-usage、required と説明は TypeScript・TSDoc から、provenance つき)。
+  一覧の pending ("fields") は残る (ほかの項目は未定)。これで check-exports が全契約で項目の有無・任意・形を確かめる。
+- TypeScript に dataUsage が出ていなかった 14 関数 (前の段の申し送り: confint・predict・glmPredict・glmConfint・confintRma・
+  predictRma・regtest・predictRmaMv・netmeasures・netsplit・predictLoess・boxTest・dmTest・checkresiduals) の戻り値の型に
+  `& DataUsageResult` を足した (型だけ、`07-format/type-results.py`)。最初は import を na-normalize.mjs の生成の印の直後に
+  入れてしまい、印の前へ移した (生成の 1 行を割らない)。残る 3 関数は overload の一つが配列を返す (trimWeights の数値の形・
+  polrPredict のクラス・rqAnova のリスト) ので項目を書かない。対象外の tsumTOST は共有の型に dataUsage を持つので項目が付く
+  (任意、実行時は付かない)。`07-format/spec-coverage.mjs`: 対象 299 のうち 296 + 手書き … 契約に項目のある関数 297。
+- check-exports の再帰: data-usage の parts は data-usage の map (再帰) で、今の検査は再帰で「確かめられない」(null) に
+  なり、record 型 (t-test-result など) 全体が確かめられないに落ちる。同じ TypeScript の型で同じ共通の型に戻ったときは一致と
+  する (余帰納、外側の検査が決める) 3 行を足した。確かめられない形の検査は 465 → 84 (構文木の record も確かめられるように
+  なり、新しい不一致は 0)。README に 1 文と「Data usage」の節。
+- `npm run spec:validate` は通る。`scaffold.mjs --check` は差なし (exit 0、drift の警告は以前からの tTest の paired 1 件だけ;
+  作り直しの 1 回目に 14 関数の「signature changed」の警告が出るのは型を変えたため)。関係する試験 6 ファイルと typecheck が通る。
+
+### Choices (区切り 3)
+- **U24 scaffold の契約への書き方**: 推奨 = scaffold が TypeScript から dataUsage の項目を書く (一覧は pending のまま)。
+  他の案 = (a) 手で human として書く (scaffold の決まりでは「一覧は決まった」になり、他の項目が無いのに pending が消える)、
+  (b) 契約には書かず README と共通の型だけ。理由: 決まり (機械の値は毎回作り直し、手書きは残す・未定は pending) に沿い、
+  check-exports が全契約で確かめられる。
+- **U25 型に出ていない 14 関数**: 推奨 = 戻り値の型に `& DataUsageResult` を足す (型だけ)。他の案 = 契約から外す。理由:
+  実行時に付くので、型と契約に出すのが正しい (前の段の申し送り)。配列を返す overload のある 3 関数は書かない。
+- **U26 check-exports の再帰**: 推奨 = 同じ TypeScript の型で戻った再帰は一致 (余帰納)。他の案 = 今のまま (dataUsage を
+  持つ record 型の検査がすべて「確かめられない」に落ちる)。理由: 検査を弱めない。新しい不一致は出なかった。
+- **U27 tsumTOST**: 推奨 = 契約に任意の項目が付くまま (共有の結果の型による)。他の案 = tsumTOST の型を分ける。理由: 型の
+  変更が大きく、任意の項目なので誤りではない。

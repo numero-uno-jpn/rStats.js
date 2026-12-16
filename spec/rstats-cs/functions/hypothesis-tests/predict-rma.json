@@ -130,7 +130,7 @@
             }
           }
         ],
-        "tsSignature": "(object: RmaResult, options?: PredictRmaOptions): { pred: number | number[]; se: number | number[]; \"ci.lb\": number | number[]; \"ci.ub\": number | number[]; \"pi.lb\": number | number[]; \"pi.ub\": number | number[]; warnings: string[]; }",
+        "tsSignature": "(object: RmaResult, options?: PredictRmaOptions): DataUsageResult & { pred: number | number[]; se: number | number[]; \"ci.lb\": number | number[]; \"ci.ub\": number | number[]; \"pi.lb\": number | number[]; \"pi.ub\": number | number[]; warnings: string[]; }",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -155,7 +155,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"

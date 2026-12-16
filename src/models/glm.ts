@@ -1534,7 +1534,7 @@ export function glmPredict(
   nonEstimable?: number[];
   /** R's warning for those rows; present only when there are some. */
   warnings?: string[];
-} {
+} & DataUsageResult {
   checkOptions(options, GLM_PREDICT_KEYS, "glmPredict"); // generated: option-keys.mjs
   options = naOptions(options, ["newdata", "newoffset"]); // generated: na-normalize.mjs
   // on the scaled fit (scaledView), with the new offset and the dispersion scaled alike; predictions and standard

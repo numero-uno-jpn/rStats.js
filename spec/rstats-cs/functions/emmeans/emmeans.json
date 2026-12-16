@@ -1591,7 +1591,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -2609,6 +2622,7 @@
       "test/arrows135edge.test.ts",
       "test/check1351Fixes-emmixed.test.ts",
       "test/cs145Lib.test.ts",
+      "test/dataUsage146.test.ts",
       "test/debug144-emmeans.test.ts",
       "test/degenerate134b-emmeans.test.ts",
       "test/emmeans123.test.ts",

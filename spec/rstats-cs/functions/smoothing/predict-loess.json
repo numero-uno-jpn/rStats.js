@@ -99,7 +99,7 @@
             ]
           }
         ],
-        "tsSignature": "(fit: LoessResult, newdata: readonly (readonly number[])[] | readonly number[], options?: PredictLoessOptions): { fit: number[]; se?: number[]; residualScale?: number; df?: number; }",
+        "tsSignature": "(fit: LoessResult, newdata: readonly (readonly number[])[] | readonly number[], options?: PredictLoessOptions): DataUsageResult & { fit: number[]; se?: number[]; residualScale?: number; df?: number; }",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -124,7 +124,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"

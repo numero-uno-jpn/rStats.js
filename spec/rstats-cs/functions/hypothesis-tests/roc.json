@@ -426,7 +426,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -949,6 +962,7 @@
       "test/check1351Fixes-p3u.test.ts",
       "test/check1351Fixes.test.ts",
       "test/ciCoords.test.ts",
+      "test/dataUsage146.test.ts",
       "test/degenerate134c-htest2.test.ts",
       "test/diag135RocEdge.test.ts",
       "test/fitState.test.ts",

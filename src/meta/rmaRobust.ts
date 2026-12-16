@@ -374,7 +374,7 @@ export function predictRmaMv(fit: RmaMvResult, options: PredictRmaMvOptions = {}
    * of its own here (experiments/check134-C2-rma.json).
    */
   warnings: string[];
-} {
+} & DataUsageResult {
   checkOptions(options, PREDICT_RMA_MV_KEYS, "predictRmaMv"); // generated: option-keys.mjs
   options = naOptions(options, ["newmods"]); // generated: na-normalize.mjs
   const m = rmaMvModel(fit);

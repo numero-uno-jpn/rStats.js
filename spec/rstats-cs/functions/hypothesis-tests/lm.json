@@ -360,7 +360,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -889,6 +902,7 @@
       "test/compare134.test.ts",
       "test/core129influence.test.ts",
       "test/cs145Lib.test.ts",
+      "test/dataUsage146.test.ts",
       "test/debug144-emmeans.test.ts",
       "test/debug144.test.ts",
       "test/degenerate134-models.test.ts",
@@ -909,6 +923,7 @@
       "test/format.test.ts",
       "test/format1442.test.ts",
       "test/formatAnova1451.test.ts",
+      "test/formatDataUsage146.test.ts",
       "test/formatLocales.test.ts",
       "test/formula122.test.ts",
       "test/formula122edge2.test.ts",

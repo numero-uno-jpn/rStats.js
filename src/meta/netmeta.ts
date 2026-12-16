@@ -436,7 +436,7 @@ export function netsplit(fit: NetmetaResult): Record<"direct.random" | "indirect
    * of its own here (experiments/check134-C-net.json).
    */
   warnings: string[];
-} {
+} & DataUsageResult {
   const n = fit.trts.length; const z = qnorm(0.5 + fit.level / 2) as number; const comps: [number, number][] = [];
   // pairs in treatment order; a pair with the reference group is written "other:reference" (as netmeta), the first
   // treatment without one (netmeta: "B:A", "C:A", "B:C"), the pairs staying in treatment order ("A:B", "D:C" with
@@ -590,7 +590,7 @@ export function netmeasures(fit: NetmetaResult, options: { random?: boolean } = 
    * of its own here (experiments/check134-C-net.json).
    */
   warnings: string[];
-} {
+} & DataUsageResult {
   checkOptions(options, NETMEASURES_KEYS, "netmeasures"); // generated: option-keys.mjs
   const kind = options.random === false ? "common" : "random"; const n = fit.trts.length; const DS = fit[`seTE.direct.${kind}`].values;
   const proportion: Record<string, number> = {}; const cs = extremeEffectScale(fit.TE, fit.seTE);

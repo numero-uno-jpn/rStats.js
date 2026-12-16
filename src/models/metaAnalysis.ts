@@ -1540,7 +1540,7 @@ export function confintRma(
   "tau2.min": string;
   /** R's warnings, each once, in R's order (an empty array when there are none): those of the fit. confint gives none of its own (experiments/check134-C2-rma.json). */
   warnings: string[];
-} {
+} & DataUsageResult {
   checkOptions(options, CONFINT_RMA_KEYS, "confintRma"); // generated: option-keys.mjs
   const type = options.type ?? (object.method === "GENQ" || object.method === "GENQM" ? "GENQ" : "QP"),
     level = metaforLevel(options.level ?? object.level),
@@ -1664,7 +1664,7 @@ export function predictRma(
   "pi.ub": number | number[];
   /** R's warnings, each once, in R's order (an empty array when there are none): those of the fit. predict gives none of its own (experiments/check134-C2-rma.json). */
   warnings: string[];
-} {
+} & DataUsageResult {
   checkOptions(options, PREDICT_RMA_KEYS, "predictRma"); // generated: option-keys.mjs
   options = naOptions(options, ["newmods"]); // generated: na-normalize.mjs
   const level = metaforLevel(options.level ?? object.level),
@@ -1738,7 +1738,7 @@ export function regtest(
   warnings: string[];
   /** The fitted meta-regression (model "rma" with retFit). */
   fit?: RmaResult;
-} {
+} & DataUsageResult {
   if (isOptionsObject(viOrOptions)) checkOptions(viOrOptions, REGTEST_KEYS, "regtest"); // generated: option-keys.mjs
   checkOptions(maybeOptions, REGTEST_KEYS, "regtest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs

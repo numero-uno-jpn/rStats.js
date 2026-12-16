@@ -222,6 +222,12 @@
         "type": "string",
         "required": false,
         "description": "Optional distribution parameter label inherited from HTest; not populated by fisherTest."
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0): the units counted, how many were given and used, and those left out by reason.",
+        "required": false
       }
     ]
   },

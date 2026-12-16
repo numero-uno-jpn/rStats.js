@@ -103,6 +103,7 @@
       "test/formatAll.test.ts",
       "test/formatAnova1451.test.ts",
       "test/formatData.test.ts",
+      "test/formatDataUsage146.test.ts",
       "test/formatDictionaries.test.ts",
       "test/formatLocales.test.ts",
       "test/guide12.test.ts"
