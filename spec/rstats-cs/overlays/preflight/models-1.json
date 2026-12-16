@@ -8,17 +8,31 @@
         {
           "index": 0,
           "when": "the confidence level is not strictly between 0 and 1 (here equal to 1)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "betaregConfint condition 0 (the confidence level is not strictly between 0 and 1 (here equal to 1)): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.level <= 0 or options.level >= 1",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "the confidence level is not strictly between 0 and 1 (here equal to 0)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "betaregConfint condition 1 (the confidence level is not strictly between 0 and 1 (here equal to 0)): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.level <= 0 or options.level >= 1",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -228,9 +242,16 @@
         {
           "index": 0,
           "when": "more than one options object is given",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "clmAnova condition 0 (more than one options object is given): the check requires enumerating or validating dynamic object keys."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(rest) > 1",
+            "requires": [
+              "rest"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -475,9 +496,17 @@
         {
           "index": 0,
           "when": "the table has a row count different from the number of levels",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "countsToBinomial condition 0 (the table has a row count different from the number of levels): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not sameLength(table, levels)",
+            "requires": [
+              "table",
+              "levels"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -521,9 +550,18 @@
         {
           "index": 3,
           "when": "foldid length differs from the length of a multinomial response",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "cvGlmnet condition 3 (foldid length differs from the length of a multinomial response): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          "preflight": {
+            "overloads": [
+              "sig-02"
+            ],
+            "expression": "options.family == \"multinomial\" and not sameLength(options.foldid, y)",
+            "requires": [
+              "options.family",
+              "options.foldid",
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -813,17 +851,31 @@
         {
           "index": 2,
           "when": "all responses are zero",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "glmNb condition 2 (all responses are zero): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-02"
+            ],
+            "expression": "length(y) > 0 and countNonZero(y) == 0",
+            "requires": [
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 3,
           "when": "a response is negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "glmNb condition 3 (a response is negative): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-02"
+            ],
+            "expression": "allFinite(y) and not allNonNegativeFinite(y)",
+            "requires": [
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -977,9 +1029,17 @@
         {
           "index": 0,
           "when": "s contains a zero or negative value",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "glmnetCoef condition 0 (s contains a zero or negative value): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "(isFinite(s) and s <= 0) or (allFinite(s) and (not allNonNegativeFinite(s) or countNonZero(s) < length(s)))",
+            "requires": [
+              "s"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1015,9 +1075,18 @@
         {
           "index": 1,
           "when": "a penalty value s is zero",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "glmnetPredict condition 1 (a penalty value s is zero): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02",
+              "sig-03"
+            ],
+            "expression": "(isFinite(options.s) and options.s == 0) or (allFinite(options.s) and countNonZero(options.s) < length(options.s))",
+            "requires": [
+              "options.s"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1031,9 +1100,19 @@
         {
           "index": 3,
           "when": "the offset length differs from the number of rows of newx",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "glmnetPredict condition 3 (the offset length differs from the number of rows of newx): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02",
+              "sig-03"
+            ],
+            "expression": "not sameLength(options.offset, newx)",
+            "requires": [
+              "options.offset",
+              "newx"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1078,9 +1157,17 @@
         {
           "index": 2,
           "when": "a predictor or numeric response value is not finite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "glmnet condition 2 (a predictor or numeric response value is not finite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x) or not allFinite(y)",
+            "requires": [
+              "x",
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1110,9 +1197,17 @@
         {
           "index": 6,
           "when": "a poisson response is all zero, so the intercept has no finite estimate",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "glmnet condition 6 (a poisson response is all zero, so the intercept has no finite estimate): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.family == \"poisson\" and length(y) > 0 and countNonZero(y) == 0",
+            "requires": [
+              "options.family",
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -1169,17 +1264,32 @@
         {
           "index": 0,
           "when": "a count in the table is negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "loglin condition 0 (a count in the table is negative): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "allFinite(table.counts) and not allNonNegativeFinite(table.counts)",
+            "requires": [
+              "table"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "the starting table has a different length from the table counts",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "loglin condition 1 (the starting table has a different length from the table counts): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not sameLength(options.start, table.counts)",
+            "requires": [
+              "options.start",
+              "table"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1859,9 +1969,16 @@
         {
           "index": 1,
           "when": "level is 1, which is not strictly between 0 and 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "polrConfint condition 1 (level is 1, which is not strictly between 0 and 1): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.level == 1",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2105,17 +2222,35 @@
         {
           "index": 0,
           "when": "the corners do not satisfy 0 < a < b < c",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "psiHampel condition 0 (the corners do not satisfy 0 < a < b < c): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "isFinite(options.a) and isFinite(options.b) and isFinite(options.c) and not (options.a > 0 and options.b > options.a and options.c > options.b)",
+            "requires": [
+              "options.a",
+              "options.b",
+              "options.c"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "a corner is not finite (for example c is Infinity)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "psiHampel condition 1 (a corner is not finite (for example c is Infinity)): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(options.a) and isFinite(options.b) and isFinite(options.c))",
+            "requires": [
+              "options.a",
+              "options.b",
+              "options.c"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -2127,9 +2262,16 @@
         {
           "index": 0,
           "when": "the tuning constant k is zero",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "psiHuber condition 0 (the tuning constant k is zero): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.k == 0",
+            "requires": [
+              "options.k"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2151,23 +2293,16 @@
           "index": 2,
           "when": "the tuning constant k is NaN",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "psiHuber condition 2 (the tuning constant k is NaN): the needed value is not available through a stable, named input path in this overload."
+            "code": "unsupported-structure",
+            "description": "The condition is NaN-specific for options.k. isFinite rejects both NaN and Infinity, and the DSL has no NaN-only predicate; using not isFinite would conflate this condition with the separate Infinity case."
           }
         },
         {
           "index": 3,
           "when": "the tuning constant k is infinite",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "not isFinite(options.k)",
-            "requires": [
-              "options.k"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition is Infinity-specific for options.k. isFinite rejects both Infinity and NaN, and the DSL has no Infinity-only predicate; using not isFinite would conflate this condition with the separate NaN case."
           }
         }
       ]
@@ -2179,17 +2314,31 @@
         {
           "index": 0,
           "when": "the object has fewer than 3 levels",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "qvcalc condition 0 (the object has fewer than 3 levels): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(object.estimate) < 3",
+            "requires": [
+              "object"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "the covariance matrix contains a non-finite value",
-          "preflightUnsupported": {
-            "code": "requires-computation",
-            "description": "qvcalc condition 1 (the covariance matrix contains a non-finite value): a numerical result or data-derived quantity must first be computed."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(object.vcov)",
+            "requires": [
+              "object"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -2339,9 +2488,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "level <= 0 or level >= 1",
+            "expression": "options.level <= 0 or options.level >= 1",
             "requires": [
-              "level"
+              "options.level"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2388,9 +2537,17 @@
         {
           "index": 2,
           "when": "se is \"rank\" and iid is false",
-          "preflightUnsupported": {
-            "code": "requires-computation",
-            "description": "rqSummary condition 2 (se is \"rank\" and iid is false): a numerical result or data-derived quantity must first be computed."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.se == \"rank\" and options.iid == false",
+            "requires": [
+              "options.se",
+              "options.iid"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2400,9 +2557,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "level <= 0 or level >= 1",
+            "expression": "options.level <= 0 or options.level >= 1",
             "requires": [
-              "level"
+              "options.level"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2445,9 +2602,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "not (isInteger(maxit) and maxit > 0)",
+            "expression": "not (isInteger(options.maxit) and options.maxit > 0)",
             "requires": [
-              "maxit"
+              "options.maxit"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2460,9 +2617,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "not (isFinite(eps) and eps > 0)",
+            "expression": "not (isFinite(options.eps) and options.eps > 0)",
             "requires": [
-              "eps"
+              "options.eps"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2579,7 +2736,7 @@
           "when": "the lengths of y and mu differ",
           "preflight": {
             "overloads": [
-              "sig-02"
+              "sig-01"
             ],
             "expression": "not sameLength(y, mu)",
             "requires": [
@@ -2595,7 +2752,7 @@
           "when": "a prior weight is negative",
           "preflight": {
             "overloads": [
-              "sig-02"
+              "sig-01"
             ],
             "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
             "requires": [
@@ -2624,8 +2781,7 @@
           "when": "y and mu have different lengths",
           "preflight": {
             "overloads": [
-              "sig-01",
-              "sig-02"
+              "sig-01"
             ],
             "expression": "not sameLength(y, mu)",
             "requires": [
@@ -2641,9 +2797,9 @@
           "when": "all counts in y are zero",
           "preflight": {
             "overloads": [
-              "sig-02"
+              "sig-01"
             ],
-            "expression": "length(y) > 0 and allFinite(y) and allNonNegativeFinite(y) and countNonZero(y) == 0",
+            "expression": "length(y) > 0 and countNonZero(y) == 0",
             "requires": [
               "y"
             ],
@@ -2656,7 +2812,7 @@
           "when": "a count in y is negative",
           "preflight": {
             "overloads": [
-              "sig-02"
+              "sig-01"
             ],
             "expression": "allFinite(y) and not allNonNegativeFinite(y)",
             "requires": [
@@ -2671,9 +2827,9 @@
           "when": "a mean in mu is not positive",
           "preflight": {
             "overloads": [
-              "sig-02"
+              "sig-01"
             ],
-            "expression": "length(mu) > 0 and not (allFinite(mu) and allNonNegativeFinite(mu) and countNonZero(mu) == length(mu))",
+            "expression": "allFinite(mu) and (not allNonNegativeFinite(mu) or countNonZero(mu) < length(mu))",
             "requires": [
               "mu"
             ],
@@ -2686,7 +2842,7 @@
           "when": "a prior weight is negative",
           "preflight": {
             "overloads": [
-              "sig-02"
+              "sig-01"
             ],
             "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
             "requires": [
@@ -2707,7 +2863,7 @@
           "when": "y and mu have different lengths",
           "preflight": {
             "overloads": [
-              "sig-02"
+              "sig-01"
             ],
             "expression": "not sameLength(y, mu)",
             "requires": [
@@ -2731,9 +2887,9 @@
           "when": "a prior weight is negative",
           "preflight": {
             "overloads": [
-              "sig-02"
+              "sig-01"
             ],
-            "expression": "not allNonNegativeFinite(options.weights)",
+            "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
             "requires": [
               "options.weights"
             ],
