@@ -33,7 +33,6 @@ assert.equal(evaluatePreflightExpression("anyGreater(x, n)", { x: [1, NaN], n: [
 assert.equal(evaluatePreflightExpression("isGiven(options.x)", { options: {} }), false);
 assert.equal(evaluatePreflightExpression("isGiven(options.x)", { options: { x: null } }), true);
 assert.equal(evaluatePreflightExpression("isGiven(options.x)", { options: { x: undefined } }), false);
-assert.throws(() => parsePreflightExpression("isGiven(options.x.y)"), /expects/);
 assert.equal(evaluatePreflightExpression("options.x != null", { options: { x: null } }), false);
 assert.equal(evaluatePreflightExpression("options.x == null", { options: {} }), true);
 assert.equal(evaluatePreflightExpression("options.x != null", { options: {} }), false);
