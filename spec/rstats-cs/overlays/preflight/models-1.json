@@ -1574,9 +1574,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "level <= 0 or level >= 1",
+            "expression": "options.level <= 0 or options.level >= 1",
             "requires": [
-              "level"
+              "options.level"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1908,7 +1908,7 @@
             ],
             "expression": "not (isInteger(options.control.maxiter) and options.control.maxiter > 0)",
             "requires": [
-              "options.control.maxiter"
+              "options.control"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2318,7 +2318,7 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "length(object.estimate) < 3",
+            "expression": "length(object.ability) < 3 or length(object.estimate) < 3",
             "requires": [
               "object"
             ],
@@ -2390,9 +2390,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "not (isInteger(maxit) and maxit > 0)",
+            "expression": "not (isInteger(options.maxit) and options.maxit > 0)",
             "requires": [
-              "maxit"
+              "options.maxit"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2736,7 +2736,7 @@
           "when": "the lengths of y and mu differ",
           "preflight": {
             "overloads": [
-              "sig-01"
+              "sig-02"
             ],
             "expression": "not sameLength(y, mu)",
             "requires": [
@@ -2752,7 +2752,7 @@
           "when": "a prior weight is negative",
           "preflight": {
             "overloads": [
-              "sig-01"
+              "sig-02"
             ],
             "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
             "requires": [
@@ -2781,7 +2781,7 @@
           "when": "y and mu have different lengths",
           "preflight": {
             "overloads": [
-              "sig-01"
+              "sig-02"
             ],
             "expression": "not sameLength(y, mu)",
             "requires": [
@@ -2797,7 +2797,7 @@
           "when": "all counts in y are zero",
           "preflight": {
             "overloads": [
-              "sig-01"
+              "sig-02"
             ],
             "expression": "length(y) > 0 and countNonZero(y) == 0",
             "requires": [
@@ -2812,7 +2812,7 @@
           "when": "a count in y is negative",
           "preflight": {
             "overloads": [
-              "sig-01"
+              "sig-02"
             ],
             "expression": "allFinite(y) and not allNonNegativeFinite(y)",
             "requires": [
@@ -2827,7 +2827,7 @@
           "when": "a mean in mu is not positive",
           "preflight": {
             "overloads": [
-              "sig-01"
+              "sig-02"
             ],
             "expression": "allFinite(mu) and (not allNonNegativeFinite(mu) or countNonZero(mu) < length(mu))",
             "requires": [
@@ -2842,7 +2842,7 @@
           "when": "a prior weight is negative",
           "preflight": {
             "overloads": [
-              "sig-01"
+              "sig-02"
             ],
             "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
             "requires": [
@@ -2863,7 +2863,7 @@
           "when": "y and mu have different lengths",
           "preflight": {
             "overloads": [
-              "sig-01"
+              "sig-02"
             ],
             "expression": "not sameLength(y, mu)",
             "requires": [
@@ -2887,7 +2887,7 @@
           "when": "a prior weight is negative",
           "preflight": {
             "overloads": [
-              "sig-01"
+              "sig-02"
             ],
             "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
             "requires": [
