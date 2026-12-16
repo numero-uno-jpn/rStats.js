@@ -40,7 +40,8 @@ describe("format 1.46.0 b2, stage 4", () => {
       expect(mText).toContain(locale.messages.metaMethods);
       expect(mText).toContain(locale.labels["w.common"]);
       expect(mText).toContain(locale.labels["w.random"]);
-      expect(mText).toContain(locale.messages.metaHeterogeneityTest);
+      expect(locale.messages.metaHeterogeneityTest).toBeTruthy();
+      expect(mText).not.toContain("metaHeterogeneityTest");
       expect(mText).toContain(common);
       expect(mText).toContain(random);
       expect(sgText).toContain(between);
