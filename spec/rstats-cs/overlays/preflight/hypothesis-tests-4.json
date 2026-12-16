@@ -46,17 +46,31 @@
         {
           "index": 3,
           "when": "bw is a number that is not positive and finite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(options.bw) and options.bw > 0)",
+            "requires": [
+              "options.bw"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 4,
           "when": "adjust is NaN",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.adjust)",
+            "requires": [
+              "options.adjust"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -70,9 +84,16 @@
         {
           "index": 6,
           "when": "method is null",
-          "preflightUnsupported": {
-            "code": "choice-validation",
-            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.method == null",
+            "requires": [
+              "options.method"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -188,9 +209,16 @@
         {
           "index": 6,
           "when": "power is not a number",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(power)",
+            "requires": [
+              "power"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
