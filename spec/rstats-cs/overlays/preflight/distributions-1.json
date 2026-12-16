@@ -240,7 +240,7 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "not allNonNegativeFinite(prob)",
+            "expression": "allFinite(prob) and not allNonNegativeFinite(prob)",
             "requires": [
               "prob"
             ],
@@ -285,7 +285,7 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "not allNonNegativeFinite(x)",
+            "expression": "allFinite(x) and not allNonNegativeFinite(x)",
             "requires": [
               "x"
             ],
