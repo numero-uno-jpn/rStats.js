@@ -98,7 +98,7 @@
           "when": "a response value lies outside the closed interval [0, 1]",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "betareg condition 0 (a response value lies outside the closed interval [0, 1]): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The response column is selected by the left-hand side of a formula, so its name is dynamic. The DSL cannot parse the formula and then use the parsed response name as a data-frame path to check every value against [0, 1]."
           }
         },
         {
@@ -160,7 +160,7 @@
           "when": "the response is constant, so the precision has no finite estimate",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "betareg condition 6 (the response is constant, so the precision has no finite estimate): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+            "description": "The constant-response check needs the distinct-value count of the formula's response column. That column name is determined by parsing the formula, and the DSL cannot resolve it to a fixed data-frame path."
           }
         },
         {
@@ -198,7 +198,7 @@
           "when": "a player in the contests is missing from the given levels",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "btm condition 2 (a player in the contests is missing from the given levels): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+            "description": "Player identifiers are read from two dynamically named contest columns and then compared with a separately supplied levels list. The DSL cannot dereference a column using a name stored in another option or compute the union of both columns."
           }
         },
         {
@@ -206,7 +206,7 @@
           "when": "the formula names a contest-level variable but no contestCovariates are given",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "btm condition 3 (the formula names a contest-level variable but no contestCovariates are given): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+            "description": "The condition requires parsing the formula to identify whether it names a contest-level variable, then checking whether contestCovariates was supplied. The DSL has no formula parser or AST predicate."
           }
         },
         {
@@ -230,7 +230,7 @@
           "when": "the predictors do not have one row per player of levels",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "btm condition 6 (the predictors do not have one row per player of levels): the check requires inspecting collection contents, dimensions, or row/column relationships."
+            "description": "The predictor object has dynamically named columns and must have one row per player in levels. The DSL cannot enumerate predictor columns or obtain a data-frame row count."
           }
         }
       ]
@@ -303,8 +303,8 @@
           "index": 2,
           "when": "level is NaN",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "clmConfint condition 2 (level is NaN): the needed value is not available through a stable, named input path in this overload."
+            "code": "unsupported-structure",
+            "description": "level is a scalar NaN-only case. isFinite rejects both NaN and Infinity, and the DSL has no NaN-only predicate; the ordinary interval guard handles finite values outside (0, 1), but cannot distinguish NaN from Infinity here."
           }
         },
         {
@@ -475,8 +475,8 @@
           "index": 6,
           "when": "the length of start differs from the number of parameters (here 2 thresholds plus 1 coefficient)",
           "preflightUnsupported": {
-            "code": "requires-fit",
-            "description": "clm condition 6 (the length of start differs from the number of parameters (here 2 thresholds plus 1 coefficient)): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+            "code": "unsupported-structure",
+            "description": "The required start-vector length depends on the formula's threshold count and the number of design-matrix coefficients after factor expansion. The DSL cannot parse formula terms or derive the expanded parameter count."
           }
         },
         {
@@ -514,7 +514,7 @@
           "when": "a row of the table has a length different from the number of levels",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "countsToBinomial condition 1 (a row of the table has a length different from the number of levels): the check requires inspecting collection contents, dimensions, or row/column relationships."
+            "description": "The condition requires checking the length of every nested row against the number of levels. The DSL can inspect the outer table length but cannot iterate over rows or read each row's length."
           }
         }
       ]
@@ -651,7 +651,7 @@
           "when": "newoffset length differs from the number of retained rows",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "geePredict condition 1 (newoffset length differs from the number of retained rows): the check requires inspecting collection contents, dimensions, or row/column relationships."
+            "description": "newoffset must match the number of rows retained after newdata's missing-row handling. The DSL has no data-frame row-count or retained-row-count accessor, so length(newdata) would not represent the required count."
           }
         }
       ]
@@ -1077,7 +1077,7 @@
           "when": "s contains NaN",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "glmnetCoef condition 1 (s contains NaN): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+            "description": "s may be either a scalar or a vector, and the condition is NaN-specific. isFinite rejects NaN and Infinity alike, while anyMissing only scans flat arrays and does not identify scalar NaN."
           }
         },
         {
@@ -1085,7 +1085,7 @@
           "when": "s contains positive infinity",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "glmnetCoef condition 2 (s contains positive infinity): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "s may be either a scalar or a vector, and the condition is positive-Infinity-specific. allFinite/isFinite also reject NaN and negative Infinity; the DSL has no positive-Infinity-only aggregate for this scalar-or-vector union."
           }
         }
       ]
@@ -1148,9 +1148,18 @@
         {
           "index": 4,
           "when": "a multinomial fit is given a nonzero offset",
-          "preflightUnsupported": {
-            "code": "requires-fit",
-            "description": "glmnetPredict condition 4 (a multinomial fit is given a nonzero offset): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          "preflight": {
+            "overloads": [
+              "sig-02",
+              "sig-03"
+            ],
+            "expression": "fit.family == \"multinomial\" and countNonZero(options.offset) > 0",
+            "requires": [
+              "fit",
+              "options.offset"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -1180,8 +1189,8 @@
           "index": 1,
           "when": "the predictor matrix has fewer than two rows or columns, or its rows have unequal length",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "glmnet condition 1 (the predictor matrix has fewer than two rows or columns, or its rows have unequal length): the needed value is not available through a stable, named input path in this overload."
+            "code": "unsupported-structure",
+            "description": "The condition combines a minimum row count, a minimum column count, and equal lengths for every nested row. The DSL can read the outer length but cannot index rows or inspect all nested row lengths."
           }
         },
         {
@@ -1205,7 +1214,7 @@
           "when": "a binomial response value lies outside [0, 1]",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "glmnet condition 3 (a binomial response value lies outside [0, 1]): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The binomial response is a numeric vector and must be elementwise within [0, 1]. allNonNegativeFinite can detect negative values but there is no aggregate upper-bound predicate to detect values greater than 1 across the vector."
           }
         },
         {
@@ -1220,8 +1229,8 @@
           "index": 5,
           "when": "a lower coefficient limit is positive",
           "preflightUnsupported": {
-            "code": "requires-fit",
-            "description": "glmnet condition 5 (a lower coefficient limit is positive): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+            "code": "unsupported-structure",
+            "description": "lowerLimits accepts either a scalar or a vector and the error is triggered by any positive element. The DSL has no any-greater-than aggregate for a mixed-sign vector; allNonNegativeFinite only helps when every element is nonnegative."
           }
         },
         {
@@ -1398,7 +1407,7 @@
           "when": "a starting table is given whose length differs from the number of table cells",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "loglm condition 0 (a starting table is given whose length differs from the number of table cells): the check requires inspecting collection contents, dimensions, or row/column relationships."
+            "description": "The expected number of table cells is the product of the entries in the table's dimension vector. The DSL has no vector reduction/product or indexed access to multiply all dimension entries."
           }
         },
         {
@@ -1429,8 +1438,8 @@
           "index": 4,
           "when": "a frequency in the data frame is negative",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "loglm condition 4 (a frequency in the data frame is negative): the needed value is not available through a stable, named input path in this overload."
+            "code": "unsupported-structure",
+            "description": "The frequency column is named by the formula's response term, so the relevant values are not available under a fixed data-frame path. The DSL cannot parse the formula and dynamically select that column."
           }
         },
         {
@@ -1438,7 +1447,7 @@
           "when": "a factor value is not among the levels given in options.levels",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "loglm condition 5 (a factor value is not among the levels given in options.levels): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+            "description": "The factor values in formula-selected data columns must be checked for membership in options.levels. The DSL has no dynamic formula-column lookup or elementwise membership predicate."
           }
         },
         {
@@ -1481,16 +1490,16 @@
           "index": 1,
           "when": "which contains an index outside the free parameters",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "mleProfile condition 1 (which contains an index outside the free parameters): the needed value is not available through a stable, named input path in this overload."
+            "code": "requires-fit",
+            "description": "The valid index range is determined by the fitted model's free-parameter vector; it is not a fixed scalar input and requires inspecting the fit's parameterization."
           }
         },
         {
           "index": 2,
           "when": "zmax is NaN",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "mleProfile condition 2 (zmax is NaN): the needed value is not available through a stable, named input path in this overload."
+            "code": "unsupported-structure",
+            "description": "zmax is NaN specifically. isFinite rejects both NaN and Infinity, and the DSL has no NaN-only predicate; using not isFinite would conflate this case with a distinct non-finite value."
           }
         },
         {
@@ -1564,7 +1573,7 @@
           "when": "the fit is a weighted fit",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "modelTables condition 0 (the fit is a weighted fit): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+            "description": "Whether the model was fitted with weights is stored in the fitted model frame/call and is not exposed as a stable scalar argument to modelTables."
           }
         },
         {
@@ -1609,7 +1618,7 @@
           "when": "a fit was made from a different number of observations or has a different number of response levels",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "multinomAnova condition 1 (a fit was made from a different number of observations or has a different number of response levels): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+            "description": "Observation counts and response-level sets must be compared across fitted multinomial models. Those values are retained inside each fit and require inspecting the fitted objects."
           }
         }
       ]
@@ -1637,8 +1646,8 @@
           "index": 1,
           "when": "options.level is NaN",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "multinomConfint condition 1 (options.level is NaN): the needed value is not available through a stable, named input path in this overload."
+            "code": "unsupported-structure",
+            "description": "options.level is NaN specifically. isFinite rejects both NaN and Infinity, and the DSL has no NaN-only predicate; using not isFinite would conflate this case with the separate out-of-range level condition."
           }
         },
         {
@@ -1788,7 +1797,7 @@
           "when": "theta is NaN",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "negativeBinomial condition 1 (theta is NaN): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+            "description": "theta is NaN specifically. isFinite rejects both NaN and Infinity, and the DSL has no NaN-only predicate; using not isFinite would conflate this case with a distinct non-finite value."
           }
         }
       ]
@@ -1816,8 +1825,8 @@
           "index": 1,
           "when": "fits have different responses, rows or weights",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "nlsAnova condition 1 (fits have different responses, rows or weights): the check requires inspecting collection contents, dimensions, or row/column relationships."
+            "code": "requires-fit",
+            "description": "Response identity, retained rows, and weights must be compared across nonlinear-model fits; these are fit-frame properties, not fixed scalar arguments."
           }
         },
         {
@@ -1861,8 +1870,8 @@
           "index": 1,
           "when": "level is NaN",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "nlsConfint condition 1 (level is NaN): the needed value is not available through a stable, named input path in this overload."
+            "code": "unsupported-structure",
+            "description": "level is NaN specifically. isFinite rejects both NaN and Infinity, and the DSL has no NaN-only predicate; using not isFinite would conflate this case with the separate out-of-range level condition."
           }
         },
         {
@@ -1891,8 +1900,8 @@
           "index": 0,
           "when": "the columns of newdata do not all have the same length",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "nlsPredict condition 0 (the columns of newdata do not all have the same length): the needed value is not available through a stable, named input path in this overload."
+            "code": "unsupported-structure",
+            "description": "The condition compares the lengths of all columns in newdata. The DSL has no data-frame column enumeration or row-count accessor, so it cannot verify that every column has the same length."
           }
         },
         {
@@ -1938,7 +1947,7 @@
           "when": "a starting value is infinite",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "nls condition 3 (a starting value is infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+            "description": "The starting values are stored in a named object whose keys depend on the model parameters. allFinite could inspect the values but would also reject NaN, whereas this condition isolates Infinity; the DSL cannot safely enumerate the parameter values and distinguish the non-finite cases."
           }
         },
         {
@@ -1946,7 +1955,7 @@
           "when": "a response or predictor value is infinite",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "nls condition 4 (a response or predictor value is infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+            "description": "The response and predictor columns are selected by names parsed from the formula and data frame. A recursive allFinite check on the whole data frame would also inspect nonnumeric factor/string columns and cannot isolate Infinity from NaN."
           }
         },
         {
@@ -2064,8 +2073,8 @@
           "index": 2,
           "when": "level is NaN",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "polrConfint condition 2 (level is NaN): the needed value is not available through a stable, named input path in this overload."
+            "code": "unsupported-structure",
+            "description": "level is NaN specifically. isFinite rejects both NaN and Infinity, and the DSL has no NaN-only predicate; using not isFinite would conflate this case with the separate out-of-range level condition."
           }
         },
         {
@@ -2094,8 +2103,8 @@
           "index": 1,
           "when": "a factor predictor in newdata has a level not seen when fitting",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "polrPredict condition 1 (a factor predictor in newdata has a level not seen when fitting): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+            "code": "requires-fit",
+            "description": "The allowed factor levels are stored in the fitted model's xlevels; comparing newdata values against them requires reading fit metadata and factor-level sets."
           }
         },
         {
@@ -2111,7 +2120,7 @@
           "when": "rowNames length differs from the number of rows in newdata",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "polrPredict condition 3 (rowNames length differs from the number of rows in newdata): the check requires inspecting collection contents, dimensions, or row/column relationships."
+            "description": "rowNames length must be compared with the number of rows in a data-frame object. The DSL cannot enumerate its columns or obtain its row count."
           }
         },
         {
@@ -2127,7 +2136,7 @@
           "when": "rowNames is given without newdata and its length differs from the number of fitted observations",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "polrPredict condition 5 (rowNames is given without newdata and its length differs from the number of fitted observations): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+            "description": "When newdata is absent, the expected rowNames length is the number of observations retained in the fitted model frame; that count is stored in fit metadata."
           }
         }
       ]
@@ -2208,7 +2217,7 @@
           "when": "the response factor has fewer than three levels",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "polr condition 4 (the response factor has fewer than three levels): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+            "description": "The response factor is selected by the formula's left-hand side and its levels are stored in the data/factor metadata. The DSL cannot parse the formula and resolve that response column."
           }
         },
         {
@@ -2231,7 +2240,7 @@
           "when": "an offset value is infinite",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "polr condition 6 (an offset value is infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+            "description": "The offset is a vector and this condition is Infinity-specific. allFinite rejects NaN as well as Infinity, and the DSL has no elementwise Infinity-only predicate."
           }
         },
         {
@@ -2534,8 +2543,8 @@
           "index": 0,
           "when": "the two fits do not both have exactly one tau, or their taus differ",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "rqAnova condition 0 (the two fits do not both have exactly one tau, or their taus differ): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "requires-fit",
+            "description": "The condition compares the tau vectors retained by two quantile-regression fits, including their lengths and elementwise equality; the fit model objects are required."
           }
         },
         {
@@ -2587,8 +2596,8 @@
           "index": 2,
           "when": "the direct bandwidth h places tau minus h or tau plus h outside the unit interval",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "rqPredictInterval condition 2 (the direct bandwidth h places tau minus h or tau plus h outside the unit interval): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "requires-fit",
+            "description": "The direct interval bandwidth is computed internally from the fit's retained response count, fitted tau, and requested level. It is not a supplied scalar option, and the DSL cannot call the bandwidth calculation."
           }
         }
       ]
@@ -2648,8 +2657,8 @@
           "index": 4,
           "when": "level is NaN",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "rqSummary condition 4 (level is NaN): the needed value is not available through a stable, named input path in this overload."
+            "code": "unsupported-structure",
+            "description": "level is NaN specifically. isFinite rejects both NaN and Infinity, and the DSL has no NaN-only predicate; using not isFinite would conflate this case with the separate out-of-range level condition."
           }
         }
       ]
@@ -2663,7 +2672,7 @@
           "when": "tau contains a value that is not strictly between 0 and 1",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "rq condition 0 (tau contains a value that is not strictly between 0 and 1): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "tau accepts either a scalar or a vector, and every value must be strictly inside (0, 1). The DSL has no aggregate predicate for checking both lower and upper bounds across a vector."
           }
         },
         {
@@ -2792,8 +2801,8 @@
           "index": 4,
           "when": "a column of numeric weights does not sum to zero",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "seContrast condition 4 (a column of numeric weights does not sum to zero): the needed value is not available through a stable, named input path in this overload."
+            "code": "requires-computation",
+            "description": "Each numeric contrast column must be summed and checked for a zero total. The DSL has no sum/reduction predicate for matrix columns."
           }
         },
         {
@@ -2801,7 +2810,7 @@
           "when": "the fitted model has no residual degrees of freedom",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "seContrast condition 5 (the fitted model has no residual degrees of freedom): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+            "description": "Residual degrees of freedom are derived from the fitted model's residual state and design matrix; they are not available as a fixed scalar input to seContrast."
           }
         }
       ]
