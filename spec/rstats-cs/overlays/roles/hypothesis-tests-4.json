@@ -20,6 +20,24 @@
       ]
     },
     {
+      "function": "predict",
+      "file": "functions/hypothesis-tests/predict.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "newdata": {
+              "dataRole": "predictor",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "New predictor values, with the columns of `x` (no column of ones); for a fit from a formula, a data\nframe with the columns of the formula's variables, whose calls (`log(x)`, `poly(x, 2)`, `scale(x)`, `ns(x)`,\n`factor(g)`, ...) reuse what they learned in the fit (R's safe prediction) and whose `offse…"
+            }
+          }
+        }
+      ]
+    },
+    {
       "function": "predictCrr",
       "file": "functions/hypothesis-tests/predict-crr.json",
       "overloads": [
@@ -45,24 +63,6 @@
                 "nominal"
               ],
               "evidence": "New time-varying covariate matrix, when the fit used cov2."
-            }
-          }
-        }
-      ]
-    },
-    {
-      "function": "predict",
-      "file": "functions/hypothesis-tests/predict.json",
-      "overloads": [
-        {
-          "overload": "sig-01",
-          "arguments": {
-            "newdata": {
-              "dataRole": "predictor",
-              "acceptedScales": [
-                "continuous"
-              ],
-              "evidence": "New predictor values, with the columns of `x` (no column of ones); for a fit from a formula, a data\nframe with the columns of the formula's variables, whose calls (`log(x)`, `poly(x, 2)`, `scale(x)`, `ns(x)`,\n`factor(g)`, ...) reuse what they learned in the fit (R's safe prediction) and whose `offse…"
             }
           }
         }
@@ -120,6 +120,41 @@
               "evidence": "Numbers of trials in the groups, corresponding to `x`."
             }
           }
+        }
+      ]
+    },
+    {
+      "function": "quadeTest",
+      "file": "functions/hypothesis-tests/quade-test.json",
+      "overloads": [
+        {
+          "overload": "sig-02",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "`\"y ~ w | b\"` (one variable on each side of `|`)."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "group",
+              "acceptedScales": [
+                "nominal",
+                "ordinal",
+                "binary"
+              ],
+              "evidence": "`\"y ~ w | b\"` (one variable on each side of `|`)."
+            }
+          ]
         }
       ]
     },
@@ -265,6 +300,40 @@
       ]
     },
     {
+      "function": "roc",
+      "file": "functions/hypothesis-tests/roc.json",
+      "overloads": [
+        {
+          "overload": "sig-02",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "binary",
+                "nominal"
+              ],
+              "evidence": "`\"response ~ predictor\"`."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "predictor",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "`\"response ~ predictor\"`."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "function": "scheffePostHoc",
       "file": "functions/hypothesis-tests/scheffe-post-hoc.json",
       "overloads": [
@@ -319,6 +388,24 @@
       ]
     },
     {
+      "function": "selectionDesign",
+      "file": "functions/hypothesis-tests/selection-design.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "options": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "See {@link SelectionDesignOptions}; specifies the selection rule, effect sizes, sample sizes, and target operating characteristics."
+            }
+          }
+        }
+      ]
+    },
+    {
       "function": "seSpPPVNPV",
       "file": "functions/hypothesis-tests/se-sp-ppvnpv.json",
       "overloads": [
@@ -344,24 +431,6 @@
                 "nominal"
               ],
               "evidence": "Further covariates of the censoring model (one row per subject), for `\"cox\"` and `\"aalen\"`."
-            }
-          }
-        }
-      ]
-    },
-    {
-      "function": "selectionDesign",
-      "file": "functions/hypothesis-tests/selection-design.json",
-      "overloads": [
-        {
-          "overload": "sig-01",
-          "arguments": {
-            "options": {
-              "dataRole": "frequency",
-              "acceptedScales": [
-                "count"
-              ],
-              "evidence": "See {@link SelectionDesignOptions}; specifies the selection rule, effect sizes, sample sizes, and target operating characteristics."
             }
           }
         }
