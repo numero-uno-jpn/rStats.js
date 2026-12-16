@@ -1,0 +1,146 @@
+{
+  "formatVersion": "0.1.0",
+  "domain": "models",
+  "functions": [
+    {
+      "function": "betareg",
+      "file": "functions/models/betareg.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.weights": {
+              "dataRole": "weight",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Case weights, one per row of `data` (non-negative), or the name of a column of `data`."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "btm",
+      "file": "functions/models/btm.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.formula": {
+              "dataRole": "covariate",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "The model of the abilities, without a response: `\"~ ..\"` (default, one ability per player), `\"~ .. + home\"` (with\na contest-level variable from `contestCovariates`), or player covariates indexed by th…"
+            },
+            "options.predictors": {
+              "dataRole": "covariate",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "Player covariates: one row per player, in the order of `levels`."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "clm",
+      "file": "functions/models/clm.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.weights": {
+              "dataRole": "weight",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Non-negative case weights, or the name of a data column."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "glm",
+      "file": "functions/models/glm.json",
+      "overloads": [
+        {
+          "overload": "formula",
+          "arguments": {
+            "formula": {
+              "dataRole": "success-count",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Model formula. Examples include y ~ x1 * f and cbind(successes, failures) ~ dose."
+            }
+          }
+        },
+        {
+          "overload": "matrix",
+          "arguments": {
+            "y": {
+              "dataRole": "success-count",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Numeric response vector, or a two-column successes/failures matrix for binomial families; with `levels.y` (binomial and quasibinomial families), a vector of any two labels. NaN values mark rows handled by naAction."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "line",
+      "file": "functions/models/line.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "predictor",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric predictor values."
+            },
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Optional numeric response values corresponding to `x`; omitted for a one-variable resistant line."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "multinom",
+      "file": "functions/models/multinom.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.weights": {
+              "dataRole": "weight",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Case weights, one per row of `data` (non-negative; need not be integers), or the name of a column of `data`."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
