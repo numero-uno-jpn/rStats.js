@@ -689,7 +689,7 @@ function metaSummary(x: Obj, ctx: Ctx): Block[] {
       let total = 0;
       if (max > 0) for (const value of Array.from(weights)) if (Number.isFinite(value) && value > 0) total += value / max;
       return Array.from(weights, (value) => (!(max > 0) || !Number.isFinite(value) || !(total > 0)
-        ? ctx.num(value) : `${ctx.num(100 * (value / max) / total)}%`);
+        ? ctx.num(value) : `${ctx.num(100 * (value / max) / total)}%`));
     };
     const wcPercent = wc ? weightPercentages(wc) : undefined;
     const wrPercent = wr ? weightPercentages(wr) : undefined;
