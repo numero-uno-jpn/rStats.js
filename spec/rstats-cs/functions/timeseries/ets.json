@@ -1211,6 +1211,7 @@
       "test/check1351Fixes-p2f.test.ts",
       "test/degenerate134-ts.test.ts",
       "test/ets.test.ts",
+      "test/formatB2146-stage1.test.ts",
       "test/fuzz1351-timeseries-expsmooth.test.ts",
       "test/glm1443-timeseries2.test.ts",
       "test/resultWarnings134.test.ts",

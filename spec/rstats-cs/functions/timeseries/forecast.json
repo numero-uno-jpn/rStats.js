@@ -434,6 +434,7 @@
     "tests": [
       "test/check1351Fixes-p2f.test.ts",
       "test/forecastSimple.test.ts",
+      "test/formatB2146-stage1.test.ts",
       "test/plot.test.ts",
       "test/resultWarnings134b.test.ts"
     ],

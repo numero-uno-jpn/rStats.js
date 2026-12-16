@@ -314,6 +314,24 @@
                 }
               },
               {
+                "id": "studlab",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "Optional study labels, one non-empty string per input study. Duplicate labels are allowed.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
                 "id": "methodTau",
                 "type": "string",
                 "required": false,

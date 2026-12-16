@@ -39,10 +39,31 @@
             "position": 2,
             "type": "typescript-type",
             "required": false,
-            "tsType": "MetaCommonOptions & { side?: \"left\" | \"right\"; maxiter?: number; }",
+            "tsType": "Omit<MetaCommonOptions, \"studlab\"> & { side?: \"left\" | \"right\"; maxiter?: number; }",
             "default": {},
             "description": "Common meta-analysis settings plus the side to fill and maximum iteration count.",
             "options": [
+              {
+                "id": "level",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level of the study intervals (default 0.95). As in meta, it does not change the pooled intervals.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
               {
                 "id": "methodTau",
                 "type": "string",
@@ -68,30 +89,6 @@
                   "conditional": "llm",
                   "constraints": "llm",
                   "default": "tsdoc",
-                  "description": "tsdoc",
-                  "id": "typescript",
-                  "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
-                }
-              },
-              {
-                "id": "methodRandomCi",
-                "type": "string",
-                "required": false,
-                "tsType": "\"HK\" | \"classic\"",
-                "description": "\"classic\" (normal, default) or \"HK\" (Hartung-Knapp, t on k - 1).",
-                "acceptedValues": [
-                  "classic",
-                  "HK"
-                ],
-                "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [],
-                "provenance": {
-                  "acceptedValues": "typescript",
-                  "conditional": "llm",
-                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -127,19 +124,22 @@
                 }
               },
               {
-                "id": "level",
-                "type": "number",
+                "id": "methodRandomCi",
+                "type": "string",
                 "required": false,
-                "tsType": "number",
-                "default": 0.95,
-                "description": "Confidence level of the study intervals (default 0.95). As in meta, it does not change the pooled intervals.",
+                "tsType": "\"HK\" | \"classic\"",
+                "description": "\"classic\" (normal, default) or \"HK\" (Hartung-Knapp, t on k - 1).",
+                "acceptedValues": [
+                  "classic",
+                  "HK"
+                ],
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
                 "provenance": {
+                  "acceptedValues": "typescript",
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -270,7 +270,7 @@
             }
           }
         ],
-        "tsSignature": "(m: MetaResult, options?: MetaCommonOptions & { side?: \"left\" | \"right\"; maxiter?: number; }): TrimfillResult",
+        "tsSignature": "(m: MetaResult, options?: Omit<MetaCommonOptions, \"studlab\"> & { side?: \"left\" | \"right\"; maxiter?: number; }): TrimfillResult",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -901,6 +901,8 @@
   },
   "verification": {
     "tests": [
+      "test/formatB2146-stage3.test.ts",
+      "test/formatB2146-stage4.test.ts",
       "test/fuzz135-meta.test.ts",
       "test/meta.test.ts",
       "test/meta134.test.ts",

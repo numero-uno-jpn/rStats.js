@@ -70,10 +70,46 @@
             "position": 3,
             "type": "typescript-type",
             "required": false,
-            "tsType": "MetaCommonOptions",
+            "tsType": "MetagenOptions",
             "default": {},
-            "description": "Common- and random-effects estimation, confidence-interval, and prediction settings.",
+            "description": "See {@link MetagenOptions}.",
             "options": [
+              {
+                "id": "sm",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "description": "The summary measure used for display and back-transformation (e.g. \"OR\"). It does not change the study estimates\nor the meta-analysis calculations.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "studlab",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "Optional study labels, one non-empty string per input study. Duplicate labels are allowed.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
               {
                 "id": "methodTau",
                 "type": "string",
@@ -254,7 +290,7 @@
             }
           }
         ],
-        "tsSignature": "(TE: readonly number[], seTE: readonly number[], options?: MetaCommonOptions): MetaResult",
+        "tsSignature": "(TE: readonly number[], seTE: readonly number[], options?: MetagenOptions): MetaResult",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -891,6 +927,9 @@
       "test/cs145Lib.test.ts",
       "test/fix135-meta.test.ts",
       "test/format.test.ts",
+      "test/formatB2146-stage2.test.ts",
+      "test/formatB2146-stage3.test.ts",
+      "test/formatB2146-stage4.test.ts",
       "test/fuzz135-meta.test.ts",
       "test/fuzz1351-tests-Cmeta.test.ts",
       "test/meta.test.ts",

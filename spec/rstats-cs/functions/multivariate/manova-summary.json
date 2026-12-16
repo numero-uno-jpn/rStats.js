@@ -501,6 +501,7 @@
   "verification": {
     "tests": [
       "test/check1351Fixes-p2.test.ts",
+      "test/formatB2146-stage1.test.ts",
       "test/fuzz1351-multivariate-models.test.ts",
       "test/manova.test.ts",
       "test/resultWarnings134.test.ts"

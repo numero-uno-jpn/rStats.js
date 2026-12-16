@@ -139,6 +139,7 @@
     "tests": [
       "test/ca-acf-sammon-numerics.test.ts",
       "test/ca.test.ts",
+      "test/formatB2146-stage1.test.ts",
       "test/fuzz1351-multivariate-ca.test.ts",
       "test/resultWarnings134.test.ts",
       "test/review1444.test.ts"

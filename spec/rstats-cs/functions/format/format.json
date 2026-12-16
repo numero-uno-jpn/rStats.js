@@ -173,6 +173,26 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "backtransf",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Keep logarithmic effect measures on their original scale instead of exponentiating ratio measures. Default `true`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               }
             ],
             "provenance": {
@@ -588,6 +608,10 @@
       "test/format1442.test.ts",
       "test/formatAll.test.ts",
       "test/formatAnova1451.test.ts",
+      "test/formatB2146-stage1.test.ts",
+      "test/formatB2146-stage2.test.ts",
+      "test/formatB2146-stage3.test.ts",
+      "test/formatB2146-stage4.test.ts",
       "test/formatData.test.ts",
       "test/formatDataUsage146.test.ts",
       "test/formatLocales.test.ts",

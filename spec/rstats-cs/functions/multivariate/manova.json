@@ -726,6 +726,7 @@
       "test/emmeans123.test.ts",
       "test/emmeans124edge.test.ts",
       "test/emmeans135.test.ts",
+      "test/formatB2146-stage1.test.ts",
       "test/fuzz1351-emmeans-new.test.ts",
       "test/fuzz1351-multivariate-models.test.ts",
       "test/fuzz1351-plot-emmip.test.ts",

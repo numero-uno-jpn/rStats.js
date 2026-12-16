@@ -263,6 +263,7 @@
     "tests": [
       "test/format.test.ts",
       "test/format1442.test.ts",
+      "test/formatB2146-stage1.test.ts",
       "test/formatDataUsage146.test.ts",
       "test/guide12.test.ts"
     ],

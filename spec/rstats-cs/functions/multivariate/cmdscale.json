@@ -507,6 +507,7 @@
       "test/cluster-mds-numerics.test.ts",
       "test/cmdscale.test.ts",
       "test/degenerate134-mvsmooth.test.ts",
+      "test/formatB2146-stage1.test.ts",
       "test/fuzz1351-multivariate-cmdscale.test.ts",
       "test/isoMDS.test.ts",
       "test/resultWarnings134b.test.ts",

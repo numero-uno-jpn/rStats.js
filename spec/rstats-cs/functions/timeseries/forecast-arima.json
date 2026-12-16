@@ -714,6 +714,7 @@
     "tests": [
       "test/check1351Fixes-p2f.test.ts",
       "test/forecastArima.test.ts",
+      "test/formatB2146-stage1.test.ts",
       "test/resultWarnings134.test.ts",
       "test/tsEdge120.test.ts"
     ],

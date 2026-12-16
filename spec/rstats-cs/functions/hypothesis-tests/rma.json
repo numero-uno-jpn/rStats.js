@@ -1710,6 +1710,8 @@
       "test/fix135-meta.test.ts",
       "test/format.test.ts",
       "test/format1442.test.ts",
+      "test/formatB2146-stage3.test.ts",
+      "test/formatB2146-stage4.test.ts",
       "test/fuzz135-meta.test.ts",
       "test/fuzz1351-emmeans-krprep.test.ts",
       "test/fuzz1351-tests-meta.test.ts",
