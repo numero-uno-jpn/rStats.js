@@ -2,9 +2,2278 @@
   "formatVersion": "0.1.0",
   "functions": [
     {
+      "function": "add1",
+      "file": "functions/hypothesis-tests/add1.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.scope is not given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "options.scope is not given: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options.k is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.k)",
+            "requires": [
+              "options.k"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "options.k is infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.k)",
+            "requires": [
+              "options.k"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "options.scale is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.scale < 0",
+            "requires": [
+              "options.scale"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "options.scale is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.scale)",
+            "requires": [
+              "options.scale"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "adTest",
+      "file": "functions/hypothesis-tests/ad-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the sample has fewer than 8 observations",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) < 8",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "fewer than 8 non-NaN observations remain after NaN values are dropped",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "fewer than 8 non-NaN observations remain after NaN values are dropped: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "anova",
+      "file": "functions/hypothesis-tests/anova.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the first argument is not an object carrying an effects array, for example a plain number",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "the first argument is not an object carrying an effects array, for example a plain number: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "two fits were made on datasets of different sizes",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "two fits were made on datasets of different sizes: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "two fits of the same size were made on different rows of the data, because missing values fell on different rows",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "two fits of the same size were made on different rows of the data, because missing values fell on different rows: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "Anova",
+      "file": "functions/hypothesis-tests/anova-upper.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fit is not an object with an effects array, for example not produced by lm() with a formula",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "fit is not an object with an effects array, for example not produced by lm() with a formula: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the type option is a value other than 2, 3, \"II\" or \"III\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "the type option is a value other than 2, 3, \"II\" or \"III\": this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the residual degrees of freedom of the fit are 0",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "the residual degrees of freedom of the fit are 0: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "the residual sum of squares is 0 or within rounding error of 0",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "the residual sum of squares is 0 or within rounding error of 0: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "type is 3 and the model has aliased (linearly dependent) coefficients",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "type is 3 and the model has aliased (linearly dependent) coefficients: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "ansariTest",
+      "file": "functions/hypothesis-tests/ansari-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x has no non-NaN values",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "x has no non-NaN values: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "y has no non-NaN values",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "y has no non-NaN values: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "x consists only of NaN values, so no observations remain",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "x consists only of NaN values, so no observations remain: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "alternative is not one of the allowed values or their unambiguous abbreviations",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "alternative is not one of the allowed values or their unambiguous abbreviations: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "alternative is given as null",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "alternative is given as null: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "a formula variable has a missing value and naAction is \"fail\"",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "a formula variable has a missing value and naAction is \"fail\": this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "aov",
+      "file": "functions/hypothesis-tests/aov.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the formula has more than one Error() term",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "the formula has more than one Error() term: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "weights are given for a formula with an Error() term",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "weights are given for a formula with an Error() term: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "naAction is \"fail\" and a model variable has a missing value",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "naAction is \"fail\" and a model variable has a missing value: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "the response of an Error() formula is infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "the response of an Error() formula is infinite: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "the formula with an Error() term has no response",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "the formula with an Error() term has no response: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "a factor for which contrasts apply has fewer than 2 levels",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "a factor for which contrasts apply has fewer than 2 levels: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "aovEz",
+      "file": "functions/hypothesis-tests/aov-ez.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "neither between nor within is given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "neither between nor within is given: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a factor name is repeated within the same factor list",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "a factor name is repeated within the same factor list: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the same factor appears in both between and within",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "the same factor appears in both between and within: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "type is neither 2 nor 3",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "type is neither 2 nor 3: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "correction is not GG, HF or none",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "correction is not GG, HF or none: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "the response column is not numeric",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "the response column is not numeric: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 6,
+          "when": "the response contains a non-finite value",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "the response contains a non-finite value: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 7,
+          "when": "a within-subjects or between-subjects factor has only one level",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "a within-subjects or between-subjects factor has only one level: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "aovSummary",
+      "file": "functions/hypothesis-tests/aov-summary.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fit is null",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "fit is null: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "fit is an object without an effects array, such as a plain object that is not a fit from aov() with a formula",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "fit is an object without an effects array, such as a plain object that is not a fit from aov() with a formula: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "auc",
+      "file": "functions/hypothesis-tests/auc.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "partialAuc is not an array of exactly two numbers",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "partialAuc is not an array of exactly two numbers: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a limit of partialAuc lies outside [0, 1]",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "a limit of partialAuc lies outside [0, 1]: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the two limits of partialAuc are equal",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "the two limits of partialAuc are equal: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "focus is not an unambiguous abbreviation of \"specificity\" or \"sensitivity\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "focus is not an unambiguous abbreviation of \"specificity\" or \"sensitivity\": this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "focus is given as null",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "focus is given as null: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "bartlettTest",
+      "file": "functions/hypothesis-tests/bartlett-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fewer than two samples are given",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "fewer than two samples are given: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a sample has fewer than two observations",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "a sample has fewer than two observations: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a formula is used with naAction \"fail\" and a formula variable has a missing value",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "a formula is used with naAction \"fail\" and a formula variable has a missing value: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "an unknown option name is given with a formula",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "an unknown option name is given with a formula: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "binomCI",
+      "file": "functions/hypothesis-tests/binom-ci.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "n is zero",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "n == 0",
+            "requires": [
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "x is greater than n",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "x > n",
+            "requires": [
+              "x",
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "x is not an integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "x < 0 or not isInteger(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "x is not a number",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "x is not a number: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "n is greater than 2^53",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "n > 9007199254740992",
+            "requires": [
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "method is not one of the listed methods",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "method is not one of the listed methods: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 6,
+          "when": "confLevel is outside (0, 1)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.confLevel <= 0 or options.confLevel >= 1",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "binomDiffCI",
+      "file": "functions/hypothesis-tests/binom-diff-ci.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x1 is not an integer or is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "x1 < 0 or not isInteger(x1)",
+            "requires": [
+              "x1"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "x1 is greater than n1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "x1 > n1",
+            "requires": [
+              "x1",
+              "n1"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "n1 is zero",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "n1 == 0",
+            "requires": [
+              "n1"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "x1 is not a number (for example a string)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "x1 is not a number (for example a string): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "method is not one of the listed methods or an unambiguous abbreviation of them",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "method is not one of the listed methods or an unambiguous abbreviation of them: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "sides is not one of the listed values or an unambiguous abbreviation of them",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "sides is not one of the listed values or an unambiguous abbreviation of them: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "binomDiffEquivalenceTest",
+      "file": "functions/hypothesis-tests/binom-diff-equivalence-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the option margin is omitted",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "the option margin is omitted: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the margin is not in (0, 1)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "the margin is not in (0, 1): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "alpha is not in (0, 0.5)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "alpha is not in (0, 0.5): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "the method is not one of the listed statistics or an unambiguous abbreviation of one",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "the method is not one of the listed statistics or an unambiguous abbreviation of one: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "a count is not an integer or is negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "a count is not an integer or is negative: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "a count is not a number",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "a count is not a number: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 6,
+          "when": "the number of successes in a group exceeds its number of trials",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "the number of successes in a group exceeds its number of trials: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 7,
+          "when": "a number of trials is zero",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "a number of trials is zero: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "binomRatioCI",
+      "file": "functions/hypothesis-tests/binom-ratio-ci.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x1 is negative or not an integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "x1 < 0 or not isInteger(x1)",
+            "requires": [
+              "x1"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "n1 is zero",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "n1 == 0",
+            "requires": [
+              "n1"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "x1 is greater than n1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "x1 > n1",
+            "requires": [
+              "x1",
+              "n1"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "x1 is not a number",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "x1 is not a number: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "method is not one of the listed methods (or an unambiguous abbreviation of one)",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "method is not one of the listed methods (or an unambiguous abbreviation of one): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "sides is not one of the listed sides (or an unambiguous abbreviation of one)",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "sides is not one of the listed sides (or an unambiguous abbreviation of one): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "binomTest",
+      "file": "functions/hypothesis-tests/binom-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x is a string or contains string-valued counts",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "x is a string or contains string-valued counts: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "x is a two-element pair whose length is not 2",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "x is a two-element pair whose length is not 2: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "x or either count in the pair is negative or non-integer",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "x or either count in the pair is negative or non-integer: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "x is scalar and n is absent or is not numeric",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "x is scalar and n is absent or is not numeric: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "n is not a positive integer at least as large as the success count, or the pair total is zero or overflows",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "n is not a positive integer at least as large as the success count, or the pair total is zero or overflows: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "options contains an unknown key: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 6,
+          "when": "p is outside the closed interval [0, 1]",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "p is outside the closed interval [0, 1]: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 7,
+          "when": "alternative is empty, invalid, or ambiguously abbreviated",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "alternative is empty, invalid, or ambiguously abbreviated: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 8,
+          "when": "confLevel is not finite or is outside the open interval (0, 1)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "confLevel is not finite or is outside the open interval (0, 1): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "blandAltman",
+      "file": "functions/hypothesis-tests/bland-altman.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x and y have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) != length(y)",
+            "requires": [
+              "x",
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "two is zero (not positive)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.two <= 0",
+            "requires": [
+              "options.two"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "mode is neither 1 nor 2",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.mode != 1 and options.mode != 2",
+            "requires": [
+              "options.mode"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "confLevel is outside [0, 1]",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.confLevel < 0 or options.confLevel > 1",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "ciMethod is not one of the known methods",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "ciMethod is not one of the known methods: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "x contains an infinite value",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "fewer than 2 complete pairs remain after dropping NaN pairs",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "fewer than 2 complete pairs remain after dropping NaN pairs: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "blandAltmanRegression",
+      "file": "functions/hypothesis-tests/bland-altman-regression.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x and y have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) != length(y)",
+            "requires": [
+              "x",
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "fewer than 3 complete pairs remain after dropping missing values",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "fewer than 3 complete pairs remain after dropping missing values: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "all pair means are equal, so the bias has no slope",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "all pair means are equal, so the bias has no slope: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a value of x or y is infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x) or not allFinite(y)",
+            "requires": [
+              "x",
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "blandAltmanRepeated",
+      "file": "functions/hypothesis-tests/bland-altman-repeated.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "subject does not have the length of x",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(subject) != length(x)",
+            "requires": [
+              "subject",
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "x and y (as pairs) have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) != length(y)",
+            "requires": [
+              "x",
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "options.ySubject is given with the default trueValue \"varying\"",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "options.ySubject is given with the default trueValue \"varying\": this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "fewer than 2 subjects are given",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "fewer than 2 subjects are given: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "no subject has replicates with trueValue \"varying\", so the within-subject variance is not defined",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "no subject has replicates with trueValue \"varying\", so the within-subject variance is not defined: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "options.confLevel is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.confLevel <= 0 or options.confLevel >= 1",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "options.trueValue is not one of \"varying\" or \"constant\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "options.trueValue is not one of \"varying\" or \"constant\": this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 7,
+          "when": "options.method is not \"anova\" or \"zou\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "options.method is not \"anova\" or \"zou\": this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "bootTTOST",
+      "file": "functions/hypothesis-tests/boot-ttost.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "R is 1, below the minimum of 2",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.R < 2",
+            "requires": [
+              "options.R"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "R is not an integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isInteger(options.R)",
+            "requires": [
+              "options.R"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "R exceeds 2^24",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.R > 16777216",
+            "requires": [
+              "options.R"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "bootCi is not one of \"stud\", \"basic\", \"perc\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "bootCi is not one of \"stud\", \"basic\", \"perc\": this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "bootCi is null",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "bootCi is null: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "boschlooTest",
+      "file": "functions/hypothesis-tests/boschloo-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "table does not have two rows each of length two",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "table does not have two rows each of length two: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a count is negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "a count is negative: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a count is not a number",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "a count is not a number: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a row has zero total observations",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "a row has zero total observations: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "the table has more than 2^24 possible outcomes, (n1 + 1)(n2 + 1) > 2^24",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "the table has more than 2^24 possible outcomes, (n1 + 1)(n2 + 1) > 2^24: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "alternative is not one of the allowed values or an unambiguous abbreviation",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "alternative is not one of the allowed values or an unambiguous abbreviation: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 6,
+          "when": "alternative is given as null",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "alternative is given as null: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 7,
+          "when": "tsmethod is not \"square\" or \"central\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "tsmethod is not \"square\" or \"central\": this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "brunnerMunzelTest",
+      "file": "functions/hypothesis-tests/brunner-munzel-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "after NaN removal, the first sample has fewer than two observations",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "after NaN removal, the first sample has fewer than two observations: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "after NaN removal, the second sample has fewer than two observations",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "after NaN removal, the second sample has fewer than two observations: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "options.alternative is null",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "options.alternative is null: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "options.alternative is not one of the allowed names or unambiguous abbreviations",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "options.alternative is not one of the allowed names or unambiguous abbreviations: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "options.confLevel is outside the interval from 0 to 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.confLevel < 0 or options.confLevel > 1",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "chisqTest",
+      "file": "functions/hypothesis-tests/chisq-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a count is negative or non-finite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "a count is negative or non-finite: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a matrix is not rectangular or has invalid dimensions",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "a matrix is not rectangular or has invalid dimensions: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "x and y factor vectors have different lengths",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "x and y factor vectors have different lengths: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "p has an invalid length, negative/non-finite values, or does not sum to one while rescaleP is false",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "p has an invalid length, negative/non-finite values, or does not sum to one while rescaleP is false: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "B is not a positive integer when simulatePValue is true",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "B is not a positive integer when simulatePValue is true: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "nMinus1 is used for goodness-of-fit, with simulatePValue, or with correct explicitly true",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "nMinus1 is used for goodness-of-fit, with simulatePValue, or with correct explicitly true: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 6,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "options contains an unknown key: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "ciAuc",
+      "file": "functions/hypothesis-tests/ci-auc.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "DeLong's interval is requested and the curve has fewer than 2 controls or fewer than 2 cases",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "DeLong's interval is requested and the curve has fewer than 2 controls or fewer than 2 cases: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a partial AUC is requested with method \"delong\"",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "a partial AUC is requested with method \"delong\": this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "confLevel is outside [0, 1]",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.confLevel < 0 or options.confLevel > 1",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "bootN is not an integer from 1 to 2^24",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.bootN < 1 or options.bootN > 16777216 or not isInteger(options.bootN)",
+            "requires": [
+              "options.bootN"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "method is not one of the choices, or an unambiguous abbreviation of them",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "method is not one of the choices, or an unambiguous abbreviation of them: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "the bootstrap is stratified and the curve has fewer than 2 controls or fewer than 2 cases",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "the bootstrap is stratified and the curve has fewer than 2 controls or fewer than 2 cases: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "ciCoords",
+      "file": "functions/hypothesis-tests/ci-coords.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a coordinate name in ret is not a known coordinate",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "a coordinate name in ret is not a known coordinate: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "ret is an empty array",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(options.ret) == 0",
+            "requires": [
+              "options.ret"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "x is a string other than \"best\"",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "x is a string other than \"best\": this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "bestPolicy is not one of stop, omit or random",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "bestPolicy is not one of stop, omit or random: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "confLevel is outside [0, 1]",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.confLevel < 0 or options.confLevel > 1",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "bootN is not a positive integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.bootN < 1 or not isInteger(options.bootN)",
+            "requires": [
+              "options.bootN"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "bootStratified is not true or false",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "bootStratified is not true or false: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 7,
+          "when": "a stratified bootstrap is requested but the curve has fewer than two controls or fewer than two cases",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "a stratified bootstrap is requested but the curve has fewer than two controls or fewer than two cases: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "clogit",
+      "file": "functions/hypothesis-tests/clogit.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a value fits none of Surv()'s codings: 0/1, 1/2 (2 the case, the coding when the largest value is 2) or true/false",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "a value fits none of Surv()'s codings: 0/1, 1/2 (2 the case, the coding when the largest value is 2) or true/false: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "y, x and strata do not have the same length",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(y) != length(x) or length(y) != length(strata)",
+            "requires": [
+              "y",
+              "x",
+              "strata"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "the method option is not exact, approximate or breslow",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "the method option is not exact, approximate or breslow: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "control.iterMax is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.control.iterMax < 0",
+            "requires": [
+              "options.control"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "the covariate rows do not all have the same positive number of finite values",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "the covariate rows do not all have the same positive number of finite values: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "cochranQTest",
+      "file": "functions/hypothesis-tests/cochran-q-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an entry of y is neither 0, 1, nor NaN",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "an entry of y is neither 0, 1, nor NaN: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "coefci",
+      "file": "functions/hypothesis-tests/coefci.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "level is not a number",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "level is not a number: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "level is outside [0, 1]",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.level < 0 or options.level > 1",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "a parm index is not an integer or is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.parm < 0 or not isInteger(options.parm)",
+            "requires": [
+              "options.parm"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "a parm index is at or beyond the number of coefficients",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.parm < 0",
+            "requires": [
+              "options.parm"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "cohenES",
+      "file": "functions/hypothesis-tests/cohen-es.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "size is given as null",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "size is given as null: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "size is a string that is not one of small, medium or large",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "size is a string that is not one of small, medium or large: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "test is a string that is not one of the listed test families",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "test is a string that is not one of the listed test families: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "test is an empty string",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "test is an empty string: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "confint",
+      "file": "functions/hypothesis-tests/confint.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the level is not strictly between 0 and 1 (here it equals 1)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.level <= 0 or options.level >= 1",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "the level is not strictly between 0 and 1 (here it equals 0)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.level <= 0 or options.level >= 1",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "the level is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.level)",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "the options object contains a key that is not a known confint option",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "the options object contains a key that is not a known confint option: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "confintRma",
+      "file": "functions/hypothesis-tests/confint-rma.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.type is not one of 'QP', 'GENQ' or 'PL'",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "options.type is not one of 'QP', 'GENQ' or 'PL': this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options.type is 'GENQ' but the model was not fitted with method 'GENQ' or 'GENQM'",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "options.type is 'GENQ' but the model was not fitted with method 'GENQ' or 'GENQM': this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "coords",
+      "file": "functions/hypothesis-tests/coords.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x is an empty array",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "x is an empty array: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a threshold in x is NaN",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "a threshold in x is NaN: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "bestWeights is not a numeric array of length 2",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "bestWeights is not a numeric array of length 2: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "the prevalence bestWeights[1] is not in the open interval (0, 1)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "the prevalence bestWeights[1] is not in the open interval (0, 1): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "the cost bestWeights[0] is not a positive finite number",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "the cost bestWeights[0] is not a positive finite number: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "bestMethod is not one of the listed criteria or an unambiguous abbreviation of them",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "bestMethod is not one of the listed criteria or an unambiguous abbreviation of them: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 6,
+          "when": "bestMethod is null",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "bestMethod is null: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "corTest",
+      "file": "functions/hypothesis-tests/cor-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x and y have different lengths",
+          "preflight": {
+            "overloads": [
+              "two-samples"
+            ],
+            "expression": "length(x) != length(y)",
+            "requires": [
+              "x",
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "the number of complete paired observations is below the method-specific minimum",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "the number of complete paired observations is below the method-specific minimum: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "method is not a supported correlation method",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "method is not a supported correlation method: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "alternative is not supported",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "alternative is not supported: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "confLevel is outside [0, 1] or is non-finite",
+          "preflight": {
+            "overloads": [
+              "two-samples",
+              "formula-data-frame"
+            ],
+            "expression": "not isFinite(options.confLevel) or options.confLevel < 0 or options.confLevel > 1",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "exact is requested for a rank method and the exact calculation exceeds its implementation limit",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "exact is requested for a rank method and the exact calculation exceeds its implementation limit: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 6,
+          "when": "formula does not identify exactly two variables",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "formula does not identify exactly two variables: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 7,
+          "when": "naAction is not omit or fail",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "naAction is not omit or fail: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "covRoc",
+      "file": "functions/hypothesis-tests/cov-roc.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "roc1 or roc2 is not a curve returned by roc()",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "roc1 or roc2 is not a curve returned by roc(): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "bootN is not an integer from 1 to 2^24 for the bootstrap method",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "bootN is not an integer from 1 to 2^24 for the bootstrap method: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "coxEquality",
+      "file": "functions/hypothesis-tests/cox-equality.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "alpha is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "alpha <= 0 or alpha >= 1",
+            "requires": [
+              "alpha"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "beta is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "beta <= 0 or beta >= 1",
+            "requires": [
+              "beta"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "loghr is not a finite number (NaN or infinite)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(loghr)",
+            "requires": [
+              "loghr"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "p1 is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "p1 <= 0 or p1 >= 1",
+            "requires": [
+              "p1"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "d is 0 (not a probability in (0, 1])",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "d <= 0",
+            "requires": [
+              "d"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "d is greater than 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "d > 1",
+            "requires": [
+              "d"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "coxEquivalence",
+      "file": "functions/hypothesis-tests/cox-equivalence.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "alpha is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "alpha <= 0 or alpha >= 1",
+            "requires": [
+              "alpha"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "beta is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "beta <= 0 or beta >= 1",
+            "requires": [
+              "beta"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "loghr is not a finite number",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(loghr)",
+            "requires": [
+              "loghr"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "p1 is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "p1 <= 0 or p1 >= 1",
+            "requires": [
+              "p1"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "d is not a probability in (0, 1]",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "d <= 0 or d > 1",
+            "requires": [
+              "d"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "delta is not a finite number",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(delta)",
+            "requires": [
+              "delta"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "coxNis",
+      "file": "functions/hypothesis-tests/cox-nis.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "alpha is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "alpha <= 0 or alpha >= 1",
+            "requires": [
+              "alpha"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "beta is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "beta <= 0 or beta >= 1",
+            "requires": [
+              "beta"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "loghr is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(loghr)",
+            "requires": [
+              "loghr"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "p1 is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "p1 <= 0 or p1 >= 1",
+            "requires": [
+              "p1"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "d is not a probability in (0, 1]",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "d <= 0 or d > 1",
+            "requires": [
+              "d"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "delta is infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(delta)",
+            "requires": [
+              "delta"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
       "function": "coxph",
       "file": "functions/hypothesis-tests/coxph.json",
       "conditions": [
+        {
+          "index": 0,
+          "when": "robust is not a boolean",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "robust is not a boolean: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "control.timefix is not a boolean",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "control.timefix is not a boolean: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "ties is neither efron nor breslow",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "ties is neither efron nor breslow: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a counting-process interval has start not less than stop",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "判定には各行の start と stop の対応比較が必要で、初版 DSL の配列要素単位の比較では表現できない。"
+          }
+        },
+        {
+          "index": 3,
+          "when": "a counting-process interval has start not less than stop",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "a counting-process interval has start not less than stop: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
         {
           "index": 4,
           "when": "a case weight is infinite",
@@ -18,6 +2287,30 @@
             ],
             "status": "pending",
             "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "a case weight is infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "a case weight is infinite: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "counting-process data use the robust variance without cluster or id",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "counting-process data use the robust variance without cluster or id: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 6,
+          "when": "the robust variance is requested with fewer than two clusters",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "the robust variance is requested with fewer than two clusters: this requires data-structure inspection or a computation outside the restricted preflight DSL."
           }
         },
         {
@@ -36,11 +2329,1076 @@
           }
         },
         {
+          "index": 7,
+          "when": "confLevel is not strictly between 0 and 1",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "confLevel is not strictly between 0 and 1: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "coxphResiduals",
+      "file": "functions/hypothesis-tests/coxph-residuals.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "type is not \"score\", \"dfbeta\" or \"dfbetas\"",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "type is not \"score\", \"dfbeta\" or \"dfbetas\": this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "weighted is not true or false",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "weighted is not true or false: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "fit is null or not an object returned by coxph",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "fit is null or not an object returned by coxph: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
           "index": 3,
-          "when": "a counting-process interval has start not less than stop",
+          "when": "collapse is true but the fit has no cluster or id",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "collapse is true but the fit has no cluster or id: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "collapse is a string, which is neither true, false nor an array",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "collapse is a string, which is neither true, false nor an array: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "collapse array contains a null or NaN label (length 5, not equal to the 6 data rows)",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "判定には各行の start と stop の対応比較が必要で、初版 DSL の配列要素単位の比較では表現できない。"
+            "description": "collapse array contains a null or NaN label (length 5, not equal to the 6 data rows): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "coxZph",
+      "file": "functions/hypothesis-tests/cox-zph.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the fitted model has no events",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "the fitted model has no events: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the fit argument is not a CoxphResult with retained rows",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "the fit argument is not a CoxphResult with retained rows: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "global is not a boolean",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "global is not a boolean: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "collapseTerms is not a boolean",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "collapseTerms is not a boolean: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "terms is neither an array nor false",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "terms is neither an array nor false: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "a terms group is empty",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "a terms group is empty: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 6,
+          "when": "a terms column index is outside the fitted coefficients",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "a terms column index is outside the fitted coefficients: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "cronbachAlpha",
+      "file": "functions/hypothesis-tests/cronbach-alpha.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x has fewer than two items (columns)",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "x has fewer than two items (columns): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "x has fewer than two subjects (rows)",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "x has fewer than two subjects (rows): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "fewer than two items remain after constant items are removed",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "fewer than two items remain after constant items are removed: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "x contains a missing value (NaN)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "x contains a missing value (NaN): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "x contains an infinite value",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "x contains an infinite value: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "crr",
+      "file": "functions/hypothesis-tests/crr.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "time and status have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(time) != length(status)",
+            "requires": [
+              "time",
+              "status"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "cov2 is supplied without tf",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "cov2 is supplied without tf: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "failcode equals cencode",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "failcode equals cencode: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "gtol is not positive",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.gtol <= 0",
+            "requires": [
+              "options.gtol"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "maxiter is not an integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isInteger(options.maxiter)",
+            "requires": [
+              "options.maxiter"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "confLevel is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.confLevel <= 0 or options.confLevel >= 1",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "init does not have one value per coefficient",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "init does not have one value per coefficient: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 7,
+          "when": "a follow-up time is not finite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(time)",
+            "requires": [
+              "time"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "cuminc",
+      "file": "functions/hypothesis-tests/cuminc.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a follow-up time is negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "a follow-up time is negative: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "time and status have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(time) != length(status)",
+            "requires": [
+              "time",
+              "status"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "options.group has a different length from time",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(options.group) != length(time)",
+            "requires": [
+              "options.group",
+              "time"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "options.strata has a different length from time",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(options.strata) != length(time)",
+            "requires": [
+              "options.strata",
+              "time"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "no observation is complete",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "no observation is complete: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "rho is not finite and Gray's test is requested with two or more groups",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.rho)",
+            "requires": [
+              "options.rho"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "there are no events of any cause",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "there are no events of any cause: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "cvmTest",
+      "file": "functions/hypothesis-tests/cvm-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fewer than 8 values remain after NaN values are removed",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "fewer than 8 values remain after NaN values are removed: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a NaN value is present so that only 7 values remain after it is dropped",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "a NaN value is present so that only 7 values remain after it is dropped: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "diagnosticTests",
+      "file": "functions/hypothesis-tests/diagnostic-tests.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the table does not have two rows of two cells each",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "the table does not have two rows of two cells each: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a count is not a number",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "a count is not a number: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a count is negative or not an integer",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "a count is negative or not an integer: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a row or column total of the table is zero",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "a row or column total of the table is zero: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "method is not one of the listed interval names or an unambiguous abbreviation of one",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "method is not one of the listed interval names or an unambiguous abbreviation of one: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "confLevel is not in the open interval (0, 1)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.confLevel <= 0 or options.confLevel >= 1",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "prevalence is given but is not in the open interval (0, 1)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.prevalence <= 0 or options.prevalence >= 1",
+            "requires": [
+              "options.prevalence"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "discomb",
+      "file": "functions/hypothesis-tests/discomb.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "no direct comparisons are supplied, so TE is empty",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "no direct comparisons are supplied, so TE is empty: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "drop1",
+      "file": "functions/hypothesis-tests/drop1.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "k is not a number (for example a string)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.k)",
+            "requires": [
+              "options.k"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "scale is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.scale < 0",
+            "requires": [
+              "options.scale"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "scale is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.scale)",
+            "requires": [
+              "options.scale"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "scope names a term that is not a term label of the model",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "scope names a term that is not a term label of the model: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "an option name is not known to drop1",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "an option name is not known to drop1: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dunnettTest",
+      "file": "functions/hypothesis-tests/dunnett-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.alternative is null",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "options.alternative is null: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options.alternative is not a valid or unique alternative name",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "options.alternative is not a valid or unique alternative name: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dunnTest",
+      "file": "functions/hypothesis-tests/dunn-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key that is not one of the known option names",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "options contains a key that is not one of the known option names: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "epiSsequb",
+      "file": "functions/hypothesis-tests/epi-ssequb.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not among the known options of epiSsequb",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "an option name is not among the known options of epiSsequb: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "epiSsequc",
+      "file": "functions/hypothesis-tests/epi-ssequc.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.sidedTest is given a value other than 1 or 2 (it is validated even though equivalence does not use it)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "options.sidedTest is given a value other than 1 or 2 (it is validated even though equivalence does not use it): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "epiSsninfb",
+      "file": "functions/hypothesis-tests/epi-ssninfb.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.sidedTest is given a value other than 1 or 2",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "options.sidedTest is given a value other than 1 or 2: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options contains a key that is not a known option of epiSsninfb",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "options contains a key that is not a known option of epiSsninfb: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "epiSsninfc",
+      "file": "functions/hypothesis-tests/epi-ssninfc.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.sidedTest is given a value other than 1 or 2",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "options.sidedTest is given a value other than 1 or 2: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "epiSssimpleestb",
+      "file": "functions/hypothesis-tests/epi-sssimpleestb.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "Py is not a probability (outside [0, 1])",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "Py < 0 or Py > 1",
+            "requires": [
+              "Py"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "error is relative and Py is zero",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "error is relative and Py is zero: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "epsilon is zero or negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "epsilon <= 0",
+            "requires": [
+              "epsilon"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "error is neither \"relative\" nor \"absolute\"",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "error is neither \"relative\" nor \"absolute\": this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "se + sp is not greater than 1",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "se + sp is not greater than 1: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "confLevel is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.confLevel <= 0 or options.confLevel >= 1",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "N is zero or negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.N <= 0",
+            "requires": [
+              "options.N"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "epiSssimpleestc",
+      "file": "functions/hypothesis-tests/epi-sssimpleestc.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "xbar is NaN or infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(xbar)",
+            "requires": [
+              "xbar"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "sigma is zero or negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "sigma <= 0",
+            "requires": [
+              "sigma"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "epsilon is zero or negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "epsilon <= 0",
+            "requires": [
+              "epsilon"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "error is neither 'relative' nor 'absolute'",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "error is neither 'relative' nor 'absolute': this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "error is relative and xbar is zero",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "error is relative and xbar is zero: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "confLevel is 1 or outside (0, 1)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.confLevel <= 0 or options.confLevel >= 1",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "N is zero or negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.N <= 0",
+            "requires": [
+              "options.N"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "epiSssupb",
+      "file": "functions/hypothesis-tests/epi-sssupb.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known epiSssupb options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "an option name is not one of the known epiSssupb options: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "sidedTest is given a value other than 1 or 2",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "sidedTest is given a value other than 1 or 2: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "epiSssupc",
+      "file": "functions/hypothesis-tests/epi-sssupc.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not recognised by epiSssupc",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "an option name is not recognised by epiSssupc: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "epsilonSquared",
+      "file": "functions/hypothesis-tests/epsilon-squared.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known epsilonSquared options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "an option name is not one of the known epsilonSquared options: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "escalc",
+      "file": "functions/hypothesis-tests/escalc.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a correlation is greater than 1 or less than -1",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "a correlation is greater than 1 or less than -1: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a required argument of the measure is missing",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "a required argument of the measure is missing: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the input vectors for the measure have different lengths",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "the input vectors for the measure have different lengths: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a group size is not greater than 1, or a standard deviation is negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "a group size is not greater than 1, or a standard deviation is negative: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "a person-time is zero or negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "a person-time is zero or negative: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "the required single-group argument xi is missing for PLO",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "the required single-group argument xi is missing for PLO: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 6,
+          "when": "an option name is not recognised",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "an option name is not recognised: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "esH",
+      "file": "functions/hypothesis-tests/es-h.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "p1 is outside [0, 1]",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "p1 is outside [0, 1]: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "p2 is outside [0, 1]",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "p2 is outside [0, 1]: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "esW1",
+      "file": "functions/hypothesis-tests/es-w1.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "p0 and p1 have different lengths",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "p0 and p1 have different lengths: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "any element of p0 or p1 is outside [0, 1]",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "any element of p0 or p1 is outside [0, 1]: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "esW2",
+      "file": "functions/hypothesis-tests/es-w2.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the matrix is empty, has an empty first row, or has rows of unequal length",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "the matrix is empty, has an empty first row, or has rows of unequal length: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a row of the matrix has a different length from the first row",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "a row of the matrix has a different length from the first row: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a cell lies outside the interval [0, 1]",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "a cell lies outside the interval [0, 1]: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "etaSquared",
+      "file": "functions/hypothesis-tests/eta-squared.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known etaSquared options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "an option name is not one of the known etaSquared options: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "extractAIC",
+      "file": "functions/hypothesis-tests/extract-aic.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "k is not a number (including NaN)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "k is not a number (including NaN): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "k is infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "k is infinite: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "scale is not a number (including NaN)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "scale is not a number (including NaN): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "scale is negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "scale is negative: this requires data-structure inspection or a computation outside the restricted preflight DSL."
           }
         }
       ]
