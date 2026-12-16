@@ -29,6 +29,13 @@ describe("format 1.46.0 b2, stage 2", () => {
     expect(tables[1]?.type === "table" ? tables[1].columns : undefined).toEqual(timeColumns);
   });
 
+  it("omits Gray tests for a single group", () => {
+    const fit = cuminc([1,2,3,4,5,6],[1,0,2,1,0,2]);
+    const blocks = toBlocks(fit).filter((b) => b.type === "table");
+    expect(format(fit)).not.toContain("Gray tests:");
+    expect(blocks).toHaveLength(2);
+  });
+
   it("prints meta subgroup summaries as labelled common/random tables and tests", () => {
     const te = [-0.3,-0.2,-0.1,0.1,0.2], se = [0.1,0.12,0.11,0.1,0.13];
     const overall = metagen(te, se);
