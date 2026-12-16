@@ -9,9 +9,15 @@ import {
   binomDiffCI,
   binomTest,
   chisqTest,
+  clm,
+  clmAnova,
+  clmm,
+  clmmAnova,
   corTest,
   coxph,
   emmeans,
+  emmSummary,
+  emtrends,
   fisherTest,
   format,
   friedmanTest,
@@ -31,6 +37,8 @@ import {
   propTest,
   propTrendTest,
   quadeTest,
+  regtest,
+  replications,
   roc,
   survfit,
   tTest,
@@ -226,6 +234,36 @@ describe("dataUsage: counting without R", () => {
     expect(usage(emmeans(lm("y ~ x + g", d), "g"))).toEqual(lm("y ~ x + g", d).dataUsage);
     const both = usage(anova(f1, lm("y ~ x + g", d)));
     expect(Object.keys(both.parts!)).toEqual(["1", "2"]);
+  });
+
+  it("the findings of the contract audit (08-contract): replications, clmmAnova, emmeans' lists, regtest's vectors", () => {
+    // replications: the rows its model frame drops (it had no counts)
+    const r = usage(replications("y ~ a * b", { y: [1, 2, NaN, 4, 5, 6], a: ["p", "p", "q", "q", null, "q"], b: ["u", "v", "u", "v", "u", "v"] }));
+    expect(r).toMatchObject({ unit: "row", nInput: 6, nUsed: 4 });
+    expect(rowsOf(r, "missing")).toEqual([2, 4]);
+    // clmmAnova (and clmAnova of several fits): the first fit's counts, one part per fit (U7)
+    const dco = {
+      y: ["a", "b", "c", "a", "b", "c", "b", "a", "c", "c", "b", "a", "a", "c", "b", "b"],
+      x: [1.2, 2.5, 3.1, 0.8, 2.2, 3.6, 1.9, 1.1, 2.8, 3.3, 2.0, 0.9, 1.4, 3.0, 2.4, 1.7],
+      g: ["g1", "g1", "g1", "g1", "g2", "g2", "g2", "g2", "g3", "g3", "g3", "g3", "g4", "g4", "g4", "g4"],
+    };
+    const lv = { levels: { y: ["a", "b", "c"] } };
+    const a = usage(clmmAnova(clm("y ~ x", dco, lv), clmm("y ~ x + (1 | g)", dco, lv)));
+    expect(a).toMatchObject({ unit: "row", nInput: 16, nUsed: 16 });
+    expect(Object.keys(a.parts!)).toEqual(["1", "2"]);
+    expect(Object.keys(usage(clmAnova(clm("y ~ 1", dco, lv), clm("y ~ x", dco, lv))).parts!)).toEqual(["1", "2"]);
+    // the grids of a two-sided specification (emmeans' and emtrends' lists): the fit's counts (they had none)
+    const d = { y: [5.2, 3.5, 1.7, 1.1, 2.8, NaN, 1.1, 3.1, 2.0, 2.2, 2.6, 2.0], A: ["a1", "a2", "a3", "a1", "a2", "a3", "a1", "a2", "a3", "a1", "a2", "a3"], x: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] };
+    const fit = lm("y ~ A * x", d);
+    const list = emmeans(fit, "pairwise ~ A");
+    expect(usage(list.emmeans)).toEqual(fit.dataUsage);
+    expect(usage(list.contrasts)).toEqual(fit.dataUsage);
+    expect(usage(emmSummary(list.contrasts))).toEqual(fit.dataUsage);
+    const trends = emtrends(fit, "pairwise ~ A", { var: "x" });
+    expect(usage(trends.emtrends)).toEqual(fit.dataUsage);
+    expect(usage(trends.contrasts)).toEqual(fit.dataUsage);
+    // regtest of vectors: the studies (a missing one is an error, D1335)
+    expect(usage(regtest([0.1, 0.3, 0.2, 0.5, 0.4], [0.02, 0.05, 0.03, 0.08, 0.06]))).toEqual({ unit: "study", nInput: 5, nUsed: 5, dropped: [] });
   });
 
   it("a test calling another one: the outer input's counts", () => {

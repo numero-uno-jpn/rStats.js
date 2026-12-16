@@ -740,3 +740,28 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   fuzz1351 の表に binomTest が無く `grep` が空で、全ファイルの実行が始まってしまった (壊したまま約 3 分で止め、戻した。
   出力は捨てた)。また最初は R の名前から関数への対応を契約の verification.fuzz だけで作っていて、fuzz135 の実験が入って
   いなかった (scaffold は fuzz1351 だけを数える) → coverage.json の R の名前も使う形にした。
+
+### 区切り 5: 契約の監査 (全体の実行と仕分け)
+- 全体 (`node scripts/contract-run.mjs experiments/levels146/08-contract`、既定の 10 件/関数、2 並列): 189 ファイルすべて ok
+  (timeout 0・fail 0)。所見 702 件: crash 79・data-usage 1・data-usage-missing 37・data-usage-none 13・length-mismatch-silent
+  49・na-row 462・nondeterministic 5・null-vs-nan 51・zero-weight 5。生の出力はすぐコミット (33364689a)。
+- dataUsage の所見の仕分け (51 件):
+  - **本物 (配線の漏れ) 4 つ、直した**: `replications` (対象なのに数を付けていなかった。model frame の受け皿で、欠測で
+    除いた行を数える; missing 10・none 10)、`clmmAnova` (reported に当てはめを渡しておらず数が無かった → 当てはめごとの
+    parts、11)、`emmeans`・`emtrends` の両辺の式 ("pairwise ~ A") のリストの格子 (平均・傾きの格子が当てはめから数を
+    受けておらず、contrasts も emmSummary も無かった。前の段の「各格子に付く」は片辺の式だけだった; emmSummary の missing
+    8 + 3)、`regtest` のベクトルの形 (yi・vi: 当てはめが無く数が無かった → 研究の数、除外なし (欠測はエラー、D1335); 5)。
+    ついでに `clmAnova` の比較の形を、[fit] だけでなく全部の当てはめの parts に (U7 に合わせた; 監査の所見ではない)。
+  - **偽の警報 3 つ**: rocTest (1 件、na-row): controls・cases を別々に与えた 2 つの曲線の比較は、上の段が最初の曲線の
+    数で、その dropped は標本ごとの番号 (controls と cases で重なる) なのに、parts は当てはめごと ("1"・"2") に置き換わる
+    ので、検査の「別々に与えた標本」の見分けが効かない (U7 の形のまま、数は正しい)。trim (2 件): trimWeights の数値の重みの
+    形は配列を返す (付けられない、仕様でも項目なし)。power.roc.test (1 件): データなしの検出力 (曲線を作らない)。
+  - 直した後に 4 ファイル (fuzz1351-mixed-clmm・regression-aovtools・emmeans-new・fuzz135-meta) を流し直し
+    (`08-contract-rerun`): dataUsage の所見 0 (残るのは以前からの clmm の na-row 2 件)。
+  - 試験: dataUsage146 に 1 件 (replications の行・clmmAnova と clmAnova の parts・両辺の式の格子と contrasts と
+    emmSummary・regtest のベクトル)。21 件と typecheck が通る。
+- dataUsage 以外の所見は、前回の監査 (experiments/debug144-contract4、1.44.x) と関数ごとに比べた
+  (`/tmp` の小さなスクリプト): length-mismatch-silent・zero-weight・nondeterministic は同じ、crash は 283 → 79 (残りは試験の
+  補助 fuzzRealdata の復号 71 と mqcc 8、どちらも以前から)、na-row は減っただけ。null-vs-nan は qcc.groups の 10 件が新しい
+  (NA の行の sample の id が NaN だと 1 群に数え、null だと除く; 1.45.1 の qccGroups の変更 (D1485) 以降と思われる。dataUsage の
+  範囲外なので直していない)。predict.multinom・predict.rma.mv は 1 件ずつ増えた (同じ型の以前からの所見)。
