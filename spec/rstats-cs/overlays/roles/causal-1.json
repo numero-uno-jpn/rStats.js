@@ -1,0 +1,196 @@
+{
+  "formatVersion": "0.1.0",
+  "domain": "causal",
+  "functions": [
+    {
+      "function": "balTab",
+      "file": "functions/causal/bal-tab.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "tr": {
+              "dataRole": "group",
+              "acceptedScales": ["binary"],
+              "evidence": "The argument description calls tr the binary treatment assignment and documents two-value coding."
+            },
+            "covariates": {
+              "dataRole": "covariate",
+              "acceptedScales": ["continuous", "ordinal", "binary", "nominal"],
+              "evidence": "The argument description identifies named numeric or categorical covariate columns."
+            }
+          },
+          "options": {
+            "options.weights": {
+              "dataRole": "weight",
+              "acceptedScales": ["continuous"],
+              "evidence": "The option description identifies these values as weights after matching or weighting."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "johnsonNeyman",
+      "file": "functions/causal/johnson-neyman.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.pred": {
+              "dataRole": "predictor",
+              "acceptedScales": ["continuous"],
+              "evidence": "The option description identifies the predictor whose slope is examined."
+            },
+            "options.modx": {
+              "dataRole": "predictor",
+              "acceptedScales": ["continuous"],
+              "evidence": "The option description identifies modx as the moderator variable."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "mediate",
+      "file": "functions/causal/mediate.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.treat": {
+              "dataRole": "group",
+              "acceptedScales": ["continuous", "binary"],
+              "evidence": "The option description identifies treat as the numeric treatment variable in both models."
+            },
+            "options.mediator": {
+              "dataRole": "predictor",
+              "acceptedScales": ["continuous"],
+              "evidence": "The option description identifies mediator as the mediator-model response and a numeric outcome-model variable."
+            },
+            "options.covariates": {
+              "dataRole": "covariate",
+              "acceptedScales": ["continuous"],
+              "evidence": "The option description identifies numeric covariates held at specified values for prediction."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "moderatedMediation",
+      "file": "functions/causal/moderated-mediation.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.moderator": {
+              "dataRole": "predictor",
+              "acceptedScales": ["continuous"],
+              "evidence": "The option description identifies moderator W as a numeric variable in both models."
+            },
+            "options.treat": {
+              "dataRole": "group",
+              "acceptedScales": ["continuous", "binary"],
+              "evidence": "The option description identifies treat as a model coefficient representing treatment."
+            },
+            "options.mediator": {
+              "dataRole": "predictor",
+              "acceptedScales": ["continuous"],
+              "evidence": "The option description identifies mediator as a model coefficient representing the mediator."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "simSlopes",
+      "file": "functions/causal/sim-slopes.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.pred": {
+              "dataRole": "predictor",
+              "acceptedScales": ["continuous"],
+              "evidence": "The option description identifies pred as the predictor whose slope is examined."
+            },
+            "options.modx": {
+              "dataRole": "predictor",
+              "acceptedScales": ["continuous"],
+              "evidence": "The option description identifies modx as the moderator."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "sobelTest",
+      "file": "functions/causal/sobel-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.treat": {
+              "dataRole": "group",
+              "acceptedScales": ["continuous", "binary"],
+              "evidence": "The option description identifies treat as a treatment coefficient in both models."
+            },
+            "options.mediator": {
+              "dataRole": "predictor",
+              "acceptedScales": ["continuous"],
+              "evidence": "The option description identifies mediator as the mediator-model response and an outcome-model coefficient."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "tableOneSmd",
+      "file": "functions/causal/table-one-smd.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "covariate",
+              "acceptedScales": ["continuous", "ordinal", "binary", "nominal"],
+              "evidence": "The argument description identifies x as the variable values compared between two groups; the factor option documents categorical handling."
+            },
+            "group": {
+              "dataRole": "group",
+              "acceptedScales": ["binary", "nominal"],
+              "evidence": "The argument description identifies group as the two group labels, one per observation."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "trimWeights",
+      "file": "functions/causal/trim-weights.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.treat": {
+              "dataRole": "group",
+              "acceptedScales": ["binary"],
+              "evidence": "The option description identifies treat as the binary treatment values for a plain vector of weights."
+            }
+          }
+        },
+        {
+          "overload": "sig-02",
+          "options": {
+            "options.treat": {
+              "dataRole": "group",
+              "acceptedScales": ["binary"],
+              "evidence": "The option description identifies treat as the binary treatment values for a plain vector of weights."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
