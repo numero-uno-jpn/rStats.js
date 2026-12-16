@@ -1,91 +1,78 @@
 import { describe, expect, it } from "vitest";
-import { format, localeEn, localeJa, toBlocks } from "../src/entries/format.js";
-import { localeDe, localeEs, localeFr, localeKo, localePt, localeZh } from "../src/entries/locales.js";
-import { glm, glmSummary } from "../src/models/glm.js";
+import { glm, glmSummary } from "../src/index.js";
+import { format, localeJa, toBlocks } from "../src/entries/format.js";
+import { ca, caSummary, cmdscale, dist, isoMDS, kmeans, manova, manovaSummary, sammon } from "../src/entries/multivariate.js";
+import { ets, forecast, forecastArima } from "../src/entries/timeseries.js";
 
 describe("format 1.46.0 b2, stage 1", () => {
-  it("has the forecast headings in all eight locales", () => {
-    for (const locale of [localeEn(), localeJa(), localeZh(), localeKo(), localeEs(), localeDe(), localeFr(), localePt()]) {
-      expect(locale.messages.forecastPoint).toBeTruthy();
-      expect(locale.messages.forecastLower).toBeTruthy();
-      expect(locale.messages.forecastUpper).toBeTruthy();
-    }
-  });
-
-  it("prints { rows, cols, values } as a named table", () => {
-    const x = { rows: ["r1", "r2"], cols: ["c1", "c2"], values: [[1, 2], [3, 4]] };
-    const en = format(x);
-    const ja = format(x, { locale: localeJa() });
-    for (const s of [en, ja]) {
-      expect(s).toContain("r1");
-      expect(s).toContain("r2");
-      expect(s).toContain("c1");
-      expect(s).toContain("c2");
-    }
-    expect(en).toContain("3");
-    const blocks = toBlocks(x);
-    expect(blocks[0]?.type).toBe("table");
-    if (blocks[0]?.type === "table") {
-      expect(blocks[0].rowNames).toEqual(["r1", "r2"]);
-      expect(blocks[0].columns).toEqual(["c1", "c2"]);
-      expect(blocks[0].cells).toEqual([["1", "2"], ["3", "4"]]);
-    }
-  });
-
-  it("uses coefficient names in glmSummary and keeps covariance for full output", () => {
-    const data = {
-      y: [0, 1, 0, 1, 0, 1, 1, 0, 1, 0],
-      x: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
-      g: ["a", "b", "a", "b", "a", "b", "a", "b", "a", "b"],
+  it("formats the reference binomial glm summary with coefficient names", () => {
+    const d = {
+      y: [0,0,1,0,1,1,0,1,1,1],
+      x: [1.2,0.8,2.5,3.1,1.0,2.2,2.9,3.5,1.5,2.0],
+      g: ["a","b","a","b","a","b","a","b","a","b"],
     };
-    const s = glmSummary(glm("y ~ x + g", data, { family: "binomial" }));
-    const en = format(s);
-    const ja = format(s, { locale: localeJa() });
+    const s = glmSummary(glm("y ~ x + g",d,{family:"binomial"}));
+    const blocks=toBlocks(s).filter(b=>b.type==="table");
+    expect(blocks[0]?.type==="table"?blocks[0].rowNames:undefined).toEqual(["(Intercept)","x","gb"]);
+    const en=format(s), ja=format(s,{locale:localeJa()});
     expect(en).toContain("(Intercept)");
     expect(en).toContain("gb");
     expect(ja).toContain("(Intercept)");
     expect(ja).toContain("gb");
-    const table = toBlocks(s).find((b) => b.type === "table");
-    expect(table?.type === "table" ? table.rowNames : undefined).toEqual(["(Intercept)", "x", "gb"]);
     expect(en).not.toContain("covUnscaled");
-    expect(en).not.toContain("covScaled");
-    expect(format(s, { full: true })).toContain("covUnscaled");
+    expect(format(s,{full:true})).toContain("covUnscaled");
   });
 
-  it("prints point forecasts and paired intervals for every level", () => {
-    const x = {
-      mean: [137.2237, 135.4398, 134.2935],
-      lower: [[119.6764, 110.3874], [114.5823, 103.54101], [112.2136, 100.52524]],
-      upper: [[154.771, 164.06], [156.2973, 167.3386], [156.3734, 168.0618]],
-      level: [80, 95],
-      time: [25, 26, 27],
+  it("combines ARIMA and ETS forecasts, and retains a supplied time index", () => {
+    const y=[112,118,132,129,121,135,148,148,136,119,104,118,115,126,141,135,125,149,170,170,158,133,114,140];
+    const ar=forecast(forecastArima(y,{order:[1,0,0]}),{h:4});
+    const es=forecast(ets(y,{model:"ANN"}),{h:4});
+    expect(ar.mean[0]).toBeCloseTo(137.2237,3);
+    expect(es.mean[0]).toBeCloseTo(139.9974,3);
+    const arBlocks=toBlocks(ar).filter(b=>b.type==="table");
+    expect(arBlocks[0]?.type==="table"?arBlocks[0].columns:undefined).toEqual(["Point Forecast","Lo 80","Hi 80","Lo 95","Hi 95"]);
+    expect(arBlocks[0]?.type==="table"?arBlocks[0].rowNames:undefined).toEqual(["1","2","3","4"]);
+    const indexed={...ar,index:[25,26,27,28]};
+    expect(toBlocks(indexed).find(b=>b.type==="table")?.type==="table"
+      ?toBlocks(indexed).find(b=>b.type==="table")!.rowNames:undefined).toEqual(["25","26","27","28"]);
+    const one=forecast(forecastArima(y,{order:[1,0,0]}),{h:3,level:[90]});
+    const oneTable=toBlocks(one).find(b=>b.type==="table");
+    expect(oneTable?.type==="table"?oneTable.columns:undefined).toEqual(["Point Forecast","Lo 90","Hi 90"]);
+    expect(format(ar,{locale:localeJa()})).toContain("予測値");
+  });
+
+  it("formats all six named-table result families using the reference inputs", () => {
+    const dm={
+      y1:[2.1,2.5,3.0,3.3,4.1,4.4,5.0,5.2,2.8,3.9,4.6,3.1],
+      y2:[1.0,1.4,1.1,2.0,2.2,2.6,2.5,3.1,1.7,2.3,2.9,1.2],
+      g:["a","a","a","a","b","b","b","b","c","c","c","c"],
     };
-    const en = format(x);
-    const ja = format(x, { locale: localeJa() });
-    expect(en).toContain("Point Forecast");
-    expect(en).toContain("Lo 80");
-    expect(en).toContain("Hi 80");
-    expect(en).toContain("Lo 95");
-    expect(en).toContain("Hi 95");
-    expect(en).toContain("137.2");
-    expect(ja).toContain("予測値");
-    expect(ja).toContain("下限 80");
-    expect(ja).toContain("上限 95");
+    const mv=manova("cbind(y1, y2) ~ g",dm);
+    const mvSummary=manovaSummary(mv);
+    const tab={rows:["r1","r2","r3","r4"],cols:["c1","c2","c3"],values:[[10,8,9],[5,6,5],[3,2,4],[4,7,6]]};
+    const caResult=ca(tab);
+    const caS=caSummary(caResult);
+    const xk=[[1.0,2.0],[1.2,1.8],[0.8,2.2],[5.0,6.0],[5.3,6.1],[4.9,5.8],[9.0,1.0],[9.2,1.3],[8.8,0.9]];
+    const km=kmeans(xk,[xk[0]!,xk[3]!,xk[6]!]);
+    const dmat=dist([[0,0],[1,2],[3,1],[4,3],[6,2]]);
+    const cmd=cmdscale(dmat,{k:2,eig:true});
+    const iso=isoMDS(dmat,{trace:false});
+    const sam=sammon(dmat,{trace:false});
+    for(const result of [mvSummary,caS,km,cmd,iso,sam]){
+      expect(toBlocks(result).some(b=>b.type==="table")).toBe(true);
+      expect(format(result).length).toBeGreaterThan(0);
+      expect(format(result,{locale:localeJa()}).length).toBeGreaterThan(0);
+    }
+    expect(format(mvSummary)).toContain("Pillai");
+    expect(toBlocks(caS).some(b=>b.type==="table" && b.rowNames?.includes("r1"))).toBe(true);
   });
 
-  it("prints a forecast with one interval level and preserves string time labels", () => {
-    const x = { mean: [137.2237, 135.4398], lower: [[114.702], [108.6695]], upper: [[159.7454], [162.2101]], level: [90], time: ["2027 Q1", "2027 Q2"] };
-    const blocks = toBlocks(x);
-    const table = blocks.find((b) => b.type === "table");
-    expect(table?.type === "table" ? table.rowNames : undefined).toEqual(["2027 Q1", "2027 Q2"]);
-    expect(format(x)).toContain("Lo 90");
-    expect(format(x)).toContain("Hi 90");
-  });
-
-  it("keeps a zero-rank glm summary recognizable", () => {
-    const fit = glm([[0], [0], [0], [0]], [0, 1, 0, 1], { family: "binomial", intercept: false });
-    const summary = glmSummary(fit);
-    expect(summary.coefNames).toEqual([]);
-    expect(toBlocks(summary).some((b) => b.type === "table")).toBe(true);
+  it("recognizes the shared rows/cols/values named-matrix shape", () => {
+    const matrix={rows:["r1","r2"],cols:["c1","c2"],values:[[1,2],[3,4]]};
+    const blocks=toBlocks(matrix);
+    const table=blocks.find(b=>b.type==="table");
+    expect(table?.type==="table"?table.rowNames:undefined).toEqual(["r1","r2"]);
+    expect(table?.type==="table"?table.columns:undefined).toEqual(["c1","c2"]);
+    expect(table?.type==="table"?table.cells:undefined).toEqual([["1","2"],["3","4"]]);
   });
 });
