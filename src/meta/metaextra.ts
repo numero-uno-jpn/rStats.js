@@ -326,6 +326,8 @@ export function metareg(m: MetaResult, mods: readonly (readonly number[])[]): Rm
  * @category Meta-analysis
  */
 export interface MetaInfluenceResult extends DataUsageResult {
+  /** Summary measure of the pooled estimates. */
+  sm?: string;
   /** Study labels, in the order of the leave-one-out or cumulative steps. */
   studlab?: string[];
   /** The pooled estimate of each step. */
@@ -400,7 +402,7 @@ export function metainf(m: MetaResult, options: MetaCommonOptions & { pooled?: "
   checkOptions(options, METAINF_KEYS, "metainf"); // generated: option-keys.mjs
   // one step per study; omitting a study without weight gives the full fit (meta: experiments/check134-meta-log.md, 1, 3)
   const all = m.TE.map((_, i) => i);
-  return reported("metainf", { ...sequenceOf(m, all.map((i) => all.filter((j) => j !== i)), options.pooled ?? "common", options), studlab: (m.studlab ?? all.map((i) => String(i + 1))).map((s) => `Omitting ${s}`) }, m);
+  return reported("metainf", { ...sequenceOf(m, all.map((i) => all.filter((j) => j !== i)), options.pooled ?? "common", options), studlab: (m.studlab ?? all.map((i) => String(i + 1))).map((s) => `Omitting ${s}`), sm: m.sm }, m);
 }
 
 /**
@@ -420,7 +422,7 @@ export function metacum(m: MetaResult, options: MetaCommonOptions & { pooled?: "
   // one step per study; adding a study without weight repeats the step before (NaN when there is none yet: meta,
   // experiments/check134-meta-log.md, 1, 3)
   const all = m.TE.map((_, i) => i);
-  return reported("metacum", { ...sequenceOf(m, all.map((j) => all.filter((i) => i <= j)), options.pooled ?? "common", options), studlab: (m.studlab ?? all.map((i) => String(i + 1))).map((s, i) => `Adding ${s} (k=${i + 1})`) }, m);
+  return reported("metacum", { ...sequenceOf(m, all.map((j) => all.filter((i) => i <= j)), options.pooled ?? "common", options), studlab: (m.studlab ?? all.map((i) => String(i + 1))).map((s, i) => `Adding ${s} (k=${i + 1})`), sm: m.sm }, m);
 }
 
 /**

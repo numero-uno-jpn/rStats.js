@@ -29,3 +29,14 @@
 
 - 補完: `src/format/{zh,ko,es,de,fr,pt}.ts` に同じ6つの見出しを追加し、辞書を8言語でそろえた。`test/formatB2146-stage2.test.ts` を追加。試験未実行。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは閲覧・参照・再現していない。依頼者提供の print-reference.txt とリポジトリ内 TypeScript のみを使用。
+
+## 区切り 3 — studlab・trimfill・指数変換
+- 回答した check: なし（check-3 は未提出）。
+- `MetaCommonOptions.studlab` を追加。研究数と同じ長さの空でない文字列を要求し、重複は許可する。既定では従来どおり番号表示。
+- `metagen`・`metabin`・`metacont`・`metainc`・`metacor`・`metamean`・`metarate`・`metaprop` の結果に研究名を保持。metainf/metacum は省略・追加の研究名を行名にし、trimfill は補完研究に `Filled study N` を付ける。
+- `format` / `print` / `toBlocks` に `backtransf` を追加 (既定 true)。OR・RR・HR・IRR・ROM のみ指数変換し、`backtransf: false` で対数尺度を表示。
+- trimfill は補完後の meta 結果と研究数・補完数を表示する専用レイアウトを追加。
+- Choice V4: studlab の重複は許可し、空文字・空白のみ・長さ違いはエラーとする。研究名は識別用表示ラベルであり、重複をデータの同一性と解釈しない。
+- Choice V5: 比の尺度として OR・RR・HR・IRR・ROM を指数変換対象とし、PLOGIT 等の割合尺度と MD/SMD は変換しない。
+- 試験・typecheck 未実行。check-3 未提出。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは閲覧・参照・再現していない。公開 help は引数の長さ要件の確認に限り、ソースは閲覧していない。表示設計の根拠は本リポジトリと依頼者提供の print-reference.txt。

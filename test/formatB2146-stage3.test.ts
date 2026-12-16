@@ -1,0 +1,31 @@
+import { describe, expect, it } from "vitest";
+import { format, toBlocks } from "../src/entries/format.js";
+import { metagen } from "../src/meta/metagen.js";
+import { metainf, metacum, trimfill } from "../src/meta/metaextra.js";
+
+describe("format 1.46.0 b2, stage 3", () => {
+  it("retains study labels and allows duplicates but rejects invalid labels", () => {
+    const m=metagen([-0.2,0.1,0.3],[0.1,0.12,0.14],{studlab:["Smith 2001","Jones 2003","Smith 2001"]});
+    expect(m.studlab).toEqual(["Smith 2001","Jones 2003","Smith 2001"]);
+    expect(()=>metagen([1,2],[0.1,0.2],{studlab:["one"]})).toThrow(/studlab/);
+    expect(()=>metagen([1,2],[0.1,0.2],{studlab:["one"," "]})).toThrow(/studlab/);
+    expect(metainf(m).studlab).toEqual(["Omitting Smith 2001","Omitting Jones 2003","Omitting Smith 2001"]);
+    expect(metacum(m).studlab?.[1]).toBe("Adding Jones 2003 (k=2)");
+  });
+
+  it("back-transforms ratio measures by default and can retain the log scale", () => {
+    const m=metagen([Math.log(0.5),Math.log(0.6),Math.log(0.7)],[0.1,0.1,0.1]);
+    const ratio={...m,sm:"OR"};
+    expect(format(ratio)).toContain("0.6");
+    expect(format(ratio,{backtransf:false})).toContain("-0.6931");
+    expect(toBlocks(ratio,{backtransf:false}).some(b=>b.type==="table")).toBe(true);
+  });
+
+  it("shows trim-and-fill pooled results and the number of added studies", () => {
+    const m=metagen([-0.3,-0.2,-0.1,0.1,0.2],[0.1,0.12,0.11,0.1,0.13],{studlab:["A","B","C","D","E"]});
+    const tf=trimfill(m,{side:"left"});
+    expect(tf.studlab?.slice(0,5)).toEqual(["A","B","C","D","E"]);
+    expect(tf.studlab?.length).toBe(tf.TE.length);
+    expect(format(tf)).toContain("Trim-and-fill");
+  });
+});

@@ -593,4 +593,62 @@ const metaSubgroup: Family = {
   },
 };
 
-export const FAMILIES: readonly Family[] = [power, htest, glmSummary, forecast, cuminc, metaSubgroup, mixed, coxph, survfit, survdiff, rma, emmGrid, emmSummary, arima, prcomp, rArray, medpolish, model];
+
+function metaSummary(x: Obj, ctx: Ctx): Block[] {
+  const ratio = ["OR", "RR", "HR", "IRR", "ROM"].includes(String(x.sm));
+  const back = ctx.o.backtransf && ratio;
+  const trans = (v: number): number => back ? Math.exp(v) : v;
+  const measure = typeof x.sm === "string" ? x.sm : "TE";
+  const pooled = ["common", "random"] as const;
+  const rows = pooled.filter((p) => num0(x[`TE.${p}`]) && num0(x[`lower.${p}`]) && num0(x[`upper.${p}`]));
+  const head: Block[] = [];
+  if (isNumArray(x.TE) && isNumArray(x.seTE)) {
+    const labels = isStrArray(x.studlab) && x.studlab.length === x.TE.length ? x.studlab : Array.from(x.TE, (_, i) => String(i + 1));
+    head.push({ type: "table", title: msg("studyEstimates"),
+      columns: [{ term: measure }, { label: "stdError" }],
+      rowNames: [...labels],
+      cells: Array.from(x.TE, (v, i) => [ctx.num(trans(v)), ctx.num(x.seTE[i]!)]) });
+  }
+  if (rows.length) head.push({ type: "table", title: msg("pooledEstimates"),
+    columns: [{ term: measure }, { label: "confInt" }, { label: "statistic" }, { label: "pValue" }],
+    rowNames: rows.map((p) => p === "common" ? "Common effect model" : "Random effects model"),
+    cells: rows.map((p) => [ctx.num(trans(x[`TE.${p}`] as number)),
+      `[${ctx.num(trans(x[`lower.${p}`] as number))}; ${ctx.num(trans(x[`upper.${p}`] as number))}]`,
+      ctx.num(x[`statistic.${p}`] as number), ctx.pval(x[`pval.${p}`] as number)]) });
+  if (num0(x.k)) head.unshift(line(msg("numberStudies", { k: ctx.num(x.k) })));
+  return head;
+}
+
+const meta: Family = {
+  name: "meta",
+  test: (x) => num0(x.k) && isNumArray(x.TE) && isNumArray(x.seTE) &&
+    num0(x["TE.common"]) && num0(x["TE.random"]) && num0(x["lower.common"]) && num0(x["upper.common"]),
+  layout(x, ctx) {
+    return { head: metaSummary(x, ctx), used: new Set(Object.keys(x)) };
+  },
+};
+
+const metaInfluence: Family = {
+  name: "metaInfluence",
+  test: (x) => isStrArray(x.studlab) && ["TE","seTE","lower","upper","pval"].every((k) =>
+    isNumArray(x[k]) && (x[k] as ArrayLike<number>).length === x.studlab.length),
+  layout(x, ctx) {
+    const names=x.studlab as string[];
+    return { head:[{type:"table",columns:[{label:"estimate"},{label:"stdError"},{label:"confInt"},{label:"pValue"}],
+      rowNames:[...names],cells:names.map((_,i)=>[ctx.num((x.TE as ArrayLike<number>)[i]!),ctx.num((x.seTE as ArrayLike<number>)[i]!),
+        `[${ctx.num((x.lower as ArrayLike<number>)[i]!)}; ${ctx.num((x.upper as ArrayLike<number>)[i]!)}]`,ctx.pval((x.pval as ArrayLike<number>)[i]!)])}],
+      used:new Set(Object.keys(x))};
+  },
+};
+
+const trimfill: Family = {
+  name:"trimfill",
+  test:(x)=>num0(x.k0) && (x.side==="left" || x.side==="right") && isObj(x.meta) &&
+    isNumArray(x.TE) && isNumArray(x.seTE) && isBoolArray(x.filled),
+  layout(x,ctx) {
+    return {head:[line(msg("trimfillNote",{k0:ctx.num(x.k0 as number),side:String(x.side)})),...metaSummary(x.meta as Obj,ctx)],
+      used:new Set(Object.keys(x))};
+  },
+};
+
+export const FAMILIES: readonly Family[] = [power, htest, glmSummary, forecast, cuminc, metaSubgroup, trimfill, metaInfluence, meta, mixed, coxph, survfit, survdiff, rma, emmGrid, emmSummary, arima, prcomp, rArray, medpolish, model];
