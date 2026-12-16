@@ -9,7 +9,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { anova, coxZph, drop1, predict, step, survregPredict } from "../src/entries/tests.js";
+import { anova, coxZph, drop1, predict, setWarningHandler, step, survregPredict } from "../src/entries/tests.js";
 import { emmeans, emmSummary } from "../src/entries/emmeans.js";
 import {
   aggregate, aov, ansariTest, chisqTest, clogit, cochranQTest, coxph, cuminc, dscfAllPairsTest, dunnettTest, dunnTest,
@@ -433,5 +433,92 @@ describe("every function with a levels option", () => {
     const covered = new Set(CASES.map(([fn]) => fn));
     expect(found.filter((fn) => !covered.has(fn) && !(fn in EXEMPT))).toEqual([]);
     expect(Object.keys(EXEMPT).filter((fn) => !found.includes(fn))).toEqual([]);
+  });
+});
+
+// ---- the independent review of stage (a) (experiments/levels146-review.md): its confirmed findings, fixed
+
+describe("review of 1.46.0 stage (a)", () => {
+  it("L1 jonckheereTest: boolean labels matched as TRUE/FALSE, as the list, the same as their texts", () => {
+    // (booleans are not among the declared group labels, but JavaScript callers pass them)
+    const fl = y4.map((_, i) => i % 3 === 0) as unknown as string[];
+    const tx = fl.map((f) => (f ? "TRUE" : "FALSE"));
+    same(jonckheereTest(y4, fl, { levels: [false, true] }), jonckheereTest(y4, tx, { levels: ["FALSE", "TRUE"] }));
+    same(jonckheereTest(y4, fl, { levels: ["FALSE", "TRUE"] }), jonckheereTest(y4, tx, { levels: ["FALSE", "TRUE"] }));
+  });
+  it("L2 chisqTest and mcnemarTest: levels on a table or on counts is an error (it was ignored)", () => {
+    expect(() => chisqTest([[10, 5], [3, 12]], { levels: { x: ["a", "b"] } })).toThrow(/levels apply to the form \(x, y\)/);
+    expect(() => chisqTest([10, 20, 30], { p: [0.2, 0.3, 0.5], levels: { x: ["a", "b", "c"] } })).toThrow(/levels apply to the form \(x, y\)/);
+    expect(() => mcnemarTest([[10, 5], [3, 12]], { levels: { x: ["a", "b"] } })).toThrow(/levels apply to the form \(x, y\)/);
+  });
+  it("L4 btm: a player listed twice by its text is an error", () => {
+    const d = { p1: [1, 2, 3, 1, 2, 3, 1], p2: [2, 3, 1, 3, 1, 2, 2], w: [1, 0, 1, 0, 1, 1, 0] };
+    const o = { outcome: "w", player1: "p1", player2: "p2" } as const;
+    expect(() => btm(d, { ...o, levels: [1, "1", 2, 3] })).toThrow(/"1" twice \(factor level \[2\] is duplicated\)/);
+    expect(() => btm(d, { ...o, levels: { players: [1, "1", 2, 3] } })).toThrow(/duplicated/);
+  });
+  it("L5 a long list of levels is checked in linear time (30000 levels)", () => {
+    const k = 30000;
+    const g = Array.from({ length: k }, (_, i) => `g${i}`);
+    const t0 = performance.now();
+    tapply(g.map((_, i) => i), g, (v) => v.length, { levels: { index: g } });
+    expect(performance.now() - t0).toBeLessThan(1000);
+  });
+});
+
+describe("review L3: a key of levels that is not a column of the data is a warning in the formula forms", () => {
+  const typo = { zz: ["a", "b"] };
+  const message = "levels has the key 'zz', which is not a column of the data (nor a variable of the formula): it is not used";
+  const sd = { time, st: s01, x, g: g3, id };
+  const td = { y: y4, g: g2 };
+  // results with warnings: the warning is among them
+  const calls: [string, () => { warnings: readonly string[] }][] = [
+    ["survfit", () => survfit("Surv(time, st) ~ g", sd, { levels: typo })],
+    ["coxph", () => coxph("Surv(time, st) ~ x", sd, { levels: typo })],
+    ["survreg", () => survreg("Surv(time, st) ~ x", sd, { levels: typo })],
+    ["coxme", () => coxme("Surv(time, st) ~ x + (1 | id)", sd, { levels: typo })],
+    ["geeglm", () => geeglm("y ~ x", { y: yn01, x, id: gid }, { id: "id", family: "binomial", levels: typo })],
+    ["tTest", () => tTest("y ~ g", td, { levels: typo })],
+    ["wilcoxTest", () => wilcoxTest("y ~ g", td, { levels: typo, exact: false })],
+    ["varTest", () => varTest("y ~ g", td, { levels: typo })],
+    ["ansariTest", () => ansariTest("y ~ g", td, { levels: typo })],
+    ["moodTest", () => moodTest("y ~ g", td, { levels: typo })],
+    ["ksTest", () => ksTest("y ~ g", td, { levels: typo })],
+    ["lm", () => lm("y ~ x + dose", data, { levels: typo })],
+    ["aov", () => aov("y ~ dose", data, { levels: typo })],
+    ["glm", () => glm("yb ~ x", data, { family: "binomial", levels: typo })],
+    ["glmNb", () => glmNb("yc ~ x", data, { levels: typo })],
+    ["rq", () => rq("y ~ x", data, { levels: typo })],
+    ["modelMatrix", () => modelMatrix("~ dose", data, { levels: typo })],
+    ["multinom", () => multinom("ord ~ x", data, { levels: typo })],
+    ["polr", () => polr("ord ~ x", data, { levels: typo })],
+    ["clm", () => clm("ord ~ x", data, { levels: typo })],
+    ["lmer", () => lmer("y ~ x + (1 | id)", data, { levels: typo })],
+    ["glmer", () => glmer("yb ~ x + (1 | id)", data, { family: "binomial", levels: typo })],
+    ["clmm", () => clmm("ord ~ x + (1 | id)", data, { levels: typo })],
+    ["lda", () => lda("dose ~ x + y", data, { levels: typo }) as unknown as { warnings: string[] }],
+    ["loglm", () => loglm("n ~ a", { n: [3, 5, 2, 7], a: ["u", "v", "u", "v"] }, { levels: typo })],
+  ];
+  for (const [fn, call] of calls) it(fn, () => expect(call().warnings).toContain(message));
+  it("survSplit, aggregate and xtabs (results without warnings): to the warning handler", () => {
+    const seen: string[] = [];
+    const previous = setWarningHandler((m, source) => { seen.push(`${source}: ${m}`); });
+    try {
+      survSplit("Surv(time, st) ~ .", { time, st: s01, x }, { cut: [10], levels: typo });
+      aggregate("y ~ g", td, (v) => v.length, { levels: typo });
+      xtabs("~ dose + flag", data, { levels: typo });
+    } finally {
+      setWarningHandler(previous);
+    }
+    expect(seen).toEqual([`survSplit: ${message}`, `aggregate: ${message}`, `xtabs: ${message}`]);
+  });
+  it("the result is that of the call without the key; a column the formula does not use gives no warning", () => {
+    same(without(tTest("y ~ g", td, { levels: { ...typo, g: ["b", "a"] } }), ["warnings"]), without(tTest("y ~ g", td, { levels: { g: ["b", "a"] } }), ["warnings"]));
+    expect(lm("y ~ x", data, { levels: { dose: [10, 1, 5] } }).warnings).toEqual([]);
+  });
+  it("prediction on new data without the response gives no warning", () => {
+    const f = coxph("Surv(time, st) ~ x + g", { time, st, x, g: g3 }, { levels: { st: SL, g: G3 } });
+    expect(f.warnings).toEqual([]);
+    expect(() => survfit(f, { newdata: { x: [0], g: ["a"] } })).not.toThrow();
   });
 });

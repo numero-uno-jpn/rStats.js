@@ -25,7 +25,7 @@ import { pnorm, qnorm } from "../distributions/normal.js";
 import { rank, scaleToUnit, tieCounts, variance } from "../internal/summary.js";
 import type { DataFrame } from "../models/modelFrame.js";
 import { completeRows, median, toGroups, factorLabels, compareLabels, groupLevels, type GroupLabel } from "./groups.js";
-import { blockData, kSampleData, twoGroupData, withoutLevels, type FormulaGroupLevelsOptions } from "./testFormula.js";
+import { blockData, kSampleData, twoGroupData, withoutLevels, type FormulaGroupLevelsOptions, withLevelsKeyWarnings } from "./testFormula.js";
 import { matchAlternative, type Alternative, type HTest, type Sample } from "./types.js";
 import { maxOf, minOf } from "../internal/extremes.js";
 import { type TestNaActionOptions } from "../models/naAction.js";
@@ -577,7 +577,7 @@ export function moodTest(x: Sample | string, y: Sample | DataFrame, options: Moo
   if (typeof x === "string") {
     testNaFail(x, y as DataFrame, options.naAction, "moodTest");
     const d = twoGroupData(x, y as DataFrame, options.levels);
-    return moodTest(d.x, d.y, withoutLevels(options, "moodTest", true));
+    return withLevelsKeyWarnings("moodTest", moodTest(d.x, d.y, withoutLevels(options, "moodTest", true)), options.levels, y as DataFrame);
   }
   withoutLevels(options, "moodTest", false);
   // as in R, infinite values are dropped along with NaN

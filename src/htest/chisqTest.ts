@@ -203,6 +203,8 @@ export function chisqTest(
   yOrOptions = naOptions(yOrOptions, ["p"]); // generated: na-normalize.mjs
   maybeOptions = naOptions(maybeOptions, ["p"]); // generated: na-normalize.mjs
   if (Array.isArray(yOrOptions)) return reported("chisqTest", chisqFactors(x as Factor, yOrOptions as Factor, maybeOptions ?? {}));
+  // levels order the two factors' labels; the counts have none (it had been accepted and ignored, review L2 of 1.46.0)
+  if ((yOrOptions as ChisqTestOptions | undefined)?.levels !== undefined) throw new RangeError("chisqTest: levels apply to the form (x, y) of two factors");
   // counts (not the labels of the factor form above): null is a missing count, as NaN (experiments/debug144-log.md null)
   x = naNumbers(x);
   checkNotCharacter(x); // 1.44.3 (U4): counts as strings (R: "invalid 'type' (character) of argument")

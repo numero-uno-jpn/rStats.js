@@ -68,6 +68,8 @@ export function mcnemarTest(
   let table: number[][];
   if (x.length > 0 && Array.isArray(x[0])) {
     if (y !== undefined && !Array.isArray(y)) options = y as McnemarTestOptions;
+    // levels order the two factors' labels; a table has none (it had been accepted and ignored, review L2 of 1.46.0)
+    if (options.levels !== undefined) throw new RangeError("mcnemarTest: levels apply to the form (x, y) of two factors");
     table = (x as readonly (readonly number[])[]).map((row) => Array.from(row));
     const r = table.length;
     if (r < 2 || table.some((row) => row.length !== r)) throw new RangeError("'x' must be square with at least two rows and columns");

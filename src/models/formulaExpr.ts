@@ -287,7 +287,8 @@ function givenFactor(name: string, vals: readonly unknown[], given: readonly Lev
     if (t === null) throw new RangeError(`levels of '${name}' cannot contain a missing value (null, NaN or the empty string "")`);
     return t;
   });
-  const dup = levels.findIndex((l, i) => levels.indexOf(l) !== i);
+  const seen = new Set<string>();
+  const dup = levels.findIndex((l) => seen.size === seen.add(l).size);
   if (dup >= 0) throw new RangeError(`factor level [${dup + 1}] is duplicated`);
   const kinds = new Set(vals.filter((x) => levelKey(x) !== null).map((x) => typeof x));
   if (kinds.size > 1) throw new TypeError(`column '${name}' mixes ${[...kinds].join(" and ")} values`);

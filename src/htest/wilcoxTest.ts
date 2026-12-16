@@ -41,7 +41,7 @@ import {
 import { uniroot } from "../internal/uniroot.js";
 import { reported, Warnings } from "../internal/warnings.js";
 import type { DataFrame } from "../models/modelFrame.js";
-import { twoSampleData, withoutLevels, type FormulaGroupLevelsOptions } from "./testFormula.js";
+import { twoSampleData, withoutLevels, type FormulaGroupLevelsOptions, withLevelsKeyWarnings } from "./testFormula.js";
 import { matchAlternative, type Alternative, type HTest, type Sample } from "./types.js";
 import { maxOf, midpoint, minOf } from "../internal/extremes.js";
 import {
@@ -177,9 +177,10 @@ export function wilcoxTest(
     if (options.paired !== undefined) throw new Error("cannot use 'paired' in formula method");
     testNaFail(x, y as DataFrame, options.naAction, "wilcoxTest");
     const d = twoSampleData(x, y as DataFrame, true, options.levels);
+    const levelsGiven = options.levels;
     options = withoutLevels(options, "wilcoxTest", true);
-    if (d.kind === "one") return wilcoxTest(d.x, options);
-    return wilcoxTest(d.x, d.y, d.kind === "paired" ? { ...options, paired: true } : options);
+    if (d.kind === "one") return withLevelsKeyWarnings("wilcoxTest", wilcoxTest(d.x, options), levelsGiven, y as DataFrame);
+    return withLevelsKeyWarnings("wilcoxTest", wilcoxTest(d.x, d.y, d.kind === "paired" ? { ...options, paired: true } : options), levelsGiven, y as DataFrame);
   }
   withoutLevels(isOptionsObject(y) ? (y as WilcoxTestOptions) : options, "wilcoxTest", false);
   // Also accept the form wilcoxTest(x, { mu: 1 })

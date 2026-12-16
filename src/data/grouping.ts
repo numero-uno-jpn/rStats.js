@@ -8,6 +8,8 @@
 // aggregate's grouping columns hold the labels of each group's first row, which for numbers may differ from the
 // level's value.
 
+import { reportWarnings } from "../internal/warnings.js";
+import { levelsKeyWarnings } from "../internal/levels.js";
 import { formatR } from "../htest/core/simulate.js";
 import { markData } from "../internal/dataMark.js";
 import { numberLevels } from "../internal/levels.js";
@@ -467,6 +469,8 @@ export function aggregate(
   if (typeof second !== "object" || second === null) throw new TypeError("the data must be an object of columns");
   if (typeof first === "string") {
     const data = second as DataFrame;
+    // a key of levels that is no column (1.46.0, review L3): to the warning handler, as the result has no warnings
+    reportWarnings("aggregate", levelsKeyWarnings(options.levels, data));
     const { values, groups } = aggregateFormula(first, Object.keys(data));
     const has = (v: string) => Object.prototype.hasOwnProperty.call(data, v);
     const valueCols = values.map((v) => numericColumn(v, has(v) ? data[v] : undefined));

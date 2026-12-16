@@ -5,6 +5,7 @@
 // experiment 6; the help pages of survSplit and tmerge read as documentation).
 
 // generated: na-normalize.mjs (import)
+import { levelsKeyWarnings } from "../internal/levels.js";
 import { naOptions } from "../internal/missing.js";
 import { markData } from "../internal/dataMark.js";
 import { attachState, stateOf } from "../internal/fitState.js";
@@ -108,6 +109,8 @@ export function survSplit(formula: string, data: DataFrame, options: SurvSplitOp
   checkOptions(options, SURV_SPLIT_KEYS, "survSplit"); // generated: option-keys.mjs
   options = naOptions(options, ["cut"]); // generated: na-normalize.mjs
   if (typeof data !== "object" || data === null) throw new TypeError("data must be an object of columns");
+  // a key of levels that is no column (1.46.0, review L3): to the warning handler, as the result has no warnings
+  reportWarnings("survSplit", levelsKeyWarnings(options.levels, data));
   const { cut, start: startGiven, end: endGiven, episode, id, zero = 0 } = options;
   const startName = startGiven ?? "tstart";
   const end = endGiven ?? "tstop";

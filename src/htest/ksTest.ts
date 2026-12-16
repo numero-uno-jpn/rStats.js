@@ -20,7 +20,7 @@ import {
 } from "./core/kolmogorov.js";
 import type { DataFrame } from "../models/modelFrame.js";
 import { psmirnovUpper } from "./core/smirnov.js";
-import { twoGroupData, withoutLevels, type FormulaGroupLevelsOptions } from "./testFormula.js";
+import { twoGroupData, withoutLevels, type FormulaGroupLevelsOptions, withLevelsKeyWarnings } from "./testFormula.js";
 import { matchAlternative, type Alternative, type HTest, type Sample } from "./types.js";
 import { reported } from "../internal/warnings.js";
 import { type TestNaActionOptions } from "../models/naAction.js";
@@ -114,7 +114,7 @@ export function ksTest(
   if (typeof x === "string") {
     testNaFail(x, y as DataFrame, options.naAction, "ksTest");
     const d = twoGroupData(x, y as DataFrame, options.levels);
-    return ksTest(d.x, d.y, withoutLevels(options, "ksTest", true));
+    return withLevelsKeyWarnings("ksTest", ksTest(d.x, d.y, withoutLevels(options, "ksTest", true)), options.levels, y as DataFrame);
   }
   withoutLevels(options, "ksTest", false);
   const xs = Array.from(x)

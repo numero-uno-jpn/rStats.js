@@ -211,6 +211,12 @@ export function btm(contests: DataFrame, options: BtmOptions): BtmResult {
   const playersGiven = lv === undefined ? undefined : Array.isArray(lv) ? lv : (lv as LevelsOption).players;
   const levels = playersGiven ? Array.from(playersGiven as readonly LevelValue[], String) : [...new Set([...p1.filter((_, k) => !absent(raw1[k])), ...p2.filter((_, k) => !absent(raw2[k]))])].sort();
   const index = new Map(levels.map((l, i) => [l, i]));
+  // a player listed twice by its text (1 and "1"): R's factor() stops on a duplicated level (review L4 of 1.46.0)
+  if (index.size !== levels.length) {
+    const seen = new Set<string>();
+    const dup = levels.findIndex((l) => seen.size === seen.add(l).size);
+    throw new RangeError(`btm: the players of levels have ${JSON.stringify(levels[dup])} twice (factor level [${dup + 1}] is duplicated)`);
+  }
   // (the contests dropped take the first player's index, unused: their outcomes are NaN below)
   const i1 = p1.map((p, k) => (lost[k] ? 0 : index.get(p))), i2 = p2.map((p, k) => (lost[k] ? 0 : index.get(p)));
   if (i1.some((i) => i === undefined) || i2.some((i) => i === undefined)) throw new RangeError("a player is not among the levels");

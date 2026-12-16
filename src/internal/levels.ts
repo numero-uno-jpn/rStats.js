@@ -170,7 +170,8 @@ export function levelList(list: unknown, call: LevelsCall): string[] {
     }
     return t;
   });
-  const dup = texts.findIndex((t, i) => texts.indexOf(t) !== i);
+  const seen = new Set<string>();
+  const dup = texts.findIndex((t) => seen.size === seen.add(t).size);
   if (dup >= 0) {
     throw new LevelsError(`${fn}: levels.${name} has the value ${shown(list[dup])} twice (factor level [${dup + 1}] is duplicated)`,
       "levels.duplicated", { fn, name, value: list[dup], position: dup + 1 });
@@ -263,6 +264,19 @@ export function levelsOf(levels: unknown, name: string, fn: string): unknown {
       "levels.notObject", { fn });
   }
   return Object.hasOwn(levels, name) ? (levels as Record<string, unknown>)[name] : undefined;
+}
+
+/**
+ * The warnings of a formula form's `levels` whose keys are neither columns of the data nor variables of the formula (a
+ * call such as `factor(dose)`): a misspelt column had been ignored silently, leaving the default order (1.46.0, review
+ * L3). A warning, not an error (the user's decision): one list of levels may serve several data sets, as a column the
+ * formula does not use may (step and drop1 refit the same options with fewer terms). Not an R warning (R has no
+ * levels option). Not for new data in a prediction, which may lack the response.
+ */
+export function levelsKeyWarnings(levels: unknown, data: object, names: readonly string[] = []): string[] {
+  if (levels === undefined || levels === null || typeof levels !== "object" || Array.isArray(levels)) return [];
+  return Object.keys(levels).filter((key) => !Object.hasOwn(data, key) && !names.includes(key))
+    .map((key) => `levels has the key '${key}', which is not a column of the data (nor a variable of the formula): it is not used`);
 }
 
 /**

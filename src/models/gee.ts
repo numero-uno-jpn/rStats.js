@@ -3,6 +3,7 @@
 // No geepack or R implementation code is used.
 
 // generated: na-normalize.mjs (import)
+import { levelsKeyWarnings } from "../internal/levels.js";
 import { naOptions } from "../internal/missing.js";
 import { zeros, dot } from "../internal/denseHelpers.js";
 import { pnorm } from "../distributions/normal.js";
@@ -834,6 +835,8 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
       weights, offset, intercept: false,
     }));
     for (const w of startFit.warnings) warnings.add(w);
+    // a key of levels that is no column of the data (1.46.0, review L3; the design's other warnings are not geeglm's)
+    for (const w of levelsKeyWarnings(options.levels, data, [...d.terms.variables, ...extras])) warnings.add(w);
     let beta = startFit.coefficients.slice();
     const scaleFix = options["scale.fix"] ?? false;
     if (scaleFix && (!((options["scale.value"] ?? 1) > 0) || !Number.isFinite(options["scale.value"] ?? 1))) throw new RangeError("scale.value must be positive and finite");

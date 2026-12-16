@@ -17,7 +17,7 @@ import { naNumber, naNumbers } from "../internal/missing.js";
 import { pt1, qt1 } from "../distributions/t.js";
 import { completePairs, dropNaN, ldexp, mean, pairedDifferences, satterthwaiteDfSe, scaleToUnit, variance } from "../internal/summary.js";
 import type { DataFrame } from "../models/modelFrame.js";
-import { twoSampleData, withoutLevels, type FormulaGroupLevelsOptions } from "./testFormula.js";
+import { twoSampleData, withoutLevels, type FormulaGroupLevelsOptions, withLevelsKeyWarnings } from "./testFormula.js";
 import { checkConfLevel, matchAlternative, type Alternative, type HTest, type Sample } from "./types.js";
 import { type TestNaActionOptions } from "../models/naAction.js";
 import { testNaFail } from "../models/naFail.js";
@@ -266,13 +266,15 @@ function tTestFormula(formula: string, data: DataFrame, options: TTestOptions): 
   if (options.paired !== undefined) throw new Error("cannot use 'paired' in formula method");
   testNaFail(formula, data, options.naAction, "tTest");
   const d = twoSampleData(formula, data, true, options.levels);
+  const levelsGiven = options.levels;
   options = withoutLevels(options, "tTest", true);
-  if (d.kind === "one") return tTest(d.x, options);
-  if (d.kind === "paired") return tTest(d.x, d.y, { ...options, paired: true });
+  const given = (r: TTestResult): TTestResult => withLevelsKeyWarnings("tTest", r, levelsGiven, data);
+  if (d.kind === "one") return given(tTest(d.x, options));
+  if (d.kind === "paired") return given(tTest(d.x, d.y, { ...options, paired: true }));
   const [first, second] = d.levels;
-  return {
+  return given({
     ...tTest(d.x, d.y, options),
     estimateNames: [`mean in group ${first}`, `mean in group ${second}`],
     nullValueName: `difference in means between group ${first} and group ${second}`,
-  };
+  });
 }

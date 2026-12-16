@@ -6,6 +6,7 @@
 // columns, as chosen by the codes of src/models/formula.ts. Without an intercept the first factor found is coded by
 // indicators.
 
+import { levelsKeyWarnings } from "../internal/levels.js";
 import { formulaCalls, parseFormula, termsOf, type FormulaNode, type ParsedFormula, type Terms } from "./formula.js";
 import { evalExpr, exprVariables, valueLength, type Expr, type FormulaState } from "./formulaExpr.js";
 import { modelFrame, type DataFrame, type FrameVariable, type ModelFrame } from "./modelFrame.js";
@@ -294,6 +295,8 @@ export function design(parsed: ParsedFormula, data: DataFrame, options: DesignOp
   const terms = termsOf(parsed, Object.keys(data), rhs);
   if (options.intercept !== undefined) terms.intercept = options.intercept;
   const frameNames = [...terms.variables, ...(options.extraVariables ?? []).filter((v) => !terms.variables.includes(v))];
+  // a key of levels that is not a column (a misspelt name): a warning in a fit, none on a prediction's new data (1.46.0)
+  const keyWarnings = options.formulaState === undefined ? levelsKeyWarnings(options.levels, data, frameNames) : [];
   // the calls of the formula (log(x), poly(x, 2), offset(...), a response log(y), ...), evaluated on the data
   const calls = formulaCalls(parsed, rhs);
   // the calls among the extra variables (the error model of aov: `factor(conc)` or `log(c)` of the treatment part,
@@ -415,6 +418,7 @@ export function design(parsed: ParsedFormula, data: DataFrame, options: DesignOp
   const fromTerms = terms.warnings.filter((w) => !w.startsWith("problem with term"));
   const warnings = [...fromTerms, ...contrastWarnings, ...terms.warnings.filter((w) => !fromTerms.includes(w))];
   if (evaluated !== undefined) for (const w of evaluated.warnings) if (!warnings.includes(w)) warnings.push(w);
+  for (const w of keyWarnings) if (!warnings.includes(w)) warnings.push(w);
   const rowCount = usedRowCount(frameNames, calls, data) ?? Object.values(data)[0]?.length ?? 0;
   const out: Design = { terms, frame, x, colNames, assign, warnings, rowsOf, formulaState: evaluated?.state ?? options.formulaState ?? {}, rowCount };
   if (terms.offsets.length > 0) {

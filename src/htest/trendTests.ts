@@ -237,7 +237,8 @@ function orderedGroups(x: Sample, g: readonly GroupLabel[], levels: readonly Lev
     order = levels.map((l) => levelKey(l, false) ?? levelText(l));
     // 1.44.3 (U3): a repeated level (by its text, as R's factor()) is an error, as in R; the map below kept its last
     // position and reordered the groups without a message
-    const dup = order.findIndex((l, i) => order.indexOf(l) !== i);
+    const seen = new Set<string>();
+    const dup = order.findIndex((l) => seen.size === seen.add(l).size);
     if (dup >= 0) throw new RangeError(`factor level [${dup + 1}] is duplicated`);
   }
   else {
@@ -249,8 +250,10 @@ function orderedGroups(x: Sample, g: readonly GroupLabel[], levels: readonly Lev
   const groups = order.map((): number[] => []);
   const index = new Map(order.map((l, k) => [l, k]));
   for (const i of keep) {
-    const k = index.get(levelText(g[i]!));
-    if (k === undefined) throw new RangeError(`the group '${levelText(g[i])}' is not among 'levels'`);
+    // with levels, a label is matched by the same text as the list (a boolean as TRUE/FALSE, review L1 of 1.46.0)
+    const label = levels === undefined ? levelText(g[i]!) : (levelKey(g[i]!, false) ?? levelText(g[i]!));
+    const k = index.get(label);
+    if (k === undefined) throw new RangeError(`the group '${label}' is not among 'levels'`);
     groups[k]!.push(xs[i]!);
   }
   return groups;

@@ -1,6 +1,7 @@
 // Linear discriminant analysis using weighted between-class moments and the pooled within-class metric.
 
 // generated: na-normalize.mjs (import)
+import { levelsKeyWarnings } from "../internal/levels.js";
 import { naNumbers, naOptions } from "../internal/missing.js";
 import { zeros, mul } from "../internal/denseHelpers.js";
 import { eigen } from "../linalg/eigen.js";
@@ -388,6 +389,8 @@ export function lda(x: VectorOrMatrix | string, grouping: readonly GroupLabel[] 
     const declared = options.groupLevels ?? (responseVariable?.kind === "factor" ? responseVariable.levels : undefined);
     naFail(naActionOption(options.naAction, "lda"), usedRows.length, frameRows(gdata));
     const fit = fitCore(values, groups, options, names, declared);
+    // a key of levels that is no column of the data (1.46.0, review L3)
+    for (const w of levelsKeyWarnings(options.levels, data0, [...d.terms.variables, response])) if (!fit.warnings.includes(w)) fit.warnings.push(w);
     if (!options.CV) return recordNaAction(reported("lda", fit), naActionOption(options.naAction, "lda"), usedRows, frameRows(gdata));
     const classes: (string | null)[] = [];
     const posterior: number[][] = [];

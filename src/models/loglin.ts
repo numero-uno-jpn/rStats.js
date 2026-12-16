@@ -2,6 +2,7 @@
 // anova and residuals. Behaviour: oracle/tobit-betareg-loglin-behaviour.md (clean room: from the documentation and
 // the output of R; no source of R or of a package was read). Written for rStats.js.
 // generated: na-normalize.mjs (import)
+import { levelsKeyWarnings } from "../internal/levels.js";
 import { naOptions } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { parseFormula, termsOf } from "./formula.js";
@@ -345,6 +346,8 @@ export function loglm(formula: string, data: ArrayTable | NestedTable | DataFram
   checkOptions(options, LOGLM_KEYS, "loglm"); // generated: option-keys.mjs
   options = naOptions(options, ["start"]); // generated: na-normalize.mjs
   const isTable = Array.isArray(data) || (typeof (data as ArrayTable).dim === "object" && Array.isArray((data as ArrayTable).counts));
+  // a key of levels that is no column (1.46.0, review L3): a warning of the result
+  const keyWarnings = isTable ? [] : levelsKeyWarnings(options.levels, data);
   // numbers in the formula stand for dimensions: they become names .v1, .v2, ...
   // (not the power of ^2)
   const f = formula.replace(/(?<!\^\s*)(?<![A-Za-z0-9._])(\d+)(?![A-Za-z0-9._])/g, (_, d: string) => `.v${d}`);
@@ -418,7 +421,7 @@ export function loglm(formula: string, data: ArrayTable | NestedTable | DataFram
   const r = fitLoglin(t, margins, start, options.eps ?? 0.1, options.iter ?? 40);
   const names = t.names!.map((nm) => nm);
   return reported("loglm", {
-    ...r, df: r.df - structural, formula, deviance: r.lrt,
+    ...r, df: r.df - structural, formula, deviance: r.lrt, warnings: [...r.warnings, ...keyWarnings.filter((w) => !r.warnings.includes(w))],
     frequencies: { counts: t.counts, dim: t.dim, names, levels: t.levels! }, nobs: t.counts.length,
   });
 }

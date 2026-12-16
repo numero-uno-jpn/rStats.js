@@ -25,7 +25,7 @@ import { uniroot } from "../internal/uniroot.js";
 import { reported, Warnings } from "../internal/warnings.js";
 import type { DataFrame } from "../models/modelFrame.js";
 import { checkAnsariExactSize, pansariExact, qansariR } from "./core/ansari.js";
-import { twoGroupData, withoutLevels, type FormulaGroupLevelsOptions } from "./testFormula.js";
+import { twoGroupData, withoutLevels, type FormulaGroupLevelsOptions, withLevelsKeyWarnings } from "./testFormula.js";
 import { checkConfLevelOpen, matchAlternative, type Alternative, type HTest, type Sample } from "./types.js";
 import { maxOf, minOf } from "../internal/extremes.js";
 import { type TestNaActionOptions } from "../models/naAction.js";
@@ -100,7 +100,7 @@ export function ansariTest(x: Sample | string, y: Sample | DataFrame, options: A
   if (typeof x === "string") {
     testNaFail(x, y as DataFrame, options.naAction, "ansariTest");
     const d = twoGroupData(x, y as DataFrame, options.levels);
-    return ansariTest(d.x, d.y, withoutLevels(options, "ansariTest", true));
+    return withLevelsKeyWarnings("ansariTest", ansariTest(d.x, d.y, withoutLevels(options, "ansariTest", true)), options.levels, y as DataFrame);
   }
   withoutLevels(options, "ansariTest", false);
   const xs = Array.from(x).filter((v) => !Number.isNaN(v));

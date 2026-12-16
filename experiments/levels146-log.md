@@ -355,3 +355,29 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
 - tapply と aggregate の TSDoc に @param options (英日の訳 3 件)。spec:scaffold を流し直して契約の保留が外れた。
 - spec:validate・scaffold --check (差 0、既存の tTest の paired の drift 警告だけ)・typecheck、関係する 16 ファイル
   (1021 件) 通過。glmNb は入口の検査を足しただけなので全体の試験は省いた。
+
+## 2026-12-16 (セッション 85) — 段階 (a) の独立レビュー (Sonnet のエージェント、ユーザーの決定)
+
+- 対象: origin/main からの src の差分 (experiments/levels146-review.diff、約 66 ファイル)、報告 experiments/levels146-review.md。
+  確認 5 件、ほかは手で付け替えたデータの呼び出しと一致。
+- L1 (medium): jonckheereTest に論理値の群と levels を与えると、データ側は levelText ("true")、並び側は levelKey ("TRUE") で
+  照合して止まった → levels があるときはデータ側も levelKey で。
+- L2 (medium): chisqTest の度数 (表・p の形) と mcnemarTest の表の形が levels を受け付けて無視 → エラー
+  (「levels は 2 つの因子の形だけ」)。
+- L3 (medium、ユーザーの決定は「データにない列名はエラー」→ 全体の試験で 23 件が落ちて決め直し、**警告**に。下の追記): 式の形で levels の鍵を打ち間違えても黙って既定の並び (1.45.1 以前の
+  lm・glm も同じ) → src/internal/levels.ts の checkDataLevelsKeys: 鍵がデータの列でも式の変数 (factor(dose) など) でもなければ
+  LevelsError (levels.unknownKey)。データにあって式で使わない列は許す (step・drop1 が同じ選択肢で項を減らして当てはめ直す)。
+  予測の新しいデータ (応答の列がない) では調べない (design() の formulaState がある呼び出し)。入れた所: design()
+  (式の当てはめのほとんど・生存時間・混合)、survSplit、2 標本の式の検定 (twoSampleData)、aggregate の式、xtabs、loglm の
+  データフレーム。levels146Same に 28 関数の試験と、使わない列・予測の新しいデータの試験。
+- L4 (low): btm で文字にすると同じ選手 (1 と "1") の重複が通った → R の factor と同じく重複はエラー。
+- L5 (low): 重複の検査が O(k²) (3 万水準の tapply で 1.5 秒) → Set で O(k) (levels.ts・formulaExpr.ts・modelFrame.ts・
+  jonckheereTest の 4 か所)。
+- **L3 の決め直し (ユーザーの決定 2026-12-16)**: エラーにすると全体の試験で 2 ファイル・23 件が落ちた (mixed1443 は 1 つの
+  levels { f, h, k, o } を列のないデータにも使い回す、clmm の網羅の配列はデータにない列 A の水準を渡し R は値を返す)。1 つの
+  辞書を使い回すのは利用者もする形なので、ユーザーの決定で**警告**に: levelsKeyWarnings (src/internal/levels.ts) の文
+  "levels has the key 'zz', which is not a column of the data (nor a variable of the formula): it is not used"。R の警告では
+  ない (R に levels の選択肢はない)。design() の warnings (式の当てはめ・生存時間・混合) と geeglm・lda (design の警告を
+  持たないので個別に)、2 標本の式の検定 6 本 (withLevelsKeyWarnings: 結果の warnings に足し、ハンドラーにも)、loglm の
+  データフレーム。survSplit・aggregate・xtabs は結果に warnings がないので警告のハンドラーだけ。予測の新しいデータでは出さない。
+  levels146Same の 25 関数 + ハンドラーの 3 関数 + 結果が鍵なしと同じこと + 使わない列・予測では出ないことの試験。

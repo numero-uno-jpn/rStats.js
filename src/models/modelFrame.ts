@@ -108,7 +108,8 @@ function convert(
       if (t === null) throw new RangeError(`levels of '${name}' cannot contain a missing value (null, NaN or the empty string "")`);
       return t;
     });
-    const dup = lev.findIndex((l, i) => lev.indexOf(l) !== i);
+    const seen = new Set<string>();
+    const dup = lev.findIndex((l) => seen.size === seen.add(l).size);
     if (dup >= 0) throw new RangeError(`factor level [${dup + 1}] is duplicated`);
   }
   else if (kind === "boolean") lev = ["FALSE", "TRUE"];

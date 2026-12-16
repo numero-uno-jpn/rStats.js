@@ -7,6 +7,8 @@
 // level. The formula is parsed with src/models/formula.ts; `Pair(a, b)` on the left and `|` on the right, which that
 // parser does not know, are split off the text first.
 
+import { reportWarnings } from "../internal/warnings.js";
+import { levelsKeyWarnings } from "../internal/levels.js";
 import { formulaCalls, parseFormula, termsOf, type Terms } from "../models/formula.js";
 import { modelFrame, presentLevels, type DataFrame, type FrameVariable, type ModelFrameOptions } from "../models/modelFrame.js";
 import { evaluateCalls } from "../models/modelMatrix.js";
@@ -141,6 +143,17 @@ export function twoSampleData(formula: string, data: DataFrame, oneSample: boole
     y: values.filter((_, i) => group.codes[i] === 1),
     levels: [group.levels[0]!, group.levels[1]!],
   };
+}
+
+/**
+ * A formula form's result with the warnings of the keys of `levels` that are no columns of the data (1.46.0, review
+ * L3): appended to its warnings and passed to the handler (the inner call has passed its own).
+ */
+export function withLevelsKeyWarnings<T extends { warnings: string[] }>(source: string, result: T, levels: unknown, data: object): T {
+  const extra = levelsKeyWarnings(levels, data).filter((w) => !result.warnings.includes(w));
+  if (extra.length === 0) return result;
+  reportWarnings(source, extra);
+  return { ...result, warnings: [...result.warnings, ...extra] };
 }
 
 /** The two samples of a formula `y ~ g` whose group has two levels (var.test, ansari.test, mood.test, ks.test) */

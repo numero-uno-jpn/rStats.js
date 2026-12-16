@@ -7,6 +7,8 @@
 // locale; Choice 3 of oracle/core129-behaviour.md), of a number column its distinct numbers in increasing order (as
 // R's factor of a number), of a boolean column FALSE and TRUE, or the levels given.
 // generated: na-normalize.mjs (import)
+import { reportWarnings } from "../internal/warnings.js";
+import { levelsKeyWarnings } from "../internal/levels.js";
 import { naNumbers, naOptions } from "../internal/missing.js";
 import { levelText, numberLevels } from "../internal/levels.js";
 import { compareCodePoints, type DataFrame } from "../models/modelFrame.js";
@@ -166,6 +168,8 @@ function parseXtabsFormula(formula: string): { lhs: string | undefined; rhs: str
 export function xtabs(formula: string, data: DataFrame, options: XtabsOptions = {}): ContingencyTable {
   checkOptions(options, XTABS_KEYS, "xtabs"); // generated: option-keys.mjs
   options = naOptions(options, ["weights"]); // generated: na-normalize.mjs
+  // a key of levels that is no column (1.46.0, review L3): to the warning handler, as the result has no warnings
+  reportWarnings("xtabs", levelsKeyWarnings(options.levels, data));
   const { lhs, rhs } = parseXtabsFormula(formula);
   const col = (name: string): Raw => {
     const c = data[name];

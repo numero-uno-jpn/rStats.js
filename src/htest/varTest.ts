@@ -12,7 +12,7 @@ import { pf1, qf1 } from "../distributions/f.js";
 import { pgamma1 } from "../distributions/gamma.js";
 import { groupMoments, ldexpWide } from "../internal/summary.js";
 import type { DataFrame } from "../models/modelFrame.js";
-import { kSampleData, samplesByLevel, twoGroupData, withoutLevels, type FormulaGroupLevelsOptions } from "./testFormula.js";
+import { kSampleData, samplesByLevel, twoGroupData, withoutLevels, type FormulaGroupLevelsOptions, withLevelsKeyWarnings } from "./testFormula.js";
 import { checkConfLevelOpen, matchAlternative, type Alternative, type HTest, type Sample } from "./types.js";
 import { type TestNaActionOptions } from "../models/naAction.js";
 import { testNaFail } from "../models/naFail.js";
@@ -91,7 +91,7 @@ export function varTest(x: Sample | string, y: Sample | DataFrame, options: VarT
   if (typeof x === "string") {
     testNaFail(x, y as DataFrame, options.naAction, "varTest");
     const d = twoGroupData(x, y as DataFrame, options.levels);
-    return varTest(d.x, d.y, withoutLevels(options, "varTest", true));
+    return withLevelsKeyWarnings("varTest", varTest(d.x, d.y, withoutLevels(options, "varTest", true)), options.levels, y as DataFrame);
   }
   withoutLevels(options, "varTest", false);
   // as in R, infinite values are dropped along with NaN
