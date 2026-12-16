@@ -688,8 +688,8 @@
           "index": 3,
           "when": "naAction is neither \"fail\" nor \"pass\"",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "ccf condition 3 (naAction is neither \"fail\" nor \"pass\"): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "The `naAction` option accepts only \"fail\" or \"pass\"; validate this finite choice with the ordinary form control."
           }
         },
         {
@@ -1481,17 +1481,31 @@
         {
           "index": 3,
           "when": "alpha is 0",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "holtWinters condition 3 (alpha is 0): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.alpha == 0",
+            "requires": [
+              "options.alpha"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 4,
           "when": "alpha, beta or gamma is outside the unit interval",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "holtWinters condition 4 (alpha, beta or gamma is outside the unit interval): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(options.alpha) and options.alpha >= 0 and options.alpha <= 1) or (options.beta != null and options.beta != false and not (isFinite(options.beta) and options.beta >= 0 and options.beta <= 1)) or (options.gamma != null and options.gamma != false and not (isFinite(options.gamma) and options.gamma >= 0 and options.gamma <= 1))",
+            "requires": [
+              "options.alpha"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -1539,9 +1553,17 @@
         {
           "index": 0,
           "when": "y has fewer than frequency + 3 observations",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "hw condition 0 (y has fewer than frequency + 3 observations): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(y) < options.frequency + 3",
+            "requires": [
+              "y",
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1561,9 +1583,16 @@
         {
           "index": 0,
           "when": "biasadj is true and fvar is not provided",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "invBoxCox condition 0 (biasadj is true and fvar is not provided): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.biasadj == true and options.fvar == null",
+            "requires": [
+              "options"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -1664,9 +1693,16 @@
         {
           "index": 0,
           "when": "nit is neither -1 nor 0",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "kalmanRun condition 0 (nit is neither -1 nor 0): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.nit != -1 and options.nit != 0",
+            "requires": [
+              "options.nit"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1783,9 +1819,16 @@
         {
           "index": 4,
           "when": "r is omitted for the Dirichlet kernel",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "kernel condition 4 (r is omitted for the Dirichlet kernel): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.name == \"Dirichlet\" and options.r == null",
+            "requires": [
+              "options.name"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1931,8 +1974,8 @@
           "index": 0,
           "when": "ssInit is neither Gardner1980 nor Rossignol2011",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "makeArima condition 0 (ssInit is neither Gardner1980 nor Rossignol2011): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "The `ssInit` option accepts only \"Gardner1980\" or \"Rossignol2011\"; validate this finite choice with the ordinary form control."
           }
         },
         {
@@ -2780,9 +2823,14 @@
         {
           "index": 1,
           "when": "sWindow is not given",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "stl condition 1 (sWindow is not given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.sWindow == null",
+            "requires": [],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]

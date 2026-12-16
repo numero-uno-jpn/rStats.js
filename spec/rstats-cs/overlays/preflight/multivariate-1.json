@@ -150,9 +150,16 @@
         {
           "index": 1,
           "when": "x is empty",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "ckmeans condition 1 (x is empty): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) == 0",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -189,9 +196,17 @@
         {
           "index": 5,
           "when": "y has a number of weights different from the number of values and is not a single number",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "ckmeans condition 5 (y has a number of weights different from the number of values and is not a single number): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(options.y) != 1 and not sameLength(options.y, x)",
+            "requires": [
+              "options.y",
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -288,9 +303,17 @@
         {
           "index": 6,
           "when": "style is \"fixed\" and fixedBreaks has fewer than two values",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "classIntervals condition 6 (style is \"fixed\" and fixedBreaks has fewer than two values): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.style == \"fixed\" and length(options.fixedBreaks) < 2",
+            "requires": [
+              "options.style",
+              "options.fixedBreaks"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -444,9 +467,14 @@
         {
           "index": 0,
           "when": "neither k nor h is given",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "cutree condition 0 (neither k nor h is given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.k == null and options.h == null",
+            "requires": [],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -460,9 +488,16 @@
         {
           "index": 2,
           "when": "k is 0, below the minimum of 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "cutree condition 2 (k is 0, below the minimum of 1): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.k == 0",
+            "requires": [
+              "options.k"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -772,9 +807,16 @@
         {
           "index": 3,
           "when": "dimen is 0",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "ldaPredict condition 3 (dimen is 0): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.dimen == 0",
+            "requires": [
+              "options.dimen"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -1165,9 +1207,14 @@
         {
           "index": 2,
           "when": "neither x nor covmat is supplied",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "princomp condition 2 (neither x nor covmat is supplied): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "x == null and options.covmat == null",
+            "requires": [],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {

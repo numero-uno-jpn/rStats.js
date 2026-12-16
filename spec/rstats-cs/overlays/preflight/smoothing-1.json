@@ -216,9 +216,16 @@
         {
           "index": 4,
           "when": "x is empty and neither rangeX nor xPoints is given, so there are no evaluation points",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "ksmooth condition 4 (x is empty and neither rangeX nor xPoints is given, so there are no evaluation points): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) == 0 and options.rangeX == null and options.xPoints == null",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -275,9 +282,16 @@
         {
           "index": 0,
           "when": "only one observation is given",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "loess condition 0 (only one observation is given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(y) == 1",
+            "requires": [
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -308,8 +322,8 @@
           "index": 4,
           "when": "degree is not 0, 1 or 2",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "loess condition 4 (degree is not 0, 1 or 2): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "The `degree` option accepts only 0, 1, or 2; validate this finite numeric choice with the ordinary form control."
           }
         },
         {

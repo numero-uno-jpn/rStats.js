@@ -146,9 +146,16 @@
         {
           "index": 3,
           "when": "method is BFGS or CG and no grad is given",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "constrOptim condition 3 (method is BFGS or CG and no grad is given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "(options.method == \"BFGS\" or options.method == \"CG\") and options.grad == null",
+            "requires": [
+              "options.method"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
