@@ -715,17 +715,31 @@
         {
           "index": 2,
           "when": "lower does not have exactly two elements",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "pbvnorm condition 2 (lower does not have exactly two elements): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(lower) != 2",
+            "requires": [
+              "lower"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 3,
           "when": "upper does not have exactly two elements",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "pbvnorm condition 3 (upper does not have exactly two elements): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(upper) != 2",
+            "requires": [
+              "upper"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -1006,9 +1020,16 @@
         {
           "index": 0,
           "when": "sizes does not have exactly two elements",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "psmirnov condition 0 (sizes does not have exactly two elements): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(sizes) != 2",
+            "requires": [
+              "sizes"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1029,9 +1050,16 @@
         {
           "index": 2,
           "when": "a sample size is zero",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "psmirnov condition 2 (a sample size is zero): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(sizes) == 2 and countNonZero(sizes) < 2",
+            "requires": [
+              "sizes"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1712,9 +1740,16 @@
         {
           "index": 0,
           "when": "n is NaN, infinite, not greater than -1, or not less than 2^31",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "r2dtable condition 0 (n is NaN, infinite, not greater than -1, or not less than 2^31): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(n) or n <= -1 or n >= 2147483648",
+            "requires": [
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1848,57 +1883,106 @@
         {
           "index": 0,
           "when": "size is negative (truncated value below zero, here size at or below -1 before truncation)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "rmultinom condition 0 (size is negative (truncated value below zero, here size at or below -1 before truncation)): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "size <= -1",
+            "requires": [
+              "size"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "size is 2^31 or more",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "rmultinom condition 1 (size is 2^31 or more): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "size >= 2147483648",
+            "requires": [
+              "size"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 2,
           "when": "a prob element is negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "rmultinom condition 2 (a prob element is negative): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "allFinite(prob) and not allNonNegativeFinite(prob)",
+            "requires": [
+              "prob"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 3,
           "when": "a prob element is non-finite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "rmultinom condition 3 (a prob element is non-finite): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(prob)",
+            "requires": [
+              "prob"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 4,
           "when": "prob has no positive value (all weights zero)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "rmultinom condition 4 (prob has no positive value (all weights zero)): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(prob) > 0 and allNonNegativeFinite(prob) and countNonZero(prob) == 0",
+            "requires": [
+              "prob"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 5,
           "when": "n is negative (at or below -1 before truncation)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "rmultinom condition 5 (n is negative (at or below -1 before truncation)): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "n <= -1",
+            "requires": [
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 6,
           "when": "n is non-finite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "rmultinom condition 6 (n is non-finite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(n)",
+            "requires": [
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -1960,9 +2044,16 @@
         {
           "index": 0,
           "when": "the sample size n is 2^27 or larger",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "rsignrank condition 0 (the sample size n is 2^27 or larger): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "n >= 134217728",
+            "requires": [
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -1974,25 +2065,48 @@
         {
           "index": 0,
           "when": "sizes does not have exactly two entries",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "rsmirnov condition 0 (sizes does not have exactly two entries): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(sizes) != 2",
+            "requires": [
+              "sizes"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "a sample size is zero, negative or not an integer",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "rsmirnov condition 1 (a sample size is zero, negative or not an integer): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(sizes) == 2 and (not allInteger(sizes) or not allNonNegativeFinite(sizes) or countNonZero(sizes) < 2)",
+            "requires": [
+              "sizes"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 2,
           "when": "z does not have m + n values",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "rsmirnov condition 2 (z does not have m + n values): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(options.z) != m + n",
+            "requires": [
+              "options.z",
+              "m",
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2054,17 +2168,32 @@
         {
           "index": 0,
           "when": "the sum m + n exceeds 2147483647",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "rwilcox condition 0 (the sum m + n exceeds 2147483647): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "m + n > 2147483647",
+            "requires": [
+              "m",
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "the second sample size n exceeds 2^24 (16777216)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "rwilcox condition 1 (the second sample size n exceeds 2^24 (16777216)): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "n > 16777216",
+            "requires": [
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -2076,9 +2205,16 @@
         {
           "index": 0,
           "when": "n is negative, not finite, or above 4.5e15",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "sampleInt condition 0 (n is negative, not finite, or above 4.5e15): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(n) or n < 0 or n > 4500000000000000",
+            "requires": [
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2092,41 +2228,79 @@
         {
           "index": 2,
           "when": "replace is given as null",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "sampleInt condition 2 (replace is given as null): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.replace == null",
+            "requires": [
+              "options.replace"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 3,
           "when": "size is at or below -1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "sampleInt condition 3 (size is at or below -1): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.size <= -1",
+            "requires": [
+              "options.size"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 4,
           "when": "a positive size is requested from an empty population (n = 0)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "sampleInt condition 4 (a positive size is requested from an empty population (n = 0)): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "n == 0 and options.size > 0",
+            "requires": [
+              "n",
+              "options.size"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 5,
           "when": "size is 2^31 or more together with prob",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "sampleInt condition 5 (size is 2^31 or more together with prob): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.size >= 2147483648 and options.prob != null",
+            "requires": [
+              "options.size",
+              "options.prob"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 6,
           "when": "prob has a length different from n",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "sampleInt condition 6 (prob has a length different from n): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(options.prob) != n",
+            "requires": [
+              "options.prob",
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2155,17 +2329,33 @@
         {
           "index": 0,
           "when": "options.size is larger than the number of candidates while options.replace is false",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "sample condition 0 (options.size is larger than the number of candidates while options.replace is false): the check requires enumerating or validating dynamic object keys."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.replace == false and options.size > length(x)",
+            "requires": [
+              "options.replace",
+              "options.size",
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "options.size is negative (at or below -1)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "sample condition 1 (options.size is negative (at or below -1)): the check requires enumerating or validating dynamic object keys."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.size <= -1",
+            "requires": [
+              "options.size"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2203,17 +2393,33 @@
         {
           "index": 5,
           "when": "x is empty and a positive sample size is requested",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "sample condition 5 (x is empty and a positive sample size is requested): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) == 0 and options.size > 0",
+            "requires": [
+              "x",
+              "options.size"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 6,
           "when": "options.size is 2^31 or more while options.prob is given",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "sample condition 6 (options.size is 2^31 or more while options.prob is given): the check requires enumerating or validating dynamic object keys."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.size >= 2147483648 and options.prob != null",
+            "requires": [
+              "options.size",
+              "options.prob"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -2233,9 +2439,16 @@
         {
           "index": 1,
           "when": "the L'Ecuyer-CMRG state does not have 7 integers",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "setRandomSeed condition 1 (the L'Ecuyer-CMRG state does not have 7 integers): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(state) != 7",
+            "requires": [
+              "state"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2279,9 +2492,16 @@
         {
           "index": 2,
           "when": "seed is finite but its absolute value exceeds 2147483647",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "setSeed condition 2 (seed is finite but its absolute value exceeds 2147483647): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "seed < -2147483647 or seed > 2147483647",
+            "requires": [
+              "seed"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
