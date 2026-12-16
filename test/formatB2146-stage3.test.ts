@@ -12,7 +12,7 @@ const filledLabels=["S1","S2","S3","S4","S5","S6","S7"];
 
 describe("format 1.46.0 b2, stage 3", () => {
   it("retains the reference study labels and allows duplicates but rejects invalid labels", () => {
-    const m=metagen(TE,seTE,{sm:"OR",studlab});
+    const m={...metagen(TE,seTE,{studlab}),sm:"OR"};
     expect(m.studlab).toEqual(studlab);
     expect(()=>metagen([1,2],[0.1,0.2],{studlab:["one"]})).toThrow(RangeError);
     expect(()=>metagen([1,2],[0.1,0.2],{studlab:["one"," "]})).toThrow(TypeError);
@@ -26,7 +26,7 @@ describe("format 1.46.0 b2, stage 3", () => {
     const influenceTable=toBlocks(influence).find(b=>b.type==="table");
     expect(influenceTable?.type==="table"?influenceTable.columns.length:0).toBe(7);
     expect(format(cumulative)).toContain("Adding Smith 2001 (k=1)");
-    const unlabeled=metagen(TE,seTE,{sm:"OR"});
+    const unlabeled={...metagen(TE,seTE),sm:"OR"};
     expect(metainf(unlabeled).studlab).toEqual(["1","2","3","4","5"]);
     expect(metacum(unlabeled).studlab).toEqual(["1","2","3","4","5"]);
   });
@@ -44,7 +44,7 @@ describe("format 1.46.0 b2, stage 3", () => {
   });
 
   it("carries the reference trim-and-fill labels and pooled results", () => {
-    const m=metagen(TE2,seTE2,{sm:"OR",studlab:filledLabels});
+    const m={...metagen(TE2,seTE2,{studlab:filledLabels}),sm:"OR"};
     const tf=trimfill(m);
     expect(tf.k0).toBe(2);
     expect(tf.studlab.slice(0,7)).toEqual(filledLabels);
@@ -56,7 +56,7 @@ describe("format 1.46.0 b2, stage 3", () => {
     const logOutput=format(tf,{backtransf:false});
     expect(logOutput).toContain("lnOR");
     expect(logOutput).toContain(String(Number(tf.meta["TE.common"].toFixed(4))));
-    const md=trimfill(metagen(TE2,seTE2,{sm:"MD",studlab:filledLabels}));
+    const md=trimfill({...metagen(TE2,seTE2,{studlab:filledLabels}),sm:"MD"});
     expect(format(md)).toContain(String(Number(md.meta["TE.common"].toFixed(4))));
   });
 });
