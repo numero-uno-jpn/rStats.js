@@ -66,20 +66,45 @@
               },
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list-map",
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The form of two samples: the order of the categories, `{ x: [...], y: [...] }` (Bowker's test matches the rows\nand columns by position, so give both the same order), as R's `mcnemar.test(factor(x, levels = ...),\nfactor(y, levels = ...))` (values matched by their text; the empty string is missing). Every value must be listed\n(any other is an error); a listed level without data is a row or column of zeros, as in R.",
                 "conditional": "always",
                 "constraints": [],
+                "keys": [
+                  {
+                    "key": "x",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered",
+                      "valuesFrom": "x"
+                    },
+                    "description": "The order of the rows; give y the same order."
+                  },
+                  {
+                    "key": "y",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered",
+                      "valuesFrom": "y"
+                    },
+                    "description": "The order of the columns."
+                  }
+                ],
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               }
             ],
@@ -125,20 +150,45 @@
               },
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list-map",
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The form of two samples: the order of the categories, `{ x: [...], y: [...] }` (Bowker's test matches the rows\nand columns by position, so give both the same order), as R's `mcnemar.test(factor(x, levels = ...),\nfactor(y, levels = ...))` (values matched by their text; the empty string is missing). Every value must be listed\n(any other is an error); a listed level without data is a row or column of zeros, as in R.",
                 "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "keys": [
+                  {
+                    "key": "x",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered",
+                      "valuesFrom": "x"
+                    },
+                    "description": "The order of the rows; give y the same order."
+                  },
+                  {
+                    "key": "y",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered",
+                      "valuesFrom": "y"
+                    },
+                    "description": "The order of the columns."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               }
             ],

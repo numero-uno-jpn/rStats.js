@@ -64,12 +64,11 @@
             "options": [
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list",
                 "required": false,
                 "tsType": "readonly RocResponseValue[]",
                 "description": "The classes compared (at least two), in their order: default all the response's levels, sorted as {@link roc}\nsorts them. With scores per class, the classes are those with a column, in the columns' order (a class without\nscores and a column that is not a class are left out with pROC's warnings).",
                 "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [
                   {
                     "kind": "range",
@@ -83,14 +82,21 @@
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
+                "typeParameters": {
+                  "count": {
+                    "min": 2
+                  },
+                  "meaning": "ordered",
+                  "valuesFrom": "response"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               },
               {

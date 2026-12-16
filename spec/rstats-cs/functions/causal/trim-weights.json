@@ -115,21 +115,32 @@
               },
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list-map",
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The values of `treat` in order, `{ treat: [<control value>, <treated value>] }`, as weightit's `levels.tr`.",
                 "conditional": "treat != null",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "keys": [
+                  {
+                    "key": "treat",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": 2,
+                      "meaning": "binary",
+                      "valuesFrom": "options.treat"
+                    },
+                    "description": "[<control value>, <treated value>]."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               }
             ],
@@ -259,21 +270,32 @@
               },
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list-map",
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The values of `treat` in order, `{ treat: [<control value>, <treated value>] }`, as weightit's `levels.tr`.",
                 "conditional": "treat != null",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "keys": [
+                  {
+                    "key": "treat",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": 2,
+                      "meaning": "binary",
+                      "valuesFrom": "options.treat"
+                    },
+                    "description": "[<control value>, <treated value>]."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               }
             ],

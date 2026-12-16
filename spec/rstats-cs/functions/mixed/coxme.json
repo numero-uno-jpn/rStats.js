@@ -140,21 +140,44 @@
               },
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list-map",
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The values of columns in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value; the empty string is missing): the event column of `Surv()` takes `[<censored value>, <event\nvalue>]` (exactly two, R's `Surv(time, status == <event value>)`; a value not listed is missing, its row dropped,\nas in R), a factor of the fixed part the order of its levels (the first the reference).",
                 "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "keys": [
+                  {
+                    "keysFrom": "data",
+                    "appliesTo": "the event column of Surv()",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": 2,
+                      "meaning": "binary"
+                    },
+                    "description": "[<censored value>, <event value>]; a value not listed is missing."
+                  },
+                  {
+                    "keysFrom": "data",
+                    "appliesTo": "a factor of the fixed part",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "reference-first"
+                    },
+                    "description": "The first level is the reference."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               },
               {

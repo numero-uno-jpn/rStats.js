@@ -119,21 +119,21 @@
               },
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list-map",
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "Formula form: the order of the grouping column's levels, `{ g: [<x level>, <y level>] }` keyed by the column's\nname, as R's `y ~ factor(g, levels = ...)` (values matched by their text, so `1` and `\"1\"` are one value; the\nempty string is missing): the first level is the sample x (the difference x - y). A value not listed is missing,\nits row dropped, as in R. Not with the array form.",
                 "conditional": "formula != null",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "keys": [],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               }
             ],
@@ -265,21 +265,32 @@
               },
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list-map",
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "Formula form: the order of the grouping column's levels, `{ g: [<x level>, <y level>] }` keyed by the column's\nname, as R's `y ~ factor(g, levels = ...)` (values matched by their text, so `1` and `\"1\"` are one value; the\nempty string is missing): the first level is the sample x (the difference x - y). A value not listed is missing,\nits row dropped, as in R. Not with the array form.",
                 "conditional": "formula != null",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "keys": [
+                  {
+                    "keysFrom": "data",
+                    "appliesTo": "the grouping column of y ~ g",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": 2,
+                      "meaning": "reference-first"
+                    },
+                    "description": "The first level is the sample x (the difference x - y); a value not listed is missing."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               }
             ],

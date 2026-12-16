@@ -89,21 +89,34 @@
               },
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list-map",
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "Levels per factor, as in {@link modelMatrix }: the keys are columns, the values in order (numbers and booleans may\nbe given; values not listed are missing, their rows dropped, as in R). On a binomial response the first level is\nthe failure (R's `factor(y, levels = ...)`).",
                 "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "keys": [
+                  {
+                    "keysFrom": "data",
+                    "appliesTo": "a factor on the right-hand side",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "reference-first"
+                    },
+                    "description": "The first level is the reference (the baseline of treatment contrasts)."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               },
               {
@@ -367,21 +380,21 @@
               },
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list-map",
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "Matrix form: the values of a binomial response in order, `{ y: [<failure value>, <success value>] }`, as R's\n`glm(factor(y, levels = ...) ~ x, family = binomial)` (values matched by their text, so `1` and `\"1\"` are one\nvalue; the empty string is missing); `y` may then hold strings or booleans. Any value not listed and not missing\nis an error. The binomial and quasibinomial families only. Formula form: see {@link GlmFormulaOptions}.",
                 "conditional": "data != null",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "keys": [],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               },
               {

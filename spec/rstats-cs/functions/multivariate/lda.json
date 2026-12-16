@@ -207,21 +207,34 @@
               },
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list-map",
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The values in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"` are one\nvalue; the empty string is missing). Matrix form: `{ grouping: [...] }`, the order of the classes (that of `lev`,\nthe means and the posterior probabilities); every class must be listed (any other is an error), an unused one\nremains in `lev` with a warning. Formula form: keyed by columns, the response's the order of the classes (a value\nnot listed is missing, its row dropped, as in R) and the factors' the order of their levels.",
                 "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "keys": [
+                  {
+                    "key": "grouping",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered",
+                      "valuesFrom": "grouping"
+                    },
+                    "description": "The order of the classes."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               },
               {
@@ -468,21 +481,34 @@
               },
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list-map",
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The values in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"` are one\nvalue; the empty string is missing). Matrix form: `{ grouping: [...] }`, the order of the classes (that of `lev`,\nthe means and the posterior probabilities); every class must be listed (any other is an error), an unused one\nremains in `lev` with a warning. Formula form: keyed by columns, the response's the order of the classes (a value\nnot listed is missing, its row dropped, as in R) and the factors' the order of their levels.",
                 "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "keys": [
+                  {
+                    "key": "grouping",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered",
+                      "valuesFrom": "grouping"
+                    },
+                    "description": "The order of the classes."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               },
               {
@@ -729,21 +755,46 @@
               },
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list-map",
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The values in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"` are one\nvalue; the empty string is missing). Matrix form: `{ grouping: [...] }`, the order of the classes (that of `lev`,\nthe means and the posterior probabilities); every class must be listed (any other is an error), an unused one\nremains in `lev` with a warning. Formula form: keyed by columns, the response's the order of the classes (a value\nnot listed is missing, its row dropped, as in R) and the factors' the order of their levels.",
                 "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "keys": [
+                  {
+                    "keysFrom": "data",
+                    "appliesTo": "the response",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered"
+                    },
+                    "description": "The order of the classes."
+                  },
+                  {
+                    "keysFrom": "data",
+                    "appliesTo": "a factor on the right-hand side",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "reference-first"
+                    },
+                    "description": "The first level is the reference (the baseline of treatment contrasts)."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               },
               {
@@ -990,21 +1041,46 @@
               },
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list-map",
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The values in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"` are one\nvalue; the empty string is missing). Matrix form: `{ grouping: [...] }`, the order of the classes (that of `lev`,\nthe means and the posterior probabilities); every class must be listed (any other is an error), an unused one\nremains in `lev` with a warning. Formula form: keyed by columns, the response's the order of the classes (a value\nnot listed is missing, its row dropped, as in R) and the factors' the order of their levels.",
                 "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "keys": [
+                  {
+                    "keysFrom": "data",
+                    "appliesTo": "the response",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered"
+                    },
+                    "description": "The order of the classes."
+                  },
+                  {
+                    "keysFrom": "data",
+                    "appliesTo": "a factor on the right-hand side",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "reference-first"
+                    },
+                    "description": "The first level is the reference (the baseline of treatment contrasts)."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               },
               {

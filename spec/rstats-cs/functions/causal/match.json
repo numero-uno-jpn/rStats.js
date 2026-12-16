@@ -90,21 +90,32 @@
               },
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list-map",
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The values of the treatment in order, `{ tr: [<control value>, <treated value>] }`, as R's `factor(tr, levels =\n...)` (values matched by their text, so `1` and `\"1\"` are one value; the empty string is missing): `tr` may then\nhold any two labels (strings, numbers, booleans), coded 0/1 by them. Any value not listed is an error.",
                 "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "keys": [
+                  {
+                    "key": "tr",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": 2,
+                      "meaning": "binary",
+                      "valuesFrom": "tr"
+                    },
+                    "description": "[<control value>, <treated value>]."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               },
               {

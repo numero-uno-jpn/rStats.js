@@ -84,21 +84,33 @@
             "options": [
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list-map",
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The levels of grouping columns in order, keyed by their names, as R's `factor(g, levels = ...)` (values matched by\ntheir text, so `1` and `\"1\"` are one value; the empty string is missing): the groups in this order (groups\nwithout rows left out, as R's aggregate). With `by`, every label must be listed (any other is an error); with a\nformula, a label not listed is missing, its row left out, as in R.",
                 "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "keys": [
+                  {
+                    "keysFrom": "data",
+                    "appliesTo": "a grouping column",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered"
+                    }
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               }
             ],
@@ -197,21 +209,33 @@
             "options": [
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list-map",
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The levels of grouping columns in order, keyed by their names, as R's `factor(g, levels = ...)` (values matched by\ntheir text, so `1` and `\"1\"` are one value; the empty string is missing): the groups in this order (groups\nwithout rows left out, as R's aggregate). With `by`, every label must be listed (any other is an error); with a\nformula, a label not listed is missing, its row left out, as in R.",
                 "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "keys": [
+                  {
+                    "keysFrom": "by",
+                    "appliesTo": "a grouping entry of by",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered"
+                    }
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               }
             ],

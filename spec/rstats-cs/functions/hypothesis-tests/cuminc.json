@@ -156,21 +156,45 @@
               },
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list-map",
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The order of the groups and of the causes, as R's `factor(x, levels = ...)` (values matched by their text, so `1`\nand `\"1\"` are one value; the empty string is missing): `group: [...]` the order of the groups, `status: [...]` the\norder of the status values (the censoring code `cencode` may be among them), which sets the order of the causes.\nEvery value must be listed (any other is an error). Without it, both are sorted.",
                 "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "keys": [
+                  {
+                    "key": "group",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered",
+                      "valuesFrom": "options.group"
+                    }
+                  },
+                  {
+                    "key": "status",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered",
+                      "valuesFrom": "status"
+                    },
+                    "description": "The order of the causes; the censoring code (cencode) may be among them."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               }
             ],

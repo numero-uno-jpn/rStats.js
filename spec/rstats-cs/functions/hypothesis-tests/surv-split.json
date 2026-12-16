@@ -202,21 +202,32 @@
               },
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list-map",
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly LevelValue[]>>",
                 "description": "The values of the status column in order, keyed by its name: `{ status: [<censored value>, <event value>] }`\n(exactly two, values matched by their text, the empty string missing) writes the event as 0/1 by them, as R's\n`Surv(time, status == <event value>)`; a value not listed is missing (NaN on the last piece), as a value of\n`factor(status, levels = ...)` not among the levels. Only for a status given as a column name.",
                 "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "keys": [
+                  {
+                    "keysFrom": "data",
+                    "appliesTo": "the status column of Surv() given as a column name",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": 2,
+                      "meaning": "binary"
+                    },
+                    "description": "[<censored value>, <event value>]; a value not listed is missing."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               }
             ],

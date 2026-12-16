@@ -78,20 +78,33 @@
               },
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list-map",
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The order of the rating categories, `{ ratings: [...] }` (values matched by their text, so `1` and `\"1\"` are one\nvalue; the empty string is missing): the order and the number of the categories of the weights, every listed\ncategory counted even without ratings; the ratings may then be labels (strings). Any value not listed is an error.\nWithout it, the categories are the ratings present sorted as text, as irr's (which ignores the levels of a factor:\na difference, differences/).",
                 "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "keys": [
+                  {
+                    "key": "ratings",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered",
+                      "valuesFrom": "ratings"
+                    },
+                    "description": "The rating categories in order (the scale of the weights)."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               }
             ],

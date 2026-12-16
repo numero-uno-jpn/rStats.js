@@ -297,3 +297,19 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   keys [] 。chisqTest の factors は x・y (ordered)、counts は []。glm の式は 2 項の応答 (reference-first: 1 番目が失敗) と
   右辺の因子 (reference-first)、行列は y (binary、appliesTo 2 項の族)。
 - spec:validate 通過、scaffold --check 差なし (keys・typeParameters は手書きの欄として残る)。
+
+### ② 各関数の levels の欄
+
+- scaffold の 75 関数・99 欄 (データか選択肢を受ける引数の下の mcnemarTest の y・TukeyHSD の g を含む): 型を手書きにして
+  (由来 typescript を外す) level-list-map (jonckheereTest・multiclassRoc は鍵なしの level-list、btm は level-list-or-map) に、
+  keys / typeParameters を設計書 3 節の表と各 TSDoc から。手書きの 5 関数と合わせて 80 関数・116 欄のうち、型を付けたのは
+  roc・rocTest・asFactor・countsToBinomial を除く全部 (下の Choice L3)。
+- 鍵の書き方の例: 配列の 2 値 (status・tr・y・arm・pilot.status など) は `key`・count 2・binary・valuesFrom (survfit の group は
+  options.group、trimWeights の treat は options.treat)。群の検定の g は reference-first (多対一は「1 番目が対照」、
+  全対は「ペアの向き」の説明)、Williams・Shirley-Williams は ordered (1 番目が対照、残りは用量の順)、pageTest の groups・
+  jonckheereTest は ordered。式の関数は keysFrom data と役割の文: Surv() のイベントの列 (2、binary)、右辺の因子・strata() の
+  列 (reference-first)、順序のある応答 (clm・clmm・polr の応答: ordered)、2 項の応答 (glm・glmer: reference-first、1 番目が
+  失敗; geeglm は 2 つちょうどで binary)。levels を受けない形 (ansari・mood・var・t・wilcox・ks の配列の形、frd* と pageTest の
+  行列の形、pageTest の式の形、glmNb の行列の形、chisqTest の counts) は keys []。
+- 後: spec:validate 通過 (check-exports の shape も通る: 静的に確かめられない shape は 84 のまま)、scaffold --check 差なし、
+  ui-metadata の 5711 欄の内容は変わらない (widget はそのまま。contractArguments に keys が写る)。

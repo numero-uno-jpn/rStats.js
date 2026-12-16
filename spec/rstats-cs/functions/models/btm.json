@@ -140,21 +140,48 @@
               },
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list-or-map",
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly LevelValue[]>> | readonly LevelValue[]",
                 "description": "The players in order (default: the sorted distinct players of both columns; players are matched by their text, so\nnumbers may be given). As an object (1.46.0), `{ players: [...], outcome: [<value when player1 lost>, <value when\nplayer1 won>] }`, either key optional: `outcome` codes a one-column outcome of labels 0/1 (values matched by their\ntext, the empty string missing; any value not listed and not missing is an error), as BTm with the outcome\nrecoded to 0/1.",
                 "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "typeParameters": {
+                  "count": {
+                    "min": 1
+                  },
+                  "meaning": "ordered"
+                },
+                "keys": [
+                  {
+                    "key": "players",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered"
+                    },
+                    "description": "The players in order (the distinct players of both player columns)."
+                  },
+                  {
+                    "key": "outcome",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": 2,
+                      "meaning": "binary"
+                    },
+                    "description": "[<value when player1 lost>, <value when player1 won>], for a one-column outcome of labels."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               },
               {
