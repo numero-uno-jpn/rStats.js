@@ -234,9 +234,7 @@
           "when": "an observation is Infinity or otherwise non-finite in the long form",
           "preflight": {
             "overloads": [
-              "sig-01",
-              "sig-02",
-              "sig-03"
+              "sig-02"
             ],
             "expression": "not allFinite(x)",
             "requires": [
@@ -1039,8 +1037,7 @@
           "when": "pE is outside [0, 1]",
           "preflight": {
             "overloads": [
-              "sig-01",
-              "sig-02"
+              "sig-01"
             ],
             "expression": "pE < 0 or pE > 1",
             "requires": [
@@ -1208,8 +1205,7 @@
           "when": "p lies outside [0, 1]",
           "preflight": {
             "overloads": [
-              "sig-01",
-              "sig-02"
+              "sig-01"
             ],
             "expression": "p < 0 or p > 1",
             "requires": [
@@ -1224,8 +1220,7 @@
           "when": "psi lies outside [0, 1]",
           "preflight": {
             "overloads": [
-              "sig-01",
-              "sig-02"
+              "sig-01"
             ],
             "expression": "psi < 0 or psi > 1",
             "requires": [
@@ -1240,8 +1235,7 @@
           "when": "rho2 lies outside [0, 1]",
           "preflight": {
             "overloads": [
-              "sig-01",
-              "sig-02"
+              "sig-01"
             ],
             "expression": "rho2 < 0 or rho2 > 1",
             "requires": [
