@@ -230,3 +230,11 @@
 - Q3 で式にできた既存条件: この段階で確認した既存 5 overlay では、5 述語を新たに適用できると根拠をもって確認できた条件はまだない (0 件)。次の shard で条件・trigger を照合しながら適用する。
 - 検査: この接続から Node/npm を実行できないため、自己試験・spec:validate・verifier の再実行は未確認。ユーザー側の再検査を前提にする。
 - クリーンルーム確認: R / R パッケージ / GPL ソースは参照せず、条件・入力 JSON、契約・TSDoc、設計書と check-5 の検査出力だけを根拠にした。関数本体・ソース抜粋は参照していない。
+
+## 区切り C — format-1 (2026-12-16)
+
+- 対象: conditions/format-1.json の全 18 条件。すべてに preflightUnsupported を付与し、未処理を残していない。
+- disposition: 入力検証で扱える選択肢・型は choice-validation、モデル / reference grid 依存は requires-fit、ファイルや動的列の参照は data-unavailable、配列・行列形状は unsupported-structure、数値計算依存は requires-computation とした。
+- 式: 今回は、入力と baseline の対応を固定パスで安全に特定できないため新規式を推測していない。
+- 検証: 条件の index / when を保持。Node/npm の実行は未確認。
+- クリーンルーム確認: R / R パッケージ / GPL ソースは参照せず、条件・入力 JSON と公開契約の記述のみを根拠にした。関数本体・ソース抜粋は参照していない。

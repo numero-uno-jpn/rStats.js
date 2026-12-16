@@ -1,0 +1,173 @@
+{
+  "formatVersion": "0.1.0",
+  "functions": [
+    {
+      "function": "format",
+      "file": "functions/format/format.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "digits is not a whole number from 1 to 22 (here 0)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific structural or semantic inspection that is not safely expressible with the current fixed-path DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "digits is not a whole number from 1 to 22 (here a fraction)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific structural or semantic inspection that is not safely expressible with the current fixed-path DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "digits is above 22",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific structural or semantic inspection that is not safely expressible with the current fixed-path DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "locale is given as a string instead of a locale object",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific structural or semantic inspection that is not safely expressible with the current fixed-path DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "an option name is not known to format",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "print",
+      "file": "functions/format/print.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "digits is not a whole number from 1 to 22",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific structural or semantic inspection that is not safely expressible with the current fixed-path DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "digits is NaN",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific structural or semantic inspection that is not safely expressible with the current fixed-path DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "locale is null",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation."
+          }
+        },
+        {
+          "index": 3,
+          "when": "an option name is not one of the known print options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation."
+          }
+        },
+        {
+          "index": 4,
+          "when": "a field of the locale object is not a known locale key",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific structural or semantic inspection that is not safely expressible with the current fixed-path DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "resolveText",
+      "file": "functions/format/resolve-text.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "locale is null",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation."
+          }
+        },
+        {
+          "index": 1,
+          "when": "locale is a value that is not an object, such as a number",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation."
+          }
+        },
+        {
+          "index": 2,
+          "when": "text is an object with a key that resolveText does not know",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific structural or semantic inspection that is not safely expressible with the current fixed-path DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "toBlocks",
+      "file": "functions/format/to-blocks.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "digits is a non-integer or outside 1 to 22",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific structural or semantic inspection that is not safely expressible with the current fixed-path DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "digits is NaN",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific structural or semantic inspection that is not safely expressible with the current fixed-path DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "digits is null",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation."
+          }
+        },
+        {
+          "index": 3,
+          "when": "locale is a string rather than a locale object",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific structural or semantic inspection that is not safely expressible with the current fixed-path DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "locale is null",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation."
+          }
+        }
+      ]
+    }
+  ]
+}
