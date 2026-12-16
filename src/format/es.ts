@@ -802,6 +802,8 @@ const messages: Record<string, string> = {
   subgroupBetweenRandom: "Entre grupos (efectos aleatorios)",
   omittingStudy: "Se omite {study}",
   addingStudy: "Se añade {study} (k={k})",
+  heterogeneity: "Heterogeneidad",
+  heterogeneityTest: "Prueba de heterogeneidad",
 };
 
 /** The method names and names of estimates of the tests (the English strings the results carry) */
