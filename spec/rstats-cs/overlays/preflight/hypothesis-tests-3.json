@@ -23,9 +23,14 @@
         {
           "index": 1,
           "when": "x is null and no covmat is supplied",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "x is null and no covmat is supplied: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "x == null",
+            "requires": [],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -33,7 +38,7 @@
           "when": "fewer than 2 variables",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "fewer than 2 variables: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For omega, fewer, variables must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"omega needs at least 2 variables (got 1)\"."
           }
         },
         {
@@ -41,7 +46,7 @@
           "when": "nfactors exceeds the number of variables",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "nfactors exceeds the number of variables: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For omega, nfactors, exceeds, number, variables must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'nfactors' (3) must not exceed the number of variables (2)\"."
           }
         },
         {
@@ -94,7 +99,7 @@
           "when": "fewer than two groups are given",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "fewer than two groups are given: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For onewayTest, fewer, two, groups, given must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"not enough groups\"."
           }
         },
         {
@@ -102,7 +107,7 @@
           "when": "a group has fewer than two observations",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "a group has fewer than two observations: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For onewayTest, group, fewer, two, observations must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"not enough observations\"."
           }
         },
         {
@@ -110,7 +115,7 @@
           "when": "all groups are constant, so the pooled within-group variance is 0",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "all groups are constant, so the pooled within-group variance is 0: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For onewayTest, all, groups, constant, so must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"the pooled within-group variance is 0\"."
           }
         },
         {
@@ -118,7 +123,7 @@
           "when": "the Welch test is used and two or more groups are constant while the within-group variance is positive",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "the Welch test is used and two or more groups are constant while the within-group variance is positive: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For onewayTest, Welch, test, used, two must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"Welch's test is not defined with two or more constant groups\"."
           }
         },
         {
@@ -126,7 +131,7 @@
           "when": "a formula variable has a missing value and naAction is \"fail\"",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "a formula variable has a missing value and naAction is \"fail\": this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For onewayTest, formula, variable, missing, value must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"missing values in object\"."
           }
         }
       ]
@@ -156,7 +161,7 @@
           "when": "n is smaller than the number of non-NaN p-values",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "n is smaller than the number of non-NaN p-values: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The pAdjust condition is based on the retained set after n, smaller, number, non are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"A RangeError states that n must be at least the number of non-NaN p-values.\"."
           }
         },
         {
@@ -280,7 +285,7 @@
           "when": "the matrix has fewer than two columns",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "the matrix has fewer than two columns: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For pageTest, matrix, fewer, two, columns must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'y' must be a non-empty matrix with at least two columns\"."
           }
         },
         {
@@ -334,7 +339,7 @@
           "when": "fewer than two groups remain after dropping groups with NaN",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "fewer than two groups remain after dropping groups with NaN: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For pairwisePropTest, fewer, two, groups, remain must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"too few groups\"."
           }
         },
         {
@@ -484,7 +489,7 @@
           "when": "data contains a field that pairwise does not know",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "data contains a field that pairwise does not know: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The pairwise condition is based on the retained set after data, contains, field, that are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"unknown option 'foo' for pairwise (known: treat, studlab, n, event, mean, sd)\"."
           }
         }
       ]
@@ -504,9 +509,14 @@
         {
           "index": 1,
           "when": "x contains an infinite value",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "x contains an infinite value: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x) and not anyMissing(x)",
+            "requires": [],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -559,7 +569,7 @@
           "when": "nClasses is not an integer, or the degrees of freedom nClasses - 1 - (adjust ? 2 : 0) are not positive",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "nClasses is not an integer, or the degrees of freedom nClasses - 1 - (adjust ? 2 : 0) are not positive: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The pearsonTest condition depends on the derived quantity nClasses, integer, degrees, freedom after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'nClasses' must be an integer leaving positive degrees of freedom\" from the raw arguments alone."
           }
         },
         {
@@ -567,7 +577,7 @@
           "when": "nClasses is so large that the table would have 2^31 or more elements",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "nClasses is so large that the table would have 2^31 or more elements: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The pearsonTest condition compares nClasses, so, large, that across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"attempt to make a table with >= 2^31 elements\" therefore remains in the function validator."
           }
         }
       ]
@@ -611,7 +621,7 @@
           "when": "type is NaN, so the type check fails",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "type is NaN, so the type check fails: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The pgrubbs condition is based on the retained set after type, NaN, so, check are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"Grubbs type NaN is not supported (type 10 only)\"."
           }
         }
       ]
@@ -640,7 +650,7 @@
           "when": "nmax is 0, which is below the allowed minimum of 1",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "nmax is 0, which is below the allowed minimum of 1: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The ph2simon condition depends on the derived quantity nmax, which, below, allowed after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"nmax cannot exceed 1000\" from the raw arguments alone."
           }
         },
         {
@@ -671,7 +681,7 @@
           "when": "no design within nmax meets the error bounds",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "no design within nmax meets the error bounds: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The ph2simon condition concerns no, design, within, nmax in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"  No feasible solution found. \n\tIncrease maximum sample size.  Current nmax value = 5.\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported."
           }
         }
       ]
@@ -731,7 +741,7 @@
           "when": "pu is not numeric",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "pu is not numeric: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The ph2single check must distinguish the invalid type/value combination in pu, numeric from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"'pu' must be numeric\" remains a type-specific function check."
           }
         },
         {
@@ -754,7 +764,7 @@
           "when": "nmax is not an integer from 1 to 2^20",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "nmax is not an integer from 1 to 2^20: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The ph2single check must distinguish the invalid type/value combination in nmax, integer from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"'nmax' must be an integer from 1 to 2^20\" remains a type-specific function check."
           }
         },
         {
@@ -762,7 +772,7 @@
           "when": "no design has n at most nmax",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "no design has n at most nmax: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The ph2single condition concerns no, design, n, at in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"no design with n at most 5: increase 'nmax'\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported."
           }
         }
       ]
@@ -791,7 +801,7 @@
           "when": "a count in x is not a nonnegative integer",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "a count in x is not a nonnegative integer: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The poissonTest condition depends on the derived quantity count, x, nonnegative, integer after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'x' must be finite, nonnegative, and integer\" from the raw arguments alone."
           }
         },
         {
@@ -799,7 +809,7 @@
           "when": "T has a different length from x",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "T has a different length from x: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The poissonTest condition depends on the derived quantity T, different, length, x after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'x' and 'T' have incompatible length\" from the raw arguments alone."
           }
         },
         {
@@ -852,7 +862,7 @@
           "when": "the rows of the table have different lengths",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "the rows of the table have different lengths: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The polychor condition compares rows, table, different, lengths across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"the table must have rows of equal length\" therefore remains in the function validator."
           }
         },
         {
@@ -860,7 +870,7 @@
           "when": "a count in the table is negative",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "a count in the table is negative: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The polychor condition compares count, table, negative across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"the counts of the table must be nonnegative and finite\" therefore remains in the function validator."
           }
         },
         {
@@ -868,7 +878,7 @@
           "when": "a count in the table is infinite",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "a count in the table is infinite: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The polychor condition compares count, table, infinite across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"the counts of the table must be nonnegative and finite\" therefore remains in the function validator."
           }
         },
         {
@@ -876,7 +886,7 @@
           "when": "the options of a table are given both as a third argument and as a second options object",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "the options of a table are given both as a third argument and as a second options object: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The polychor condition compares options, table, given, both across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"give the options of a table once, as the second argument\" therefore remains in the function validator."
           }
         },
         {
@@ -884,7 +894,7 @@
           "when": "x and y have different lengths",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "x and y have different lengths: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The polychor condition depends on the derived quantity x, y, different, lengths after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'x' and 'y' must have the same length\" from the raw arguments alone."
           }
         }
       ]
@@ -931,7 +941,7 @@
           "when": "x is constant (its standard deviation is zero)",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "x is constant (its standard deviation is zero): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The polyserial condition depends on the derived quantity x, constant, its, standard after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"the standard deviation of 'x' is zero (a constant x): the polyserial correlation is undefined\" from the raw arguments alone."
           }
         }
       ]
@@ -945,7 +955,7 @@
           "when": "no argument is left unknown (all six are given)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "no argument is left unknown (all six are given): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The powerAnovaTest condition concerns no, argument, left, unknown, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"exactly one of 'groups', 'n', 'between.var', 'within.var', 'power', and 'sig.level' must be NULL\"."
           }
         },
         {
@@ -953,7 +963,7 @@
           "when": "groups is given as less than 2",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "groups is given as less than 2: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For powerAnovaTest, groups, given, less must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"number of groups must be at least 2\"."
           }
         },
         {
@@ -961,7 +971,7 @@
           "when": "n is given as less than 2",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "n is given as less than 2: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The powerAnovaTest condition concerns n, given, less, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"number of observations in each group must be at least 2\"."
           }
         },
         {
@@ -984,7 +994,7 @@
           "when": "withinVar is given as 0 (not positive)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "withinVar is given as 0 (not positive): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The powerAnovaTest condition depends on the derived quantity withinVar, given, positive after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'withinVar' must be a positive finite number\" from the raw arguments alone."
           }
         },
         {
@@ -1007,7 +1017,7 @@
           "when": "betweenVar is 0 and groups is the unknown to be solved for",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "betweenVar is 0 and groups is the unknown to be solved for: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For powerAnovaTest, betweenVar, groups, unknown, be must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'groups' cannot be determined when 'betweenVar' is 0: the power does not depend on it\"."
           }
         }
       ]
@@ -1068,7 +1078,7 @@
           "when": "nE is not a number",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "nE is not a number: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The powerCT check must distinguish the invalid type/value combination in nE, number from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"'nE' must be numeric\" remains a type-specific function check."
           }
         },
         {
@@ -1076,7 +1086,7 @@
           "when": "nE is NaN",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "nE is NaN: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The powerCT condition is based on the retained set after nE, NaN are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"'nE' must be positive and finite\"."
           }
         },
         {
@@ -1266,7 +1276,7 @@
           "when": "n is not a number",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "n is not a number: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The powerEpi check must distinguish the invalid type/value combination in n, number from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"'n' must be numeric\" remains a type-specific function check."
           }
         }
       ]
@@ -1295,7 +1305,7 @@
           "when": "n is NaN",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "n is NaN: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The powerFree1wayTest condition is based on the retained set after n, NaN are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"argument 'n' is NaN (R's NA)\"."
           }
         },
         {
@@ -1318,15 +1328,20 @@
           "when": "n, delta and power are all given",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "n, delta and power are all given: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The powerFree1wayTest condition depends on the derived quantity n, delta, power, all after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"exactly one of 'n', 'delta' and 'power' must be missing\" from the raw arguments alone."
           }
         },
         {
           "index": 4,
           "when": "n is null and power is missing (or delta is missing)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "n is null and power is missing (or delta is missing): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "n == null",
+            "requires": [],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1350,7 +1365,7 @@
           "when": "the target power cannot be reached (for example, a zero shift)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "the target power cannot be reached (for example, a zero shift): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The powerFree1wayTest condition depends on the derived quantity target, power, cannot, be after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"the power cannot be reached\" from the raw arguments alone."
           }
         }
       ]
@@ -1387,7 +1402,7 @@
           "when": "pb + pc is greater than 1",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "pb + pc is greater than 1: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The powerPaired2x2 condition concerns pb, pc, greater in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"probabilities must be finite, non-negative and not all 0\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported."
           }
         },
         {
@@ -1469,7 +1484,7 @@
           "when": "not exactly one of n, p1, p2, power and sigLevel is unknown (here none is)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "not exactly one of n, p1, p2, power and sigLevel is unknown (here none is): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For powerPropTest, exactly, one, n, p1 must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"exactly one of 'n', 'p1', 'p2', 'power', and 'sig.level' must be NULL\"."
           }
         },
         {
@@ -1477,7 +1492,7 @@
           "when": "n is unknown and p1 equals p2",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "n is unknown and p1 equals p2: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The powerPropTest condition depends on the derived quantity n, unknown, p1, equals after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'n' cannot be determined when 'p1' equals 'p2': the power does not depend on it\" from the raw arguments alone."
           }
         },
         {
@@ -1485,7 +1500,7 @@
           "when": "p2 is 0 and p1 is the unknown",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "p2 is 0 and p1 is the unknown: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The powerPropTest condition concerns p2, p1, unknown in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"'p1' cannot be determined when 'p2' is 0: no p1 in [0, p2] differs from p2\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported."
           }
         },
         {
@@ -1493,7 +1508,7 @@
           "when": "power is given but is not a probability",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "power is given but is not a probability: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The powerPropTest condition depends on the derived quantity power, given, but, probability after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'power' must be a probability\" from the raw arguments alone."
           }
         },
         {
@@ -1501,7 +1516,7 @@
           "when": "n is given but not positive",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "n is given but not positive: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The powerPropTest condition depends on the derived quantity n, given, but, positive after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"number of observations in each group must be positive\" from the raw arguments alone."
           }
         },
         {
@@ -1553,7 +1568,7 @@
           "when": "the sum of g P (1 - P) V is not positive, for example when timeUnit is below 1 so that the entry period is negative",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "the sum of g P (1 - P) V is not positive, for example when timeUnit is below 1 so that the entry period is negative: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The powerStratify condition depends on the derived quantity sum, g, P, V after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"powerStratify: the formula's fraction of events is not positive (timeUnit too short: entry over timeUnit − 1)\" from the raw arguments alone."
           }
         }
       ]
@@ -1567,7 +1582,7 @@
           "when": "not exactly one of n, delta, sd, power and sigLevel is unknown (all five are given)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "not exactly one of n, delta, sd, power and sigLevel is unknown (all five are given): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For powerTTest, exactly, one, n, delta must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"exactly one of 'n', 'delta', 'sd', 'power', and 'sig.level' must be NULL\"."
           }
         },
         {
@@ -1620,7 +1635,7 @@
           "when": "n is to be solved for but delta is 0",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "n is to be solved for but delta is 0: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The powerTTest condition concerns n, be, solved, but in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"'n' cannot be determined when 'delta' is 0: the power does not depend on it\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported."
           }
         },
         {
@@ -1657,7 +1672,7 @@
           "when": "the fit has baseline covariates but cov1 is undefined",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "the fit has baseline covariates but cov1 is undefined: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The predictCrr check requires fit, baseline, covariates, but as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"'cov1' is required by this fit\"."
           }
         },
         {
@@ -1665,7 +1680,7 @@
           "when": "a row of cov1 has a different number of columns from the fit's baseline covariates",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "a row of cov1 has a different number of columns from the fit's baseline covariates: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The predictCrr check requires row, cov1, different, number as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"'cov1' has the wrong number of columns\"."
           }
         }
       ]
@@ -1679,7 +1694,7 @@
           "when": "a row of newmods does not have as many columns as the model has coefficients",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "a row of newmods does not have as many columns as the model has coefficients: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The predictRma check requires row, newmods, does, many as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"newmods has the wrong number of columns\"."
           }
         }
       ]
@@ -1693,7 +1708,7 @@
           "when": "newdata is a data frame but the fit was not made from a formula",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "newdata is a data frame but the fit was not made from a formula: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The predict check requires newdata, data, frame, but as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"newdata as a data frame needs a fit from a formula\"."
           }
         },
         {
@@ -1701,7 +1716,7 @@
           "when": "the formula fit has an offset term and newdata is not a data frame",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "the formula fit has an offset term and newdata is not a data frame: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The predict check requires formula, fit, offset, term as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"newdata must be a data frame for a fit with an offset term\"."
           }
         },
         {
@@ -1709,7 +1724,7 @@
           "when": "newdata has a different number of columns than the fit has predictors",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "newdata has a different number of columns than the fit has predictors: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The predict check requires newdata, different, number, columns as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"newdata must have one column per predictor of the fit\"."
           }
         },
         {
@@ -1725,7 +1740,7 @@
           "when": "level is not strictly between 0 and 1",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "level is not strictly between 0 and 1: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For predict, level, strictly, between must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'level' must be between 0 and 1\"."
           }
         },
         {
@@ -1733,7 +1748,7 @@
           "when": "newdata contains a factor level that was not in the fit",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "newdata contains a factor level that was not in the fit: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The predict check requires newdata, contains, factor, level as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"factor g has new level d\"."
           }
         }
       ]
@@ -1747,7 +1762,7 @@
           "when": "the requested component number does not exist in the fitted model",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "the requested component number does not exist in the fitted model: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The profileRmaMv check requires requested, component, number, does as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"has no\"."
           }
         },
         {
@@ -1755,7 +1770,7 @@
           "when": "steps is a number smaller than 2",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "steps is a number smaller than 2: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The profileRmaMv condition concerns steps, number, smaller in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"Argument 'steps' must be >= 2.\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported."
           }
         }
       ]
@@ -1769,7 +1784,7 @@
           "when": "n is not given (undefined or an object that is not an array)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "n is not given (undefined or an object that is not an array): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The propTest condition concerns n, given, undefined, object, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"'n' must be given\"."
           }
         },
         {
@@ -1777,7 +1792,7 @@
           "when": "x and n have different lengths",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "x and n have different lengths: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The propTest condition depends on the derived quantity x, n, different, lengths after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'x' and 'n' must have the same length\" from the raw arguments alone."
           }
         },
         {
@@ -1785,7 +1800,7 @@
           "when": "an element of x is negative",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "an element of x is negative: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The propTest condition depends on the derived quantity element, x, negative after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"elements of 'x' must be nonnegative\" from the raw arguments alone."
           }
         },
         {
@@ -1793,7 +1808,7 @@
           "when": "an element of x is greater than the corresponding element of n",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "an element of x is greater than the corresponding element of n: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The propTest condition concerns element, x, greater, corresponding in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"elements of 'x' must not be greater than those of 'n'\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported."
           }
         },
         {
@@ -1801,7 +1816,7 @@
           "when": "an element of p is not strictly between 0 and 1",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "an element of p is not strictly between 0 and 1: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The propTest condition concerns element, p, strictly, between in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"elements of 'p' must be in (0,1)\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported."
           }
         },
         {
@@ -1809,7 +1824,7 @@
           "when": "the confidence level is not a single number strictly between 0 and 1",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "the confidence level is not a single number strictly between 0 and 1: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For propTest, confidence, level, single, number must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'conf.level' must be a single number between 0 and 1\"."
           }
         },
         {
@@ -1825,7 +1840,7 @@
           "when": "no p is given and all pooled proportions are 0 or all are 1",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "no p is given and all pooled proportions are 0 or all are 1: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The propTest condition concerns no, p, given, all, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"all proportions are 0 or all are 1: the test of equal proportions is not defined\"."
           }
         }
       ]
@@ -1839,7 +1854,7 @@
           "when": "the score vector has a different length from x and n",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "the score vector has a different length from x and n: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The propTrendTest condition depends on the derived quantity score, vector, different, length after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'x', 'n' and 'score' must have the same length\" from the raw arguments alone."
           }
         },
         {
@@ -1847,15 +1862,20 @@
           "when": "an element of n is zero",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "an element of n is zero: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The propTrendTest condition depends on the derived quantity element, n, zero after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"elements of 'n' must be positive and finite\" from the raw arguments alone."
           }
         },
         {
           "index": 2,
           "when": "an element of x is larger than the matching element of n",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "an element of x is larger than the matching element of n: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyGreater(x, n)",
+            "requires": [],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1863,7 +1883,7 @@
           "when": "all proportions are 0",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "all proportions are 0: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The propTrendTest condition concerns all, proportions in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"all proportions are 0 or all are 1: the test for trend is not defined\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported."
           }
         },
         {
@@ -1871,7 +1891,7 @@
           "when": "all proportions are 1",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "all proportions are 1: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The propTrendTest condition concerns all, proportions in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"all proportions are 0 or all are 1: the test for trend is not defined\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported."
           }
         },
         {
@@ -1879,7 +1899,7 @@
           "when": "a non-missing score is infinite",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "a non-missing score is infinite: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The propTrendTest condition is based on the retained set after non, missing, score, infinite are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"non-missing scores must be finite\"."
           }
         },
         {
@@ -1887,7 +1907,7 @@
           "when": "all non-missing scores are equal",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "all non-missing scores are equal: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The propTrendTest condition is based on the retained set after all, non, missing, scores are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"at least 2 distinct non-missing scores are needed\"."
           }
         },
         {
@@ -1895,7 +1915,7 @@
           "when": "every score is NaN, so no group remains for the regression",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "every score is NaN, so no group remains for the regression: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For propTrendTest, every, score, NaN, so must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"no non-missing scores\"."
           }
         }
       ]
@@ -1909,7 +1929,7 @@
           "when": "more than one or none of k, n, f, power and sigLevel is unset",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "more than one or none of k, n, f, power and sigLevel is unset: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For pwrAnovaTest, more, one, none, k must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"exactly one of k, n, f, power, and sig.level must be NULL\"."
           }
         },
         {
@@ -1968,7 +1988,7 @@
           "when": "none of w, N, power and sigLevel is null (or more than one is null)",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "none of w, N, power and sigLevel is null (or more than one is null): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For pwrChisqTest, none, w, N, power must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"exactly one of w, N, power, and sig.level must be NULL\"."
           }
         },
         {
@@ -1976,7 +1996,7 @@
           "when": "df is missing",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "df is missing: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The pwrChisqTest condition is based on the retained set after df, missing are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"argument \"df\" is missing, with no default\"."
           }
         },
         {
@@ -2035,7 +2055,7 @@
           "when": "no argument is left unspecified, so none of u, v, f2, power and sigLevel is solved for",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "no argument is left unspecified, so none of u, v, f2, power and sigLevel is solved for: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For pwrF2Test, no, argument, left, unspecified must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"exactly one of u, v, f2, power, and sig.level must be NULL\"."
           }
         },
         {
@@ -2122,7 +2142,7 @@
           "when": "none of n, r, power and sigLevel is unset, or more than one is unset",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "none of n, r, power and sigLevel is unset, or more than one is unset: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For pwrRTest, none, n, r, power must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"exactly one of n, r, power, and sig.level must be NULL\"."
           }
         },
         {
@@ -2130,7 +2150,7 @@
           "when": "number of observations is below 4",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "number of observations is below 4: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The pwrRTest condition depends on the derived quantity number, observations, below after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"number of observations must be at least 4\" from the raw arguments alone."
           }
         },
         {
@@ -2175,7 +2195,7 @@
           "when": "more than one of n, d, power and sigLevel is unknown",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "more than one of n, d, power and sigLevel is unknown: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For pwrTTest, more, one, n, d must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"exactly one of n, d, power, and sig.level must be NULL\"."
           }
         },
         {
@@ -2183,7 +2203,7 @@
           "when": "number of observations is less than 2",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "number of observations is less than 2: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The pwrTTest condition depends on the derived quantity number, observations, less after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"number of observations in each group must be at least 2\" from the raw arguments alone."
           }
         },
         {
@@ -2207,7 +2227,7 @@
           "when": "type is given as null",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "type is given as null: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The pwrTTest condition concerns type, given, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"'arg' must be NULL or a character vector\"."
           }
         },
         {
@@ -2229,7 +2249,7 @@
           "when": "more than one of n1, n2, d, power and sigLevel is null (unknown)",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "more than one of n1, n2, d, power and sigLevel is null (unknown): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For pwrT2nTest, more, one, n1, n2 must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"exactly one of n1, n2, d, power, and sig.level must be NULL\"."
           }
         },
         {
@@ -2237,7 +2257,7 @@
           "when": "n1 is less than 2",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "n1 is less than 2: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The pwrT2nTest condition concerns n1, less in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"number of observations in the first group must be at least 2\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported."
           }
         },
         {
@@ -2245,7 +2265,7 @@
           "when": "n2 is less than 2",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "n2 is less than 2: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The pwrT2nTest condition concerns n2, less in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"number of observations in the second group must be at least 2\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported."
           }
         },
         {
@@ -2289,7 +2309,7 @@
           "when": "no option or more than one option among h, n1, n2, power and sigLevel is null (unknown)",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "no option or more than one option among h, n1, n2, power and sigLevel is null (unknown): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For pwr2p2nTest, no, option, more, one must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"exactly one of h, n1, n2, power, and sig.level must be NULL\"."
           }
         },
         {
@@ -2297,7 +2317,7 @@
           "when": "the first group size is less than 2",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "the first group size is less than 2: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For pwr2p2nTest, first, group, size, less must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"number of observations in the first group must be at least 2\"."
           }
         },
         {
@@ -2305,7 +2325,7 @@
           "when": "the second group size is less than 2",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "the second group size is less than 2: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For pwr2p2nTest, second, group, size, less must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"number of observations in the second group must be at least 2\"."
           }
         },
         {
@@ -2335,7 +2355,7 @@
           "when": "type is 11, which is not supported",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "type is 11, which is not supported: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The qgrubbs check must distinguish the invalid type/value combination in type, which, supported from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"Grubbs type 11 is not supported (type 10 only)\" remains a type-specific function check."
           }
         },
         {
@@ -2343,7 +2363,7 @@
           "when": "type is 20, which is not supported",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "type is 20, which is not supported: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The qgrubbs check must distinguish the invalid type/value combination in type, which, supported from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"Grubbs type 20 is not supported (type 10 only)\" remains a type-specific function check."
           }
         }
       ]
@@ -2357,7 +2377,7 @@
           "when": "the matrix has fewer than two complete rows or fewer than two columns",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "the matrix has fewer than two complete rows or fewer than two columns: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For quadeTest, matrix, fewer, two, complete must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'y' must have at least two complete rows and two columns\"."
           }
         },
         {
@@ -2365,7 +2385,7 @@
           "when": "naAction is \"fail\" and a formula variable has a missing value",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "naAction is \"fail\" and a formula variable has a missing value: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For quadeTest, naAction, fail, formula, variable must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"missing values in object\"."
           }
         },
         {
@@ -2373,7 +2393,7 @@
           "when": "a group and block combination occurs more than once, so the design is not unreplicated and complete",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "a group and block combination occurs more than once, so the design is not unreplicated and complete: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For quadeTest, group, block, combination, occurs must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"not an unreplicated complete block design\"."
           }
         }
       ]
@@ -2387,7 +2407,7 @@
           "when": "the number of estimates differs from the number of variances",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "the number of estimates differs from the number of variances: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The ranktest condition depends on the derived quantity number, estimates, differs, variances after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"Length of 'yi' and 'vi' (or 'sei') is not the same.\" from the raw arguments alone."
           }
         },
         {
@@ -2395,7 +2415,7 @@
           "when": "fewer than two estimates are supplied",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "fewer than two estimates are supplied: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The ranktest condition depends on the derived quantity fewer, two, estimates, supplied after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"Need at least 2 estimates for the test.\" from the raw arguments alone."
           }
         }
       ]
@@ -2409,7 +2429,7 @@
           "when": "fewer than two studies are supplied",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "fewer than two studies are supplied: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The regtest condition depends on the derived quantity fewer, two, studies, supplied after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"yi and vi must have equal lengths and at least two studies\" from the raw arguments alone."
           }
         },
         {
@@ -2417,7 +2437,7 @@
           "when": "a study effect estimate is NA, NaN or infinite",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "a study effect estimate is NA, NaN or infinite: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The regtest condition is based on the retained set after study, effect, estimate, NA are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"NA/NaN/Inf in foreign function call (arg 1)\"."
           }
         },
         {
@@ -2433,7 +2453,7 @@
           "when": "a sample-size predictor is used without ni",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "a sample-size predictor is used without ni: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For regtest, sample, size, predictor, used must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"No sample size information available to use this predictor.\"."
           }
         },
         {
@@ -2441,7 +2461,7 @@
           "when": "ni does not have one value per study",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "ni does not have one value per study: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The regtest condition concerns ni, does, one, value in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"ni must have one value per study\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported."
           }
         }
       ]
@@ -2455,7 +2475,7 @@
           "when": "n is not a positive integer",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "n is not a positive integer: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The rfree1way condition depends on the derived quantity n, positive, integer after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"rfree1way: 'n' must be a positive integer\" from the raw arguments alone."
           }
         },
         {
@@ -2463,7 +2483,7 @@
           "when": "a group size ratio (allocRatio) is negative",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "a group size ratio (allocRatio) is negative: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For rfree1way, group, size, ratio, allocRatio must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"rfree1way: the group sizes n * strataRatio * allocRatio must not be negative\"."
           }
         },
         {
@@ -2471,7 +2491,7 @@
           "when": "an unknown link name is given",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "an unknown link name is given: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The rfree1way condition concerns unknown, link, name, given, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"unknown link\"."
           }
         },
         {
@@ -2509,7 +2529,7 @@
           "when": "a conditional model is requested for RR or RD",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "a conditional model is requested for RR or RD: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The rmaGlmm check requires conditional, model, requested, RR as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"Cannot use this measure with model='CM.EL' or model='CM.AL'.\"."
           }
         },
         {
@@ -2533,7 +2553,7 @@
           "when": "the number of studies k is not larger than the number of coefficients p",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "the number of studies k is not larger than the number of coefficients p: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The rmaGlmm check requires number, studies, k, larger as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"Processing terminated since k <= p.\"."
           }
         },
         {
@@ -2541,7 +2561,7 @@
           "when": "btt refers to a coefficient position that does not exist",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "btt refers to a coefficient position that does not exist: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The rmaGlmm check requires btt, refers, coefficient, position as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"Non-existent coefficient(s) specified via 'btt'.\"."
           }
         }
       ]
@@ -2563,7 +2583,7 @@
           "when": "the number of studies k is zero, for example when all input arrays are empty",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "the number of studies k is zero, for example when all input arrays are empty: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The rmaMh condition depends on the derived quantity number, studies, k, zero after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"Processing terminated since k = 0.\" from the raw arguments alone."
           }
         }
       ]
@@ -2600,7 +2620,7 @@
           "when": "yi and V are vectors of different lengths",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "yi and V are vectors of different lengths: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The rmaMv condition depends on the derived quantity yi, V, vectors, different after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"Length of 'yi' and 'V' is not the same.\" from the raw arguments alone."
           }
         },
         {
@@ -2608,7 +2628,7 @@
           "when": "there is only one estimate",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "there is only one estimate: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The rmaMv condition concerns there, one, estimate in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"Processing terminated since k <= 1.\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported."
           }
         },
         {
@@ -2616,7 +2636,7 @@
           "when": "a sampling variance is negative",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "a sampling variance is negative: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The rmaMv condition depends on the derived quantity sampling, variance, negative after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"Sampling variances must be non-negative.\" from the raw arguments alone."
           }
         },
         {
@@ -2624,7 +2644,7 @@
           "when": "V is a matrix that is not symmetric",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "V is a matrix that is not symmetric: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The rmaMv condition compares V, matrix, that, symmetric across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"'V' must be a symmetric matrix.\" therefore remains in the function validator."
           }
         },
         {
@@ -2632,7 +2652,7 @@
           "when": "the length of dfs differs from the number of model coefficients",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "the length of dfs differs from the number of model coefficients: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The rmaMv check requires length, dfs, differs, number as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"Length of 'dfs' argument (2) does not match the number of model coefficient (1).\"."
           }
         },
         {
@@ -2654,7 +2674,7 @@
           "when": "no tables remain (k is zero), for example when all input arrays are empty",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "no tables remain (k is zero), for example when all input arrays are empty: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The rmaPeto condition compares no, tables, remain, k across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"Processing terminated since k = 0.\" therefore remains in the function validator."
           }
         },
         {
@@ -2662,7 +2682,7 @@
           "when": "one of the two outcomes never occurred in any table, so the summed variance is zero",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "one of the two outcomes never occurred in any table, so the summed variance is zero: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The rmaPeto condition compares one, two, outcomes, never across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"One of the two outcomes never occurred in any of the tables. Peto's method cannot be used.\" therefore remains in the function validator."
           }
         },
         {
@@ -2684,7 +2704,7 @@
           "when": "yi and vi are empty or have different lengths",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "yi and vi are empty or have different lengths: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The rma condition depends on the derived quantity yi, vi, empty, different after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"yi and vi must have the same positive length\" from the raw arguments alone."
           }
         },
         {
@@ -2692,7 +2712,7 @@
           "when": "an effect estimate is NA, NaN or infinite",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "an effect estimate is NA, NaN or infinite: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The rma condition is based on the retained set after effect, estimate, NA, NaN are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"NA/NaN/Inf in foreign function call (arg 1)\"."
           }
         },
         {
@@ -2700,7 +2720,7 @@
           "when": "a sampling variance is negative",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "a sampling variance is negative: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The rma condition depends on the derived quantity sampling, variance, negative after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"sampling variances must be non-negative\" from the raw arguments alone."
           }
         },
         {
@@ -2708,7 +2728,7 @@
           "when": "a sampling variance is zero and the estimator is not EE or FE (REML is the default)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "a sampling variance is zero and the estimator is not EE or FE (REML is the default): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The rma condition depends on the derived quantity sampling, variance, zero, estimator after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"random-effects estimators require positive sampling variances\" from the raw arguments alone."
           }
         },
         {
@@ -2716,7 +2736,7 @@
           "when": "method is GENQ or GENQM and no weights are given",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "method is GENQ or GENQM and no weights are given: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The rma condition concerns method, GENQ, GENQM, no, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"Must specify the 'weights' argument when method='GENQ'.\"."
           }
         },
         {
@@ -2724,7 +2744,7 @@
           "when": "the weights vector length differs from the number of estimates",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "the weights vector length differs from the number of estimates: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The rma condition depends on the derived quantity weights, vector, length, differs after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"Length of 'yi' and 'weights' are not the same.\" from the raw arguments alone."
           }
         },
         {
@@ -2740,7 +2760,7 @@
           "when": "level is not strictly between 0 and 100",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "level is not strictly between 0 and 100: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For rma, level, strictly, between must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"level must be between 0 and 100\"."
           }
         }
       ]
@@ -2754,7 +2774,7 @@
           "when": "time, status and arm have different lengths",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "time, status and arm have different lengths: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The rmst2 condition depends on the derived quantity time, status, arm, different after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'time', 'status' and 'arm' must have the same length\" from the raw arguments alone."
           }
         },
         {
@@ -2762,7 +2782,7 @@
           "when": "tau is zero or negative",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "tau is zero or negative: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The rmst2 condition depends on the derived quantity tau, zero, negative after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'tau' must be greater than zero\" from the raw arguments alone."
           }
         },
         {
@@ -2770,7 +2790,7 @@
           "when": "tau exceeds the default upper bound",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "tau exceeds the default upper bound: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The rmst2 condition depends on the derived quantity tau, exceeds, default, upper after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'tau' must be at most 8: the minimum of the largest times allowed by both arms\" from the raw arguments alone."
           }
         },
         {
@@ -2778,7 +2798,7 @@
           "when": "tau is below the first observed time",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "tau is below the first observed time: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The rmst2 condition concerns tau, below, first, observed in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"'tau' must not be below the first observed time\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported."
           }
         },
         {
@@ -2786,7 +2806,7 @@
           "when": "a follow-up time is negative",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "a follow-up time is negative: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The rmst2 condition depends on the derived quantity follow, up, time, negative after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"negative follow-up times are not supported\" from the raw arguments alone."
           }
         },
         {
@@ -2794,7 +2814,7 @@
           "when": "the arm indicator contains only one level",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "the arm indicator contains only one level: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For rmst2, arm, indicator, contains, one must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"both arms 0 and 1 are required\"."
           }
         },
         {
@@ -2802,7 +2822,7 @@
           "when": "covariates have a different number of rows than observations",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "covariates have a different number of rows than observations: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The rmst2 condition compares covariates, different, number, rows across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"'covariates' must have one row per observation\" therefore remains in the function validator."
           }
         },
         {
@@ -2810,7 +2830,7 @@
           "when": "confLevel is not strictly between 0 and 1",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "confLevel is not strictly between 0 and 1: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For rmst2, confLevel, strictly, between must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'confLevel' must be between 0 and 1\"."
           }
         }
       ]
@@ -2824,7 +2844,7 @@
           "when": "the length of cluster differs from the number of estimates in the fit",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "the length of cluster differs from the number of estimates in the fit: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The robustRma check requires length, cluster, differs, number as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"Length of variable specified via 'cluster' (3) does not match length of data (4).\"."
           }
         },
         {
@@ -2832,7 +2852,7 @@
           "when": "the number of clusters n is not larger than the number of model coefficients p",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "the number of clusters n is not larger than the number of model coefficients p: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The robustRma check requires number, clusters, n, larger as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"Number of clusters must be larger than the number of model coefficients.\"."
           }
         }
       ]
@@ -2846,7 +2866,7 @@
           "when": "roc2 is not a curve returned by roc()",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "roc2 is not a curve returned by roc(): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The rocTest condition concerns roc2, curve, returned, roc in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"roc2 must be a curve from roc()\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported."
           }
         },
         {
@@ -2854,7 +2874,7 @@
           "when": "levels or direction is given in the two-curve form",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "levels or direction is given in the two-curve form: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For rocTest, levels, direction, given, two must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'levels' and 'direction' apply only to a response and two predictors\"."
           }
         },
         {
@@ -2862,7 +2882,7 @@
           "when": "the response and a predictor have different lengths",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "the response and a predictor have different lengths: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For rocTest, response, predictor, different, lengths must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"the response and the predictors must have the same length\"."
           }
         },
         {
@@ -2870,7 +2890,7 @@
           "when": "a partial AUC is given with method \"venkatraman\"",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "a partial AUC is given with method \"venkatraman\": this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The rocTest condition concerns partial, AUC, given, method, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"Partial AUC is not supported for Venkatraman's test.\"."
           }
         },
         {
@@ -2878,7 +2898,7 @@
           "when": "a partial AUC is given with method \"delong\"",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "a partial AUC is given with method \"delong\": this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The rocTest condition concerns partial, AUC, given, method, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"DeLong's test is not supported for partial AUC. Use method=\"bootstrap\" instead.\"."
           }
         },
         {
@@ -2886,7 +2906,7 @@
           "when": "confLevel is outside [0, 1]",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "confLevel is outside [0, 1]: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For rocTest, confLevel, outside must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"confLevel must be a number between 0 and 1\"."
           }
         },
         {
@@ -2894,7 +2914,7 @@
           "when": "a curve used by DeLong's test has fewer than 2 controls or fewer than 2 cases",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "a curve used by DeLong's test has fewer than 2 controls or fewer than 2 cases: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The rocTest condition depends on the derived quantity curve, used, DeLong, s after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"DeLong's test needs at least 2 controls and 2 cases\" from the raw arguments alone."
           }
         }
       ]
@@ -2908,7 +2928,7 @@
           "when": "the response has fewer than two levels",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "the response has fewer than two levels: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For roc, response, fewer, two, levels must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'response' must have two levels\"."
           }
         },
         {
@@ -2916,7 +2936,7 @@
           "when": "the predictor contains a non-numeric value",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "the predictor contains a non-numeric value: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For roc, predictor, contains, non, numeric must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"Predictor must be numeric.\"."
           }
         },
         {
@@ -2924,7 +2944,7 @@
           "when": "the response and the predictor have different lengths",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "the response and the predictor have different lengths: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For roc, response, predictor, different, lengths must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"Response and predictor must be vectors of the same length.\"."
           }
         },
         {
@@ -2932,7 +2952,7 @@
           "when": "a response or predictor value is missing and naRm is false",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "a response or predictor value is missing and naRm is false: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For roc, response, predictor, value, missing must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"missing values in the response or the predictor with naRm false\"."
           }
         },
         {
@@ -2940,7 +2960,7 @@
           "when": "a predictor value is infinite",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "a predictor value is infinite: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For roc, predictor, value, infinite must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"infinite values in the predictor: cannot build a valid ROC curve\"."
           }
         },
         {
@@ -2948,7 +2968,7 @@
           "when": "the case level given in levels does not occur in the response",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "the case level given in levels does not occur in the response: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For roc, case, level, given, levels must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"No case observation.\"."
           }
         },
         {
@@ -2964,7 +2984,7 @@
           "when": "levels does not have exactly two elements",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "levels does not have exactly two elements: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For roc, levels, does, exactly, two must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'levels' argument must have length 2\"."
           }
         }
       ]
@@ -3008,7 +3028,7 @@
           "when": "the response contains an infinite value",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "the response contains an infinite value: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For scheffePostHoc, response, contains, infinite, value must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"infinite values are not allowed\"."
           }
         },
         {
@@ -3016,7 +3036,7 @@
           "when": "the contrasts matrix has a number of rows different from the number of groups (here 3 groups but 2 rows)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "the contrasts matrix has a number of rows different from the number of groups (here 3 groups but 2 rows): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For scheffePostHoc, contrasts, matrix, number, rows must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'contrasts' must have one row per group (3) and at least one column\"."
           }
         },
         {
@@ -3024,7 +3044,7 @@
           "when": "the contrasts matrix has rows of different lengths",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "the contrasts matrix has rows of different lengths: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The scheffePostHoc condition compares contrasts, matrix, rows, different across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"'contrasts' must have one row per group (3) and at least one column\" therefore remains in the function validator."
           }
         }
       ]
@@ -3038,7 +3058,7 @@
           "when": "a value in `x` is positive or negative infinity",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "a value in `x` is positive or negative infinity: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The scheffeTest condition depends on the derived quantity value, x, positive, negative after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"infinite values are not allowed\" from the raw arguments alone."
           }
         }
       ]
@@ -3052,7 +3072,7 @@
           "when": "cutpoint is NaN or not a number",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "cutpoint is NaN or not a number: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The seSpPPVNPV condition is based on the retained set after cutpoint, NaN, number are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"'cutpoint' must be a number\"."
           }
         },
         {
@@ -3060,7 +3080,7 @@
           "when": "iid is true while weighting is not marginal",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "iid is true while weighting is not marginal: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The seSpPPVNPV condition concerns iid, while, weighting, marginal in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"weighting must be marginal for computing the iid representation (as R)\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported."
           }
         },
         {
@@ -3082,7 +3102,7 @@
           "when": "p is outside [0, 1), for example p = 1",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "p is outside [0, 1), for example p = 1: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The selectionDesign condition concerns p, outside, example in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"selectionDesign: 'p' must be a probability in [0, 1)\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported."
           }
         },
         {
@@ -3090,7 +3110,7 @@
           "when": "D is not positive",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "D is not positive: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The selectionDesign condition depends on the derived quantity D, positive after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"selectionDesign: 'D' must be positive (the best arm's rate is p + D)\" from the raw arguments alone."
           }
         },
         {
@@ -3098,7 +3118,7 @@
           "when": "p + D exceeds 1",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "p + D exceeds 1: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The selectionDesign condition depends on the derived quantity p, D, exceeds after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"selectionDesign: 'p + D' must not exceed 1\" from the raw arguments alone."
           }
         },
         {
@@ -3106,7 +3126,7 @@
           "when": "k is not an integer of at least 2",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "k is not an integer of at least 2: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The selectionDesign check must distinguish the invalid type/value combination in k, integer, at, least from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"selectionDesign: 'k' (the number of arms) must be an integer of at least 2\" remains a type-specific function check."
           }
         },
         {
@@ -3114,7 +3134,7 @@
           "when": "both n and the target probability are given",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "both n and the target probability are given: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The selectionDesign condition depends on the derived quantity both, n, target, probability after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"selectionDesign: give either 'n' or the target 'probability', not both\" from the raw arguments alone."
           }
         },
         {
@@ -3122,7 +3142,7 @@
           "when": "n is given but is not a positive integer below 2^24",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "n is given but is not a positive integer below 2^24: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The selectionDesign condition depends on the derived quantity n, given, but, positive after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"selectionDesign: 'n' must be a positive integer below 2^24\" from the raw arguments alone."
           }
         },
         {
@@ -3130,7 +3150,7 @@
           "when": "solving for n and the target probability is not reached with n up to nMax",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "solving for n and the target probability is not reached with n up to nMax: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The selectionDesign condition depends on the derived quantity solving, n, target, probability after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"selectionDesign: the probability does not reach 0.9 with at most 5 patients per arm\" from the raw arguments alone."
           }
         }
       ]
@@ -3144,7 +3164,7 @@
           "when": "fewer than 5 non-NaN observations remain",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "fewer than 5 non-NaN observations remain: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The sfTest condition is based on the retained set after fewer, non, NaN, observations are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"sample size must be between 5 and 5000\"."
           }
         },
         {
@@ -3152,7 +3172,7 @@
           "when": "all values are identical",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "all values are identical: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The sfTest condition depends on the derived quantity all, values, identical after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"all 'x' values are identical\" from the raw arguments alone."
           }
         },
         {
@@ -3160,7 +3180,7 @@
           "when": "the sample contains an infinite value",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "the sample contains an infinite value: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The sfTest condition is based on the retained set after sample, contains, infinite, value are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"'x' must be finite\"."
           }
         }
       ]
@@ -3174,7 +3194,7 @@
           "when": "The number of non-NaN observations is less than 3 or greater than 5000",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The number of non-NaN observations is less than 3 or greater than 5000: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The shapiroTest condition is based on the retained set after number, non, NaN, observations are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"A RangeError states that the sample size must be between 3 and 5000.\"."
           }
         },
         {
@@ -3182,7 +3202,7 @@
           "when": "Any retained observation is infinite",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "Any retained observation is infinite: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The shapiroTest condition is based on the retained set after Any, retained, observation, infinite are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"A RangeError states that x must be finite.\"."
           }
         },
         {
@@ -3190,7 +3210,7 @@
           "when": "All retained observations are identical",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "All retained observations are identical: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The shapiroTest condition depends on the derived quantity All, retained, observations, identical after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"A RangeError states that all x values are identical.\" from the raw arguments alone."
           }
         }
       ]
@@ -3204,7 +3224,7 @@
           "when": "nperm is not an integer in the range 1 to 2^24",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "nperm is not an integer in the range 1 to 2^24: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The shirleyWilliamsTest check must distinguish the invalid type/value combination in nperm, integer, range from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"nperm must be an integer from 1 to 2^24\" remains a type-specific function check."
           }
         },
         {
@@ -3236,7 +3256,7 @@
           "when": "there are more than 10 dose levels",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "there are more than 10 dose levels: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "For shirleyWilliamsTest, there, more, dose, levels must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"Critical t-values are only available for up to 10 dose levels.\"."
           }
         },
         {
@@ -3244,7 +3264,7 @@
           "when": "nperm exceeds 2^24",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "nperm exceeds 2^24: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The shirleyWilliamsTest condition depends on the derived quantity nperm, exceeds after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"nperm must be an integer from 1 to 2^24\" from the raw arguments alone."
           }
         }
       ]
