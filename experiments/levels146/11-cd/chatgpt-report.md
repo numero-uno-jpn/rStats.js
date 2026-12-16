@@ -140,3 +140,11 @@
 - 参照整合性: descriptive-1 overlay の function file / overload ID を入力一覧と照合し、quantile の 2 overload を明示的に補った。
 - 検査: apply / schema validate / scaffold check は未実行。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、入力一覧と当該 repo の契約・TSDoc の説明のみを根拠にした。関数本体・ソース抜粋は参照していない。
+
+## 区切り B — models-2 (2026-12-16)
+
+- 対象: `inputs/models-2.json` (23 関数)。
+- 付与: **17 項目 / 16 関数**。非線形モデルの predictor / time 入力、rlm・rq の明示された observation / prior weights、tobit formula の response / predictor selector を記録。
+- 未判定: その他の関数・欄。data-frame 全体やモデル・係数・曲線パラメータは列役割として扱っていない。
+- 検査: apply / schema validate / scaffold check は未実行。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、入力一覧と当該 repo の契約・TSDoc の説明のみを根拠にした。関数本体・ソース抜粋は参照していない。
