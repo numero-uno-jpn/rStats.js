@@ -194,8 +194,9 @@ export function emmeans(object: object, specs: string | readonly string[], optio
   const two = twoSidedSpecs(fn, specs);
   if (two !== undefined) {
     const { adjust, ...rest } = options;
-    const means = emmeansOf(fn, object, two.rhs, rest);
-    // (a list of grids has no counts of its own: each grid has them, dataUsage 1.46.0)
+    // (a list of grids has no counts of its own: each grid has them, the means' from the fit and the contrasts' from
+    // the means, dataUsage 1.46.0)
+    const means = inheritUsage(emmeansOf(fn, object, two.rhs, rest), [object]);
     return { emmeans: means, contrasts: contrast(means, two.method, adjust === undefined ? {} : { adjust }) };
   }
   const out = emmeansOf(fn, object, specs, options);
@@ -2190,8 +2191,9 @@ export function emtrends(fit: object, specs: string | readonly string[], options
   const two = twoSidedSpecs(fn, specs);
   if (two !== undefined) {
     const { adjust, ...rest } = options;
-    const trends = emtrendsOf(fn, fit, two.rhs, rest);
-    // (a list of grids has no counts of its own: each grid has them, dataUsage 1.46.0)
+    // (a list of grids has no counts of its own: each grid has them, the trends' from the fit and the contrasts' from
+    // the trends, dataUsage 1.46.0)
+    const trends = inheritUsage(emtrendsOf(fn, fit, two.rhs, rest), [fit]);
     return { emtrends: trends, contrasts: contrast(trends, two.method, adjust === undefined ? {} : { adjust }) };
   }
   const out = emtrendsOf(fn, fit, specs, options);

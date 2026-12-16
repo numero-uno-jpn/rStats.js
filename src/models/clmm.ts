@@ -1001,7 +1001,8 @@ export function clmmPredictRows(fit: ClmmResult, options: ClmmPredictOptions = {
  */
 export function clmmAnova(...fits: OrdinalLikelihoodFit[]): ClmAnovaResult {
   if (fits.length < 2) throw new RangeError("clmmAnova needs two or more fits");
-  return reported("clmmAnova", ordinalLrTable(fits, fits.map((f, i) => `Model ${i + 1}: ${f.formula}`)));
+  // (dataUsage, 1.46.0: the first fit's counts, one part per fit)
+  return inheritUsage(reported("clmmAnova", ordinalLrTable(fits, fits.map((f, i) => `Model ${i + 1}: ${f.formula}`))), fits);
 }
 
 const EVAL_AT: { active: boolean; logLik: number; u: number[] } = { active: false, logLik: NaN, u: [] };

@@ -1227,7 +1227,8 @@ export function clmAnova(fit: ClmResult, ...rest: (OrdinalLikelihoodFit | ClmAno
   if (fits.length > 0) {
     if (opts.length > 0) throw new TypeError("clmAnova: 'type' applies to one fit only");
     const all = [fit, ...fits];
-    return inheritUsage(reported("clmAnova", ordinalLrTable(all, all.map((f, i) => `Model ${i + 1}: ${f.formula}`))), [fit]);
+    // (dataUsage, 1.46.0: the first fit's counts, one part per fit, as the other comparisons of fits; U7)
+    return inheritUsage(reported("clmAnova", ordinalLrTable(all, all.map((f, i) => `Model ${i + 1}: ${f.formula}`))), all);
   }
   const o = opts[0] ?? {};
   // (a check of its own: the options come after any number of fits)

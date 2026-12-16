@@ -1836,7 +1836,9 @@ export function regtest(
     "ci.ub": est + crit * se,
     warnings,
   };
-  return inheritUsage(reported("regtest", options.retFit && fitted !== undefined ? { ...out, fit: fitted } : out), [x]);
+  // (dataUsage, 1.46.0: a fit's counts; the studies of yi and vi, none left out: a missing value is an error above)
+  const result = reported("regtest", options.retFit && fitted !== undefined ? { ...out, fit: fitted } : out);
+  return isFit ? inheritUsage(result, [x]) : attachUsage(result, y.length, "study");
 }
 function linearRegression(X0: number[][], y: number[]) {
   // the columns divided by powers of two near their scales first (exact), the coefficients and (X'X)^-1 mapped back
