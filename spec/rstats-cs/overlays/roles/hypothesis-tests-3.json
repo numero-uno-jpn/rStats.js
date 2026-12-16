@@ -1,0 +1,310 @@
+{
+  "formatVersion": "0.1.0",
+  "domain": "hypothesis-tests",
+  "functions": [
+    {
+      "function": "metacont",
+      "file": "functions/hypothesis-tests/metacont.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "n1": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Sample sizes in the first group, one value per study."
+            },
+            "n2": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Sample sizes in the second group, one value per study."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "metacor",
+      "file": "functions/hypothesis-tests/metacor.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "n": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Sample sizes corresponding to `cor`."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "metamean",
+      "file": "functions/hypothesis-tests/metamean.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "n": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Study sample sizes."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "metapropGlmm",
+      "file": "functions/hypothesis-tests/metaprop-glmm.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "n": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Study sample sizes corresponding to `event`."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "metaprop",
+      "file": "functions/hypothesis-tests/metaprop.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "n": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Study sample sizes corresponding to `event`."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "moodTest",
+      "file": "functions/hypothesis-tests/mood-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "First numeric sample; `NaN` values are omitted."
+            },
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Second numeric sample; `NaN` values are omitted."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "oddsRatio",
+      "file": "functions/hypothesis-tests/odds-ratio.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "table": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "A 2 x 2 table of counts as an array of rows."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "onewayTest",
+      "file": "functions/hypothesis-tests/oneway-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "binary",
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "An array of samples, or one sample with group labels `g`."
+            },
+            "g": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "binary",
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "Group labels, parallel to `x` (or the options, when `x` is an array of samples).\n\nThere is also a formula form, `onewayTest(\"y ~ A + B\", data, options)` (next overload)."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "pageTest",
+      "file": "functions/hypothesis-tests/page-test.json",
+      "overloads": [
+        {
+          "overload": "sig-02",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric observations."
+            },
+            "groups": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "binary",
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "Treatment labels, parallel to x."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "pairwisePropTest",
+      "file": "functions/hypothesis-tests/pairwise-prop-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "success-count",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Numbers of successes per group."
+            },
+            "n": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Numbers of trials per group. Groups with `NaN` in `x` or `n` are dropped (the rows and columns are then\nnumbered over the groups kept, as in R)."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "pairwiseTTest",
+      "file": "functions/hypothesis-tests/pairwise-t-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Response values."
+            },
+            "g": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "binary",
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "Group labels, parallel to `x`."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "pairwiseWilcoxTest",
+      "file": "functions/hypothesis-tests/pairwise-wilcox-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric response values."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "pairwise",
+      "file": "functions/hypothesis-tests/pairwise.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "data": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "binary",
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "Arm-level study data: treatment labels and study labels, with sample sizes and either event counts or means and standard deviations."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "pearsonTest",
+      "file": "functions/hypothesis-tests/pearson-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric sample; `NaN` values are omitted."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
