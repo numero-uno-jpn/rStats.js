@@ -526,9 +526,16 @@
         {
           "index": 0,
           "when": "rho is NaN or infinite",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(rho)",
+            "requires": [
+              "rho"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -976,9 +983,17 @@
         {
           "index": 2,
           "when": "confLevel is not finite or is outside the closed interval [0, 1]",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          "preflight": {
+            "overloads": [
+              "samples",
+              "formula"
+            ],
+            "expression": "not isFinite(confLevel) or confLevel < 0 or confLevel > 1",
+            "requires": [
+              "confLevel"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1009,16 +1024,16 @@
           "index": 6,
           "when": "alternative is null, empty, or does not uniquely abbreviate one supported alternative",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "code": "choice-validation",
+            "description": "For tTest, alternative is null, empty, or does not uniquely abbreviate one supported alternative; reject this unsupported literal or option choice in the form validator before calling the library."
           }
         },
         {
           "index": 7,
           "when": "naAction is not omit or fail in formula form",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "code": "choice-validation",
+            "description": "For tTest, naAction is not omit or fail in formula form; reject this unsupported literal or option choice in the form validator before calling the library."
           }
         }
       ]
@@ -1087,8 +1102,8 @@
           "index": 7,
           "when": "an unknown choice is given for hypothesis",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "code": "choice-validation",
+            "description": "For tTOST, an unknown choice is given for hypothesis; reject this unsupported literal or option choice in the form validator before calling the library."
           }
         }
       ]
@@ -1122,9 +1137,16 @@
         {
           "index": 0,
           "when": "fp is neither 1 nor 2",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "fp != 1 and fp != 2",
+            "requires": [
+              "fp"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1166,9 +1188,16 @@
         {
           "index": 0,
           "when": "fp is neither 1 nor 2",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "fp != 1 and fp != 2",
+            "requires": [
+              "fp"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1225,25 +1254,46 @@
         {
           "index": 0,
           "when": "level is 0",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "level == 0",
+            "requires": [
+              "level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "level is 1",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "level == 1",
+            "requires": [
+              "level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 2,
           "when": "nSim is zero",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "nSim == 0",
+            "requires": [
+              "nSim"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1452,9 +1502,16 @@
         {
           "index": 1,
           "when": "the correlation of the pairs r12 is 1 or outside (-1, 1)",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "r12 <= -1 or r12 >= 1",
+            "requires": [
+              "r12"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -2297,8 +2354,8 @@
           "index": 2,
           "when": "alternative is null",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "code": "choice-validation",
+            "description": "For varTest, alternative is null; reject this unsupported literal or option choice in the form validator before calling the library."
           }
         },
         {
@@ -2593,16 +2650,24 @@
           "index": 3,
           "when": "correct is a number other than 0, 1, 2, or 3",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "code": "choice-validation",
+            "description": "For wilcoxTest, correct is a number other than 0, 1, 2, or 3; reject this unsupported literal or option choice in the form validator before calling the library."
           }
         },
         {
           "index": 4,
           "when": "confLevel is outside [0, 1] or non-finite",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          "preflight": {
+            "overloads": [
+              "sample",
+              "formula-data-frame"
+            ],
+            "expression": "not isFinite(confLevel) or confLevel < 0 or confLevel > 1",
+            "requires": [
+              "confLevel"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2633,16 +2698,16 @@
           "index": 7,
           "when": "naAction is not omit or fail",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "code": "choice-validation",
+            "description": "For wilcoxTest, naAction is not omit or fail; reject this unsupported literal or option choice in the form validator before calling the library."
           }
         },
         {
           "index": 8,
           "when": "options contains an unknown key",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "code": "choice-validation",
+            "description": "For wilcoxTest, options contains an unknown key; reject this unsupported literal or option choice in the form validator before calling the library."
           }
         }
       ]
@@ -2710,8 +2775,8 @@
           "index": 6,
           "when": "hypothesis is null",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "code": "choice-validation",
+            "description": "For wilcoxTOST, hypothesis is null; reject this unsupported literal or option choice in the form validator before calling the library."
           }
         }
       ]
@@ -2740,8 +2805,8 @@
           "index": 2,
           "when": "options.alternative is null",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "code": "choice-validation",
+            "description": "For williamsTest, options.alternative is null; reject this unsupported literal or option choice in the form validator before calling the library."
           }
         },
         {
