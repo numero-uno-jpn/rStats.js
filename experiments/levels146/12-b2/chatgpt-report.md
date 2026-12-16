@@ -46,3 +46,14 @@
 - 表示例 (ja): backtransf: false で対数尺度の推定値を表示。
 - 試験・typecheck・CI は実行していない（依頼者側の検査待ち）。check-1〜4 はまだブランチにない。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは読まず、公開 help・repo・依頼者提供の print-reference.R/.txt のみを使用。検索結果の他パッケージソース抜粋は使用していない。
+
+
+## check-1 対応 — 型エラーと失敗試験
+- 対応した check: check-1 の 1〜5。
+- 変更: 8言語の辞書で重複していた `heterogeneityTest` を除去し、英語以外の7言語に `TE` の訳語を追加。
+- `families.ts` の `levels`・研究効果・標準誤差・研究ラベルを型ガード後のローカル変数で扱うよう修正。metainf/metacum/trimfill と metapropGlmm では、値がない optional 欄に `undefined` を明示代入しないよう修正。
+- 新規試験の入力を公開 API の型に合わせた。`cmdscale`・`isoMDS`・`sammon` の未対応選択肢を除去し、`cuminc` は `{ group }` を渡す。summary measure `sm` は `metagen` の選択肢ではないため、試験では結果オブジェクトの欄として設定。
+- glmSummary の共分散行列は結果オブジェクトに保持されることを確認する試験に変更。forecast の `toBlocks` の列は文字列ではなくメッセージノードなので、構造に合わせて期待値を修正。
+- 既存の `format.test.ts` の `metagen`・`rma` スナップショット差分は、新しい meta 表示を導入したことによる意図した変更と判断。スナップショットの更新が必要（更新は依頼者側）。
+- この環境では typecheck・Vitest・API 抽出検査を実行していない。修正後の再検査を依頼者に依頼する。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、check-1、既存 TypeScript、公開 API の型と依頼者提供の print-reference.txt のみを根拠に修正した。
