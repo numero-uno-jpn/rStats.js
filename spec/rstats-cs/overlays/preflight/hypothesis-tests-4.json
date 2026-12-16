@@ -594,9 +594,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "not isFinite(rho)",
+            "expression": "not isFinite(options.rho)",
             "requires": [
-              "rho"
+              "options.rho"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -640,9 +640,9 @@
               "sig-01",
               "sig-02"
             ],
-            "expression": "confInt <= 0 or confInt >= 1",
+            "expression": "options.confInt <= 0 or options.confInt >= 1",
             "requires": [
-              "confInt"
+              "options.confInt"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -691,9 +691,7 @@
           "when": "time and status have different lengths",
           "preflight": {
             "overloads": [
-              "sig-01",
-              "sig-02",
-              "sig-03"
+              "sig-01"
             ],
             "expression": "not sameLength(time, status)",
             "requires": [
@@ -713,9 +711,9 @@
               "sig-02",
               "sig-03"
             ],
-            "expression": "confInt <= 0 or confInt >= 1",
+            "expression": "options.confInt <= 0 or options.confInt >= 1",
             "requires": [
-              "confInt"
+              "options.confInt"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -782,9 +780,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "span < 0",
+            "expression": "options.span < 0",
             "requires": [
-              "span"
+              "options.span"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -859,10 +857,10 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "not sameLength(newStrata, newX)",
+            "expression": "not sameLength(options.newStrata, options.newX)",
             "requires": [
-              "newStrata",
-              "newX"
+              "options.newStrata",
+              "options.newX"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1052,9 +1050,9 @@
               "samples",
               "formula"
             ],
-            "expression": "not isFinite(confLevel) or confLevel < 0 or confLevel > 1",
+            "expression": "not isFinite(options.confLevel) or options.confLevel < 0 or options.confLevel > 1",
             "requires": [
-              "confLevel"
+              "options.confLevel"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1205,9 +1203,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "fp != 1 and fp != 2",
+            "expression": "options.fp != 1 and options.fp != 2",
             "requires": [
-              "fp"
+              "options.fp"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1220,9 +1218,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "level <= 0 or level >= 1",
+            "expression": "options.level <= 0 or options.level >= 1",
             "requires": [
-              "level"
+              "options.level"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1235,9 +1233,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "not (isInteger(nSim) and nSim > 0)",
+            "expression": "not (isInteger(options.nSim) and options.nSim > 0)",
             "requires": [
-              "nSim"
+              "options.nSim"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1256,9 +1254,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "fp != 1 and fp != 2",
+            "expression": "options.fp != 1 and options.fp != 2",
             "requires": [
-              "fp"
+              "options.fp"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1271,9 +1269,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "level <= 0 or level >= 1",
+            "expression": "options.level <= 0 or options.level >= 1",
             "requires": [
-              "level"
+              "options.level"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1322,9 +1320,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "level == 0",
+            "expression": "options.level == 0",
             "requires": [
-              "level"
+              "options.level"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1337,9 +1335,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "level == 1",
+            "expression": "options.level == 1",
             "requires": [
-              "level"
+              "options.level"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1352,9 +1350,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "nSim == 0",
+            "expression": "options.nSim == 0",
             "requires": [
-              "nSim"
+              "options.nSim"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1367,9 +1365,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "not isInteger(nSim)",
+            "expression": "not isInteger(options.nSim)",
             "requires": [
-              "nSim"
+              "options.nSim"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1578,9 +1576,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "r12 <= -1 or r12 >= 1",
+            "expression": "stats.r12 <= -1 or stats.r12 >= 1",
             "requires": [
-              "r12"
+              "stats.r12"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2523,9 +2521,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "not sameLength(w1, vi)",
+            "expression": "not sameLength(options.w1, vi)",
             "requires": [
-              "w1",
+              "options.w1",
               "vi"
             ],
             "status": "pending",
@@ -2698,8 +2696,7 @@
           "when": "paired samples have different lengths",
           "preflight": {
             "overloads": [
-              "sample",
-              "formula-data-frame"
+              "sample"
             ],
             "expression": "not sameLength(x, y)",
             "requires": [
@@ -2734,9 +2731,9 @@
               "sample",
               "formula-data-frame"
             ],
-            "expression": "not isFinite(confLevel) or confLevel < 0 or confLevel > 1",
+            "expression": "not isFinite(options.confLevel) or options.confLevel < 0 or options.confLevel > 1",
             "requires": [
-              "confLevel"
+              "options.confLevel"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2750,9 +2747,9 @@
               "sample",
               "formula-data-frame"
             ],
-            "expression": "not (isFinite(tolRoot) and tolRoot > 0)",
+            "expression": "not (isFinite(options.tolRoot) and options.tolRoot > 0)",
             "requires": [
-              "tolRoot"
+              "options.tolRoot"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2803,9 +2800,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "not isFinite(mu)",
+            "expression": "not isFinite(options.mu)",
             "requires": [
-              "mu"
+              "options.mu"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2980,9 +2977,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "nm < 2",
+            "expression": "options.nm < 2",
             "requires": [
-              "nm"
+              "options.nm"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -3011,9 +3008,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "alpha <= 0 or alpha >= 1",
+            "expression": "options.alpha <= 0 or options.alpha >= 1",
             "requires": [
-              "alpha"
+              "options.alpha"
             ],
             "status": "pending",
             "certainty": "deterministic"
