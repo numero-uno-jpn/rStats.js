@@ -1,0 +1,103 @@
+{
+  "formatVersion": "0.1.0",
+  "domain": "mixed",
+  "functions": [
+    {
+      "function": "clmm",
+      "file": "functions/mixed/clmm.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.weights": {
+              "dataRole": "weight",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Non-negative case weights, or the name of a data column."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "coxme",
+      "file": "functions/mixed/coxme.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.weights": {
+              "dataRole": "weight",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Case weights: an array parallel to the rows of `data`, or the name of a column."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "glmer",
+      "file": "functions/mixed/glmer.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.weights": {
+              "dataRole": "weight",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Prior weights (non-negative): one per row of `data` (`null` or NaN is missing and drops the row), or the name of\na numeric column. For the binomial family with proportions as the response, the numbers…"
+            },
+            "options.offset": {
+              "dataRole": "offset",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Offset added to the linear predictor: one per row of `data` (`null` or NaN drops the row), or a column name."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "lmer",
+      "file": "functions/mixed/lmer.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "A formula such as `\"Reaction ~ Days + (Days | Subject)\"`."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "predictor",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "A formula such as `\"Reaction ~ Days + (Days | Subject)\"`."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
