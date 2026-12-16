@@ -791,6 +791,10 @@ const messages: Record<string, string> = {
   subgroupCommon: "亚组（共同效应）：",
   subgroupRandom: "亚组（随机效应）：",
   subgroupTests: "亚组差异检验：",
+  studyEstimates: "各研究的估计值：",
+  pooledEstimates: "合并估计值：",
+  numberStudies: "研究数：k = {k}",
+  trimfillNote: "剪补法：在{side}侧添加了 {k0} 项研究。",
 };
 
 /** The method names and names of estimates of the tests (the English strings the results carry) */

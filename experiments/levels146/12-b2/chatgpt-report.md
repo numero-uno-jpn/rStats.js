@@ -40,3 +40,6 @@
 - Choice V5: 比の尺度として OR・RR・HR・IRR・ROM を指数変換対象とし、PLOGIT 等の割合尺度と MD/SMD は変換しない。
 - 試験・typecheck 未実行。check-3 未提出。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは閲覧・参照・再現していない。公開 help は引数の長さ要件の確認に限り、ソースは閲覧していない。表示設計の根拠は本リポジトリと依頼者提供の print-reference.txt。
+
+- 補完: trimfill・meta・metainf/metacum の見出しを英語・日本語・簡体字に追加。studlab の行名を pooled/individual/leave-one-out/cumulative/filled の表示に反映。
+- クリーンルーム補足: 公開ヘルプを検索した際、検索結果に別パッケージのソースコード抜粋が混入したため、その抜粋は読まず、実装根拠にも使用していない。

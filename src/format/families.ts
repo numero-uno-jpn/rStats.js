@@ -7,7 +7,7 @@ import { en } from "./locale.js";
 import type { Block, Text } from "./ir.js";
 import { columnsBlock, matrixBlock, objectTable } from "./generic.js";
 import { formatNumber, P_FLOOR } from "./number.js";
-import { type Ctx, type Obj, columnTable, isMatrix, isNumArray, isObj, isPName, isStrArray, namedMatrix, scalarText } from "./shape.js";
+import { type Ctx, type Obj, columnTable, isBoolArray, isMatrix, isNumArray, isObj, isPName, isStrArray, namedMatrix, scalarText } from "./shape.js";
 import { rowsCovariance } from "../models/emmeans.js";
 
 export interface Layout {
@@ -634,9 +634,11 @@ const metaInfluence: Family = {
     isNumArray(x[k]) && (x[k] as ArrayLike<number>).length === x.studlab.length),
   layout(x, ctx) {
     const names=x.studlab as string[];
+    const ratio=ctx.o.backtransf && ["OR","RR","HR","IRR","ROM"].includes(String(x.sm));
+    const trans=(v:number)=>ratio?Math.exp(v):v;
     return { head:[{type:"table",columns:[{label:"estimate"},{label:"stdError"},{label:"confInt"},{label:"pValue"}],
-      rowNames:[...names],cells:names.map((_,i)=>[ctx.num((x.TE as ArrayLike<number>)[i]!),ctx.num((x.seTE as ArrayLike<number>)[i]!),
-        `[${ctx.num((x.lower as ArrayLike<number>)[i]!)}; ${ctx.num((x.upper as ArrayLike<number>)[i]!)}]`,ctx.pval((x.pval as ArrayLike<number>)[i]!)])}],
+      rowNames:[...names],cells:names.map((_,i)=>[ctx.num(trans((x.TE as ArrayLike<number>)[i]!)),ctx.num((x.seTE as ArrayLike<number>)[i]!),
+        `[${ctx.num(trans((x.lower as ArrayLike<number>)[i]!))}; ${ctx.num(trans((x.upper as ArrayLike<number>)[i]!))}]`,ctx.pval((x.pval as ArrayLike<number>)[i]!)])}],
       used:new Set(Object.keys(x))};
   },
 };

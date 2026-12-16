@@ -794,6 +794,10 @@ const messages: Record<string, string> = {
   subgroupCommon: "Subgroups (common effect):",
   subgroupRandom: "Subgroups (random effects):",
   subgroupTests: "Test for subgroup differences:",
+  studyEstimates: "Study estimates:",
+  pooledEstimates: "Pooled estimates:",
+  numberStudies: "Number of studies: k = {k}",
+  trimfillNote: "Trim-and-fill: {k0} studies added on the {side}.",
 };
 
 /** English: the default locale, and the fallback of the others */

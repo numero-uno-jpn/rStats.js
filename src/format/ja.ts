@@ -789,6 +789,10 @@ const messages: Record<string, string> = {
   subgroupCommon: "サブグループ (共通効果):",
   subgroupRandom: "サブグループ (変量効果):",
   subgroupTests: "サブグループ間の差の検定:",
+  studyEstimates: "研究ごとの推定値:",
+  pooledEstimates: "統合推定値:",
+  numberStudies: "研究数: k = {k}",
+  trimfillNote: "トリム・アンド・フィル: {k0} 件の研究を{side}側に追加。",
 };
 
 /** The common method names and names of estimates of the tests (the English strings the results carry) */
