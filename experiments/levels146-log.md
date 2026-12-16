@@ -805,3 +805,10 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   黙って除く (sd・n の NaN はエラー)。→ ユーザーの決定 (推奨): **metamean の NaN の平均もエラーにそろえる** (D1425・D1335 を保つ)。
 - pageTest の式の形に naAction を足す。coxph の式の形に id を足す (R で id が分散を変えるかを probe で確かめ R に合わせる)。
 - 段階 (b) の 2 体目 (803633b59) の後、独立レビューの前に直す。
+
+## 2026-12-16 (セッション 86、メイン) — Choices U20〜U27 と qccGroups の決定 (ユーザー)
+
+- U20〜U27 と監査用の hook (setUsageHook) はすべて推奨どおり。
+- qccGroups の群の id の欠測 (NaN は 1 群に数え、null は除く) は 1.46.0 で直す (推奨): R の qcc の挙動を probe で確かめ、NaN も
+  null と同じく欠測として除く。範囲外の 3 件 (metamean・pageTest・coxph) と一緒に 3 体目のエージェントが直す。
+- CHANGELOG の 1.46.0 に段階 (a) の levels の項がない → 同じエージェントが足す。
