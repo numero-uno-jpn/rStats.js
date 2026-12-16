@@ -26,6 +26,18 @@ assert.equal(evaluatePreflightExpression("anyDuplicated(x)", { x: [0, -0] }), fa
 assert.equal(evaluatePreflightExpression("anyDuplicated(x)", { x: [0, 0] }), true);
 assert.equal(evaluatePreflightExpression("options.x != null", { options: { x: null } }), false);
 assert.equal(evaluatePreflightExpression("length(x) == 1", { x: 2 }), true);
+assert.equal(evaluatePreflightExpression("x + 2 * 3 == 7", { x: 1 }), true);
+assert.equal(evaluatePreflightExpression("(x - 5) / 2 == -2", { x: 1 }), true);
+assert.equal(evaluatePreflightExpression("-x < 0", { x: 2 }), true);
+assert.equal(evaluatePreflightExpression("x / 0 > 1", { x: 2 }), undefined);
+assert.equal(evaluatePreflightExpression("x + 1 > 1", { x: "2" }), undefined);
+assert.equal(evaluatePreflightExpression("x + 1 > 1", { x: NaN }), undefined);
+assert.equal(evaluatePreflightExpression("x + 1 > 1", { x: Infinity }), undefined);
+assert.equal(evaluatePreflightExpression("anyMissing(x)", { x: [1, null, 3] }), true);
+assert.equal(evaluatePreflightExpression("anyMissing(x)", { x: [1, undefined, 3] }), true);
+assert.equal(evaluatePreflightExpression("anyMissing(x)", { x: [1, NaN, 3] }), true);
+assert.equal(evaluatePreflightExpression("anyMissing(x)", { x: [1, 2, 3] }), false);
+assert.equal(evaluatePreflightExpression("anyMissing(x)", { x: "not-a-list" }), undefined);
 assert.equal(evaluatePreflightExpression("not isFinite(x)", { x: "0.39" }), true);
 assert.equal(evaluatePreflightExpression("not isFinite(x)", { x: NaN }), true);
 assert.equal(evaluatePreflightExpression("not isFinite(x)", { x: Infinity }), true);
