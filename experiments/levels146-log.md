@@ -1010,3 +1010,12 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
 - 公開の手順 (私): rStats.js 1.46.0 の公開 → rstats-ui の metadata/・locales/ の作り直し (build-metadata.mjs、公開済みのタグ) →
   依存の版 → ui146.browser → chatgpt/ui-146 を main に → 0.2.0。
 - rstats-ui 0.2.0 の独立レビューを手の空いた ChatGPT に (ユーザーの決定 2026-12-17): rstats-ui の chatgpt/ui-146-review (c414c2839377484c4cde97f989dfa290b4a319e3)、指示書 experiments/ui-146/review-brief.ja.md、依頼文 experiments/levels146-chatgpt-request-ui-review.ja.md。
+
+## 2026-12-17 (セッション 86、メイン) — (b2) の完了と取り込み、rstats-ui の独立レビュー
+
+- (b2): ChatGPT (chatgpt/levels-146-b2、check-1〜5)。metagen のスナップショットは、情報 (重み・予測区間・SE・方法の行) が消えていたので
+  一度見送って戻させた。残り (方法の行の見出しを訳す語に、prediction の 8 言語、日本語の API の古い印、スナップショット) は私が仕上げた。
+  metagen に sm (V6、私の決定)。merge (b2) と scaffold の追随 (d46afef1)。全体の試験 (Node 24・22) を流し中。
+- rstats-ui の独立レビュー (別の会話の ChatGPT、chatgpt/ui-146-review 59031aae): 6 件のうち本物 3 件 (R2 推定の条件で止める、
+  R4 式の列の並びにない値、R5 列の読み直し) をユーザーの決定で私が直した (chatgpt/ui-146 cce49f1b、check-8)。R1・R3・R6 は設計どおり。
+  ついでにサンプルが式の列の levels の部品を出せない誤りも直した (resolveUiDefinition は keysFrom の levels をアプリに任せる方針)。
