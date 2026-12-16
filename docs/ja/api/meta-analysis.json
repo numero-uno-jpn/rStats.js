@@ -495,9 +495,9 @@
     "ja": "変量効果推定値の標準誤差です (`methodRandomCi` が \"HK\" の場合は Hartung-Knapp のもの)。"
   },
   "MetaResult.sm#summary": {
-    "hash": "2b235ddefd02",
-    "en": "The summary measure of {@link metabin} (`\"RR\"`, `\"OR\"` or `\"RD\"`; absent for the other functions): {@link metabias}' Harbord test uses it.",
-    "ja": "{@link metabin} の要約の尺度です (`\"RR\"`・`\"OR\"`・`\"RD\"`。ほかの関数では持ちません)。{@link metabias} の Harbord の検定が使います。"
+    "hash": "b718e173cd6a",
+    "en": "The summary measure of {@link metabin} or, when supplied, {@link metagen}; used by {@link metabias}' Harbord test and by {@link format} for display and back-transformation.",
+    "ja": "{@link metabin} の要約尺度、または指定した場合の {@link metagen} の要約尺度です。{@link metabias} の Harbord 検定と、{@link format} の表示および逆変換に使います。"
   },
   "MetaResult.statistic.common#summary": {
     "hash": "5f5e82d50165",
@@ -3370,9 +3370,9 @@
     "ja": "研究単位の効果の推定値。研究ごとに 1 つ。"
   },
   "metagen#@param options": {
-    "hash": "d8eb0d8ec16f",
-    "en": "Common- and random-effects estimation, confidence-interval, and prediction settings.",
-    "ja": "共通効果モデルと変量効果モデルの推定、信頼区間、予測の設定。"
+    "hash": "9b993eebdfa3",
+    "en": "See {@link MetagenOptions}.",
+    "ja": "{@link MetagenOptions} を参照。"
   },
   "metagen#@param seTE": {
     "hash": "23b6e55063ba",
@@ -4268,5 +4268,15 @@
     "hash": "b5ae40250bab",
     "en": "The operation represented by each row: omit one study or add one study.",
     "ja": "各行が表す操作です。研究を1件除外するか、1件追加します。"
+  },
+  "MetagenOptions#summary": {
+    "hash": "3a8c1d418330",
+    "en": "Options of {@link metagen}, extending the common meta-analysis settings with a summary measure for display and back-transformation.",
+    "ja": "{@link metagen} のオプションです。共通のメタ分析設定に、表示と逆変換に使う要約尺度を加えます。"
+  },
+  "MetagenOptions.sm#summary": {
+    "hash": "b8a2a7f8e7d1",
+    "en": "The summary measure used for display and back-transformation (e.g. \"OR\"). It does not change the study estimates or the meta-analysis calculations.",
+    "ja": "表示と逆変換に使う要約尺度です (例: \"OR\")。研究ごとの推定値やメタ分析の計算は変えません。"
   }
 }
