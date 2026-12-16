@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { format, localeJa } from "../src/entries/format.js";
+import { format, localeJa, toBlocks } from "../src/entries/format.js";
 import { glm, glmSummary } from "../src/models/glm.js";
 
 describe("format 1.46.0 b2, stage 1", () => {
@@ -14,6 +14,13 @@ describe("format 1.46.0 b2, stage 1", () => {
       expect(s).toContain("c2");
     }
     expect(en).toContain("3");
+    const blocks = toBlocks(x);
+    expect(blocks[0]?.type).toBe("table");
+    if (blocks[0]?.type === "table") {
+      expect(blocks[0].rowNames).toEqual(["r1", "r2"]);
+      expect(blocks[0].columns).toEqual(["c1", "c2"]);
+      expect(blocks[0].cells).toEqual([["1", "2"], ["3", "4"]]);
+    }
   });
 
   it("uses coefficient names in glmSummary and keeps covariance for full output", () => {
@@ -29,6 +36,8 @@ describe("format 1.46.0 b2, stage 1", () => {
     expect(en).toContain("gb");
     expect(ja).toContain("(Intercept)");
     expect(ja).toContain("gb");
+    const table = toBlocks(s).find((b) => b.type === "table");
+    expect(table?.type === "table" ? table.rowNames : undefined).toEqual(["(Intercept)", "x", "gb"]);
     expect(en).not.toContain("covUnscaled");
     expect(en).not.toContain("covScaled");
     expect(format(s, { full: true })).toContain("covUnscaled");
@@ -55,9 +64,19 @@ describe("format 1.46.0 b2, stage 1", () => {
     expect(ja).toContain("上限 95");
   });
 
-  it("prints a forecast with one interval level", () => {
-    const x = { mean: [137.2237], lower: [[114.702]], upper: [[159.7454]], level: [90], time: [25] };
+  it("prints a forecast with one interval level and preserves string time labels", () => {
+    const x = { mean: [137.2237, 135.4398], lower: [[114.702], [108.6695]], upper: [[159.7454], [162.2101]], level: [90], time: ["2027 Q1", "2027 Q2"] };
+    const blocks = toBlocks(x);
+    const table = blocks.find((b) => b.type === "table");
+    expect(table?.type === "table" ? table.rowNames : undefined).toEqual(["2027 Q1", "2027 Q2"]);
     expect(format(x)).toContain("Lo 90");
     expect(format(x)).toContain("Hi 90");
+  });
+
+  it("keeps a zero-rank glm summary recognizable", () => {
+    const fit = glm([[0], [0], [0], [0]], [0, 1, 0, 1], { family: "binomial", intercept: false });
+    const summary = glmSummary(fit);
+    expect(summary.coefNames).toEqual([]);
+    expect(toBlocks(summary).some((b) => b.type === "table")).toBe(true);
   });
 });
