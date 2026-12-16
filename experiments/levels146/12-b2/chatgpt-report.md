@@ -65,3 +65,5 @@
 - Choice V4 の確認: R の公開ヘルプは `studlab` を研究ラベルのベクトルとして説明し、各研究の数に対応する使用例を示すが、重複・欠測ラベルの扱いを規定していない。そこで重複は有効な表示名として許し、欠測・空文字・空白だけの名前は明確な行名にならないためエラーとした。metainf/metacum/trimfill は元の fit のラベルを引き継ぎ、これらの後処理関数で別の `studlab` は受け取らない。
 
 - metaSubgroup の出力を print-reference に近づけ、各群の 95% CI・I²・tau を含めた。群間検定と共通効果モデルの群内検定を同じ表にまとめる。
+
+- API 翻訳の追補: MetaSubgroupResult の尺度・各群の信頼区間・I²・群内 Q の p 値について TSDoc と日本語 API JSON を更新。各英語要約の hash は SHA-256 先頭12桁。

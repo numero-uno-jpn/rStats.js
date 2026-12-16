@@ -4228,5 +4228,40 @@
     "hash": "eb7305ea9dfb",
     "en": "Study labels of the original studies followed by labels for the filled studies.",
     "ja": "元の研究のラベルに、補完した研究のラベルを続けたものです。"
+  },
+  "MetaSubgroupResult.sm#summary": {
+    "hash": "8212d2fba8ae",
+    "en": "Summary measure inherited from the overall meta-analysis, when present.",
+    "ja": "全体のメタ分析から引き継いだ尺度です。存在する場合に限ります。"
+  },
+  "MetaSubgroupResult.lower.common.w#summary": {
+    "hash": "bfbbde662deb",
+    "en": "Lower bounds of the common-effect intervals for the subgroups.",
+    "ja": "各サブグループの共通効果モデルによる信頼区間の下限です。"
+  },
+  "MetaSubgroupResult.upper.common.w#summary": {
+    "hash": "257ff38c1a1d",
+    "en": "Upper bounds of the common-effect intervals for the subgroups.",
+    "ja": "各サブグループの共通効果モデルによる信頼区間の上限です。"
+  },
+  "MetaSubgroupResult.lower.random.w#summary": {
+    "hash": "a4b008a290e5",
+    "en": "Lower bounds of the random-effects intervals for the subgroups.",
+    "ja": "各サブグループの変量効果モデルによる信頼区間の下限です。"
+  },
+  "MetaSubgroupResult.upper.random.w#summary": {
+    "hash": "9d1821958cdd",
+    "en": "Upper bounds of the random-effects intervals for the subgroups.",
+    "ja": "各サブグループの変量効果モデルによる信頼区間の上限です。"
+  },
+  "MetaSubgroupResult.I2.w#summary": {
+    "hash": "d076ff05fd65",
+    "en": "I-squared within each subgroup, as a proportion.",
+    "ja": "各サブグループ内の I² です。割合 (0〜1) で表します。"
+  },
+  "MetaSubgroupResult.pval.Q.w.common#summary": {
+    "hash": "472a8e08ade3",
+    "en": "The upper-tail chi-square p-value of Q.w.common.",
+    "ja": "Q.w.common のカイ二乗分布の上側確率です。"
   }
 }
