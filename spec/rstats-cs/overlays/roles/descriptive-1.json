@@ -1,6 +1,5 @@
 {
   "formatVersion": "0.1.0",
-  "domain": "descriptive",
   "functions": [
     {
       "function": "boxplotStats",
