@@ -1884,9 +1884,16 @@
         {
           "index": 2,
           "when": "correlation r has absolute value greater than 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "correlation r has absolute value greater than 1: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "r > 1 or r < -1",
+            "requires": [
+              "r"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2710,17 +2717,31 @@
         {
           "index": 0,
           "when": "the confidence level is 1 (not strictly between 0 and 1)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "the confidence level is 1 (not strictly between 0 and 1): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.confLevel >= 1",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "the confidence level is NaN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "the confidence level is NaN: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.confLevel)",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
