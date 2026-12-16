@@ -381,6 +381,57 @@ export function withSubjects<T extends object>(fit: T, id: ArrayLike<unknown> | 
   return attachUsage(fit, { ...u, parts: { ...u.parts, subject: subjectUsage(id, used) } });
 }
 
+/**
+ * Gives a meta-analysis of the meta package's kind (the studies' TE and seTE, as given, NaN for a study without
+ * weight) the counts of its studies: a study with a missing estimate or standard error, or a standard error that is
+ * not positive, is left out of the pooling (R's k against k.all). Returns the result.
+ */
+export function withStudies<T extends { TE?: readonly number[]; seTE?: readonly number[] }>(result: T): T {
+  const te = result.TE ?? [];
+  const se = result.seTE ?? [];
+  const u = new Usage("study", te.length);
+  for (let i = 0; i < te.length; i++) {
+    if (Number.isNaN(te[i]!)) u.drop(i, "missing", "TE");
+    else if (!Number.isFinite(te[i]!)) u.drop(i, "nonFinite", "TE");
+    const s = se[i];
+    if (s === undefined || Number.isNaN(s)) u.drop(i, "missing", "seTE");
+    else if (!Number.isFinite(s)) u.drop(i, "nonFinite", "seTE");
+    else if (!(s > 0)) u.drop(i, "invalidValue", "seTE");
+  }
+  return attachUsage(result, u);
+}
+
+/**
+ * The counts of the comparisons (rows) of a network meta-analysis: a comparison with a missing estimate or standard
+ * error, or a standard error of 0, is left out
+ */
+export function comparisonUsage(TE: ArrayLike<number>, seTE: ArrayLike<number>): Usage {
+  const u = new Usage("row", TE.length);
+  for (let i = 0; i < TE.length; i++) {
+    if (Number.isNaN(TE[i]!)) u.drop(i, "missing", "TE");
+    if (Number.isNaN(seTE[i]!)) u.drop(i, "missing", "seTE");
+    else if (seTE[i] === 0) u.drop(i, "invalidValue", "seTE");
+  }
+  return u;
+}
+
+/**
+ * The counts of the `n` studies (or rows) of a meta-analysis of which those in `kept` were used; the others are left
+ * out as missing (with the variable `reasonOf` names, when it does)
+ */
+export function studyUsage(
+  n: number,
+  kept: Iterable<number>,
+  unit: DataUsageUnit = "study",
+  variableOf?: (i: number) => string | undefined,
+  reason: DataDropReason = "missing",
+): Usage {
+  const used = new Set(kept);
+  const u = new Usage(unit, n);
+  for (let i = 0; i < n; i++) if (!used.has(i)) u.drop(i, reason, variableOf?.(i));
+  return u;
+}
+
 /** The counts of an input of `n` units of which none was left out */
 export function fullUsage(n: number, unit: DataUsageUnit = "row"): DataUsage {
   return { unit, nInput: n, nUsed: n, dropped: [] };
