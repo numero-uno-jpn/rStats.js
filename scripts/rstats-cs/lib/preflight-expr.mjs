@@ -5,8 +5,8 @@ export const PREFLIGHT_UNKNOWN = Symbol("PREFLIGHT_UNKNOWN");
  * Supported syntax is deliberately limited to literals, input paths, comparisons,
  * boolean operators, parentheses, and a fixed set of aggregate predicates.
  */
-const TOKEN = /\s*(?:([+-]?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(<=|>=|==|!=|<|>)|([A-Za-z_$][A-Za-z0-9_$]*(?:\.[A-Za-z_$][A-Za-z0-9_$]*)*)|(\()|(\))|(,))/gy;
-const FUNCTIONS = new Set(["length","isFinite","allFinite","allNonNegativeFinite","isInteger","allInteger","sameLength","countDistinct","allMissing","anyDuplicated","countNonZero"]);
+const TOKEN = /\s*(?:(\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(<=|>=|==|!=|<|>|[+*/-])|([A-Za-z_$][A-Za-z0-9_$]*(?:\.[A-Za-z_$][A-Za-z0-9_$]*)*)|(\()|(\))|(,))/gy;
+const FUNCTIONS = new Set(["length","isFinite","allFinite","allNonNegativeFinite","isInteger","allInteger","sameLength","countDistinct","allMissing","anyMissing","anyDuplicated","countNonZero"]);
 export function parsePreflightExpression(source) {
   if (typeof source !== "string" || !source.trim()) throw new SyntaxError("Expression must be a non-empty string");
   const sourceText = source.trim();
@@ -52,10 +52,30 @@ export function parsePreflightExpression(source) {
     if (token.value.split(".").some((part) => ["__proto__","prototype","constructor"].includes(part))) throw new SyntaxError("Unsafe input path");
     return { kind: "path", path: token.value };
   }
-  function unary() { return accept("identifier","not") ? { kind: "not", value: unary() } : primary(); }
-  function comparison() {
+  function unary() {
+    if (accept("identifier","not")) return { kind: "not", value: unary() };
+    if (accept("operator","-")) return { kind: "negate", value: unary() };
+    return primary();
+  }
+  function multiplicative() {
     let node = unary();
-    if (peek()?.type === "operator") node = { kind: "compare", operator: take().value, left: node, right: unary() };
+    while (peek()?.type === "operator" && (peek().value === "*" || peek().value === "/")) {
+      node = { kind: "arithmetic", operator: take().value, left: node, right: unary() };
+    }
+    return node;
+  }
+  function additive() {
+    let node = multiplicative();
+    while (peek()?.type === "operator" && (peek().value === "+" || peek().value === "-")) {
+      node = { kind: "arithmetic", operator: take().value, left: node, right: multiplicative() };
+    }
+    return node;
+  }
+  function comparison() {
+    let node = additive();
+    if (peek()?.type === "operator" && ["<","<=",">",">=","==","!="].includes(peek().value)) {
+      node = { kind: "compare", operator: take().value, left: node, right: additive() };
+    }
     return node;
   }
   function conjunction() { let node = comparison(); while (accept("identifier","and")) node = { kind: "and", left: node, right: comparison() }; return node; }
@@ -79,6 +99,17 @@ function evaluateNode(node, context) {
   if (node.kind === "literal") return node.value;
   if (node.kind === "path") { const value = readPath(context, node.path); return value === PREFLIGHT_UNKNOWN ? undefined : value; }
   if (node.kind === "not") return triNot(evaluateNode(node.value, context));
+  if (node.kind === "negate") {
+    const value = evaluateNode(node.value, context);
+    return typeof value === "number" && Number.isFinite(value) ? -value : undefined;
+  }
+  if (node.kind === "arithmetic") {
+    const left = evaluateNode(node.left, context), right = evaluateNode(node.right, context);
+    if (typeof left !== "number" || typeof right !== "number" || !Number.isFinite(left) || !Number.isFinite(right)) return undefined;
+    if (node.operator === "/" && right === 0) return undefined;
+    const result = node.operator === "+" ? left + right : node.operator === "-" ? left - right : node.operator === "*" ? left * right : left / right;
+    return Number.isFinite(result) ? result : undefined;
+  }
   if (node.kind === "and") return triAnd(evaluateNode(node.left, context), evaluateNode(node.right, context));
   if (node.kind === "or") return triOr(evaluateNode(node.left, context), evaluateNode(node.right, context));
   if (node.kind === "compare") {
@@ -112,6 +143,7 @@ function evaluateNode(node, context) {
       case "countDistinct": return list ? new Set(list).size : undefined;
       case "countNonZero": return list && list.every((item) => item === null || item === undefined || (typeof item === "number")) ? list.filter((item) => typeof item === "number" && !Number.isNaN(item) && item !== 0).length : undefined;
       case "allMissing": return list ? list.every((item) => item === null || item === undefined || (typeof item === "number" && Number.isNaN(item))) : undefined;
+      case "anyMissing": return list ? list.some((item) => item === null || item === undefined || (typeof item === "number" && Number.isNaN(item))) : undefined;
       case "anyDuplicated": {
         if (!list) return undefined;
         const seen = new Set();
