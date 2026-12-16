@@ -99,16 +99,9 @@
         {
           "index": 7,
           "when": "a density-only option (bw, adjust or kernel) is given with the binormal method",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "options.method == \"binormal\" and (options.bw != null or options.adjust != null or options.kernel != null)",
-            "requires": [
-              "options.method"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for smoothRoc#7 evaluates false under `options.method == \"binormal\" and (options.bw != null or options.adjust != null or options.kernel != null)`, so the expression misses the observed condition \"a density-only option (bw, adjust or kernel) is given with the binormal method\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         }
       ]
@@ -349,16 +342,9 @@
         {
           "index": 2,
           "when": "p is not a number",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "not isFinite(p)",
-            "requires": [
-              "p"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for ssizeEpi#2 evaluates false under `not isFinite(p)`, so the expression misses the observed condition \"p is not a number\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         },
         {
@@ -1146,17 +1132,9 @@
         {
           "index": 2,
           "when": "confLevel is not finite or is outside the closed interval [0, 1]",
-          "preflight": {
-            "overloads": [
-              "samples",
-              "formula"
-            ],
-            "expression": "not isFinite(options.confLevel) or options.confLevel < 0 or options.confLevel > 1",
-            "requires": [
-              "options.confLevel"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for tTest#2 evaluates false under `not isFinite(options.confLevel) or options.confLevel < 0 or options.confLevel > 1`, so the expression misses the observed condition \"confLevel is not finite or is outside the closed interval [0, 1]\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         },
         {
@@ -1759,16 +1737,9 @@
         {
           "index": 1,
           "when": "the correlation of the pairs r12 is 1 or outside (-1, 1)",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "stats.r12 <= -1 or stats.r12 >= 1",
-            "requires": [
-              "stats"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For tsumTOST, the verifier could not establish that this guard stays false on valid input: the trigger-side result was true, but at least one baseline result was unknown. The expression `stats.r12 <= -1 or stats.r12 >= 1` has no demonstrated safe separation for \"the correlation of the pairs r12 is 1 or outside (-1, 1)\", so it is withdrawn to avoid an uncertain preflight warning."
           }
         }
       ]
@@ -1811,16 +1782,9 @@
         {
           "index": 3,
           "when": "fewer than two groups are supplied",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "countDistinct(g) < 2",
-            "requires": [
-              "x"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The recorded error trigger for TukeyHSD#3 evaluates false under `countDistinct(g) < 2`, so the expression misses the observed condition \"fewer than two groups are supplied\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         },
         {
@@ -3076,17 +3040,9 @@
         {
           "index": 1,
           "when": "paired samples have different lengths",
-          "preflight": {
-            "overloads": [
-              "sample"
-            ],
-            "expression": "not sameLength(x, y)",
-            "requires": [
-              "x",
-              "y"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The recorded error trigger for wilcoxTest#1 evaluates false under `not sameLength(x, y)`, so the expression misses the observed condition \"paired samples have different lengths\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         },
         {
@@ -3108,33 +3064,17 @@
         {
           "index": 4,
           "when": "confLevel is outside [0, 1] or non-finite",
-          "preflight": {
-            "overloads": [
-              "sample",
-              "formula-data-frame"
-            ],
-            "expression": "not isFinite(options.confLevel) or options.confLevel < 0 or options.confLevel > 1",
-            "requires": [
-              "options.confLevel"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for wilcoxTest#4 evaluates false under `not isFinite(options.confLevel) or options.confLevel < 0 or options.confLevel > 1`, so the expression misses the observed condition \"confLevel is outside [0, 1] or non-finite\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         },
         {
           "index": 5,
           "when": "tolRoot is not positive and finite",
-          "preflight": {
-            "overloads": [
-              "sample",
-              "formula-data-frame"
-            ],
-            "expression": "not (isFinite(options.tolRoot) and options.tolRoot > 0)",
-            "requires": [
-              "options.tolRoot"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for wilcoxTest#5 evaluates false under `not (isFinite(options.tolRoot) and options.tolRoot > 0)`, so the expression misses the observed condition \"tolRoot is not positive and finite\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         },
         {
@@ -3291,16 +3231,9 @@
         {
           "index": 0,
           "when": "not exactly one of n, r, power and alpha is left out or null",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "(options.n == null and options.r != null and options.power != null and options.alpha != null) or (options.r == null and options.n != null and options.power != null and options.alpha != null) or (options.power == null and options.n != null and options.r != null and options.alpha != null) or (options.alpha == null and options.n != null and options.r != null and options.power != null)",
-            "requires": [
-              "options"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The recorded error trigger for wpCorrelation#0 evaluates false under `(options.n == null and options.r != null and options.power != null and options.alpha != null) or (options.r == null and options.n != null and options.power != null and options.alpha != null) or (options.power == null and options.n != null and options.r != null and options.alpha != null) or (options.alpha == null and options.n != null and options.r != null and options.power != null)`, so the expression misses the observed condition \"not exactly one of n, r, power and alpha is left out or null\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         },
         {
