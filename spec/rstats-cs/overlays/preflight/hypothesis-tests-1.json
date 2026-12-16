@@ -1855,9 +1855,17 @@
         {
           "index": 0,
           "when": "x and y have different lengths",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "corTest condition 0 (x and y have different lengths): the needed value is not available through a stable, named input path in this overload."
+          "preflight": {
+            "overloads": [
+              "two-samples"
+            ],
+            "expression": "not sameLength(x, y)",
+            "requires": [
+              "x",
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1887,9 +1895,17 @@
         {
           "index": 4,
           "when": "confLevel is outside [0, 1] or is non-finite",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "corTest condition 4 (confLevel is outside [0, 1] or is non-finite): the needed value is not available through a stable, named input path in this overload."
+          "preflight": {
+            "overloads": [
+              "two-samples",
+              "formula-data-frame"
+            ],
+            "expression": "not isFinite(options.confLevel) or options.confLevel < 0 or options.confLevel > 1",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
