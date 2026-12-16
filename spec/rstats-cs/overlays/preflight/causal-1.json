@@ -96,7 +96,7 @@
           "when": "An option name is not one of the known johnsonNeyman options",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "Unknown option names are already rejected by the form and option validator."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         },
         {
@@ -275,7 +275,7 @@
           "when": "bootCiType is neither perc nor bca",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "bootCiType is a finite option choice handled by the form validator."
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
           }
         },
         {
@@ -372,7 +372,7 @@
           "when": "method is neither \"monteCarlo\" nor \"mediate\"",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "method is a finite option choice handled by the form validator."
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
           }
         },
         {
@@ -483,7 +483,7 @@
           "when": "options contains a key that is not known to tableOneSmd",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "Unknown option names are already rejected by the form and option validator."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -562,7 +562,7 @@
           "when": "options contains a name that is not a known option",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "Unknown option names are already rejected by the form and option validator."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
