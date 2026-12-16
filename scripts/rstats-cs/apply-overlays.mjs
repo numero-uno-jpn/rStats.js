@@ -56,10 +56,14 @@ for (const path of await walk(resolve(overlayRoot, "roles"))) {
     for (const [key, role] of Object.entries(item.keys ?? {})) {
       const target = findDescriptor(overload, key);
       if (!target) { summary.missing.push({ path: relative(root,path), reason: "map owner not found", overload: item.overload, key }); continue; }
-      const mapKey = (target.keys ?? []).find((entry) => entry.keysFrom === "data");
-      if (!mapKey) { summary.missing.push({ path: relative(root,path), reason: "data map key not found", overload: item.overload, key }); continue; }
-      mapKey.role = role;
-      summary.keyRoles++;
+      const assignments = Array.isArray(role) ? role : [{ role }];
+      for (const assignment of assignments) {
+        const mapKey = (target.keys ?? []).find((entry) => entry.keysFrom === "data" &&
+          (assignment.appliesTo === undefined || entry.appliesTo === assignment.appliesTo));
+        if (!mapKey) { summary.missing.push({ path: relative(root,path), reason: "data map key not found", overload: item.overload, key, appliesTo: assignment.appliesTo }); continue; }
+        mapKey.role = assignment.role;
+        summary.keyRoles++;
+      }
     }
   }
   await writeJson(targetPath, spec);

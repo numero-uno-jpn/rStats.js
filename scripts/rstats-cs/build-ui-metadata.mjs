@@ -43,6 +43,7 @@ const contracts = await Promise.all(catalog.catalog.map(async (entry) => {
     symbol: implementation?.symbol ?? null,
     status: entry.status ?? "draft",
     overloads: spec.contract?.overloads ?? [],
+    errors: spec.errors ?? {},
     controls: spec.interface?.controls ?? [],
   };
 }));

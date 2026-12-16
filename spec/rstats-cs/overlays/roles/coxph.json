@@ -47,7 +47,16 @@
         }
       ],
       "keys": {
-        "options.levels": "event"
+        "options.levels": [
+          {
+            "appliesTo": "the event column of Surv()",
+            "role": "event"
+          },
+          {
+            "appliesTo": "a factor or strata() column",
+            "role": "strata"
+          }
+        ]
       }
     }
   ]

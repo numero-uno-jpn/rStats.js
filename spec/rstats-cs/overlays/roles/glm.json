@@ -36,7 +36,16 @@
         }
       ],
       "keys": {
-        "options.levels": "predictor"
+        "options.levels": [
+          {
+            "appliesTo": "a binomial response given as labels",
+            "role": "response"
+          },
+          {
+            "appliesTo": "a factor on the right-hand side",
+            "role": "predictor"
+          }
+        ]
       }
     }
   ]
