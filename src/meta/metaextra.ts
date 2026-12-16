@@ -385,8 +385,8 @@ function refitOf(m: MetaResult): ((rows: readonly number[], over: MetaCommonOpti
  * their method on the rows (as meta, experiments/check134-meta2-log.md, a); the others are pooled from the study values
  * with weight among the rows.
  */
-function sequenceOf(m: MetaResult, subsets: number[][], pooled: "common" | "random", options: MetaCommonOptions & { pooled?: unknown }): MetaInfluenceResult {
-  const out: MetaInfluenceResult = { TE: [], seTE: [], lower: [], upper: [], pval: [], tau2: [], I2: [], warnings: (m.warnings ?? []).slice() };
+function sequenceOf(m: MetaResult, subsets: number[][], pooled: "common" | "random", options: MetaCommonOptions & { pooled?: unknown }): Omit<MetaInfluenceResult, "studlab" | "action"> {
+  const out: Omit<MetaInfluenceResult, "studlab" | "action"> = { TE: [], seTE: [], lower: [], upper: [], pval: [], tau2: [], I2: [], warnings: (m.warnings ?? []).slice() };
   const { pooled: _pooled, ...given } = options; void _pooled;
   // 1.44.3 (K4): the fit's levelMa too, as meta (the steps were at 0.95 whatever m used)
   const opt: MetaCommonOptions = { methodTau: m.methodTau, methodRandomCi: m.methodRandomCi, levelMa: m.levelMa, ...given };
