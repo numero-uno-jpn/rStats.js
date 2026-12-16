@@ -18,6 +18,7 @@ describe("format 1.46.0 b2, stage 3", () => {
     const ratio={...m,sm:"OR"};
     expect(format(ratio)).toContain("0.6");
     expect(format(ratio,{backtransf:false})).toContain("-0.6931");
+    expect(()=>format(ratio,{backtransf:"false" as never})).toThrow(/backtransf/);
     expect(toBlocks(ratio,{backtransf:false}).some(b=>b.type==="table")).toBe(true);
   });
 

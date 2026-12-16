@@ -73,3 +73,5 @@
 - 試験追加: cuminc の単一群ケースで Gray 検定を出さず、推定値・分散の2表のみになることを確認。stage4 では7つの非英語ロケールの見出しと「左」側ラベルを照合。
 
 - API TSDoc 修正: subgroup の各下限・上限を個別のコメントに分け、抽出対象と日本語訳の hash を一致させた。
+
+- `backtransf` の実行時型検査を追加。TypeScript 型を迂回した非 boolean 値は明示的な TypeError とする。

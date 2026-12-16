@@ -49,6 +49,7 @@ export interface FormatOptions {
 function checkValues(options: FormatOptions, fn: string): void {
   const d = options.digits;
   if (d !== undefined && !(Number.isInteger(d) && d >= 1 && d <= 22)) throw new RangeError(`${fn}: 'digits' must be a whole number from 1 to 22: ${String(d)}`);
+  if (options.backtransf !== undefined && typeof options.backtransf !== "boolean") throw new TypeError(fn + ": 'backtransf' must be a boolean");
   const l: unknown = options.locale;
   if (l !== undefined && (l === null || typeof l !== "object")) throw new TypeError(`${fn}: 'locale' must be a locale object such as localeJa(), not ${typeof l === "string" ? `"${l}"` : String(l)}`);
 }
