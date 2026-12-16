@@ -214,17 +214,31 @@
         {
           "index": 2,
           "when": "x contains a NaN entry",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "eigen condition 2 (x contains a NaN entry): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 3,
           "when": "x contains an infinite entry",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "eigen condition 3 (x contains an infinite entry): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyInfinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -244,9 +258,17 @@
         {
           "index": 1,
           "when": "order is used by the method but is not a positive integer up to 2147483647",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "expm condition 1 (order is used by the method but is not a positive integer up to 2147483647): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "(options.method == \"Pade\" or options.method == \"Taylor\" or options.method == \"PadeO\" or options.method == \"TaylorO\") and not (isInteger(options.order) and options.order >= 1 and options.order <= 2147483647)",
+            "requires": [
+              "options.method",
+              "options.order"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -355,9 +377,16 @@
         {
           "index": 1,
           "when": "an element of the matrix is NaN or infinite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "lu condition 1 (an element of the matrix is NaN or infinite): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -465,9 +494,16 @@
         {
           "index": 0,
           "when": "rank is not finite (for example Infinity)",
-          "preflightUnsupported": {
-            "code": "requires-computation",
-            "description": "prcomp condition 0 (rank is not finite (for example Infinity)): a numerical result or data-derived quantity must first be computed."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.rank)",
+            "requires": [
+              "options.rank"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -497,9 +533,16 @@
         {
           "index": 4,
           "when": "x contains a NaN or infinite value",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "prcomp condition 4 (x contains a NaN or infinite value): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -628,9 +671,16 @@
         {
           "index": 0,
           "when": "the default method (lapack not true) is given a matrix containing NaN or infinite values",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "qr condition 0 (the default method (lapack not true) is given a matrix containing NaN or infinite values): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.lapack != true and not allFinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -725,17 +775,31 @@
         {
           "index": 2,
           "when": "an entry is NaN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "schur condition 2 (an entry is NaN): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 3,
           "when": "an entry is infinite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "schur condition 3 (an entry is infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyInfinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -802,9 +866,18 @@
         {
           "index": 5,
           "when": "by has the wrong sign for the direction from from to to",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "seq condition 5 (by has the wrong sign for the direction from from to to): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "(from < to and options.by < 0) or (from > to and options.by > 0)",
+            "requires": [
+              "from",
+              "to",
+              "options.by"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -885,17 +958,31 @@
         {
           "index": 0,
           "when": "a matrix element is NaN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "svd condition 0 (a matrix element is NaN): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "a matrix element is infinite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "svd condition 1 (a matrix element is infinite): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyInfinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {

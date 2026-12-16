@@ -400,9 +400,16 @@
         {
           "index": 2,
           "when": "a predictor value is missing (NaN)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "ppr condition 2 (a predictor value is missing (NaN)): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -424,17 +431,33 @@
         {
           "index": 5,
           "when": "a weight is negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "ppr condition 5 (a weight is negative): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 6,
           "when": "all weights are zero",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "ppr condition 6 (all weights are zero): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "length(options.weights) > 0 and countNonZero(options.weights) == 0 and allFinite(options.weights)",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -670,17 +693,31 @@
         {
           "index": 4,
           "when": "a weight is negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "smoothSpline condition 4 (a weight is negative): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "allFinite(options.w) and not allNonNegativeFinite(options.w)",
+            "requires": [
+              "options.w"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 5,
           "when": "all weights are zero",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "smoothSpline condition 5 (all weights are zero): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(options.w) > 0 and countNonZero(options.w) == 0 and allFinite(options.w)",
+            "requires": [
+              "options.w"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {

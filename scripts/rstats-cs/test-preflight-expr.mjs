@@ -40,6 +40,10 @@ assert.equal(evaluatePreflightExpression("anyMissing(x)", { x: [1, 2, 3] }), fal
 assert.equal(evaluatePreflightExpression("anyMissing(x)", { x: "not-a-list" }), undefined);
 assert.equal(evaluatePreflightExpression("anyMissing(x)", { x: NaN }), true);
 assert.equal(evaluatePreflightExpression("anyMissing(x)", { x: null }), true);
+assert.equal(evaluatePreflightExpression("anyMissing(x)", { x: [[1, NaN], [2, 3]] }), true);
+assert.equal(evaluatePreflightExpression("anyMissing(x)", { x: [[1, 2], [3, 4]] }), false);
+assert.equal(evaluatePreflightExpression("anyInfinite(x)", { x: [[1, Infinity], [2, 3]] }), true);
+assert.equal(evaluatePreflightExpression("anyInfinite(x)", { x: [[1, 2], [3, 4]] }), false);
 assert.equal(evaluatePreflightExpression("anyInfinite(x)", { x: Infinity }), true);
 assert.equal(evaluatePreflightExpression("anyInfinite(x)", { x: -Infinity }), true);
 assert.equal(evaluatePreflightExpression("anyInfinite(x)", { x: NaN }), false);

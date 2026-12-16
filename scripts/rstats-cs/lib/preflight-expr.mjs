@@ -93,6 +93,24 @@ function readPath(context, path) {
   return value;
 }
 function triNot(value) { return value === undefined ? undefined : !value; }
+function anyMissingValue(value) {
+  if (value === null || value === undefined || (typeof value === "number" && Number.isNaN(value))) return true;
+  if (Array.isArray(value) || ArrayBuffer.isView(value)) {
+    let unknown = false;
+    for (const item of value) { const result = anyMissingValue(item); if (result === true) return true; if (result === undefined) unknown = true; }
+    return unknown ? undefined : false;
+  }
+  return typeof value === "number" ? false : undefined;
+}
+function anyInfiniteValue(value) {
+  if (typeof value === "number") return value === Infinity || value === -Infinity;
+  if (Array.isArray(value) || ArrayBuffer.isView(value)) {
+    let unknown = false;
+    for (const item of value) { const result = anyInfiniteValue(item); if (result === true) return true; if (result === undefined) unknown = true; }
+    return unknown ? undefined : false;
+  }
+  return undefined;
+}
 function triAnd(a, b) { if (a === false || b === false) return false; if (a === undefined || b === undefined) return undefined; return Boolean(a && b); }
 function triOr(a, b) { if (a === true || b === true) return true; if (a === undefined || b === undefined) return undefined; return Boolean(a || b); }
 function evaluateNode(node, context) {
@@ -143,8 +161,8 @@ function evaluateNode(node, context) {
       case "countDistinct": return list ? new Set(list).size : undefined;
       case "countNonZero": return typeof value === "number" ? (!Number.isNaN(value) && value !== 0 ? 1 : 0) : list && list.every((item) => item === null || item === undefined || (typeof item === "number")) ? list.filter((item) => typeof item === "number" && !Number.isNaN(item) && item !== 0).length : undefined;
       case "allMissing": return list ? list.every((item) => item === null || item === undefined || (typeof item === "number" && Number.isNaN(item))) : undefined;
-      case "anyMissing": return list ? list.some((item) => item === null || item === undefined || (typeof item === "number" && Number.isNaN(item))) : value === null || (typeof value === "number" && Number.isNaN(value)) ? true : typeof value === "number" ? false : undefined;
-      case "anyInfinite": return typeof value === "number" ? value === Infinity || value === -Infinity : list ? list.some((item) => typeof item === "number" && (item === Infinity || item === -Infinity)) ? true : list.every((item) => typeof item === "number") ? false : undefined : undefined;
+      case "anyMissing": return anyMissingValue(value);
+      case "anyInfinite": return anyInfiniteValue(value);
       case "anyDuplicated": {
         if (!list) return undefined;
         const seen = new Set();

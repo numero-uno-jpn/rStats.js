@@ -98,9 +98,16 @@
         {
           "index": 2,
           "when": "x contains NaN, NA or infinite values",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "cancor condition 2 (x contains NaN, NA or infinite values): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -151,9 +158,16 @@
         {
           "index": 2,
           "when": "x contains a non-finite value",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "ckmeans condition 2 (x contains a non-finite value): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -341,9 +355,16 @@
         {
           "index": 0,
           "when": "a value of x is NaN or infinite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "covWt condition 0 (a value of x is NaN or infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -364,9 +385,16 @@
         {
           "index": 2,
           "when": "all weights are zero so their sum is not positive",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "covWt condition 2 (all weights are zero so their sum is not positive): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(options.wt) > 0 and countNonZero(options.wt) == 0 and allFinite(options.wt)",
+            "requires": [
+              "options.wt"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -636,9 +664,16 @@
         {
           "index": 0,
           "when": "x contains a NaN or infinite value",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "kmeans condition 0 (x contains a NaN or infinite value): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1243,9 +1278,16 @@
         {
           "index": 5,
           "when": "the initial configuration contains a non-finite value",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "sammon condition 5 (the initial configuration contains a non-finite value): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(options.y)",
+            "requires": [
+              "options.y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1318,17 +1360,31 @@
         {
           "index": 0,
           "when": "a loading is NaN or infinite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "varimax condition 0 (a loading is NaN or infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "eps is zero, negative or NaN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "varimax condition 1 (eps is zero, negative or NaN): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.eps <= 0 or anyMissing(options.eps)",
+            "requires": [
+              "options.eps"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
