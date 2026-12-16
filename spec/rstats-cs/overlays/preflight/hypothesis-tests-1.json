@@ -836,14 +836,9 @@
         {
           "index": 2,
           "when": "x or either count in the pair is negative or non-integer",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "x < 0",
-            "requires": [],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition combines a scalar-or-pair union with element-wise nonnegativity and integer checks. The current scalar comparison `x < 0` cannot inspect both counts in the pair or detect fractional values, so it is not a faithful guard."
           }
         },
         {
@@ -857,14 +852,9 @@
         {
           "index": 4,
           "when": "n is not a positive integer at least as large as the success count, or the pair total is zero or overflows",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "n < 1 or not isInteger(n)",
-            "requires": [],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition combines the scalar n bound, the success-count comparison, pair-total handling, and overflow protection. The expression only checked positivity/integer-ness of n and missed the x-versus-n and pair-overflow branches; no single fixed-path expression captures the union."
           }
         },
         {
@@ -2351,14 +2341,9 @@
         {
           "index": 2,
           "when": "fit is null or not an object returned by coxph",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "fit == null",
-            "requires": [],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "A null check only covers one branch. The condition also rejects arbitrary objects that are not coxph results; the fit's provenance/shape cannot be established from a safe scalar input path, so the full guard must remain at fit validation."
           }
         },
         {
