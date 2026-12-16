@@ -1,0 +1,2387 @@
+{
+  "formatVersion": "0.1.0",
+  "functions": [
+    {
+      "function": "betaregConfint",
+      "file": "functions/models/betareg-confint.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the confidence level is not strictly between 0 and 1 (here equal to 1)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the confidence level is not strictly between 0 and 1 (here equal to 0)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "betaregPredict",
+      "file": "functions/models/betareg-predict.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "type is not one of the listed prediction types",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "elementwise evaluation is requested and at has neither one value nor one value per row",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "newdata contains a factor level not present in the fitted data",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        },
+        {
+          "index": 3,
+          "when": "the number of rows of newdata cannot be determined",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "betaregResiduals",
+      "file": "functions/models/betareg-residuals.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the type option is not one of the listed residual types",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        }
+      ]
+    },
+    {
+      "function": "betareg",
+      "file": "functions/models/betareg.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a response value lies outside the closed interval [0, 1]",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a response value equals 0 or 1",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "type is not one of \"ML\", \"BC\", \"BR\"",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "maxit is not a finite number",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "the formula has no response",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "a case weight is negative",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 6,
+          "when": "the response is constant, so the precision has no finite estimate",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 7,
+          "when": "the formula contains an offset() term",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "btm",
+      "file": "functions/models/btm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the link name is not one of the allowed links",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the reference player is not among the players of the contests",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a player in the contests is missing from the given levels",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "the formula names a contest-level variable but no contestCovariates are given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "the formula has a player covariate but no predictors are given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "the formula has random player effects but no player covariates",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 6,
+          "when": "the predictors do not have one row per player of levels",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "clmAnova",
+      "file": "functions/models/clm-anova.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "more than one options object is given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "an options object with type is given together with several fits",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the options object contains a name other than type",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "clmConfint",
+      "file": "functions/models/clm-confint.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "method is neither \"profile\" nor \"wald\"",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+          }
+        },
+        {
+          "index": 1,
+          "when": "level is not strictly between 0 and 1",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "level is NaN",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 3,
+          "when": "parm names or positions a coefficient that is not among those of the chosen method",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        }
+      ]
+    },
+    {
+      "function": "clmNominalTest",
+      "file": "functions/models/clm-nominal-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known clmNominalTest options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "clmPredict",
+      "file": "functions/models/clm-predict.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "type is not one of the four listed prediction types",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "level is 1",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "level is 0",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "the response in newdata has a level that is not a category of the fit",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "the number of rows in newdata cannot be determined because it has no columns",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+          }
+        }
+      ]
+    },
+    {
+      "function": "clmScaleTest",
+      "file": "functions/models/clm-scale-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known keys of clmScaleTest",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "clm",
+      "file": "functions/models/clm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the link is not one of the supported links",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the threshold structure is not one of the supported structures",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "maxIter is negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "data is null",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        },
+        {
+          "index": 4,
+          "when": "the response in the formula is numeric rather than a factor",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "a case weight is negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 6,
+          "when": "the length of start differs from the number of parameters (here 2 thresholds plus 1 coefficient)",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        },
+        {
+          "index": 7,
+          "when": "a variable has a missing value and naAction is \"fail\"",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "countsToBinomial",
+      "file": "functions/models/counts-to-binomial.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the table has a row count different from the number of levels",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a row of the table has a length different from the number of levels",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "cvGlmnet",
+      "file": "functions/models/cv-glmnet.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "y is non-numeric and family is not binomial or multinomial",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "family is binomial and the factor y has three classes",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "foldid is omitted for a numeric response",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "foldid length differs from the length of a multinomial response",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "foldid defines fewer than three folds",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dummyCoef",
+      "file": "functions/models/dummy-coef.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option key is not one of the known dummyCoef options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "geeAnova",
+      "file": "functions/models/gee-anova.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the reduced model is not fitted to the same observations and clusters as the full model",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the reduced model's term labels are not a proper nested prefix of the full model's term labels",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the test option is given as a value other than \"Wald\"",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "geePredict",
+      "file": "functions/models/gee-predict.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "newdata contains a factor level not seen in the fitted data",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        },
+        {
+          "index": 1,
+          "when": "newoffset length differs from the number of retained rows",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "geeSummary",
+      "file": "functions/models/gee-summary.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key that geeSummary does not accept",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "geeVcov",
+      "file": "functions/models/gee-vcov.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not a known geeVcov option",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "geeglm",
+      "file": "functions/models/geeglm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.id is not given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the family is negative.binomial",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "epsilon is not a positive finite number",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "corstr is userdefined and zcor is not given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "a weight is negative",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 5,
+          "when": "scale.fix is true and scale.value is not positive",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 6,
+          "when": "corstr is not one of the supported working correlations",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 7,
+          "when": "std.err is given as a value other than \"san.se\"",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "getInitial",
+      "file": "functions/models/get-initial.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the formula does not contain a self-starting model (an SS... call)",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the response y is constant over more than one row",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "glmNbAnova",
+      "file": "functions/models/glm-nb-anova.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fewer than two fits are given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "one of the arguments is not a fit of glmNb",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the fits do not have the same number of observations",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "glmNb",
+      "file": "functions/models/glm-nb.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "maxit is zero or negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "initTheta is zero, negative or infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "all responses are zero",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a response is negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "a variable of the model has a missing value and naAction is \"fail\"",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        }
+      ]
+    },
+    {
+      "function": "glm",
+      "file": "functions/models/glm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "An options object contains an unrecognized top-level or nested family/link key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 1,
+          "when": "naAction is not omit, exclude, or fail",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 2,
+          "when": "The selected family and link combination is unsupported",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 3,
+          "when": "A formula is syntactically invalid or contains unsupported terms",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 4,
+          "when": "A row contains missing values and naAction is fail",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 5,
+          "when": "Prior weights contain negative values",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 6,
+          "when": "epsilon is non-positive or non-finite",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 7,
+          "when": "maxit is non-positive or non-finite",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 8,
+          "when": "Prior weights contain a non-finite value",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 9,
+          "when": "An offset contains a non-finite value",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 10,
+          "when": "The number of weights or offsets differs from the number of response rows",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "glmnetCoef",
+      "file": "functions/models/glmnet-coef.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "s contains a zero or negative value",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "s contains NaN",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "s contains positive infinity",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "glmnetPredict",
+      "file": "functions/models/glmnet-predict.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a row of newx has a different number of columns than the fitted model",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a penalty value s is zero",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "type is \"class\" for a gaussian fit",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "the offset length differs from the number of rows of newx",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "a multinomial fit is given a nonzero offset",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        }
+      ]
+    },
+    {
+      "function": "glmnet",
+      "file": "functions/models/glmnet.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "alpha lies outside the closed interval from 0 to 1",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the predictor matrix has fewer than two rows or columns, or its rows have unequal length",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a predictor or numeric response value is not finite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a binomial response value lies outside [0, 1]",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "a labelled response is given with the gaussian family",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "a lower coefficient limit is positive",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        },
+        {
+          "index": 6,
+          "when": "a poisson response is all zero, so the intercept has no finite estimate",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "line",
+      "file": "functions/models/line.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fewer than two usable pairs remain",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "x and y have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not sameLength(x, y)",
+            "requires": [
+              "x",
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "iter is not a positive integer",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "loglin",
+      "file": "functions/models/loglin.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a count in the table is negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the starting table has a different length from the table counts",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "eps is zero or negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "iter is not a positive integer",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "loglmAnova",
+      "file": "functions/models/loglm-anova.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "no fits are given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "loglmResiduals",
+      "file": "functions/models/loglm-residuals.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.type is not one of \"deviance\", \"pearson\", \"response\"",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "loglm",
+      "file": "functions/models/loglm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a starting table is given whose length differs from the number of table cells",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a data frame is given and the formula has no left-hand side holding the frequencies",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the frequency variable named on the left of the formula is not in the data frame",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a variable named in the formula is not in the data frame",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+          }
+        },
+        {
+          "index": 4,
+          "when": "a frequency in the data frame is negative",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+          }
+        },
+        {
+          "index": 5,
+          "when": "a factor value is not among the levels given in options.levels",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+          }
+        },
+        {
+          "index": 6,
+          "when": "an option name is not recognised by loglm",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "mleConfint",
+      "file": "functions/models/mle-confint.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the first argument is not a fit returned by mle",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        }
+      ]
+    },
+    {
+      "function": "mleProfile",
+      "file": "functions/models/mle-profile.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fit is not the result of mle",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        },
+        {
+          "index": 1,
+          "when": "which contains an index outside the free parameters",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 2,
+          "when": "zmax is NaN",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 3,
+          "when": "alpha equals 1, so zmax = qnorm(0) is -Infinity",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "mle",
+      "file": "functions/models/mle.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a name in `fixed` is not a parameter named in `start`",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a name in `lower` or `upper` is not a parameter named in `start`",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the likelihood is flat in some direction at the optimum, so the Hessian is singular",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 3,
+          "when": "`nobs` is not a whole number",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "modelTables",
+      "file": "functions/models/model-tables.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the fit is a weighted fit",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a name in cterms is not a term of the model",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        },
+        {
+          "index": 2,
+          "when": "type is neither 'effects' nor 'means'",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "multinomAnova",
+      "file": "functions/models/multinom-anova.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fewer than two fits are given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a fit was made from a different number of observations or has a different number of response levels",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        }
+      ]
+    },
+    {
+      "function": "multinomConfint",
+      "file": "functions/models/multinom-confint.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.level is not strictly between 0 and 1",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options.level is NaN",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 2,
+          "when": "options contains a key that is not a known option of multinomConfint",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "multinomPredict",
+      "file": "functions/models/multinom-predict.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "type is neither \"class\" nor \"probs\"",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "newdata is not a data frame whose number of rows can be determined",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+          }
+        },
+        {
+          "index": 2,
+          "when": "newdata lacks a predictor variable of the fitted model",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        }
+      ]
+    },
+    {
+      "function": "multinom",
+      "file": "functions/models/multinom.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "decay is negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "maxit is not a positive integer",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the formula has no response",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a weight is negative",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 4,
+          "when": "naAction is \"fail\" and a model variable has a missing value",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        },
+        {
+          "index": 5,
+          "when": "the response has fewer than two classes",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 6,
+          "when": "the formula contains an offset() term",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "negativeBinomial",
+      "file": "functions/models/negative-binomial.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "theta is not positive",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "theta is NaN",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "nlsAnova",
+      "file": "functions/models/nls-anova.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fewer than two fitted models are passed",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        },
+        {
+          "index": 1,
+          "when": "fits have different responses, rows or weights",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a parameter of the first fit is missing from the second fit",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        },
+        {
+          "index": 3,
+          "when": "the second fit has no more parameters than the first",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        }
+      ]
+    },
+    {
+      "function": "nlsConfint",
+      "file": "functions/models/nls-confint.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "level is not strictly between 0 and 1",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "level is NaN",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 2,
+          "when": "method is neither 'profile' nor 'wald'",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a name in parm is not a parameter of the fitted model",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        }
+      ]
+    },
+    {
+      "function": "nlsPredict",
+      "file": "functions/models/nls-predict.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the columns of newdata do not all have the same length",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a variable used in the fitted expression is missing from newdata",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        }
+      ]
+    },
+    {
+      "function": "nls",
+      "file": "functions/models/nls.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the formula is not a string",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the formula contains more than one '~'",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "no start is given and the formula has no self-starting SS model",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a starting value is infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "a response or predictor value is infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "lower or upper bounds are given with the default algorithm",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 6,
+          "when": "control.maxiter is not a positive integer",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 7,
+          "when": "the response does not contain a single formula side with a nonempty right-hand side",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "polrAnova",
+      "file": "functions/models/polr-anova.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a single polr fit is passed",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        },
+        {
+          "index": 1,
+          "when": "no fits are passed",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the smaller model contains a term that the larger model does not contain",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        }
+      ]
+    },
+    {
+      "function": "polrConfint",
+      "file": "functions/models/polr-confint.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "method is neither \"profile\" nor \"wald\"",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+          }
+        },
+        {
+          "index": 1,
+          "when": "level is 1, which is not strictly between 0 and 1",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "level is NaN",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 3,
+          "when": "fit is an object that was not created by polr and has no covariance matrix",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "polrPredict",
+      "file": "functions/models/polr-predict.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "type is neither \"class\" nor \"probs\"",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a factor predictor in newdata has a level not seen when fitting",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a variable used in the formula is missing from newdata",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "rowNames length differs from the number of rows in newdata",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "newdata has no columns, so the number of rows cannot be determined",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+          }
+        },
+        {
+          "index": 5,
+          "when": "rowNames is given without newdata and its length differs from the number of fitted observations",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        }
+      ]
+    },
+    {
+      "function": "polrSummary",
+      "file": "functions/models/polr-summary.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fit was not created by polr, so it carries no covariance information (here, an lm result is passed)",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "polrVcov",
+      "file": "functions/models/polr-vcov.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the fit argument was not created by polr (it has no stored covariance)",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        }
+      ]
+    },
+    {
+      "function": "polr",
+      "file": "functions/models/polr.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.maxit is not a positive integer",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options.method is not one of the five supported links",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the formula has an offset() term and options.offset is also given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "the response column is numeric rather than a factor",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+          }
+        },
+        {
+          "index": 4,
+          "when": "the response factor has fewer than three levels",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "a prior weight is negative",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 6,
+          "when": "an offset value is infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 7,
+          "when": "options.start is given for a design with aliased (duplicate) columns",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+          }
+        }
+      ]
+    },
+    {
+      "function": "proj",
+      "file": "functions/models/proj.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not a known proj option",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "psiBisquare",
+      "file": "functions/models/psi-bisquare.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the tuning constant c is zero or negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the tuning constant c is infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "psiHampel",
+      "file": "functions/models/psi-hampel.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the corners do not satisfy 0 < a < b < c",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a corner is not finite (for example c is Infinity)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "psiHuber",
+      "file": "functions/models/psi-huber.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the tuning constant k is zero",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the tuning constant k is negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the tuning constant k is NaN",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 3,
+          "when": "the tuning constant k is infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qvcalc",
+      "file": "functions/models/qvcalc.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the object has fewer than 3 levels",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the covariance matrix contains a non-finite value",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The condition depends on a numerical calculation or data-derived result rather than a direct scalar input predicate."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rlmSummary",
+      "file": "functions/models/rlm-summary.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an options key that is not recognised by rlmSummary is supplied",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rlmVcov",
+      "file": "functions/models/rlm-vcov.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key that rlmVcov does not accept",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rlm",
+      "file": "functions/models/rlm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "method is neither \"M\" nor \"MM\"",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "maxit is not a positive integer",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "an observation weight is negative",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 3,
+          "when": "the formula has no response",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "naAction is \"fail\" and a model variable contains a missing value",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        },
+        {
+          "index": 5,
+          "when": "init is a string other than \"ls\" or \"lts\"",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 6,
+          "when": "psi is \"hampel\" and the corners are not ordered 0 < a < b < c",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rqAnova",
+      "file": "functions/models/rq-anova.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the two fits do not both have exactly one tau, or their taus differ",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the reduced fit has a different number of observations than fit",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the reduced model has a column that is not in fit, so it is not a strict submodel",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rqPredictInterval",
+      "file": "functions/models/rq-predict-interval.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "level is not strictly between 0 and 1",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "type is \"percentile\"",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the direct bandwidth h places tau minus h or tau plus h outside the unit interval",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rqSummary",
+      "file": "functions/models/rq-summary.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "se is neither \"rank\" nor \"nid\"",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The condition depends on a numerical calculation or data-derived result rather than a direct scalar input predicate."
+          }
+        },
+        {
+          "index": 1,
+          "when": "iid is given as a value that is not true or false",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "se is \"rank\" and iid is false",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The condition depends on a numerical calculation or data-derived result rather than a direct scalar input predicate."
+          }
+        },
+        {
+          "index": 3,
+          "when": "level is not strictly between 0 and 1",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "level is NaN",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rq",
+      "file": "functions/models/rq.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "tau contains a value that is not strictly between 0 and 1",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "method is neither 'br' nor 'fn'",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "maxit is not a positive integer",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "eps is not positive and finite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "the formula contains an offset() term",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "the formula has no response (no left-hand side)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 6,
+          "when": "a weight is negative",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 7,
+          "when": "the design matrix is singular, for example a constant predictor with an intercept",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The condition depends on a numerical calculation or data-derived result rather than a direct scalar input predicate."
+          }
+        }
+      ]
+    },
+    {
+      "function": "seContrast",
+      "file": "functions/models/se-contrast.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "contrast is an empty list",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options.coef has a different number of values from the number of groups",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "options.coef does not sum to 0",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a group is shorter than the number of rows of the data",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "a column of numeric weights does not sum to zero",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 5,
+          "when": "the fitted model has no residual degrees of freedom",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        }
+      ]
+    },
+    {
+      "function": "thetaMd",
+      "file": "functions/models/theta-md.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the lengths of y and mu differ",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a prior weight is negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "an option name is not recognised",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "thetaMl",
+      "file": "functions/models/theta-ml.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "y and mu have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "not sameLength(y, mu)",
+            "requires": [
+              "y",
+              "mu"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "all counts in y are zero",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a count in y is negative",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a mean in mu is not positive",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "a prior weight is negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "thetaMm",
+      "file": "functions/models/theta-mm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "y and mu have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "not sameLength(y, mu)",
+            "requires": [
+              "y",
+              "mu"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "an option name is not recognised",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a prior weight is negative",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    }
+  ]
+}
