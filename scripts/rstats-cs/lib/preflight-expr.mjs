@@ -6,7 +6,7 @@ export const PREFLIGHT_UNKNOWN = Symbol("PREFLIGHT_UNKNOWN");
  * boolean operators, parentheses, and a fixed set of aggregate predicates.
  */
 const TOKEN = /\s*(?:(\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(<=|>=|==|!=|<|>|[+*/-])|([A-Za-z_$][A-Za-z0-9_$]*(?:\.[A-Za-z_$][A-Za-z0-9_$]*)*)|(\()|(\))|(,))/gy;
-const FUNCTIONS = new Set(["length","isFinite","allFinite","allNonNegativeFinite","isInteger","allInteger","sameLength","countDistinct","allMissing","anyMissing","anyDuplicated","countNonZero"]);
+const FUNCTIONS = new Set(["length","isFinite","allFinite","allNonNegativeFinite","isInteger","allInteger","sameLength","countDistinct","allMissing","anyMissing","anyDuplicated","countNonZero","countFinite","anyGreater","isGiven"]);
 export function parsePreflightExpression(source) {
   if (typeof source !== "string" || !source.trim()) throw new SyntaxError("Expression must be a non-empty string");
   const sourceText = source.trim();
@@ -140,6 +140,12 @@ function evaluateNode(node, context) {
     }
   }
   if (node.kind === "call") {
+    if (node.name === "isGiven") {
+      const argument = node.arguments[0];
+      if (argument.kind !== "path") return undefined;
+      if (!hasPath(context, argument.path)) return false;
+      return readPath(context, argument.path) !== undefined;
+    }
     const values = node.arguments.map((argument) => evaluateNode(argument, context));
     const value = values[0];
     if (value === undefined) return undefined;
@@ -148,6 +154,26 @@ function evaluateNode(node, context) {
     const secondList = Array.isArray(second) || ArrayBuffer.isView(second) ? Array.from(second) : null;
     switch (node.name) {
       case "length": return value === null ? undefined : typeof value === "string" || list ? value.length : (typeof value === "number" || typeof value === "boolean" ? 1 : undefined);
+      case "countFinite": {
+        let count = 0, unknown = false;
+        const visit = (item) => {
+          if (Array.isArray(item) || ArrayBuffer.isView(item)) { for (const child of item) visit(child); return; }
+          if (typeof item === "number") { if (Number.isFinite(item)) count++; return; }
+          if (item === null || item === undefined || item === PREFLIGHT_UNKNOWN || (typeof item === "number" && Number.isNaN(item))) { if (item === PREFLIGHT_UNKNOWN) unknown = true; return; }
+          unknown = true;
+        };
+        visit(value);
+        return unknown ? undefined : count;
+      }
+      case "anyGreater": {
+        if (!list || !secondList || list.length !== secondList.length) return undefined;
+        let unknown = false;
+        for (let i = 0; i < list.length; i++) {
+          if (typeof list[i] !== "number" || typeof secondList[i] !== "number" || !Number.isFinite(list[i]) || !Number.isFinite(secondList[i])) { unknown = true; continue; }
+          if (list[i] > secondList[i]) return true;
+        }
+        return unknown ? undefined : false;
+      }
       case "isFinite": return Number.isFinite(value);
       case "allFinite": return list ? list.every((item) => Array.isArray(item) || ArrayBuffer.isView(item) ? evaluateNode({ kind: "call", name: "allFinite", arguments: [{ kind: "literal", value: item }] }, context) === true : typeof item === "number" && Number.isFinite(item)) : undefined;
       case "allNonNegativeFinite": return typeof value === "number" ? Number.isFinite(value) && value >= 0 : list ? list.every((item) => typeof item === "number" && Number.isFinite(item) && item >= 0) : undefined;
