@@ -255,6 +255,8 @@ const labels: Record<string, string> = {
   methodRandomCi: "IC des effets aléatoires",
   methodTauCi: "IC de tau²",
   levelMa: "niveau des IC combinés",
+  levelHetstat: "niveau des intervalles d’hétérogénéité",
+  levelPredict: "niveau de l’intervalle de prédiction",
   sm: "mesure de synthèse",
   emmean: "emmean",
   "lower.CL": "limite inférieure IC",
