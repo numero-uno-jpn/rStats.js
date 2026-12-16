@@ -1,0 +1,1 @@
+{"experiment":"fuzz1351-tests-roc","fn":"roc.test","index":202,"property":"data-usage","opts":{"method":"specificity","specificity":0.5,"partial.auc.focus":"sensitivity","paired":false,"boot.n":200,"boot.stratified":false,"partial.auc":[1,0.8]},"detail":["rocTest: dataUsage: a unit left out twice (na-row)"]}

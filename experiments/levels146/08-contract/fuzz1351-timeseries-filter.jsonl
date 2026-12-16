@@ -1,0 +1,10 @@
+{"experiment":"fuzz1351-timeseries-filter","fn":"convolve","index":179,"property":"na-row","opts":{"conj":true,"type":"open"},"detail":["value: length 5 -> 7"]}
+{"experiment":"fuzz1351-timeseries-filter","fn":"fft","index":204,"property":"na-row","opts":{"inverse":true},"detail":["z: length 8 -> 10"]}
+{"experiment":"fuzz1351-timeseries-filter","fn":"fft","index":211,"property":"na-row","opts":{"inverse":true},"detail":["z: length 30 -> 32"]}
+{"experiment":"fuzz1351-timeseries-filter","fn":"fft","index":215,"property":"na-row","opts":[],"detail":["z: length 30 -> 32"]}
+{"experiment":"fuzz1351-timeseries-filter","fn":"fft","index":218,"property":"na-row","opts":[],"detail":["z: length 100 -> 102"]}
+{"experiment":"fuzz1351-timeseries-filter","fn":"fft","index":222,"property":"na-row","opts":{"inverse":false},"detail":["z: length 40 -> 42"]}
+{"experiment":"fuzz1351-timeseries-filter","fn":"fft","index":226,"property":"na-row","opts":{"inverse":true},"detail":["z: length 30 -> 32"]}
+{"experiment":"fuzz1351-timeseries-filter","fn":"fft","index":237,"property":"na-row","opts":{"inverse":true},"detail":["z: length 8 -> 10"]}
+{"experiment":"fuzz1351-timeseries-filter","fn":"spec.taper","index":623,"property":"na-row","opts":[],"detail":["value[25]: 99901338.4194403 -> 100000002","value[26]: 99114358.57185994 -> 99901332.42536013","value[27]: 97552823.86370116 -> 99114360.55414718","value[28]: 95241348.81364687 -> 97552821.91264465","value[29]: 92216394.43077281 -> 95241350.71847391"]}
+{"experiment":"fuzz1351-timeseries-filter","fn":"spec.taper","index":629,"property":"na-row","opts":[],"detail":["value[3]: 123.12999999999998 -> 246.26"]}

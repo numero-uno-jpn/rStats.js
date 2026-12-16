@@ -1,0 +1,5 @@
+{"experiment":"fuzz1351-tests-Cnet","fn":"netconnection","index":211,"property":"na-row","opts":[],"detail":["m[0]: 9 -> 10"]}
+{"experiment":"fuzz1351-tests-Cnet","fn":"netconnection","index":214,"property":"na-row","opts":[],"detail":["m[0]: 3 -> 4"]}
+{"experiment":"fuzz1351-tests-Cnet","fn":"netconnection","index":219,"property":"na-row","opts":[],"detail":["m[0]: 3 -> 4"]}
+{"experiment":"fuzz1351-tests-Cnet","fn":"netconnection","index":222,"property":"na-row","opts":[],"detail":["m[0]: 6 -> 7"]}
+{"experiment":"fuzz1351-tests-Cnet","fn":"netconnection","index":224,"property":"na-row","opts":[],"detail":["m[0]: 3 -> 4"]}
