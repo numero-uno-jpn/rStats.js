@@ -70,6 +70,9 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
     const k = Array.isArray(na?.omitted) ? na.omitted.length : 0;
     if (k > 0) naLine = { type: "line", text: { msg: k === 1 ? "naDeleted1" : "naDeleted", params: { n: String(k) } } };
   }
+  // The counts of the observations used and left out (the field dataUsage, 1.46.0) are a known field: not shown as a
+  // generic field (its own line comes with the format's messages in every language)
+  done.add("dataUsage");
   // (the fields of state that later functions use, src/internal/fitState.ts, are not shown)
   const skip = (k: string, v: unknown): boolean => done.has(k) || v === undefined || v === null || typeof v === "function" || LABEL_KEYS.has(k) && isStrArray(v) || STATE_FIELDS.has(k);
   const restricted = (k: string): boolean => g.only !== undefined && !showAll && !g.only.has(k);
