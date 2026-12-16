@@ -106,17 +106,9 @@
         {
           "index": 0,
           "when": "rate and scale are both supplied but their product differs from 1 by at least 1e-15",
-          "preflight": {
-            "overloads": [
-              "vectorized"
-            ],
-            "expression": "options.rate != null and options.scale != null and (options.rate * options.scale <= 0.999999999999999 or options.rate * options.scale >= 1.000000000000001)",
-            "requires": [
-              "options.rate",
-              "options.scale"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for dgamma#0 evaluates false under `options.rate != null and options.scale != null and (options.rate * options.scale <= 0.999999999999999 or options.rate * options.scale >= 1.000000000000001)`, so the expression misses the observed condition \"rate and scale are both supplied but their product differs from 1 by at least 1e-15\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         },
         {
@@ -823,17 +815,9 @@
         {
           "index": 0,
           "when": "rate and scale are both supplied but their product differs from 1 by at least 1e-15",
-          "preflight": {
-            "overloads": [
-              "vectorized"
-            ],
-            "expression": "options.rate != null and options.scale != null and (options.rate * options.scale <= 0.999999999999999 or options.rate * options.scale >= 1.000000000000001)",
-            "requires": [
-              "options.rate",
-              "options.scale"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for pgamma#0 evaluates false under `options.rate != null and options.scale != null and (options.rate * options.scale <= 0.999999999999999 or options.rate * options.scale >= 1.000000000000001)`, so the expression misses the observed condition \"rate and scale are both supplied but their product differs from 1 by at least 1e-15\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         },
         {
@@ -1356,17 +1340,9 @@
         {
           "index": 0,
           "when": "rate and scale are both supplied but their product differs from 1 by at least 1e-15",
-          "preflight": {
-            "overloads": [
-              "vectorized"
-            ],
-            "expression": "options.rate != null and options.scale != null and (options.rate * options.scale <= 0.999999999999999 or options.rate * options.scale >= 1.000000000000001)",
-            "requires": [
-              "options.rate",
-              "options.scale"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for qgamma#0 evaluates false under `options.rate != null and options.scale != null and (options.rate * options.scale <= 0.999999999999999 or options.rate * options.scale >= 1.000000000000001)`, so the expression misses the observed condition \"rate and scale are both supplied but their product differs from 1 by at least 1e-15\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         },
         {
@@ -2525,16 +2501,9 @@
         {
           "index": 1,
           "when": "the L'Ecuyer-CMRG state does not have 7 integers",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "length(state) != 7",
-            "requires": [
-              "state"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The expression `length(state) != 7` also evaluates true for a recorded valid setRandomSeed call. It therefore violates the required false-on-valid-input property for \"the L'Ecuyer-CMRG state does not have 7 integers\"; the available input context does not support a narrower safe guard, so this condition remains a function-level validation."
           }
         },
         {
