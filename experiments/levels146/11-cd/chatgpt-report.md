@@ -413,3 +413,11 @@
 - NaN / 非数値の判定は更新済みの isFinite を使用。各 optional path は requires に列挙し、未指定時は条件非適用となるようにした。配列・モデル状態・系列長・オプション名の検査は、固定パスで表せないものを残した。
 - 今回の 22 式は pending。trigger / baseline verifier と Node/npm 自己試験は未実行であり、verified とは扱わない。
 - クリーンルーム確認: 条件・入力 JSON、公開契約・TSDoc、DSL のみを参照。R / R パッケージ / GPL ソース、関数本体・ソース抜粋は参照していない。
+
+
+## 区切り C — distributions-1 の scalar / vector guard 拡張 (2026-12-16)
+
+- 入力定義と overload を照合し、固定パスで表現できる **10 条件**を pending expression に変更: mvrnorm#4 (Sigma の有限性)、mvrnorm#6 (tol の有限性・null)、pbvnorm#1 (rho の有限性)、pmvt#0 (df の非負・有限性)、psmirnov#1 (sizes の整数・非負有限性)、qbirthday#0 (prob の範囲・有限性)、qmvt#0 (df の有限性)、qsmirnov#1/#2 (sizes の正値・整数性)、rWishart#2 (n の非負性)。
+- 既存の allFinite / allInteger / allNonNegativeFinite / countNonZero / length / isFinite と単純比較だけを使用。行列の固有値、次元整合、分布計算、選択肢検査は対象外として維持。
+- 今回の 10 式は pending。trigger / baseline verifier と Node/npm 自己試験は未実行であり、verified とは扱わない。
+- クリーンルーム確認: 条件・入力 JSON、公開契約・TSDoc、DSL のみを参照。R / R パッケージ / GPL ソース、関数本体・ソース抜粋は参照していない。
