@@ -4,5 +4,7 @@
 - expressions: 2
 - unsupported: 1
 - triggerTrue: 2
-- baselineFalse: 0
-- verified: 0
+- baselineFalse: 2
+- noBaselineCalls: 0
+- baselineUnknown: 0
+- verified: 2
