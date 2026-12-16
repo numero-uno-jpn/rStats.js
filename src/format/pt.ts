@@ -705,6 +705,9 @@ const labels: Record<string, string> = {
 };
 
 const messages: Record<string, string> = {
+  forecastPoint: "Previsão pontual",
+  forecastLower: "Limite inferior {level}",
+  forecastUpper: "Limite superior {level}",
   pLess: "< {value}",
   "alternative.two.sided": "hipótese alternativa: o valor verdadeiro de {name} é diferente de {value}",
   "alternative.less": "hipótese alternativa: o valor verdadeiro de {name} é menor que {value}",
