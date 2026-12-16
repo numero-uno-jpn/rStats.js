@@ -527,8 +527,8 @@
           "index": 0,
           "when": "y is non-numeric and family is not binomial or multinomial",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "cvGlmnet condition 0 (y is non-numeric and family is not binomial or multinomial): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "A non-numeric response is supported only with the binomial or multinomial family; validate response type and family compatibility before calling cvGlmnet."
           }
         },
         {
@@ -551,8 +551,8 @@
           "index": 2,
           "when": "foldid is omitted for a numeric response",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "cvGlmnet condition 2 (foldid is omitted for a numeric response): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "For a numeric response, foldid is required by this overload; enforce this conditional required-field rule in the ordinary form/schema validator."
           }
         },
         {
@@ -692,8 +692,8 @@
           "index": 0,
           "when": "options.id is not given",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "geeglm condition 0 (options.id is not given): the check requires enumerating or validating dynamic object keys."
+            "code": "choice-validation",
+            "description": "The cluster identifier option id is required for geeglm; enforce required-field validation before calling the function."
           }
         },
         {
@@ -723,8 +723,8 @@
           "index": 3,
           "when": "corstr is userdefined and zcor is not given",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "geeglm condition 3 (corstr is userdefined and zcor is not given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "When corstr is userdefined, zcor is conditionally required; enforce this dependent required-field rule in the ordinary form/schema validator."
           }
         },
         {
@@ -805,9 +805,16 @@
         {
           "index": 0,
           "when": "fewer than two fits are given",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "glmNbAnova condition 0 (fewer than two fits are given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(fits) < 2",
+            "requires": [
+              "fits"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1116,8 +1123,8 @@
           "index": 2,
           "when": "type is \"class\" for a gaussian fit",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "glmnetPredict condition 2 (type is \"class\" for a gaussian fit): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "The class prediction type is not supported for a gaussian fit; restrict the type selector according to the fitted family."
           }
         },
         {
@@ -1205,8 +1212,8 @@
           "index": 4,
           "when": "a labelled response is given with the gaussian family",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "glmnet condition 4 (a labelled response is given with the gaussian family): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "A labelled response is incompatible with the gaussian family; validate the response representation and family together in the ordinary form/schema validator."
           }
         },
         {
@@ -1793,9 +1800,16 @@
         {
           "index": 0,
           "when": "fewer than two fitted models are passed",
-          "preflightUnsupported": {
-            "code": "requires-fit",
-            "description": "nlsAnova condition 0 (fewer than two fitted models are passed): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(fits) < 2",
+            "requires": [
+              "fits"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1900,7 +1914,7 @@
           "when": "the formula is not a string",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+            "description": "formula must be a string; enforce the primitive argument-type check in the ordinary form/schema validator."
           }
         },
         {
@@ -1982,17 +1996,31 @@
         {
           "index": 0,
           "when": "a single polr fit is passed",
-          "preflightUnsupported": {
-            "code": "requires-fit",
-            "description": "polrAnova condition 0 (a single polr fit is passed): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(fits) == 1",
+            "requires": [
+              "fits"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "no fits are passed",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "polrAnova condition 1 (no fits are passed): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(fits) == 0",
+            "requires": [
+              "fits"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2484,8 +2512,8 @@
           "index": 5,
           "when": "init is a string other than \"ls\" or \"lts\"",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "rlm condition 5 (init is a string other than \"ls\" or \"lts\"): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "A string init value must be ls or lts; numeric starting vectors are a separate accepted form, so validate the string branch with the ordinary form-choice control."
           }
         },
         {
