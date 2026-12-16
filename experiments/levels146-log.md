@@ -765,3 +765,34 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   補助 fuzzRealdata の復号 71 と mqcc 8、どちらも以前から)、na-row は減っただけ。null-vs-nan は qcc.groups の 10 件が新しい
   (NA の行の sample の id が NaN だと 1 群に数え、null だと除く; 1.45.1 の qccGroups の変更 (D1485) 以降と思われる。dataUsage の
   範囲外なので直していない)。predict.multinom・predict.rma.mv は 1 件ずつ増えた (同じ型の以前からの所見)。
+
+### 区切り 6: 仕上げ
+- typecheck (`tsc --noEmit`) 通過。`npm run spec:validate` 通過 (TypeScript の形の検査で確かめられないもの 84)。生成物を作り直した
+  後の `scaffold.mjs --check` は差なし (試験の参照の更新 9 ファイルをコミット)。
+- 全体の試験 1 回目 (Node 24): 1133 ファイル・13320 件のうち 1 件が落ちた: naaction143 が R の naprint の行
+  "(2 observations deleted due to missingness)" を format に期待していた (決定 (b)-3 で新しい行に置き換わったため、予定どおり)
+  → 新しい行を期待する形に直した。2 回目: **1133 ファイル・13286 成功・34 skip・失敗 0**。Node 22・Linux は流していない
+  (公開の前に)。
+
+### この段 (2 体目) の Choices の一覧 (推奨どおりに実装済み、ユーザーの確認待ち)
+- U20 poissonTest・qccOverdispersionTest の単位は group。
+- U21 1 行の形 (行は単位を書かない、行以外は「n = 4 セル」、1 組の変数は名前だけ、重みの理由は "(weights)" を書かない、理由の順は
+  固定、parts は出さない)。
+- U22 置き場所 (本文の後・警告のリストと explain の説明の前; 結果のリストは同じ数なら 1 回)。
+- U23 dataUsage を外してから表・族・結果のリストを判定する (1.45 の表示を保つ)。
+- U24 scaffold が TypeScript から result.fields に dataUsage を書く (一覧は pending のまま)。
+- U25 型に出ていなかった 14 関数の戻り値の型に dataUsage を足す (object literal の項目として; intersection は API の文書の
+  抽出から項目の説明を消したので不採用)。配列を返す overload のある 3 関数は書かない。
+- U26 check-exports の再帰の型は、同じ TypeScript の型に戻ったら一致 (余帰納)。
+- U27 tsumTOST の契約には任意の dataUsage が付くまま。
+- (監査の hook) src に監査用の hook `setUsageHook` (ふだんは未設定) を足した。他の案 = 監査を試験側だけで (fuzz の表の call が
+  結果を作り直すので生の結果が見えない)。
+
+### 範囲外の所見 (直していない)
+- 前の段の 3 件 (metagen だけ NaN をエラー、pageTest の式に naAction なし、coxph の式に id なし) は未決のまま。
+- qccGroups: NA の行の sample の id が NaN だと 1 群に数え、null だと除く (契約の監査の null-vs-nan 10 件、前回の監査に無い)。
+- docs/ja/api の自己チェックで、変えていない 4 件 (ewma・qcc・ScheffePostHocResult.names・mleConfint) のインラインコードの数が
+  en と ja で違う (以前から)。
+- rocTest の 2 つの曲線 (別々に与えた controls・cases) の比較の dataUsage は、上の段の dropped が最初の曲線の標本ごとの番号で、
+  その説明になる parts (controls・cases) が当てはめごとの parts に置き換わる (U7 の形。数は正しいが番号の意味が読み取りにくい)。
+- 段階 (a) の levels の CHANGELOG の項はまだ無い。
