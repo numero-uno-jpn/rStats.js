@@ -538,7 +538,7 @@
             "overloads": [
               "sig-02"
             ],
-            "expression": "options.family == \"binomial\" and countDistinct(y) > 2",
+            "expression": "options.family == \"binomial\" and not anyMissing(y) and countDistinct(y) > 2",
             "requires": [
               "options.family",
               "y"
@@ -580,7 +580,7 @@
               "sig-01",
               "sig-02"
             ],
-            "expression": "countDistinct(options.foldid) < 3",
+            "expression": "not anyMissing(options.foldid) and countDistinct(options.foldid) < 3",
             "requires": [
               "options.foldid"
             ],
@@ -1358,7 +1358,7 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "length(fits) < 2",
+            "expression": "length(fits) == 0",
             "requires": [
               "fits"
             ],
