@@ -548,4 +548,49 @@ const forecast: Family = {
   },
 };
 
-export const FAMILIES: readonly Family[] = [power, htest, glmSummary, forecast, mixed, coxph, survfit, survdiff, rma, emmGrid, emmSummary, arima, prcomp, rArray, medpolish, model];
+
+const cuminc: Family = {
+  name: "cuminc",
+  test: (x) => Array.isArray(x.curves) && x.curves.every((c) => isObj(c) && typeof c.name === "string" &&
+    isNumArray(c.time) && isNumArray(c.est) && isNumArray(c.var) && c.time.length === c.est.length && c.time.length === c.var.length),
+  layout(x, ctx) {
+    const curves = x.curves as Obj[];
+    const tests = Array.isArray(x.tests) ? x.tests.filter(isObj) : [];
+    const head: Block[] = [];
+    if (tests.length) head.push({ type: "table", title: msg("cumincTests"),
+      columns: [{ label: "statistic" }, { label: "pValue" }, { label: "df" }],
+      rowNames: tests.map((t) => String(t.cause ?? "")),
+      cells: tests.map((t) => [ctx.num(t.stat as number), ctx.pval(t.pValue as number), ctx.num(t.df as number)]) });
+    const times = [...new Set(curves.flatMap((c) => Array.from(c.time as ArrayLike<number>).filter((t) => t !== 0)))].sort((a,b) => a-b);
+    const names = curves.map((c) => String(c.name));
+    for (const [key, title] of [["est","cumincEstimates"],["var","cumincVariances"]] as const) {
+      head.push({ type: "table", title: msg(title), columns: times.map(String), rowNames: names,
+        cells: curves.map((c) => { const at = new Map(Array.from(c.time as ArrayLike<number>, (t,i) => [t,i]));
+          return times.map((t) => { const i=at.get(t); return i===undefined ? "" : ctx.num((c[key] as ArrayLike<number>)[i]!); }); }) });
+    }
+    return { head, used: new Set(["curves","tests","warnings"]) };
+  },
+};
+
+const metaSubgroup: Family = {
+  name: "metaSubgroup",
+  test: (x) => isStrArray(x.levels) &&
+    ["k.w","TE.common.w","seTE.common.w","TE.random.w","seTE.random.w","Q.w","tau2.w"].every((k) =>
+      isNumArray(x[k]) && (x[k] as ArrayLike<number>).length === x.levels.length) &&
+    num0(x["Q.b.common"]) && num0(x["Q.b.random"]),
+  layout(x, ctx) {
+    const levels=x.levels as string[];
+    const make=(keys:string[], title:string):Block=>({type:"table",title:msg(title),columns:keys.map(k=>({label:k})),
+      rowNames:[...levels],cells:levels.map((_,i)=>keys.map(k=>ctx.num((x[k] as ArrayLike<number>)[i]!)))});
+    return { head:[
+      make(["k.w","TE.common.w","seTE.common.w","Q.w"],"subgroupCommon"),
+      make(["k.w","TE.random.w","seTE.random.w","tau2.w"],"subgroupRandom"),
+      {type:"table",title:msg("subgroupTests"),columns:[{label:"statistic"},{label:"df"},{label:"pValue"}],
+       rowNames:["common","random"],cells:[
+        [ctx.num(x["Q.b.common"] as number),ctx.num(x["df.Q.b"] as number),ctx.pval(x["pval.Q.b.common"] as number)],
+        [ctx.num(x["Q.b.random"] as number),ctx.num(x["df.Q.b"] as number),ctx.pval(x["pval.Q.b.random"] as number)]]}
+    ],used:new Set(Object.keys(x))};
+  },
+};
+
+export const FAMILIES: readonly Family[] = [power, htest, glmSummary, forecast, cuminc, metaSubgroup, mixed, coxph, survfit, survdiff, rma, emmGrid, emmSummary, arima, prcomp, rArray, medpolish, model];

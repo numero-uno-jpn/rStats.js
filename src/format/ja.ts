@@ -783,6 +783,12 @@ const messages: Record<string, string> = {
   usageEmptyGroup: "群ごと {units}を除外",
   usageInvalidValue: "無効な値で {units}を除外",
   usageUnmatched: "マッチがなく {units}を除外",
+  cumincTests: "Gray 検定:",
+  cumincEstimates: "推定値:",
+  cumincVariances: "分散:",
+  subgroupCommon: "サブグループ (共通効果):",
+  subgroupRandom: "サブグループ (変量効果):",
+  subgroupTests: "サブグループ間の差の検定:",
 };
 
 /** The common method names and names of estimates of the tests (the English strings the results carry) */

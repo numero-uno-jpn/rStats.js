@@ -788,6 +788,12 @@ const messages: Record<string, string> = {
   usageEmptyGroup: "{units} left out with the whole of their group",
   usageInvalidValue: "{units} left out for invalid values",
   usageUnmatched: "{units} left out without a match",
+  cumincTests: "Gray tests:",
+  cumincEstimates: "Estimates:",
+  cumincVariances: "Variances:",
+  subgroupCommon: "Subgroups (common effect):",
+  subgroupRandom: "Subgroups (random effects):",
+  subgroupTests: "Test for subgroup differences:",
 };
 
 /** English: the default locale, and the fallback of the others */
