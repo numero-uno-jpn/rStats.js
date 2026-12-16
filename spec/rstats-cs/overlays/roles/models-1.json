@@ -151,6 +151,7 @@
                 "continuous",
                 "ordinal",
                 "binary",
+                "count",
                 "nominal"
               ],
               "evidence": "Formula specifying the response and marginal mean predictors."
