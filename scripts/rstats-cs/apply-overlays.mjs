@@ -30,12 +30,14 @@ function setSemantic(target, source, context) {
   if (source.evidence) target.notes = [...new Set([...(target.notes ?? []), "Semantic evidence: " + source.evidence])];
   // Match scaffold.finish(): semantic fields precede a sorted provenance object, which is always last.
   if (target.provenance) {
-    const { provenance, ...rest } = target;
+    const { provenance, pending, ...rest } = target;
     const sortedProvenance = Object.fromEntries(
       Object.entries(provenance).filter(([key]) => Object.hasOwn(rest, key)).sort(),
     );
+    const orderedPending = [...new Set(pending ?? [])].sort();
     for (const key of Object.keys(target)) delete target[key];
     Object.assign(target, rest, { provenance: sortedProvenance });
+    if (orderedPending.length > 0) target.pending = orderedPending;
   }
 }
 async function walk(dir) {
