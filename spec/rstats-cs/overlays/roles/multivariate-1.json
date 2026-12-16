@@ -1,0 +1,88 @@
+{
+  "formatVersion": "0.1.0",
+  "domain": "multivariate",
+  "functions": [
+    {
+      "function": "ckmeans",
+      "file": "functions/multivariate/ckmeans.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "- the values"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "classIntervals",
+      "file": "functions/multivariate/class-intervals.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "- the values"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "lda",
+      "file": "functions/multivariate/lda.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "predictor",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Predictor matrix."
+            },
+            "grouping": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "Class labels."
+            }
+          }
+        },
+        {
+          "overload": "sig-02",
+          "arguments": {
+            "x": {
+              "dataRole": "predictor",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Predictor matrix or vector-or-matrix input."
+            },
+            "grouping": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "Class label for each observation."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
