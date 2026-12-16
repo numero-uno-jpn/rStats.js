@@ -133,7 +133,7 @@
           "when": "options contains an unknown key",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "options contains an unknown key: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         },
         {
@@ -290,7 +290,7 @@
           "when": "an option name is not recognised",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "an option name is not recognised: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -336,7 +336,7 @@
           "when": "the alternative option is not one of the accepted names",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "the alternative option is not one of the accepted names: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
           }
         },
         {
@@ -580,9 +580,16 @@
         {
           "index": 2,
           "when": "nmax is above 1000",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "nmax is above 1000: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.nmax > 1000",
+            "requires": [
+              "options.nmax"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -590,7 +597,7 @@
           "when": "an option name is not recognised",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "an option name is not recognised: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         },
         {
@@ -664,9 +671,16 @@
         {
           "index": 4,
           "when": "nsoln is not a positive integer",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "nsoln is not a positive integer: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isInteger(options.nsoln) and options.nsoln > 0)",
+            "requires": [
+              "options.nsoln"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1079,15 +1093,15 @@
           "when": "covariates contains a key that is not one of the accepted fields",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "covariates contains a key that is not one of the accepted fields: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
           }
         },
         {
           "index": 4,
           "when": "options contains a key other than alpha",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "options contains a key other than alpha: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -1455,7 +1469,7 @@
           "when": "alternative is not one of the allowed choices",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "alternative is not one of the allowed choices: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
           }
         }
       ]
@@ -1574,7 +1588,7 @@
           "when": "type is not one of the listed test types",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "type is not one of the listed test types: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
           }
         }
       ]
@@ -1648,7 +1662,7 @@
           "when": "interval is not one of none, confidence or prediction",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "interval is not one of none, confidence or prediction: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
           }
         },
         {
@@ -1748,7 +1762,7 @@
           "when": "the alternative is not one of the allowed names",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "the alternative is not one of the allowed names: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
           }
         },
         {
@@ -2025,7 +2039,7 @@
           "when": "an option name is not among the known options of pwrNormTest",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "an option name is not among the known options of pwrNormTest: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -2039,7 +2053,7 @@
           "when": "an option name is not one of the known pwrPTest options",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "an option name is not one of the known pwrPTest options: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -2122,7 +2136,7 @@
           "when": "alternative is not one of the allowed alternatives or an unambiguous abbreviation",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "alternative is not one of the allowed alternatives or an unambiguous abbreviation: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
           }
         },
         {
@@ -2130,7 +2144,7 @@
           "when": "type is not one of the allowed test types",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "type is not one of the allowed test types: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
           }
         },
         {
@@ -2146,7 +2160,7 @@
           "when": "an option name is not recognised",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "an option name is not recognised: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -2206,7 +2220,7 @@
           "when": "an option name is not one of the known keys (h, n, alternative, sigLevel, power)",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "an option name is not one of the known keys (h, n, alternative, sigLevel, power): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -2252,7 +2266,7 @@
           "when": "alternative is not one of the allowed values or an unambiguous abbreviation of them",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "alternative is not one of the allowed values or an unambiguous abbreviation of them: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
           }
         }
       ]
@@ -2356,7 +2370,7 @@
           "when": "predictor is not one of the allowed values",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "predictor is not one of the allowed values: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
           }
         },
         {
@@ -2410,7 +2424,7 @@
           "when": "an option name is not recognised",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "an option name is not recognised: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -2424,7 +2438,7 @@
           "when": "measure is not one of the supported measures",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "measure is not one of the supported measures: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
           }
         },
         {
@@ -2432,7 +2446,7 @@
           "when": "model is not one of the four model types",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "model is not one of the four model types: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
           }
         },
         {
@@ -2447,8 +2461,8 @@
           "index": 3,
           "when": "method is neither ML nor EE",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "method is neither ML nor EE: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
           }
         },
         {
@@ -2486,7 +2500,7 @@
           "when": "measure is not one of OR, RR, RD, IRR or IRD",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "measure is not one of OR, RR, RD, IRR or IRD: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
           }
         },
         {
@@ -2507,8 +2521,8 @@
           "index": 0,
           "when": "method is neither \"REML\" nor \"ML\"",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "method is neither \"REML\" nor \"ML\": this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
           }
         },
         {
@@ -2571,7 +2585,7 @@
           "when": "sparse is not true or false",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "The sparse parameter is boolean and should be validated as a primitive form field."
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
           }
         }
       ]
@@ -2601,7 +2615,7 @@
           "when": "an option name is not recognised by rmaPeto",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "an option name is not recognised by rmaPeto: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -2663,7 +2677,7 @@
           "when": "method is not one of the listed estimators",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "method is not one of the listed estimators: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
           }
         },
         {
@@ -2887,7 +2901,7 @@
           "when": "direction is not one of auto, < or >",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "direction is not one of auto, < or >: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
           }
         },
         {
@@ -2999,7 +3013,7 @@
           "when": "options contains a name that is not a known option",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "options contains a name that is not a known option: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -3143,7 +3157,7 @@
           "when": "alternative is not one of the allowed alternatives",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "alternative is not one of the allowed alternatives: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
           }
         },
         {
