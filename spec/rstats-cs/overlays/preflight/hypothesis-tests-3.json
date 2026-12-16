@@ -167,48 +167,25 @@
         {
           "index": 3,
           "when": "n is infinite",
-          "preflight": {
-            "overloads": [
-              "vectorized"
-            ],
-            "expression": "not isFinite(options.n)",
-            "requires": [
-              "options.n"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for pAdjust#3 evaluates false under `not isFinite(options.n)`, so the expression misses the observed condition \"n is infinite\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         },
         {
           "index": 4,
           "when": "method is Hommel and n is not an integer",
-          "preflight": {
-            "overloads": [
-              "vectorized"
-            ],
-            "expression": "options.method == \"Hommel\" and not isInteger(options.n)",
-            "requires": [
-              "options.method",
-              "options.n"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for pAdjust#4 evaluates false under `options.method == \"Hommel\" and not isInteger(options.n)`, so the expression misses the observed condition \"method is Hommel and n is not an integer\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         },
         {
           "index": 5,
           "when": "method is Hommel and n exceeds 65536",
-          "preflight": {
-            "overloads": [
-              "vectorized"
-            ],
-            "expression": "options.method == \"Hommel\" and options.n > 65536",
-            "requires": [
-              "options.method",
-              "options.n"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The recorded error trigger for pAdjust#5 evaluates false under `options.method == \"Hommel\" and options.n > 65536`, so the expression misses the observed condition \"method is Hommel and n exceeds 65536\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         }
       ]
@@ -1347,17 +1324,9 @@
         {
           "index": 5,
           "when": "power is not strictly between sigLevel and 1",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "options.options.power <= options.options.sigLevel or options.options.power >= 1",
-            "requires": [
-              "options.power",
-              "options.sigLevel"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The recorded error trigger for powerFree1wayTest#5 evaluates false under `options.options.power <= options.options.sigLevel or options.options.power >= 1`, so the expression misses the observed condition \"power is not strictly between sigLevel and 1\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         },
         {
