@@ -297,3 +297,20 @@ describe("dataUsage: counting without R", () => {
     expect(text).not.toContain("nInput");
   });
 });
+
+// ChatGPT's review C3-1: the list of emmeans / emtrends with a two-sided formula ("pairwise ~ g") has no dataUsage of
+// its own (a field beside the grids could be taken for one of them, as R's emm_list is iterated): its grids have the
+// fit's counts. The types EmmList and EmtrendsList no longer declare it.
+describe("dataUsage: emmeans and emtrends lists", () => {
+  it("leaves the list without counts and gives them to each grid", () => {
+    const fit = lm("y ~ g + x", { y: [1, 2, 3, 4, 5, NaN, 2.5], g: ["a", "a", "b", "b", "c", "c", "a"], x: [1, 2, 1, 3, 2, 1, 4] });
+    const expected = { unit: "row", nInput: 7, nUsed: 6, dropped: [{ reason: "missing", variable: "y", count: 1, rows: [5] }] };
+    const means = emmeans(fit, "pairwise ~ g") as unknown as Record<string, { dataUsage?: unknown }>;
+    expect(Object.keys(means)).toEqual(["emmeans", "contrasts"]);
+    expect(means.emmeans!.dataUsage).toEqual(expected);
+    expect(means.contrasts!.dataUsage).toEqual(expected);
+    const trends = emtrends(fit, "pairwise ~ g", { var: "x" }) as unknown as Record<string, { dataUsage?: unknown }>;
+    expect(Object.keys(trends)).toEqual(["emtrends", "contrasts"]);
+    expect(trends.emtrends!.dataUsage).toEqual(expected);
+  });
+});

@@ -48,11 +48,12 @@ export interface EmmeansOptions extends RefGridOptions {
 
 /**
  * The result of {@link emmeans} with a two-sided formula `"method ~ specs"` (R's emm_list): the means and their
- * contrasts by the method.
+ * contrasts by the method. The list has no `dataUsage` of its own (a field beside the grids could be taken for one of
+ * them): each grid has the fit's counts.
  *
  * @category Estimated marginal means
  */
-export interface EmmList extends DataUsageResult {
+export interface EmmList {
   /** The estimated marginal means. */
   emmeans: EmmGrid;
   /** Their contrasts (`contrast(emmeans, method)`). */
@@ -61,11 +62,12 @@ export interface EmmList extends DataUsageResult {
 
 /**
  * The result of {@link emtrends} with a two-sided formula `"method ~ specs"` (R's emm_list): the trends and their
- * contrasts by the method.
+ * contrasts by the method. The list has no `dataUsage` of its own (a field beside the grids could be taken for one of
+ * them): each grid has the fit's counts.
  *
  * @category Estimated marginal means
  */
-export interface EmtrendsList extends DataUsageResult {
+export interface EmtrendsList {
   /** The trends. */
   emtrends: EmmGrid;
   /** Their contrasts (`contrast(emtrends, method)`). */

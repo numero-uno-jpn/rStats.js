@@ -1873,20 +1873,7 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [
-      {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
-        "required": false,
-        "provenance": {
-          "description": "tsdoc",
-          "id": "typescript",
-          "required": "typescript",
-          "type": "scaffold"
-        }
-      }
-    ],
+    "fields": [],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"

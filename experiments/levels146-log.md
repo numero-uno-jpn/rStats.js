@@ -970,3 +970,17 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   ファイル全体、生存時間・当てはめ・検定の補助は差分と関数の全体) と、(c)・(d) の仕様の側 (chatgpt/levels-146-spec 62b46fca、
   区切り A 仕組み → B 役割と尺度 → C 判定式。入力は experiments/levels146/11-cd/ に 44 ファイルと base-calls.json (814 関数・1225 の呼び出し))。
   ChatGPT は契約を直接書かず overlays に書き、私が写すスクリプトと検査を流して check-<番号>.md をブランチに置く往復。
+
+## 2026-12-16 (セッション 86、メイン) — ChatGPT の深いレビュー (2 回目) の所見 2 件
+
+- 報告 experiments/levels146-review-b2-chatgpt.md (chatgpt/levels-146-review2 562edda3 から)。回 1 (仕組みの中心の 4 ファイルを全体)・
+  回 4 (検定の補助) は所見なし、回 2・回 3 に 1 件ずつ。どちらも実行して確かめた。
+- **C2-1 (ChatGPT は high、私の判定は誤りではない・記録だけ)**: 式の形の coxph の id は値を文字にしてまとめる (1 と "1" が同じ対象者、
+  nId 3)、配列の形は値と型で区別する (nId 6)。これはライブラリ全体の約束と同じ: 式の形は modelFrame が値を R の as.character の
+  規則で文字にする (R でも c(1, "1") は同じ "1")、配列の形の群のラベルは値そのもの (Map<GroupLabel>)。coxph の id だけ変えると
+  ほかの群のラベルと食い違うので変えない。
+- **C3-1 (本物)**: emmeans・emtrends の両辺の式 ("pairwise ~ g") のリストに dataUsage がないのに、型 EmmList・EmtrendsList は
+  DataUsageResult を継いでいた。リストにも付けると、R の emm_list と同じく欄を順に取り出す使い方 (Object.keys など) で
+  グリッドと取り違える (既存の試験 4 件が Object.keys で落ちた) → U2 の「欄を足すと値と区別できない結果には付けない」に従い、
+  リストには付けず、型から DataUsageResult を外して TSDoc に「各グリッドが数を持つ」と書いた。scaffold で契約 2 件を追随、
+  日本語の API 2 件、試験 (test/dataUsage146.test.ts: リストの鍵は 2 つ、グリッドに数)。
