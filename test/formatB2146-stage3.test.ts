@@ -7,8 +7,9 @@ describe("format 1.46.0 b2, stage 3", () => {
   it("retains study labels and allows duplicates but rejects invalid labels", () => {
     const m=metagen([-0.2,0.1,0.3],[0.1,0.12,0.14],{studlab:["Smith 2001","Jones 2003","Smith 2001"]});
     expect(m.studlab).toEqual(["Smith 2001","Jones 2003","Smith 2001"]);
-    expect(()=>metagen([1,2],[0.1,0.2],{studlab:["one"]})).toThrow(/studlab/);
-    expect(()=>metagen([1,2],[0.1,0.2],{studlab:["one"," "]})).toThrow(/studlab/);
+    expect(()=>metagen([1,2],[0.1,0.2],{studlab:["one"]})).toThrow(RangeError);
+    expect(()=>metagen([1,2],[0.1,0.2],{studlab:["one"," "]})).toThrow(TypeError);
+    expect(()=>metagen([1,2],[0.1,0.2],{studlab:["one",null] as unknown as string[]})).toThrow(TypeError);
     expect(metainf(m).studlab).toEqual(["Smith 2001","Jones 2003","Smith 2001"]);
     expect(metainf(m).action).toBe("omit");
     expect(metacum(m).studlab[1]).toBe("Jones 2003");
