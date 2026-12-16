@@ -803,11 +803,11 @@ const messages: Record<string, string> = {
   omittingStudy: "排除：{study}",
   addingStudy: "加入：{study}（k={k}）",
   heterogeneity: "异质性",
-  heterogeneityTest: "异质性检验",
 };
 
 /** The method names and names of estimates of the tests (the English strings the results carry) */
 const terms: Record<string, string> = {
+  TE: "效应量",
   "Welch Two Sample t-test": "Welch 两样本 t 检验",
   " Two Sample t-test": "两样本 t 检验",
   "Two Sample t-test": "两样本 t 检验",
