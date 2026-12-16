@@ -1,0 +1,642 @@
+{
+  "formatVersion": "0.1.0",
+  "functions": [
+    {
+      "function": "balTab",
+      "file": "functions/causal/bal-tab.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "tr contains only one of the two groups",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The number of distinct treatment groups must be computed from the treatment values."
+          }
+        },
+        {
+          "index": 1,
+          "when": "both options.match and options.weightit are given",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.match != null and options.weightit != null",
+            "requires": [
+              "options.match",
+              "options.weightit"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "options.weights does not have the length of tr",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(options.weights) != length(tr)",
+            "requires": [
+              "options.weights",
+              "tr"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "options.estimand is 'ATO' and no weights are available",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "Whether matching or weighting produced usable weights depends on fitted objects."
+          }
+        },
+        {
+          "index": 4,
+          "when": "a covariate column does not have the length of tr",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The rule quantifies over arbitrary covariate columns and their row lengths."
+          }
+        },
+        {
+          "index": 5,
+          "when": "a covariate mixes numbers and strings",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The DSL cannot inspect the element types of every covariate column."
+          }
+        },
+        {
+          "index": 6,
+          "when": "a string covariate has a value not among the declared levels of options.levels",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "Checking every covariate value against its corresponding levels requires set membership over dynamic columns."
+          }
+        },
+        {
+          "index": 7,
+          "when": "a numeric covariate contains NaN or an infinite value",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The rule quantifies over arbitrary numeric covariate columns; the DSL has no object-wide column iteration."
+          }
+        }
+      ]
+    },
+    {
+      "function": "johnsonNeyman",
+      "file": "functions/causal/johnson-neyman.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "An option name is not one of the known johnsonNeyman options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "Unknown option names are already rejected by the form and option validator."
+          }
+        },
+        {
+          "index": 1,
+          "when": "The moderator is not numeric in the data",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The moderator column is selected by a dynamic options.modx name, which the fixed-path DSL cannot dereference."
+          }
+        }
+      ]
+    },
+    {
+      "function": "match",
+      "file": "functions/causal/match.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "tr and x have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(tr) != length(x)",
+            "requires": [
+              "tr",
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "options.estimand is not ATT, ATE or ATC",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.estimand != \"ATT\" and options.estimand != \"ATE\" and options.estimand != \"ATC\"",
+            "requires": [
+              "options.estimand"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "options.M is not a positive integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.M < 1 or not isInteger(options.M)",
+            "requires": [
+              "options.M"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "options.caliper is not a positive finite number",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.caliper) or options.caliper <= 0",
+            "requires": [
+              "options.caliper"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "tr contains NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(tr)",
+            "requires": [
+              "tr"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "x contains a non-finite value",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "tr contains only treated or only control observations",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "Determining whether a treatment vector has exactly two distinct values requires distinct-value computation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "mediate",
+      "file": "functions/causal/mediate.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "treatValue is not finite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.treatValue)",
+            "requires": [
+              "options.treatValue"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "sims is below 2",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.sims < 2",
+            "requires": [
+              "options.sims"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "confLevel is not in (0, 1)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.confLevel <= 0 or options.confLevel >= 1",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "bootCiType is neither perc nor bca",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "bootCiType is a finite option choice handled by the form validator."
+          }
+        },
+        {
+          "index": 4,
+          "when": "treat or mediator is missing",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "Missing treat or mediator values are handled by required-field validation."
+          }
+        },
+        {
+          "index": 5,
+          "when": "the mediator model's response is not the mediator option",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "Comparing a fitted model response with the mediator option requires inspecting the fitted model."
+          }
+        },
+        {
+          "index": 6,
+          "when": "a covariate is not a variable of either model",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "Checking whether named covariates occur in both fitted models requires model-term inspection."
+          }
+        }
+      ]
+    },
+    {
+      "function": "mediationMonteCarlo",
+      "file": "functions/causal/mediation-monte-carlo.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "confLevel is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.confLevel <= 0 or options.confLevel >= 1",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "nmc is less than 2",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.nmc < 2",
+            "requires": [
+              "options.nmc"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "moderatedMediation",
+      "file": "functions/causal/moderated-mediation.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "treat, mediator or moderator is not a string",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "treat, mediator and moderator types are ordinary form-field validation."
+          }
+        },
+        {
+          "index": 1,
+          "when": "confLevel is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.confLevel <= 0 or options.confLevel >= 1",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "method is neither \"monteCarlo\" nor \"mediate\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "method is a finite option choice handled by the form validator."
+          }
+        },
+        {
+          "index": 3,
+          "when": "nmc is less than 2 (or NaN)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.nmc < 2",
+            "requires": [
+              "options.nmc"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "simSlopes",
+      "file": "functions/causal/sim-slopes.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "ciWidth is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.ciWidth <= 0 or options.ciWidth >= 1",
+            "requires": [
+              "options.ciWidth"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "sobelTest",
+      "file": "functions/causal/sobel-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a model does not contain the required coefficient (the treatment is absent from the mediator model)",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "Checking required coefficients requires inspecting fitted model terms."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a model's coefficient covariance is not finite or falls outside the double range (for example, the predictor is scaled so large that its sum of squares overflows)",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "Coefficient covariance validity depends on fitted-model calculations and numeric range checks."
+          }
+        }
+      ]
+    },
+    {
+      "function": "tableOneSmd",
+      "file": "functions/causal/table-one-smd.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x and group have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) != length(group)",
+            "requires": [
+              "x",
+              "group"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "group does not have exactly two distinct levels",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "Counting distinct group levels requires computing the set of observed group values."
+          }
+        },
+        {
+          "index": 2,
+          "when": "x contains non-numeric values while factor is not true",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The DSL has no predicate for checking every element's primitive type and the factor option together."
+          }
+        },
+        {
+          "index": 3,
+          "when": "options contains a key that is not known to tableOneSmd",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "Unknown option names are already rejected by the form and option validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "trimWeights",
+      "file": "functions/causal/trim-weights.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "at is zero or negative",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "options.at <= 0",
+            "requires": [
+              "options.at"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "at is infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "not isFinite(options.at)",
+            "requires": [
+              "options.at"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "at is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "not isFinite(options.at)",
+            "requires": [
+              "options.at"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "treat is given with a length different from the weights vector",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "length(options.treat) != length(w)",
+            "requires": [
+              "options.treat",
+              "w"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "options contains a name that is not a known option",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "Unknown option names are already rejected by the form and option validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "weightit",
+      "file": "functions/causal/weightit.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "method is not one of glm, cbps, ipt or ebal",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.method != \"glm\" and options.method != \"cbps\" and options.method != \"ipt\" and options.method != \"ebal\"",
+            "requires": [
+              "options.method"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "estimand is not ATE, ATT, ATC or ATO",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.estimand != \"ATE\" and options.estimand != \"ATT\" and options.estimand != \"ATC\" and options.estimand != \"ATO\"",
+            "requires": [
+              "options.estimand"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "estimand is ATO with method ipt or ebal",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.estimand == \"ATO\" and (options.method == \"ipt\" or options.method == \"ebal\")",
+            "requires": [
+              "options.estimand",
+              "options.method"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "stabilize is true with method glm and an estimand other than ATE",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.stabilize == true and options.method == \"glm\" and options.estimand != \"ATE\"",
+            "requires": [
+              "options.stabilize",
+              "options.method",
+              "options.estimand"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "the treatment vector has only one unique value",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "Determining the number of distinct treatment values requires distinct-value computation."
+          }
+        },
+        {
+          "index": 5,
+          "when": "covariates has no columns",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "Checking whether a covariate object has any own columns requires object-key inspection, which the DSL does not support."
+          }
+        }
+      ]
+    }
+  ]
+}
