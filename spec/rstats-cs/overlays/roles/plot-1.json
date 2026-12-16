@@ -38,20 +38,6 @@
                 "binary"
               ],
               "evidence": "\"trace ~ x\" or \"trace ~ x | by\" (several variables joined by `*`); \"~ x\" for no trace."
-            },
-            {
-              "selector": {
-                "kind": "formula-term-column",
-                "side": "right"
-              },
-              "role": "predictor",
-              "acceptedScales": [
-                "continuous",
-                "ordinal",
-                "binary",
-                "nominal"
-              ],
-              "evidence": "\"trace ~ x\" or \"trace ~ x | by\" (several variables joined by `*`); \"~ x\" for no trace."
             }
           ]
         }
