@@ -47,3 +47,11 @@
 - 見直し: 研究ラベルの入力は trimfill・metapropGlmm にも対応。trimfill は元データのうち実際に採用した研究だけを補完後の配列に対応させる。metaSubgroup・metainf・metacum の共通オプションも長さを検査する。側の語は8言語のラベルで表示。
 
 - 追加の整合性修正: `metaSubgroup`・`metacum`・`trimfill`・`metapropGlmm` の option-key 検査に `studlab` を含め、型定義と実行時検査を一致させた。trimfill 内の pooled meta にも元の `sm` を引き継ぎ、指数変換を有効にした。
+
+## 区切り 4 — ドキュメント・翻訳・最終確認
+- CHANGELOG の 1.46.0 Unreleased に studlab と backtransf の変更を追記。
+- API リファレンス JSON に新規 TSDoc 項目を追加し、英語要約の SHA-256 先頭12桁を hash に設定。既存エントリの en/hash/ja は変更しない。
+- 全8言語の見出しを整備。日本語・簡体字・韓国語・スペイン語・ドイツ語・フランス語・ブラジルポルトガル語の辞書に、研究ごとの推定値、統合推定値、研究数、trimfill の見出しを追加。
+- `test/formatB2146-stage4.test.ts` を追加。全言語で未翻訳キーが露出しないこと、補完研究ラベルの連番を確認する。
+- 実行検証は行っていない。CI・typecheck・test は依頼者側での実行待ち。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは閲覧・参照・再現していない。公開ヘルプの記述のみ確認し、検索結果に混入した他パッケージのソースコード抜粋は使用していない。

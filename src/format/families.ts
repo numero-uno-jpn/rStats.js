@@ -648,7 +648,7 @@ const trimfill: Family = {
   test:(x)=>num0(x.k0) && (x.side==="left" || x.side==="right") && isObj(x.meta) &&
     isNumArray(x.TE) && isNumArray(x.seTE) && isBoolArray(x.filled),
   layout(x,ctx) {
-    return {head:[line(msg("trimfillNote",{k0:ctx.num(x.k0 as number),side:String(x.side)})),...metaSummary(x.meta as Obj,ctx)],
+    return {head:[line(msg("trimfillNote",{k0:ctx.num(x.k0 as number),side:{label:String(x.side)}})),...metaSummary(x.meta as Obj,ctx)],
       used:new Set(Object.keys(x))};
   },
 };

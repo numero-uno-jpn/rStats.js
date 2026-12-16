@@ -76,6 +76,10 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
   term, and `survfitCoxph` refuses a fit whose variance the ids made robust (D1493). experiments/levels146/09-fixes/02,
   03.
 
+
+- **Meta-analysis study labels:** `studlab` is accepted by the meta-analysis functions as one non-empty label per input study (duplicates are allowed). Results retain the labels; `metainf`, `metacum` and `trimfill` carry them into their step and filled-study rows. The formatted meta-analysis output uses them as row names.
+- **`format`, `print` and `toBlocks` back-transformation:** ratio measures (OR, RR, HR, IRR and ROM) are exponentiated for display by default; `backtransf: false` keeps the logarithmic scale.
+
 ### Changed
 
 - The results of `confint`, `predict`, `glmConfint`, `glmPredict`, `confintRma`, `predictRma`, `predictRmaMv`,
