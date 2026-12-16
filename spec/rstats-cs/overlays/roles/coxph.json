@@ -1,0 +1,54 @@
+{
+  "formatVersion": "0.1.0",
+  "function": "coxph",
+  "file": "functions/hypothesis-tests/coxph.json",
+  "overloads": [
+    {
+      "overload": "sig-02",
+      "columnRoles": [
+        {
+          "selector": {
+            "kind": "formula-call-argument",
+            "call": "Surv",
+            "position": 1
+          },
+          "role": "time",
+          "acceptedScales": [
+            "survival-time",
+            "continuous"
+          ],
+          "evidence": "The formula example names Surv(time, status); the array-form time argument is documented as follow-up/stop times."
+        },
+        {
+          "selector": {
+            "kind": "formula-call-argument",
+            "call": "Surv",
+            "position": 2
+          },
+          "role": "event",
+          "acceptedScales": [
+            "binary",
+            "nominal"
+          ],
+          "evidence": "The event indicator is documented in the status argument and the formula example places it second in Surv()."
+        },
+        {
+          "selector": {
+            "kind": "formula-call-argument",
+            "call": "strata",
+            "position": 1
+          },
+          "role": "strata",
+          "acceptedScales": [
+            "nominal",
+            "ordinal"
+          ],
+          "evidence": "The levels option explicitly identifies a factor or strata() column and describes its reference ordering."
+        }
+      ],
+      "keys": {
+        "options.levels": "event"
+      }
+    }
+  ]
+}

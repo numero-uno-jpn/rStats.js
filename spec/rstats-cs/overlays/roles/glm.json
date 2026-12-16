@@ -1,0 +1,43 @@
+{
+  "formatVersion": "0.1.0",
+  "function": "glm",
+  "file": "functions/models/glm.json",
+  "overloads": [
+    {
+      "overload": "formula",
+      "columnRoles": [
+        {
+          "selector": {
+            "kind": "formula-side",
+            "side": "left"
+          },
+          "role": "response",
+          "acceptedScales": [
+            "continuous",
+            "binary",
+            "count",
+            "nominal"
+          ],
+          "evidence": "The formula documentation identifies the left-hand response and gives both numeric and binomial-label response forms."
+        },
+        {
+          "selector": {
+            "kind": "formula-term-column",
+            "side": "right"
+          },
+          "role": "predictor",
+          "acceptedScales": [
+            "continuous",
+            "ordinal",
+            "binary",
+            "nominal"
+          ],
+          "evidence": "The formula documentation describes model terms on the right-hand side; levels metadata explicitly identifies right-hand factor columns."
+        }
+      ],
+      "keys": {
+        "options.levels": "predictor"
+      }
+    }
+  ]
+}

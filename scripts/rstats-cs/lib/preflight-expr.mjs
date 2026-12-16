@@ -3,7 +3,7 @@
  * Supported syntax is deliberately limited to literals, input paths, comparisons,
  * boolean operators, parentheses, and a fixed set of aggregate predicates.
  */
-const TOKEN = /\\s*(?:(\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?)|("(?:\\\\.|[^"\\\\])*"|'(?:\\\\.|[^'\\\\])*')|(<=|>=|==|!=|<|>)|([A-Za-z_$][A-Za-z0-9_$]*(?:\\.[A-Za-z_$][A-Za-z0-9_$]*)*)|(\\()|(\\))|(,))/gy;
+const TOKEN = /\s*(?:(\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(<=|>=|==|!=|<|>)|([A-Za-z_$][A-Za-z0-9_$]*(?:\.[A-Za-z_$][A-Za-z0-9_$]*)*)|(\()|(\))|(,))/gy;
 const FUNCTIONS = new Set(["length","isFinite","allFinite","allNonNegativeFinite","isInteger","allInteger"]);
 export function parsePreflightExpression(source) {
   if (typeof source !== "string" || !source.trim()) throw new SyntaxError("Expression must be a non-empty string");
@@ -16,7 +16,7 @@ export function parsePreflightExpression(source) {
     offset = TOKEN.lastIndex;
     const [, number, quoted, operator, identifier, left, right, comma] = match;
     if (number) tokens.push({ type: "literal", value: Number(number) });
-    else if (quoted) tokens.push({ type: "literal", value: quoted[0] === '"' ? JSON.parse(quoted) : quoted.slice(1, -1).replace(/\\\\'/g, "'").replace(/\\\\\\\\/g, "\\\\") });
+    else if (quoted) tokens.push({ type: "literal", value: quoted[0] === '"' ? JSON.parse(quoted) : quoted.slice(1, -1).replace(/\\'/g, "'").replace(/\\\\/g, "\\") });
     else if (operator) tokens.push({ type: "operator", value: operator });
     else if (identifier) tokens.push({ type: "identifier", value: identifier });
     else if (left) tokens.push({ type: "left" });
