@@ -45,3 +45,5 @@
 - クリーンルーム補足: 公開ヘルプを検索した際、検索結果に別パッケージのソースコード抜粋が混入したため、その抜粋は読まず、実装根拠にも使用していない。
 
 - 見直し: 研究ラベルの入力は trimfill・metapropGlmm にも対応。trimfill は元データのうち実際に採用した研究だけを補完後の配列に対応させる。metaSubgroup・metainf・metacum の共通オプションも長さを検査する。側の語は8言語のラベルで表示。
+
+- 追加の整合性修正: `metaSubgroup`・`metacum`・`trimfill`・`metapropGlmm` の option-key 検査に `studlab` を含め、型定義と実行時検査を一致させた。trimfill 内の pooled meta にも元の `sm` を引き継ぎ、指数変換を有効にした。
