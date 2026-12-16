@@ -1,5 +1,79 @@
 [
   {
+    "file": "causal-1.json",
+    "function": "trimWeights",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "causal-1.json",
+    "function": "trimWeights",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "causal-1.json",
+    "function": "trimWeights",
+    "index": 2,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "causal-1.json",
+    "function": "trimWeights",
+    "index": 3,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "descriptive-1.json",
+    "function": "completeCases",
+    "index": 0,
+    "triggerTrue": false,
+    "baselineResults": [
+      null
+    ],
+    "reason": "baseline-undetermined"
+  },
+  {
+    "file": "descriptive-1.json",
+    "function": "cor",
+    "index": 0,
+    "triggerTrue": false,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "descriptive-1.json",
+    "function": "cor",
+    "index": 3,
+    "triggerTrue": false,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "descriptive-1.json",
+    "function": "cov",
+    "index": 0,
+    "triggerTrue": false,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "descriptive-1.json",
+    "function": "cov",
+    "index": 3,
+    "triggerTrue": false,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
     "file": "descriptive-1.json",
     "function": "ewma",
     "index": 0,
@@ -27,7 +101,149 @@
   },
   {
     "file": "descriptive-1.json",
+    "function": "IQR",
+    "index": 1,
+    "triggerTrue": false,
+    "baselineResults": [
+      false
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "descriptive-1.json",
     "function": "medianChart",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "descriptive-1.json",
+    "function": "ocCurves",
+    "index": 0,
+    "triggerTrue": false,
+    "baselineResults": [
+      false,
+      false,
+      false
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "descriptive-1.json",
+    "function": "processCapability",
+    "index": 0,
+    "triggerTrue": false,
+    "baselineResults": [
+      false,
+      false,
+      false
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "descriptive-1.json",
+    "function": "quantile",
+    "index": 1,
+    "triggerTrue": false,
+    "baselineResults": [
+      false,
+      false
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "descriptive-1.json",
+    "function": "quantile",
+    "index": 2,
+    "triggerTrue": false,
+    "baselineResults": [
+      false,
+      false
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "descriptive-1.json",
+    "function": "tabulate",
+    "index": 0,
+    "triggerTrue": false,
+    "baselineResults": [
+      false
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "distributions-1.json",
+    "function": "dgamma",
+    "index": 0,
+    "triggerTrue": false,
+    "baselineResults": [
+      false,
+      false
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "distributions-1.json",
+    "function": "pgamma",
+    "index": 0,
+    "triggerTrue": false,
+    "baselineResults": [
+      false,
+      false,
+      false
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "distributions-1.json",
+    "function": "qgamma",
+    "index": 0,
+    "triggerTrue": false,
+    "baselineResults": [
+      false,
+      false
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "distributions-1.json",
+    "function": "qsmirnov",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "distributions-1.json",
+    "function": "qsmirnov",
+    "index": 2,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "distributions-1.json",
+    "function": "setRandomSeed",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [
+      true
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "format-1.json",
+    "function": "print",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "format-1.json",
+    "function": "toBlocks",
     "index": 0,
     "triggerTrue": true,
     "baselineResults": [],
@@ -54,6 +270,193 @@
     "reason": "trigger-or-baseline-mismatch"
   },
   {
+    "file": "hypothesis-tests-1.json",
+    "function": "corTest",
+    "index": 0,
+    "triggerTrue": false,
+    "baselineResults": [
+      false,
+      false
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "hypothesis-tests-1.json",
+    "function": "corTest",
+    "index": 4,
+    "triggerTrue": false,
+    "baselineResults": [
+      false,
+      false
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "hypothesis-tests-1.json",
+    "function": "extractAIC",
+    "index": 3,
+    "triggerTrue": false,
+    "baselineResults": [
+      false
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "hypothesis-tests-2.json",
+    "function": "factanal",
+    "index": 2,
+    "triggerTrue": false,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "hypothesis-tests-2.json",
+    "function": "fisherTest",
+    "index": 3,
+    "triggerTrue": false,
+    "baselineResults": [
+      false,
+      false
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "hypothesis-tests-2.json",
+    "function": "mcnemarTest",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [
+      true
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "hypothesis-tests-2.json",
+    "function": "metagen",
+    "index": 2,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "hypothesis-tests-2.json",
+    "function": "metagen",
+    "index": 3,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "hypothesis-tests-2.json",
+    "function": "netmeta",
+    "index": 6,
+    "triggerTrue": false,
+    "baselineResults": [
+      false
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "hypothesis-tests-2.json",
+    "function": "numDEpi",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "hypothesis-tests-2.json",
+    "function": "numDEpi",
+    "index": 2,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "hypothesis-tests-2.json",
+    "function": "numDEpi",
+    "index": 3,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "hypothesis-tests-2.json",
+    "function": "numDEpi",
+    "index": 4,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "hypothesis-tests-2.json",
+    "function": "numDEpi",
+    "index": 5,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "hypothesis-tests-3.json",
+    "function": "omega",
+    "index": 0,
+    "triggerTrue": false,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "hypothesis-tests-3.json",
+    "function": "omega",
+    "index": 5,
+    "triggerTrue": false,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "hypothesis-tests-3.json",
+    "function": "pAdjust",
+    "index": 3,
+    "triggerTrue": false,
+    "baselineResults": [
+      false,
+      false,
+      false
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "hypothesis-tests-3.json",
+    "function": "pAdjust",
+    "index": 4,
+    "triggerTrue": false,
+    "baselineResults": [
+      false,
+      false,
+      false
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "hypothesis-tests-3.json",
+    "function": "pAdjust",
+    "index": 5,
+    "triggerTrue": false,
+    "baselineResults": [
+      false,
+      false,
+      false
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "hypothesis-tests-3.json",
+    "function": "pageTest",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
     "file": "hypothesis-tests-3.json",
     "function": "pageTest",
     "index": 1,
@@ -63,33 +466,76 @@
   },
   {
     "file": "hypothesis-tests-3.json",
-    "function": "powerFree1wayTest",
-    "index": 0,
+    "function": "pageTest",
+    "index": 2,
     "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "hypothesis-tests-3.json",
+    "function": "pageTest",
+    "index": 3,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "hypothesis-tests-3.json",
+    "function": "powerCT",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "hypothesis-tests-3.json",
+    "function": "powerFree1wayTest",
+    "index": 5,
+    "triggerTrue": false,
     "baselineResults": [
-      false,
-      null
+      false
     ],
-    "reason": "baseline-undetermined"
+    "reason": "trigger-or-baseline-mismatch"
   },
   {
     "file": "hypothesis-tests-4.json",
-    "function": "survfit",
-    "index": 2,
-    "triggerTrue": true,
+    "function": "smoothRoc",
+    "index": 7,
+    "triggerTrue": false,
     "baselineResults": [
-      false,
-      null,
-      false,
-      false,
       false,
       false
     ],
-    "reason": "baseline-undetermined"
+    "reason": "trigger-or-baseline-mismatch"
   },
   {
     "file": "hypothesis-tests-4.json",
-    "function": "survregPredict",
+    "function": "ssizeCT",
+    "index": 2,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "hypothesis-tests-4.json",
+    "function": "ssizeCT",
+    "index": 3,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "hypothesis-tests-4.json",
+    "function": "ssizeCT",
+    "index": 6,
+    "triggerTrue": false,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "hypothesis-tests-4.json",
+    "function": "ssizeEpi",
     "index": 2,
     "triggerTrue": false,
     "baselineResults": [
@@ -99,8 +545,76 @@
   },
   {
     "file": "hypothesis-tests-4.json",
-    "function": "vcalc",
-    "index": 6,
+    "function": "survfit",
+    "index": 2,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "hypothesis-tests-4.json",
+    "function": "survfit",
+    "index": 3,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "hypothesis-tests-4.json",
+    "function": "survfit",
+    "index": 4,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "hypothesis-tests-4.json",
+    "function": "survfit",
+    "index": 5,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "hypothesis-tests-4.json",
+    "function": "tTest",
+    "index": 2,
+    "triggerTrue": false,
+    "baselineResults": [
+      false
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "hypothesis-tests-4.json",
+    "function": "timeROCAucDiff",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "hypothesis-tests-4.json",
+    "function": "timeROCAucDiff",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "hypothesis-tests-4.json",
+    "function": "tsumTOST",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [
+      null
+    ],
+    "reason": "baseline-undetermined"
+  },
+  {
+    "file": "hypothesis-tests-4.json",
+    "function": "TukeyHSD",
+    "index": 3,
     "triggerTrue": false,
     "baselineResults": [
       false
@@ -115,11 +629,1214 @@
     "baselineResults": [
       false,
       true,
-      true,
+      true
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "hypothesis-tests-4.json",
+    "function": "wilcoxTest",
+    "index": 4,
+    "triggerTrue": false,
+    "baselineResults": [
       false,
       false,
       false
     ],
     "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "hypothesis-tests-4.json",
+    "function": "wilcoxTest",
+    "index": 5,
+    "triggerTrue": false,
+    "baselineResults": [
+      false,
+      false,
+      false
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "hypothesis-tests-4.json",
+    "function": "wpCorrelation",
+    "index": 0,
+    "triggerTrue": false,
+    "baselineResults": [
+      true,
+      true
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "io-1.json",
+    "function": "readXlsx",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "io-1.json",
+    "function": "readXlsx",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "io-1.json",
+    "function": "readXlsx",
+    "index": 2,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "mixed-1.json",
+    "function": "clmmAnova",
+    "index": 0,
+    "triggerTrue": false,
+    "baselineResults": [
+      null
+    ],
+    "reason": "baseline-undetermined"
+  },
+  {
+    "file": "mixed-1.json",
+    "function": "confintGlmer",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "mixed-1.json",
+    "function": "confintLmer",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "mixed-1.json",
+    "function": "coxmeAnova",
+    "index": 0,
+    "triggerTrue": false,
+    "baselineResults": [
+      null
+    ],
+    "reason": "baseline-undetermined"
+  },
+  {
+    "file": "mixed-1.json",
+    "function": "glmerAnova",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "mixed-1.json",
+    "function": "lmerAnova",
+    "index": 4,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "mixed-1.json",
+    "function": "lmerContest",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "mixed-1.json",
+    "function": "lmerContest",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "mixed-1.json",
+    "function": "lmerContest",
+    "index": 2,
+    "triggerTrue": false,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "models-1.json",
+    "function": "clmAnova",
+    "index": 0,
+    "triggerTrue": false,
+    "baselineResults": [
+      null,
+      null
+    ],
+    "reason": "baseline-undetermined"
+  },
+  {
+    "file": "models-1.json",
+    "function": "cvGlmnet",
+    "index": 1,
+    "triggerTrue": false,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "models-1.json",
+    "function": "cvGlmnet",
+    "index": 3,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "models-1.json",
+    "function": "cvGlmnet",
+    "index": 4,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "models-1.json",
+    "function": "geeglm",
+    "index": 4,
+    "triggerTrue": false,
+    "baselineResults": [
+      false
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "models-1.json",
+    "function": "glmNbAnova",
+    "index": 0,
+    "triggerTrue": false,
+    "baselineResults": [
+      null
+    ],
+    "reason": "baseline-undetermined"
+  },
+  {
+    "file": "models-1.json",
+    "function": "glm",
+    "index": 5,
+    "triggerTrue": false,
+    "baselineResults": [
+      false,
+      false
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "models-1.json",
+    "function": "glm",
+    "index": 6,
+    "triggerTrue": false,
+    "baselineResults": [
+      false,
+      false
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "models-1.json",
+    "function": "glm",
+    "index": 7,
+    "triggerTrue": false,
+    "baselineResults": [
+      false,
+      false
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "models-1.json",
+    "function": "glm",
+    "index": 8,
+    "triggerTrue": false,
+    "baselineResults": [
+      false,
+      false
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "models-1.json",
+    "function": "glm",
+    "index": 9,
+    "triggerTrue": false,
+    "baselineResults": [
+      false,
+      false
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "models-1.json",
+    "function": "glm",
+    "index": 10,
+    "triggerTrue": false,
+    "baselineResults": [
+      false
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "models-1.json",
+    "function": "glmnetCoef",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "models-1.json",
+    "function": "glmnetCoef",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "models-1.json",
+    "function": "glmnetPredict",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "models-1.json",
+    "function": "glmnetPredict",
+    "index": 3,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "models-1.json",
+    "function": "glmnetPredict",
+    "index": 4,
+    "triggerTrue": false,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "models-1.json",
+    "function": "glmnet",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "models-1.json",
+    "function": "glmnet",
+    "index": 2,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "models-1.json",
+    "function": "glmnet",
+    "index": 6,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "models-1.json",
+    "function": "loglmAnova",
+    "index": 0,
+    "triggerTrue": false,
+    "baselineResults": [
+      null,
+      null,
+      null
+    ],
+    "reason": "baseline-undetermined"
+  },
+  {
+    "file": "models-1.json",
+    "function": "mleProfile",
+    "index": 2,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "models-1.json",
+    "function": "mleProfile",
+    "index": 3,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "models-1.json",
+    "function": "mle",
+    "index": 3,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "models-1.json",
+    "function": "multinomAnova",
+    "index": 0,
+    "triggerTrue": false,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "models-1.json",
+    "function": "multinomConfint",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "models-1.json",
+    "function": "multinomConfint",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "models-1.json",
+    "function": "nlsAnova",
+    "index": 0,
+    "triggerTrue": false,
+    "baselineResults": [
+      null
+    ],
+    "reason": "baseline-undetermined"
+  },
+  {
+    "file": "models-1.json",
+    "function": "nls",
+    "index": 5,
+    "triggerTrue": false,
+    "baselineResults": [
+      false
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "models-1.json",
+    "function": "polrAnova",
+    "index": 0,
+    "triggerTrue": false,
+    "baselineResults": [
+      null
+    ],
+    "reason": "baseline-undetermined"
+  },
+  {
+    "file": "models-1.json",
+    "function": "polrAnova",
+    "index": 1,
+    "triggerTrue": false,
+    "baselineResults": [
+      null
+    ],
+    "reason": "baseline-undetermined"
+  },
+  {
+    "file": "models-1.json",
+    "function": "qvcalc",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [
+      null
+    ],
+    "reason": "baseline-undetermined"
+  },
+  {
+    "file": "models-1.json",
+    "function": "thetaMd",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "models-1.json",
+    "function": "thetaMd",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "models-1.json",
+    "function": "thetaMl",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "models-1.json",
+    "function": "thetaMl",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "models-1.json",
+    "function": "thetaMl",
+    "index": 2,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "models-1.json",
+    "function": "thetaMl",
+    "index": 3,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "models-1.json",
+    "function": "thetaMl",
+    "index": 4,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "models-1.json",
+    "function": "thetaMm",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "models-1.json",
+    "function": "thetaMm",
+    "index": 2,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "multivariate-1.json",
+    "function": "ckmeans",
+    "index": 7,
+    "triggerTrue": true,
+    "baselineResults": [
+      false,
+      null
+    ],
+    "reason": "baseline-undetermined"
+  },
+  {
+    "file": "multivariate-1.json",
+    "function": "kmeans",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "multivariate-1.json",
+    "function": "kmeans",
+    "index": 4,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "multivariate-1.json",
+    "function": "manova",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "multivariate-1.json",
+    "function": "naiveBayes",
+    "index": 5,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "multivariate-1.json",
+    "function": "naiveBayes",
+    "index": 6,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "multivariate-1.json",
+    "function": "princomp",
+    "index": 2,
+    "triggerTrue": false,
+    "baselineResults": [
+      false
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "multivariate-1.json",
+    "function": "promax",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [
+      true
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "numerics-1.json",
+    "function": "constrOptim",
+    "index": 3,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "numerics-1.json",
+    "function": "constrOptim",
+    "index": 4,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "numerics-1.json",
+    "function": "integrate",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "numerics-1.json",
+    "function": "integrate",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "numerics-1.json",
+    "function": "integrate",
+    "index": 2,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "numerics-1.json",
+    "function": "integrate",
+    "index": 3,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "numerics-1.json",
+    "function": "integrate",
+    "index": 5,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "numerics-1.json",
+    "function": "jacobian",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "numerics-1.json",
+    "function": "nlm",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "numerics-1.json",
+    "function": "nlm",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "numerics-1.json",
+    "function": "nlm",
+    "index": 3,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "numerics-1.json",
+    "function": "nlm",
+    "index": 4,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "numerics-1.json",
+    "function": "nlminb",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "numerics-1.json",
+    "function": "nlminb",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "numerics-1.json",
+    "function": "nlminb",
+    "index": 2,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "numerics-1.json",
+    "function": "ode",
+    "index": 2,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "numerics-1.json",
+    "function": "optim",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "numerics-1.json",
+    "function": "optim",
+    "index": 2,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "numerics-1.json",
+    "function": "optim",
+    "index": 3,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "numerics-1.json",
+    "function": "optim",
+    "index": 4,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "numerics-1.json",
+    "function": "optim",
+    "index": 5,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "numerics-1.json",
+    "function": "optimize",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "numerics-1.json",
+    "function": "optimize",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "numerics-1.json",
+    "function": "optimize",
+    "index": 2,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "numerics-1.json",
+    "function": "optimize",
+    "index": 3,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "numerics-1.json",
+    "function": "optimize",
+    "index": 4,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "numerics-1.json",
+    "function": "uniroot",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "numerics-1.json",
+    "function": "uniroot",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "numerics-1.json",
+    "function": "uniroot",
+    "index": 4,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "numerics-1.json",
+    "function": "uniroot",
+    "index": 5,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "smoothing-1.json",
+    "function": "anovaLoess",
+    "index": 0,
+    "triggerTrue": false,
+    "baselineResults": [
+      null
+    ],
+    "reason": "baseline-undetermined"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "adfTest",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "adfTest",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "ar",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "ar",
+    "index": 2,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "autoArima",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "autoArima",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "autoArima",
+    "index": 2,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "croston",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "croston",
+    "index": 2,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "decompose",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "decompose",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "forecastFromArima",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "forecastFromArima",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "forecast",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "forecast",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "fourier",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "fourier",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "fourier",
+    "index": 2,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "fourier",
+    "index": 3,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "fourier",
+    "index": 4,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "holtWinters",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "holtWinters",
+    "index": 3,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "holtWinters",
+    "index": 4,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "hw",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "kernel",
+    "index": 2,
+    "triggerTrue": true,
+    "baselineResults": [
+      false,
+      null,
+      false
+    ],
+    "reason": "baseline-undetermined"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "kernel",
+    "index": 4,
+    "triggerTrue": false,
+    "baselineResults": [
+      false,
+      false,
+      false
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "kpssStatistic",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "kpssStatistic",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "kpssStatistic",
+    "index": 2,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "ocsbTest",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "predictAr",
+    "index": 1,
+    "triggerTrue": false,
+    "baselineResults": [
+      false,
+      false,
+      false
+    ],
+    "reason": "trigger-or-baseline-mismatch"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "runsTest",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [
+      null
+    ],
+    "reason": "baseline-undetermined"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "runsTest",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [
+      null
+    ],
+    "reason": "baseline-undetermined"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "seasonaldummy",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "seasonaldummy",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "seasonaldummy",
+    "index": 2,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "stl",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "stl",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "stlf",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "stlf",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "stlm",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "stlm",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "terasvirtaTest",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "thetaf",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "thetaf",
+    "index": 1,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
+  },
+  {
+    "file": "timeseries-1.json",
+    "function": "tsCV",
+    "index": 0,
+    "triggerTrue": true,
+    "baselineResults": [],
+    "reason": "no-baseline-call-for-overload"
   }
 ]
