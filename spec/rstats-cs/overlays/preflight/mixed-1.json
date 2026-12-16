@@ -10,7 +10,7 @@
           "when": "fit is not a result returned by glmer (here, an lm result)",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "The input must be a fitted glmer result. Determining the fit class and required model components requires inspecting the fitted object."
+            "description": "The input must be a fitted glmer result; determining the fit class and required model components requires inspecting the fitted object."
           }
         }
       ]
@@ -59,7 +59,7 @@
           "when": "type is not one of the allowed prediction types",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+            "description": "type must be one of the documented clmm prediction types; validate the finite prediction-type set with the ordinary form-choice control."
           }
         },
         {
@@ -67,7 +67,7 @@
           "when": "newdata is a data frame from which the number of rows cannot be determined",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "newdata is a DataFrame represented as an object of columns. The DSL has no data-frame row-count accessor, and object length is not the number of rows."
+            "description": "newdata is a DataFrame represented as an object of columns; the DSL has no row-count accessor for that representation, and object length is not the number of rows."
           }
         },
         {
@@ -135,7 +135,7 @@
           "when": "quadrature is requested with more than one random-effects term or column",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The number of random-effects terms/columns is encoded in the formula's random-effects AST and any expanded factor columns. The DSL cannot parse or count those terms."
+            "description": "The number of random-effects terms/columns is encoded in the formula's random-effects AST and factor expansion; the DSL cannot parse or count those terms."
           }
         },
         {
@@ -143,7 +143,7 @@
           "when": "start has the wrong length for the thresholds, fixed effects and variance parameters",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "The required start length is the sum of threshold parameters, fixed-effect design columns, and random-effect variance parameters after formula/factor expansion; this count must be constructed from the model specification."
+            "description": "The required start length is derived from threshold parameters, fixed-effect design columns, and random-effect variance parameters after formula/factor expansion; it must be computed from the model specification."
           }
         },
         {
@@ -196,7 +196,7 @@
           "when": "method is \"profile\" (the default) and the fit was made with nAGQ = 0",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "The method defaults to profile, and compatibility depends on the nAGQ setting stored in the fitted glmer object's call; that fit metadata is not a separate scalar argument."
+            "description": "The default profile method is incompatible with a fit created using nAGQ=0; nAGQ is stored in the fitted glmer object's call and requires fit metadata."
           }
         },
         {
@@ -284,7 +284,7 @@
           "when": "type is neither \"lp\" nor \"risk\"",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+            "description": "type must be either lp or risk; validate these two literal prediction types with the ordinary form-choice control."
           }
         }
       ]
@@ -306,7 +306,7 @@
           "when": "the left-hand side of the formula is not Surv(time, status) or Surv(start, stop, status)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The left-hand side must parse as a Surv call with exactly two or three arguments. This requires inspecting the formula AST and its call name/argument count."
+            "description": "The left-hand side must parse as a Surv call with exactly two or three arguments; this requires inspecting the formula AST, call name, and argument count."
           }
         },
         {
@@ -314,7 +314,7 @@
           "when": "the formula has no random effects term",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The formula must contain at least one random-effects term. The DSL has no formula parser or random-term AST counter."
+            "description": "The formula must contain at least one random-effects term; the DSL has no formula parser or random-term AST counter."
           }
         },
         {
@@ -404,7 +404,7 @@
           "when": "the array of fits contains only glm fits, none of glmer or lmer",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "The array elements must be inspected to determine whether at least one is a glmer or lmer fit; this is a fit-class check over a collection, not a scalar input guard."
+            "description": "The array elements must be inspected to determine whether at least one is a glmer or lmer fit; this is a fit-class check over a collection."
           }
         },
         {
@@ -458,7 +458,7 @@
           "when": "newoffset is given without newdata, or when the fit's offset was given as a column name",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "This condition depends on whether newoffset is present without newdata, or whether the fitted model stored its offset as a column name. The first requires object-key presence and the second requires fit-call metadata; neither is exposed by a fixed path."
+            "description": "The condition combines presence of newoffset without newdata with fit-call metadata about an offset supplied as a column name. The DSL has no object-key-presence predicate and cannot inspect the fitted call metadata."
           }
         }
       ]
@@ -550,7 +550,7 @@
           "when": "poisson response with a non-integer count and nAGQ <= 1",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "glmer condition 3 (poisson response with a non-integer count and nAGQ <= 1): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The response is the formula's left-hand-side column, whose name is dynamic. Checking that every Poisson count is an integer requires formula parsing, selecting that data column, and an elementwise integer predicate."
           }
         },
         {
@@ -566,7 +566,7 @@
           "when": "naAction is \"fail\" and a model variable has a missing value",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The missing-value check applies only to variables referenced by the formula and depends on naAction=\"fail\". The DSL cannot parse the formula to resolve those variable names and scan the selected data-frame columns."
+            "description": "The missing-value check applies only to variables referenced by the formula and depends on naAction=\"fail\". The DSL cannot parse the formula to resolve and scan the selected data-frame columns."
           }
         },
         {
@@ -574,7 +574,7 @@
           "when": "the start information of a random-effects column is above 2^40 (poisson counts near 1e12)",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "The threshold is computed from the information contributed by random-effects design columns at the starting values, including the response/weight scale. It requires constructing and evaluating the model design, not reading one fixed input field."
+            "description": "The start-information threshold is calculated from the random-effects design columns and the response/prior-weight scale at initial values. It requires constructing and evaluating the model design."
           }
         }
       ]
@@ -604,7 +604,7 @@
           "when": "the unsupported option ddf is given",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "ddf is restricted to the documented finite set of denominator-degrees-of-freedom methods; validate it with the ordinary form-choice control."
+            "description": "ddf is not accepted by lmerAnova; reject it as an unsupported option key rather than offering a denominator-df choice."
           }
         },
         {
@@ -612,7 +612,7 @@
           "when": "the unsupported option modelNames (or model.names) is given",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "modelNames is restricted to the documented finite set of naming modes; validate it with the ordinary form-choice control."
+            "description": "modelNames/model.names is not accepted by lmerAnova; reject it as an unsupported option key rather than offering a model-name choice."
           }
         },
         {
@@ -807,7 +807,7 @@
           "when": "the response contains an infinite value",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The response column is selected dynamically by the formula. A fixed-path check cannot inspect just that numeric response column, and allFinite on the entire data object would also reject nonnumeric factor/string columns."
+            "description": "The response is selected by the formula's left-hand side and must be scanned for Infinity. The DSL cannot parse the formula to resolve that column, and allFinite on the whole data frame would also inspect nonnumeric factor/string columns and reject NaN."
           }
         },
         {
@@ -875,7 +875,7 @@
           "when": "useU and reForm are both given",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition depends on whether both optional properties useU and reForm were explicitly supplied. The DSL has no object-key-presence predicate, and reading an omitted property yields the same unavailable value as an explicitly null reForm; a null comparison would miss non-null reForm values."
+            "description": "The condition depends on whether both optional properties useU and reForm were explicitly supplied. The DSL has no object-key-presence predicate, and an omitted reForm cannot be distinguished from an explicit null value."
           }
         },
         {
@@ -883,7 +883,7 @@
           "when": "newdata contains a grouping level the fit does not have and allowNewLevels is false",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "The newdata grouping values must be compared with the grouping levels retained in the fitted lmer object; this is a fit-metadata comparison, not a fixed-path input check."
+            "description": "newdata grouping values must be compared with grouping levels retained in the fitted lmer object; this requires inspecting fit metadata."
           }
         }
       ]
