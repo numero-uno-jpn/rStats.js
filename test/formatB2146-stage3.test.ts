@@ -78,3 +78,21 @@ describe("format 1.46.0 b2, stage 3", () => {
     expect(format(md)).toContain(String(Number(md.meta["TE.common"].toFixed(4))));
   });
 });
+
+// ChatGPT's review of (b2), F1: the refit of a Mantel-Haenszel or Peto fit (metainf, metacum) kept the labels of all
+// the studies and threw on the subsets; the labels now follow the rows refitted
+import { metabin } from "../src/meta/metabin.js";
+describe("format 1.46.0 b2: study labels of refitted Mantel-Haenszel and Peto fits", () => {
+  it("metainf and metacum keep the labels and give the same estimates as without them", () => {
+    const args = [[1, 2, 3], [10, 10, 10], [2, 1, 2], [10, 10, 10]] as const;
+    for (const method of ["MH", "Peto"] as const) {
+      const plain = metabin(...args, { method, sm: "OR" });
+      const labelled = metabin(...args, { method, sm: "OR", studlab: ["A", "B", "C"] });
+      for (const f of [metainf, metacum]) {
+        const a = f(plain), b = f(labelled);
+        expect(b.studlab).toEqual(["A", "B", "C"]);
+        expect(b.TE).toEqual(a.TE);
+      }
+    }
+  });
+});

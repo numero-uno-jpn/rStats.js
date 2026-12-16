@@ -1020,3 +1020,7 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   R4 式の列の並びにない値、R5 列の読み直し) をユーザーの決定で私が直した (chatgpt/ui-146 cce49f1b、check-8)。R1・R3・R6 は設計どおり。
   ついでにサンプルが式の列の levels の部品を出せない誤りも直した (resolveUiDefinition は keysFrom の levels をアプリに任せる方針)。
 - (b2) の独立レビューを ui の会話の ChatGPT に (ユーザーの決定 2026-12-17): chatgpt/levels-146-review-b2 (6258002f5d292776b6ae93fb6f27d375fd1119f2)、指示書 briefs/levels/chatgpt-review-b2fmt.ja.md、差分は (b2) の merge の前 (ab7f4193) から e3252be9 までの src。
+- (b2) の独立レビュー (ui の会話の ChatGPT、chatgpt/levels-146-review-b2 b5e06076、experiments/levels146/12-b2/review-chatgpt.md):
+  所見 1 件 F1 (確実、実行して再現): Mantel-Haenszel・Peto の fit に studlab を与えると metainf・metacum が "studlab must have the same
+  length" で止まる (refitOf が全研究のラベルを部分集合の当てはめ直しに渡す)。ラベルを当てはめ直す行に合わせて直した (metaextra.ts)、
+  試験 (formatB2146-stage3: MH・Peto でラベルが残り TE がラベルなしと同じ)。ほかの 6 項目は所見なし。

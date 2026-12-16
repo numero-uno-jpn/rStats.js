@@ -375,7 +375,11 @@ function refitOf(m: MetaResult): ((rows: readonly number[], over: MetaCommonOpti
   if (fit === undefined) return undefined;
   return (rows, over) => unreported(() => {
     const [x1, y1, x2, y2] = r.data.map((v) => rows.map((i) => v[i]!)) as [number[], number[], number[], number[]];
-    return fit(x1, y1, x2, y2, { ...r.options, ...over } as never);
+    // the studies' labels follow the rows refitted (the options keep the labels of all the studies; ChatGPT's review
+    // of 1.46.0 (b2), F1: metainf and metacum of a Mantel-Haenszel or Peto fit with studlab threw)
+    const labels = (r.options as { studlab?: readonly string[] }).studlab;
+    const options = labels === undefined ? r.options : { ...r.options, studlab: rows.map((i) => labels[i]!) };
+    return fit(x1, y1, x2, y2, { ...options, ...over } as never);
   });
 }
 
