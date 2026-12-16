@@ -23,13 +23,13 @@ describe("format 1.46.0 b2, stage 4", () => {
     const tf=trimfill({...metagen(TE2,seTE2,{studlab:filledLabels}),sm:"OR"});
     expect(tf.k0).toBe(2);
     const cases:Array<[FormatLocale,string,string,string,string,string,string,string,string,string]> = [
-      [localeJa(),"研究ごとの推定値:","統合推定値:","異質性","群間 (共通効果)","共通効果モデル","変量効果モデル","除外: Smith 2001","追加: Smith 2001 (k=1)","左"],
-      [localeZh(),"各研究的估计值：","合并估计值：","异质性","组间（共同效应）","共同效应模型","随机效应模型","排除：Smith 2001","加入：Smith 2001（k=1）","左"],
-      [localeKo(),"연구별 추정값:","통합 추정값:","이질성","그룹 간 (공통 효과)","공통 효과 모형","무작위 효과 모형","제외: Smith 2001","추가: Smith 2001 (k=1)","왼쪽"],
-      [localeEs(),"Estimaciones por estudio:","Estimaciones combinadas:","Heterogeneidad","Entre grupos (efecto común)","Modelo de efecto común","Modelo de efectos aleatorios","Se omite Smith 2001","Se añade Smith 2001 (k=1)","izquierda"],
-      [localeDe(),"Schätzungen je Studie:","Gepoolte Schätzungen:","Heterogenität","Zwischen Gruppen (gemeinsamer Effekt)","Common-Effect-Modell","Random-Effects-Modell","Ohne Studie Smith 2001","Studie Smith 2001 hinzugefügt (k=1)","links"],
-      [localeFr(),"Estimations par étude :","Estimations combinées :","Hétérogénéité","Entre les groupes (effet commun)","Modèle à effet commun","Modèle à effets aléatoires","Sans l’étude Smith 2001","Ajout de Smith 2001 (k=1)","gauche"],
-      [localePt(),"Estimativas por estudo:","Estimativas combinadas:","Heterogeneidade","Entre grupos (efeito comum)","Modelo de efeito comum","Modelo de efeitos aleatórios","Excluindo Smith 2001","Adicionando Smith 2001 (k=1)","esquerda"],
+      [localeJa(),"研究ごとの推定値:","統合推定値:","異質性","群間 (共通効果)","共通効果モデル","変量効果モデル","除外: Smith 2001","追加: Smith 2001 (k=1)","右"],
+      [localeZh(),"各研究的估计值：","合并估计值：","异质性","组间（共同效应）","共同效应模型","随机效应模型","排除：Smith 2001","加入：Smith 2001（k=1）","右"],
+      [localeKo(),"연구별 추정값:","통합 추정값:","이질성","그룹 간 (공통 효과)","공통 효과 모형","무작위 효과 모형","제외: Smith 2001","추가: Smith 2001 (k=1)","오른쪽"],
+      [localeEs(),"Estimaciones por estudio:","Estimaciones combinadas:","Heterogeneidad","Entre grupos (efecto común)","Modelo de efecto común","Modelo de efectos aleatorios","Se omite Smith 2001","Se añade Smith 2001 (k=1)","derecha"],
+      [localeDe(),"Schätzungen je Studie:","Gepoolte Schätzungen:","Heterogenität","Zwischen Gruppen (gemeinsamer Effekt)","Common-Effect-Modell","Random-Effects-Modell","Ohne Studie Smith 2001","Studie Smith 2001 hinzugefügt (k=1)","rechts"],
+      [localeFr(),"Estimations par étude :","Estimations combinées :","Hétérogénéité","Entre les groupes (effet commun)","Modèle à effet commun","Modèle à effets aléatoires","Sans l’étude Smith 2001","Ajout de Smith 2001 (k=1)","droite"],
+      [localePt(),"Estimativas por estudo:","Estimativas combinadas:","Heterogeneidade","Entre grupos (efeito comum)","Modelo de efeito comum","Modelo de efeitos aleatórios","Excluindo Smith 2001","Adicionando Smith 2001 (k=1)","direita"],
     ];
     for(const [locale,studyTitle,pooledTitle,hetTitle,between,common,random,omit,add,side] of cases){
       const mText=format(m,{locale}),sgText=format(sg,{locale}),infText=format(metainf(m),{locale}),cumText=format(metacum(m),{locale}),tfText=format(tf,{locale});
