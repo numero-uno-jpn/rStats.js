@@ -88,8 +88,6 @@ const labels: Record<string, string> = {
   response: "반응변수",
   intercept: "절편",
   weights: "가중치",
-  "w.common": "가중치 (공통 효과)",
-  "w.random": "가중치 (변량 효과)",
   power: "검정력",
   sigLevel: "유의수준",
   level: "수준",
