@@ -417,7 +417,7 @@ export function comparisonUsage(TE: ArrayLike<number>, seTE: ArrayLike<number>):
 
 /**
  * The counts of the `n` studies (or rows) of a meta-analysis of which those in `kept` were used; the others are left
- * out as missing (with the variable `reasonOf` names, when it does)
+ * out for `reason` (default "missing"), with the variable `variableOf` names when it does
  */
 export function studyUsage(
   n: number,

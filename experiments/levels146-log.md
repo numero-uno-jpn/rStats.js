@@ -475,3 +475,112 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
 - 一時的な事故: 機械で import を足す所が option-keys.mjs の生成ブロックの中だった。ブロックの外へ移す修正の 1 回目は、
   生成ブロックにもとからある import (isOptionsObject など) まで外へ出し、触っていない 6 ファイルも変えた → 6 ファイルを
   戻し、開始時 4b300def4 の生成ブロックと突き合わせて全ファイルを直した (ブロックは開始時とすべて同一を確認)。
+
+### 区切り 4 の続き (分野ごとの付け方の要点)
+- 検定 (htest): 2 標本は `Usage.ofSamples` (parts x・y、行番号は標本ごと)、x・g は入力の行と群の parts、対は pair、
+  分割表・成功数と試行数は与えた数の個数 (U3)。ROC は曲線に付け、auc・coords・ciAuc・varRoc・covRoc・smoothRoc・
+  ciCoords・rocTest は曲線から写す (rocTest のデータの形は応答と 2 つの予測子の行)。timeROC 一族・survivalROC・
+  seSpPPVNPV は time・delta・marker の行。
+- 当てはめ: 生存の配列の形 (coxph・survfit・survreg・cuminc・crr・survdiff・clogit) は使った行 (keep) と変数ごとの理由
+  (`keptUsage`)。rmst2 は共変量の欠測・0/1 以外の arm (notInLevels)・符号化できない status (invalidValue)。
+  glmnet・cvGlmnet・svyglm・match・weightit・balTab は欠測がエラーなので行すべて。btm は対戦の行、loglm は表のセルまたは
+  データの行、mauchlyTest・ppr・naiveBayes・lda も付けた。
+- 時系列の検定 11 (U16)、qccOverdispersionTest、ranktest・regtest。
+- 見落としの点検: 対象の検定と当てはめの return を機械で全部列挙し、付け方の印がない 35 個を目で確かめた
+  (多くは allPairs/manyOne の展開や内側の呼び出し)。本当に抜けていたのは icc と kappamFleiss の早い return の 2 つで、
+  直した。派生 135 は reported(…, 当てはめ) か inheritUsage を静的に確かめ、配列を返す 5 つ (predictCrr・coxmePredict・
+  geePredict・nlsVcov・mle の 2 つ) を対象から外した。
+- 結果の型: 対象 299 関数の結果の interface 168 個に `extends DataUsageResult` を機械で足した
+  (`06-datausage/types-check.mjs`)。名前のない型 (confint の { lower, upper }・predict・glmConfint・predictRma・regtest・
+  netmeasures・predictRmaMv・boxTest・dmTest・checkresiduals など) と netsplit の Record は、実行時には付くが型には
+  出ていない (次に渡すこと)。公開の型は tests と mixed の入口から export。
+
+## 2026-12-16 (セッション 86、実装のエージェント) — 区切り 5: 試験
+
+- 新しい試験 `test/dataUsage146.test.ts` (19 件): R の probe の値 (lm・glm の nobs 5・naprint 3、nls 7、対の t 4 対、
+  2 標本 6 + 5、cor.test 4、Friedman・Quade のブロック、kruskal の式、t の式と並びにない値 (df 4)、na.fail のエラー、
+  chisq 7、メタ分析 k 4 / 6、coxph n 7・n.id 5、survfit n 9・n.id 6、lmer nobs 9・ngrps 4) と、R なしの数え方 (不変式
+  `nInput = nUsed + Σ count`、行番号、複数の変数、群の parts、派生の結果の写し、比較の parts、入れ子、throw の後、roc、
+  format に出ないこと)。最初の実行で 3 件落ちた (外れ): nls の重み 0 が数えられていない (自前の frame の当てはめでは
+  modelFrame が記録しない → `formulaMissing` が重み 0 も記録するよう直した)、metagen は NaN をエラーにする (metamean に
+  替えた)、群の parts の行番号は入力の行なので part の nInput より大きくてよい (試験の不変式を直した)。
+- 全体の試験 1 回目 (Node 24、欄を足した後): 13291 件のうち 68 件・24 ファイルが落ちた。内訳:
+  - 結果を丸ごと比べる (toEqual) 15 ファイル → 補助 `test/helpers/ignoreDataUsage.ts` (vitest の equality tester で、
+    どちらかに dataUsage があれば両方から外して比べる) を import する 1 行を機械で足した。
+  - 手で直した 6 ファイル: ttest (R の値を結果の展開から作る所)、tdroc119Edge (Object.values)、issue44 (内部の
+    labelledGroups → toMatchObject)、gee (geeQIC の欄の一覧と統計量の分け方)、fuzz1351-regression-ordinal.shared
+    (predict の欄を flat する所)、coxph は補助で足りた。
+  - src 側を直した: emmeans・emtrends の「グリッドのリスト」(EmmList) には付けない (各グリッドに付く。format1442・
+    emmeans135 が欄の一覧で落ちた)、rmst2 の除外の理由 (fixture の「完全な行」の比較)。
+  - unknownOptions: option-keys.mjs の出力と違う 2 ファイル (lda の生成行の位置、naiveBayes のキーの順) → スクリプト
+    自身の --write の出力を採用 (生成ブロックの中だけ、試験で確認)。fuzzCoverage: naiveBayes のキーの順が変わり todo の
+    hash が変わった → `fuzz-coverage.mjs --write-todo` (変わったのは naiveBayes の 1 行と coverage.json の同じ所だけ)。
+
+### Choices (ユーザーが後で 1 件ずつ決める。実装は推奨どおり)
+- **U1 集め方**: 推奨 = 関数が受け皿 (`Usage`) を作って補助に渡し、遠い所だけ `withUsage` (try/finally) の受け皿に書く。
+  出口は attachUsage・recordNaAction、派生は reported(…, fit) の given から写す。他の案 = 設計書どおり出口の reported() が
+  その場の受け皿から付ける。理由: 入口の印がないため、throw した呼び出しの記録が次の呼び出しに混ざる。reported を通らない
+  出口 (tTest など) も多い。
+- **U2 対象の範囲 (299 関数、targets.json)**: 推奨 = 検定 109 (htest のデータを取る関数すべて: 効果量・一致度・ROC・
+  Bland-Altman を含む、時系列の検定 11 を含む)、当てはめ 55 (回帰・GLM・混合・生存・メタ分析・lda/manova/naiveBayes・
+  loess/ppr・match/weightit/balTab)、派生 135。付けないもの: 検出力・標本サイズ・デザイン (データの行がない)、
+  tsumTOST (要約統計量)、分布・特殊関数・線形代数・数値計算・記述統計の要約、描画のデータ (plot)、時系列の当てはめ
+  (arima・ets など、NaN の扱いが別)、多変量の当てはめ以外 (pca・kmeans・cancor・factanal・ca)、平滑化の loess/ppr 以外、
+  mle (行がない)、escalc・vcalc・pairwise・netconnection (データの変換)、splines・modelMatrix・aggregate・xtabs、
+  thetaMd/Ml/Mm、配列・数・名前つきの Record を返す関数 (残差・てこ比・netrank・netleague・dummyCoef・tsSmooth:
+  欄を足すと値と区別できない)。他の案 = 時系列の検定も外す、描画のデータにも付ける。
+- **U3 数の表の単位**: 推奨 = 与えた数の個数 (分割表のセル、成功数と試行数の群; binomTest(7, 20) は 1)。欠測の群を除く
+  propTest と行番号が合う。他の案 = 数えた観測の総数 (表の合計)。表示 (次のエージェント) で「n = 4」が紛らわしいなら、
+  表の検定は行を出さない手もある。
+- **U4 重み 0**: 推奨 = 重みを取るすべての当てはめで zeroWeight (R の lm・glm・nls の nobs と一致を probe で確認。
+  rq・生存・free1way なども同じ扱い)。他の案 = lm・glm だけ。
+- **U5 Wilcoxon の差 0**: 推奨 = 除外に数えない (方法の一部)。対の Inf − Inf は nonFinite で除外。
+- **U6 式の形の parts**: 推奨 = 式の形はデータの行だけ (群ごとの parts なし)、ベクトルの形は標本・群ごとの parts。
+  他の案 = 式の形にも群の parts (群の列の値から作る)。
+- **U7 当てはめの比較の parts**: 推奨 = 位置で "1"・"2"…、上の欄は最初の当てはめ。mediate などの 2 つのモデルも同じ。
+- **U8 重みの変数名**: 推奨 = いつも "(weights)" (R の model frame の名前)、列名で与えても。
+- **U9 群名の欠測**: 推奨 = ベクトルの形は missingLabel (g)、式の形は missing (列名)。
+- **U10 式の中の関数の NaN (log(-1))**: 推奨 = missing と式の中の名前 ("log(x)")。他の案 = invalidValue。
+- **U11 メタ分析の情報のない表 (drop00)**: 推奨 = invalidValue、変数 "table" (rmaMh・rmaPeto・rmaGlmm)。
+- **U12 混合モデルの群**: 推奨 = parts に因子の名前で unit "subject" (union に "group" がない)、rows は入力の初出順の
+  水準の番号。入れ子の項 (g1/g2 など列名でないもの) は parts なし。
+- **U13 propTrendTest の score の欠測**: 推奨 = 除外に数える (傾きの回帰から外れる。合わせた割合には入る、R と同じ)。
+- **U14 aovEz**: 推奨 = 欠けたセル・応答の ID の行は emptyGroup、parts.subject に ID。
+- **U15 naiveBayes (naAction なし = R の na.pass)**: 推奨 = クラスの欠測の行だけ除外 (説明変数の欠測は変数ごとに飛ばす
+  ので行は使う)。
+- **U16 時系列の検定**: 推奨 = 単位 row (時点)、NaN を missing に数える (kpss は欠測を扱う)。
+- **U17 不変式**: 推奨 = `nInput = nUsed + Σ dropped.count` (重み 0 を含む)。作業記録の「除いた数 (重み 0 を除く)」は
+  「重み 0 による除外も含む」と読んだ。契約の監査の検査はこの式で。
+- **U18 ICC (REML、欠けたセルあり)**: 推奨 = 対象者はすべて使った (セルの欠測は除外の単位ではない)。
+- **U19 対の pairwise (pairwiseTTest/WilcoxTest の paired)**: 推奨 = x の NaN の行は missing (すべての比較から外れる)。
+
+- 全体の試験 2 回目 (Node 24、`npx vitest run`、すべての修正の後): **1132 ファイル・13310 件、失敗 0** (成功 13276・
+  skip 34)。typecheck (`tsc --noEmit`、試験を含む) も通る。書き換えた既存の試験は 20 ファイル (補助の import 15、手で 5)
+  と、新しい試験 1・補助 1。Node 22・Linux の試験は流していない (この依頼の範囲外、公開の前に)。
+
+### 差異の候補 (差異の DB には次のエージェントが足す)
+- 新しい数値の差異はない。dataUsage は R の物ではない (R の nobs()・naprint・n.id・ngrps と数え方を probe で確かめ、
+  一致)。既知の差異と整合する所: quade.test の不完全なブロック (D0280: R は b に数える、rStats.js は除いて
+  incompleteBlock を報告)、rma の NA (D1335: rStats.js はエラー、R は k / k.all → dataUsage は k 研究すべて)。
+- 説明の候補 (差異ではなく注記): R の nobs(coxph) はイベント数だが、dataUsage.nUsed は使った行 (R の fit$n)。
+
+### 範囲外の所見 (直していない)
+- metagen は NaN の TE・seTE をエラーにする (meta の metagen は NA の研究を k.all に数えて残す)。他の meta 系 (metamean
+  など) は残すので、metagen だけ扱いが違う。既知かどうか未確認。
+- pageTest の式の形には naAction がない (他の式の検定にはある)。
+- coxph の式の形には id がない (R の coxph(..., id =) の n.id は配列の形でだけ出せる)。
+- reported() の given に、渡された当てはめでなく内側の結果を渡している所が 1 つあった (ranktest の corTest)。
+  警告の扱いとしては問題ないが、given の意味 (関数が受け取った物) とずれる。
+
+### 次のエージェントに渡すこと
+- format: `src/format/generic.ts` で dataUsage を既知の欄にした (今は何も出さない)。8 言語の 1 行を足し、設計書 7.3 の
+  とおり naAction の行 (naDeleted) と重なるときは新しい行だけにする。数の表の検定 (U3 の単位) の行の出し方に注意。
+- 仕様 (rStats-CS): 共通の型 data-usage、対象は `experiments/levels146/06-datausage/targets.json` の 299 関数
+  (class: test/fit/derived)。名前のない結果の型 (上の一覧) は型に dataUsage が出ていない。
+- 日本語の API: 新しい型 5 つと、168 の interface の継承で増えた dataUsage の欄 (TSDoc は DataUsageResult のもの)。
+- 契約の監査の検査: targets.json の関数の結果に dataUsage があること、不変式 nInput = nUsed + Σ count (U17、重み 0
+  を含む)、各 DataDrop の rows が昇順・重複なし・count と同じ長さ。行番号 < nInput は上の段だけ (x・y を別々に与えた
+  標本の和 (`parts` の nInput の和 = nInput、単位が同じ) は標本ごとの番号なので重なってよい。群の parts は入力の行番号を
+  使うので part の nInput を超えてよい。subject の parts は水準の番号)。naAction があるとき、zeroWeight 以外の rows の
+  和集合 = naAction.omitted。
+- 既存の試験の補助 `test/helpers/ignoreDataUsage.ts` (import 1 行で、そのファイルの toEqual が dataUsage を無視する)。
