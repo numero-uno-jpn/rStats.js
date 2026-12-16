@@ -1,8 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { format, localeJa, toBlocks } from "../src/entries/format.js";
+import { format, localeEn, localeJa, toBlocks } from "../src/entries/format.js";
+import { localeDe, localeEs, localeFr, localeKo, localePt, localeZh } from "../src/entries/locales.js";
 import { glm, glmSummary } from "../src/models/glm.js";
 
 describe("format 1.46.0 b2, stage 1", () => {
+  it("has the forecast headings in all eight locales", () => {
+    for (const locale of [localeEn(), localeJa(), localeZh(), localeKo(), localeEs(), localeDe(), localeFr(), localePt()]) {
+      expect(locale.messages.forecastPoint).toBeTruthy();
+      expect(locale.messages.forecastLower).toBeTruthy();
+      expect(locale.messages.forecastUpper).toBeTruthy();
+    }
+  });
+
   it("prints { rows, cols, values } as a named table", () => {
     const x = { rows: ["r1", "r2"], cols: ["c1", "c2"], values: [[1, 2], [3, 4]] };
     const en = format(x);
