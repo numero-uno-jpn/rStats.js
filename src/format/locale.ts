@@ -806,7 +806,6 @@ const messages: Record<string, string> = {
   omittingStudy: "Omitting {study}",
   addingStudy: "Adding {study} (k={k})",
   heterogeneity: "Heterogeneity",
-  heterogeneityTest: "Test of heterogeneity",
 };
 
 /** English: the default locale, and the fallback of the others */
