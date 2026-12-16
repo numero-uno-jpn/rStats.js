@@ -593,9 +593,16 @@
         {
           "index": 6,
           "when": "options.y contains a non-finite value",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(options.y)",
+            "requires": [
+              "options.y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
