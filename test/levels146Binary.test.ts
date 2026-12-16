@@ -144,8 +144,8 @@ describe("other survival arrays: rmst2, survivalROC, clogit (R's clogit(case == 
     levelsError(() => rmst2(time, st, arm, { levels: { arm: ["placebo", "drug", "other"] } }), "levels.binaryCount");
   });
   it("survivalROC: the same as 0/1", () => {
-    expect(survivalROC(time, st, x, { predictTime: 30, method: "KM", levels: { status: ["alive", "dead"] } }).AUC)
-      .toBe(survivalROC(time, s01, x, { predictTime: 30, method: "KM" }).AUC);
+    expect(survivalROC(time, st, x, { predictTime: 30, method: "KM", levels: { status: ["alive", "dead"] } }).auc)
+      .toBe(survivalROC(time, s01, x, { predictTime: 30, method: "KM" }).auc);
   });
   it("clogit as R", () => {
     const cs = ["ctl", "case", "ctl", "ctl", "case", "ctl", "ctl", "ctl", "ctl", "ctl", "case", "ctl", "ctl", "ctl", "ctl", "case", "case", "ctl", "ctl", "ctl"];
@@ -196,7 +196,7 @@ describe("binomial responses: glm, svyglm, glmnet, cvGlmnet, geeglm", () => {
     const foldid = Array.from({ length: 20 }, (_, i) => (i % 4) + 1);
     const cv = cvGlmnet(X, yn, { family: "binomial", foldid, levels: { y: ["yes", "no"] } });
     expect(cv.cvm).toEqual(cvGlmnet(X, yb, { family: "binomial", foldid }).cvm);
-    expect(() => glmnet(X, yn, { levels: { y: ["yes", "no"] } })).toThrow(/binomial and multinomial families only/);
+    expect(() => glmnet(X, yn as never, { levels: { y: ["yes", "no"] } })).toThrow(/binomial and multinomial families only/);
   });
   it("geeglm with the response's levels: R's geeglm on the 0/1 response (R stops on a factor response)", () => {
     const id = Array.from({ length: 20 }, (_, i) => Math.floor(i / 4) + 1);
@@ -213,7 +213,8 @@ describe("treatments, outcomes and pilot data: the same as the 0/1 coding", () =
   const tr01 = tr.map((t) => (t === "trt" ? 1 : 0));
   it("match, weightit, balTab and trimWeights", () => {
     const m = match(tr, x1, { levels: { tr: ["ctl", "trt"] } });
-    expect(m.estimate).toBe(match(tr01, x1).estimate);
+    expect(m.indexControl.length).toBeGreaterThan(0);
+    expect([m.indexTreated, m.indexControl, m.weights]).toEqual((({ indexTreated, indexControl, weights }) => [indexTreated, indexControl, weights])(match(tr01, x1)));
     const w = weightit(tr, { x1, x2 }, { levels: { tr: ["ctl", "trt"] } });
     expect(w.weights).toEqual(weightit(tr01, { x1, x2 }).weights);
     expect(balTab(tr, { x1 }, { levels: { tr: ["ctl", "trt"] } }).diffUn).toEqual(balTab(tr01, { x1 }).diffUn);

@@ -11,6 +11,7 @@ import { formulaCalls, parseFormula, termsOf, type Terms } from "../models/formu
 import { modelFrame, presentLevels, type DataFrame, type FrameVariable, type ModelFrameOptions } from "../models/modelFrame.js";
 import { evaluateCalls } from "../models/modelMatrix.js";
 import { warn } from "../internal/warnings.js";
+import type { LevelsOption } from "../internal/levels.js";
 import { formatR } from "./core/simulate.js";
 
 /** A grouping variable as a factor: its levels and the 0-based level of each row. */
@@ -104,7 +105,7 @@ const interceptOnly = (terms: Terms, rhsVariables: readonly string[]): boolean =
  * The samples of a two-sample test's formula. `oneSample` allows `y ~ 1` and `Pair(a, b) ~ 1` (t.test and
  * wilcox.test).
  */
-export function twoSampleData(formula: string, data: DataFrame, oneSample: boolean): TwoSampleData {
+export function twoSampleData(formula: string, data: DataFrame, oneSample: boolean, levels?: LevelsOption): TwoSampleData {
   const sides = splitTilde(formula);
   const pair = sides === undefined ? null : pairArguments(sides.lhs);
   if (pair !== null) {
@@ -127,7 +128,10 @@ export function twoSampleData(formula: string, data: DataFrame, oneSample: boole
     return { kind: "one", x: numericValues(modelFrame(fd, [response], fo).variables[0]!, response) };
   }
   if (rhsVariables.length !== 1 || terms.terms.length !== 1) throw new TypeError(MISSING_OR_INCORRECT);
-  const frame = modelFrame(fd, [response, rhsVariables[0]!], { ...fo, dropUnusedLevels: true });
+  // (the levels given for the grouping column, 1.46.0: its first level is x; a value not among them is missing, as R's
+  // factor(g, levels = ...))
+  const given = levels === undefined ? fo.levels : { ...fo.levels, ...levels };
+  const frame = modelFrame(fd, [response, rhsVariables[0]!], { ...fo, ...(given === undefined ? {} : { levels: given }), dropUnusedLevels: true });
   const values = numericValues(frame.variables[0]!, response);
   const group = groupFactor(frame.variables[1]!);
   if (group.levels.length !== 2) throw new Error("grouping factor must have exactly 2 levels");
@@ -140,10 +144,36 @@ export function twoSampleData(formula: string, data: DataFrame, oneSample: boole
 }
 
 /** The two samples of a formula `y ~ g` whose group has two levels (var.test, ansari.test, mood.test, ks.test) */
-export function twoGroupData(formula: string, data: DataFrame): { x: number[]; y: number[] } {
-  const d = twoSampleData(formula, data, false);
+export function twoGroupData(formula: string, data: DataFrame, levels?: LevelsOption): { x: number[]; y: number[] } {
+  const d = twoSampleData(formula, data, false, levels);
   if (d.kind !== "two") throw new TypeError(MISSING_OR_INCORRECT);
   return d;
+}
+
+/**
+ * The `levels` option of the two-sample tests with a formula `y ~ g`.
+ *
+ * @category Hypothesis tests
+ */
+export interface FormulaGroupLevelsOptions {
+  /**
+   * Formula form: the order of the grouping column's levels, `{ g: [<x level>, <y level>] }` keyed by the column's
+   * name, as R's `y ~ factor(g, levels = ...)` (values matched by their text, so `1` and `"1"` are one value; the
+   * empty string is missing): the first level is the sample x (the difference x - y). A value not listed is missing,
+   * its row dropped, as in R. Not with the array form.
+   */
+  levels?: LevelsOption;
+}
+
+/**
+ * The options of a test of the array form without `levels`, which applies to the formula form only (an error when
+ * given with the array form)
+ */
+export function withoutLevels<O extends { levels?: LevelsOption }>(options: O, fn: string, formula: boolean): O {
+  if (options.levels === undefined) return options;
+  if (!formula) throw new RangeError(`${fn}: levels apply to the formula form (the grouping column of y ~ g)`);
+  const { levels: _levels, ...rest } = options;
+  return rest as O;
 }
 
 /** The response and group of a formula `y ~ g` with one variable on the right (kruskal.test, fligner.test, bartlett.test) */

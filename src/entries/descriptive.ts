@@ -38,7 +38,8 @@ export {
 } from "../descriptive/moments.js";
 export {
   tapply, split, aggregate,
-  type TapplyResult, type SplitOptions, type AggregateValue, type GroupingLabels, type GroupingLevel,
+  type TapplyResult, type SplitOptions, type AggregateValue, type GroupingLabels, type GroupingLevel, type TapplyOptions,
+  type AggregateOptions,
 } from "../data/grouping.js";
 export {
   merge, subset, fromRows, toRows,

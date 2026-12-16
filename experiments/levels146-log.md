@@ -65,3 +65,34 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
 - rmst2・survivalROC・match・weightit・balTab・trimWeights・btm・cochranQTest・pilot の関数は「0/1 に直したデータ」が照合する
   R の形なので、levels の結果が rStats.js の 0/1 の結果 (fixture で R と照合済み) と同一であることを試験にした。
 - 試験 test/levels146Binary.test.ts (16 件)、関係する既存の試験 38 ファイル 314 件は通過。
+
+### 区切り 3: 多値の順序
+
+- 共通: groups.ts に `GroupLevelsOptions` (鍵 `g`) と `groupLevels`、`labelledGroups` に並びの引数。multipleComparisons の
+  `levelsLayout(x, g, levels, fn, control)`。PMCMR 型の全関数 (dunnett・kwManyOneDunn・manyOneU・kwManyOneConover・glhtDunnett・
+  kwAllPairsDunn/Conover/Nemenyi・dscf・gamesHowell・tukeyTest・dunnTest・scheffeTest・tamhaneT2・williams・shirleyWilliams)、
+  pairwiseTTest・pairwiseWilcoxTest・TukeyHSD は選択肢の型を `GroupLevelsOptions` で広げた。選択肢の無かった dscf・
+  gamesHowell・tukeyTest・scheffeTest に `options` を足した。
+- frdManyOneNemenyiTest・pageTest・free1way は引数名 `groups` を鍵にした (**Choice C2**: 設計書の表は `g` だが、1 節の
+  「引数の名前」に従う。推奨: `groups`)。
+- 2 群の式の検定 (tTest・wilcoxTest・varTest・ansariTest・moodTest・ksTest): `FormulaGroupLevelsOptions`、鍵は群の列名、
+  modelFrame の given levels (並びにない値は欠測、R と同じ)。配列の形に levels はエラー。
+- chisqTest・mcnemarTest (`x`・`y`): 並べた水準はすべて残す (R の table と同じく 0 の行。chisq は NaN で R と一致)。
+- kappa2 (`ratings`): 評価がラベル (文字) でもよい (levels のときだけ)。並べた水準はすべて数える (**Choice C5**: 使われない
+  水準も重みの尺度に入れる。推奨: このまま)。
+- cuminc (`group`・`status`): 原因の並び。打ち切りの符号は並べなくてもよい (データに無いとき)。
+- naiveBayes (行列の `y`): 配列の規則 (並びにない値はエラー、**Choice C6**: 既存の levels の y は前は黙って無視。e1071 も
+  NA として無視。推奨: エラー)。lda 行列 `levels.grouping` (配列の規則)、`groupLevels` は意味を変えずに残し (並びにない群は
+  欠測)、両方はエラー (**Choice C7**: 別名だが意味は前のまま。推奨: このまま)。式の lda も応答の levels と groupLevels の
+  両方はエラー。
+- tableOneSmd (`group`、2 つ)、tapply (`index`、複数の因子は `"index[0]"` など)・split (`f`)・aggregate (`by` の名前、式は
+  列名で並びにない値は欠測) に選択肢を足した。並べた水準はすべてセル (R の factor と同じ: tapply は NaN、split は空の群)。
+- probe 03-order: PMCMRplus の統計量・名前、tukeyTest・kwAllPairsDunn・gamesHowell・pairwise.t.test・TukeyHSD・
+  williamsTest・frdManyOneNemenyi・pageTest、2 群の式 (t・wilcox・var)、chisq (表の並び、空の水準で NaN)、mcnemar、
+  naiveBayes・lda (lev・scaling・means)、cuminc (名前・Gray の検定、原因の並び)、tableone の SMD はすべて R と一致。
+  dunnett・kwManyOneDunn の p は R が乱数を使う mvtnorm なので 2e-2 (並べ替えたラベルの rStats.js と同一を確かめた)。
+- **R との違い (外れ)**: (1) PMCMRplus は先頭の水準 (対照) にデータが無いとそれを落として次の水準を対照にする。rStats.js
+  はエラー (**Choice C4**: 黙って対照が替わるのを避ける。推奨: エラー)。(2) irr の kappa2 は factor の水準の並びを無視して
+  文字の順に並べる (probe 03 で levels を与えても同じ値)。rStats.js は levels の並びで重みを付ける。probe 04 で R に並びの
+  順の数 (c=1, a=2, b=3) を与えた値 0.558011049723757 と一致。差異の DB へ。
+- 試験 test/levels146Order.test.ts (12 件)、関係する既存の試験 59 ファイル 402 件は通過。

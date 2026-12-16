@@ -5,7 +5,7 @@
 // ("1e+15", "0.333333333333333"). When the labels mix numbers and strings, all are text, as R coerces such a vector
 // to character (2 and "2" are one group); levels are then ordered by code point.
 
-import { levelText, numberLevels } from "../internal/levels.js";
+import { checkLevelsKeys, levelComparator, levelText, numberLevels, orderedLevels, type LevelsOption } from "../internal/levels.js";
 import { compareCodePoints } from "../models/modelFrame.js";
 import type { Sample } from "./types.js";
 import { midpoint } from "../internal/extremes.js";
@@ -40,6 +40,31 @@ export function compareLabels(a: GroupLabel, b: GroupLabel): number {
   return typeof a === "number" && typeof b === "number" ? a - b : compareCodePoints(String(a), String(b));
 }
 
+/**
+ * The `levels` option of the tests on groups given as a sample and labels (x, g).
+ *
+ * @category Hypothesis tests
+ */
+export interface GroupLevelsOptions {
+  /**
+   * The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and
+   * `"1"` are one value; the empty string is missing): the first is the control group of the many-to-one tests
+   * (otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every
+   * label must be listed (any other is an error); a listed label without observations has no group.
+   */
+  levels?: LevelsOption;
+}
+
+/**
+ * The labels of the groups with `levels.g` applied (1.46.0): the texts of the levels (NaN missing) and their order;
+ * the labels as they are and no order without it. `keys` are the keys `levels` may have.
+ */
+export function groupLevels(g: readonly GroupLabel[], levels: LevelsOption | undefined, fn: string, name = "g", keys: readonly string[] = [name]): { g: readonly GroupLabel[]; order?: string[] } {
+  checkLevelsKeys(levels, keys, fn);
+  const o = orderedLevels(g, levels, { fn, name });
+  return o === undefined ? { g } : { g: o.labels, order: o.order };
+}
+
 /** Groups with their labels: the sorted labels (x, g form) or the 1-based positions in the list (list form) */
 export interface LabelledGroups {
   labels: string[];
@@ -55,6 +80,7 @@ export function labelledGroups(
   x: Sample | readonly Sample[],
   g?: readonly GroupLabel[],
   emptyGroups: "drop" | "error" = "drop",
+  order?: readonly string[],
 ): LabelledGroups {
   if (g === undefined) {
     const list = x as readonly Sample[];
@@ -82,7 +108,8 @@ export function labelledGroups(
     if (arr === undefined) byLabel.set(l, (arr = []));
     arr.push(v);
   }
-  const labels = Array.from(byLabel.keys()).sort(compareLabels);
+  // (in the order of the levels given, 1.46.0, else sorted)
+  const labels = Array.from(byLabel.keys()).sort(levelComparator(order, compareLabels));
   return { labels: labels.map(levelText), groups: labels.map((l) => byLabel.get(l)!) };
 }
 
