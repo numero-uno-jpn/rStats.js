@@ -195,3 +195,5 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
 - todo.json の levels 60 件を exempt.json へ (理由: 付け替えは experiments/levels146 と levels146Binary・Order で R と、
   結果の一致は levels146Same で)。fuzz-coverage --write-todo で同じ todo.json になることを確かめ、coverage.json を更新
   (未照合の鍵 296 → 236)。試験: levels146 の 5 本・fuzzCoverage・conover の関係する 6 本・checkOptions、typecheck 通過。
+- **ユーザーの決定 (2026-12-16、1 件ずつ)**: emmeans の誤りは 1.46.0 で直す。本体で npm ci (ajv・@typescript/typescript6 が
+  入っていなかった)。Choices C1〜C7・B1・B2・A1・E1 はすべて推奨どおり。
