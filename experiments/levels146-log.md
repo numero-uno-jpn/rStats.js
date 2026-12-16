@@ -897,3 +897,18 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   coxph の式の形の "(id)" とは書き方が違う。
 - 差異の DB: D1493 (unsupported、1.46.0) に U29・U30 の 2 つの組み合わせ (id と frailty()・tt()、id で robust の fit への
   survfitCoxph) を足した。式の形の id そのものは R と同じなので差異ではない。配列の形の (D) は誤りの台帳 (段階 5) に。
+
+### 4. qccGroups の欠測の群の id
+- R の probe (09-fixes/04-qcc-groups): R の NA の id (数・文字) はその観測値を除く。R の NaN の id は "NaN" という名前の群に
+  なり最後に並ぶ (1.44.1 の D2 の probe と同じ)。NA と NaN が両方あると NA は除き NaN は群。データの NA は群の中に残り、
+  id も NA なら除く。唯一の id が NA の群は消える。id がすべて NA だと R は "invalid 'type' (list) of argument" で止まる。
+- 実装: ユーザーの決定どおり NaN も null・undefined と同じく欠測として除いた (JavaScript では欠測の数を NaN で書き、
+  naNumbers も null を NaN にするので、R の NA にあたる)。NaN の群の並べ替えと比べ方の特別扱いを消した。R の NaN の群と
+  違うので差異 D1494 (design-choice) を足した (1.44.1〜1.45.1 は R の NaN と同じ群だったことも)。TSDoc に 1 文。
+- 試験: test/qccGroups146.test.ts (3 件、probe の R の値。NaN・null・undefined が同じ結果)。debug144 の D2 の試験は
+  NaN の行を「群 "NaN"」から「除く」に直した (説明に 1.46.0 と D1494)。qcc を使う試験 7 ファイルが通る。
+- 契約の監査を qcc のファイルだけ流し直した (`contract-run.mjs experiments/levels146/09-fixes/contract-qcc
+  test/fuzz1351-descriptive-qcc.test.ts`): qcc.groups の null-vs-nan 10 → 0、na-row 10 → 0 (同じ NA の行の所見)。
+  残りの 17 件 (mqcc の crash 8 など) は前回と同じ。
+- 仕様は scaffold が summary を更新しただけ。validate 通過。日本語の API 1 件。fuzzCoverage は通る。
+- 範囲外 (直していない): id がすべて欠測のとき、rStats.js は空の結果 (names [] ・groups []) を返す (R はエラー、前から同じ)。

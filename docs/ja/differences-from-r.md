@@ -23,7 +23,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R の誤り](#r-bug) (120)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (394)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (223)
-- [意図的な違い](#design-choice) (637)
+- [意図的な違い](#design-choice) (638)
 - [R に合わせた挙動](#matched) (51)
 - [対応していないもの](#unsupported) (35)
 - [補足](#note) (33)
@@ -1337,6 +1337,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1423 | 1.35.1 | 欠測を除くと残りが足りない | (`qqline`・`grubbsTest`・`moodTest`・`brunnerMunzelTest`・`cohensD`・`hedgesG`・`blandAltman`・`ns`・`pairwiseTTest`・`pairwiseWilcoxTest`、1.43.0): 欠測を除くと値が 0 個・1 個になる、または標本が空になるとき、R は NA・NaN や意味のない数を返します (すべて NA のデータの `qqline`、1 値の `grubbs.test`、空の標本の `mood.test` と lawstat の `brunner.munzel.test`、effectsize の `cohens_d` と `hedges_g`、組が 2 つ未満の BlandAltmanLeh、1 値の `ns`、群が 1 つしか残らない `pairwise.t.test` と `pairwise.wilcox.test` の空の表)。rStats.js は、欠測のない同じデータと同じくエラーで止まります (D0401)。experiments/fuzz1351-na-vec.R (1.43.0)。 | 一致度・信頼性・因子分析, 効果量・検出力・標本サイズ, 検定, 多重比較, 平滑化; R: BlandAltmanLeh, effectsize, lawstat |
 | D1429 | 1.35.1 | 欠測値のある ksmooth | (`ksmooth`、1.43.0): R の `ksmooth` は、ある評価点から先が NA になり (NA を最後に並べて x を整列するため)、その手前は値を返します。rStats.js は x か y が欠けた組を除きます (評価点の範囲は R の `range(x)` と同じく、欠けていないすべての x から取ります)。値は欠けていない組だけの値になります。experiments/fuzz1351-na-vec.R (1.43.0)。 | 平滑化; R: R 本体 |
 | D1475 | 1.45.0 | `pretty` と `tabulate` は 2^27 個を超える結果を拒みます | : 確保の前に、`pretty` は "cannot allocate ... values, more than 2^27 (134217728): use a smaller 'n'"、`tabulate` は "cannot allocate a table of ... bins, more than 2^27 (134217728)" (`nbins`、または `nbins` がないときの最大の bin) を投げます。それを超える配列はプロセスごと落としていました(V8 の "invalid table size"・heap out of memory: `pretty(x, { n: 2147483647 })`、`tabulate([1], 2147483647)`)。R はメモリで止まり ("cannot allocate vector of size 13.9 Gb" と "8.0 Gb")、それより下では同じ値です (`pretty(c(0.3, 9.6), n = 1e6)` は930001 個; experiments/cs145-lib/p1-crash-arraylen.txt)。 | R: R 本体 |
+| D1494 | 1.46.0 | qccGroups の NaN のサンプルの id | (`qccGroups`、1.46.0): 欠測の id (`null`・`undefined`・NaN) の観測値は、`qcc.groups` のR の NA と同じく除きます。R は NaN の id (NA ではない R の NaN) を "NaN" という名前の 1 つのサンプルにし、最後に並べます。JavaScript では欠測の数を NaN で書くので、rStats.js は R の NA として読みます (1.44.1 から 1.45.1 までは R の NaN と同じくサンプル "NaN" にし、`null` は除いていました)。experiments/levels146/09-fixes/04-qcc-groups.txt。 | R: qcc |
 
 <a id="design-choice-data-frames"></a>
 

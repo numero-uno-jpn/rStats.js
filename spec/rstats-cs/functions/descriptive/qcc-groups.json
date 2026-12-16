@@ -64,7 +64,7 @@
     ]
   },
   "semantics": {
-    "summary": "Groups data by a sample indicator into one row per sample, for {@link qcc }.\n\nEquivalent to `qcc::qcc.groups()` in R.",
+    "summary": "Groups data by a sample indicator into one row per sample, for {@link qcc }. A missing sample identifier (`null`,\n`undefined` or NaN) leaves its observation out, as R's NA (1.46.0: a NaN identifier was a group of its own, as R's\nNaN, while `null` was left out; D1494).\n\nEquivalent to `qcc::qcc.groups()` in R.",
     "details": [
       "Returns one row per sample, grouping each observation in `data` by the matching entry in `sample`, for use with qcc.",
       "`data` is first passed through naNumbers, so its missing-value handling follows that helper.",
@@ -212,6 +212,7 @@
       "test/guide06.test.ts",
       "test/levelsOrder1451.test.ts",
       "test/qcc.test.ts",
+      "test/qccGroups146.test.ts",
       "test/qccbt118Edge.test.ts"
     ],
     "fixtures": [

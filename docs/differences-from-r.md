@@ -22,7 +22,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 - [Where R is in error](#r-bug) (120)
 - [Where R fails and rStats.js returns a value](#r-fails) (394)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (223)
-- [Deliberate differences](#design-choice) (637)
+- [Deliberate differences](#design-choice) (638)
 - [Behaviour matched to R](#matched) (51)
 - [Not supported](#unsupported) (35)
 - [Notes](#note) (33)
@@ -1336,6 +1336,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1423 | 1.35.1 | Too little left after the missing values | (`qqline`, `grubbsTest`, `moodTest`, `brunnerMunzelTest`, `cohensD`, `hedgesG`, `blandAltman`, `ns`, `pairwiseTTest`, `pairwiseWilcoxTest`; 1.43.0): where the missing values leave no value, one value or an empty sample, R returns NA, NaN or a number without meaning (`qqline` of all-NA data, `grubbs.test` of one value, `mood.test` and lawstat's `brunner.munzel.test` with an empty sample, effectsize's `cohens_d` and `hedges_g`, BlandAltmanLeh with fewer than 2 pairs, `ns` of one value, an empty table from `pairwise.t.test` and `pairwise.wilcox.test` with one group left); rStats.js stops with an error, as for the same data without the missing values (D0401). experiments/fuzz1351-na-vec.R (1.43.0). | Agreement, reliability and factor analysis, Effect sizes, power and sample size, Hypothesis tests, Multiple comparisons, Smoothing; R: BlandAltmanLeh, effectsize, lawstat |
 | D1429 | 1.35.1 | ksmooth with a missing value | (`ksmooth`, 1.43.0): R's `ksmooth` gives NA at the evaluation points from some point on (it sorts x with the NA last) and values before it; rStats.js leaves out the pairs with a missing x or y (the grid still spans every x that is not missing, as R's `range(x)`), so that its values are those of the complete pairs. experiments/fuzz1351-na-vec.R (1.43.0). | Smoothing; R: base R |
 | D1475 | 1.45.0 | `pretty` and `tabulate` refuse results of more than 2^27 values | : `pretty` throws "cannot allocate ... values, more than 2^27 (134217728): use a smaller 'n'" and `tabulate` "cannot allocate a table of ... bins, more than 2^27 (134217728)" (for `nbins`, or the largest bin when `nbins` is not given) before allocating. Above that the array killed the whole process (V8's "invalid table size", heap out of memory: `pretty(x, { n: 2147483647 })`, `tabulate([1], 2147483647)`). R stops on its memory instead ("cannot allocate vector of size 13.9 Gb" and "8.0 Gb"), and below it gives the same values (`pretty(c(0.3, 9.6), n = 1e6)` has 930001; experiments/cs145-lib/p1-crash-arraylen.txt). | R: base R |
+| D1494 | 1.46.0 | A NaN sample id in qccGroups | (`qccGroups`, 1.46.0): a missing id (`null`, `undefined` or NaN) leaves its observation out, as R's NA in `qcc.groups`. R makes a NaN id (R's NaN, not NA) a sample of its own, named "NaN" and sorted last; in JavaScript NaN is how a missing number is written, so rStats.js reads it as R's NA (from 1.44.1 to 1.45.1 it was a sample "NaN", as R's NaN, while `null` was left out). experiments/levels146/09-fixes/04-qcc-groups.txt. | R: qcc |
 
 <a id="design-choice-data-frames"></a>
 

@@ -2425,9 +2425,9 @@
     "ja": "`data` の各観測値に対する標本の識別子です。"
   },
   "qccGroups#summary": {
-    "hash": "89ec282dac58",
-    "en": "Groups data by a sample indicator into one row per sample, for {@link qcc}.\n\nEquivalent to `qcc::qcc.groups()` in R.",
-    "ja": "標本の指標でデータを、標本ごとに 1 行にまとめます。{@link qcc} 用です。\n\nR の `qcc::qcc.groups()` と同等です。"
+    "hash": "76b32dc44dee",
+    "en": "Groups data by a sample indicator into one row per sample, for {@link qcc}. A missing sample identifier (`null`,\n`undefined` or NaN) leaves its observation out, as R's NA (1.46.0: a NaN identifier was a group of its own, as R's\nNaN, while `null` was left out; D1494).\n\nEquivalent to `qcc::qcc.groups()` in R.",
+    "ja": "標本の指標でデータを、標本ごとに 1 行にまとめます。{@link qcc} 用です。標本の識別子が欠測 (`null`、\n`undefined` または NaN) の観測値は、R の NA と同じく除きます (1.46.0。それまでは NaN の識別子を R の\nNaN と同じく 1 つの群にし、`null` は除いていました。D1494)。\n\nR の `qcc::qcc.groups()` と同等です。"
   },
   "qccOverdispersionTest#@param options": {
     "hash": "131fa612c836",
