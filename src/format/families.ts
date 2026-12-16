@@ -683,8 +683,11 @@ const meta: Family = {
 
 const metaInfluence: Family = {
   name: "metaInfluence",
-  test: (x) => (x.action === "omit" || x.action === "add") && isStrArray(x.studlab) && ["TE","seTE","lower","upper","pval","tau2","I2"].every((k) =>
-    isNumArray(x[k]) && (x[k] as ArrayLike<number>).length === x.studlab.length),
+  test: (x) => {
+    const studyLabels = x.studlab;
+    return (x.action === "omit" || x.action === "add") && isStrArray(studyLabels) && ["TE","seTE","lower","upper","pval","tau2","I2"].every((k) =>
+      isNumArray(x[k]) && (x[k] as ArrayLike<number>).length === studyLabels.length);
+  },
   layout(x, ctx) {
     const names=x.studlab as string[];
     const measure=measureLabel(x,ctx);
