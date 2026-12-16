@@ -1,10 +1,12 @@
+export const PREFLIGHT_UNKNOWN = Symbol("PREFLIGHT_UNKNOWN");
+
 /**
  * A small, non-evaluating expression interpreter for rStats-CS preflight rules.
  * Supported syntax is deliberately limited to literals, input paths, comparisons,
  * boolean operators, parentheses, and a fixed set of aggregate predicates.
  */
 const TOKEN = /\s*(?:([+-]?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(<=|>=|==|!=|<|>)|([A-Za-z_$][A-Za-z0-9_$]*(?:\.[A-Za-z_$][A-Za-z0-9_$]*)*)|(\()|(\))|(,))/gy;
-const FUNCTIONS = new Set(["length","isFinite","allFinite","allNonNegativeFinite","isInteger","allInteger","sameLength","allLess","countDistinct","allMissing","anyDuplicated"]);
+const FUNCTIONS = new Set(["length","isFinite","allFinite","allNonNegativeFinite","isInteger","allInteger","sameLength","countDistinct","allMissing","anyDuplicated","countNonZero"]);
 export function parsePreflightExpression(source) {
   if (typeof source !== "string" || !source.trim()) throw new SyntaxError("Expression must be a non-empty string");
   const sourceText = source.trim();
@@ -43,7 +45,7 @@ export function parsePreflightExpression(source) {
       if (!FUNCTIONS.has(token.value)) throw new SyntaxError("Unsupported predicate: " + token.value);
       const args = [];
       if (!accept("right")) { args.push(disjunction()); while (accept("comma")) args.push(disjunction()); expect("right"); }
-      const expected = ["sameLength", "allLess"].includes(token.value) ? 2 : 1;
+      const expected = token.value === "sameLength" ? 2 : 1;
       if (args.length !== expected) throw new SyntaxError(token.value + " expects " + expected + " argument(s)");
       return { kind: "call", name: token.value, arguments: args };
     }
@@ -75,7 +77,7 @@ function triAnd(a, b) { if (a === false || b === false) return false; if (a === 
 function triOr(a, b) { if (a === true || b === true) return true; if (a === undefined || b === undefined) return undefined; return Boolean(a || b); }
 function evaluateNode(node, context) {
   if (node.kind === "literal") return node.value;
-  if (node.kind === "path") return readPath(context, node.path);
+  if (node.kind === "path") { const value = readPath(context, node.path); return value === PREFLIGHT_UNKNOWN ? undefined : value; }
   if (node.kind === "not") return triNot(evaluateNode(node.value, context));
   if (node.kind === "and") return triAnd(evaluateNode(node.left, context), evaluateNode(node.right, context));
   if (node.kind === "or") return triOr(evaluateNode(node.left, context), evaluateNode(node.right, context));
@@ -107,8 +109,8 @@ function evaluateNode(node, context) {
       case "isInteger": return typeof value === "number" ? Number.isInteger(value) : undefined;
       case "allInteger": return list ? list.every((item) => typeof item === "number" && Number.isInteger(item)) : undefined;
       case "sameLength": return list && secondList ? list.length === secondList.length : undefined;
-      case "allLess": return list && secondList && list.length === secondList.length ? list.every((item, index) => typeof item === "number" && typeof secondList[index] === "number" && item < secondList[index]) : undefined;
       case "countDistinct": return list ? new Set(list).size : undefined;
+      case "countNonZero": return list && list.every((item) => item === null || item === undefined || (typeof item === "number")) ? list.filter((item) => typeof item === "number" && !Number.isNaN(item) && item !== 0).length : undefined;
       case "allMissing": return list ? list.every((item) => item === null || item === undefined || (typeof item === "number" && Number.isNaN(item))) : undefined;
       case "anyDuplicated": {
         if (!list) return undefined;
@@ -149,7 +151,9 @@ export function evaluatePreflightExpression(expression, context = {}, options = 
   // An omitted optional input means its condition cannot apply; an explicitly present but unreadable value stays unknown.
   for (const path of options.requires ?? []) {
     if (!hasPath(context, path)) return false;
-    if (readPath(context, path) === undefined) return undefined;
+    const value = readPath(context, path);
+    if (value === PREFLIGHT_UNKNOWN) return undefined;
+    if (value === undefined) return false;
   }
   return evaluateNode(ast, context);
 }
