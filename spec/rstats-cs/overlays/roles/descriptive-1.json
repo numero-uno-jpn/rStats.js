@@ -2,6 +2,38 @@
   "formatVersion": "0.1.0",
   "functions": [
     {
+      "function": "aggregate",
+      "file": "functions/descriptive/aggregate.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "group",
+              "acceptedScales": [
+                "nominal",
+                "ordinal",
+                "binary"
+              ],
+              "evidence": "The levels option describes the grouping columns and keys their levels by column names."
+            }
+          ],
+          "keys": {
+            "options.levels": [
+              {
+                "appliesTo": "a grouping column",
+                "role": "group"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "function": "boxplotStats",
       "file": "functions/descriptive/boxplot-stats.json",
       "overloads": [
