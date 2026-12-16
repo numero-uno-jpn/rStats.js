@@ -444,3 +444,21 @@
 - 指摘された 3 件: acf2Ar#2 は添字アクセスを DSL 外として個別理由付き unsupported を維持。fourier#4 は `options.K > options.frequency / 2` として四則演算で表現。tsoutliers#0 は overload に存在する `options.frequency` を参照する式へ修正。
 - すべての新規式は `status: "pending"`。この接続では Node/npm を実行できないため、自己試験、`spec:validate`、`apply-overlays`、scaffold、verifier の実行通過は主張しない。静的な JSON / path / index / when 照合のみを実施した。
 - クリーンルーム確認: R / R パッケージ / GPL ソース、関数本体・ソース抜粋は参照せず、指定された条件・入力 JSON、公開契約・TSDoc、DSL 実装と検査資料のみを根拠にした。
+
+
+## 理由・分類の厳格再監査 (2026-12-17、最終集計)
+
+この節の数値は上記の過去集計をすべて supersede する。現行の全 20 shard の overlay を再読込して集計した。
+
+- Coverage: **2,597 / 2,597 条件**に disposition がある。pending expression **950 件**、preflightUnsupported **1,647 件**、missing **0 件**。950 件はすべて `status: "pending"` であり、verified とは扱わない。
+- 未対応理由の内訳: `unsupported-structure` **631**、`choice-validation` **610**、`data-unavailable` **110**、`requires-computation` **168**、`requires-fit` **128**。
+- 定型理由監査: check-7 の基準どおり、`choice-validation` を除き、同一の理由文を 6 件以上に使った条件は **0 件**。旧定型文 "condition-specific relationship or structure described here" の残存も **0 件**。構造・計算・fit 依存の未対応理由は、対象の値・必要な検査・固定パス DSL で扱えない理由を条件ごとに記述した。
+- 分類監査: 有限の method / type / flag 選択肢、必須引数、オブジェクト形状の検査は `choice-validation` に整理。行列寸法、式・列の動的解決、配列要素間の対応、fit 内部状態、反復計算・固有値・多項式根などは、入力検証と混同せず `unsupported-structure` / `requires-fit` / `requires-computation` に残した。未指定呼び出し例の有無だけを理由に `data-unavailable` とする扱いはしていない。
+- Q3: 追加述語は **6 種**に限定。式中の出現回数は `sameLength` **40**、`countDistinct` **19**、`allMissing` **6**、`anyDuplicated` **4**、`anyMissing` **61**、`countNonZero` **20**。`allLess` と `anyInfinite` は DSL と overlay の双方から除去し、語彙上限を守った。Infinity のみを検出する安全な scalar guard は `not isFinite(x) and not anyMissing(x)` を使用。NaN と Infinity が同じベクトル / 行列に混在したときに区別できない条件は、誤警告を避けて個別理由付き unsupported とした。
+- Q2: 未指定の `undefined` は「与えていない」として扱う。null との比較では nullish として解釈し、`requires` の必須 path が未指定なら条件非適用 (false)、adapter が明示する `PREFLIGHT_UNKNOWN` は unknown のままにする自己試験を追加した。
+- Q4: `+ - * /` と単項 `-` のみ。数値・有限値だけを演算し、ゼロ除算、非数値、非有限の演算結果は unknown とする。
+- Q5: verifier の parse error はその条件の `reason: "parse-error"` として記録し、後続条件の検査を継続する実装を確認した。
+- 候補リスト照合: `recheck-candidates.json` **892 件**は式 **503** / 未対応 **389**。`recheck-2.json` **907 件**は式 **340** / 未対応 **567**。両リストの overlay / function / index / when は全件一致し、未照合 **0 件**。recheck-2 に記録された旧 code と現行 code の差 **127 件**は、有限選択肢などの分類を改めた結果であり、現行 overlay の code を正とする。
+- 追加の個別監査では、optional option の既定値、nested path、overload 制限、配列長と行数の違いを確認。例として、tsFilter の省略 method は既定の convolution として扱い、tmerge の first-call 条件は呼出し履歴を固定 path で確認できないため式を撤回した。
+- 実行検証の制限: この接続環境では Node/npm を実行できないため、`node scripts/rstats-cs/test-preflight-expr.mjs`、`npm run spec:validate`、`apply-overlays`、scaffold check、`verify-preflight.mjs` の再実行・通過は主張しない。今回の件数・理由・index / when / overload / path の確認は GitHub 上の JSON とコードを用いた静的監査である。最終実行検査が済むまでは全式を pending のままとする。
+- クリーンルーム確認: R / R パッケージ / GPL ソース、関数本体・ソース抜粋は参照せず、指定条件 JSON、入力定義、公開契約・TSDoc、DSL と検査資料のみを根拠にした。
