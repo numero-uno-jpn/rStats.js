@@ -313,16 +313,9 @@
         {
           "index": 1,
           "when": "a factor name is repeated within the same factor list",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "anyDuplicated(options.within)",
-            "requires": [
-              "options.within"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For aovEz, the verifier could not establish that this guard stays false on valid input: the trigger-side result was true, but at least one baseline result was unknown. The expression `anyDuplicated(options.within)` has no demonstrated safe separation for \"a factor name is repeated within the same factor list\", so it is withdrawn to avoid an uncertain preflight warning."
           }
         },
         {
@@ -1670,16 +1663,9 @@
         {
           "index": 2,
           "when": "a parm index is not an integer or is negative",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "not allInteger(options.parm) or not allNonNegativeFinite(options.parm)",
-            "requires": [
-              "options.parm"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for coefci#2 evaluates false under `not allInteger(options.parm) or not allNonNegativeFinite(options.parm)`, so the expression misses the observed condition \"a parm index is not an integer or is negative\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         },
         {
@@ -1885,17 +1871,9 @@
         {
           "index": 0,
           "when": "x and y have different lengths",
-          "preflight": {
-            "overloads": [
-              "two-samples"
-            ],
-            "expression": "not sameLength(x, y)",
-            "requires": [
-              "x",
-              "y"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The recorded error trigger for corTest#0 evaluates false under `not sameLength(x, y)`, so the expression misses the observed condition \"x and y have different lengths\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         },
         {
@@ -1925,17 +1903,9 @@
         {
           "index": 4,
           "when": "confLevel is outside [0, 1] or is non-finite",
-          "preflight": {
-            "overloads": [
-              "two-samples",
-              "formula-data-frame"
-            ],
-            "expression": "not isFinite(options.confLevel) or options.confLevel < 0 or options.confLevel > 1",
-            "requires": [
-              "options.confLevel"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for corTest#4 evaluates false under `not isFinite(options.confLevel) or options.confLevel < 0 or options.confLevel > 1`, so the expression misses the observed condition \"confLevel is outside [0, 1] or is non-finite\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         },
         {
@@ -3443,16 +3413,9 @@
         {
           "index": 3,
           "when": "scale is negative",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "scale < 0",
-            "requires": [
-              "scale"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for extractAIC#3 evaluates false under `scale < 0`, so the expression misses the observed condition \"scale is negative\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         }
       ]
