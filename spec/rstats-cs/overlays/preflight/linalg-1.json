@@ -10,7 +10,7 @@
           "when": "a diagonal element of the used triangle is exactly zero",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "backsolve condition 0 (a diagonal element of the used triangle is exactly zero): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         }
       ]
@@ -24,7 +24,7 @@
           "when": "data frames given to cbind have differing numbers of rows",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+            "description": "cbind condition 0 (data frames given to cbind have differing numbers of rows): the needed value is not available through a stable, named input path in this overload."
           }
         }
       ]
@@ -38,7 +38,7 @@
           "when": "x is not square",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "chol condition 0 (x is not square): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -46,7 +46,7 @@
           "when": "x has zero dimension",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "chol condition 1 (x has zero dimension): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -54,7 +54,7 @@
           "when": "options.tol is NaN",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "description": "chol condition 2 (options.tol is NaN): the needed value is not available through a stable, named input path in this overload."
           }
         },
         {
@@ -62,7 +62,7 @@
           "when": "x is not positive definite and pivot is not requested (a leading minor is not positive)",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "The condition depends on a numerical calculation or data-derived result rather than a direct scalar input predicate."
+            "description": "chol condition 3 (x is not positive definite and pivot is not requested (a leading minor is not positive)): a numerical result or data-derived quantity must first be computed."
           }
         }
       ]
@@ -76,7 +76,7 @@
           "when": "size is zero, negative, or not an integer",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "chol2inv condition 0 (size is zero, negative, or not an integer): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -84,7 +84,7 @@
           "when": "size exceeds the number of columns of x",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+            "description": "chol2inv condition 1 (size exceeds the number of columns of x): the needed value is not available through a stable, named input path in this overload."
           }
         },
         {
@@ -92,7 +92,7 @@
           "when": "size exceeds the number of rows of x while not exceeding its columns",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+            "description": "chol2inv condition 2 (size exceeds the number of rows of x while not exceeding its columns): the needed value is not available through a stable, named input path in this overload."
           }
         }
       ]
@@ -106,7 +106,7 @@
           "when": "x and y do not have the same number of rows",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+            "description": "crossprod condition 0 (x and y do not have the same number of rows): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         }
       ]
@@ -120,7 +120,7 @@
           "when": "the matrix is not square (rows and columns differ)",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+            "description": "det condition 0 (the matrix is not square (rows and columns differ)): the needed value is not available through a stable, named input path in this overload."
           }
         }
       ]
@@ -134,7 +134,7 @@
           "when": "the input matrix is not square (number of rows differs from number of columns)",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+            "description": "determinant condition 0 (the input matrix is not square (number of rows differs from number of columns)): the needed value is not available through a stable, named input path in this overload."
           }
         }
       ]
@@ -148,7 +148,7 @@
           "when": "x is a matrix and options.nrow or options.ncol is given",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+            "description": "diag condition 0 (x is a matrix and options.nrow or options.ncol is given): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -171,7 +171,7 @@
           "when": "x is an empty vector and options.nrow is positive",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "diag condition 2 (x is an empty vector and options.nrow is positive): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -179,7 +179,7 @@
           "when": "x is a matrix whose rows have different lengths",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+            "description": "diag condition 3 (x is a matrix whose rows have different lengths): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         }
       ]
@@ -193,7 +193,7 @@
           "when": "x is not square (rows and columns differ)",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+            "description": "eigen condition 0 (x is not square (rows and columns differ)): the needed value is not available through a stable, named input path in this overload."
           }
         },
         {
@@ -201,7 +201,7 @@
           "when": "x has zero dimension (an empty matrix)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+            "description": "eigen condition 1 (x has zero dimension (an empty matrix)): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -209,7 +209,7 @@
           "when": "x contains a NaN entry",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "eigen condition 2 (x contains a NaN entry): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -217,7 +217,7 @@
           "when": "x contains an infinite entry",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "eigen condition 3 (x contains an infinite entry): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         }
       ]
@@ -239,7 +239,7 @@
           "when": "order is used by the method but is not a positive integer up to 2147483647",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "expm condition 1 (order is used by the method but is not a positive integer up to 2147483647): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -247,7 +247,7 @@
           "when": "x is not a square matrix",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+            "description": "expm condition 2 (x is not a square matrix): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -255,7 +255,7 @@
           "when": "order is used and order * (n^3 + 64) exceeds 2^31 for an n x n matrix",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+            "description": "expm condition 3 (order is used and order * (n^3 + 64) exceeds 2^31 for an n x n matrix): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -263,7 +263,7 @@
           "when": "x contains a NaN or infinite element",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "expm condition 4 (x contains a NaN or infinite element): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         }
       ]
@@ -285,7 +285,7 @@
           "when": "a diagonal element of the used triangle is exactly zero",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "forwardsolve condition 1 (a diagonal element of the used triangle is exactly zero): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         }
       ]
@@ -335,7 +335,7 @@
           "when": "a row of the matrix has a different length from the first row",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+            "description": "lu condition 0 (a row of the matrix has a different length from the first row): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -343,7 +343,7 @@
           "when": "an element of the matrix is NaN or infinite",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+            "description": "lu condition 1 (an element of the matrix is NaN or infinite): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         }
       ]
@@ -357,7 +357,7 @@
           "when": "the inner dimensions of x and y do not agree",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "matMul condition 0 (the inner dimensions of x and y do not agree): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -365,7 +365,7 @@
           "when": "the two vectors have different lengths, so no product is defined",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+            "description": "matMul condition 1 (the two vectors have different lengths, so no product is defined): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -373,7 +373,7 @@
           "when": "a matrix operand has rows of different lengths",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+            "description": "matMul condition 2 (a matrix operand has rows of different lengths): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         }
       ]
@@ -387,7 +387,7 @@
           "when": "nrow is 0, data is non-empty, and ncol is left out",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "matrix condition 0 (nrow is 0, data is non-empty, and ncol is left out): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -395,7 +395,7 @@
           "when": "ncol is 0, data is non-empty, and nrow is left out",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "matrix condition 1 (ncol is 0, data is non-empty, and nrow is left out): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         }
       ]
@@ -425,7 +425,7 @@
           "when": "type is \"2\" and the matrix contains an infinite element",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+            "description": "norm condition 2 (type is \"2\" and the matrix contains an infinite element): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         }
       ]
@@ -439,7 +439,7 @@
           "when": "fun is a name that does not resolve to an operation or function",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "outer condition 0 (fun is a name that does not resolve to an operation or function): the check requires enumerating or validating dynamic object keys."
           }
         }
       ]
@@ -453,7 +453,7 @@
           "when": "rank is not finite (for example Infinity)",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "The condition depends on a numerical calculation or data-derived result rather than a direct scalar input predicate."
+            "description": "prcomp condition 0 (rank is not finite (for example Infinity)): a numerical result or data-derived quantity must first be computed."
           }
         },
         {
@@ -461,7 +461,7 @@
           "when": "the truncated rank is not positive",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "The condition depends on a numerical calculation or data-derived result rather than a direct scalar input predicate."
+            "description": "prcomp condition 1 (the truncated rank is not positive): a numerical result or data-derived quantity must first be computed."
           }
         },
         {
@@ -469,7 +469,7 @@
           "when": "x has no rows or no columns",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+            "description": "prcomp condition 2 (x has no rows or no columns): the needed value is not available through a stable, named input path in this overload."
           }
         },
         {
@@ -477,7 +477,7 @@
           "when": "center is an array whose length differs from the number of columns of x",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+            "description": "prcomp condition 3 (center is an array whose length differs from the number of columns of x): the needed value is not available through a stable, named input path in this overload."
           }
         },
         {
@@ -485,7 +485,7 @@
           "when": "x contains a NaN or infinite value",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "prcomp condition 4 (x contains a NaN or infinite value): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -493,7 +493,7 @@
           "when": "scale is true and a column is constant (zero variance after centring)",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+            "description": "prcomp condition 5 (scale is true and a column is constant (zero variance after centring)): the needed value is not available through a stable, named input path in this overload."
           }
         }
       ]
@@ -507,7 +507,7 @@
           "when": "the QR decomposition was computed with lapack: true",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "qrFitted condition 0 (the QR decomposition was computed with lapack: true): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         }
       ]
@@ -521,7 +521,7 @@
           "when": "dvec has a length different from the number of returned columns",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+            "description": "qrQ condition 0 (dvec has a length different from the number of returned columns): the needed value is not available through a stable, named input path in this overload."
           }
         },
         {
@@ -557,7 +557,7 @@
           "when": "the matrix is rank deficient (rank is less than min(nrow, ncol))",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "The condition depends on a numerical calculation or data-derived result rather than a direct scalar input predicate."
+            "description": "qrSolve condition 0 (the matrix is rank deficient (rank is less than min(nrow, ncol))): a numerical result or data-derived quantity must first be computed."
           }
         },
         {
@@ -565,7 +565,7 @@
           "when": "b is omitted and a is not square",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "qrSolve condition 1 (b is omitted and a is not square): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -573,7 +573,7 @@
           "when": "a is a LAPACK QR decomposition with some |R[k][k]| not greater than tol * |R[0][0]|",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "qrSolve condition 2 (a is a LAPACK QR decomposition with some |R[k][k]| not greater than tol * |R[0][0]|): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         }
       ]
@@ -587,7 +587,7 @@
           "when": "ncol is not an integer or is negative",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "qrX condition 0 (ncol is not an integer or is negative): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -595,7 +595,7 @@
           "when": "ncol is larger than max(nrow, ncol of x)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "qrX condition 1 (ncol is larger than max(nrow, ncol of x)): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         }
       ]
@@ -609,7 +609,7 @@
           "when": "the default method (lapack not true) is given a matrix containing NaN or infinite values",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+            "description": "qr condition 0 (the default method (lapack not true) is given a matrix containing NaN or infinite values): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -632,7 +632,7 @@
           "when": "tol is infinite",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "qr condition 2 (tol is infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         }
       ]
@@ -646,7 +646,7 @@
           "when": "a data frame after the first does not have the same column names as the first frame",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+            "description": "rbind condition 0 (a data frame after the first does not have the same column names as the first frame): the needed value is not available through a stable, named input path in this overload."
           }
         }
       ]
@@ -668,7 +668,7 @@
           "when": "uplo is not \"U\" or \"L\"",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "rcond condition 1 (uplo is not \"U\" or \"L\"): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -690,7 +690,7 @@
           "when": "the matrix is not square",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+            "description": "schur condition 0 (the matrix is not square): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -698,7 +698,7 @@
           "when": "the matrix has zero dimension (empty array)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+            "description": "schur condition 1 (the matrix has zero dimension (empty array)): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -706,7 +706,7 @@
           "when": "an entry is NaN",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "schur condition 2 (an entry is NaN): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -714,7 +714,7 @@
           "when": "an entry is infinite",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "schur condition 3 (an entry is infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         }
       ]
@@ -744,7 +744,7 @@
           "when": "from is omitted and to is infinite",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "seq condition 2 (from is omitted and to is infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -752,7 +752,7 @@
           "when": "from is infinite",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "seq condition 3 (from is infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -760,7 +760,7 @@
           "when": "to is infinite when by is given",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "seq condition 4 (to is infinite when by is given): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -768,7 +768,7 @@
           "when": "by has the wrong sign for the direction from from to to",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "seq condition 5 (by has the wrong sign for the direction from from to to): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -791,7 +791,7 @@
           "when": "the number of steps implied by by exceeds 2^31",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "seq condition 7 (the number of steps implied by by exceeds 2^31): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         }
       ]
@@ -813,7 +813,7 @@
           "when": "a is not square",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "solve condition 1 (a is not square): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -821,7 +821,7 @@
           "when": "b has a row count different from the order of a",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "solve condition 2 (b has a row count different from the order of a): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -829,7 +829,7 @@
           "when": "a is exactly singular",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "The condition depends on a numerical calculation or data-derived result rather than a direct scalar input predicate."
+            "description": "solve condition 3 (a is exactly singular): a numerical result or data-derived quantity must first be computed."
           }
         },
         {
@@ -837,7 +837,7 @@
           "when": "tol is NaN",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "description": "solve condition 4 (tol is NaN): the needed value is not available through a stable, named input path in this overload."
           }
         }
       ]
@@ -851,7 +851,7 @@
           "when": "a matrix element is NaN",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+            "description": "svd condition 0 (a matrix element is NaN): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -859,7 +859,7 @@
           "when": "a matrix element is infinite",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+            "description": "svd condition 1 (a matrix element is infinite): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -881,7 +881,7 @@
           "when": "the input is a matrix whose rows have different lengths",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+            "description": "t condition 0 (the input is a matrix whose rows have different lengths): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         }
       ]
@@ -895,7 +895,7 @@
           "when": "x and y have a different number of columns",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+            "description": "tcrossprod condition 0 (x and y have a different number of columns): the needed value is not available through a stable, named input path in this overload."
           }
         }
       ]
