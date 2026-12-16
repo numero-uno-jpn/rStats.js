@@ -22,20 +22,19 @@ briefs/levels/design-a-levels・design-b-datausage・design-c-roles・design-d-p
   エラーの条件に判定式か判定できない理由」**。仕様の側の実装を ChatGPT が一時ブランチ **chatgpt/levels-146-spec** で作業中:
   区切り A (仕組み: schema・apply-overlays・評価器 lib/preflight-expr.mjs・verify-preflight) 完了、B (役割と尺度: 728 欄・
   columnRoles 96・mapKey role 38) 完了、C (判定式) は 1104/2597 件 (式 247、確認済み 217)。検査は私が一時 worktree
-  `$CLAUDE_JOB_DIR/tmp/spec-wt` で `$CLAUDE_JOB_DIR/tmp/run-checks.sh <outdir>` を流し、`experiments/levels146/11-cd/check-<番号>.md` を
+  `$CLAUDE_JOB_DIR/tmp/spec-wt` で run-checks.sh (experiments/levels146/chatgpt-tools/、道具の説明も) を流し、`experiments/levels146/11-cd/check-<番号>.md` を
   そのブランチに push する往復 (check-5 まで)。契約の JSON は ChatGPT が直接書かず overlays に書き、取り込むときに私が
   apply-overlays.mjs を流してコミットする。
 
 **ChatGPT との作業の決まり** (ユーザーの決定、記憶 feedback-chatgpt-report-into-branch): 一時ブランチ chatgpt/** (Actions は動かない)
-を作業ツリーに触れず一時的なインデックスで作って push (`$CLAUDE_JOB_DIR/tmp/chatgpt/mkbranch.sh`)、指示書 briefs/levels/chatgpt-*.ja.md、
+を作業ツリーに触れず一時的なインデックスで作って push (experiments/levels146/chatgpt-tools/mkbranch.sh)、指示書 briefs/levels/chatgpt-*.ja.md、
 依頼文は experiments/levels146-chatgpt-request-*.ja.md に残す。報告もブランチのファイルに書かせ、チャットには SHA だけ。
 一時ブランチ: chatgpt/levels-146-design (済み)・-review (済み)・-review2 (済み)・-spec (作業中)。消すのはユーザーに聞いてから。
 
 **次にやること:**
 1. ChatGPT が区切り C を終える → 検査 (check-6 以降) → chatgpt/levels-146-spec を dev/levels-1.46 に取り込む (apply-overlays を
    流して契約をコミット)。Choices Q1〜Q3 (Q3 = 評価器の述語の追加) はユーザーの確認待ちになる。
-2. **(b2) format の改善** を ChatGPT に (指示書はこれから。R の print の手本は `$CLAUDE_JOB_DIR/tmp/chatgpt/b2/print-reference.{R,txt}`、
-   repo へは experiments/levels146/10-format-b2/ として入れる): rStats Studio の依頼 6 件 + {rows, cols, values} の表の 6 関数。決定:
+2. **(b2) format の改善** を ChatGPT に (指示書はこれから。R の print の手本は experiments/levels146/10-format-b2/print-reference.{R,txt}): rStats Studio の依頼 6 件 + {rows, cols, values} の表の 6 関数。決定:
    比の指標は meta の既定どおり既定で指数変換し format の選択肢で止める、glmSummary は項の名前の欄を足し共分散は既定で出さない、
    meta の関数に studlab を足し metainf・metacum・trimfill まで引き継ぐ。Studio への返事の文案 ~/.claude/plans/levels-146/
    reply-to-studio-format.ja.md (ユーザーが渡す)。
