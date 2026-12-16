@@ -15,6 +15,45 @@
               ],
               "evidence": "Non-negative case weights, or the name of a data column."
             }
+          },
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "ordinal"
+              ],
+              "evidence": "A formula such as `\"rating ~ temp + contact + (1 | judge)\"`."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "predictor",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "A formula such as `\"rating ~ temp + contact + (1 | judge)\"`."
+            }
+          ],
+          "keys": {
+            "options.levels": [
+              {
+                "appliesTo": "the response",
+                "role": "response"
+              },
+              {
+                "appliesTo": "a factor on the right-hand side",
+                "role": "predictor"
+              }
+            ]
           }
         }
       ]
@@ -33,6 +72,60 @@
               ],
               "evidence": "Case weights: an array parallel to the rows of `data`, or the name of a column."
             }
+          },
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-call-argument",
+                "call": "Surv",
+                "position": 1
+              },
+              "role": "time",
+              "acceptedScales": [
+                "survival-time",
+                "continuous"
+              ],
+              "evidence": "A formula such as `\"Surv(time, status) ~ x + (1 | g)\"`."
+            },
+            {
+              "selector": {
+                "kind": "formula-call-argument",
+                "call": "Surv",
+                "position": 2
+              },
+              "role": "event",
+              "acceptedScales": [
+                "binary",
+                "nominal"
+              ],
+              "evidence": "A formula such as `\"Surv(time, status) ~ x + (1 | g)\"`."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "predictor",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "A formula such as `\"Surv(time, status) ~ x + (1 | g)\"`."
+            }
+          ],
+          "keys": {
+            "options.levels": [
+              {
+                "appliesTo": "the event column of Surv()",
+                "role": "event"
+              },
+              {
+                "appliesTo": "a factor of the fixed part",
+                "role": "predictor"
+              }
+            ]
           }
         }
       ]
@@ -58,6 +151,48 @@
               ],
               "evidence": "Offset added to the linear predictor: one per row of `data` (`null` or NaN drops the row), or a column name."
             }
+          },
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "A formula such as `\"cbind(inc, notinc) ~ period + (1 | herd)\"` or `\"y ~ x + (1 | g)\"`."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "predictor",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "A formula such as `\"cbind(inc, notinc) ~ period + (1 | herd)\"` or `\"y ~ x + (1 | g)\"`."
+            }
+          ],
+          "keys": {
+            "options.levels": [
+              {
+                "appliesTo": "a binomial response given as labels",
+                "role": "response"
+              },
+              {
+                "appliesTo": "a factor of the fixed part",
+                "role": "predictor"
+              }
+            ]
           }
         }
       ]
