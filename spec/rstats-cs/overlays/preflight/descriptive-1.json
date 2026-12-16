@@ -230,16 +230,9 @@
         {
           "index": 0,
           "when": "no argument is given, so the number of cases cannot be determined",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "length(args) == 0",
-            "requires": [
-              "args"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "For completeCases, the verifier could not establish that this guard stays false on valid input: the trigger-side result was false, but at least one baseline result was unknown. The expression `length(args) == 0` has no demonstrated safe separation for \"no argument is given, so the number of cases cannot be determined\", so it is withdrawn to avoid an uncertain preflight warning."
           }
         },
         {
@@ -915,16 +908,9 @@
         {
           "index": 1,
           "when": "a numeric break point is NaN or infinite",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "options.breaks != null and not allFinite(options.breaks)",
-            "requires": [
-              "options.breaks"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For hist, the verifier could not establish that this guard stays false on valid input: the trigger-side result was true, but at least one baseline result was unknown. The expression `options.breaks != null and not allFinite(options.breaks)` has no demonstrated safe separation for \"a numeric break point is NaN or infinite\", so it is withdrawn to avoid an uncertain preflight warning."
           }
         },
         {
@@ -975,17 +961,9 @@
         {
           "index": 1,
           "when": "x contains NaN and naRm is false",
-          "preflight": {
-            "overloads": [
-              "vector"
-            ],
-            "expression": "options.naRm == false and anyMissing(x)",
-            "requires": [
-              "x",
-              "options.naRm"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for IQR#1 evaluates false under `options.naRm == false and anyMissing(x)`, so the expression misses the observed condition \"x contains NaN and naRm is false\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         },
         {
@@ -1410,16 +1388,9 @@
         {
           "index": 0,
           "when": "the chart is an individual-measurements chart (xbar.one) or a g chart",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "chart.type == \"xbar.one\" or chart.type == \"g\"",
-            "requires": [
-              "chart"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for ocCurves#0 evaluates false under `chart.type == \"xbar.one\" or chart.type == \"g\"`, so the expression misses the observed condition \"the chart is an individual-measurements chart (xbar.one) or a g chart\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         },
         {
@@ -1693,16 +1664,9 @@
         {
           "index": 0,
           "when": "the chart is not an xbar or xbar.one chart",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "chart.type != \"xbar\" and chart.type != \"xbar.one\"",
-            "requires": [
-              "chart"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for processCapability#0 evaluates false under `chart.type != \"xbar\" and chart.type != \"xbar.one\"`, so the expression misses the observed condition \"the chart is not an xbar or xbar.one chart\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         },
         {
@@ -1954,33 +1918,17 @@
         {
           "index": 1,
           "when": "a probability is outside [0, 1] by more than 100 machine epsilons",
-          "preflight": {
-            "overloads": [
-              "single-probability"
-            ],
-            "expression": "probs < -0.00000000000002220446049250313 or probs > 1.00000000000002220446049250313",
-            "requires": [
-              "probs"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The recorded error trigger for quantile#1 evaluates false under `probs < -0.00000000000002220446049250313 or probs > 1.00000000000002220446049250313`, so the expression misses the observed condition \"a probability is outside [0, 1] by more than 100 machine epsilons\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         },
         {
           "index": 2,
           "when": "x contains NaN and naRm is false",
-          "preflight": {
-            "overloads": [
-              "single-probability",
-              "probability-vector"
-            ],
-            "expression": "options.naRm == false and anyMissing(x)",
-            "requires": [
-              "x",
-              "options.naRm"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for quantile#2 evaluates false under `options.naRm == false and anyMissing(x)`, so the expression misses the observed condition \"x contains NaN and naRm is false\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         },
         {
@@ -2256,16 +2204,9 @@
         {
           "index": 0,
           "when": "nbins is null",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "nbins == null",
-            "requires": [
-              "nbins"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for tabulate#0 evaluates false under `nbins == null`, so the expression misses the observed condition \"nbins is null\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         },
         {
