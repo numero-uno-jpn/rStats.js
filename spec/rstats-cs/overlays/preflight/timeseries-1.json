@@ -2041,9 +2041,16 @@
         {
           "index": 0,
           "when": "nAhead is less than 1",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "nAhead < 1",
+            "requires": [
+              "nAhead"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
