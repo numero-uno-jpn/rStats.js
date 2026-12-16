@@ -705,6 +705,9 @@ const labels: Record<string, string> = {
 };
 
 const messages: Record<string, string> = {
+  forecastPoint: "Punktprognose",
+  forecastLower: "Untergrenze {level}",
+  forecastUpper: "Obergrenze {level}",
   pLess: "< {value}",
   "alternative.two.sided": "Alternativhypothese: der wahre Wert von {name} ist ungleich {value}",
   "alternative.less": "Alternativhypothese: der wahre Wert von {name} ist kleiner als {value}",
@@ -736,6 +739,7 @@ const messages: Record<string, string> = {
   rmaFixed: "Modell mit festen Effekten (k = {k})",
   rmaRandom: "Modell mit Zufallseffekten (k = {k}; tau²-Schätzer: {method})",
   heterogeneityTest: "Test auf Heterogenität: Q(df = {df}) = {value}, p = {p}",
+  metaHeterogeneityTest: "Test der Heterogenität: Q(df = {df}) = {value}, p = {p}",
   moderatorsTest: "Test der Moderatoren: QM(df = {df}) = {value}, p = {p}",
   modelResults: "Modellergebnisse:",
   arimaFit: "sigma² = {sigma2}, Log-Likelihood = {loglik}, AIC = {aic}",
@@ -782,10 +786,31 @@ const messages: Record<string, string> = {
   usageEmptyGroup: "{units} mit ihrer ganzen Gruppe ausgeschlossen",
   usageInvalidValue: "{units} wegen ungültiger Werte ausgeschlossen",
   usageUnmatched: "{units} ohne Matching-Partner ausgeschlossen",
+  cumincTests: "Gray-Tests:",
+  cumincEstimates: "Schätzungen:",
+  cumincVariances: "Varianzen:",
+  subgroupCommon: "Untergruppen (gemeinsamer Effekt):",
+  subgroupRandom: "Untergruppen (zufällige Effekte):",
+  subgroupTests: "Test auf Unterschiede zwischen Untergruppen:",
+  studyEstimates: "Schätzungen je Studie:",
+  pooledEstimates: "Gepoolte Schätzungen:",
+  metaMethods: "Details der Meta-Analysemethoden:",
+  prediction: "Vorhersageintervall",
+  numberStudies: "Anzahl der Studien: k = {k}",
+  trimfillNote: "Trim-and-fill: {k0} Studien auf der Seite {side} hinzugefügt.",
+  commonEffectModel: "Common-Effect-Modell",
+  randomEffectsModel: "Random-Effects-Modell",
+  subgroupBetweenCommon: "Zwischen Gruppen (gemeinsamer Effekt)",
+  subgroupWithinCommon: "Innerhalb der Gruppen (gemeinsamer Effekt)",
+  subgroupBetweenRandom: "Zwischen Gruppen (zufällige Effekte)",
+  omittingStudy: "Ohne Studie {study}",
+  addingStudy: "Studie {study} hinzugefügt (k={k})",
+  heterogeneity: "Heterogenität",
 };
 
 /** The method names and names of estimates of the tests (the English strings the results carry) */
 const terms: Record<string, string> = {
+  TE: "Behandlungseffekt",
   "Welch Two Sample t-test": "Welch-t-Test für zwei Stichproben",
   " Two Sample t-test": "t-Test für zwei Stichproben",
   "Two Sample t-test": "t-Test für zwei Stichproben",

@@ -359,6 +359,32 @@ export function objectTable(v: Obj, ctx: Ctx, title?: string): TableBlock | unde
       cells: cells.map((r) => r.map((y, j) => (Number.isNaN(y) ? "" : ps[j] ? ctx.pval(y) : ctx.num(y)))),
     };
   }
+  // Labelled tables may contain text cells too (summary.ca's first column contains point names and its displayed
+  // numbers are pre-rounded strings). Numeric matrices keep the namedMatrix path: their column names are data labels,
+  // not translatable property names (as for nlsSummary and nlsConfint).
+  const tableRows = v.rows, tableColumns = v.cols, tableValues = v.values;
+  if (isStrArray(tableRows) && isStrArray(tableColumns) && Array.isArray(tableValues) &&
+      tableValues.length === tableRows.length &&
+      tableValues.some((row) => Array.isArray(row) && row.some((y) => typeof y === "string")) &&
+      tableValues.every((row) => Array.isArray(row) && row.length === tableColumns.length &&
+        row.every((y) => y === null || y === undefined || isScalar(y)))) {
+    let rowNames = tableRows;
+    let columns = tableColumns;
+    let values = tableValues as unknown[][];
+    // Correspondence-analysis summaries store the actual point labels in a leading "name" column.
+    if (columns[0] === "name" && values.every((row) => typeof row[0] === "string")) {
+      rowNames = values.map((row) => row[0] as string);
+      columns = columns.slice(1);
+      values = values.map((row) => row.slice(1));
+    }
+    return {
+      type: "table",
+      ...(t !== undefined && { title: t }),
+      columns: [...columns],
+      rowNames: [...rowNames],
+      cells: values.map((row) => row.map((y, j) => (y === null || y === undefined ? "" : cell(y, ctx, isPName(columns[j]!) && probabilities([y]))))),
+    };
+  }
   const m = namedMatrix(v);
   if (m !== undefined) return { ...matrixBlock(m.rows, m.rowNames, m.colNames, ctx), ...(t !== undefined && { title: t }) };
   const cols = columnTable(v);

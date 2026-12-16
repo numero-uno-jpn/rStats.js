@@ -705,6 +705,9 @@ const labels: Record<string, string> = {
 };
 
 const messages: Record<string, string> = {
+  forecastPoint: "점 예측",
+  forecastLower: "하한 {level}",
+  forecastUpper: "상한 {level}",
   pLess: "< {value}",
   "alternative.two.sided": "대립가설: {name}의 참값은 {value}이(가) 아님",
   "alternative.less": "대립가설: {name}의 참값은 {value}보다 작음",
@@ -736,6 +739,7 @@ const messages: Record<string, string> = {
   rmaFixed: "고정효과 모형 (k = {k})",
   rmaRandom: "변량효과 모형 (k = {k}; tau² 추정법: {method})",
   heterogeneityTest: "이질성 검정: Q(자유도 {df}) = {value}, p = {p}",
+  metaHeterogeneityTest: "이질성 검정: Q(자유도 {df}) = {value}, p = {p}",
   moderatorsTest: "조절변수 검정: QM(자유도 {df}) = {value}, p = {p}",
   modelResults: "모형 결과:",
   arimaFit: "sigma² = {sigma2}, 로그우도 = {loglik}, AIC = {aic}",
@@ -782,10 +786,31 @@ const messages: Record<string, string> = {
   usageEmptyGroup: "그룹 전체와 함께 {units} 제외",
   usageInvalidValue: "유효하지 않은 값으로 {units} 제외",
   usageUnmatched: "매칭 상대가 없어 {units} 제외",
+  cumincTests: "Gray 검정:",
+  cumincEstimates: "추정값:",
+  cumincVariances: "분산:",
+  subgroupCommon: "하위 그룹 (공통 효과):",
+  subgroupRandom: "하위 그룹 (랜덤 효과):",
+  subgroupTests: "하위 그룹 차이 검정:",
+  studyEstimates: "연구별 추정값:",
+  pooledEstimates: "통합 추정값:",
+  metaMethods: "메타분석 방법 세부 정보:",
+  prediction: "예측 구간",
+  numberStudies: "연구 수: k = {k}",
+  trimfillNote: "트림 앤 필: {side} 쪽에 연구 {k0}개를 추가했습니다.",
+  commonEffectModel: "공통 효과 모형",
+  randomEffectsModel: "무작위 효과 모형",
+  subgroupBetweenCommon: "그룹 간 (공통 효과)",
+  subgroupWithinCommon: "그룹 내 (공통 효과)",
+  subgroupBetweenRandom: "그룹 간 (무작위 효과)",
+  omittingStudy: "제외: {study}",
+  addingStudy: "추가: {study} (k={k})",
+  heterogeneity: "이질성",
 };
 
 /** The method names and names of estimates of the tests (the English strings the results carry) */
 const terms: Record<string, string> = {
+  TE: "효과 크기",
   "Welch Two Sample t-test": "Welch 2표본 t 검정",
   " Two Sample t-test": "2표본 t 검정",
   "Two Sample t-test": "2표본 t 검정",

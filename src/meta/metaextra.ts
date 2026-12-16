@@ -62,22 +62,36 @@ export interface MetaSubgroupResult extends DataUsageResult {
    * standard error) is kept with k.w 0 and NaN values, as in meta (before 1.34.0 it was left out).
    */
   levels: string[];
+  /** Summary measure inherited from the overall meta-analysis, when present. */
+  sm?: string;
   /** The common-effect estimate of each subgroup. */
   "TE.common.w": number[];
+  /** Lower bound of the common-effect interval for each subgroup. */
+  "lower.common.w": number[];
+  /** Upper bound of the common-effect interval for each subgroup. */
+  "upper.common.w": number[];
   /** The standard error of the common-effect estimate of each subgroup. */
   "seTE.common.w": number[];
   /** The random-effects estimate of each subgroup. */
   "TE.random.w": number[];
+  /** Lower bound of the random-effects interval for each subgroup. */
+  "lower.random.w": number[];
+  /** Upper bound of the random-effects interval for each subgroup. */
+  "upper.random.w": number[];
   /** The standard error of the random-effects estimate of each subgroup. */
   "seTE.random.w": number[];
   /** The between-study variance of each subgroup (the common one with `tauCommon`). */
   "tau2.w": number[];
   /** Q within each subgroup. */
   "Q.w": number[];
+  /** I-squared within each subgroup, as a proportion. */
+  "I2.w": number[];
   /** The number of studies in each subgroup. */
   "k.w": number[];
   /** The within-subgroup Q summed over the subgroups. */
   "Q.w.common": number;
+  /** The upper-tail chi-square p-value of Q.w.common. */
+  "pval.Q.w.common": number;
   /** With `tauCommon`: equal to Q.w.common (as meta); otherwise absent. */
   "Q.w.random"?: number;
   /** Q between subgroups, from the common-effect subgroup estimates. */
@@ -119,7 +133,7 @@ export interface MetaSubgroupResult extends DataUsageResult {
  * @param options Common meta-analysis settings; `tauCommon` requests a common between-study variance across subgroups.
  * @category Meta-analysis
  */
-export function metaSubgroup(overall: MetaResult, subgroup: readonly (string | number)[], refit: (rows: number[]) => MetaResult, options: MetaCommonOptions & { tauCommon?: boolean } = {}): MetaSubgroupResult {
+export function metaSubgroup(overall: MetaResult, subgroup: readonly (string | number)[], refit: (rows: number[]) => MetaResult, options: Omit<MetaCommonOptions, "studlab"> & { tauCommon?: boolean } = {}): MetaSubgroupResult {
   checkOptions(options, META_SUBGROUP_KEYS, "metaSubgroup"); // generated: option-keys.mjs
   if (subgroup.length !== overall.TE.length) throw new RangeError("metaSubgroup: one subgroup per study");
   const ok = new Set(finiteIdx(overall));
@@ -146,7 +160,7 @@ export function metaSubgroup(overall: MetaResult, subgroup: readonly (string | n
     if (tau2Common === undefined) return f;
     // the random part with the common tau2
     const j = finiteIdx(f); const r = metaCore(j.map((i) => f.TE[i]!), j.map((i) => f.seTE[i]!), { ...options, fixedTau2: tau2Common });
-    return { ...f, "TE.random": r["TE.random"], "seTE.random": r["seTE.random"], tau2: tau2Common };
+    return { ...f, "TE.random": r["TE.random"], "seTE.random": r["seTE.random"], "lower.random": r["lower.random"], "upper.random": r["upper.random"], tau2: tau2Common };
   });
   const teC = fits.map((f) => f["TE.common"]), seC = fits.map((f) => f["seTE.common"]), teR = fits.map((f) => f["TE.random"]), seR = fits.map((f) => f["seTE.random"]);
   const withStudies = fits.filter((f) => f.k > 0);
@@ -157,12 +171,12 @@ export function metaSubgroup(overall: MetaResult, subgroup: readonly (string | n
   const warnings = new Warnings();
   for (const f of [overall, ...fits]) for (const w of f.warnings ?? []) warnings.add(w);
   return reported("metaSubgroup", inheritUsage({
-    levels, "TE.common.w": teC, "seTE.common.w": seC, "TE.random.w": teR, "seTE.random.w": seR, "tau2.w": fits.map((f) => f.tau2), "Q.w": fits.map((f) => f.Q as number), "k.w": fits.map((f) => f.k),
-    "Q.w.common": sum(withStudies.map((f) => f.Q as number)), "Q.b.common": qbC, "Q.b.random": qbR, "df.Q.b": df, "df.Q.w": sum(withStudies.map((f) => f.k - 1)),
+    levels, ...(overall.sm !== undefined ? { sm: overall.sm } : {}), "TE.common.w": teC, "seTE.common.w": seC, "lower.common.w": fits.map((f) => f["lower.common"]), "upper.common.w": fits.map((f) => f["upper.common"]), "TE.random.w": teR, "seTE.random.w": seR, "lower.random.w": fits.map((f) => f["lower.random"]), "upper.random.w": fits.map((f) => f["upper.random"]), "tau2.w": fits.map((f) => f.tau2), "Q.w": fits.map((f) => f.Q as number), "I2.w": fits.map((f) => f.I2), "k.w": fits.map((f) => f.k),
+    "Q.w.common": sum(withStudies.map((f) => f.Q as number)), "pval.Q.w.common": pchisq(sum(withStudies.map((f) => f.Q as number)), sum(withStudies.map((f) => f.k - 1)), { lowerTail: false }) as number, "Q.b.common": qbC, "Q.b.random": qbR, "df.Q.b": df, "df.Q.w": sum(withStudies.map((f) => f.k - 1)),
     "pval.Q.b.common": pchisq(qbC, df, { lowerTail: false }) as number, "pval.Q.b.random": pchisq(qbR, df, { lowerTail: false }) as number,
     tau2: overallR.tau2, "TE.random": overallR.te, "seTE.random": overallR.se,
     ...(tau2Common !== undefined ? { "Q.w.random": sum(withStudies.map((f) => f.Q as number)) } : {}),
-    warnings: warnings.list,
+    warnings: warnings.list, ...(overall.sm !== undefined ? { sm: overall.sm } : {}),
   }, [overall]), overall);
 }
 
@@ -326,6 +340,12 @@ export function metareg(m: MetaResult, mods: readonly (readonly number[])[]): Rm
  * @category Meta-analysis
  */
 export interface MetaInfluenceResult extends DataUsageResult {
+  /** Study labels, in the order of the leave-one-out or cumulative steps. */
+  studlab: string[];
+  /** The operation represented by each row: omit one study or add one study. */
+  action: "omit" | "add";
+  /** Summary measure of the pooled estimates. */
+  sm?: string;
   /** The pooled estimate of each step. */
   TE: number[];
   /** The standard error of the pooled estimate of each step. */
@@ -365,8 +385,8 @@ function refitOf(m: MetaResult): ((rows: readonly number[], over: MetaCommonOpti
  * their method on the rows (as meta, experiments/check134-meta2-log.md, a); the others are pooled from the study values
  * with weight among the rows.
  */
-function sequenceOf(m: MetaResult, subsets: number[][], pooled: "common" | "random", options: MetaCommonOptions & { pooled?: unknown }): MetaInfluenceResult {
-  const out: MetaInfluenceResult = { TE: [], seTE: [], lower: [], upper: [], pval: [], tau2: [], I2: [], warnings: (m.warnings ?? []).slice() };
+function sequenceOf(m: MetaResult, subsets: number[][], pooled: "common" | "random", options: MetaCommonOptions & { pooled?: unknown }): Omit<MetaInfluenceResult, "studlab" | "action"> {
+  const out: Omit<MetaInfluenceResult, "studlab" | "action"> = { TE: [], seTE: [], lower: [], upper: [], pval: [], tau2: [], I2: [], warnings: (m.warnings ?? []).slice() };
   const { pooled: _pooled, ...given } = options; void _pooled;
   // 1.44.3 (K4): the fit's levelMa too, as meta (the steps were at 0.95 whatever m used)
   const opt: MetaCommonOptions = { methodTau: m.methodTau, methodRandomCi: m.methodRandomCi, levelMa: m.levelMa, ...given };
@@ -394,11 +414,11 @@ function sequenceOf(m: MetaResult, subsets: number[][], pooled: "common" | "rand
  * @param options Common meta-analysis settings and the pooled estimate (`common` or `random`) to report at each step.
  * @category Meta-analysis
  */
-export function metainf(m: MetaResult, options: MetaCommonOptions & { pooled?: "common" | "random" } = {}): MetaInfluenceResult {
+export function metainf(m: MetaResult, options: Omit<MetaCommonOptions, "studlab"> & { pooled?: "common" | "random" } = {}): MetaInfluenceResult {
   checkOptions(options, METAINF_KEYS, "metainf"); // generated: option-keys.mjs
   // one step per study; omitting a study without weight gives the full fit (meta: experiments/check134-meta-log.md, 1, 3)
   const all = m.TE.map((_, i) => i);
-  return reported("metainf", sequenceOf(m, all.map((i) => all.filter((j) => j !== i)), options.pooled ?? "common", options), m);
+  return reported("metainf", { ...sequenceOf(m, all.map((i) => all.filter((j) => j !== i)), options.pooled ?? "common", options), studlab: m.studlab ?? all.map((i) => String(i + 1)), action: "omit", ...(m.sm !== undefined ? { sm: m.sm } : {}) }, m);
 }
 
 /**
@@ -413,12 +433,12 @@ export function metainf(m: MetaResult, options: MetaCommonOptions & { pooled?: "
  * @param options Common meta-analysis settings and the pooled estimate (`common` or `random`) to report at each step.
  * @category Meta-analysis
  */
-export function metacum(m: MetaResult, options: MetaCommonOptions & { pooled?: "common" | "random" } = {}): MetaInfluenceResult {
+export function metacum(m: MetaResult, options: Omit<MetaCommonOptions, "studlab"> & { pooled?: "common" | "random" } = {}): MetaInfluenceResult {
   checkOptions(options, METACUM_KEYS, "metacum"); // generated: option-keys.mjs
   // one step per study; adding a study without weight repeats the step before (NaN when there is none yet: meta,
   // experiments/check134-meta-log.md, 1, 3)
   const all = m.TE.map((_, i) => i);
-  return reported("metacum", sequenceOf(m, all.map((j) => all.filter((i) => i <= j)), options.pooled ?? "common", options), m);
+  return reported("metacum", { ...sequenceOf(m, all.map((j) => all.filter((i) => i <= j)), options.pooled ?? "common", options), studlab: m.studlab ?? all.map((i) => String(i + 1)), action: "add", ...(m.sm !== undefined ? { sm: m.sm } : {}) }, m);
 }
 
 /**
@@ -467,6 +487,8 @@ export function baujat(m: MetaResult): {
  * @category Meta-analysis
  */
 export interface TrimfillResult extends DataUsageResult {
+  /** Study labels of the original studies followed by labels for the filled studies. */
+  studlab: string[];
   /** The estimated number of missing studies. */
   k0: number;
   /** The side on which studies were filled. */
@@ -501,7 +523,7 @@ export interface TrimfillResult extends DataUsageResult {
  * @param options Common meta-analysis settings plus the side to fill and maximum iteration count.
  * @category Meta-analysis
  */
-export function trimfill(m: MetaResult, options: MetaCommonOptions & { side?: "left" | "right"; maxiter?: number } = {}): TrimfillResult {
+export function trimfill(m: MetaResult, options: Omit<MetaCommonOptions, "studlab"> & { side?: "left" | "right"; maxiter?: number } = {}): TrimfillResult {
   checkOptions(options, TRIMFILL_KEYS, "trimfill"); // generated: option-keys.mjs
   // TE and seTE divided by a power of two beyond 2^+-200 for the trimming (k0 does not depend on it), the filled
   // studies mapped back (log 110)
@@ -536,7 +558,9 @@ export function trimfill(m: MetaResult, options: MetaCommonOptions & { side?: "l
   const TE = [...te0, ...filledY.map((v) => sgn * v)].map((v) => v * cs), seTE = [...se0, ...filledS].map((v) => v * cs);
   // 1.44.3 (K3): the interval method and levelMa of m too, as meta's trimfill (it was classic at 0.95)
   const meta = metaCore(TE, seTE, { methodTau: options.methodTau ?? m.methodTau, methodRandomCi: m.methodRandomCi, levelMa: m.levelMa, ...options });
-  return reported("trimfill", { k0, side, TE, seTE, filled: TE.map((_, i) => i >= k), meta, warnings: [...(m.warnings ?? []), ...droppedNote(m)] }, m);
+  const studlab = [...(m.studlab ? idx.map((i) => m.studlab![i]!) : idx.map((i) => String(i + 1))), ...Array.from({ length: k0 }, (_, i) => `Filled study ${i + 1}`)];
+  const metaWithLabels = { ...meta, studlab, ...(m.sm !== undefined ? { sm: m.sm } : {}) };
+  return reported("trimfill", { k0, side, TE, seTE, studlab, filled: TE.map((_, i) => i >= k), meta: metaWithLabels, warnings: [...(m.warnings ?? []), ...droppedNote(m)] }, m);
 }
 
 /** The variance of Kendall's S of x and y under independence, corrected for ties in x and in y. */

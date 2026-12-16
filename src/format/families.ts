@@ -7,7 +7,7 @@ import { en } from "./locale.js";
 import type { Block, Text } from "./ir.js";
 import { columnsBlock, matrixBlock, objectTable } from "./generic.js";
 import { formatNumber, P_FLOOR } from "./number.js";
-import { type Ctx, type Obj, columnTable, isMatrix, isNumArray, isObj, isPName, isStrArray, namedMatrix, scalarText } from "./shape.js";
+import { type Ctx, type Obj, columnTable, isBoolArray, isMatrix, isNumArray, isObj, isPName, isStrArray, namedMatrix, scalarText } from "./shape.js";
 import { rowsCovariance } from "../models/emmeans.js";
 
 export interface Layout {
@@ -479,4 +479,275 @@ const medpolish: Family = {
   },
 };
 
-export const FAMILIES: readonly Family[] = [power, htest, mixed, coxph, survfit, survdiff, rma, emmGrid, emmSummary, arima, prcomp, rArray, medpolish, model];
+// ---------------------------------------------------------------------------------------------------------------
+// GLM summaries: named coefficient rows; covariance matrices remain available through full output
+
+const glmSummary: Family = {
+  name: "glmSummary",
+  test: (x) => {
+    const names = x.coefNames;
+    return Array.isArray(names) && names.every((v) => typeof v === "string") &&
+      isNumArray(x.estimate) && isNumArray(x.stdError) && isNumArray(x.statistic) && isNumArray(x.pValue) &&
+      [x.estimate, x.stdError, x.statistic, x.pValue].every((v) => (v as ArrayLike<number>).length === names.length);
+  },
+  layout(x, ctx) {
+    const names = x.coefNames as string[];
+    const estimate = x.estimate as ArrayLike<number>;
+    const se = x.stdError as ArrayLike<number>;
+    const statistic = x.statistic as ArrayLike<number>;
+    const p = x.pValue as ArrayLike<number>;
+    const statisticName = typeof x.statisticName === "string" ? x.statisticName : "statistic";
+    return {
+      head: [{
+        type: "table",
+        title: msg("coefficients"),
+        columns: [{ label: "estimate" }, { label: "stdError" }, { term: statisticName }, { label: "pValue" }],
+        rowNames: [...names],
+        cells: names.map((_, i) => [ctx.num(estimate[i]!), ctx.num(se[i]!), ctx.num(statistic[i]!), ctx.pval(p[i]!)]),
+      }],
+      // The covariance matrices are intentionally not consumed: the generic walk keeps them out of the brief
+      // display but makes them available with { full: true }.
+      used: new Set(["coefNames", "estimate", "stdError", "statistic", "pValue", "statisticName"]),
+    };
+  },
+};
+
+// ---------------------------------------------------------------------------------------------------------------
+// Forecasts: point forecasts and the lower/upper interval for each requested level
+
+const forecast: Family = {
+  name: "forecast",
+  test: (x) => {
+    if (!isNumArray(x.mean) || !isMatrix(x.lower) || !isMatrix(x.upper) || !isNumArray(x.level)) return false;
+    const mean = x.mean, lower = x.lower, upper = x.upper, level = x.level;
+    return lower.length === mean.length && upper.length === mean.length &&
+      lower.every((r) => r.length === level.length) && upper.every((r) => r.length === level.length);
+  },
+  layout(x, ctx) {
+    const mean = x.mean as ArrayLike<number>;
+    const lower = x.lower as ArrayLike<number>[];
+    const upper = x.upper as ArrayLike<number>[];
+    const levels = Array.from(x.level as ArrayLike<number>);
+    const timeNames = (v: unknown): string[] | undefined =>
+      (isNumArray(v) || isStrArray(v)) && v.length === mean.length ? Array.from(v, String) : undefined;
+    const index = timeNames(x.time) ?? timeNames(x.index) ?? Array.from({ length: mean.length }, (_, i) => String(i + 1));
+    const columns: Text[] = [{ msg: "forecastPoint" }];
+    for (const level of levels) {
+      const label = String(level);
+      columns.push({ msg: "forecastLower", params: { level: label } }, { msg: "forecastUpper", params: { level: label } });
+    }
+    return {
+      head: [{
+        type: "table",
+        columns,
+        rowNames: index,
+        cells: Array.from(mean, (v, i) => [ctx.num(v), ...levels.flatMap((_, j) => [ctx.num(lower[i]![j]!), ctx.num(upper[i]![j]!)])]),
+      }],
+      used: new Set(["mean", "lower", "upper", "level", "time", "index"]),
+    };
+  },
+};
+
+
+const cuminc: Family = {
+  name: "cuminc",
+  test: (x) => Array.isArray(x.curves) && x.curves.every((c) => isObj(c) && typeof c.name === "string" &&
+    isNumArray(c.time) && isNumArray(c.est) && isNumArray(c.var) && c.time.length === c.est.length && c.time.length === c.var.length),
+  layout(x, ctx) {
+    const curves = x.curves as Obj[];
+    const tests = Array.isArray(x.tests) ? x.tests.filter(isObj) : [];
+    const head: Block[] = [];
+    if (tests.length) head.push({ type: "table", title: msg("cumincTests"),
+      columns: [{ label: "statistic" }, { label: "pValue" }, { label: "df" }],
+      rowNames: tests.map((t) => String(t.cause ?? "")),
+      cells: tests.map((t) => [ctx.num(t.stat as number), ctx.pval(t.pValue as number), ctx.num(t.df as number)]) });
+    const times = [...new Set(curves.flatMap((c) => Array.from(c.time as ArrayLike<number>).filter((t) => t !== 0)))].sort((a,b) => a-b);
+    const names = curves.map((c) => String(c.name));
+    for (const [key, title] of [["est","cumincEstimates"],["var","cumincVariances"]] as const) {
+      head.push({ type: "table", title: msg(title), columns: times.map(String), rowNames: names,
+        cells: curves.map((c) => { const at = new Map(Array.from(c.time as ArrayLike<number>, (t,i) => [t,i]));
+          return times.map((t) => { const i=at.get(t); return i===undefined ? "" : ctx.num((c[key] as ArrayLike<number>)[i]!); }); }) });
+    }
+    return { head, tail: warningBlocks(x), used: new Set(["curves","tests","warnings"]) };
+  },
+};
+
+const metaSubgroup: Family = {
+  name: "metaSubgroup",
+  test: (x) => {
+    const levels = x.levels;
+    return isStrArray(levels) &&
+      ["k.w","TE.common.w","seTE.common.w","lower.common.w","upper.common.w","TE.random.w","seTE.random.w","lower.random.w","upper.random.w","Q.w","I2.w","tau2.w"]
+        .every((k) => isNumArray(x[k]) && (x[k] as ArrayLike<number>).length === levels.length) &&
+      num0(x["Q.b.common"]) && num0(x["Q.b.random"]);
+  },
+  layout(x, ctx) {
+    const levels=x.levels as string[];
+    const measure=measureLabel(x,ctx);
+    const ratio=backtransforms(x,ctx);
+    const trans=(v:number)=>ratio?Math.exp(v):v;
+    const ci=(lo:number,hi:number)=>`[${ctx.num(trans(lo))}; ${ctx.num(trans(hi))}]`;
+    const common:Block={type:"table",title:msg("subgroupCommon"),
+      columns:[{label:"k"},{term:measure},{label:"confInt"},{label:"Q"},{label:"I2"}],
+      rowNames:[...levels],cells:levels.map((_,i)=>[
+        ctx.num((x["k.w"] as ArrayLike<number>)[i]!),
+        ctx.num(trans((x["TE.common.w"] as ArrayLike<number>)[i]!)),
+        ci((x["lower.common.w"] as ArrayLike<number>)[i]!, (x["upper.common.w"] as ArrayLike<number>)[i]!),
+        ctx.num((x["Q.w"] as ArrayLike<number>)[i]!),
+        `${ctx.num(100*(x["I2.w"] as ArrayLike<number>)[i]!)}%`,
+      ])};
+    const random:Block={type:"table",title:msg("subgroupRandom"),
+      columns:[{label:"k"},{term:measure},{label:"confInt"},{label:"tau2"},{label:"tau"}],
+      rowNames:[...levels],cells:levels.map((_,i)=>[
+        ctx.num((x["k.w"] as ArrayLike<number>)[i]!),
+        ctx.num(trans((x["TE.random.w"] as ArrayLike<number>)[i]!)),
+        ci((x["lower.random.w"] as ArrayLike<number>)[i]!, (x["upper.random.w"] as ArrayLike<number>)[i]!),
+        ctx.num((x["tau2.w"] as ArrayLike<number>)[i]!),
+        ctx.num(Math.sqrt((x["tau2.w"] as ArrayLike<number>)[i]!)),
+      ])};
+    return {head:[
+      common,random,
+      {type:"table",title:msg("subgroupTests"),columns:[{label:"statistic"},{label:"df"},{label:"pValue"}],
+       rowNames:[msg("subgroupBetweenCommon"),msg("subgroupWithinCommon"),msg("subgroupBetweenRandom")],
+       cells:[
+        [ctx.num(x["Q.b.common"] as number),ctx.num(x["df.Q.b"] as number),ctx.pval(x["pval.Q.b.common"] as number)],
+        [ctx.num(x["Q.w.common"] as number),ctx.num(x["df.Q.w"] as number),ctx.pval(x["pval.Q.w.common"] as number)],
+        [ctx.num(x["Q.b.random"] as number),ctx.num(x["df.Q.b"] as number),ctx.pval(x["pval.Q.b.random"] as number)],
+       ]},
+    ],tail:warningBlocks(x),used:new Set(Object.keys(x))};
+  },
+};
+
+const RATIO_MEASURES = new Set(["OR","RR","HR","IRR","ROM"]);
+function measureLabel(x: Obj, ctx: Ctx): string {
+  const sm=typeof x.sm==="string"?x.sm:"TE";
+  return !ctx.o.backtransf && RATIO_MEASURES.has(sm)?`ln${sm}`:sm;
+}
+function backtransforms(x: Obj, ctx: Ctx): boolean {
+  return ctx.o.backtransf && typeof x.sm==="string" && RATIO_MEASURES.has(x.sm);
+}
+
+function warningBlocks(x: Obj): Block[] {
+  const warnings=Array.isArray(x.warnings)?x.warnings.filter((w):w is string=>typeof w==="string" && w!==""):[];
+  return warnings.length?[{type:"list",title:{label:"warnings"},items:warnings}]:[];
+}
+
+function metaSummary(x: Obj, ctx: Ctx): Block[] {
+  const ratio = backtransforms(x,ctx);
+  const trans = (v: number): number => ratio ? Math.exp(v) : v;
+  const measure = measureLabel(x,ctx);
+  const pooled = ["common", "random"] as const;
+  const rows = pooled.filter((p) => num0(x[`TE.${p}`]) && num0(x[`lower.${p}`]) && num0(x[`upper.${p}`]));
+  const head: Block[] = [];
+  if (num0(x.k)) head.push(line(msg("numberStudies", { k: ctx.num(x.k) })));
+  const het = [x["tau2"],x["lower.tau2"],x["upper.tau2"],x["tau"],x["lower.tau"],x["upper.tau"],x["I2"],x["lower.I2"],x["upper.I2"],x["H"],x["lower.H"],x["upper.H"]];
+  if (het.every((v) => typeof v === "number" && Number.isFinite(v))) {
+    head.push({type:"table",title:msg("heterogeneity"),columns:[{label:"estimate"},{label:"confInt"}],
+      rowNames:[{label:"tau2"},{label:"tau"},{label:"I2"},{label:"H"}],
+      cells:[
+        [ctx.num(x.tau2 as number),`[${ctx.num(x["lower.tau2"] as number)}; ${ctx.num(x["upper.tau2"] as number)}]`],
+        [ctx.num(x.tau as number),`[${ctx.num(x["lower.tau"] as number)}; ${ctx.num(x["upper.tau"] as number)}]`],
+        [`${ctx.num(100*(x.I2 as number))}%`,`[${ctx.num(100*(x["lower.I2"] as number))}%; ${ctx.num(100*(x["upper.I2"] as number))}%]`],
+        [ctx.num(x.H as number),`[${ctx.num(x["lower.H"] as number)}; ${ctx.num(x["upper.H"] as number)}]`],
+      ]});
+  }
+  if ([x["Q"],x["df.Q"],x["pval.Q"]].every((v) => typeof v === "number" && Number.isFinite(v))) {
+    head.push(line(msg("metaHeterogeneityTest", { df: ctx.num(x["df.Q"] as number), value: ctx.num(x.Q as number), p: ctx.pval(x["pval.Q"] as number) })));
+  }
+  const hasPrediction = [x["seTE.predict"], x["lower.predict"], x["upper.predict"]].every((v) => typeof v === "number" && Number.isFinite(v));
+  if (rows.length || hasPrediction) {
+    const pooledRows = rows.map((p) => ({
+      name: msg(p === "common" ? "commonEffectModel" : "randomEffectsModel"),
+      effect: ctx.num(trans(x[`TE.${p}`] as number)),
+      se: typeof x[`seTE.${p}`] === "number" ? ctx.num(x[`seTE.${p}`] as number) : "",
+      interval: `[${ctx.num(trans(x[`lower.${p}`] as number))}; ${ctx.num(trans(x[`upper.${p}`] as number))}]`,
+      statistic: typeof x[`statistic.${p}`] === "number" ? ctx.num(x[`statistic.${p}`] as number) : "",
+      pValue: typeof x[`pval.${p}`] === "number" ? ctx.pval(x[`pval.${p}`] as number) : "",
+    }));
+    if (hasPrediction) pooledRows.push({
+      name: msg("prediction"),
+      effect: "",
+      se: ctx.num(x["seTE.predict"] as number),
+      interval: `[${ctx.num(trans(x["lower.predict"] as number))}; ${ctx.num(trans(x["upper.predict"] as number))}]`,
+      statistic: "",
+      pValue: "",
+    });
+    head.push({ type: "table", title: msg("pooledEstimates"),
+      columns: [{ term: measure }, { label: "SE" }, { label: "confInt" }, { label: "statistic" }, { label: "pValue" }],
+      rowNames: pooledRows.map((r) => r.name),
+      cells: pooledRows.map((r) => [r.effect, r.se, r.interval, r.statistic, r.pValue]) });
+  }
+  const effects = x.TE, standardErrors = x.seTE, studyLabels = x.studlab;
+  if (isNumArray(effects) && isNumArray(standardErrors)) {
+    const labels = isStrArray(studyLabels) && studyLabels.length === effects.length ? studyLabels : Array.from(effects, (_, i) => String(i + 1));
+    const wc = isNumArray(x["w.common"]) && x["w.common"].length === effects.length ? x["w.common"] : undefined;
+    const wr = isNumArray(x["w.random"]) && x["w.random"].length === effects.length ? x["w.random"] : undefined;
+    // meta prints the normalized percentage weights (%W), not the raw inverse-variance weights retained in the result.
+    const weightPercentages = (weights: ArrayLike<number>): string[] => {
+      let max = 0;
+      for (const value of Array.from(weights)) if (Number.isFinite(value) && value > max) max = value;
+      let total = 0;
+      if (max > 0) for (const value of Array.from(weights)) if (Number.isFinite(value) && value > 0) total += value / max;
+      return Array.from(weights, (value) => (!(max > 0) || !Number.isFinite(value) || !(total > 0)
+        ? ctx.num(value) : `${ctx.num(100 * (value / max) / total)}%`));
+    };
+    const wcPercent = wc ? weightPercentages(wc) : undefined;
+    const wrPercent = wr ? weightPercentages(wr) : undefined;
+    const columns: Text[] = [{ term: measure }, { label: "SE" }, ...(wc ? [{ label: "w.common" }] : []), ...(wr ? [{ label: "w.random" }] : [])];
+    head.push({ type: "table", title: msg("studyEstimates"),
+      columns,
+      rowNames: [...labels],
+      cells: Array.from(effects, (v, i) => [ctx.num(trans(v)), ctx.num(standardErrors[i]!), ...(wcPercent ? [wcPercent[i]!] : []), ...(wrPercent ? [wrPercent[i]!] : [])]) });
+  }
+  const details: { label: Text; value: Text }[] = [];
+  if (typeof x.methodTau === "string") details.push({ label: { label: "methodTau" }, value: { term: x.methodTau } });
+  if (typeof x.methodRandomCi === "string") details.push({ label: { label: "methodRandomCi" }, value: { term: x.methodRandomCi } });
+  if (typeof x.methodTauCi === "string") details.push({ label: { label: "methodTauCi" }, value: { term: x.methodTauCi } });
+  if (typeof x.levelMa === "number") details.push({ label: { label: "levelMa" }, value: ctx.num(x.levelMa) });
+  if (details.length) head.push({ type: "fields", title: msg("metaMethods"), rows: details });
+  return head;
+}
+
+const meta: Family = {
+  name: "meta",
+  test: (x) => num0(x.k) && isNumArray(x.TE) && isNumArray(x.seTE) &&
+    num0(x["TE.common"]) && num0(x["TE.random"]) && num0(x["lower.common"]) && num0(x["upper.common"]),
+  layout(x, ctx) {
+    return { head: metaSummary(x, ctx), tail: warningBlocks(x), used: new Set(Object.keys(x)) };
+  },
+};
+
+const metaInfluence: Family = {
+  name: "metaInfluence",
+  test: (x) => {
+    const studyLabels = x.studlab;
+    return (x.action === "omit" || x.action === "add") && isStrArray(studyLabels) && ["TE","seTE","lower","upper","pval","tau2","I2"].every((k) =>
+      isNumArray(x[k]) && (x[k] as ArrayLike<number>).length === studyLabels.length);
+  },
+  layout(x, ctx) {
+    const names=x.studlab as string[];
+    const measure=measureLabel(x,ctx);
+    const ratio=backtransforms(x,ctx);
+    const trans=(v:number)=>ratio?Math.exp(v):v;
+    return { head:[{type:"table",columns:[{term:measure},{label:"stdError"},{label:"confInt"},{label:"pValue"},{label:"tau2"},{label:"tau"},{label:"I2"}],
+      rowNames:names.map((name,i)=>x.action==="omit"?msg("omittingStudy",{study:name}):msg("addingStudy",{study:name,k:String(i+1)})),
+      cells:names.map((_,i)=>{const tau2=(x.tau2 as ArrayLike<number>)[i]!,i2=(x.I2 as ArrayLike<number>)[i]!;return [ctx.num(trans((x.TE as ArrayLike<number>)[i]!)),ctx.num((x.seTE as ArrayLike<number>)[i]!),
+        `[${ctx.num(trans((x.lower as ArrayLike<number>)[i]!))}; ${ctx.num(trans((x.upper as ArrayLike<number>)[i]!))}]`,ctx.pval((x.pval as ArrayLike<number>)[i]!),ctx.num(tau2),ctx.num(Math.sqrt(tau2)),`${ctx.num(100*i2)}%`];})}],
+      tail:warningBlocks(x),used:new Set(Object.keys(x))};
+  },
+};
+
+const trimfill: Family = {
+  name:"trimfill",
+  test:(x)=>num0(x.k0) && (x.side==="left" || x.side==="right") && isObj(x.meta) &&
+    isNumArray(x.TE) && isNumArray(x.seTE) && isBoolArray(x.filled),
+  layout(x,ctx) {
+    const summary=metaSummary(x.meta as Obj,ctx);
+    const first=summary[0]?.type==="line"?[summary[0]]:[];
+    const rest=first.length?summary.slice(1):summary;
+    return {head:[...first,line(msg("trimfillNote",{k0:ctx.num(x.k0 as number),side:{label:String(x.side)}})),...rest],
+      tail:warningBlocks(x),used:new Set(Object.keys(x))};
+  },
+};
+
+export const FAMILIES: readonly Family[] = [power, htest, glmSummary, forecast, cuminc, metaSubgroup, trimfill, metaInfluence, meta, mixed, coxph, survfit, survdiff, rma, emmGrid, emmSummary, arima, prcomp, rArray, medpolish, model];

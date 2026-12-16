@@ -44,6 +44,11 @@
     "en": "`\"text\"` (default, for a console or a `<pre>`) or `\"markdown\"`.",
     "ja": "`\"text\"` (既定。コンソールや `<pre>` 向け) または `\"markdown\"`。"
   },
+  "FormatOptions.backtransf#summary": {
+    "hash": "45a4fbccb845",
+    "en": "Keep logarithmic effect measures on their original scale instead of exponentiating ratio measures. Default `true`.",
+    "ja": "対数尺度の効果量を指数変換せず、元の尺度で表示します。既定は `true` です。"
+  },
   "FormatOptions.digits#summary": {
     "hash": "fadfad5338ed",
     "en": "Significant digits of numbers: a whole number from 1 to 22 (as R's print). Default `4`.",

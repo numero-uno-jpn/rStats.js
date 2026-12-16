@@ -614,6 +614,11 @@
     "en": "Result of {@link glmSummary}: the quantities of R's `summary(glm)`.",
     "ja": "{@link glmSummary} の結果です。R の `summary(glm)` の量です。"
   },
+  "GlmSummary.coefNames#summary": {
+    "hash": "d0204ebd9d17",
+    "en": "Names of the model-matrix columns represented by the coefficient table, in its pivot order.",
+    "ja": "係数表に含まれるモデル行列の列名です (ピボット順)。"
+  },
   "GlmSummary.covScaled#summary": {
     "hash": "d6326b01c99f",
     "en": "covUnscaled times the dispersion.",
