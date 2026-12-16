@@ -677,7 +677,7 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   `& DataUsageResult` を足した (型だけ、`07-format/type-results.py`)。最初は import を na-normalize.mjs の生成の印の直後に
   入れてしまい、印の前へ移した (生成の 1 行を割らない)。残る 3 関数は overload の一つが配列を返す (trimWeights の数値の形・
   polrPredict のクラス・rqAnova のリスト) ので項目を書かない。対象外の tsumTOST は共有の型に dataUsage を持つので項目が付く
-  (任意、実行時は付かない)。`07-format/spec-coverage.mjs`: 対象 299 のうち 296 + 手書き … 契約に項目のある関数 297。
+  (任意、実行時は付かない)。`07-format/spec-coverage.mjs`: 契約に項目のある関数は 297 (対象 299 のうち 296 と、対象外の tsumTOST)。
 - check-exports の再帰: data-usage の parts は data-usage の map (再帰) で、今の検査は再帰で「確かめられない」(null) に
   なり、record 型 (t-test-result など) 全体が確かめられないに落ちる。同じ TypeScript の型で同じ共通の型に戻ったときは一致と
   する (余帰納、外側の検査が決める) 3 行を足した。確かめられない形の検査は 465 → 84 (構文木の record も確かめられるように
