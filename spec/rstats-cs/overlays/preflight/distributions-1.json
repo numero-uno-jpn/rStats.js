@@ -1,0 +1,2127 @@
+{
+  "formatVersion": "0.1.0",
+  "functions": [
+    {
+      "function": "darcsine",
+      "file": "functions/distributions/darcsine.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dbeta",
+      "file": "functions/distributions/dbeta.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dbinom",
+      "file": "functions/distributions/dbinom.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dcauchy",
+      "file": "functions/distributions/dcauchy.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dchisq",
+      "file": "functions/distributions/dchisq.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the documented option set",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dexp",
+      "file": "functions/distributions/dexp.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "df",
+      "file": "functions/distributions/df.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dgamma",
+      "file": "functions/distributions/dgamma.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "rate and scale are both supplied but their product differs from 1 by at least 1e-15",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dinvgamma",
+      "file": "functions/distributions/dinvgamma.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "distSummary",
+      "file": "functions/distributions/dist-summary.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the params object contains a key that the chosen distribution does not take, such as ncp for chisq",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the distribution name is not in the supported catalog",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dkumar",
+      "file": "functions/distributions/dkumar.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dlaplace",
+      "file": "functions/distributions/dlaplace.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dlnorm",
+      "file": "functions/distributions/dlnorm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dlogis",
+      "file": "functions/distributions/dlogis.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dmultinom",
+      "file": "functions/distributions/dmultinom.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x and prob have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not sameLength(x, prob)",
+            "requires": [
+              "x",
+              "prob"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "a prob element is negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a prob element is non-finite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "all prob elements are 0",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "an x element is negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "an x element is not an integer",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 6,
+          "when": "options.size differs from the sum of x",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dnbinom",
+      "file": "functions/distributions/dnbinom.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "neither `prob` nor `mu` is given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "both `prob` and `mu` are given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dnorm",
+      "file": "functions/distributions/dnorm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key other than mean, sd, or log",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dpareto",
+      "file": "functions/distributions/dpareto.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dpois",
+      "file": "functions/distributions/dpois.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dt",
+      "file": "functions/distributions/dt.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key other than log or ncp",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dtriang",
+      "file": "functions/distributions/dtriang.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dunif",
+      "file": "functions/distributions/dunif.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dweibull",
+      "file": "functions/distributions/dweibull.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dwilcox",
+      "file": "functions/distributions/dwilcox.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not recognised",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "mvrnorm",
+      "file": "functions/distributions/mvrnorm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "Sigma is not p x p, where p is the length of mu (a row length differs from p)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "Sigma has a negative eigenvalue beyond the tolerance relative to the largest eigenvalue",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "n is 0",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "n is negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "an element of Sigma is not finite (infinite)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "rows of Sigma have different lengths",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the existing fixed-path predicates."
+          }
+        },
+        {
+          "index": 6,
+          "when": "options.tol is NaN or null",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "nextRNGStream",
+      "file": "functions/distributions/next-rng-stream.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "state is not a valid L'Ecuyer-CMRG state, for example because it has six elements instead of seven",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "nextRNGSubStream",
+      "file": "functions/distributions/next-rng-sub-stream.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "state is not a valid L'Ecuyer-CMRG state, for example when it does not hold seven integers",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "parcsine",
+      "file": "functions/distributions/parcsine.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pbeta",
+      "file": "functions/distributions/pbeta.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pbinom",
+      "file": "functions/distributions/pbinom.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pbirthday",
+      "file": "functions/distributions/pbirthday.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "classes is less than 1",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "classes is infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "coincident is less than 1",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "coincident is not an integer",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pbvnorm",
+      "file": "functions/distributions/pbvnorm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "rho is greater than 1",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "rho is NaN",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "lower does not have exactly two elements",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "upper does not have exactly two elements",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pcauchy",
+      "file": "functions/distributions/pcauchy.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pchisq",
+      "file": "functions/distributions/pchisq.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the documented option set",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pexp",
+      "file": "functions/distributions/pexp.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pf",
+      "file": "functions/distributions/pf.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pgamma",
+      "file": "functions/distributions/pgamma.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "rate and scale are both supplied but their product differs from 1 by at least 1e-15",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pgeom",
+      "file": "functions/distributions/pgeom.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name not in the known set is passed",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pinvgamma",
+      "file": "functions/distributions/pinvgamma.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pkumar",
+      "file": "functions/distributions/pkumar.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "plaplace",
+      "file": "functions/distributions/plaplace.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "plnorm",
+      "file": "functions/distributions/plnorm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "plogis",
+      "file": "functions/distributions/plogis.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pmvnorm",
+      "file": "functions/distributions/pmvnorm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known pmvnorm options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pmvt",
+      "file": "functions/distributions/pmvt.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "df is negative or NaN (null is converted to NaN)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "an option name is not recognised",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pnbinom",
+      "file": "functions/distributions/pnbinom.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "neither options.prob nor options.mu is given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "both options.prob and options.mu are given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pnorm",
+      "file": "functions/distributions/pnorm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key other than mean, sd, lowerTail, or logP",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "ppareto",
+      "file": "functions/distributions/ppareto.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "ppois",
+      "file": "functions/distributions/ppois.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "psmirnov",
+      "file": "functions/distributions/psmirnov.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "sizes does not have exactly two elements",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a sample size is not a positive integer",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a sample size is zero",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "alternative is not one of the three allowed strings",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "z is given but its length is not m + n",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "an option name is not recognised",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pt",
+      "file": "functions/distributions/pt.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key other than lowerTail, logP, or ncp",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "ptriang",
+      "file": "functions/distributions/ptriang.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "ptukey",
+      "file": "functions/distributions/ptukey.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known options nranges, lowerTail and logP",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "punif",
+      "file": "functions/distributions/punif.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pweibull",
+      "file": "functions/distributions/pweibull.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qarcsine",
+      "file": "functions/distributions/qarcsine.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qbeta",
+      "file": "functions/distributions/qbeta.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qbinom",
+      "file": "functions/distributions/qbinom.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qbirthday",
+      "file": "functions/distributions/qbirthday.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "prob is below 0, above 1, or NaN",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "classes is less than 1",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "classes is infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "coincident is not a positive integer",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qcauchy",
+      "file": "functions/distributions/qcauchy.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qchisq",
+      "file": "functions/distributions/qchisq.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the documented option set",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qexp",
+      "file": "functions/distributions/qexp.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qf",
+      "file": "functions/distributions/qf.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qgamma",
+      "file": "functions/distributions/qgamma.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "rate and scale are both supplied but their product differs from 1 by at least 1e-15",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qhyper",
+      "file": "functions/distributions/qhyper.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of lowerTail or logP",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the internal limit check fails for very large parameters, where the standard deviation exceeds 2^21 (the check applies when limitTime is set)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qinvgamma",
+      "file": "functions/distributions/qinvgamma.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qkumar",
+      "file": "functions/distributions/qkumar.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qlaplace",
+      "file": "functions/distributions/qlaplace.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qlnorm",
+      "file": "functions/distributions/qlnorm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qlogis",
+      "file": "functions/distributions/qlogis.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qmvnorm",
+      "file": "functions/distributions/qmvnorm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "neither corr nor sigma is given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qmvt",
+      "file": "functions/distributions/qmvt.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "df is NaN",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qnbinom",
+      "file": "functions/distributions/qnbinom.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "both prob and mu are given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "neither prob nor mu is given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qnorm",
+      "file": "functions/distributions/qnorm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key other than mean, sd, lowerTail, or logP",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qpareto",
+      "file": "functions/distributions/qpareto.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qpois",
+      "file": "functions/distributions/qpois.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qsignrank",
+      "file": "functions/distributions/qsignrank.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known keys of qsignrank",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qsmirnov",
+      "file": "functions/distributions/qsmirnov.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "sizes does not contain exactly two sample sizes",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a sample size is less than 1",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a sample size is not an integer",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "alternative is not one of the three allowed names",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "z is given with a length other than m + n",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qt",
+      "file": "functions/distributions/qt.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key other than lowerTail, logP, or ncp",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qtriang",
+      "file": "functions/distributions/qtriang.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qunif",
+      "file": "functions/distributions/qunif.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qweibull",
+      "file": "functions/distributions/qweibull.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qwilcox",
+      "file": "functions/distributions/qwilcox.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "m and n are so large that the required table would take more than 2^29 steps to build",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the table would lose accuracy near the centre for m = n = 550 or larger",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 2,
+          "when": "lowerTail is given as null",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rWishart",
+      "file": "functions/distributions/r-wishart.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "sigma is an empty matrix, so the dimension p is 0",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the existing fixed-path predicates."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a row of sigma has a length different from p, so sigma is not square",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "n is negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "df is smaller than the matrix dimension p",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the existing fixed-path predicates."
+          }
+        }
+      ]
+    },
+    {
+      "function": "r2dtable",
+      "file": "functions/distributions/r2dtable.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "n is NaN, infinite, not greater than -1, or not less than 2^31",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the sum of r differs from the sum of c",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the grand total is above 2147483647",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 3,
+          "when": "n is at least 1 and the grand total is above 2^24 (16777216)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rarcsine",
+      "file": "functions/distributions/rarcsine.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known keys of rarcsine",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rbeta",
+      "file": "functions/distributions/rbeta.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the options object contains a key that rbeta does not define",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rexp",
+      "file": "functions/distributions/rexp.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name other than rate is supplied in options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rf",
+      "file": "functions/distributions/rf.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name other than ncp is given in the options object",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rgamma",
+      "file": "functions/distributions/rgamma.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the options object contains a key other than rate or scale",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rlaplace",
+      "file": "functions/distributions/rlaplace.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key other than mu or sigma",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rlogis",
+      "file": "functions/distributions/rlogis.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known keys of rlogis",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rmultinom",
+      "file": "functions/distributions/rmultinom.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "size is negative (truncated value below zero, here size at or below -1 before truncation)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "size is 2^31 or more",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a prob element is negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a prob element is non-finite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "prob has no positive value (all weights zero)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "n is negative (at or below -1 before truncation)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 6,
+          "when": "n is non-finite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "RNGkind",
+      "file": "functions/distributions/rn-gkind.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the requested kind is not supported; nothing is changed",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rnbinom",
+      "file": "functions/distributions/rnbinom.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "neither prob nor mu is given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "both prob and mu are given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rnorm",
+      "file": "functions/distributions/rnorm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name in options is not one of the known rnorm options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rsignrank",
+      "file": "functions/distributions/rsignrank.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the sample size n is 2^27 or larger",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rsmirnov",
+      "file": "functions/distributions/rsmirnov.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "sizes does not have exactly two entries",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a sample size is zero, negative or not an integer",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "z does not have m + n values",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "alternative is not one of the three allowed strings",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rt",
+      "file": "functions/distributions/rt.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the options object contains a key other than ncp",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rtriang",
+      "file": "functions/distributions/rtriang.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of a, b, c",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rweibull",
+      "file": "functions/distributions/rweibull.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name other than scale is passed in the options object",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rwilcox",
+      "file": "functions/distributions/rwilcox.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the sum m + n exceeds 2147483647",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the second sample size n exceeds 2^24 (16777216)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "sampleInt",
+      "file": "functions/distributions/sample-int.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "n is negative, not finite, or above 4.5e15",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "n is NaN",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "replace is given as null",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "size is at or below -1",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "a positive size is requested from an empty population (n = 0)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "size is 2^31 or more together with prob",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 6,
+          "when": "prob has a length different from n",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 7,
+          "when": "size exceeds n when sampling without replacement",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "sample",
+      "file": "functions/distributions/sample.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.size is larger than the number of candidates while options.replace is false",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options.size is negative (at or below -1)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "options.size is not a finite number",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 3,
+          "when": "options.replace is null",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        },
+        {
+          "index": 4,
+          "when": "options.prob has a different length from x",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not sameLength(x, options.prob)",
+            "requires": [
+              "x",
+              "options.prob"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "x is empty and a positive sample size is requested",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 6,
+          "when": "options.size is 2^31 or more while options.prob is given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "setRandomSeed",
+      "file": "functions/distributions/set-random-seed.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the kind code is not one of 10403, 403, 10407 or 407",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the L'Ecuyer-CMRG state does not have 7 integers",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a state element is not a 32-bit integer",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "the L'Ecuyer-CMRG seeds are invalid, here the first three are all zero",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "setSeed",
+      "file": "functions/distributions/set-seed.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "seed is NaN (or NA, which is converted to NaN)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "seed is positive or negative infinity",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "seed is finite but its absolute value exceeds 2147483647",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "setWarningHandler",
+      "file": "functions/distributions/set-warning-handler.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "handler is neither a function nor null",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    }
+  ]
+}
