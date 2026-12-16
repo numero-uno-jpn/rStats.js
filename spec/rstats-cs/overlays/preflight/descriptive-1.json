@@ -31,8 +31,8 @@
           "index": 0,
           "when": "the formula argument is not a string",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "the formula argument is not a string: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+            "code": "choice-validation",
+            "description": "The formula overload requires formula to be a string; enforce the argument's primitive string type in the ordinary overload/schema validator."
           }
         },
         {
@@ -55,16 +55,16 @@
           "index": 3,
           "when": "the data argument of the formula form is not an object of columns",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "the data argument of the formula form is not an object of columns: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+            "code": "choice-validation",
+            "description": "The formula overload requires data to be an object of columns; enforce the data-frame/container type in the ordinary schema validator."
           }
         },
         {
           "index": 4,
           "when": "the data-frame form is given an x that is not an object",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "the data-frame form is given an x that is not an object: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+            "code": "choice-validation",
+            "description": "The data-frame overload requires x to be an object of columns; enforce the data-frame/container type in the ordinary schema validator."
           }
         },
         {
@@ -230,9 +230,16 @@
         {
           "index": 0,
           "when": "no argument is given, so the number of cases cannot be determined",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "no argument is given, so the number of cases cannot be determined: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(args) == 0",
+            "requires": [
+              "args"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -318,8 +325,8 @@
           "index": 6,
           "when": "x is a vector and y is omitted",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "x is a vector and y is omitted: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+            "code": "choice-validation",
+            "description": "When x is a vector, y is required; enforce this conditional required-argument rule in the ordinary overload validator (the matrix overload may omit y)."
           }
         }
       ]
@@ -397,8 +404,8 @@
           "index": 6,
           "when": "x is a vector and y is omitted",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "x is a vector and y is omitted: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+            "code": "choice-validation",
+            "description": "When x is a vector, y is required; enforce this conditional required-argument rule in the ordinary overload validator (the matrix overload may omit y)."
           }
         },
         {
@@ -552,9 +559,16 @@
         {
           "index": 1,
           "when": "fewer than 2 values are given and the bandwidth is automatic",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "fewer than 2 values are given and the bandwidth is automatic: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) < 2 and (options.bw == null or not isFinite(options.bw))",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -644,8 +658,8 @@
           "index": 0,
           "when": "lag or differences is not an integer greater than or equal to 1",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "The condition input has no verified trigger call, so the proposed expression cannot be grounded against a known failing invocation."
+            "code": "choice-validation",
+            "description": "lag and differences must be positive integers; enforce these numeric range/integer constraints in the ordinary argument validator rather than a preflight expression (the recorded condition has no verified trigger)."
           }
         },
         {
@@ -805,9 +819,16 @@
         {
           "index": 1,
           "when": "vec contains a NaN element",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition identifies NaN elements specifically. The available allFinite predicate also rejects positive and negative Infinity, so it cannot isolate NaN without conflating this error with distinct non-finite inputs."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(vec)",
+            "requires": [
+              "vec"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1389,9 +1410,16 @@
         {
           "index": 0,
           "when": "the chart is an individual-measurements chart (xbar.one) or a g chart",
-          "preflightUnsupported": {
-            "code": "requires-fit",
-            "description": "the chart is an individual-measurements chart (xbar.one) or a g chart: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "chart.type == \"xbar.one\" or chart.type == \"g\"",
+            "requires": [
+              "chart"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1419,9 +1447,16 @@
         {
           "index": 0,
           "when": "cols selects no column",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "cols selects no column: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.cols != null and length(options.cols) == 0",
+            "requires": [
+              "options.cols"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1658,9 +1693,16 @@
         {
           "index": 0,
           "when": "the chart is not an xbar or xbar.one chart",
-          "preflightUnsupported": {
-            "code": "requires-fit",
-            "description": "the chart is not an xbar or xbar.one chart: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "chart.type != \"xbar\" and chart.type != \"xbar.one\"",
+            "requires": [
+              "chart"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1681,9 +1723,16 @@
         {
           "index": 2,
           "when": "both specification limits are NaN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "both specification limits are NaN: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "allMissing(specLimits)",
+            "requires": [
+              "specLimits"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1756,9 +1805,17 @@
         {
           "index": 3,
           "when": "a c chart is given group sizes that are not all equal",
-          "preflightUnsupported": {
-            "code": "requires-fit",
-            "description": "a c chart is given group sizes that are not all equal: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.type == \"c\" and countDistinct(options.sizes) > 1",
+            "requires": [
+              "options.type",
+              "options.sizes"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2178,16 +2235,16 @@
           "index": 0,
           "when": "useNA is given as null",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "useNA is given as null: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+            "code": "choice-validation",
+            "description": "useNA cannot be null; validate it as one of the documented literals no, ifany, or always in the ordinary form-choice control."
           }
         },
         {
           "index": 1,
           "when": "useNA is a string other than \"no\", \"ifany\" or \"always\"",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "useNA is a string other than \"no\", \"ifany\" or \"always\": this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+            "code": "choice-validation",
+            "description": "useNA must be one of the documented literals no, ifany, or always; validate it with the ordinary form-choice control."
           }
         }
       ]
@@ -2215,8 +2272,8 @@
           "index": 1,
           "when": "nbins is NaN",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition identifies NaN specifically. The DSL's isFinite predicate returns false for both NaN and positive/negative Infinity, and no NaN-only predicate is available."
+            "code": "choice-validation",
+            "description": "nbins must be a finite nonnegative integer; enforce the numeric type/range/integer constraint in the ordinary argument validator rather than conflating NaN with Infinity."
           }
         },
         {
