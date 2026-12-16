@@ -225,9 +225,16 @@
         {
           "index": 1,
           "when": "power is NaN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(power)",
+            "requires": [
+              "power"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -248,9 +255,16 @@
         {
           "index": 3,
           "when": "psi is not a probability",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(psi) and psi >= 0 and psi <= 1)",
+            "requires": [
+              "psi"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -302,9 +316,16 @@
         {
           "index": 2,
           "when": "p is not a number",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(p)",
+            "requires": [
+              "p"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -326,9 +347,17 @@
         {
           "index": 4,
           "when": "power is outside [0, 1] in the pilot-data form",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-02"
+            ],
+            "expression": "power < 0 or power > 1",
+            "requires": [
+              "pilot",
+              "power"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -340,9 +369,16 @@
         {
           "index": 0,
           "when": "the target power is not strictly between 0 and 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "power <= 0 or power >= 1",
+            "requires": [
+              "power"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
