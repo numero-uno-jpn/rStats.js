@@ -18,6 +18,44 @@
           }
         }
       ]
+    },
+    {
+      "function": "emmipData",
+      "file": "functions/plot/emmip-data.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "group",
+              "acceptedScales": [
+                "nominal",
+                "ordinal",
+                "binary"
+              ],
+              "evidence": "\"trace ~ x\" or \"trace ~ x | by\" (several variables joined by `*`); \"~ x\" for no trace."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "predictor",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "\"trace ~ x\" or \"trace ~ x | by\" (several variables joined by `*`); \"~ x\" for no trace."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
