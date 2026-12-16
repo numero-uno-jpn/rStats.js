@@ -199,3 +199,13 @@
 - 検証: trigger は実行せず、式はすべて pending。apply / schema / verifier の実行結果は未取得。
 - 区切り C 累計: **229 / 2597 条件**を処理 (式 93、未対応 136)。未対応理由の累計は choice-validation 29、requires-fit 12、requires-computation 21、unsupported-structure 69、data-unavailable 5。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、設計書、条件・入力 JSON、既存 DSL 実装と公開契約の記述のみを根拠にした。trigger は実行せず、関数本体・ソース抜粋も参照していない。
+
+## 区切り C — hypothesis-tests-1 (2026-12-16)
+
+- 対象: `conditions/hypothesis-tests-1.json` の 63 関数・**296 条件**。既存の coxph 3 条件を保持し、重複を除いて全条件を一意に収録。
+- 式: **88 件**を `status: "pending"` で追加・保持。長さ、有限性、整数性、確率・信頼水準の範囲、count の大小など、入力値のみで判定可能なものに限定。
+- 未対応: **208 件**。内訳は choice-validation 46、requires-fit 17、requires-computation 36、unsupported-structure 108、data-unavailable 1。表・行列形状、モデル内部、完全ケース数、distinct 値、データ依存の選択などを必要とする条件を含む。
+- 参照監査: 条件入力との index / when の一致と重複なしを確認。対応する入力 shard がない 8 関数 (epiSssupc, epsilonSquared, escalc, esH, esW1, esW2, etaSquared, extractAIC) は式を推測せず、すべて未対応として記録。入力 shard がある関数では overload ID と requires path の欠落なし。3 shard 合計 181 expression の DSL 構文解析エラーなし。
+- 検証: trigger は実行せず、式はすべて pending。実際の trigger / baseline 対照を行う verifier、schema、apply は未実行。
+- 区切り C 累計: **525 / 2597 条件**を処理 (式 181、未対応 344)。未対応理由の累計は choice-validation 75、requires-fit 29、requires-computation 57、unsupported-structure 177、data-unavailable 6。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、条件・入力 JSON、設計書、既存 DSL 実装と公開契約の記述のみを根拠にした。trigger は実行せず、関数本体・ソース抜粋も参照していない。
