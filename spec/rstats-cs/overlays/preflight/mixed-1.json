@@ -10,7 +10,7 @@
           "when": "fit is not a result returned by glmer (here, an lm result)",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "bootMerGlmer condition 0 (fit is not a result returned by glmer (here, an lm result)): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+            "description": "The input must be a fitted glmer result. Determining the fit class and required model components requires inspecting the fitted object."
           }
         }
       ]
@@ -66,8 +66,8 @@
           "index": 1,
           "when": "newdata is a data frame from which the number of rows cannot be determined",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "clmmPredict condition 1 (newdata is a data frame from which the number of rows cannot be determined): the needed value is not available through a stable, named input path in this overload."
+            "code": "unsupported-structure",
+            "description": "newdata is a DataFrame represented as an object of columns. The DSL has no data-frame row-count accessor, and object length is not the number of rows."
           }
         },
         {
@@ -104,7 +104,7 @@
           "when": "link is not one of the supported links",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "nAGQ must be one of the supported quadrature settings; validate the allowed integer choices in the ordinary form/schema validator."
+            "description": "link must be one of the supported cumulative-link functions; validate the finite link-name set with the ordinary form-choice control."
           }
         },
         {
@@ -112,7 +112,7 @@
           "when": "threshold is not one of the supported structures",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "Hessian method is restricted to the documented finite set of methods; validate it with the ordinary form-choice control."
+            "description": "threshold must be one of the supported threshold structures; validate the finite threshold-structure set with the ordinary form-choice control."
           }
         },
         {
@@ -134,8 +134,8 @@
           "index": 4,
           "when": "quadrature is requested with more than one random-effects term or column",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "clmm condition 4 (quadrature is requested with more than one random-effects term or column): the needed value is not available through a stable, named input path in this overload."
+            "code": "unsupported-structure",
+            "description": "The number of random-effects terms/columns is encoded in the formula's random-effects AST and any expanded factor columns. The DSL cannot parse or count those terms."
           }
         },
         {
@@ -143,7 +143,7 @@
           "when": "start has the wrong length for the thresholds, fixed effects and variance parameters",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "clmm condition 5 (start has the wrong length for the thresholds, fixed effects and variance parameters): a numerical result or data-derived quantity must first be computed."
+            "description": "The required start length is the sum of threshold parameters, fixed-effect design columns, and random-effect variance parameters after formula/factor expansion; this count must be constructed from the model specification."
           }
         },
         {
@@ -151,7 +151,7 @@
           "when": "the response in the formula is not a factor",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "clmm condition 6 (the response in the formula is not a factor): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+            "description": "The response factor is selected by the formula's left-hand side and its factor metadata; the DSL cannot parse the formula and resolve the response column's runtime type."
           }
         },
         {
@@ -196,7 +196,7 @@
           "when": "method is \"profile\" (the default) and the fit was made with nAGQ = 0",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "confintGlmer condition 2 (method is \"profile\" (the default) and the fit was made with nAGQ = 0): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+            "description": "The method defaults to profile, and compatibility depends on the nAGQ setting stored in the fitted glmer object's call; that fit metadata is not a separate scalar argument."
           }
         },
         {
@@ -204,7 +204,7 @@
           "when": "options contains a name that is not a known option",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "bootType is restricted to the documented bootstrap interval types; validate it with the ordinary form-choice control."
+            "description": "confintGlmer accepts only its declared option keys; reject unrecognised keys rather than treating them as a bootstrap-type choice."
           }
         }
       ]
@@ -270,7 +270,7 @@
           "when": "a single fit is not a coxme fit (for example, a coxph formula fit)",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "coxmeAnova condition 1 (a single fit is not a coxme fit (for example, a coxph formula fit)): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+            "description": "The function must inspect the single fit object's class to distinguish a coxme fit from coxph or other model results."
           }
         }
       ]
@@ -306,7 +306,7 @@
           "when": "the left-hand side of the formula is not Surv(time, status) or Surv(start, stop, status)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "coxme condition 1 (the left-hand side of the formula is not Surv(time, status) or Surv(start, stop, status)): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+            "description": "The left-hand side must parse as a Surv call with exactly two or three arguments. This requires inspecting the formula AST and its call name/argument count."
           }
         },
         {
@@ -314,7 +314,7 @@
           "when": "the formula has no random effects term",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "coxme condition 2 (the formula has no random effects term): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+            "description": "The formula must contain at least one random-effects term. The DSL has no formula parser or random-term AST counter."
           }
         },
         {
@@ -345,7 +345,7 @@
           "when": "vfixed does not have one entry per random term",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "coxme condition 5 (vfixed does not have one entry per random term): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+            "description": "The required vfixed length is the number of random-effects terms in the parsed formula; the DSL cannot parse the formula or count those terms."
           }
         },
         {
@@ -366,9 +366,16 @@
         {
           "index": 7,
           "when": "control.iterMax is negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "coxme condition 7 (control.iterMax is negative): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.control.iterMax < 0",
+            "requires": [
+              "options.control"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -380,17 +387,24 @@
         {
           "index": 0,
           "when": "a single fit is given as an array of only one fit",
-          "preflightUnsupported": {
-            "code": "requires-fit",
-            "description": "glmerAnova condition 0 (a single fit is given as an array of only one fit): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(fit) == 1",
+            "requires": [
+              "fit"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "the array of fits contains only glm fits, none of glmer or lmer",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "glmerAnova condition 1 (the array of fits contains only glm fits, none of glmer or lmer): the check requires inspecting collection contents, dimensions, or row/column relationships."
+            "code": "requires-fit",
+            "description": "The array elements must be inspected to determine whether at least one is a glmer or lmer fit; this is a fit-class check over a collection, not a scalar input guard."
           }
         },
         {
@@ -398,23 +412,23 @@
           "when": "options is null",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+            "description": "options must be an object when supplied; reject null and non-object values in the ordinary container-type validator."
           }
         },
         {
           "index": 3,
           "when": "a single fit is given with an option, which is not accepted for one fit",
           "preflightUnsupported": {
-            "code": "requires-fit",
-            "description": "glmerAnova condition 3 (a single fit is given with an option, which is not accepted for one fit): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+            "code": "choice-validation",
+            "description": "The single-fit overload accepts no comparison options; reject refit and other comparison-only keys for sig-01 in the ordinary overload-specific option validator."
           }
         },
         {
           "index": 4,
           "when": "the option modelNames (or model.names) is given for several fits",
           "preflightUnsupported": {
-            "code": "requires-fit",
-            "description": "glmerAnova condition 4 (the option modelNames (or model.names) is given for several fits): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+            "code": "choice-validation",
+            "description": "modelNames/model.names is not a supported option for glmerAnova's multi-fit overload; reject that key in the ordinary option-schema validator (the supported key is names)."
           }
         },
         {
@@ -422,7 +436,7 @@
           "when": "an unknown option name is given for several fits",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+            "description": "glmerAnova accepts only the declared multi-fit keys refit and names; reject every other option key in the ordinary schema validator."
           }
         }
       ]
@@ -435,16 +449,16 @@
           "index": 0,
           "when": "options is given but is not a plain object (null or an array)",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "glmerPredict condition 0 (options is given but is not a plain object (null or an array)): the check requires inspecting collection contents, dimensions, or row/column relationships."
+            "code": "choice-validation",
+            "description": "options must be a plain object when supplied; reject null, arrays, strings, and other non-object values in the ordinary container-type validator."
           }
         },
         {
           "index": 1,
           "when": "newoffset is given without newdata, or when the fit's offset was given as a column name",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "glmerPredict condition 1 (newoffset is given without newdata, or when the fit's offset was given as a column name): the needed value is not available through a stable, named input path in this overload."
+            "code": "unsupported-structure",
+            "description": "This condition depends on whether newoffset is present without newdata, or whether the fitted model stored its offset as a column name. The first requires object-key presence and the second requires fit-call metadata; neither is exposed by a fixed path."
           }
         }
       ]
@@ -457,24 +471,24 @@
           "index": 0,
           "when": "options is given as a string rather than an object",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "glmerSummary condition 0 (options is given as a string rather than an object): the check requires enumerating or validating dynamic object keys."
+            "code": "choice-validation",
+            "description": "options must be a plain object; reject a string value in the ordinary container-type validator."
           }
         },
         {
           "index": 1,
           "when": "options is given as null",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "glmerSummary condition 1 (options is given as null): the check requires enumerating or validating dynamic object keys."
+            "code": "choice-validation",
+            "description": "options must be a plain object; reject null in the ordinary container-type validator."
           }
         },
         {
           "index": 2,
           "when": "options contains the name correlation",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "glmerSummary condition 2 (options contains the name correlation): the check requires enumerating or validating dynamic object keys."
+            "code": "choice-validation",
+            "description": "correlation is not a supported glmerSummary option; reject this key in the ordinary option-schema validator."
           }
         },
         {
@@ -495,24 +509,40 @@
           "index": 0,
           "when": "family is \"quasi\"",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "glmer condition 0 (family is \"quasi\"): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "The quasi family is not supported by glmer; restrict the family selector to the documented GlmerFamilyName values."
           }
         },
         {
           "index": 1,
           "when": "family is gaussian with the identity link (a linear mixed model)",
-          "preflightUnsupported": {
-            "code": "requires-fit",
-            "description": "glmer condition 1 (family is gaussian with the identity link (a linear mixed model)): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.family == \"gaussian\" and options.link == \"identity\"",
+            "requires": [
+              "options.family",
+              "options.link"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 2,
           "when": "nAGQ > 1 with the gaussian family",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "glmer condition 2 (nAGQ > 1 with the gaussian family): the needed value is not available through a stable, named input path in this overload."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.family == \"gaussian\" and options.nAGQ > 1",
+            "requires": [
+              "options.family",
+              "options.nAGQ"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -527,24 +557,24 @@
           "index": 4,
           "when": "options is not an object",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "glmer condition 4 (options is not an object): the check requires enumerating or validating dynamic object keys."
+            "code": "choice-validation",
+            "description": "options must be a plain object when supplied; reject strings and other non-object values in the ordinary container-type validator."
           }
         },
         {
           "index": 5,
           "when": "naAction is \"fail\" and a model variable has a missing value",
           "preflightUnsupported": {
-            "code": "requires-fit",
-            "description": "glmer condition 5 (naAction is \"fail\" and a model variable has a missing value): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+            "code": "unsupported-structure",
+            "description": "The missing-value check applies only to variables referenced by the formula and depends on naAction=\"fail\". The DSL cannot parse the formula to resolve those variable names and scan the selected data-frame columns."
           }
         },
         {
           "index": 6,
           "when": "the start information of a random-effects column is above 2^40 (poisson counts near 1e12)",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "glmer condition 6 (the start information of a random-effects column is above 2^40 (poisson counts near 1e12)): the needed value is not available through a stable, named input path in this overload."
+            "code": "requires-computation",
+            "description": "The threshold is computed from the information contributed by random-effects design columns at the starting values, including the response/weight scale. It requires constructing and evaluating the model design, not reading one fixed input field."
           }
         }
       ]
@@ -694,7 +724,7 @@
           "when": "newdata has a factor level of the fixed part that the fit did not have",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "lmerPredict condition 2 (newdata has a factor level of the fixed part that the fit did not have): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+            "description": "The allowed levels for each fixed-effect factor are stored in the fitted model's xlevels; comparing newdata against them requires fit metadata."
           }
         }
       ]
@@ -769,7 +799,7 @@
           "when": "the formula contains an offset() term",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "lmer condition 2 (the formula contains an offset() term): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+            "description": "Detecting an offset() term requires parsing the formula and inspecting its AST; the formula is an arbitrary string and no formula predicate is available."
           }
         },
         {
@@ -777,15 +807,15 @@
           "when": "the response contains an infinite value",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "lmer condition 3 (the response contains an infinite value): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+            "description": "The response column is selected dynamically by the formula. A fixed-path check cannot inspect just that numeric response column, and allFinite on the entire data object would also reject nonnumeric factor/string columns."
           }
         },
         {
           "index": 4,
           "when": "options.naAction is \"fail\" and a variable of the model has a missing value",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "lmer condition 4 (options.naAction is \"fail\" and a variable of the model has a missing value): the needed value is not available through a stable, named input path in this overload."
+            "code": "unsupported-structure",
+            "description": "The missing-value check applies only to variables referenced by the formula and depends on options.naAction=\"fail\". The DSL cannot parse the formula to resolve and scan those selected data-frame columns."
           }
         }
       ]
@@ -799,7 +829,7 @@
           "when": "fit is not a result returned by glmer",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "simulateGlmer condition 0 (fit is not a result returned by glmer): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+            "description": "The input must be a fitted glmer result. Determining the fit class and required model components requires inspecting the fitted object."
           }
         },
         {
@@ -821,7 +851,7 @@
           "when": "fit is not an object returned by lmer (for example null)",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "simulateLmer condition 0 (fit is not an object returned by lmer (for example null)): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+            "description": "The input must be a fitted lmer result. Determining the fit class and required model components requires inspecting the fitted object."
           }
         },
         {
@@ -852,8 +882,8 @@
           "index": 4,
           "when": "newdata contains a grouping level the fit does not have and allowNewLevels is false",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "simulateLmer condition 4 (newdata contains a grouping level the fit does not have and allowNewLevels is false): the needed value is not available through a stable, named input path in this overload."
+            "code": "requires-fit",
+            "description": "The newdata grouping values must be compared with the grouping levels retained in the fitted lmer object; this is a fit-metadata comparison, not a fixed-path input check."
           }
         }
       ]
