@@ -1000,3 +1000,12 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
 - Choices Q1〜Q4 (Q1 selector の範囲、Q2 与えていない入力、Q3 述語、Q4 四則演算) はユーザーの確認待ち (ChatGPT の報告
   experiments/levels146/11-cd/chatgpt-report.md)。
 - Choices Q1〜Q4 はユーザーがすべて確定 (2026-12-17)。
+
+## 2026-12-17 (セッション 86、メイン) — rstats-ui 0.2.0 の実装 (ChatGPT) の完了
+
+- rstats-ui の repo の chatgpt/ui-146 (先端 16bd21fa)、check-1〜7。区切り 1 型・役割と尺度・列の尺度の推定 (R9)・列の絞り込み、
+  2 level-pair-picker・level-order-picker と入力エラー、3 preflight (判定式を除く)、4 サンプルの画面・案内・CHANGELOG と評価器の移植
+  (src/preflightExpr.ts)。typecheck・試験 188・ブラウザの試験は通過。新しい文は私が訳の記憶と locales/ に入れた (日本語は既存の
+  書き方に合わせて直した)。test/ui146.browser.mjs は 1.46.0 のメタデータとパッケージが要るので公開の後に流す。
+- 公開の手順 (私): rStats.js 1.46.0 の公開 → rstats-ui の metadata/・locales/ の作り直し (build-metadata.mjs、公開済みのタグ) →
+  依存の版 → ui146.browser → chatgpt/ui-146 を main に → 0.2.0。
