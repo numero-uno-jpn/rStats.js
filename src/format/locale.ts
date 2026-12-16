@@ -800,8 +800,6 @@ const messages: Record<string, string> = {
   studyEstimates: "Study estimates:",
   pooledEstimates: "Pooled estimates:",
   metaMethods: "Details of meta-analysis methods:",
-  "w.common": "weights (common)",
-  "w.random": "weights (random)",
   numberStudies: "Number of studies: k = {k}",
   trimfillNote: "Trim-and-fill: {k0} studies added on the {side}.",
   commonEffectModel: "Common effect model",
