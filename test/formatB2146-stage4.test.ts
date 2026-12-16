@@ -22,7 +22,7 @@ describe("format 1.46.0 b2, stage 4", () => {
     const sg=metaSubgroup(m,["x","x","y","y","y"],rows=>metagen(rows.map(i=>TE[i]!),rows.map(i=>seTE[i]!)));
     const tf=trimfill(metagen(TE2,seTE2,{sm:"OR",studlab:filledLabels}));
     expect(tf.k0).toBe(2);
-    const cases:Array<[FormatLocale,string,string,string,string,string,string,string,string]> = [
+    const cases:Array<[FormatLocale,string,string,string,string,string,string,string,string,string]> = [
       [localeJa(),"研究ごとの推定値:","統合推定値:","異質性","群間 (共通効果)","共通効果モデル","除外: Smith 2001","追加: Smith 2001 (k=1)","左"],
       [localeZh(),"各研究的估计值：","合并估计值：","异质性","组间（共同效应）","共同效应模型","排除：Smith 2001","加入：Smith 2001（k=1）","左"],
       [localeKo(),"연구별 추정값:","통합 추정값:","이질성","그룹 간 (공통 효과)","공통 효과 모형","제외: Smith 2001","추가: Smith 2001 (k=1)","왼쪽"],
@@ -31,12 +31,13 @@ describe("format 1.46.0 b2, stage 4", () => {
       [localeFr(),"Estimations par étude :","Estimations combinées :","Hétérogénéité","Entre les groupes (effet commun)","Modèle à effet commun","Sans l’étude Smith 2001","Ajout de Smith 2001 (k=1)","gauche"],
       [localePt(),"Estimativas por estudo:","Estimativas combinadas:","Heterogeneidade","Entre grupos (efeito comum)","Modelo de efeito comum","Excluindo Smith 2001","Adicionando Smith 2001 (k=1)","esquerda"],
     ];
-    for(const [locale,studyTitle,pooledTitle,hetTitle,between,common,omit,add,side] of cases){
+    for(const [locale,studyTitle,pooledTitle,hetTitle,between,common,random,omit,add,side] of cases){
       const mText=format(m,{locale}),sgText=format(sg,{locale}),infText=format(metainf(m),{locale}),cumText=format(metacum(m),{locale}),tfText=format(tf,{locale});
       expect(mText).toContain(studyTitle);
       expect(mText).toContain(pooledTitle);
       expect(mText).toContain(hetTitle);
       expect(mText).toContain(common);
+      expect(mText).toContain(random);
       expect(sgText).toContain(between);
       expect(infText).toContain(omit);
       expect(cumText).toContain(add);
