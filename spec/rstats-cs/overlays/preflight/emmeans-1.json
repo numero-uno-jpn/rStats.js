@@ -1,0 +1,275 @@
+{
+  "formatVersion": "0.1.0",
+  "functions": [
+    {
+      "function": "contrast",
+      "file": "functions/emmeans/contrast.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the first argument is not a grid from emmeans or refGrid",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms or reference-grid metadata not available from fixed input paths."
+          }
+        },
+        {
+          "index": 1,
+          "when": "ref is a position outside the levels of the grid",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms or reference-grid metadata not available from fixed input paths."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the reference level is excluded from the contrasts",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires parsing formula-like variable lists, interactions, nested factors, or dynamic reference-grid structure outside the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "exclude or include is given together with interaction",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires parsing formula-like variable lists, interactions, nested factors, or dynamic reference-grid structure outside the restricted DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "exclude is given with the \"poly\" method",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires parsing formula-like variable lists, interactions, nested factors, or dynamic reference-grid structure outside the restricted DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "interaction gives a number of methods different from the number of variables",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires parsing formula-like variable lists, interactions, nested factors, or dynamic reference-grid structure outside the restricted DSL."
+          }
+        },
+        {
+          "index": 6,
+          "when": "a by variable is not a variable of the grid",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms or reference-grid metadata not available from fixed input paths."
+          }
+        },
+        {
+          "index": 7,
+          "when": "exclude leaves fewer levels than the method needs",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires parsing formula-like variable lists, interactions, nested factors, or dynamic reference-grid structure outside the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "emmConfint",
+      "file": "functions/emmeans/emm-confint.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option key not in the emmConfint set is supplied, such as infer, which is fixed by this function",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "A finite option choice or required option value is handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "emmSummary",
+      "file": "functions/emmeans/emm-summary.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known emmSummary options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "A finite option choice or required option value is handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "emmTest",
+      "file": "functions/emmeans/emm-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key that is not one of the known emmTest options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "A finite option choice or required option value is handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "emmeans",
+      "file": "functions/emmeans/emmeans.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "nesting is given together with a grid instead of a fitted model",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms or reference-grid metadata not available from fixed input paths."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a variable named in specs is not a variable of the grid",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms or reference-grid metadata not available from fixed input paths."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a vector of weights is given while the factors are nested",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires parsing formula-like variable lists, interactions, nested factors, or dynamic reference-grid structure outside the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "emmprep",
+      "file": "functions/emmeans/emmprep.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key that is not an emmprep option",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires parsing formula-like variable lists, interactions, nested factors, or dynamic reference-grid structure outside the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "emtrends",
+      "file": "functions/emmeans/emtrends.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.var is missing or not a string",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "A finite option choice or required option value is handled by ordinary form validation."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options.var involves more than one variable",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires parsing formula-like variable lists, interactions, nested factors, or dynamic reference-grid structure outside the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "options.var is not a variable of the model",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms or reference-grid metadata not available from fixed input paths."
+          }
+        },
+        {
+          "index": 3,
+          "when": "options.var is a non-numeric variable of the model",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms or reference-grid metadata not available from fixed input paths."
+          }
+        },
+        {
+          "index": 4,
+          "when": "options.deltaVar is zero",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires parsing formula-like variable lists, interactions, nested factors, or dynamic reference-grid structure outside the restricted DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "options.maxDegree is outside the integers 1 to 5",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires parsing formula-like variable lists, interactions, nested factors, or dynamic reference-grid structure outside the restricted DSL."
+          }
+        },
+        {
+          "index": 6,
+          "when": "options.regrid is a value other than \"response\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "A finite option choice or required option value is handled by ordinary form validation."
+          }
+        },
+        {
+          "index": 7,
+          "when": "options.counterfactuals is given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires parsing formula-like variable lists, interactions, nested factors, or dynamic reference-grid structure outside the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "jointTests",
+      "file": "functions/emmeans/joint-tests.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a nesting option is given together with a grid rather than a fitted model or emmprep result",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms or reference-grid metadata not available from fixed input paths."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a by variable is nested or groups a nested factor",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires parsing formula-like variable lists, interactions, nested factors, or dynamic reference-grid structure outside the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "regrid",
+      "file": "functions/emmeans/regrid.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the first argument is not an EmmGrid",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms or reference-grid metadata not available from fixed input paths."
+          }
+        },
+        {
+          "index": 1,
+          "when": "transform is not one of the listed scale names",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "A finite option choice or required option value is handled by ordinary form validation."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -246,3 +246,11 @@
 - 式: 今回は、入力と baseline の対応を固定パスで安全に特定できないため新規式を推測していない。
 - 検証: 条件の index / when を保持。Node/npm の実行は未確認。
 - クリーンルーム確認: R / R パッケージ / GPL ソースは参照せず、条件・入力 JSON と公開契約の記述のみを根拠にした。関数本体・ソース抜粋は参照していない。
+
+## 区切り C — emmeans-1 (2026-12-16)
+
+- 対象: 9 関数・27 条件。全条件に disposition を付与。
+- 未対応: fit / reference grid 依存は requires-fit、finite option validation は choice-validation、formula・interaction・nested-factor の解析は unsupported-structure とした。
+- 式: 固定パスで完結し、baseline との対照を安全に確認できる式は見当たらず、推測で追加していない。
+- 検証: index / when を入力 shard と保持。Node/npm の再実行は未確認。
+- クリーンルーム確認: R / R パッケージ / GPL ソースは参照せず、条件・入力 JSON と公開契約のみを根拠にした。関数本体・ソース抜粋は参照していない。
