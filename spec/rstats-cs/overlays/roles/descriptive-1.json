@@ -300,6 +300,33 @@
       ]
     },
     {
+      "function": "lowess",
+      "file": "functions/descriptive/lowess.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "predictor",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "The argument description identifies x as numeric predictor values."
+            },
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "The argument description identifies y as numeric response values corresponding to x."
+            }
+          },
+          "options": {},
+          "keys": {}
+        }
+      ]
+    },
+    {
       "function": "mad",
       "file": "functions/descriptive/mad.json",
       "overloads": [
@@ -372,6 +399,32 @@
       ]
     },
     {
+      "function": "medianChart",
+      "file": "functions/descriptive/median-chart.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "values": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "The argument description identifies values as the observations."
+            },
+            "groups": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "The argument description identifies groups as the subgroup of each observation."
+            }
+          }
+        }
+      ]
+    },
+    {
       "function": "modes",
       "file": "functions/descriptive/modes.json",
       "overloads": [
@@ -390,6 +443,24 @@
       ]
     },
     {
+      "function": "paretoChart",
+      "file": "functions/descriptive/pareto-chart.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "data": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "The argument description identifies data as category frequencies."
+            }
+          }
+        }
+      ]
+    },
+    {
       "function": "prod",
       "file": "functions/descriptive/prod.json",
       "overloads": [
@@ -402,6 +473,44 @@
                 "continuous"
               ],
               "evidence": "Ordered numeric observations."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "qccGroups",
+      "file": "functions/descriptive/qcc-groups.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "sample": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "The argument description identifies sample as the sample identifier for each observation."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "qccOverdispersionTest",
+      "file": "functions/descriptive/qcc-overdispersion-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count",
+                "continuous"
+              ],
+              "evidence": "The argument description identifies x as observed counts or proportions."
             }
           }
         }
@@ -448,7 +557,7 @@
       "file": "functions/descriptive/quantile.json",
       "overloads": [
         {
-          "overload": "single-probability",
+          "overload": "probability-vector",
           "arguments": {
             "x": {
               "dataRole": "response",
@@ -460,7 +569,7 @@
           }
         },
         {
-          "overload": "probability-vector",
+          "overload": "single-probability",
           "arguments": {
             "x": {
               "dataRole": "response",
@@ -564,6 +673,26 @@
       ]
     },
     {
+      "function": "tabulate",
+      "file": "functions/descriptive/tabulate.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "bin": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "nominal",
+                "ordinal",
+                "binary"
+              ],
+              "evidence": "The argument description identifies bin as values whose integer frequencies are counted."
+            }
+          }
+        }
+      ]
+    },
+    {
       "function": "variance",
       "file": "functions/descriptive/variance.json",
       "overloads": [
@@ -578,33 +707,6 @@
               "evidence": "Ordered numeric observations. NaN is treated as the missing-value marker."
             }
           }
-        }
-      ]
-    },
-    {
-      "function": "lowess",
-      "file": "functions/descriptive/lowess.json",
-      "overloads": [
-        {
-          "overload": "sig-01",
-          "arguments": {
-            "x": {
-              "dataRole": "predictor",
-              "acceptedScales": [
-                "continuous"
-              ],
-              "evidence": "The argument description identifies x as numeric predictor values."
-            },
-            "y": {
-              "dataRole": "response",
-              "acceptedScales": [
-                "continuous"
-              ],
-              "evidence": "The argument description identifies y as numeric response values corresponding to x."
-            }
-          },
-          "options": {},
-          "keys": {}
         }
       ]
     },
@@ -634,103 +736,44 @@
       ]
     },
     {
-      "function": "medianChart",
-      "file": "functions/descriptive/median-chart.json",
+      "function": "xtabs",
+      "file": "functions/descriptive/xtabs.json",
       "overloads": [
         {
           "overload": "sig-01",
-          "arguments": {
-            "values": {
-              "dataRole": "response",
-              "acceptedScales": [
-                "continuous"
-              ],
-              "evidence": "The argument description identifies values as the observations."
-            },
-            "groups": {
-              "dataRole": "group",
-              "acceptedScales": [
-                "nominal",
-                "ordinal"
-              ],
-              "evidence": "The argument description identifies groups as the subgroup of each observation."
-            }
-          }
-        }
-      ]
-    },
-    {
-      "function": "paretoChart",
-      "file": "functions/descriptive/pareto-chart.json",
-      "overloads": [
-        {
-          "overload": "sig-01",
-          "arguments": {
-            "data": {
-              "dataRole": "frequency",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "frequency",
               "acceptedScales": [
                 "count"
               ],
-              "evidence": "The argument description identifies data as category frequencies."
-            }
-          }
-        }
-      ]
-    },
-    {
-      "function": "qccOverdispersionTest",
-      "file": "functions/descriptive/qcc-overdispersion-test.json",
-      "overloads": [
-        {
-          "overload": "sig-01",
-          "arguments": {
-            "x": {
-              "dataRole": "frequency",
-              "acceptedScales": [
-                "count",
-                "continuous"
-              ],
-              "evidence": "The argument description identifies x as observed counts or proportions."
-            }
-          }
-        }
-      ]
-    },
-    {
-      "function": "qccGroups",
-      "file": "functions/descriptive/qcc-groups.json",
-      "overloads": [
-        {
-          "overload": "sig-01",
-          "arguments": {
-            "sample": {
-              "dataRole": "group",
-              "acceptedScales": [
-                "nominal",
-                "ordinal"
-              ],
-              "evidence": "The argument description identifies sample as the sample identifier for each observation."
-            }
-          }
-        }
-      ]
-    },
-    {
-      "function": "tabulate",
-      "file": "functions/descriptive/tabulate.json",
-      "overloads": [
-        {
-          "overload": "sig-01",
-          "arguments": {
-            "bin": {
-              "dataRole": "group",
+              "evidence": "Formula specifying the table dimensions and optional frequency weights."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "group",
               "acceptedScales": [
                 "nominal",
                 "ordinal",
                 "binary"
               ],
-              "evidence": "The argument description identifies bin as values whose integer frequencies are counted."
+              "evidence": "Data frame containing the variables named in `formula`."
             }
+          ],
+          "keys": {
+            "options.levels": [
+              {
+                "appliesTo": "a factor of the formula",
+                "role": "group"
+              }
+            ]
           }
         }
       ]
