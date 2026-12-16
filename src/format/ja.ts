@@ -801,11 +801,11 @@ const messages: Record<string, string> = {
   omittingStudy: "除外: {study}",
   addingStudy: "追加: {study} (k={k})",
   heterogeneity: "異質性",
-  heterogeneityTest: "異質性の検定",
 };
 
 /** The common method names and names of estimates of the tests (the English strings the results carry) */
 const terms: Record<string, string> = {
+  TE: "効果量",
   "Welch Two Sample t-test": "Welch の 2 標本 t 検定",
   " Two Sample t-test": "2 標本 t 検定",
   "Two Sample t-test": "2 標本 t 検定",
