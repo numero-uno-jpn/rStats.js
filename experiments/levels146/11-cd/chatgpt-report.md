@@ -397,3 +397,11 @@
 - isFinite は Number.isFinite と同様、数値以外を含め常に boolean を返すよう変更。これにより文字列などの非数値入力も DSL の not isFinite(path) で検出できる。非数値・NaN・Infinity・有限数の自己試験を追加。
 - 今回の 5 式はすべて pending。trigger / baseline verifier の実行結果は未取得で、verified とは扱わない。Node/npm を実行できないため自己試験も未実行。
 - クリーンルーム確認: 指定された条件・入力 JSON、契約の引数定義、既存 DSL と自己試験のみを参照。R / R パッケージ / GPL ソース、関数本体・ソース抜粋は参照していない。
+
+
+## 区切り C — hypothesis-tests-4 の scalar guard 追加 (続き, 2026-12-16)
+
+- 条件と overload の入力定義を再照合し、さらに 4 条件を pending expression に変更: smoothRoc#3 (bw の正・有限性)、smoothRoc#4 (adjust の有限性)、smoothRoc#6 (method の null)、ssizeCT#6 (power の数値・有限性)。
+- いずれも固定パスで判定できる条件に限定し、optional option は requires に指定して未指定時に誤警告しないようにした。smoothRoc の method の選択肢検査や、計算・データ形状依存条件は変更していない。
+- 4 式は pending。trigger / baseline の再検証と Node/npm 自己試験は未実行。
+- クリーンルーム確認: 条件・入力 JSON、公開契約・TSDoc、DSL のみを参照。R / R パッケージ / GPL ソース、関数本体・ソース抜粋は参照していない。
