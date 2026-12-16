@@ -313,3 +313,34 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   行列の形、pageTest の式の形、glmNb の行列の形、chisqTest の counts) は keys []。
 - 後: spec:validate 通過 (check-exports の shape も通る: 静的に確かめられない shape は 84 のまま)、scaffold --check 差なし、
   ui-metadata の 5711 欄の内容は変わらない (widget はそのまま。contractArguments に keys が写る)。
+
+### 試験・範囲の外・Choices (推奨で進めた。ユーザーの確認待ち)
+
+- 試験: spec:validate 通過 (前 176 件の食い違い → 0)、scaffold --check 差なし (既存の tTest の paired の警告だけ。1.45.1 の
+  既存の差 loglm は ① の書き直しに入った)、typecheck 通過。src・test・docs は変えていない (`git diff 22841f8fa -- src test docs`
+  は空) ので、vitest と日本語の API の訳は流していない。仕様を読む vitest の試験はない (CI は spec:validate だけ)。
+- 範囲の外で気づいたこと (直していない):
+  - glmNb の行列の形: 選択肢の型 GlmNbOptions が GlmOptions の levels と TSDoc (「2 項の応答の値…」) をそのまま継ぐ。
+    `glmNb(x, y, { levels: { y: [0, 1] } })` は "glm: levels.y applies to the binomial and quasibinomial families only"、
+    鍵が違えば "glm: unknown key 'x' in levels" と、glm の名前で投げる (esbuild で束ねて確かめた)。契約は keys []。
+  - aggregate (2 overload)・tapply の新しい options 引数に TSDoc の @param がなく、説明が保留のまま。
+  - 外れ: glmNb を確かめるのに `npx vite-node` を試し、npx が vite-node を npm のキャッシュに入れた (repo は変わらない)。
+    src/index.ts からは glmNb が export されておらず失敗、esbuild で束ねて流した。
+- Choices:
+  - S1 学習の型の間接の変化 (6 引数が numeric-matrix-or-vector に): このまま。
+  - S2 0/1 に限る確かめ済みの制約 (tr・arm) を空に: 空にする。
+  - F1 llm-fill の追加 (足りない表示名だけを末尾に、`--controls`): 残す。
+  - F2 LLM の外れ 3 件の制約を空に、varTest の applies を `formula != null` に、y・g の下の同じ levels に写す: そうする。
+  - L1 出力の並びだけを決める鍵 (tapply・split・aggregate・survfit の group・chisq の x/y・クラスの並びなど) の meaning は
+    ordered (基準がない。設計書 6 節の 3 値のうち reference-first は「1 番目が基準」なので合わない)。
+  - L2 williamsTest・shirleyWilliamsTest の g は ordered (1 番目が対照で、残りの用量の順も意味を持つ)。説明に「1 番目が対照」。
+  - L3 roc・rocTest の levels (鍵なしの [control, case]、設計書で「変えないもの」) は型を付けていない。level-list (count 2・
+    binary・valuesFrom response) にできる (check-exports も通るはず)。③ の部品と一緒に決めるのを推奨。multiclassRoc は設計書
+    の既存の一覧にあるので level-list ({min: 2}・ordered・response)。asFactor・countsToBinomial の levels は別の意味で対象外。
+  - L4 式の列の鍵は `keysFrom: "data"` と役割の文 (`appliesTo`)、valuesFrom なし (段階 (c) で役割の語彙と valuesFrom)。
+  - L5 その overload で levels を受けない形は `keys: []` (空 = どの鍵もない)。
+  - L6 valuesFrom / keysFrom の path は「引数 ID、続けて選択肢か record の欄の ID をドットで」(options.group・pilot.status)。
+    契約が構造を書いていない引数の下 (pilot の CTPilot は typescript-type) は検査せず認める。
+  - L7 使われなくなった factor-level-map は残す (仕様は加えるだけの方針)。
+  - L8 glm・glmer の式の 2 項の応答は reference-first・{min: 1} (3 水準以上でも 1 番目が失敗、残りが成功)、geeglm の 2 項の
+    応答は TSDoc どおり 2 つちょうどで binary。tableOneSmd の group は count 2・ordered (SMD は向きによらない)。
