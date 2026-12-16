@@ -307,10 +307,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "options.style == \"fixed\" and length(options.fixedBreaks) < 2",
+            "expression": "options.style == \"fixed\" and (options.fixedBreaks == null or length(options.fixedBreaks) < 2)",
             "requires": [
-              "options.style",
-              "options.fixedBreaks"
+              "options.style"
             ],
             "status": "pending",
             "certainty": "deterministic"

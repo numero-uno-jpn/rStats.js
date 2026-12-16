@@ -1617,16 +1617,9 @@
         {
           "index": 4,
           "when": "tstart is given without tstop on the first call",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "options.tstart != null and options.tstop == null",
-            "requires": [
-              "options"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "This guard applies only on the first `tmerge` call. Whether `data1` already carries tmerge state is a property of the input data object's history/structure; checking only `options.tstart` and `options.tstop` would also flag later calls where those fields have different semantics."
           }
         },
         {

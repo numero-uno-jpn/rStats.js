@@ -3175,9 +3175,8 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "options.method == \"convolution\" and length(f) > length(x)",
+            "expression": "(options.method == null or options.method == \"convolution\") and length(f) > length(x)",
             "requires": [
-              "options.method",
               "f",
               "x"
             ],
