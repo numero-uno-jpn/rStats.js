@@ -123,6 +123,14 @@ export function rowsUsed(fit: object): readonly number[] | undefined {
   return undefined;
 }
 
+/** The input rows a fit used according to its dataUsage (all but those left out, the rows of weight 0 kept) */
+function rowsOfUsage(fit: object): number[] | undefined {
+  const u = usageOf(fit);
+  if (u === undefined || u.unit !== "row") return undefined;
+  const out = new Set(u.dropped.filter((d) => d.reason !== "zeroWeight").flatMap((d) => d.rows));
+  return Array.from({ length: u.nInput }, (_, i) => i).filter((i) => !out.has(i));
+}
+
 /** The number of rows of a data frame (its first column), or undefined */
 export function frameRows(data: object): number | undefined {
   for (const col of Object.values(data)) if (col !== null && typeof col === "object" && "length" in col) return (col as ArrayLike<unknown>).length;
@@ -161,9 +169,10 @@ export function withNaAction<T extends object>(
   const value = typeof fit === "function" ? withUsage(sink, fit as () => T) : fit;
   // (the reasons of the rows a fit's own frame leaves out without recording them: from the formula's columns)
   if (explain !== undefined && sink !== undefined) explain(sink);
-  // (rows given as a function: read after the fit, which fills them)
+  // (rows given as a function: read after the fit, which fills them; a fit that recorded its rows left out itself
+  // (survfit) is recorded again with the reasons found since)
   const given = typeof rows === "function" ? rows() : rows;
-  return finishNaAction(value, naActionOption(options?.naAction, fn), nInput, given ?? rowsUsed(value), sink);
+  return finishNaAction(value, naActionOption(options?.naAction, fn), nInput, given ?? rowsUsed(value) ?? rowsOfUsage(value), sink);
 }
 
 /**
