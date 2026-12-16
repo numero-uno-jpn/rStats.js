@@ -360,10 +360,12 @@ export function objectTable(v: Obj, ctx: Ctx, title?: string): TableBlock | unde
     };
   }
   // Labelled tables may contain text cells too (summary.ca's first column contains point names and its displayed
-  // numbers are pre-rounded strings). Keep labels as table metadata rather than walking them as fields.
+  // numbers are pre-rounded strings). Numeric matrices keep the namedMatrix path: their column names are data labels,
+  // not translatable property names (as for nlsSummary and nlsConfint).
   const tableRows = v.rows, tableColumns = v.cols, tableValues = v.values;
   if (isStrArray(tableRows) && isStrArray(tableColumns) && Array.isArray(tableValues) &&
       tableValues.length === tableRows.length &&
+      tableValues.some((row) => Array.isArray(row) && row.some((y) => typeof y === "string")) &&
       tableValues.every((row) => Array.isArray(row) && row.length === tableColumns.length &&
         row.every((y) => y === null || y === undefined || isScalar(y)))) {
     let rowNames = tableRows;
@@ -378,7 +380,7 @@ export function objectTable(v: Obj, ctx: Ctx, title?: string): TableBlock | unde
     return {
       type: "table",
       ...(t !== undefined && { title: t }),
-      columns: columns.map((c): Text => ({ label: c })),
+      columns: [...columns],
       rowNames: [...rowNames],
       cells: values.map((row) => row.map((y, j) => (y === null || y === undefined ? "" : cell(y, ctx, isPName(columns[j]!) && probabilities([y]))))),
     };
