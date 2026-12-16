@@ -131,3 +131,12 @@
 - 未判定: その他の関数・欄。data frame / matrix の全体、fit object、式、距離・分割設定などは列役割を断定していない。
 - 検査: apply / schema validate / scaffold check は未実行。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、入力一覧と当該 repo の契約・TSDoc の説明のみを根拠にした。関数本体・ソース抜粋は参照していない。
+
+## 区切り B — mixed-1 (2026-12-16)
+
+- 対象: `inputs/mixed-1.json` (23 関数)。
+- 付与: **6 項目 / 4 関数**。lmer の formula response / predictor、clmm・coxme・glmer の明示された case / prior weights、glmer の offset を根拠付きで記録。
+- 未判定: その他の関数・欄。data frame 全体、fit object、random-effect grouping term など、selector で安全に列を特定できないものは付与していない。
+- 参照整合性: descriptive-1 overlay の function file / overload ID を入力一覧と照合し、quantile の 2 overload を明示的に補った。
+- 検査: apply / schema validate / scaffold check は未実行。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、入力一覧と当該 repo の契約・TSDoc の説明のみを根拠にした。関数本体・ソース抜粋は参照していない。
