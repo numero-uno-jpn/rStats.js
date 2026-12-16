@@ -389,3 +389,11 @@
 - 明示的な undefined は unknown とする仕様に合わせ、自己試験の期待値を統一。未指定 path は optional 条件非適用として false のまま。
 - 静的なコード確認のみ。Node/npm の実行結果は未取得であり、自己試験・全 verifier の再実行は未確認。
 - クリーンルーム確認: R / R パッケージ / GPL ソースは参照せず、common-types.json、契約、条件入力、設計書と既存 verifier のみを根拠にした。
+
+
+## 区切り C — hypothesis-tests-4 の scalar guard 拡張 (2026-12-16)
+
+- 条件入力と overload の引数定義を照合し、固定パスで直接判定できる 5 条件を unsupported から pending expression に変更: ssizeEpiInt#1 (NaN power)、ssizeEpiInt#3 (psi の確率範囲)、ssizeEpi#2 (p の数値型)、ssizeEpi#4 (pilot form の power 範囲、sig-02)、ssizePaired2x2#0 (power の開区間)。
+- isFinite は Number.isFinite と同様、数値以外を含め常に boolean を返すよう変更。これにより文字列などの非数値入力も DSL の not isFinite(path) で検出できる。非数値・NaN・Infinity・有限数の自己試験を追加。
+- 今回の 5 式はすべて pending。trigger / baseline verifier の実行結果は未取得で、verified とは扱わない。Node/npm を実行できないため自己試験も未実行。
+- クリーンルーム確認: 指定された条件・入力 JSON、契約の引数定義、既存 DSL と自己試験のみを参照。R / R パッケージ / GPL ソース、関数本体・ソース抜粋は参照していない。
