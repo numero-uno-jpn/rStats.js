@@ -223,8 +223,8 @@
           "index": 7,
           "when": "options contains a key that is not known to ssizeCT",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "ssizeCT condition 7 (options contains a key that is not known to ssizeCT): the check requires enumerating or validating dynamic object keys."
+            "code": "choice-validation",
+            "description": "ssizeCT rejects option names outside its declared option set; validate the supplied option keys against the function's published option schema."
           }
         }
       ]
@@ -297,8 +297,8 @@
           "index": 4,
           "when": "covariates contains a key that is not a known covariate option",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "ssizeEpiInt condition 4 (covariates contains a key that is not a known covariate option): the check requires enumerating or validating dynamic object keys."
+            "code": "choice-validation",
+            "description": "The covariates object accepts only the documented covariate names; validate each supplied key against the function's supported covariate schema."
           }
         }
       ]
@@ -469,16 +469,16 @@
           "index": 0,
           "when": "the scope object contains a key other than lower or upper",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "stepAIC condition 0 (the scope object contains a key other than lower or upper): the check requires enumerating or validating dynamic object keys."
+            "code": "choice-validation",
+            "description": "The scope object accepts only the lower and upper model terms; reject any other scope key in the ordinary form/schema validator."
           }
         },
         {
           "index": 1,
           "when": "the options object contains a key that is not a stepAIC option",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "stepAIC condition 1 (the options object contains a key that is not a stepAIC option): the check requires enumerating or validating dynamic object keys."
+            "code": "choice-validation",
+            "description": "stepAIC accepts only its declared option names; validate the options object's keys against the published option schema."
           }
         }
       ]
@@ -499,8 +499,8 @@
           "index": 1,
           "when": "a key in the scope object is not a known scope key (lower or upper)",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "step condition 1 (a key in the scope object is not a known scope key (lower or upper)): the check requires enumerating or validating dynamic object keys."
+            "code": "choice-validation",
+            "description": "The scope object accepts only the lower and upper model terms; reject any other scope key in the ordinary form/schema validator."
           }
         }
       ]
@@ -550,9 +550,16 @@
         {
           "index": 2,
           "when": "a cut point is not finite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "survSplit condition 2 (a cut point is not finite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(options.cut)",
+            "requires": [
+              "options.cut"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -603,9 +610,16 @@
         {
           "index": 1,
           "when": "there is only one group",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "survdiff condition 1 (there is only one group): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "countDistinct(group) < 2",
+            "requires": [
+              "group"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -626,8 +640,8 @@
           "index": 0,
           "when": "confType is not one of the four allowed names",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "survfitCoxph condition 0 (confType is not one of the four allowed names): the check requires enumerating or validating dynamic object keys."
+            "code": "choice-validation",
+            "description": "confType is restricted to four documented confidence-curve types; validate it with the ordinary form-choice control."
           }
         },
         {
@@ -649,9 +663,17 @@
         {
           "index": 2,
           "when": "times contains a missing value",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "survfitCoxph condition 2 (times contains a missing value): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "anyMissing(options.times)",
+            "requires": [
+              "options.times"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -680,8 +702,8 @@
           "index": 1,
           "when": "ctype is a number other than 1 or 2",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "survfit condition 1 (ctype is a number other than 1 or 2): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "ctype is restricted to numeric choices 1 and 2; validate it with the ordinary form-choice control."
           }
         },
         {
@@ -720,9 +742,17 @@
         {
           "index": 4,
           "when": "a case weight is negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "survfit condition 4 (a case weight is negative): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -798,8 +828,8 @@
           "index": 4,
           "when": "window is neither \"symmetric\" nor \"asymmetric\"",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "survivalROC condition 4 (window is neither \"symmetric\" nor \"asymmetric\"): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "window accepts only the literal values symmetric and asymmetric; validate it with the ordinary form-choice control."
           }
         },
         {
@@ -814,8 +844,8 @@
           "index": 6,
           "when": "method is neither \"KM\" nor \"NNE\"",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "survivalROC condition 6 (method is neither \"KM\" nor \"NNE\"): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "method accepts only KM or NNE; validate it with the ordinary form-choice control."
           }
         },
         {
@@ -882,8 +912,8 @@
           "index": 0,
           "when": "options.type is not one of the listed residual types",
           "preflightUnsupported": {
-            "code": "requires-fit",
-            "description": "survregResiduals condition 0 (options.type is not one of the listed residual types): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+            "code": "choice-validation",
+            "description": "The residual type is restricted to the documented finite set of residual labels; validate it with the ordinary form-choice control."
           }
         }
       ]
@@ -895,25 +925,33 @@
         {
           "index": 0,
           "when": "the event vector length differs from the time vector length",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "survreg condition 0 (the event vector length differs from the time vector length): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not sameLength(event, time)",
+            "requires": [
+              "event",
+              "time"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "the distribution name is not one of the supported distributions",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "survreg condition 1 (the distribution name is not one of the supported distributions): the check requires enumerating or validating dynamic object keys."
+            "code": "choice-validation",
+            "description": "dist must be one of the supported survival distributions; validate it with the ordinary form-choice control."
           }
         },
         {
           "index": 2,
           "when": "the censoring type is not one of the supported types",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "survreg condition 2 (the censoring type is not one of the supported types): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "type must be one of the supported censoring types; validate it with the ordinary form-choice control."
           }
         },
         {
@@ -927,17 +965,31 @@
         {
           "index": 4,
           "when": "both options.df and options.parms are given",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "survreg condition 4 (both options.df and options.parms are given): the check requires enumerating or validating dynamic object keys."
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "options.df != null and options.parms != null",
+            "requires": [],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 5,
           "when": "a case weight is zero or negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "survreg condition 5 (a case weight is zero or negative): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "allFinite(options.weights) and (not allNonNegativeFinite(options.weights) or countNonZero(options.weights) < length(options.weights))",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -989,17 +1041,32 @@
         {
           "index": 3,
           "when": "the weights vector length differs from the length of y",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "svyglm condition 3 (the weights vector length differs from the length of y): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not sameLength(options.weights, y)",
+            "requires": [
+              "options.weights",
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 4,
           "when": "a weight is 0",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "svyglm condition 4 (a weight is 0): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "allFinite(options.weights) and countNonZero(options.weights) < length(options.weights)",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1105,9 +1172,16 @@
         {
           "index": 0,
           "when": "alpha is outside the open interval (0, 0.5)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "tTOST condition 0 (alpha is outside the open interval (0, 0.5)): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.alpha <= 0 or options.alpha >= 0.5",
+            "requires": [
+              "options.alpha"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1183,9 +1257,16 @@
         {
           "index": 1,
           "when": "options.welch is given as null",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "tamhaneT2Test condition 1 (options.welch is given as null): the check requires enumerating or validating dynamic object keys."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.welch == null",
+            "requires": [
+              "options.welch"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -1292,9 +1373,16 @@
         {
           "index": 1,
           "when": "the adjusted option is given as null",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "timeROCCompare condition 1 (the adjusted option is given as null): the check requires enumerating or validating dynamic object keys."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.adjusted == null",
+            "requires": [
+              "options.adjusted"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1386,8 +1474,7 @@
             ],
             "expression": "options.iid == true and options.weighting != \"marginal\"",
             "requires": [
-              "options.iid",
-              "options.weighting"
+              "options.iid"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1440,9 +1527,16 @@
         {
           "index": 2,
           "when": "delay is negative or not a number",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "tmerge condition 2 (delay is negative or not a number): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(options.delay) and options.delay >= 0)",
+            "requires": [
+              "options.delay"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1494,33 +1588,61 @@
         {
           "index": 0,
           "when": "epsilon is zero, negative, or not finite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "tost condition 0 (epsilon is zero, negative, or not finite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(options.epsilon) and options.epsilon > 0)",
+            "requires": [
+              "options.epsilon"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "confLevel is 0.5 or less",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "tost condition 1 (confLevel is 0.5 or less): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.confLevel <= 0.5",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 2,
           "when": "confLevel is 1 or greater",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "tost condition 2 (confLevel is 1 or greater): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.confLevel >= 1",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 3,
           "when": "alpha is 0.5 or greater (or not in (0, 0.5))",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "tost condition 3 (alpha is 0.5 or greater (or not in (0, 0.5))): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.alpha <= 0 or options.alpha >= 0.5",
+            "requires": [
+              "options.alpha"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1591,9 +1713,16 @@
         {
           "index": 0,
           "when": "confLevel is outside [0, 1] or not finite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "TukeyHSD condition 0 (confLevel is outside [0, 1] or not finite): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "(g.confLevel != null and (not isFinite(g.confLevel) or g.confLevel < 0 or g.confLevel > 1)) or (options.confLevel != null and (not isFinite(options.confLevel) or options.confLevel < 0 or options.confLevel > 1))",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1615,9 +1744,16 @@
         {
           "index": 3,
           "when": "fewer than two groups are supplied",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "TukeyHSD condition 3 (fewer than two groups are supplied): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "countDistinct(g) < 2",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1696,17 +1832,31 @@
         {
           "index": 3,
           "when": "k is not positive and finite (here NaN)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "twoSampleMeanEquality condition 3 (k is not positive and finite (here NaN)): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(k) and k > 0)",
+            "requires": [
+              "k"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 4,
           "when": "margin is not a finite number (here Infinity)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "twoSampleMeanEquality condition 4 (margin is not a finite number (here Infinity)): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(margin)",
+            "requires": [
+              "margin"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -1844,33 +1994,61 @@
         {
           "index": 2,
           "when": "sigma is not positive or is infinite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "twoSampleMeanNis condition 2 (sigma is not positive or is infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(sigma) and sigma > 0)",
+            "requires": [
+              "sigma"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 3,
           "when": "k is not positive or is infinite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "twoSampleMeanNis condition 3 (k is not positive or is infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(k) and k > 0)",
+            "requires": [
+              "k"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 4,
           "when": "delta is NaN or infinite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "twoSampleMeanNis condition 4 (delta is NaN or infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(delta)",
+            "requires": [
+              "delta"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 5,
           "when": "margin is NaN or infinite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "twoSampleMeanNis condition 5 (margin is NaN or infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(margin)",
+            "requires": [
+              "margin"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -1942,9 +2120,16 @@
         {
           "index": 4,
           "when": "k is zero, negative, or not finite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "twoSampleProportionEquality condition 4 (k is zero, negative, or not finite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(k) and k > 0)",
+            "requires": [
+              "k"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -2031,17 +2216,31 @@
         {
           "index": 5,
           "when": "delta is NaN or infinite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "twoSampleProportionEquivalence condition 5 (delta is NaN or infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(delta)",
+            "requires": [
+              "delta"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 6,
           "when": "margin is NaN or infinite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "twoSampleProportionEquivalence condition 6 (margin is NaN or infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(margin)",
+            "requires": [
+              "margin"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -2128,17 +2327,31 @@
         {
           "index": 5,
           "when": "delta is NaN or infinite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "twoSampleProportionNis condition 5 (delta is NaN or infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(delta)",
+            "requires": [
+              "delta"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 6,
           "when": "margin is NaN or infinite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "twoSampleProportionNis condition 6 (margin is NaN or infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(margin)",
+            "requires": [
+              "margin"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -2180,33 +2393,62 @@
         {
           "index": 2,
           "when": "lam1 is zero, negative, or not finite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "twoSampleSurvivalEquality condition 2 (lam1 is zero, negative, or not finite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(lam1) and lam1 > 0)",
+            "requires": [
+              "lam1"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 3,
           "when": "taccrual is greater than ttotal",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "twoSampleSurvivalEquality condition 3 (taccrual is greater than ttotal): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "taccrual > ttotal",
+            "requires": [
+              "taccrual",
+              "ttotal"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 4,
           "when": "k is zero, negative, or not finite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "twoSampleSurvivalEquality condition 4 (k is zero, negative, or not finite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(k) and k > 0)",
+            "requires": [
+              "k"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 5,
           "when": "gamma is infinite or NaN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "twoSampleSurvivalEquality condition 5 (gamma is infinite or NaN): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(gamma)",
+            "requires": [
+              "gamma"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -2248,9 +2490,17 @@
         {
           "index": 2,
           "when": "taccrual exceeds ttotal",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "twoSampleSurvivalEquivalence condition 2 (taccrual exceeds ttotal): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "taccrual > ttotal",
+            "requires": [
+              "taccrual",
+              "ttotal"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2294,9 +2544,16 @@
         {
           "index": 6,
           "when": "gamma is infinite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "twoSampleSurvivalEquivalence condition 6 (gamma is infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(gamma)",
+            "requires": [
+              "gamma"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -2353,9 +2610,17 @@
         {
           "index": 3,
           "when": "taccrual exceeds ttotal",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "twoSampleSurvivalNis condition 3 (taccrual exceeds ttotal): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "taccrual > ttotal",
+            "requires": [
+              "taccrual",
+              "ttotal"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2405,9 +2670,17 @@
         {
           "index": 0,
           "when": "ratio is not a finite positive number",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "varTest condition 0 (ratio is not a finite positive number): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "not (isFinite(options.ratio) and options.ratio > 0)",
+            "requires": [
+              "options.ratio"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2429,9 +2702,17 @@
         {
           "index": 3,
           "when": "confLevel is not a finite number strictly between 0 and 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "varTest condition 3 (confLevel is not a finite number strictly between 0 and 1): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "not (isFinite(options.confLevel) and options.confLevel > 0 and options.confLevel < 1)",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2593,8 +2874,8 @@
           "index": 5,
           "when": "cadjust is not true or false",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "vcovCL condition 5 (cadjust is not true or false): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "cadjust is a boolean option; reject values other than true or false in the ordinary primitive-type validator."
           }
         },
         {
@@ -2623,8 +2904,8 @@
           "index": 1,
           "when": "sandwich is not true or false",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "vcovHC condition 1 (sandwich is not true or false): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "sandwich is a boolean option; reject values other than true or false in the ordinary primitive-type validator."
           }
         },
         {
@@ -2671,8 +2952,8 @@
           "index": 7,
           "when": "type is not one of the listed estimators or an unambiguous abbreviation of one",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "vcovHC condition 7 (type is not one of the listed estimators or an unambiguous abbreviation of one): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "type is restricted to the documented HC estimators and unambiguous abbreviations; validate it with the ordinary form-choice control."
           }
         }
       ]
@@ -2818,8 +3099,8 @@
           "index": 3,
           "when": "paired is not true or false",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "wilcoxTOST condition 3 (paired is not true or false): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "paired is a boolean option; reject values other than true or false in the ordinary primitive-type validator."
           }
         },
         {
@@ -2901,33 +3182,61 @@
         {
           "index": 1,
           "when": "p is negative or not an integer",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "wpCorrelation condition 1 (p is negative or not an integer): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.p < 0 or not isInteger(options.p)",
+            "requires": [
+              "options.p"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 2,
           "when": "rho0 is not strictly between -1 and 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "wpCorrelation condition 2 (rho0 is not strictly between -1 and 1): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.rho0 <= -1 or options.rho0 >= 1",
+            "requires": [
+              "options.rho0"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 3,
           "when": "alpha is given but not strictly between 0 and 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "wpCorrelation condition 3 (alpha is given but not strictly between 0 and 1): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.alpha <= 0 or options.alpha >= 1",
+            "requires": [
+              "options.alpha"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 4,
           "when": "power is given but not strictly between 0 and 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "wpCorrelation condition 4 (power is given but not strictly between 0 and 1): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.power <= 0 or options.power >= 1",
+            "requires": [
+              "options.power"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2941,9 +3250,16 @@
         {
           "index": 6,
           "when": "r is outside [-1, 1]",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "wpCorrelation condition 6 (r is outside [-1, 1]): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.r < -1 or options.r > 1",
+            "requires": [
+              "options.r"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2986,9 +3302,17 @@
         {
           "index": 2,
           "when": "the between-effect test (type 0) is requested with only one group",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "wpRmanova condition 2 (the between-effect test (type 0) is requested with only one group): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.type == 0 and options.ng == 1",
+            "requires": [
+              "options.type",
+              "options.ng"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -3017,9 +3341,17 @@
         {
           "index": 5,
           "when": "the given sample size n does not exceed the number of groups ng",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "wpRmanova condition 5 (the given sample size n does not exceed the number of groups ng): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.n <= options.ng",
+            "requires": [
+              "options.n",
+              "options.ng"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -3063,9 +3395,16 @@
         {
           "index": 2,
           "when": "a known standard deviation is zero or negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "zTest condition 2 (a known standard deviation is zero or negative): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "(y.sigmaX != null and y.sigmaX <= 0) or (y.sigmaY != null and y.sigmaY <= 0) or (options.sigmaX != null and options.sigmaX <= 0) or (options.sigmaY != null and options.sigmaY <= 0)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -3087,9 +3426,16 @@
         {
           "index": 5,
           "when": "confLevel lies outside the interval from 0 to 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "zTest condition 5 (confLevel lies outside the interval from 0 to 1): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "(y.confLevel != null and (not isFinite(y.confLevel) or y.confLevel < 0 or y.confLevel > 1)) or (options.confLevel != null and (not isFinite(options.confLevel) or options.confLevel < 0 or options.confLevel > 1))",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
