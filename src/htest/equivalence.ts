@@ -302,7 +302,7 @@ export function binomDiffEquivalenceTest(
   // binomDiffCI's interval at 1 - 2 alpha, from 2 alpha itself (alpha taken back as 1 - confLevel is about
   // eps / (2 alpha) relative off, and loses the level's digits for tiny alpha)
   const confInt = binomDiffLimits(a1, m1, a2, m2, method, levelOfAlpha(2 * alpha, confLevel));
-  return reported("binomDiffEquivalenceTest", {
+  return reported("binomDiffEquivalenceTest", attachUsage({
     method,
     estimate: est,
     margin,
@@ -315,5 +315,5 @@ export function binomDiffEquivalenceTest(
     confInt,
     confLevel,
     warnings: [],
-  });
+  }, 2));
 }

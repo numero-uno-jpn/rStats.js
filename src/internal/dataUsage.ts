@@ -270,6 +270,33 @@ export function sampleUsage(x: ArrayLike<number>, y?: ArrayLike<number>, paired 
   return u;
 }
 
+/**
+ * The counts of two factors observed together (x[i] with y[i], labels): a row is left out when either label is
+ * missing (null, undefined or NaN)
+ */
+export function labelPairUsage(x: ArrayLike<unknown>, y: ArrayLike<unknown>, names: readonly [string, string] = ["x", "y"]): Usage {
+  const u = new Usage("row", x.length);
+  const missing = (v: unknown): boolean => v === null || v === undefined || (typeof v === "number" && Number.isNaN(v));
+  for (let i = 0; i < x.length; i++) {
+    if (missing(x[i])) u.drop(i, "missing", names[0]);
+    if (missing(y[i])) u.drop(i, "missing", names[1]);
+  }
+  return u;
+}
+
+/**
+ * The number of counts given (the cells of a table, nested to any depth; a number is one): the units of dataUsage for
+ * a test of counts, which are the counts given, not the observations they count
+ */
+export function countEntries(x: unknown): number {
+  if (Array.isArray(x) || ArrayBuffer.isView(x)) {
+    let n = 0;
+    for (const v of Array.from(x as ArrayLike<unknown>)) n += Array.isArray(v) || ArrayBuffer.isView(v) ? countEntries(v) : 1;
+    return n;
+  }
+  return 1;
+}
+
 /** The counts of an input of `n` units of which none was left out */
 export function fullUsage(n: number, unit: DataUsageUnit = "row"): DataUsage {
   return { unit, nInput: n, nUsed: n, dropped: [] };
