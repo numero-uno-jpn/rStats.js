@@ -36,16 +36,9 @@
         {
           "index": 0,
           "when": "fewer than two fits are passed",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "length(fits) < 2",
-            "requires": [
-              "fits"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "For clmmAnova, the verifier could not establish that this guard stays false on valid input: the trigger-side result was false, but at least one baseline result was unknown. The expression `length(fits) < 2` has no demonstrated safe separation for \"fewer than two fits are passed\", so it is withdrawn to avoid an uncertain preflight warning."
           }
         }
       ]
@@ -253,16 +246,9 @@
         {
           "index": 0,
           "when": "no fit is given",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "length(fits) == 0",
-            "requires": [
-              "fits"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "For coxmeAnova, the verifier could not establish that this guard stays false on valid input: the trigger-side result was false, but at least one baseline result was unknown. The expression `length(fits) == 0` has no demonstrated safe separation for \"no fit is given\", so it is withdrawn to avoid an uncertain preflight warning."
           }
         },
         {
