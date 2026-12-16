@@ -84,16 +84,9 @@
         {
           "index": 2,
           "when": "acf[0] is not strictly positive",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "acf[0] <= 0",
-            "requires": [
-              "acf"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition inspects the first element of the acf array (acf[0]); indexed paths are outside the fixed-path expression language, so this element cannot be addressed safely."
           }
         },
         {
@@ -128,9 +121,17 @@
         {
           "index": 1,
           "when": "the number of observations minus k is less than 4",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) - options.k < 4",
+            "requires": [
+              "x",
+              "options.k"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -612,9 +613,17 @@
         {
           "index": 4,
           "when": "naAction is \"fail\" and xInput contains a missing value",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.naAction == \"fail\" and anyMissing(xInput)",
+            "requires": [
+              "options.naAction",
+              "xInput"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -1959,9 +1968,16 @@
         {
           "index": 1,
           "when": "n is a non-integer number",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isInteger(n)",
+            "requires": [
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2213,9 +2229,16 @@
         {
           "index": 0,
           "when": "x contains a missing value (null, undefined or NaN)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2994,9 +3017,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "frequency <= 0",
+            "expression": "options.frequency <= 0",
             "requires": [
-              "frequency"
+              "options.frequency"
             ],
             "status": "pending",
             "certainty": "deterministic"
