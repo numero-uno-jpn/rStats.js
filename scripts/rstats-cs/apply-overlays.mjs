@@ -65,7 +65,9 @@ for (const path of await walk(resolve(overlayRoot, "roles"))) {
       setSemantic(target, descriptor, key);
     }
     if (item.columnRoles) {
-      const { provenance, pending, columnRoles: previousColumnRoles, ...rest } = overload;
+      const provenance = overload.provenance;
+      const pending = overload.pending;
+      const rest = Object.fromEntries(Object.entries(overload).filter(([key]) => !["provenance", "pending", "columnRoles"].includes(key)));
       const next = {
         ...rest,
         columnRoles: item.columnRoles.map(({ evidence, ...role }) => ({ ...role, provenance: "llm" })),
