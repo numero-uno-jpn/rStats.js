@@ -741,7 +741,7 @@ const messages: Record<string, string> = {
   chisqLine: "Chisq = {value} on {df} degrees of freedom, p = {p}",
   rmaFixed: "Fixed-effects model (k = {k})",
   rmaRandom: "Random-effects model (k = {k}; tau² estimator: {method})",
-  heterogeneityTest: "Test for heterogeneity: Q(df = {df}) = {value}, p = {p}",
+  heterogeneityTest: "Test of heterogeneity: Q(df = {df}) = {value}, p = {p}",
   moderatorsTest: "Test of moderators: QM(df = {df}) = {value}, p = {p}",
   modelResults: "Model results:",
   arimaFit: "sigma² = {sigma2}, log likelihood = {loglik}, AIC = {aic}",
