@@ -176,6 +176,7 @@
                 "continuous",
                 "ordinal",
                 "binary",
+                "count",
                 "nominal"
               ],
               "evidence": "A formula such as `\"cbind(inc, notinc) ~ period + (1 | herd)\"` or `\"y ~ x + (1 | g)\"`."
