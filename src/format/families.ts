@@ -574,10 +574,13 @@ const cuminc: Family = {
 
 const metaSubgroup: Family = {
   name: "metaSubgroup",
-  test: (x) => isStrArray(x.levels) &&
-    ["k.w","TE.common.w","seTE.common.w","lower.common.w","upper.common.w","TE.random.w","seTE.random.w","lower.random.w","upper.random.w","Q.w","I2.w","tau2.w"]
-      .every((k) => isNumArray(x[k]) && (x[k] as ArrayLike<number>).length === x.levels.length) &&
-    num0(x["Q.b.common"]) && num0(x["Q.b.random"]),
+  test: (x) => {
+    const levels = x.levels;
+    return isStrArray(levels) &&
+      ["k.w","TE.common.w","seTE.common.w","lower.common.w","upper.common.w","TE.random.w","seTE.random.w","lower.random.w","upper.random.w","Q.w","I2.w","tau2.w"]
+        .every((k) => isNumArray(x[k]) && (x[k] as ArrayLike<number>).length === levels.length) &&
+      num0(x["Q.b.common"]) && num0(x["Q.b.random"]);
+  },
   layout(x, ctx) {
     const levels=x.levels as string[];
     const measure=measureLabel(x,ctx);
@@ -658,12 +661,13 @@ function metaSummary(x: Obj, ctx: Ctx): Block[] {
     cells: rows.map((p) => [ctx.num(trans(x[`TE.${p}`] as number)),
       `[${ctx.num(trans(x[`lower.${p}`] as number))}; ${ctx.num(trans(x[`upper.${p}`] as number))}]`,
       ctx.num(x[`statistic.${p}`] as number), ctx.pval(x[`pval.${p}`] as number)]) });
-  if (isNumArray(x.TE) && isNumArray(x.seTE)) {
-    const labels = isStrArray(x.studlab) && x.studlab.length === x.TE.length ? x.studlab : Array.from(x.TE, (_, i) => String(i + 1));
+  const effects = x.TE, standardErrors = x.seTE, studyLabels = x.studlab;
+  if (isNumArray(effects) && isNumArray(standardErrors)) {
+    const labels = isStrArray(studyLabels) && studyLabels.length === effects.length ? studyLabels : Array.from(effects, (_, i) => String(i + 1));
     head.push({ type: "table", title: msg("studyEstimates"),
       columns: [{ term: measure }, { label: "stdError" }],
       rowNames: [...labels],
-      cells: Array.from(x.TE, (v, i) => [ctx.num(trans(v)), ctx.num(x.seTE[i]!)]) });
+      cells: Array.from(effects, (v, i) => [ctx.num(trans(v)), ctx.num(standardErrors[i]!)]) });
   }
   return head;
 }
