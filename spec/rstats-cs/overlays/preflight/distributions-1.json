@@ -151,8 +151,8 @@
           "index": 1,
           "when": "the distribution name is not in the supported catalog",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "distSummary condition 1 (the distribution name is not in the supported catalog): the check requires enumerating or validating dynamic object keys."
+            "code": "choice-validation",
+            "description": "The distribution argument is restricted to the supported distribution catalog; validate it with the function's ordinary form-choice control."
           }
         }
       ]
@@ -623,9 +623,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "classes < 1",
+            "expression": "options.classes < 1",
             "requires": [
-              "classes"
+              "options.classes"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -638,9 +638,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "not isFinite(classes)",
+            "expression": "not isFinite(options.classes)",
             "requires": [
-              "classes"
+              "options.classes"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -653,9 +653,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "coincident < 1",
+            "expression": "options.coincident < 1",
             "requires": [
-              "coincident"
+              "options.coincident"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -668,9 +668,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "not isInteger(coincident)",
+            "expression": "not isInteger(options.coincident)",
             "requires": [
-              "coincident"
+              "options.coincident"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1022,7 +1022,8 @@
           "when": "sizes does not have exactly two elements",
           "preflight": {
             "overloads": [
-              "sig-01"
+              "sig-01",
+              "sig-02"
             ],
             "expression": "length(sizes) != 2",
             "requires": [
@@ -1052,7 +1053,8 @@
           "when": "a sample size is zero",
           "preflight": {
             "overloads": [
-              "sig-01"
+              "sig-01",
+              "sig-02"
             ],
             "expression": "length(sizes) == 2 and countNonZero(sizes) < 2",
             "requires": [
@@ -1066,8 +1068,8 @@
           "index": 3,
           "when": "alternative is not one of the three allowed strings",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "psmirnov condition 3 (alternative is not one of the three allowed strings): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "psmirnov condition 3 (alternative is not one of the three allowed strings): the alternative argument is a finite set of supported hypothesis labels and belongs in the ordinary form-choice validator."
           }
         },
         {
@@ -1226,9 +1228,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "classes < 1",
+            "expression": "options.classes < 1",
             "requires": [
-              "classes"
+              "options.classes"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1249,9 +1251,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "not (isInteger(coincident) and coincident > 0)",
+            "expression": "not (isInteger(options.coincident) and options.coincident > 0)",
             "requires": [
-              "coincident"
+              "options.coincident"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1995,8 +1997,8 @@
           "index": 0,
           "when": "the requested kind is not supported; nothing is changed",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "RNGkind condition 0 (the requested kind is not supported; nothing is changed): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "The requested RNG kind is restricted to the supported generator names; validate it with the function's ordinary form-choice control."
           }
         }
       ]
@@ -2095,26 +2097,17 @@
         {
           "index": 2,
           "when": "z does not have m + n values",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "length(options.z) != m + n",
-            "requires": [
-              "options.z",
-              "m",
-              "n"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "rsmirnov condition 2 (z does not have m + n values): the expected length is the sum of the two entries in sizes; the restricted DSL cannot index those entries or sum a vector, so it cannot calculate the required m + n value from this input."
           }
         },
         {
           "index": 3,
           "when": "alternative is not one of the three allowed strings",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "rsmirnov condition 3 (alternative is not one of the three allowed strings): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "rsmirnov condition 3 (alternative is not one of the three allowed strings): the alternative argument is a finite set of supported hypothesis labels and belongs in the ordinary form-choice validator."
           }
         }
       ]
