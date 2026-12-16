@@ -552,6 +552,43 @@ try {
     }
   }
 
+
+  const DATA_ROLES = new Set(["response","predictor","covariate","group","time","event","strata","subject","cluster","weight","offset","exposure","frequency","success-count","failure-count"]);
+  const DATA_SCALES = new Set(["continuous","ordinal","binary","count","nominal","survival-time"]);
+  const checkSemanticDescriptor = (node, context) => {
+    if (node.dataRole !== undefined && !DATA_ROLES.has(node.dataRole)) fail(`${context}: unknown dataRole ${node.dataRole}`);
+    if (node.acceptedScales !== undefined && (!Array.isArray(node.acceptedScales) || node.acceptedScales.length === 0 || new Set(node.acceptedScales).size !== node.acceptedScales.length || node.acceptedScales.some((value) => !DATA_SCALES.has(value)))) fail(`${context}: acceptedScales must be a non-empty unique list of known data-scale IDs`);
+    for (const option of node.options ?? []) checkSemanticDescriptor(option, context + "." + option.id);
+  };
+  for (const entry of catalog.catalog) {
+    const spec = await readJson(entry.spec);
+    for (const overload of spec.contract?.overloads ?? []) {
+      for (const arg of overload.arguments ?? []) checkSemanticDescriptor(arg, entry.spec + "/" + overload.id + "/" + arg.id);
+      const formulaArguments = (overload.arguments ?? []).filter((arg) => arg.type === "formula" || (arg.type === "string" && /formula/i.test(arg.description ?? "")));
+      if ((overload.columnRoles?.length ?? 0) > 0 && formulaArguments.length === 0) fail(`${entry.spec}/${overload.id}: columnRoles requires a formula argument`);
+      for (const role of overload.columnRoles ?? []) {
+        if (!DATA_ROLES.has(role.role)) fail(`${entry.spec}/${overload.id}: unknown column role ${role.role}`);
+        if (!Array.isArray(role.acceptedScales) || role.acceptedScales.length === 0 || new Set(role.acceptedScales).size !== role.acceptedScales.length || role.acceptedScales.some((scale) => !DATA_SCALES.has(scale))) fail(`${entry.spec}/${overload.id}: invalid column acceptedScales`);
+      }
+      const keyNodes = [];
+      const walk = (items) => { for (const item of items ?? []) { keyNodes.push(...(item.keys ?? [])); walk(item.options); } };
+      walk(overload.arguments);
+      for (const key of keyNodes) {
+        if (key.role !== undefined && key.keysFrom !== "data") fail(`${entry.spec}/${overload.id}: mapKey.role is allowed only with keysFrom=data`);
+        if (key.role !== undefined && !DATA_ROLES.has(key.role)) fail(`${entry.spec}/${overload.id}: unknown mapKey role ${key.role}`);
+        if (key.role !== undefined && !(overload.columnRoles ?? []).some((item) => item.role === key.role)) fail(`${entry.spec}/${overload.id}: mapKey role ${key.role} has no matching columnRoles entry`);
+      }
+    }
+    for (const [index, condition] of (spec.errors?.conditions ?? []).entries()) {
+      if (condition.preflight && condition.preflightUnsupported) fail(`${entry.spec}: condition ${index} has both preflight and preflightUnsupported`);
+      if (condition.preflight) {
+        const p = condition.preflight;
+        if (!Array.isArray(p.overloads) || p.overloads.length === 0 || p.overloads.some((id) => !(spec.contract?.overloads ?? []).some((item) => item.id === id))) fail(`${entry.spec}: condition ${index} references an unknown overload`);
+        for (const required of p.requires ?? []) if (!p.overloads.every((id) => { const target = spec.contract.overloads.find((item) => item.id === id); return target && inputPathExists(target, required); })) fail(`${entry.spec}: condition ${index} requires unknown input path ${required}`);
+      }
+    }
+  }
+
   // Ensure the schema files themselves are valid JSON and declare the expected dialect.
   for (const name of ["catalog.schema.json", "function.schema.json", "common-types.schema.json"]) {
     const schema = await readJson(join("schema", name));
