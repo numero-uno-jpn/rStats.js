@@ -8,17 +8,25 @@
         {
           "index": 0,
           "when": "the lower limit is not below the upper limit",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "tobit condition 0 (the lower limit is not below the upper limit): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.left >= options.right",
+            "requires": [
+              "options.left",
+              "options.right"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "the left limit is NaN",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "tobit condition 1 (the left limit is NaN): the needed value is not available through a stable, named input path in this overload."
+            "code": "unsupported-structure",
+            "description": "The left limit is NaN specifically. isFinite rejects both NaN and Infinity, while Tobit permits infinite censoring limits; the DSL has no NaN-only predicate that preserves this distinction."
           }
         },
         {
@@ -57,8 +65,8 @@
           "index": 6,
           "when": "naAction is \"fail\" and a model variable has a missing value",
           "preflightUnsupported": {
-            "code": "requires-fit",
-            "description": "tobit condition 6 (naAction is \"fail\" and a model variable has a missing value): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+            "code": "unsupported-structure",
+            "description": "The missing-value check applies only to variables actually referenced by the formula and depends on naAction=\"fail\". The DSL cannot parse the formula to resolve its variable names and then scan those selected data-frame columns."
           }
         }
       ]
