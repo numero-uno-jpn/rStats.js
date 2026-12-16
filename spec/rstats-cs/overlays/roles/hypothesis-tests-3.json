@@ -63,6 +63,24 @@
       ]
     },
     {
+      "function": "metaprop",
+      "file": "functions/hypothesis-tests/metaprop.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "n": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Study sample sizes corresponding to `event`."
+            }
+          }
+        }
+      ]
+    },
+    {
       "function": "metapropGlmm",
       "file": "functions/hypothesis-tests/metaprop-glmm.json",
       "overloads": [
@@ -81,19 +99,34 @@
       ]
     },
     {
-      "function": "metaprop",
-      "file": "functions/hypothesis-tests/metaprop.json",
+      "function": "modelMatrix",
+      "file": "functions/hypothesis-tests/model-matrix.json",
       "overloads": [
         {
           "overload": "sig-01",
-          "arguments": {
-            "n": {
-              "dataRole": "frequency",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "predictor",
               "acceptedScales": [
-                "count"
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
               ],
-              "evidence": "Study sample sizes corresponding to `event`."
+              "evidence": "A formula such as `\"y ~ A * B\"`, `\"y ~ x + A - 1\"` or `\"~ A\"`."
             }
+          ],
+          "keys": {
+            "options.levels": [
+              {
+                "appliesTo": "a factor on the right-hand side",
+                "role": "predictor"
+              }
+            ]
           }
         }
       ]
@@ -119,6 +152,43 @@
               ],
               "evidence": "Second numeric sample; `NaN` values are omitted."
             }
+          }
+        },
+        {
+          "overload": "sig-02",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "`\"y ~ g\"`."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "group",
+              "acceptedScales": [
+                "nominal",
+                "ordinal",
+                "binary"
+              ],
+              "evidence": "`\"y ~ g\"`."
+            }
+          ],
+          "keys": {
+            "options.levels": [
+              {
+                "appliesTo": "the grouping column of y ~ g",
+                "role": "group"
+              }
+            ]
           }
         }
       ]
@@ -167,6 +237,35 @@
               "evidence": "Group labels, parallel to `x` (or the options, when `x` is an array of samples).\n\nThere is also a formula form, `onewayTest(\"y ~ A + B\", data, options)` (next overload)."
             }
           }
+        },
+        {
+          "overload": "sig-02",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "`\"y ~ A\"` or `\"y ~ A + B + ...\"`."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "group",
+              "acceptedScales": [
+                "nominal",
+                "ordinal",
+                "binary"
+              ],
+              "evidence": "`\"y ~ A\"` or `\"y ~ A + B + ...\"`."
+            }
+          ]
         }
       ]
     },
@@ -192,6 +291,55 @@
                 "ordinal"
               ],
               "evidence": "Treatment labels, parallel to x."
+            }
+          }
+        },
+        {
+          "overload": "sig-03",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Formula with one treatment and one block variable."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "group",
+              "acceptedScales": [
+                "nominal",
+                "ordinal",
+                "binary"
+              ],
+              "evidence": "Formula with one treatment and one block variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "function": "pairwise",
+      "file": "functions/hypothesis-tests/pairwise.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "data": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "binary",
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "Arm-level study data: treatment labels and study labels, with sample sizes and either event counts or means and standard deviations."
             }
           }
         }
@@ -262,26 +410,6 @@
                 "continuous"
               ],
               "evidence": "Numeric response values."
-            }
-          }
-        }
-      ]
-    },
-    {
-      "function": "pairwise",
-      "file": "functions/hypothesis-tests/pairwise.json",
-      "overloads": [
-        {
-          "overload": "sig-01",
-          "arguments": {
-            "data": {
-              "dataRole": "group",
-              "acceptedScales": [
-                "binary",
-                "nominal",
-                "ordinal"
-              ],
-              "evidence": "Arm-level study data: treatment labels and study labels, with sample sizes and either event counts or means and standard deviations."
             }
           }
         }
