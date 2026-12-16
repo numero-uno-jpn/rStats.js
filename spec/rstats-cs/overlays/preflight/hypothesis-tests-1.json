@@ -2267,14 +2267,6 @@
           }
         },
         {
-          "index": 3,
-          "when": "a counting-process interval has start not less than stop",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "a counting-process interval has start not less than stop: this requires data-structure inspection or a computation outside the restricted preflight DSL."
-          }
-        },
-        {
           "index": 4,
           "when": "a case weight is infinite",
           "preflight": {
@@ -2287,14 +2279,6 @@
             ],
             "status": "pending",
             "certainty": "deterministic"
-          }
-        },
-        {
-          "index": 4,
-          "when": "a case weight is infinite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "a case weight is infinite: this requires data-structure inspection or a computation outside the restricted preflight DSL."
           }
         },
         {
@@ -2326,14 +2310,6 @@
             ],
             "status": "pending",
             "certainty": "deterministic"
-          }
-        },
-        {
-          "index": 7,
-          "when": "confLevel is not strictly between 0 and 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "confLevel is not strictly between 0 and 1: this requires data-structure inspection or a computation outside the restricted preflight DSL."
           }
         }
       ]
