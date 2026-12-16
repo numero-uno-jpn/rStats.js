@@ -1125,6 +1125,8 @@ export interface GlmSummaryOptions {
  * @category Generalized linear models
  */
 export interface GlmSummary extends DataUsageResult {
+  /** Names of the model-matrix columns represented by the coefficient table, in its pivot order. */
+  coefNames: string[];
   /** The dispersion used (estimated, given, or 1 for binomial and poisson). */
   dispersion: number;
   /** The coefficient table of the columns that are not aliased, in their order. */
@@ -1232,6 +1234,7 @@ export function glmSummary(given: GlmResult, options: GlmSummaryOptions = {}): G
   const up = (v: number): number => ldexp(v, k);
   const up2 = (v: number): number => ldexp(v, 2 * k);
   return reported("glmSummary", {
+    coefNames: piv.map((j) => given.model.columnNames[j]!),
     dispersion: s === 0 ? up2(dispersion) : options.dispersion!,
     estimate: estimate.map(up),
     // (with s != 0 in the original units at once: sqrt(inv m) 2^(s + k - e))
