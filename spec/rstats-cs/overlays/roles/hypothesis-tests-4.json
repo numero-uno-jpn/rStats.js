@@ -1,0 +1,417 @@
+{
+  "formatVersion": "0.1.0",
+  "domain": "hypothesis-tests",
+  "functions": [
+    {
+      "function": "powerRocTest",
+      "file": "functions/hypothesis-tests/power-roc-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "options": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Power, sample sizes, significance level, target AUC, and variance/alternative settings for the requested calculation."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "predictCrr",
+      "file": "functions/hypothesis-tests/predict-crr.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "cov1": {
+              "dataRole": "covariate",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "New baseline covariate matrix."
+            },
+            "cov2": {
+              "dataRole": "covariate",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "New time-varying covariate matrix, when the fit used cov2."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "predict",
+      "file": "functions/hypothesis-tests/predict.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "newdata": {
+              "dataRole": "predictor",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "New predictor values, with the columns of `x` (no column of ones); for a fit from a formula, a data\nframe with the columns of the formula's variables, whose calls (`log(x)`, `poly(x, 2)`, `scale(x)`, `ns(x)`,\n`factor(g)`, ...) reuse what they learned in the fit (R's safe prediction) and whose `offse…"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "propTest",
+      "file": "functions/hypothesis-tests/prop-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "success-count",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Numbers of successes, or a table of rows `[successes, failures]`."
+            },
+            "n": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Numbers of trials (omitted, and the options passed in its place, when `x` is a table)."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "propTrendTest",
+      "file": "functions/hypothesis-tests/prop-trend-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "n": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Numbers of trials."
+            }
+          }
+        },
+        {
+          "overload": "sig-02",
+          "arguments": {
+            "n": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Numbers of trials in the groups, corresponding to `x`."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "regtest",
+      "file": "functions/hypothesis-tests/regtest.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "viOrOptions.predictor": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "The predictor: the standard error \"sei\" (default), the variance \"vi\", or from the sample sizes `ni`: \"ni\", \"ninv\"\n(1 / ni), \"sqrtni\" (the square root of ni) or \"sqrtninv\" (1 / sqrt(ni))."
+            },
+            "viOrOptions.ni": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "The sample sizes of the studies, for the predictors \"ni\", \"ninv\", \"sqrtni\" and \"sqrtninv\" (as metafor's `ni`)."
+            },
+            "maybeOptions.predictor": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "The predictor: the standard error \"sei\" (default), the variance \"vi\", or from the sample sizes `ni`: \"ni\", \"ninv\"\n(1 / ni), \"sqrtni\" (the square root of ni) or \"sqrtninv\" (1 / sqrt(ni))."
+            },
+            "maybeOptions.ni": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "The sample sizes of the studies, for the predictors \"ni\", \"ninv\", \"sqrtni\" and \"sqrtninv\" (as metafor's `ni`)."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "rfree1way",
+      "file": "functions/hypothesis-tests/rfree1way.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "options": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "See {@link Free1wayDesign}; specifies the group sizes and simulation design."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "rma",
+      "file": "functions/hypothesis-tests/rma.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "viOrOptions.weights": {
+              "dataRole": "weight",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "User-defined weights of the estimates (non-negative, one per estimate): the coefficients are their weighted least\nsquares estimates with the covariance (X'AX)^-1 X'A M A X (X'AX)^-1, M = diag(vi + tau…"
+            },
+            "maybeOptions.weights": {
+              "dataRole": "weight",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "User-defined weights of the estimates (non-negative, one per estimate): the coefficients are their weighted least\nsquares estimates with the covariance (X'AX)^-1 X'A M A X (X'AX)^-1, M = diag(vi + tau…"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "rmst2",
+      "file": "functions/hypothesis-tests/rmst2.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "time": {
+              "dataRole": "time",
+              "acceptedScales": [
+                "survival-time",
+                "continuous"
+              ],
+              "evidence": "Follow-up times."
+            },
+            "status": {
+              "dataRole": "event",
+              "acceptedScales": [
+                "binary",
+                "nominal"
+              ],
+              "evidence": "The event indicator, coded as R's `Surv()` reads it within each arm: 0/1 (1 an event), 1/2 (2 an event;\nthe coding when the arm's largest value is 2) or true/false (true an event). Values no coding defines are omitted\nwith a warning (as survRM2). The default tau reads the events with the same coding…"
+            },
+            "options": {
+              "dataRole": "covariate",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "Restriction time, covariates, optional matrix column names and confidence level."
+            }
+          },
+          "options": {
+            "options.covariates": {
+              "dataRole": "covariate",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "Numeric covariates, one row per observation. A vector is treated as one column; rows with missing values are omitted."
+            },
+            "options.covariateNames": {
+              "dataRole": "covariate",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "Optional names of matrix columns; a vector is named \"covariates\", an unnamed matrix has empty names."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "scheffePostHoc",
+      "file": "functions/hypothesis-tests/scheffe-post-hoc.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Response values (missing values are dropped)."
+            },
+            "g": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "binary",
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "Group labels, parallel to `x` (groups in the order of the sorted labels)."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "scheffeTest",
+      "file": "functions/hypothesis-tests/scheffe-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Response values (missing values are dropped)."
+            },
+            "g": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "binary",
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "Group labels, parallel to `x` (groups in the order of the sorted labels, or of `levels.g`)."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "seSpPPVNPV",
+      "file": "functions/hypothesis-tests/se-sp-ppvnpv.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.weighting": {
+              "dataRole": "covariate",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "Censoring weights: `\"marginal\"` (default, Kaplan-Meier), `\"cox\"` or `\"aalen\"` (models of the censoring with the\nmarker and `otherMarkers` as covariates)."
+            },
+            "options.otherMarkers": {
+              "dataRole": "covariate",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "Further covariates of the censoring model (one row per subject), for `\"cox\"` and `\"aalen\"`."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "selectionDesign",
+      "file": "functions/hypothesis-tests/selection-design.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "options": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "See {@link SelectionDesignOptions}; specifies the selection rule, effect sizes, sample sizes, and target operating characteristics."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "sfTest",
+      "file": "functions/hypothesis-tests/sf-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric sample; `NaN` values are omitted. Between 5 and 5000 observations are required."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "shirleyWilliamsTest",
+      "file": "functions/hypothesis-tests/shirley-williams-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Response values (missing values are dropped)."
+            },
+            "g": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "binary",
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "Group labels, parallel to `x`: the control and the doses in the order of the sorted labels, the first being\nthe control. The groups are selected by label (R ranks the first observations in the data's order: the same when\nthe data are sorted by dose)."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
