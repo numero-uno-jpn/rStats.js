@@ -158,7 +158,8 @@ export function kappa2(ratings: readonly (readonly (number | string | null)[])[]
   const v = Array.from({ length: c }, (_, s) => sum(a.map((ar, r) => ar * W[r]![s]!)));
   const variance0 = (terms((r, s) => a[r]! * b[s]! * (W[r]![s]! - (u[r]! + v[s]!)) ** 2) - pe * pe) / (n * (1 - pe) ** 2);
   const statistic = value / Math.sqrt(variance0);
-  return { value, statistic, pValue: twoSidedP(statistic), warnings: [], dataUsage: usage.build() };
+  const result: Required<KappaResult> = { value, statistic, pValue: twoSidedP(statistic), warnings: [], dataUsage: usage.build() };
+  return attachUsage(result, result.dataUsage);
 }
 
 /**

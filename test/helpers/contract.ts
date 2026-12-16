@@ -24,11 +24,21 @@
 //   an error in checkOptions, so the same answer as left out means that the test's call rebuilt the options and lost
 //   the null (72 of the 77 pairs of 1.44.3, each seen at the library as undefined, 0, false or not at all:
 //   experiments/review1444-log.md 3). The pairs of a nullable option settled one by one are in NULL_DECIDED.
+// - data-usage (1.46.0): the field dataUsage of every result a call made (each result that got counts, and each public
+//   function's result as it reports its warnings): nInput = nUsed + the counts of dropped (weights of 0 included, U17),
+//   each drop's rows increasing, distinct and as many as its count, the rows at the top distinct and below nInput (not
+//   for samples given apart, whose rows are each sample's own, nor inside the parts of groups, which keep the input's
+//   rows), and the rows of naAction.omitted those of dropped but for weights of 0. Checked on every call (base, na-row,
+//   zero-weight, ...). data-usage-missing: a function of experiments/levels146/06-datausage/targets.json whose result
+//   has no dataUsage after the base call. data-usage-none: a base call of a case whose R function reaches such a
+//   function (the fuzz coverage, briefs/check-1.35.1/coverage.json, and the contracts' fuzz references) in which no
+//   result got counts.
 // A finding is one JSON line in the file named by FUZZ_CONTRACT; the case being run is written to <file>.progress
 // before each call (a call that never returns leaves its case there). Nothing is asserted. Summaries:
 // node scripts/contract-summary.mjs <file>.
-import { appendFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
 import { NULLABLE_OPTIONS } from "../../src/internal/nullableOptions.js";
+import { setUsageHook, type DataUsage } from "../../src/internal/dataUsage.js";
 
 type Input = Record<string, unknown>;
 type Call = (input: Input, opts: Record<string, unknown>) => unknown;
@@ -44,7 +54,8 @@ export function recordDecoded(a: number[]): void {
 }
 
 const ENGINE = /Cannot read propert|Cannot set propert|is not a function|is not iterable|Invalid array length|Maximum call stack|Cannot convert undefined|Cannot convert null|of undefined|of null|Reduce of empty array|is not a constructor/;
-const SKIP_FIELDS = /^(warnings|call|naAction|na\.action|messages?)$/i;
+// (dataUsage: the counts change with the rows of a perturbed call by design; checked on their own, data-usage)
+const SKIP_FIELDS = /^(warnings|call|naAction|na\.action|messages?|dataUsage)$/i;
 
 type Outcome = { ok: true; value: unknown; ms: number } | { ok: false; error: { name: string; message: string; at: string }; ms: number };
 
@@ -153,6 +164,77 @@ function perturb(c: Case, edit: (arr: unknown[], slot: { key: string; where: str
 export interface ContractOptions { perFunction: number }
 
 /**
+ * The functions that report dataUsage (targets.json) and, by R's function of a case, those its cases reach: the R
+ * names of each function in the fuzz coverage (briefs/check-1.35.1/coverage.json, fixtures fuzz135 and fuzz1351) and in
+ * its contract's fuzz references (spec/rstats-cs)
+ */
+let usageTargets: { names: Set<string>; byFn: Map<string, string[]> } | undefined;
+function dataUsageTargets(): { names: Set<string>; byFn: Map<string, string[]> } {
+  if (usageTargets !== undefined) return usageTargets;
+  const list = JSON.parse(readFileSync("experiments/levels146/06-datausage/targets.json", "utf8")) as { name: string }[];
+  const names = new Set(list.map((t) => t.name));
+  const byFn = new Map<string, string[]>();
+  const add = (rFn: string, name: string): void => void byFn.set(rFn, [...new Set([...(byFn.get(rFn) ?? []), name])]);
+  const coverage = (JSON.parse(readFileSync("briefs/check-1.35.1/coverage.json", "utf8")) as { functions: Record<string, { r?: string[] }> }).functions;
+  for (const name of names) for (const r of coverage[name]?.r ?? []) add(r, name);
+  const catalog = (JSON.parse(readFileSync("spec/rstats-cs/catalog.json", "utf8")) as { catalog: { name: string; spec: string }[] }).catalog;
+  for (const e of catalog) {
+    if (!names.has(e.name)) continue;
+    const spec = JSON.parse(readFileSync(`spec/rstats-cs/${e.spec}`, "utf8")) as { verification?: { fuzz?: { rFunction: string }[] } };
+    for (const f of spec.verification?.fuzz ?? []) add(f.rFunction, e.name);
+  }
+  return (usageTargets = { names, byFn });
+}
+
+/** What is wrong with counts of dataUsage (at most 5 lines): see data-usage at the top */
+function usageProblems(u0: unknown, top = true, path = "dataUsage", out: string[] = []): string[] {
+  if (out.length >= 5) return out;
+  if (u0 === null || typeof u0 !== "object") {
+    out.push(`${path}: not an object`);
+    return out;
+  }
+  const u = u0 as DataUsage;
+  if (!Number.isInteger(u.nInput) || !Number.isInteger(u.nUsed) || u.nUsed < 0 || u.nUsed > u.nInput) out.push(`${path}: nInput ${u.nInput}, nUsed ${u.nUsed}`);
+  if (!Array.isArray(u.dropped)) {
+    out.push(`${path}.dropped: not an array`);
+    return out;
+  }
+  const left = u.dropped.reduce((a, d) => a + d.count, 0);
+  if (u.nUsed + left !== u.nInput) out.push(`${path}: nInput ${u.nInput} is not nUsed ${u.nUsed} + dropped ${left}`);
+  u.dropped.forEach((d, i) => {
+    const r = d.rows;
+    if (!Array.isArray(r) || r.length !== d.count) out.push(`${path}.dropped[${i}] (${d.reason}): ${Array.isArray(r) ? r.length : "no"} rows, count ${d.count}`);
+    else if (r.some((v, j) => !Number.isInteger(v) || v < 0 || (j > 0 && v <= r[j - 1]!))) out.push(`${path}.dropped[${i}] (${d.reason}): rows not increasing`);
+    if (d.variables !== undefined && d.variables[0] !== d.variable) out.push(`${path}.dropped[${i}]: variable ${d.variable} is not variables[0]`);
+  });
+  const parts = Object.values(u.parts ?? {});
+  const apart = parts.length > 0 && u.nInput === parts.reduce((a, p) => a + p.nInput, 0) && parts.every((p) => p.unit === u.unit);
+  if (top && !apart) {
+    const all = u.dropped.flatMap((d) => (Array.isArray(d.rows) ? d.rows : []));
+    if (new Set(all).size !== all.length) out.push(`${path}: a unit left out twice`);
+    const over = all.find((v) => v >= u.nInput);
+    if (over !== undefined) out.push(`${path}: row ${over} not below nInput ${u.nInput}`);
+  }
+  for (const [k, p] of Object.entries(u.parts ?? {})) usageProblems(p, p.unit !== u.unit, `${path}.parts.${k}`, out);
+  return out;
+}
+
+/** The problems of the counts of one result: usageProblems, and naAction's omitted rows against dropped */
+function resultUsageProblems(result: object): string[] {
+  const r = result as { dataUsage?: unknown; naAction?: { omitted?: unknown } };
+  if (!Object.hasOwn(r, "dataUsage")) return [];
+  const out = usageProblems(r.dataUsage);
+  const u = r.dataUsage as DataUsage;
+  const omitted = r.naAction?.omitted;
+  if (out.length === 0 && Array.isArray(omitted) && u.unit === "row") {
+    const rows = [...new Set(u.dropped.filter((d) => d.reason !== "zeroWeight").flatMap((d) => d.rows))].sort((a, b) => a - b);
+    const om = [...(omitted as number[])].sort((a, b) => a - b);
+    if (rows.join(",") !== om.join(",")) out.push(`naAction.omitted (${om.length} rows) is not dropped but weights of 0 (${rows.length} rows)`);
+  }
+  return out;
+}
+
+/**
  * Runs the contract audit on the cases of an experiment (those `select` accepts; a sample of `perFunction` per function,
  * evenly spread) and appends the findings to `out`. Returns the number of cases audited per function.
  */
@@ -246,6 +328,31 @@ export function contractAudit(
   options: ContractOptions,
   select?: (c: Case) => boolean,
 ): Record<string, number> {
+  // the results that got counts or were reported during a call (data-usage): result -> the public function, if known
+  let made = new Map<object, string | undefined>();
+  const previousHook = setUsageHook((result, source) => {
+    if (source !== undefined || !made.has(result)) made.set(result, source ?? made.get(result));
+  });
+  try {
+    return audit(experiment, cases, callOf, out, options, select, () => {
+      const m = made;
+      made = new Map();
+      return m;
+    });
+  } finally {
+    setUsageHook(previousHook);
+  }
+}
+
+function audit(
+  experiment: string,
+  cases: Case[],
+  callOf: (fn: string) => { call: Call; opts: (o: Record<string, unknown>) => Record<string, unknown>; before?: (c: Case) => void } | undefined,
+  out: string,
+  options: ContractOptions,
+  select: ((c: Case) => boolean) | undefined,
+  takeMade: () => Map<object, string | undefined>,
+): Record<string, number> {
   // (the cases of a part are audited; their indices stay those of the experiment, as in the comparison with R)
   const byFn = new Map<string, Case[]>();
   for (const c of cases) if (select === undefined || select(c)) byFn.set(c.fn, [...(byFn.get(c.fn) ?? []), c]);
@@ -261,24 +368,52 @@ export function contractAudit(
       const report = (property: string, detail: unknown): void => {
         appendFileSync(out, `${JSON.stringify({ experiment, fn, index, property, opts: c.opts, detail })}\n`);
       };
+      // data-usage: the problems of the counts of the results each call made, once per case (with the first call)
+      const usageFound = new Map<string, string>();
+      const checkUsage = (tag: string): Map<object, string | undefined> => {
+        const m = takeMade();
+        for (const [result, source] of m) {
+          for (const p of resultUsageProblems(result)) if (!usageFound.has(`${source ?? "?"}: ${p}`)) usageFound.set(`${source ?? "?"}: ${p}`, tag);
+        }
+        return m;
+      };
       const go = (k: Case, tag: string): Outcome => {
         writeFileSync(`${out}.progress`, `${where} ${tag}\n`);
         f.before?.(k);
-        return run(f.call, k.input, f.opts(k.opts));
+        takeMade();
+        const o = run(f.call, k.input, f.opts(k.opts));
+        checkUsage(tag);
+        return o;
       };
-      // the plain call, with the arrays it decoded
+      // the plain call, with the arrays it decoded, and the results it made (data-usage-missing, data-usage-none)
       decoded = [];
-      const base = go(c, "base");
+      writeFileSync(`${out}.progress`, `${where} base\n`);
+      f.before?.(c);
+      takeMade();
+      const base = run(f.call, c.input, f.opts(c.opts));
+      const baseMade = checkUsage("base");
+      if (base.ok) {
+        const { names, byFn } = dataUsageTargets();
+        const missing = [...new Set([...baseMade].filter(([r, s]) => s !== undefined && names.has(s) && !Object.hasOwn(r, "dataUsage")).map(([, s]) => s!))];
+        if (missing.length > 0) report("data-usage-missing", { functions: missing });
+        const expected = byFn.get(fn) ?? [];
+        if (expected.length > 0 && ![...baseMade.keys()].some((r) => Object.hasOwn(r, "dataUsage"))) report("data-usage-none", { functions: expected });
+      }
+      const reportUsage = (): void => {
+        if (usageFound.size > 0) report("data-usage", [...usageFound].slice(0, 5).map(([p, tag]) => `${p} (${tag})`));
+      };
       if (process.env.CONTRACT_ONLY === "option-nan") {
         decoded = undefined;
         audited[fn] = (audited[fn] ?? 0) + 1;
         if (base.ok) optionNaN(c, base.value, (o, tag) => { writeFileSync(`${out}.progress`, `${where} ${tag}\n`); f.before?.(c); return run(f.call, c.input, o); }, f.opts(c.opts), report);
+        reportUsage();
         continue;
       }
       if (process.env.CONTRACT_ONLY === "option-null") {
         decoded = undefined;
         audited[fn] = (audited[fn] ?? 0) + 1;
         if (base.ok) optionNull(c, base.value, (o, tag) => { writeFileSync(`${out}.progress`, `${where} ${tag}\n`); f.before?.(c); return run(f.call, c.input, o); }, f.opts(c.opts), report);
+        reportUsage();
         continue;
       }
       const seen = decoded;
@@ -298,7 +433,10 @@ export function contractAudit(
         if (d.length) report("nondeterministic", d);
       }
       audited[fn] = (audited[fn] ?? 0) + 1;
-      if (!base.ok) continue;
+      if (!base.ok) {
+        reportUsage();
+        continue;
+      }
       optionNull(c, base.value, (o, tag) => { writeFileSync(`${out}.progress`, `${where} ${tag}\n`); f.before?.(c); return run(f.call, c.input, o); }, f.opts(c.opts), report);
       const slow = (o: Outcome, tag: string): void => {
         if (o.ms > 3000 && o.ms > 20 * base.ms) report("slow", { call: tag, ms: Math.round(o.ms), baseMs: Math.round(base.ms) });
@@ -369,6 +507,7 @@ export function contractAudit(
           if (isEngine(o)) report("crash", { call: "empty", error: o.ok ? undefined : o.error });
         }
       }
+      reportUsage();
     }
   }
   return audited;

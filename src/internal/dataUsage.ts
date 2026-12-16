@@ -476,6 +476,26 @@ export function withGroups<T extends object>(fit: T, data: object, groups: reado
   return attachUsage(fit, { ...u, parts: { ...u.parts, ...parts } });
 }
 
+/**
+ * A hook for the contract audit (test/helpers/contract.ts): it is told of each result that gets counts (attachUsage,
+ * inheritUsage) and of each public function's result as it reports its warnings (`source` its name; warnings.ts's
+ * `reported` outside `unreported`). Not set in normal use.
+ */
+export type UsageHook = (result: object, source?: string) => void;
+let usageHook: UsageHook | undefined;
+
+/** Sets the hook of the contract audit (undefined: none) and returns the previous one */
+export function setUsageHook(hook: UsageHook | undefined): UsageHook | undefined {
+  const previous = usageHook;
+  usageHook = hook;
+  return previous;
+}
+
+/** Tells the hook of the contract audit, when one is set, of a result (and of the public function that made it) */
+export function noteUsage(result: unknown, source?: string): void {
+  if (usageHook !== undefined && typeof result === "object" && result !== null) usageHook(result, source);
+}
+
 /** The counts of an input of `n` units of which none was left out */
 export function fullUsage(n: number, unit: DataUsageUnit = "row"): DataUsage {
   return { unit, nInput: n, nUsed: n, dropped: [] };
@@ -489,6 +509,7 @@ export function fullUsage(n: number, unit: DataUsageUnit = "row"): DataUsage {
 export function attachUsage<T extends object>(result: T, usage: Usage | DataUsage | number, unit: DataUsageUnit = "row"): T {
   const u = typeof usage === "number" ? fullUsage(usage, unit) : usage instanceof Usage ? usage.build() : usage;
   (result as DataUsageResult).dataUsage = u;
+  noteUsage(result);
   return result;
 }
 
@@ -534,7 +555,10 @@ export function inheritUsage<T>(result: T, given: readonly unknown[]): T {
   if (typeof result !== "object" || result === null || Array.isArray(result) || ArrayBuffer.isView(result)) return result;
   if (Object.hasOwn(result, "dataUsage") || Object.isFrozen(result)) return result;
   const u = usageFromGiven(given);
-  if (u !== undefined) (result as DataUsageResult).dataUsage = u;
+  if (u !== undefined) {
+    (result as DataUsageResult).dataUsage = u;
+    noteUsage(result);
+  }
   return result;
 }
 

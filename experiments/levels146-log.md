@@ -720,3 +720,23 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
 - CHANGELOG: `## 1.46.0 - Unreleased` を作り、Added (dataUsage・format の行・rStats-CS・手引き) と Changed (14 関数の型)。
   段階 (a) の levels の項はまだ無い (メインのセッションが書く)。
 - typecheck と、demo・手引き・dataUsage の試験 20 ファイル (641 件) が通る。
+
+### 区切り 5: 契約の監査 (準備)
+- 調べたこと: 契約の監査 (`test/helpers/contract.ts`、`scripts/contract-run.mjs`) は fuzz の表の call (多くは結果を
+  `{ statistic, p }` などに作り直す) の値を比べるので、生の結果の dataUsage は見えない。また「NA の行」の比較は dataUsage の
+  数 (nInput が 1 増える) を違いとして拾ってしまう。
+- src に監査用の hook (`setUsageHook`・`noteUsage`、dataUsage.ts): attachUsage と inheritUsage が数を付けた結果と、
+  warnings.ts の `reported` (unreported の外) が報告した公開関数の結果 (名前つき) を知らせる。ふだんは未設定で、null の確認
+  だけ。kappa2 だけ結果の literal に直接 dataUsage を書いていたので、attachUsage を通す形にした (型は Required<KappaResult>
+  のまま、値は同じ)。
+- 監査の検査 (contract.ts): `data-usage` (各呼び出し (base・na-row・zero-weight・short・empty …) で数が付いた結果のすべてに、
+  不変式 U17・各 drop の rows が増加・重複なし・count と同じ長さ・上の段の行は重複なしで nInput 未満 (別々に与えた標本の和と、
+  同じ単位の parts の中は除く)・naAction.omitted = 重み 0 以外の dropped の行)、`data-usage-missing` (targets.json の関数が
+  reported した結果に、base の後で dataUsage が無い)、`data-usage-none` (case の R の関数から届く対象の関数があるのに、base で
+  どの結果にも数が付かなかった。R の名前から関数へは briefs/check-1.35.1/coverage.json の functions[名前].r と契約の
+  verification.fuzz)。比べる値の SKIP_FIELDS に dataUsage を足した (数は行で変わるのが正しい)。
+- 検査が働くことの確認 (わざと壊して、戻した): attachUsage の nUsed を +1 → na-vec で data-usage 58 件 (ad.test・t.test など
+  27 関数)。binomTest の attachUsage を外す → fuzz135-htest で data-usage-none 3 件 (binom.test)。1 回目の none の確認は、
+  fuzz1351 の表に binomTest が無く `grep` が空で、全ファイルの実行が始まってしまった (壊したまま約 3 分で止め、戻した。
+  出力は捨てた)。また最初は R の名前から関数への対応を契約の verification.fuzz だけで作っていて、fuzz135 の実験が入って
+  いなかった (scaffold は fuzz1351 だけを数える) → coverage.json の R の名前も使う形にした。

@@ -13,7 +13,7 @@
 // lines from 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API
 // documentation, made from R's output and the reports, not from R's source.
 
-import { inheritUsage, withUsage } from "./dataUsage.js";
+import { inheritUsage, noteUsage, withUsage } from "./dataUsage.js";
 
 /**
  * A function that receives R's warnings: the warning's text and the name of the function that gave it, once per
@@ -96,7 +96,9 @@ export function reportWarnings(source: string, warnings: readonly string[]): voi
 export function reported<T extends { readonly warnings?: readonly string[] }>(source: string, result: T, ...given: readonly unknown[]): T {
   const old = new Set(given.flatMap((g) => warningsOf(g)));
   reportWarnings(source, (result.warnings ?? []).filter((w) => !old.has(w)));
-  return given.length === 0 ? result : inheritUsage(result, given);
+  const out = given.length === 0 ? result : inheritUsage(result, given);
+  if (depth === 0) noteUsage(out, source);
+  return out;
 }
 
 /** The `warnings` of an object given to a function (a fit or a table), or none */
