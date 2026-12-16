@@ -514,9 +514,12 @@ const glmSummary: Family = {
 
 const forecast: Family = {
   name: "forecast",
-  test: (x) => isNumArray(x.mean) && isMatrix(x.lower) && isMatrix(x.upper) && isNumArray(x.level) &&
-    x.lower.length === x.mean.length && x.upper.length === x.mean.length &&
-    x.lower.every((r) => r.length === x.level.length) && x.upper.every((r) => r.length === x.level.length),
+  test: (x) => {
+    if (!isNumArray(x.mean) || !isMatrix(x.lower) || !isMatrix(x.upper) || !isNumArray(x.level)) return false;
+    const mean = x.mean, lower = x.lower, upper = x.upper, level = x.level;
+    return lower.length === mean.length && upper.length === mean.length &&
+      lower.every((r) => r.length === level.length) && upper.every((r) => r.length === level.length);
+  },
   layout(x, ctx) {
     const mean = x.mean as ArrayLike<number>;
     const lower = x.lower as ArrayLike<number>[];
