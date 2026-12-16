@@ -3,7 +3,7 @@
 ## 区切り 1 — 汎用表・glmSummary・forecast
 - 回答した check: なし（check-1 未提出）。
 - 変更: src/format/shape.ts、src/format/families.ts、src/models/glm.ts、8言語の辞書、test/formatB2146-stage1.test.ts。
-- print-reference.R と同じ入力で binomial glm、manovaSummary、caSummary、kmeans、cmdscale、isoMDS、sammon、ARIMA forecast、ETS forecast を試験に追加。汎用表6機能は rows/cols/values の行名・列名を保持する既存経路を使用し、generic.ts は変更なし。
+- print-reference.R と同じ入力で binomial glm、manovaSummary、ca/caSummary、kmeans、cmdscale、isoMDS、sammon、ARIMA forecast、ETS forecast を試験に追加。汎用表6機能は rows/cols/values の行名・列名を保持する既存経路を使用し、generic.ts は変更なし。
 - glmSummary は QR pivot 順の coefNames を行名として表示。共分散行列は通常表示から外すが結果には保持し、full: true では確認可能。
 - forecast は Point Forecast と水準ごとの Lo/Hi を1表に統合。単一水準、文字列時点、index が与えられた場合も確認。
 - 表示例 (en): Point Forecast | Lo 80 | Hi 80 | Lo 95 | Hi 95
