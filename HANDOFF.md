@@ -20,12 +20,14 @@ datausage-audit.md。本体の node_modules は npm ci 済み (ajv・@typescript
 - 仕様: spec:validate 通過 (前は 176 件)、共通の型 level-list・level-list-map (80 関数・116 欄)、llm-fill は haiku-5.5 で $0.05。
 - 試験: 全体 Node 24 通過 (b9d38322 の時点、13225 件)、その後は関係するファイルだけ。Node 22・Linux はエージェントの時点。
 
+- 独立レビュー (Sonnet、experiments/levels146-review.md) の確認 5 件を直した (L1〜L5、記録は levels146-log.md の末尾)。L3 は
+  ユーザーの決定で「式の levels の鍵がデータの列にないとき警告」(エラーにすると 1 つの辞書の使い回しが壊れた)。全体 Node 24 通過 (8971c897)。
+
 **次にやること:**
-1. 段階 (a) の独立レビュー (段階ごとにレビューする決定。前回は Sonnet のエージェント) → 直す。
-2. 段階 (b) dataUsage (設計 briefs/levels/design-b-datausage.ja.md、決定済み) → (c) 役割と尺度 → ③ rstats-ui の部品
-   (level-pair-picker・level-order-picker・入力エラー、roc の型 L3 も) → (d) preflight → 公開 (rstats-ui 0.2.0 と一緒)。
-3. 段階 (b) に回したもの: 式で naAction "fail" と並びにない値が重なるとき (R はエラー、今は欠測で落とす)。
-4. 規模の大きな項目は実行の前に必要性をユーザーに確かめる (2026-12-16 の指摘)。
+1. 段階 (b) dataUsage (設計 briefs/levels/design-b-datausage.ja.md、決定済み) → (c) 役割と尺度 → ③ rstats-ui の部品
+   (level-pair-picker・level-order-picker・入力エラー、仕様の Choice L3 = roc・rocTest の型も) → (d) preflight → 公開 (rstats-ui 0.2.0 と一緒)。
+2. 段階 (b) に回したもの: 式で naAction "fail" と並びにない値が重なるとき (R はエラー、今は欠測で落とす)。
+3. 規模の大きな項目は実行の前に必要性をユーザーに確かめる (2026-12-16 の指摘)。
 
 ## 前の状態 (2026-12-16、セッション 84 の終わり: 1.45.1 公開済み、rstats-ui 0.1.1 公開済み)
 
