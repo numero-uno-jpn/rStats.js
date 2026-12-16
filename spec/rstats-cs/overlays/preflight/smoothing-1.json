@@ -790,17 +790,32 @@
         {
           "index": 2,
           "when": "there are fewer than 2*ord - 1 knots",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "splineDesign condition 2 (there are fewer than 2*ord - 1 knots): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(knots) < 2 * options.ord - 1",
+            "requires": [
+              "knots",
+              "options.ord"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 3,
           "when": "all knots are equal, so no interval exists",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "splineDesign condition 3 (all knots are equal, so no interval exists): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "countDistinct(knots) == 1",
+            "requires": [
+              "knots"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -814,9 +829,16 @@
         {
           "index": 5,
           "when": "a derivs value is negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "splineDesign condition 5 (a derivs value is negative): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "(isFinite(options.derivs) and options.derivs < 0) or (allFinite(options.derivs) and not allNonNegativeFinite(options.derivs))",
+            "requires": [
+              "options.derivs"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -830,9 +852,16 @@
         {
           "index": 7,
           "when": "derivs is an empty array",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "splineDesign condition 7 (derivs is an empty array): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(options.derivs) == 0",
+            "requires": [
+              "options.derivs"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]

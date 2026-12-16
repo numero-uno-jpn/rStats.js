@@ -337,9 +337,16 @@
         {
           "index": 0,
           "when": "the parameter vector p is empty",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "nlm condition 0 (the parameter vector p is empty): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(p) == 0",
+            "requires": [
+              "p"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -404,9 +411,16 @@
         {
           "index": 0,
           "when": "start is empty",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "nlminb condition 0 (start is empty): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(start) == 0",
+            "requires": [
+              "start"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -496,9 +510,16 @@
         {
           "index": 2,
           "when": "times contains a non-finite value",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "ode condition 2 (times contains a non-finite value): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(times)",
+            "requires": [
+              "times"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -588,9 +609,17 @@
         {
           "index": 5,
           "when": "method Brent is used with more than one parameter",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "optim condition 5 (method Brent is used with more than one parameter): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.method == \"Brent\" and length(par) > 1",
+            "requires": [
+              "options.method",
+              "par"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -751,9 +780,16 @@
         {
           "index": 1,
           "when": "n is not finite (for example Infinity)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "spline condition 1 (n is not finite (for example Infinity)): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.n)",
+            "requires": [
+              "options.n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -767,9 +803,17 @@
         {
           "index": 3,
           "when": "ties is \"ordered\" and x contains a repeated value",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "spline condition 3 (ties is \"ordered\" and x contains a repeated value): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.ties == \"ordered\" and anyDuplicated(x)",
+            "requires": [
+              "options.ties",
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -828,9 +872,17 @@
         {
           "index": 1,
           "when": "ties is \"ordered\" and x contains a repeated value",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "splinefun condition 1 (ties is \"ordered\" and x contains a repeated value): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.ties == \"ordered\" and anyDuplicated(x)",
+            "requires": [
+              "options.ties",
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
