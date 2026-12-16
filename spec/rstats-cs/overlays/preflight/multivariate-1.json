@@ -259,9 +259,16 @@
         {
           "index": 5,
           "when": "n is not a whole number of at least 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "classIntervals condition 5 (n is not a whole number of at least 1): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isInteger(n) and n >= 1)",
+            "requires": [
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -289,9 +296,16 @@
         {
           "index": 1,
           "when": "k is a non-integer value",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "cmdscale condition 1 (k is a non-integer value): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isInteger(options.k)",
+            "requires": [
+              "options.k"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -440,9 +454,17 @@
         {
           "index": 0,
           "when": "method is minkowski and p is not finite or not positive",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "dist condition 0 (method is minkowski and p is not finite or not positive): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.method == \"minkowski\" and not (isFinite(options.p) and options.p > 0)",
+            "requires": [
+              "options.method",
+              "options.p"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1124,17 +1146,31 @@
         {
           "index": 0,
           "when": "the loadings matrix contains NaN or an infinite value",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "promax condition 0 (the loadings matrix contains NaN or an infinite value): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "options.m is not greater than 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "promax condition 1 (options.m is not greater than 1): the check requires enumerating or validating dynamic object keys."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.m <= 1",
+            "requires": [
+              "options.m"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]

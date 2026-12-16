@@ -504,9 +504,16 @@
         {
           "index": 0,
           "when": "options.deriv is not an integer or lies outside 0..3",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "predictSpline condition 0 (options.deriv is not an integer or lies outside 0..3): the check requires enumerating or validating dynamic object keys."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isInteger(options.deriv) and options.deriv >= 0 and options.deriv <= 3)",
+            "requires": [
+              "options.deriv"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -631,9 +638,17 @@
         {
           "index": 2,
           "when": "an x or y value is infinite or missing",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "smoothSpline condition 2 (an x or y value is infinite or missing): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x) or not allFinite(y)",
+            "requires": [
+              "x",
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -671,17 +686,31 @@
         {
           "index": 6,
           "when": "controlSpar.maxit is not positive",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "smoothSpline condition 6 (controlSpar.maxit is not positive): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.controlSpar.maxit <= 0",
+            "requires": [
+              "options.controlSpar.maxit"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 7,
           "when": "lambda is not below 1e10",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "smoothSpline condition 7 (lambda is not below 1e10): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.lambda >= 10000000000",
+            "requires": [
+              "options.lambda"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -693,9 +722,17 @@
         {
           "index": 0,
           "when": "a knot or an x value is missing (NaN)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "splineDesign condition 0 (a knot or an x value is missing (NaN)): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(knots) or anyMissing(x)",
+            "requires": [
+              "knots",
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -792,9 +829,16 @@
         {
           "index": 1,
           "when": "x contains a NaN value",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "tukeySmooth condition 1 (x contains a NaN value): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {

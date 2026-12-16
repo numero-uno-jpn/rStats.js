@@ -74,9 +74,16 @@
         {
           "index": 0,
           "when": "size is zero, negative, or not an integer",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "chol2inv condition 0 (size is zero, negative, or not an integer): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isInteger(options.size) and options.size > 0)",
+            "requires": [
+              "options.size"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -261,9 +268,16 @@
         {
           "index": 4,
           "when": "x contains a NaN or infinite element",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "expm condition 4 (x contains a NaN or infinite element): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -585,9 +599,16 @@
         {
           "index": 0,
           "when": "ncol is not an integer or is negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "qrX condition 0 (ncol is not an integer or is negative): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isInteger(options.ncol) and options.ncol >= 0)",
+            "requires": [
+              "options.ncol"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -750,17 +771,32 @@
         {
           "index": 3,
           "when": "from is infinite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "seq condition 3 (from is infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyInfinite(from)",
+            "requires": [
+              "from"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 4,
           "when": "to is infinite when by is given",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "seq condition 4 (to is infinite when by is given): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyInfinite(to) and options.by != null",
+            "requires": [
+              "to",
+              "options.by"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {

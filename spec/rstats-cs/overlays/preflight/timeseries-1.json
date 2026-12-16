@@ -481,9 +481,16 @@
         {
           "index": 2,
           "when": "nmodels is negative",
-          "preflightUnsupported": {
-            "code": "requires-fit",
-            "description": "autoArima condition 2 (nmodels is negative): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.nmodels < 0",
+            "requires": [
+              "options.nmodels"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {

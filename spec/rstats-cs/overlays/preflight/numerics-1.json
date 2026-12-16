@@ -24,25 +24,47 @@
         {
           "index": 2,
           "when": "method is constant and f lies outside [0, 1]",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "approx condition 2 (method is constant and f lies outside [0, 1]): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.method == \"constant\" and (options.f < 0 or options.f > 1)",
+            "requires": [
+              "options.method",
+              "options.f"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 3,
           "when": "n is infinite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "approx condition 3 (n is infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyInfinite(options.n)",
+            "requires": [
+              "options.n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 4,
           "when": "n is not greater than zero",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "approx condition 4 (n is not greater than zero): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.n <= 0",
+            "requires": [
+              "options.n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -197,17 +219,31 @@
         {
           "index": 0,
           "when": "lower is NaN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "integrate condition 0 (lower is NaN): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(lower)",
+            "requires": [
+              "lower"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "upper is NaN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "integrate condition 1 (upper is NaN): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(upper)",
+            "requires": [
+              "upper"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -309,9 +345,16 @@
         {
           "index": 1,
           "when": "a starting value in p is NaN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "nlm condition 1 (a starting value in p is NaN): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(p)",
+            "requires": [
+              "p"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -369,17 +412,31 @@
         {
           "index": 1,
           "when": "scale is zero, negative, or not finite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "nlminb condition 1 (scale is zero, negative, or not finite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "countNonZero(options.scale) < length(options.scale) or not allNonNegativeFinite(options.scale)",
+            "requires": [
+              "options.scale"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 2,
           "when": "a start value is NaN (missing)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "nlminb condition 2 (a start value is NaN (missing)): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(start)",
+            "requires": [
+              "start"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -469,9 +526,16 @@
         {
           "index": 1,
           "when": "maxit is infinite or beyond the integer range",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "optim condition 1 (maxit is infinite or beyond the integer range): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isInteger(options.control.maxit) or options.control.maxit > 2147483647",
+            "requires": [
+              "options.control.maxit"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -492,17 +556,33 @@
         {
           "index": 3,
           "when": "tmax is less than 1 for SANN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "optim condition 3 (tmax is less than 1 for SANN): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.method == \"SANN\" and options.control.tmax < 1",
+            "requires": [
+              "options.method",
+              "options.control.tmax"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 4,
           "when": "temp is not positive for SANN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "optim condition 4 (temp is not positive for SANN): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.method == \"SANN\" and not (isFinite(options.control.temp) and options.control.temp > 0)",
+            "requires": [
+              "options.method",
+              "options.control.temp"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -516,9 +596,16 @@
         {
           "index": 6,
           "when": "method Brent is used with an infinite lower or upper bound",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "optim condition 6 (method Brent is used with an infinite lower or upper bound): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.method == \"Brent\" and (anyInfinite(options.lower) or anyInfinite(options.upper))",
+            "requires": [
+              "options.method"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -538,33 +625,62 @@
         {
           "index": 0,
           "when": "lower is not finite (including NaN)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "optimize condition 0 (lower is not finite (including NaN)): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(lower)",
+            "requires": [
+              "lower"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "upper is not finite (including NaN)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "optimize condition 1 (upper is not finite (including NaN)): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(upper)",
+            "requires": [
+              "upper"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 2,
           "when": "lower is not less than upper",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "optimize condition 2 (lower is not less than upper): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "lower >= upper",
+            "requires": [
+              "lower",
+              "upper"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 3,
           "when": "options.tol is not a positive finite number",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "optimize condition 3 (options.tol is not a positive finite number): the check requires enumerating or validating dynamic object keys."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(options.tol) and options.tol > 0)",
+            "requires": [
+              "options.tol"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -584,17 +700,31 @@
         {
           "index": 0,
           "when": "a coefficient is missing (null)",
-          "preflightUnsupported": {
-            "code": "requires-fit",
-            "description": "polyroot condition 0 (a coefficient is missing (null)): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(z)",
+            "requires": [
+              "z"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "a coefficient is infinite",
-          "preflightUnsupported": {
-            "code": "requires-fit",
-            "description": "polyroot condition 1 (a coefficient is infinite): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyInfinite(z)",
+            "requires": [
+              "z"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -720,17 +850,32 @@
         {
           "index": 0,
           "when": "tol is zero, negative, NaN or infinite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "uniroot condition 0 (tol is zero, negative, NaN or infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(options.tol) and options.tol > 0)",
+            "requires": [
+              "options.tol"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "lower is not less than upper",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "uniroot condition 1 (lower is not less than upper): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "lower >= upper",
+            "requires": [
+              "lower",
+              "upper"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -767,9 +912,16 @@
         {
           "index": 5,
           "when": "lower is infinite",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "uniroot condition 5 (lower is infinite): the needed value is not available through a stable, named input path in this overload."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyInfinite(lower)",
+            "requires": [
+              "lower"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]

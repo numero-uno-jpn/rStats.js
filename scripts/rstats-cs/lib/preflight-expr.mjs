@@ -6,7 +6,7 @@ export const PREFLIGHT_UNKNOWN = Symbol("PREFLIGHT_UNKNOWN");
  * boolean operators, parentheses, and a fixed set of aggregate predicates.
  */
 const TOKEN = /\s*(?:(\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(<=|>=|==|!=|<|>|[+*/-])|([A-Za-z_$][A-Za-z0-9_$]*(?:\.[A-Za-z_$][A-Za-z0-9_$]*)*)|(\()|(\))|(,))/gy;
-const FUNCTIONS = new Set(["length","isFinite","allFinite","allNonNegativeFinite","isInteger","allInteger","sameLength","countDistinct","allMissing","anyMissing","anyDuplicated","countNonZero"]);
+const FUNCTIONS = new Set(["length","isFinite","allFinite","allNonNegativeFinite","isInteger","allInteger","sameLength","countDistinct","allMissing","anyMissing","anyInfinite","anyDuplicated","countNonZero"]);
 export function parsePreflightExpression(source) {
   if (typeof source !== "string" || !source.trim()) throw new SyntaxError("Expression must be a non-empty string");
   const sourceText = source.trim();
@@ -136,14 +136,15 @@ function evaluateNode(node, context) {
       case "length": return value === null ? undefined : typeof value === "string" || list ? value.length : (typeof value === "number" || typeof value === "boolean" ? 1 : undefined);
       case "isFinite": return Number.isFinite(value);
       case "allFinite": return list ? list.every((item) => Array.isArray(item) || ArrayBuffer.isView(item) ? evaluateNode({ kind: "call", name: "allFinite", arguments: [{ kind: "literal", value: item }] }, context) === true : typeof item === "number" && Number.isFinite(item)) : undefined;
-      case "allNonNegativeFinite": return list ? list.every((item) => typeof item === "number" && Number.isFinite(item) && item >= 0) : undefined;
+      case "allNonNegativeFinite": return typeof value === "number" ? Number.isFinite(value) && value >= 0 : list ? list.every((item) => typeof item === "number" && Number.isFinite(item) && item >= 0) : undefined;
       case "isInteger": return typeof value === "number" ? Number.isInteger(value) : undefined;
       case "allInteger": return list ? list.every((item) => typeof item === "number" && Number.isInteger(item)) : undefined;
       case "sameLength": return list && secondList ? list.length === secondList.length : undefined;
       case "countDistinct": return list ? new Set(list).size : undefined;
-      case "countNonZero": return list && list.every((item) => item === null || item === undefined || (typeof item === "number")) ? list.filter((item) => typeof item === "number" && !Number.isNaN(item) && item !== 0).length : undefined;
+      case "countNonZero": return typeof value === "number" ? (!Number.isNaN(value) && value !== 0 ? 1 : 0) : list && list.every((item) => item === null || item === undefined || (typeof item === "number")) ? list.filter((item) => typeof item === "number" && !Number.isNaN(item) && item !== 0).length : undefined;
       case "allMissing": return list ? list.every((item) => item === null || item === undefined || (typeof item === "number" && Number.isNaN(item))) : undefined;
-      case "anyMissing": return list ? list.some((item) => item === null || item === undefined || (typeof item === "number" && Number.isNaN(item))) : undefined;
+      case "anyMissing": return list ? list.some((item) => item === null || item === undefined || (typeof item === "number" && Number.isNaN(item))) : value === null || (typeof value === "number" && Number.isNaN(value)) ? true : typeof value === "number" ? false : undefined;
+      case "anyInfinite": return typeof value === "number" ? value === Infinity || value === -Infinity : list ? list.some((item) => typeof item === "number" && (item === Infinity || item === -Infinity)) ? true : list.every((item) => typeof item === "number") ? false : undefined : undefined;
       case "anyDuplicated": {
         if (!list) return undefined;
         const seen = new Set();
