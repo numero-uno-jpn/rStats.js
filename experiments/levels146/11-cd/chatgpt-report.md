@@ -209,3 +209,13 @@
 - 検証: trigger は実行せず、式はすべて pending。実際の trigger / baseline 対照を行う verifier、schema、apply は未実行。
 - 区切り C 累計: **525 / 2597 条件**を処理 (式 181、未対応 344)。未対応理由の累計は choice-validation 75、requires-fit 29、requires-computation 57、unsupported-structure 177、data-unavailable 6。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、条件・入力 JSON、設計書、既存 DSL 実装と公開契約の記述のみを根拠にした。trigger は実行せず、関数本体・ソース抜粋も参照していない。
+
+## 区切り C — hypothesis-tests-2 (2026-12-16)
+
+- 対象: `conditions/hypothesis-tests-2.json` の 73 関数・**284 条件**。全条件に式または未対応理由を割り当てた。
+- 式: **29 件**を `status: "pending"` として記録。有限性、数値範囲、整数性、長さの比較など、契約入力と固定パスで確かめられる条件に限定。
+- 未対応: **255 件**。内訳は choice-validation 55、requires-fit 10、requires-computation 42、unsupported-structure 146、data-unavailable 2。
+- 参照監査: 全 284 件の `index` / `when` を条件入力に照合。29 expression の overload ID と requires path の欠落なし。trigger は実行していない。
+- 検証: 式は pending のまま。実際の trigger / baseline 対照を行う verifier、schema、apply は未実行。
+- 区切り C 累計: **809 / 2597 条件**を処理 (式 210、未対応 599)。未対応理由の累計は choice-validation 130、requires-fit 39、requires-computation 99、unsupported-structure 323、data-unavailable 8。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、条件・入力 JSON、設計書、既存 DSL 実装と公開契約の記述のみを根拠にした。trigger は実行せず、関数本体・ソース抜粋も参照していない。
