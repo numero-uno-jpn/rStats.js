@@ -2485,17 +2485,9 @@
         {
           "index": 3,
           "when": "nscor lies below 1/(nm − 1)",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "nscor < 1 / (nm - 1)",
-            "requires": [
-              "nscor",
-              "nm"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The nscor lower bound depends on nm through the reciprocal expression 1/(nm - 1), which the current expression language cannot calculate."
           }
         },
         {
