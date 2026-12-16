@@ -10,7 +10,7 @@
           "when": "The binormal method is used and fewer than two curve points lie strictly inside the unit square",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "smoothRoc condition 0 (The binormal method is used and fewer than two curve points lie strictly inside the unit square): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The binormal method needs at least two curve points whose paired coordinates are both strictly between 0 and 1. This requires scanning the curve and counting qualifying rows; the DSL has no row-wise paired-range/count predicate."
           }
         },
         {
@@ -434,7 +434,7 @@
           "when": "the target power is not reached with at most nmax pairs",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "ssizePaired2x2 condition 2 (the target power is not reached with at most nmax pairs): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The check evaluates achieved power over candidate pair counts up to `nmax`; it requires repeated power calculations rather than a fixed input comparison."
           }
         },
         {
@@ -521,7 +521,7 @@
           "when": "fewer than 2 categories remain after the categories with no off-diagonal counts are removed",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "stuartMaxwellTest condition 0 (fewer than 2 categories remain after the categories with no off-diagonal counts are removed): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The implementation first removes categories with no off-diagonal counts, then counts the remaining categories. That requires inspecting and reducing the contingency-table cells."
           }
         },
         {
@@ -582,7 +582,7 @@
           "when": "the Surv call has one argument instead of two or three",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "survSplit condition 4 (the Surv call has one argument instead of two or three): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The check parses the response formula and counts the arguments inside `Surv(...)`; the restricted DSL does not parse formula calls."
           }
         },
         {
@@ -590,7 +590,7 @@
           "when": "for Surv(time, status) data, an observed time is not greater than zero",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "survSplit condition 5 (for Surv(time, status) data, an observed time is not greater than zero): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The relevant time column is selected from the `Surv(time, status)` formula and must be scanned for non-positive observations; the column is not a fixed named scalar path."
           }
         }
       ]
@@ -765,9 +765,16 @@
         {
           "index": 5,
           "when": "id is given without start",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "survfit condition 5 (id is given without start): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.id != null and options.start == null",
+            "requires": [
+              "options"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -858,7 +865,7 @@
           "when": "a value fits none of Surv()'s codings: 0/1, 1/2 (2 the event, the coding when the largest value is 2) or true/false",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "survivalROC condition 5 (a value fits none of Surv()'s codings: 0/1, 1/2 (2 the event, the coding when the largest value is 2) or true/false): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The `status` vector must be checked element by element against the accepted codings 0/1, 1/2, or true/false. The DSL has no array-membership predicate for a finite set of allowed values."
           }
         },
         {
@@ -874,7 +881,7 @@
           "when": "no subjects remain after removing NA",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "survivalROC condition 7 (no subjects remain after removing NA): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The check counts complete cases jointly across time, status, and marker after missing-value removal; separate per-vector missingness predicates cannot establish that no aligned subject remains."
           }
         }
       ]
@@ -1048,7 +1055,7 @@
           "when": "the family is negative.binomial",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "svyglm condition 0 (the family is negative.binomial): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The `family` value is a family object whose family/link metadata must be inspected; the fixed-path DSL cannot identify its class or family name safely."
           }
         },
         {
@@ -1056,7 +1063,7 @@
           "when": "the family is quasi",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "svyglm condition 1 (the family is quasi): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The `family` value is a family object whose family/link metadata must be inspected; the fixed-path DSL cannot identify its class or family name safely."
           }
         },
         {
@@ -1226,7 +1233,7 @@
           "when": "a sample contains a string instead of a number",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "tTOST condition 2 (a sample contains a string instead of a number): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The check requires examining every sample element's primitive type; the DSL has no element-type predicate for mixed numeric/string arrays."
           }
         },
         {
@@ -1280,9 +1287,16 @@
         {
           "index": 6,
           "when": "no bounds are given",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "tTOST condition 6 (no bounds are given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.eqb == null and options.lowEqbound == null and options.highEqbound == null",
+            "requires": [
+              "options"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1573,8 +1587,8 @@
           "index": 1,
           "when": "ops is not an object",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "tmerge condition 1 (ops is not an object): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "The `ops` argument must be a record mapping names to operation definitions; reject arrays, scalars, and null in the ordinary object/type validator."
           }
         },
         {
@@ -1603,9 +1617,16 @@
         {
           "index": 4,
           "when": "tstart is given without tstop on the first call",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "tmerge condition 4 (tstart is given without tstop on the first call): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.tstart != null and options.tstop == null",
+            "requires": [
+              "options"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1621,7 +1642,7 @@
           "when": "a subject's start is not before its stop on the first call",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "tmerge condition 6 (a subject's start is not before its stop on the first call): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The check compares start and stop values within each subject group; that requires grouping and row-wise paired comparisons, not independent scalar or vector-length predicates."
           }
         },
         {
@@ -1702,8 +1723,8 @@
           "index": 4,
           "when": "y is not supplied",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "tost condition 4 (y is not supplied): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "The two-sample TOST requires a second sample `y`; enforce this conditional required-argument rule in form validation."
           }
         }
       ]
@@ -1717,7 +1738,7 @@
           "when": "fewer than three studies with weight are in the meta-analysis",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "trimfill condition 0 (fewer than three studies with weight are in the meta-analysis): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The study count is derived from a fitted meta-analysis object and its effective weights; the fit's retained-study state is not available as a fixed input field."
           }
         },
         {
@@ -2704,7 +2725,7 @@
           "when": "the curve has fewer than 2 controls or fewer than 2 cases",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "varRoc condition 0 (the curve has fewer than 2 controls or fewer than 2 cases): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The check counts control and case observations from the curve's class labels; the DSL has no grouped value-count predicate for this curve object."
           }
         },
         {
@@ -2820,7 +2841,7 @@
           "when": "a correlation rho is outside [-1, 1]",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "vcalc condition 2 (a correlation rho is outside [-1, 1]): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "`rho` may be either a scalar or a vector. A scalar range check is expressible, but the required vector-wide bound check is not; using a scalar comparison would be unsafe for the vector overload."
           }
         },
         {
@@ -2918,7 +2939,7 @@
           "when": "cluster has a different number of labels than the observations used by the fit",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "vcovCL condition 1 (cluster has a different number of labels than the observations used by the fit): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The cluster vector length must be compared with the number of observations retained by the fitted model; that fitted row count is not exposed as a fixed scalar input."
           }
         },
         {
@@ -3241,7 +3262,7 @@
           "when": "a response value is positive or negative infinity",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "williamsTest condition 0 (a response value is positive or negative infinity): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The condition concerns any infinite response element. The available aggregate finite check also rejects NaN, and the missing-value check cannot isolate Infinity when both occur, so a safe exact guard is unavailable."
           }
         },
         {
@@ -3277,9 +3298,16 @@
         {
           "index": 0,
           "when": "not exactly one of n, r, power and alpha is left out or null",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "wpCorrelation condition 0 (not exactly one of n, r, power and alpha is left out or null): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "(options.n == null and options.r != null and options.power != null and options.alpha != null) or (options.r == null and options.n != null and options.power != null and options.alpha != null) or (options.power == null and options.n != null and options.r != null and options.alpha != null) or (options.alpha == null and options.n != null and options.r != null and options.power != null)",
+            "requires": [
+              "options"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -3513,16 +3541,16 @@
           "index": 0,
           "when": "sigmaX is not given for a one-sample test",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "zTest condition 0 (sigmaX is not given for a one-sample test): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "For a one-sample z-test, `sigmaX` is required; validate the required standard-deviation option after resolving whether the second positional argument is a sample or an options object."
           }
         },
         {
           "index": 1,
           "when": "a second sample is given without sigmaY",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "zTest condition 1 (a second sample is given without sigmaY): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "For a two-sample z-test, `sigmaY` is required when a second sample is supplied; validate this conditional option requirement after resolving the overloaded second argument."
           }
         },
         {
