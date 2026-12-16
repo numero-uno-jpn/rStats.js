@@ -69,10 +69,14 @@ describe("format 1.46.0 b2, stage 1", () => {
     const cmd=cmdscale(dmat,{k:2});
     const iso=isoMDS(dmat);
     const sam=sammon(dmat);
-    for(const result of [mvSummary,caResult,caS,km,cmd,iso,sam]){
-      expect(toBlocks(result).some(b=>b.type==="table")).toBe(true);
-      expect(format(result).length).toBeGreaterThan(0);
-      expect(format(result,{locale:localeJa()}).length).toBeGreaterThan(0);
+    const namedResults: [string, unknown][] = [
+      ["manovaSummary", mvSummary], ["ca", caResult], ["caSummary", caS],
+      ["kmeans", km], ["cmdscale", cmd], ["isoMDS", iso], ["sammon", sam],
+    ];
+    for (const [name, result] of namedResults) {
+      expect(toBlocks(result).some(b => b.type === "table"), name).toBe(true);
+      expect(format(result).length, name + " English").toBeGreaterThan(0);
+      expect(format(result, { locale: localeJa() }).length, name + " Japanese").toBeGreaterThan(0);
     }
     expect(format(mvSummary)).toContain("Pillai");
     expect(toBlocks(caS).some(b=>b.type==="table" && b.rowNames?.includes("r1"))).toBe(true);
