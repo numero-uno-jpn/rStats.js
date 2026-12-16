@@ -18,9 +18,9 @@ const filledLabels=["S1","S2","S3","S4","S5","S6","S7"];
 
 describe("format 1.46.0 b2, stage 4", () => {
   it("translates meta, subgroup, influence, and trim-fill output in every non-English locale", () => {
-    const m=metagen(TE,seTE,{sm:"OR",studlab});
+    const m={...metagen(TE,seTE,{studlab}),sm:"OR"};
     const sg=metaSubgroup(m,["x","x","y","y","y"],rows=>metagen(rows.map(i=>TE[i]!),rows.map(i=>seTE[i]!)));
-    const tf=trimfill(metagen(TE2,seTE2,{sm:"OR",studlab:filledLabels}));
+    const tf=trimfill({...metagen(TE2,seTE2,{studlab:filledLabels}),sm:"OR"});
     expect(tf.k0).toBe(2);
     const cases:Array<[FormatLocale,string,string,string,string,string,string,string,string,string]> = [
       [localeJa(),"研究ごとの推定値:","統合推定値:","異質性","群間 (共通効果)","共通効果モデル","変量効果モデル","除外: Smith 2001","追加: Smith 2001 (k=1)","左"],
@@ -51,7 +51,7 @@ describe("format 1.46.0 b2, stage 4", () => {
   });
 
   it("keeps the original trim-fill study labels and appends two filled labels", () => {
-    const m=metagen(TE2,seTE2,{sm:"OR",studlab:filledLabels});
+    const m={...metagen(TE2,seTE2,{studlab:filledLabels}),sm:"OR"};
     const tf=trimfill(m);
     expect(tf.k0).toBe(2);
     expect(tf.studlab.slice(0,7)).toEqual(filledLabels);
