@@ -88,8 +88,6 @@ const labels: Record<string, string> = {
   response: "Antwortvariable",
   intercept: "Achsenabschnitt",
   weights: "Gewichte",
-  "w.common": "Gewichte (Common-Effect)",
-  "w.random": "Gewichte (Random-Effects)",
   power: "Teststärke",
   sigLevel: "Signifikanzniveau",
   level: "Niveau",
