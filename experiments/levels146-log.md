@@ -999,3 +999,4 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   scaffold --check・spec:ui-metadata (schema) 通過。
 - Choices Q1〜Q4 (Q1 selector の範囲、Q2 与えていない入力、Q3 述語、Q4 四則演算) はユーザーの確認待ち (ChatGPT の報告
   experiments/levels146/11-cd/chatgpt-report.md)。
+- Choices Q1〜Q4 はユーザーがすべて確定 (2026-12-17)。
