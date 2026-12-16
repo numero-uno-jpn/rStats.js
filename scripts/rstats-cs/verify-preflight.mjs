@@ -11,6 +11,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const readJson = async (path) => JSON.parse(await readFile(path, "utf8"));
 const catalog = await readJson(resolve(root, "spec/rstats-cs/catalog.json"));
 const base = await readJson(resolve(root, "experiments/levels146/11-cd/base-calls.json"));
+const commonTypes = await readJson(resolve(root, "spec/rstats-cs/common-types.json"));
+const typeDefinitions = new Map(commonTypes.types.map((type) => [type.id, type]));
 const inputDir = resolve(root, "experiments/levels146/11-cd/conditions");
 const overlayDir = resolve(root, "spec/rstats-cs/overlays/preflight");
 let files = [];
@@ -44,6 +46,54 @@ function namedValues(overload, args) {
   }
   return values;
 }
+function isRecord(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value) && !ArrayBuffer.isView(value);
+}
+function matchesType(typeId, value, seen = new Set()) {
+  if (value === undefined) return true;
+  if (value === null) return false;
+  const definition = typeDefinitions.get(typeId);
+  if (!definition || seen.has(typeId)) return true;
+  seen.add(typeId);
+  switch (definition.kind) {
+    case "scalar":
+      if (typeId === "number") return typeof value === "number";
+      if (typeId === "string") return typeof value === "string";
+      if (typeId === "boolean" || typeId === "logical-scalar") return typeof value === "boolean";
+      return true;
+    case "formula":
+      return typeof value === "string";
+    case "vector":
+      return Array.isArray(value) || ArrayBuffer.isView(value);
+    case "matrix":
+      return Array.isArray(value) || ArrayBuffer.isView(value) || isRecord(value);
+    case "table":
+    case "record":
+    case "map":
+      return isRecord(value);
+    case "semantic":
+      if (Array.isArray(definition.variants) && definition.variants.length) {
+        return definition.variants.some((variant) => matchesType(variant, value, new Set(seen)));
+      }
+      if (Array.isArray(definition.acceptedValues)) return definition.acceptedValues.includes(value);
+      return true;
+    case "opaque":
+    default:
+      return true;
+  }
+}
+function matchesOverload(overload, args) {
+  const parameters = overload.arguments ?? [];
+  const required = parameters.filter((argument) => argument.required).length;
+  const hasRest = parameters.some((argument) => argument.rest);
+  if (args.length < required || (!hasRest && args.length > parameters.length)) return false;
+  for (let index = 0; index < args.length; index++) {
+    const parameter = parameters[index] ?? (hasRest ? parameters.at(-1) : undefined);
+    if (!parameter) return false;
+    if (args[index] !== undefined && !matchesType(parameter.type, decode(args[index]))) return false;
+  }
+  return true;
+}
 for (const name of files) {
   const overlay = await readJson(resolve(overlayDir, name));
   const conditionInput = await readJson(resolve(inputDir, name));
@@ -68,7 +118,7 @@ for (const name of files) {
       for (const overloadId of item.preflight.overloads) {
         const overload = contract.contract.overloads.find((candidate) => candidate.id === overloadId);
         if (!overload) continue;
-        const candidates = sourceEntry.overloads.includes(overloadId) && Array.isArray(triggerArgs)
+        const candidates = sourceEntry.overloads.includes(overloadId) && Array.isArray(triggerArgs) && matchesOverload(overload, triggerArgs)
           ? [triggerArgs] : [];
         for (const args of candidates) {
           const value = evaluatePreflightExpression(item.preflight.expression, namedValues(overload, args), { requires: item.preflight.requires });
@@ -76,9 +126,9 @@ for (const name of files) {
         }
         for (const call of baseEntry?.calls ?? []) {
           const args = call.args ?? [];
-          const required = overload.arguments.filter((arg) => arg.required).length;
-          const maximum = overload.arguments.some((arg) => arg.rest) ? Infinity : overload.arguments.length;
-          if (args.length < required || args.length > maximum) continue;
+          const matchingOverloads = contract.contract.overloads.filter((candidate) => matchesOverload(candidate, args));
+          // Ambiguous calls are not assigned to an overload; verification must be conservative.
+          if (matchingOverloads.length !== 1 || matchingOverloads[0].id !== overloadId) continue;
           testedBaseline.push(evaluatePreflightExpression(item.preflight.expression, namedValues(overload, args), { requires: item.preflight.requires }));
         }
       }
