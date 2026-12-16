@@ -1796,16 +1796,9 @@
         {
           "index": 2,
           "when": "m is not an integer",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "not isInteger(options.m)",
-            "requires": [
-              "options.m"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For kernel, the verifier could not establish that this guard stays false on valid input: the trigger-side result was true, but at least one baseline result was unknown. The expression `not isInteger(options.m)` has no demonstrated safe separation for \"m is not an integer\", so it is withdrawn to avoid an uncertain preflight warning."
           }
         },
         {
@@ -1819,16 +1812,9 @@
         {
           "index": 4,
           "when": "r is omitted for the Dirichlet kernel",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "options.name == \"Dirichlet\" and options.r == null",
-            "requires": [
-              "options.name"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for kernel#4 evaluates false under `options.name == \"Dirichlet\" and options.r == null`, so the expression misses the observed condition \"r is omitted for the Dirichlet kernel\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         },
         {
@@ -2330,16 +2316,9 @@
         {
           "index": 1,
           "when": "nAhead is null (NA), which is not documented as nullable",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "nAhead == null",
-            "requires": [
-              "nAhead"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for predictAr#1 evaluates false under `nAhead == null`, so the expression misses the observed condition \"nAhead is null (NA), which is not documented as nullable\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         }
       ]
@@ -2424,31 +2403,17 @@
         {
           "index": 0,
           "when": "x contains a missing value (null, undefined or NaN)",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "anyMissing(x)",
-            "requires": [
-              "x"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For runsTest, the verifier could not establish that this guard stays false on valid input: the trigger-side result was true, but at least one baseline result was unknown. The expression `anyMissing(x)` has no demonstrated safe separation for \"x contains a missing value (null, undefined or NaN)\", so it is withdrawn to avoid an uncertain preflight warning."
           }
         },
         {
           "index": 1,
           "when": "x contains a NaN number",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "anyMissing(x)",
-            "requires": [
-              "x"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For runsTest, the verifier could not establish that this guard stays false on valid input: the trigger-side result was true, but at least one baseline result was unknown. The expression `anyMissing(x)` has no demonstrated safe separation for \"x contains a NaN number\", so it is withdrawn to avoid an uncertain preflight warning."
           }
         },
         {
