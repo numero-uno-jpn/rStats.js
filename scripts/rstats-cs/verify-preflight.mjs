@@ -6,7 +6,7 @@
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { evaluatePreflightExpression } from "./lib/preflight-expr.mjs";
+import { evaluatePreflightExpression, parsePreflightExpression } from "./lib/preflight-expr.mjs";
 import { matchesOverload } from "./lib/preflight-overload.mjs";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const readJson = async (path) => JSON.parse(await readFile(path, "utf8"));
@@ -20,7 +20,7 @@ let files = [];
 try { files = (await readdir(overlayDir)).filter((name) => name.endsWith(".json")).sort(); }
 catch (error) { if (error.code !== "ENOENT") throw error; }
 const failures = [];
-const summary = { conditions: 0, expressions: 0, unsupported: 0, triggerTrue: 0, baselineFalse: 0, noBaselineCalls: 0, baselineUnknown: 0, verified: 0 };
+const summary = { conditions: 0, expressions: 0, unsupported: 0, parseErrors: 0, triggerTrue: 0, baselineFalse: 0, noBaselineCalls: 0, baselineUnknown: 0, verified: 0 };
 function decode(value) {
   if (Array.isArray(value)) return value.map(decode);
   if (!value || typeof value !== "object") return value;
@@ -63,6 +63,14 @@ for (const name of files) {
       summary.conditions++;
       if (!item.preflight) { if (item.preflightUnsupported) summary.unsupported++; continue; }
       summary.expressions++;
+      let parsedExpression;
+      try {
+        parsedExpression = parsePreflightExpression(item.preflight.expression);
+      } catch (error) {
+        summary.parseErrors++;
+        failures.push({ file: name, function: entry.function, index: item.index, reason: "parse-error", message: error.message });
+        continue;
+      }
       const source = sourceEntry.conditions.find((condition) => condition.index === item.index && condition.when === item.when);
       const trigger = source?.trigger ? decode(JSON.parse(source.trigger)) : null;
       const triggerArgs = trigger?.arguments;
@@ -74,7 +82,7 @@ for (const name of files) {
         const candidates = sourceEntry.overloads.includes(overloadId) && Array.isArray(triggerArgs) && matchesOverload(overload, triggerArgs, typeDefinitions, decode)
           ? [triggerArgs] : [];
         for (const args of candidates) {
-          const value = evaluatePreflightExpression(item.preflight.expression, namedValues(overload, args), { requires: item.preflight.requires });
+          const value = evaluatePreflightExpression(parsedExpression, namedValues(overload, args), { requires: item.preflight.requires });
           if (value === true) triggerPass = true;
         }
         for (const call of baseEntry?.calls ?? []) {
@@ -82,7 +90,7 @@ for (const name of files) {
           const matchingOverloads = contract.contract.overloads.filter((candidate) => matchesOverload(candidate, args, typeDefinitions, decode));
           // Ambiguous calls are not assigned to an overload; verification must be conservative.
           if (matchingOverloads.length !== 1 || matchingOverloads[0].id !== overloadId) continue;
-          testedBaseline.push(evaluatePreflightExpression(item.preflight.expression, namedValues(overload, args), { requires: item.preflight.requires }));
+          testedBaseline.push(evaluatePreflightExpression(parsedExpression, namedValues(overload, args), { requires: item.preflight.requires }));
         }
       }
       if (triggerPass) summary.triggerTrue++;
