@@ -938,3 +938,19 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
 - 全体の試験 (Node 24): **1135 ファイル・13298 成功・34 skip・失敗 0** (642 秒)。Node 22・Linux は流していない (公開の前に)。
 - この段の Choices (推奨で実装、ユーザーの確認待ち): U28 式の dataUsage の subject は start があるときだけ、U29 id と
   frailty()・tt() はエラー、U30 id で robust の fit への survfitCoxph はエラー、U31 台帳の接頭辞 DU。
+
+## 2026-12-16 (セッション 86、メイン) — (c)・(d) の設計書 (ChatGPT) の決定と、ChatGPT への分担
+
+- token の節約のため、ユーザーの決定で「読んで書くだけ」の作業を ChatGPT に任せる。ChatGPT は一時ブランチ (chatgpt/**、
+  Actions は動かない) で作業し、報告もブランチのファイルに書く (チャットに貼らせない)。依頼文と答えはクリーンルームの証拠として
+  experiments/ と briefs/levels/ に残す。
+- (c)・(d) の設計書の下書きは ChatGPT (chatgpt/levels-146-design、febeeddc、依頼文 experiments/levels146-chatgpt-request-design-cd.ja.md、
+  指示書と報告 briefs/levels/chatgpt-design-cd*.ja.md) → briefs/levels/design-c-roles.ja.md・design-d-preflight.ja.md として取り込み。
+  変更は指定の 3 ファイルだけ、クリーンルームの確認あり。
+- 私の点検で足した Choice 2 つ: R9 (列の尺度の決め方がない) と P10 (エラーの条件の式を 1.46.0 でどこまで)。
+- **ユーザーの決定**: R1〜R8・P1〜P9 は推奨どおり。R9 は推奨 (rstats-ui に列の尺度の推定の補助、アプリが上書き、推定できない
+  列は未確認)。**P10 は推奨と違い「1.46.0 で全件」**: すべてのエラーの条件 (2597 件) に判定式を書くか、判定できない理由を書く。
+- ユーザー「もっと重い作業を ChatGPT に」→ 分担 (ユーザーの了承): (1) 段階 (b) の独立レビュー、(2) (c)・(d) の仕様の側
+  (schema・写すスクリプト・判定式の評価器と確かめ・全欄の役割と尺度・全条件の判定式)、(3) (b2) format の改善 (R の print の手本は
+  私が用意)、(4) rstats-ui の側。私は R・試験・検査の実行と点検・取り込み。
+- 3 体目のエージェントの Choices U28〜U31 はユーザーの確認待ち。
