@@ -1009,3 +1009,4 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   書き方に合わせて直した)。test/ui146.browser.mjs は 1.46.0 のメタデータとパッケージが要るので公開の後に流す。
 - 公開の手順 (私): rStats.js 1.46.0 の公開 → rstats-ui の metadata/・locales/ の作り直し (build-metadata.mjs、公開済みのタグ) →
   依存の版 → ui146.browser → chatgpt/ui-146 を main に → 0.2.0。
+- rstats-ui 0.2.0 の独立レビューを手の空いた ChatGPT に (ユーザーの決定 2026-12-17): rstats-ui の chatgpt/ui-146-review (c414c2839377484c4cde97f989dfa290b4a319e3)、指示書 experiments/ui-146/review-brief.ja.md、依頼文 experiments/levels146-chatgpt-request-ui-review.ja.md。
