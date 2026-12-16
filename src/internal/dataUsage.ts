@@ -297,6 +297,21 @@ export function countEntries(x: unknown): number {
   return 1;
 }
 
+/**
+ * The counts of variables observed together (one value per unit in each; a unit given as an array of values is
+ * missing when one of them is): a unit is left out when a value is missing (NaN), for each variable that has one
+ */
+export function columnsUsage(n: number, columns: Readonly<Record<string, ArrayLike<number | readonly number[]> | undefined>>, unit: DataUsageUnit = "row"): Usage {
+  const u = new Usage(unit, n);
+  const missing = (v: unknown): boolean =>
+    v === null || v === undefined || (typeof v === "number" && Number.isNaN(v)) || (Array.isArray(v) && v.some((t) => Number.isNaN(t)));
+  for (const [name, col] of Object.entries(columns)) {
+    if (col === undefined) continue;
+    for (let i = 0; i < n; i++) if (missing(col[i])) u.drop(i, "missing", name);
+  }
+  return u;
+}
+
 /** The counts of an input of `n` units of which none was left out */
 export function fullUsage(n: number, unit: DataUsageUnit = "row"): DataUsage {
   return { unit, nInput: n, nUsed: n, dropped: [] };
