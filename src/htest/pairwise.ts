@@ -291,7 +291,7 @@ export function pairwisePropTest(
   const xs: number[] = [];
   const ns: number[] = [];
   // (dataUsage, 1.46.0: the units are the groups, the counts given)
-  const usage = pairUsage(x, n, "row", ["x", "n"]);
+  const usage = pairUsage(x, n, "group", ["x", "n"]);
   x.forEach((v, i) => {
     if (Number.isNaN(v) || Number.isNaN(n[i]!)) return;
     xs.push(v);

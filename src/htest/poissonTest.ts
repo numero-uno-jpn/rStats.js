@@ -160,6 +160,7 @@ export function poissonTest(x: number | readonly number[], options: PoissonTestO
   if (!xs.every(isCount)) throw new RangeError("'x' must be finite, nonnegative, and integer");
   const counts = xs.map(Math.round);
   const k = counts.length;
+  // (dataUsage, 1.46.0: the units are the groups of events given, one or two; nothing is left out)
   // 1.44.3 (U2): null is R's NA (NaN, rejected below), not the default; undefined is the default
   const Traw = naNumber(options.T) ?? 1;
   const T = typeof Traw === "number" ? new Array<number>(k).fill(Traw) : Array.from(Traw);
@@ -219,7 +220,7 @@ export function poissonTest(x: number | readonly number[], options: PoissonTestO
       nullValue: r,
       nullValueName: "rate ratio",
       warnings: [],
-    }, k);
+    }, k, "group");
   }
 
   const xv = counts[0]!;
@@ -257,5 +258,5 @@ export function poissonTest(x: number | readonly number[], options: PoissonTestO
     nullValue: r,
     nullValueName: "event rate",
     warnings: [],
-  }, k);
+  }, k, "group");
 }

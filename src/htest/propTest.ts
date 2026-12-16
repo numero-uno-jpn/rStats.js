@@ -110,6 +110,9 @@ export function propTest(
   }
   if (xs.length !== ns.length) throw new RangeError("'x' and 'n' must have the same length");
   const L = xs.length;
+  // (dataUsage, 1.46.0: the units are the groups given, a group with a missing count left out; counted before the
+  // groups are dropped below)
+  const usage = pairUsage(xs, ns, "group", ["x", "n"]);
   const kept: number[] = []; // 0-based positions of the groups without missing values
   for (let i = 0; i < L; i++) if (!Number.isNaN(xs[i]) && !Number.isNaN(ns[i])) kept.push(i);
   const k = kept.length;
@@ -231,8 +234,7 @@ export function propTest(
     result.confInt = confInt;
     result.confLevel = confLevel;
   }
-  // (dataUsage, 1.46.0: the units are the groups given, a group with a missing count left out)
-  return reported("propTest", attachUsage(result, pairUsage(xs, ns, "row", ["x", "n"])));
+  return reported("propTest", attachUsage(result, usage));
 }
 
 /**

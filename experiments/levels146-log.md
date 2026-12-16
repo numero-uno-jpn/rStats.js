@@ -600,3 +600,24 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   成功数と試行数の群 (propTest など)・混合モデルの群の因子の parts は `group`。数え方は変えない。まだ公開前なので型の和に
   足すだけで済み、表示が「n = 4 行」と紛らわしくならず、学校などの群を「対象者」と呼ぶ誤りもなくせる。段階 (b) の 2 体目が直す。
 - 範囲外の所見 3 件 (metagen だけ NaN をエラー、pageTest の式に naAction なし、coxph の式に id なし) は記録のまま (未決)。
+
+## 2026-12-16 (セッション 86、2 体目のエージェント) — 段階 (b) の後半: 単位・表示・仕様・文書・契約の監査
+
+開始時の HEAD 8c96c7696 を確認。
+
+### 区切り 1: 単位 cell・group (U3・U12 の決定)
+- `DataUsageUnit` に `"cell"`・`"group"` を足した (TSDoc も)。数え方は変えていない。
+- cell: 表を受ける所の `countEntries(x)` (単位 row の数) を新しい補助 `cellUsage(x)` (unit cell、除外なし) に機械で置き換え
+  (chisqTest・fisherTest・gTest・mantelhaenTest・mcnemarTest・boschlooTest・goodmanKruskalGamma・lblTest・
+  stuartMaxwellTest・diagnosticTests・oddsRatio・polychor の表の形)、loglm の表の形も cell。
+- group: binomTest・binomCI (1 群)、binomDiffCI・binomRatioCI・binomDiffEquivalenceTest (2 群)、propTest・
+  pairwisePropTest・propTrendTest、混合モデルの群の因子の parts (`withGroups` → `subjectUsage(…, "group")`;
+  lmer・glmer・clmm・coxme)。生存の対象者と aovEz の対象者は subject のまま。
+- **数え違いを 1 つ直した (前の段の配線の漏れ)**: propTest は欠測の群を除いた後の xs・ns から数えていて、
+  propTest([15, NaN, 20, 12], …) が nInput 3・除外なしだった → 除く前に数える (nInput 4、x の missing 1 群)。新しい試験で
+  見つかった。
+- **Choice U20 (poissonTest・qccOverdispersionTest の単位)**: 推奨 = group (poissonTest は 1〜2 群の事象数と時間、
+  qccOverdispersionTest は管理図の群 (サンプル) ごとの数)。他の案 = row のまま。理由: binomTest・propTest と同じく
+  「与えた数の個数」で、行と呼ぶと表示が紛らわしい。
+- 試験: test/dataUsage146.test.ts に単位の試験 1 件 (cell 4 関数・row の対照・group 7 関数)、lmer の parts は group に。
+  関係する 25 ファイル (200 件) と typecheck が通る。

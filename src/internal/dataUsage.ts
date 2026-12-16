@@ -17,11 +17,14 @@
 /**
  * What a result's {@link DataUsage} counts: input rows (`"row"`), pairs of a paired test (`"pair"`), blocks of a
  * blocked design (`"block"`), studies of a meta-analysis (`"study"`), subjects (`"subject"`: those of a survival fit
- * in the counting process form, the groups of a mixed model's grouping factor), or series (`"series"`).
+ * in the counting process form, or of a repeated measures design), series (`"series"`), the cells of a table of counts
+ * (`"cell"`: a contingency table, the counts of a goodness-of-fit test), or groups (`"group"`: the groups of counts of
+ * successes and trials or of events, as `propTest`'s, one for `binomTest(7, 20)`; the levels of a mixed model's
+ * grouping factor). For a table or groups of counts, the units are the counts given, not the observations they count.
  *
  * @category Hypothesis tests
  */
-export type DataUsageUnit = "row" | "pair" | "block" | "study" | "subject" | "series";
+export type DataUsageUnit = "row" | "pair" | "block" | "study" | "subject" | "series" | "cell" | "group";
 
 /**
  * Why units were left out of a computation:
@@ -89,7 +92,8 @@ export interface DataUsage {
   dropped: DataDrop[];
   /**
    * The counts of each sample (`x` and `y` of a two-sample test), each group (by its label), each fit of a comparison
-   * (by its position, `"1"`, `"2"`, ...), or of the subjects or groups of a fit (`"subject"`, a grouping factor's name).
+   * (by its position, `"1"`, `"2"`, ...), or of the subjects or groups of a fit (`"subject"`; a grouping factor's name,
+   * with the unit `"group"`).
    */
   parts?: Record<string, DataUsage>;
 }
@@ -297,6 +301,11 @@ export function countEntries(x: unknown): number {
   return 1;
 }
 
+/** The counts of a table of counts given as `x` (nested to any depth): its cells, none left out (unit "cell") */
+export function cellUsage(x: unknown): DataUsage {
+  return fullUsage(countEntries(x), "cell");
+}
+
 /**
  * The counts of variables observed together (one value per unit in each; a unit given as an array of values is
  * missing when one of them is): a unit is left out when a value is missing (NaN), for each variable that has one
@@ -350,9 +359,10 @@ export function keptUsage(
 /**
  * The counts of the subjects of counting process data: the subjects (distinct ids, not missing, in the order of first
  * appearance) with a row among `usedRows` are used, the others left out (their indices in that order); a row without
- * an id belongs to no subject
+ * an id belongs to no subject. With `unit` "group", the levels of a grouping factor (`id` its values) are counted the
+ * same way.
  */
-export function subjectUsage(id: ArrayLike<unknown>, usedRows: ReadonlySet<number> | Iterable<number>): DataUsage {
+export function subjectUsage(id: ArrayLike<unknown>, usedRows: ReadonlySet<number> | Iterable<number>, unit: DataUsageUnit = "subject"): DataUsage {
   const used = usedRows instanceof Set ? (usedRows as ReadonlySet<number>) : new Set(usedRows);
   const order = new Map<string, number>();
   const hasUsed = new Set<number>();
@@ -364,7 +374,7 @@ export function subjectUsage(id: ArrayLike<unknown>, usedRows: ReadonlySet<numbe
     if (k === undefined) order.set(key, (k = order.size));
     if (used.has(i)) hasUsed.add(k);
   }
-  const u = new Usage("subject", order.size);
+  const u = new Usage(unit, order.size);
   for (let k = 0; k < order.size; k++) if (!hasUsed.has(k)) u.drop(k, "missing");
   return u.build();
 }
@@ -434,7 +444,7 @@ export function studyUsage(
 
 /**
  * Adds to a mixed model's counts (unit "row") one part per grouping factor (by its name, `g` or `g1:g2` of the data's
- * columns; a name that is not made of columns, such as a nested term's, gets none), with the unit "subject": the
+ * columns; a name that is not made of columns, such as a nested term's, gets none), with the unit "group": the
  * levels (distinct values, not missing, in the order of first appearance) with a row used are used, those all of
  * whose rows were left out are left out (R's ngrps after its model frame). The fit is returned.
  */
@@ -452,7 +462,7 @@ export function withGroups<T extends object>(fit: T, data: object, groups: reado
       const vals = columns.map((c) => c![i]);
       return vals.some(isMissingValue) ? null : vals.map((v) => `${typeof v}:${String(v)}`).join("\u0000");
     });
-    parts[g] = subjectUsage(id, Array.from({ length: u.nInput }, (_, i) => i).filter((i) => !out.has(i)));
+    parts[g] = subjectUsage(id, Array.from({ length: u.nInput }, (_, i) => i).filter((i) => !out.has(i)), "group");
   }
   if (Object.keys(parts).length === 0) return fit;
   return attachUsage(fit, { ...u, parts: { ...u.parts, ...parts } });

@@ -321,5 +321,5 @@ export function binomCI(x: number, n: number, options: BinomCIOptions = {}): Bin
     method,
     sides: lv.sides,
     warnings: [],
-  }, 1));
+  }, 1, "group"));
 }

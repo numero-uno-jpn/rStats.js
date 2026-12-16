@@ -136,8 +136,8 @@ export function binomTest(
     if (!(isCount(n) && Math.round(n) >= xs && n > 0)) throw new RangeError("'n' must be a positive integer >= 'x'");
     ns = Math.round(n);
   }
-  // (dataUsage, 1.46.0: counts are counted as the entries given, here one; nothing is left out)
-  return attachUsage(binomTestCounts(xs, ns, options), 1);
+  // (dataUsage, 1.46.0: the units are the groups of successes and trials given, here one; nothing is left out)
+  return attachUsage(binomTestCounts(xs, ns, options), 1, "group");
 }
 
 /**

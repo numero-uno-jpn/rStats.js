@@ -5,10 +5,14 @@ import { describe, expect, it } from "vitest";
 import {
   anova,
   aov,
+  binomCI,
+  binomDiffCI,
+  binomTest,
   chisqTest,
   corTest,
   coxph,
   emmeans,
+  fisherTest,
   format,
   friedmanTest,
   glm,
@@ -16,10 +20,16 @@ import {
   kruskalTest,
   lm,
   lmer,
+  loglm,
+  mcnemarTest,
   metamean,
   nls,
+  pairwisePropTest,
   pairwiseWilcoxTest,
+  poissonTest,
   predict,
+  propTest,
+  propTrendTest,
   quadeTest,
   roc,
   survfit,
@@ -163,16 +173,34 @@ describe("dataUsage: the counts R decides (06-datausage/01-counts)", () => {
     };
     const u = usage(lmer("y ~ x + (1 | g)", ld));
     expect(u).toMatchObject({ nInput: 12, nUsed: 9 });
-    expect(u.parts!.g).toMatchObject({ unit: "subject", nInput: 5, nUsed: 4 });
+    expect(u.parts!.g).toMatchObject({ unit: "group", nInput: 5, nUsed: 4 });
     expect(rowsOf(u.parts!.g!, "missing")).toEqual([3]);
   });
 });
 
 describe("dataUsage: counting without R", () => {
+  it("the units of counts: the cells of a table, the groups of successes and trials or of events (U3, U12)", () => {
+    expect(usage(fisherTest([[3, 1], [1, 3]]))).toEqual({ unit: "cell", nInput: 4, nUsed: 4, dropped: [] });
+    expect(usage(chisqTest([20, 30, 50]))).toMatchObject({ unit: "cell", nInput: 3, nUsed: 3 });
+    expect(usage(mcnemarTest([[10, 5], [3, 12]]))).toMatchObject({ unit: "cell", nInput: 4 });
+    expect(usage(loglm("~ 1 + 2", [[10, 5], [3, 12]]))).toMatchObject({ unit: "cell", nInput: 4 });
+    // two factors are rows, not cells
+    expect(usage(mcnemarTest(["a", "b", "a", "b"], ["a", "a", "b", "b"])).unit).toBe("row");
+    expect(usage(binomTest(7, 20))).toEqual({ unit: "group", nInput: 1, nUsed: 1, dropped: [] });
+    expect(usage(binomCI(7, 20))).toMatchObject({ unit: "group", nInput: 1 });
+    expect(usage(binomDiffCI(56, 70, 48, 80))).toMatchObject({ unit: "group", nInput: 2 });
+    expect(usage(poissonTest(10, { T: 2 }))).toMatchObject({ unit: "group", nInput: 1 });
+    const p = usage(propTest([15, NaN, 20, 12], [40, 30, 45, 40]));
+    expect(p).toMatchObject({ unit: "group", nInput: 4, nUsed: 3 });
+    expect(p.dropped).toEqual([{ reason: "missing", variable: "x", count: 1, rows: [1] }]);
+    expect(usage(propTrendTest([15, 18, 20, 12], [40, 30, 45, 40], [1, 2, NaN, 4]))).toMatchObject({ unit: "group", nInput: 4, nUsed: 3 });
+    expect(usage(pairwisePropTest([15, 18, 20], [40, 30, 45]))).toMatchObject({ unit: "group", nInput: 3 });
+  });
+
   it("every test and fit has it, also when nothing is left out", () => {
     expect(usage(tTest([1, 2, 3, 4]))).toEqual({ unit: "row", nInput: 4, nUsed: 4, dropped: [] });
     expect(usage(lm("y ~ x", { x: [1, 2, 3, 4], y: [2, 1, 4, 3] })).dropped).toEqual([]);
-    expect(usage(chisqTest([[10, 5], [3, 12]]))).toMatchObject({ nInput: 4, nUsed: 4 });
+    expect(usage(chisqTest([[10, 5], [3, 12]]))).toMatchObject({ unit: "cell", nInput: 4, nUsed: 4 });
   });
 
   it("a row missing in several variables: its first reason, every variable", () => {

@@ -316,5 +316,5 @@ export function binomDiffEquivalenceTest(
     confInt,
     confLevel,
     warnings: [],
-  }, 2));
+  }, 2, "group"));
 }

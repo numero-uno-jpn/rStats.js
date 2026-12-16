@@ -501,8 +501,8 @@ export function qccOverdispersionTest(x: readonly number[], options: QccOverdisp
     theory = meanOf(size) * p * (1 - p);
   } else theory = m;
   const ratio = v / theory * s, statistic = ratio * (k - 1);
-  // (missing values are an error: every count is used, dataUsage 1.46.0)
-  return attachUsage({ type, ratio, statistic, df: k - 1, pValue: pchisq(statistic, k - 1, { lowerTail: false }), warnings: [] }, k);
+  // (missing values are an error: every count is used; the units are the samples (groups) of counts, dataUsage 1.46.0)
+  return attachUsage({ type, ratio, statistic, df: k - 1, pValue: pchisq(statistic, k - 1, { lowerTail: false }), warnings: [] }, k, "group");
 }
 
 /**

@@ -111,7 +111,7 @@ export function propTrendTest(x: Sample, n: Sample, ...args: unknown[]): PropTre
   // (dataUsage, 1.46.0: the units are the groups given; a group without a score is left out of the regression for the
   // trend, although its counts enter the pooled proportion, as in R)
   const keptUsage = (sc: readonly number[]): Usage => {
-    const u = new Usage("row", sc.length);
+    const u = new Usage("group", sc.length);
     sc.forEach((v, i) => { if (Number.isNaN(v)) u.drop(i, "missing", "score"); });
     return u;
   };
