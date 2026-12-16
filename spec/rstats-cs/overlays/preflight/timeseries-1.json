@@ -68,17 +68,31 @@
         {
           "index": 0,
           "when": "the sequence has fewer than two values",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "acf2Ar condition 0 (the sequence has fewer than two values): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(acf) < 2",
+            "requires": [
+              "acf"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "a value of the sequence is missing or infinite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "acf2Ar condition 1 (a value of the sequence is missing or infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(acf)",
+            "requires": [
+              "acf"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -166,9 +180,17 @@
         {
           "index": 2,
           "when": "the truncated orderMax is not smaller than the number of values",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "ar condition 2 (the truncated orderMax is not smaller than the number of values): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.orderMax >= length(x)",
+            "requires": [
+              "options.orderMax",
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -227,17 +249,33 @@
         {
           "index": 5,
           "when": "innov has fewer than n values",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "arimaSim condition 5 (innov has fewer than n values): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(options.innov) < n",
+            "requires": [
+              "options.innov",
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 6,
           "when": "startInnov has fewer than nStart values",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "arimaSim condition 6 (startInnov has fewer than nStart values): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(options.startInnov) < options.nStart",
+            "requires": [
+              "options.startInnov",
+              "options.nStart"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -696,25 +734,50 @@
         {
           "index": 1,
           "when": "y is empty and type is \"open\"",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "convolve condition 1 (y is empty and type is \"open\"): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(y) == 0 and options.type == \"open\"",
+            "requires": [
+              "y",
+              "options.type"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 2,
           "when": "type is \"filter\" and y is longer than x",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "convolve condition 2 (type is \"filter\" and y is longer than x): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.type == \"filter\" and length(y) > length(x)",
+            "requires": [
+              "options.type",
+              "y",
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 3,
           "when": "y is empty and type is \"filter\"",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "convolve condition 3 (y is empty and type is \"filter\"): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(y) == 0 and options.type == \"filter\"",
+            "requires": [
+              "y",
+              "options.type"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -830,9 +893,17 @@
         {
           "index": 1,
           "when": "x has fewer than two complete periods (length less than 2 * frequency)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "decompose condition 1 (x has fewer than two complete periods (length less than 2 * frequency)): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) < 2 * options.frequency",
+            "requires": [
+              "x",
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
