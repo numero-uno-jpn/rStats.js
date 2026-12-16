@@ -43,9 +43,9 @@ function namedValues(overload, args) {
     for (const option of optionsArg.options ?? []) {
       if (!Object.hasOwn(options, option.id) && option.default !== undefined) options[option.id] = decode(option.default);
     }
-    if (args.length <= optionsArg.position - 1 || values.options r.type, decode(args[index]))) return false;
+    if (args.length <= optionsArg.position - 1 || values.options !== undefined) values.options = options;
   }
-  return true;
+  return values;
 }
 for (const name of files) {
   const overlay = await readJson(resolve(overlayDir, name));
