@@ -421,3 +421,12 @@
 - 既存の allFinite / allInteger / allNonNegativeFinite / countNonZero / length / isFinite と単純比較だけを使用。行列の固有値、次元整合、分布計算、選択肢検査は対象外として維持。
 - 今回の 10 式は pending。trigger / baseline verifier と Node/npm 自己試験は未実行であり、verified とは扱わない。
 - クリーンルーム確認: 条件・入力 JSON、公開契約・TSDoc、DSL のみを参照。R / R パッケージ / GPL ソース、関数本体・ソース抜粋は参照していない。
+
+
+## 区切り C — 全 20 shard の最新 coverage audit (2026-12-16)
+
+- 全 20 shard の overlay を再集計。**2,597 / 2,597 条件**に disposition があり、未処理・未分類は 0 件。
+- 最新 disposition: **pending expression 587 件、preflightUnsupported 2,010 件**。未対応理由: choice-validation 498、unsupported-structure 1,040、data-unavailable 172、requires-computation 158、requires-fit 142。
+- 直前の audit (expression 256 / unsupported 2,341) 以降、thetaMd / thetaMl 等の追加 guard と今回の hypothesis-tests-4・timeseries-1・distributions-1 の scalar guard 拡張を反映した集計。pending は verified ではない。
+- overlay の JSON は GitHub 上で各 20 ファイルを parse して集計した。Node/npm による apply-overlays・schema validation・scaffold check・preflight verifier はこの接続環境では実行していないため、ユーザー側で最終検査が必要。
+- クリーンルーム確認: 指定された条件・入力 JSON、契約・TSDoc、設計書、既存 DSL のみを参照。R / R パッケージ / GPL ソース、関数本体・ソース抜粋は参照していない。
