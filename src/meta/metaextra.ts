@@ -57,8 +57,6 @@ const qOf = (te: readonly number[], se: readonly number[]): number => {
  * @category Meta-analysis
  */
 export interface MetaSubgroupResult extends DataUsageResult {
-  /** Summary measure inherited from the overall meta-analysis, when present. */
-  sm?: string;
   /**
    * The subgroup labels, in order of first appearance. A subgroup whose studies all have no weight (an NA estimate or
    * standard error) is kept with k.w 0 and NaN values, as in meta (before 1.34.0 it was left out).
