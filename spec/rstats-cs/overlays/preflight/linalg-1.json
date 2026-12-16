@@ -154,9 +154,16 @@
         {
           "index": 1,
           "when": "options.nrow is negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "nrow < 0",
+            "requires": [
+              "nrow"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -223,8 +230,8 @@
           "index": 0,
           "when": "method is not one of the six listed method names",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
           }
         },
         {
@@ -270,7 +277,7 @@
           "when": "an option name is not one of the known options",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         },
         {
@@ -291,8 +298,8 @@
           "index": 0,
           "when": "options contains a key that ginv does not recognise",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -305,16 +312,16 @@
           "index": 0,
           "when": "method is \"direct\" without triangular on a square matrix and norm is neither \"1\", \"O\" nor \"I\" (in either case)",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
           }
         },
         {
           "index": 1,
           "when": "options contains a field name that kappa does not know",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -401,16 +408,16 @@
           "index": 0,
           "when": "type is a string whose length is not exactly one character",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
           }
         },
         {
           "index": 1,
           "when": "type is a single character that is not one of the accepted norm letters",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
           }
         },
         {
@@ -521,8 +528,8 @@
           "index": 1,
           "when": "options contains a key that is not a known option of qrQ",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -535,8 +542,8 @@
           "index": 0,
           "when": "the options object contains a key that is not a known option of qrR",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -608,9 +615,16 @@
         {
           "index": 1,
           "when": "tol is negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.tol < 0",
+            "requires": [
+              "options.tol"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -645,8 +659,8 @@
           "index": 0,
           "when": "norm is not one of \"O\", \"I\" or \"1\"",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
           }
         },
         {
@@ -661,8 +675,8 @@
           "index": 2,
           "when": "options contains a name that rcond does not know",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -760,9 +774,16 @@
         {
           "index": 6,
           "when": "lengthOut is negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.lengthOut < 0",
+            "requires": [
+              "options.lengthOut"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -846,7 +867,7 @@
           "when": "an option name is not recognised",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
