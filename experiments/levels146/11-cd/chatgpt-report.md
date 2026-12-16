@@ -42,3 +42,12 @@
 - 検査: check-3 で報告された scaffold 差分は coxph の選択肢 1 件のみ。修正後の実行結果は未取得であり、clean とは断定しない。
 - 区切り A はユーザーの check-3 指示に基づき修正完了として扱い、区切り B に進む。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、入口指示書、設計書、契約・TSDoc、入力一覧、check-3 の結果のみを根拠にした。関数本体・ソース抜粋は参照していない。
+
+## 区切り B — causal-1 (2026-12-16)
+
+- 対象: `inputs/causal-1.json`。13 関数・overload の引数と選択肢を確認し、根拠が明記された 8 関数に付与。
+- 付与: **19 欄**。balTab (tr, covariates, options.weights)、johnsonNeyman (options.pred / modx)、mediate (options.treat / mediator / covariates)、moderatedMediation (options.moderator / treat / mediator)、simSlopes (options.pred / modx)、sobelTest (options.treat / mediator)、tableOneSmd (x / group)、trimWeights (両 overload の options.treat)。
+- 未判定: 5 関数 (matchWeights、match、mediationMonteCarlo、weightSummary、weightit) と、根拠の記述が不十分な欄。型や関数名だけからは補完しない。
+- 根拠: 各欄の契約・TSDoc の説明に基づく `evidence` を overlay に記録。data-frame 全体やモデル object は列そのものではないため role を付けていない。
+- 検査: overlay の apply / schema validate / scaffold check はこの環境では実行していない。ユーザー側の検査結果を待つ。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、入力一覧と当該 repo の契約・TSDoc の説明のみを根拠にした。関数本体・ソース抜粋は参照していない。
