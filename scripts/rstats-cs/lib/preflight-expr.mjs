@@ -110,7 +110,27 @@ function evaluateNode(node, context) {
       case "allLess": return list && secondList && list.length === secondList.length ? list.every((item, index) => typeof item === "number" && typeof secondList[index] === "number" && item < secondList[index]) : undefined;
       case "countDistinct": return list ? new Set(list).size : undefined;
       case "allMissing": return list ? list.every((item) => item === null || item === undefined || (typeof item === "number" && Number.isNaN(item))) : undefined;
-      case "anyDuplicated": return list ? list.some((item, index) => list.findIndex((candidate) => Object.is(candidate, item) || (typeof candidate === "number" && Number.isNaN(candidate) && typeof item === "number" && Number.isNaN(item))) !== index) : undefined;
+      case "anyDuplicated": {
+        if (!list) return undefined;
+        const seen = new Set();
+        let seenPositiveZero = false;
+        let seenNegativeZero = false;
+        for (const item of list) {
+          if (typeof item === "number" && item === 0) {
+            if (Object.is(item, -0)) {
+              if (seenNegativeZero) return true;
+              seenNegativeZero = true;
+            } else {
+              if (seenPositiveZero) return true;
+              seenPositiveZero = true;
+            }
+          } else {
+            if (seen.has(item)) return true;
+            seen.add(item);
+          }
+        }
+        return false;
+      }
       default: return undefined;
     }
   }
@@ -127,6 +147,9 @@ function hasPath(context, path) {
 export function evaluatePreflightExpression(expression, context = {}, options = {}) {
   const ast = typeof expression === "string" ? parsePreflightExpression(expression) : expression;
   // An omitted optional input means its condition cannot apply; an explicitly present but unreadable value stays unknown.
-  if ((options.requires ?? []).some((path) => !hasPath(context, path) || readPath(context, path) === undefined)) return false;
+  for (const path of options.requires ?? []) {
+    if (!hasPath(context, path)) return false;
+    if (readPath(context, path) === undefined) return undefined;
+  }
   return evaluateNode(ast, context);
 }
