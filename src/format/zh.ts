@@ -705,6 +705,9 @@ const labels: Record<string, string> = {
 };
 
 const messages: Record<string, string> = {
+  forecastPoint: "点预测",
+  forecastLower: "下限 {level}",
+  forecastUpper: "上限 {level}",
   pLess: "< {value}",
   "alternative.two.sided": "备择假设: 真实{name}不等于{value}",
   "alternative.less": "备择假设: 真实{name}小于{value}",
