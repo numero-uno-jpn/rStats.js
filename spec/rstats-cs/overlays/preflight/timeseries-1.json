@@ -10,7 +10,7 @@
           "when": "frequency is below 1 (rounding is not applied before this check), including NaN",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "accuracy condition 0 (frequency is below 1 (rounding is not applied before this check), including NaN): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -18,7 +18,7 @@
           "when": "frequency is NaN",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "description": "accuracy condition 1 (frequency is NaN): the needed value is not available through a stable, named input path in this overload."
           }
         },
         {
@@ -70,7 +70,7 @@
           "when": "the sequence has fewer than two values",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "acf2Ar condition 0 (the sequence has fewer than two values): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -78,7 +78,7 @@
           "when": "a value of the sequence is missing or infinite",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "acf2Ar condition 1 (a value of the sequence is missing or infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -94,7 +94,7 @@
           "when": "a partial autocorrelation has modulus 1 or more, so the sequence is not positive definite",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "The condition depends on a numerical calculation or data-derived result rather than a direct scalar input predicate."
+            "description": "acf2Ar condition 3 (a partial autocorrelation has modulus 1 or more, so the sequence is not positive definite): a numerical result or data-derived quantity must first be computed."
           }
         }
       ]
@@ -145,7 +145,7 @@
           "when": "the series is constant (zero variance) under yule-walker or burg",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "The condition depends on a numerical calculation or data-derived result rather than a direct scalar input predicate."
+            "description": "ar condition 0 (the series is constant (zero variance) under yule-walker or burg): a numerical result or data-derived quantity must first be computed."
           }
         },
         {
@@ -168,7 +168,7 @@
           "when": "the truncated orderMax is not smaller than the number of values",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "ar condition 2 (the truncated orderMax is not smaller than the number of values): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         }
       ]
@@ -197,7 +197,7 @@
           "when": "the AR part is not stationary",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "arimaSim condition 1 (the AR part is not stationary): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -205,7 +205,7 @@
           "when": "the model has an unknown field",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+            "description": "arimaSim condition 2 (the model has an unknown field): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
           }
         },
         {
@@ -213,7 +213,7 @@
           "when": "an AR coefficient is not finite",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+            "description": "arimaSim condition 3 (an AR coefficient is not finite): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
           }
         },
         {
@@ -221,7 +221,7 @@
           "when": "the burn-in length is shorter than p + q",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "arimaSim condition 4 (the burn-in length is shorter than p + q): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -229,7 +229,7 @@
           "when": "innov has fewer than n values",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "arimaSim condition 5 (innov has fewer than n values): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -237,7 +237,7 @@
           "when": "startInnov has fewer than nStart values",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "arimaSim condition 6 (startInnov has fewer than nStart values): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         }
       ]
@@ -266,7 +266,7 @@
           "when": "too few non-missing observations remain after differencing",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "arima condition 1 (too few non-missing observations remain after differencing): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -274,7 +274,7 @@
           "when": "a regressor column length differs from the series length",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+            "description": "arima condition 2 (a regressor column length differs from the series length): the needed value is not available through a stable, named input path in this overload."
           }
         },
         {
@@ -282,7 +282,7 @@
           "when": "the number of xregNames differs from the number of xreg columns",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+            "description": "arima condition 3 (the number of xregNames differs from the number of xreg columns): the needed value is not available through a stable, named input path in this overload."
           }
         },
         {
@@ -290,7 +290,7 @@
           "when": "fixed has a length different from the number of coefficients",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+            "description": "arima condition 4 (fixed has a length different from the number of coefficients): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
           }
         },
         {
@@ -356,7 +356,7 @@
           "when": "both ar and ma are empty",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "armaAcf condition 0 (both ar and ma are empty): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -364,7 +364,7 @@
           "when": "a coefficient is NaN or infinite",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+            "description": "armaAcf condition 1 (a coefficient is NaN or infinite): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
           }
         },
         {
@@ -372,7 +372,7 @@
           "when": "the AR part has a root inside or on the unit circle",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "armaAcf condition 2 (the AR part has a root inside or on the unit circle): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -422,7 +422,7 @@
           "when": "the series has fewer than two observations",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "autoArima condition 0 (the series has fewer than two observations): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -445,7 +445,7 @@
           "when": "nmodels is negative",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+            "description": "autoArima condition 2 (nmodels is negative): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
           }
         },
         {
@@ -453,7 +453,7 @@
           "when": "no observation of the series or the regressors is finite",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "description": "autoArima condition 3 (no observation of the series or the regressors is finite): the needed value is not available through a stable, named input path in this overload."
           }
         }
       ]
@@ -568,7 +568,7 @@
           "when": "type is neither \"correlation\" nor \"covariance\"",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "The condition depends on a numerical calculation or data-derived result rather than a direct scalar input predicate."
+            "description": "ccf condition 0 (type is neither \"correlation\" nor \"covariance\"): a numerical result or data-derived quantity must first be computed."
           }
         },
         {
@@ -607,7 +607,7 @@
           "when": "naAction is neither \"fail\" nor \"pass\"",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "ccf condition 3 (naAction is neither \"fail\" nor \"pass\"): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -667,7 +667,7 @@
           "when": "the residual series has no observations",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+            "description": "checkresiduals condition 2 (the residual series has no observations): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
           }
         }
       ]
@@ -698,7 +698,7 @@
           "when": "y is empty and type is \"open\"",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "convolve condition 1 (y is empty and type is \"open\"): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -706,7 +706,7 @@
           "when": "type is \"filter\" and y is longer than x",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "convolve condition 2 (type is \"filter\" and y is longer than x): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -714,7 +714,7 @@
           "when": "y is empty and type is \"filter\"",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "convolve condition 3 (y is empty and type is \"filter\"): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -736,7 +736,7 @@
           "when": "fewer than 4 values remain after missing values are dropped",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "cpgram condition 0 (fewer than 4 values remain after missing values are dropped): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -759,7 +759,7 @@
           "when": "x contains a missing value leaving fewer than 4 values",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "cpgram condition 2 (x contains a missing value leaving fewer than 4 values): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         }
       ]
@@ -832,7 +832,7 @@
           "when": "x has fewer than two complete periods (length less than 2 * frequency)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "decompose condition 1 (x has fewer than two complete periods (length less than 2 * frequency)): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         }
       ]
@@ -890,7 +890,7 @@
           "when": "xi has a length different from lag * differences",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "diffinv condition 2 (xi has a length different from lag * differences): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         }
       ]
@@ -919,7 +919,7 @@
           "when": "h is larger than the number of forecast errors",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "dmTest condition 1 (h is larger than the number of forecast errors): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -951,7 +951,7 @@
           "when": "the loss differential has a missing value between its first and last valid times",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "dmTest condition 4 (the loss differential has a missing value between its first and last valid times): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -967,7 +967,7 @@
           "when": "the variance of the DM statistic is zero at horizon 1",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "The condition depends on a numerical calculation or data-derived result rather than a direct scalar input predicate."
+            "description": "dmTest condition 6 (the variance of the DM statistic is zero at horizon 1): a numerical result or data-derived quantity must first be computed."
           }
         }
       ]
@@ -995,7 +995,7 @@
           "when": "model string does not match the three-letter pattern of A, M, N and Z",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+            "description": "ets condition 0 (model string does not match the three-letter pattern of A, M, N and Z): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
           }
         },
         {
@@ -1041,7 +1041,7 @@
           "when": "damped is true for a model without trend (N trend letter)",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+            "description": "ets condition 4 (damped is true for a model without trend (N trend letter)): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
           }
         },
         {
@@ -1049,7 +1049,7 @@
           "when": "a seasonal component is requested with frequency 1 or less",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "ets condition 5 (a seasonal component is requested with frequency 1 or less): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -1057,7 +1057,7 @@
           "when": "a multiplicative trend or season is requested for data that are not all positive",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "description": "ets condition 6 (a multiplicative trend or season is requested for data that are not all positive): the needed value is not available through a stable, named input path in this overload."
           }
         },
         {
@@ -1065,7 +1065,7 @@
           "when": "a seasonal model is requested on fewer than two full seasonal periods of values",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+            "description": "ets condition 7 (a seasonal model is requested on fewer than two full seasonal periods of values): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
           }
         }
       ]
@@ -1180,7 +1180,7 @@
           "when": "an option name is not one of the accepted forecastStlm options",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "description": "forecastStlm condition 0 (an option name is not one of the accepted forecastStlm options): the needed value is not available through a stable, named input path in this overload."
           }
         }
       ]
@@ -1224,7 +1224,7 @@
           "when": "the object is neither a supported model nor a numeric series",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+            "description": "forecast condition 2 (the object is neither a supported model nor a numeric series): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
           }
         }
       ]
@@ -1343,7 +1343,7 @@
           "when": "seasonal fit requested (gamma not false) with frequency 1 or less, using the default frequency",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+            "description": "holtWinters condition 1 (seasonal fit requested (gamma not false) with frequency 1 or less, using the default frequency): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
           }
         },
         {
@@ -1351,7 +1351,7 @@
           "when": "gamma is false and the series has too few observations for the chosen model",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+            "description": "holtWinters condition 2 (gamma is false and the series has too few observations for the chosen model): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
           }
         },
         {
@@ -1359,7 +1359,7 @@
           "when": "alpha is 0",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "holtWinters condition 3 (alpha is 0): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -1367,7 +1367,7 @@
           "when": "alpha, beta or gamma is outside the unit interval",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "holtWinters condition 4 (alpha, beta or gamma is outside the unit interval): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         }
       ]
@@ -1381,7 +1381,7 @@
           "when": "fewer than two observations are supplied",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "holt condition 0 (fewer than two observations are supplied): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -1389,7 +1389,7 @@
           "when": "the series is empty",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "holt condition 1 (the series is empty): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         }
       ]
@@ -1403,7 +1403,7 @@
           "when": "y has fewer than frequency + 3 observations",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "hw condition 0 (y has fewer than frequency + 3 observations): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -1425,7 +1425,7 @@
           "when": "biasadj is true and fvar is not provided",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "invBoxCox condition 0 (biasadj is true and fvar is not provided): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         }
       ]
@@ -1469,7 +1469,7 @@
           "when": "the state vector a is empty",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "kalmanForecast condition 2 (the state vector a is empty): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -1506,7 +1506,7 @@
           "when": "the model has inconsistent shapes (for example Z has a different length from the state dimension implied by T)",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "description": "kalmanLike condition 0 (the model has inconsistent shapes (for example Z has a different length from the state dimension implied by T)): the needed value is not available through a stable, named input path in this overload."
           }
         },
         {
@@ -1514,7 +1514,7 @@
           "when": "options.nit is neither -1 nor 0",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "kalmanLike condition 1 (options.nit is neither -1 nor 0): the check requires enumerating or validating dynamic object keys."
           }
         }
       ]
@@ -1528,7 +1528,7 @@
           "when": "nit is neither -1 nor 0",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "kalmanRun condition 0 (nit is neither -1 nor 0): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -1536,7 +1536,7 @@
           "when": "the model matrices and vectors have inconsistent shapes (T is 2x2 but a has length 1)",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "description": "kalmanRun condition 1 (the model matrices and vectors have inconsistent shapes (T is 2x2 but a has length 1)): the needed value is not available through a stable, named input path in this overload."
           }
         }
       ]
@@ -1550,7 +1550,7 @@
           "when": "options.nit is given a value other than -1 or 0",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "kalmanSmooth condition 0 (options.nit is given a value other than -1 or 0): the check requires enumerating or validating dynamic object keys."
           }
         },
         {
@@ -1558,7 +1558,7 @@
           "when": "the model matrices and vectors have inconsistent shapes",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "description": "kalmanSmooth condition 1 (the model matrices and vectors have inconsistent shapes): the needed value is not available through a stable, named input path in this overload."
           }
         }
       ]
@@ -1572,7 +1572,7 @@
           "when": "the series is shorter than the kernel window 2m + 1",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "kernapply condition 0 (the series is shorter than the kernel window 2m + 1): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -1580,7 +1580,7 @@
           "when": "the series is shorter than the kernel window 2m + 1 when circular is true",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "kernapply condition 1 (the series is shorter than the kernel window 2m + 1 when circular is true): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         }
       ]
@@ -1608,7 +1608,7 @@
           "when": "a coefficient is NaN",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+            "description": "kernel condition 0 (a coefficient is NaN): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
           }
         },
         {
@@ -1616,7 +1616,7 @@
           "when": "the name is not one of the known kernels",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "kernel condition 1 (the name is not one of the known kernels): the check requires enumerating or validating dynamic object keys."
           }
         },
         {
@@ -1639,7 +1639,7 @@
           "when": "m is a vector for the Dirichlet kernel",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "kernel condition 3 (m is a vector for the Dirichlet kernel): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -1647,7 +1647,7 @@
           "when": "r is omitted for the Dirichlet kernel",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "kernel condition 4 (r is omitted for the Dirichlet kernel): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -1794,7 +1794,7 @@
           "when": "ssInit is neither Gardner1980 nor Rossignol2011",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "makeArima condition 0 (ssInit is neither Gardner1980 nor Rossignol2011): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -1802,7 +1802,7 @@
           "when": "the AR polynomial has a root inside or on the unit circle",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "makeArima condition 1 (the AR polynomial has a root inside or on the unit circle): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -1810,7 +1810,7 @@
           "when": "an AR coefficient is missing (NaN)",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+            "description": "makeArima condition 2 (an AR coefficient is missing (NaN)): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
           }
         },
         {
@@ -1818,7 +1818,7 @@
           "when": "a moving-average coefficient is infinite",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+            "description": "makeArima condition 3 (a moving-average coefficient is infinite): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
           }
         }
       ]
@@ -1832,7 +1832,7 @@
           "when": "the series is empty after missing values are removed",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "meanf condition 0 (the series is empty after missing values are removed): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         }
       ]
@@ -1861,7 +1861,7 @@
           "when": "seasonal series has at most two periods",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "mstl condition 1 (seasonal series has at most two periods): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -1869,7 +1869,7 @@
           "when": "x contains missing values and fewer than two observed values remain",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "mstl condition 2 (x contains missing values and fewer than two observed values remain): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         }
       ]
@@ -1883,7 +1883,7 @@
           "when": "the columns differ in length",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+            "description": "mvfft condition 0 (the columns differ in length): the needed value is not available through a stable, named input path in this overload."
           }
         }
       ]
@@ -1912,7 +1912,7 @@
           "when": "fewer than two non-missing values are present",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "naInterp condition 1 (fewer than two non-missing values are present): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         }
       ]
@@ -1962,7 +1962,7 @@
           "when": "n is negative or not an integer (including NaN, Infinity, or null)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "nextn condition 0 (n is negative or not an integer (including NaN, Infinity, or null)): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -1985,7 +1985,7 @@
           "when": "factors is an empty array",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+            "description": "nextn condition 2 (factors is an empty array): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -1993,7 +1993,7 @@
           "when": "a factor is not an integer or is less than 2",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "nextn condition 3 (a factor is not an integer or is less than 2): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
           }
         }
       ]
@@ -2078,7 +2078,7 @@
           "when": "x has fewer than 2 or more than 6 columns",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+            "description": "poTest condition 0 (x has fewer than 2 or more than 6 columns): the needed value is not available through a stable, named input path in this overload."
           }
         },
         {
@@ -2086,7 +2086,7 @@
           "when": "the first column is an exact linear function of the remaining columns, so the cointegrating regression fits exactly",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+            "description": "poTest condition 1 (the first column is an exact linear function of the remaining columns, so the cointegrating regression fits exactly): the needed value is not available through a stable, named input path in this overload."
           }
         },
         {
@@ -2108,7 +2108,7 @@
           "when": "the computed statistic is not finite, because the series has too few values for the regression",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "ppTest condition 0 (the computed statistic is not finite, because the series has too few values for the regression): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         }
       ]
@@ -2173,7 +2173,7 @@
           "when": "the fitted model has regressors but newxreg has a different number of columns",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "description": "predictArima condition 1 (the fitted model has regressors but newxreg has a different number of columns): the needed value is not available through a stable, named input path in this overload."
           }
         }
       ]
@@ -2246,7 +2246,7 @@
           "when": "x contains a NaN number",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "runsTest condition 1 (x contains a NaN number): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -2298,7 +2298,7 @@
           "when": "the series has fewer than lag + 1 values",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "rwf condition 1 (the series has fewer than lag + 1 values): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -2306,7 +2306,7 @@
           "when": "drift is true but the series has no non-missing steps",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "rwf condition 2 (drift is true but the series has no non-missing steps): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         }
       ]
@@ -2371,7 +2371,7 @@
           "when": "options.frequency is undefined (omitted from the options object)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "snaive condition 0 (options.frequency is undefined (omitted from the options object)): the check requires enumerating or validating dynamic object keys."
           }
         }
       ]
@@ -2415,7 +2415,7 @@
           "when": "order is not below the length of x",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "specAr condition 2 (order is not below the length of x): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -2444,7 +2444,7 @@
           "when": "the series has fewer than 2 values",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "specPgram condition 0 (the series has fewer than 2 values): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -2452,7 +2452,7 @@
           "when": "the columns of a matrix of series have unequal lengths",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+            "description": "specPgram condition 1 (the columns of a matrix of series have unequal lengths): the needed value is not available through a stable, named input path in this overload."
           }
         },
         {
@@ -2460,7 +2460,7 @@
           "when": "the series is empty",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "specPgram condition 2 (the series is empty): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -2498,7 +2498,7 @@
           "when": "the series contains missing values and naAction is \"fail\"",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "specPgram condition 5 (the series contains missing values and naAction is \"fail\"): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         }
       ]
@@ -2563,7 +2563,7 @@
           "when": "options.kernel contains an unknown field",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "spectrum condition 0 (options.kernel contains an unknown field): the check requires enumerating or validating dynamic object keys."
           }
         },
         {
@@ -2571,7 +2571,7 @@
           "when": "options contains an unknown field",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "spectrum condition 1 (options contains an unknown field): the check requires enumerating or validating dynamic object keys."
           }
         }
       ]
@@ -2585,7 +2585,7 @@
           "when": "the frequency is below 2 or the series length is not greater than 2 * frequency",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "stl condition 0 (the frequency is below 2 or the series length is not greater than 2 * frequency): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -2593,7 +2593,7 @@
           "when": "sWindow is not given",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "stl condition 1 (sWindow is not given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         }
       ]
@@ -2622,7 +2622,7 @@
           "when": "the series has two periods or fewer (length not greater than twice the frequency)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "stlf condition 1 (the series has two periods or fewer (length not greater than twice the frequency)): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         }
       ]
@@ -2651,7 +2651,7 @@
           "when": "the series has two periods or fewer (length not greater than 2 * frequency)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "stlm condition 1 (the series has two periods or fewer (length not greater than 2 * frequency)): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -2712,7 +2712,7 @@
           "when": "the first value of the series is missing",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "structTS condition 3 (the first value of the series is missing): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -2720,7 +2720,7 @@
           "when": "the series contains an infinite value",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "structTS condition 4 (the series contains an infinite value): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -2728,7 +2728,7 @@
           "when": "fewer than 2 observed values are given",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "structTS condition 5 (fewer than 2 observed values are given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -2736,7 +2736,7 @@
           "when": "the series is constant",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "structTS condition 6 (the series is constant): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -2744,7 +2744,7 @@
           "when": "fixed does not have one entry per variance of the chosen type",
           "preflightUnsupported": {
             "code": "requires-computation",
-            "description": "The condition depends on a numerical calculation or data-derived result rather than a direct scalar input predicate."
+            "description": "structTS condition 7 (fixed does not have one entry per variance of the chosen type): a numerical result or data-derived quantity must first be computed."
           }
         }
       ]
@@ -2773,7 +2773,7 @@
           "when": "span is a number greater than 1",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "supsmu condition 1 (span is a number greater than 1): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -2781,7 +2781,7 @@
           "when": "the weights vector length differs from the number of observations",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "supsmu condition 2 (the weights vector length differs from the number of observations): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -2789,7 +2789,7 @@
           "when": "periodic is true and some finite x lies outside [0, 1]",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "supsmu condition 3 (periodic is true and some finite x lies outside [0, 1]): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -2797,7 +2797,7 @@
           "when": "every observation has a missing or infinite value, so none is left",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "supsmu condition 4 (every observation has a missing or infinite value, so none is left): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         }
       ]
@@ -2826,7 +2826,7 @@
           "when": "the series is too short for the requested lag, so no regression rows remain",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+            "description": "terasvirtaTest condition 1 (the series is too short for the requested lag, so no regression rows remain): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         }
       ]
@@ -2855,7 +2855,7 @@
           "when": "fewer than two observations are given",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "thetaf condition 1 (fewer than two observations are given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         }
       ]
@@ -2884,7 +2884,7 @@
           "when": "options.h is NaN",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "description": "tsCV condition 1 (options.h is NaN): the needed value is not available through a stable, named input path in this overload."
           }
         }
       ]
@@ -2898,7 +2898,7 @@
           "when": "the method is convolution and the filter f is longer than the series x",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "tsFilter condition 0 (the method is convolution and the filter f is longer than the series x): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -2964,7 +2964,7 @@
           "when": "gofLag is NaN",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "description": "tsdiag condition 2 (gofLag is NaN): the needed value is not available through a stable, named input path in this overload."
           }
         }
       ]
@@ -3030,7 +3030,7 @@
           "when": "x contains missing values and fewer than two observed values remain",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "tsoutliers condition 1 (x contains missing values and fewer than two observed values remain): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         }
       ]
