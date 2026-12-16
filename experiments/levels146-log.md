@@ -1019,3 +1019,4 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
 - rstats-ui の独立レビュー (別の会話の ChatGPT、chatgpt/ui-146-review 59031aae): 6 件のうち本物 3 件 (R2 推定の条件で止める、
   R4 式の列の並びにない値、R5 列の読み直し) をユーザーの決定で私が直した (chatgpt/ui-146 cce49f1b、check-8)。R1・R3・R6 は設計どおり。
   ついでにサンプルが式の列の levels の部品を出せない誤りも直した (resolveUiDefinition は keysFrom の levels をアプリに任せる方針)。
+- (b2) の独立レビューを ui の会話の ChatGPT に (ユーザーの決定 2026-12-17): chatgpt/levels-146-review-b2 (6258002f5d292776b6ae93fb6f27d375fd1119f2)、指示書 briefs/levels/chatgpt-review-b2fmt.ja.md、差分は (b2) の merge の前 (ab7f4193) から e3252be9 までの src。
