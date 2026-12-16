@@ -224,6 +224,34 @@ export function rowUsage(
   return u;
 }
 
+/**
+ * The values of a sample that `keep` keeps (default: those not NaN); the others are recorded in `sink` for `variable`:
+ * a NaN as missing, an infinite value as not finite, any other as invalid
+ */
+export function keptValues(x: ArrayLike<number>, sink: Usage | undefined, variable?: string, keep: (v: number) => boolean = (v) => !Number.isNaN(v)): number[] {
+  const out: number[] = [];
+  for (let i = 0; i < x.length; i++) {
+    const v = x[i]!;
+    if (keep(v)) out.push(v);
+    else sink?.drop(i, Number.isNaN(v) ? "missing" : Number.isFinite(v) ? "invalidValue" : "nonFinite", variable);
+  }
+  return out;
+}
+
+/**
+ * The counts of two variables observed together (x[i] with y[i]): a unit is left out when either is missing (unit
+ * "row" and reason "missing" for the rows of two variables; unit "pair" and "incompletePair" for a paired test)
+ */
+export function pairUsage(x: ArrayLike<number>, y: ArrayLike<number>, unit: DataUsageUnit = "row", names: readonly [string, string] = ["x", "y"]): Usage {
+  const u = new Usage(unit, x.length);
+  const reason: DataDropReason = unit === "pair" ? "incompletePair" : "missing";
+  for (let i = 0; i < x.length; i++) {
+    if (Number.isNaN(x[i]!)) u.drop(i, reason, names[0]);
+    if (Number.isNaN(y[i]!)) u.drop(i, reason, names[1]);
+  }
+  return u;
+}
+
 /** The counts of an input of `n` units of which none was left out */
 export function fullUsage(n: number, unit: DataUsageUnit = "row"): DataUsage {
   return { unit, nInput: n, nUsed: n, dropped: [] };
@@ -238,6 +266,16 @@ export function attachUsage<T extends object>(result: T, usage: Usage | DataUsag
   const u = typeof usage === "number" ? fullUsage(usage, unit) : usage instanceof Usage ? usage.build() : usage;
   (result as DataUsageResult).dataUsage = u;
   return result;
+}
+
+/**
+ * The counts of a test's formula form whose inner call counts other units (the blocks of a matrix made from the rows):
+ * the rows of the data, with the inner counts as the part named by their unit
+ */
+export function rowsWithInner<T extends object>(result: T, rows: Usage | DataUsage): T {
+  const inner = usageOf(result);
+  const u = rows instanceof Usage ? rows.build() : rows;
+  return attachUsage(result, inner === undefined ? u : { ...u, parts: { ...u.parts, [inner.unit]: inner } });
 }
 
 /** The dataUsage of an object (a fit or a test given to a function), or undefined */
