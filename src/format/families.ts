@@ -692,7 +692,7 @@ function metaSummary(x: Obj, ctx: Ctx): Block[] {
   if (typeof x.methodTau === "string") details.push({ label: "methodTau", value: { term: x.methodTau } });
   if (typeof x.methodRandomCi === "string") details.push({ label: "methodRandomCi", value: { term: x.methodRandomCi } });
   if (typeof x.methodTauCi === "string") details.push({ label: "methodTauCi", value: { term: x.methodTauCi } });
-  if (typeof x.levelMa === "number") details.push({ label: "levelMa", value: ctx.num(100 * x.levelMa) });
+  if (typeof x.levelMa === "number") details.push({ label: "levelMa", value: ctx.num(x.levelMa) });
   if (details.length) head.push({ type: "fields", title: msg("metaMethods"), rows: details });
   return head;
 }
