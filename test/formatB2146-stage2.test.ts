@@ -43,5 +43,7 @@ describe("format 1.46.0 b2, stage 2", () => {
     const tables = toBlocks(result).filter((b) => b.type === "table");
     expect(tables).toHaveLength(3);
     expect(tables[0]?.type === "table" ? tables[0].rowNames : undefined).toEqual(["x","y"]);
+    expect(tables[0]?.type === "table" ? tables[0].columns.length : 0).toBe(5);
+    expect(tables[1]?.type === "table" ? tables[1].columns.length : 0).toBe(5);
   });
 });

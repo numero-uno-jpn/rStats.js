@@ -10,7 +10,7 @@ import { pnorm } from "../distributions/normal.js";
 import { pt1 } from "../distributions/t.js";
 import { lm } from "../models/lm.js";
 import { extremeEffectScale, rescaleRma, rma, type MetaMethod, type RmaResult } from "../models/metaAnalysis.js";
-import { attachStudyLabels, metaCore, type MetaCommonOptions, type MetaResult } from "./metagen.js";
+import { metaCore, type MetaCommonOptions, type MetaResult } from "./metagen.js";
 import { reported, unreported, Warnings } from "../internal/warnings.js";
 import type { MetaRefitInputs } from "../internal/metaRefit.js";
 import { metabin } from "./metabin.js";

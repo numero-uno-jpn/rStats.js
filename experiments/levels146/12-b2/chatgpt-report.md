@@ -67,3 +67,5 @@
 - metaSubgroup の出力を print-reference に近づけ、各群の 95% CI・I²・tau を含めた。群間検定と共通効果モデルの群内検定を同じ表にまとめる。
 
 - API 翻訳の追補: MetaSubgroupResult の尺度・各群の信頼区間・I²・群内 Q の p 値について TSDoc と日本語 API JSON を更新。各英語要約の hash は SHA-256 先頭12桁。
+
+- 試験レビュー: stage2 は subgroup 表の列数と群内・群間検定行を確認。stage4 は全7非英語ロケールで研究ごとの推定値・統合推定値の実訳を確認する。
