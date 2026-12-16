@@ -103,7 +103,7 @@ function evaluateNode(node, context) {
     const secondList = Array.isArray(second) || ArrayBuffer.isView(second) ? Array.from(second) : null;
     switch (node.name) {
       case "length": return value === null ? undefined : typeof value === "string" || list ? value.length : (typeof value === "number" || typeof value === "boolean" ? 1 : undefined);
-      case "isFinite": return typeof value === "number" ? Number.isFinite(value) : undefined;
+      case "isFinite": return Number.isFinite(value);
       case "allFinite": return list ? list.every((item) => Array.isArray(item) || ArrayBuffer.isView(item) ? evaluateNode({ kind: "call", name: "allFinite", arguments: [{ kind: "literal", value: item }] }, context) === true : typeof item === "number" && Number.isFinite(item)) : undefined;
       case "allNonNegativeFinite": return list ? list.every((item) => typeof item === "number" && Number.isFinite(item) && item >= 0) : undefined;
       case "isInteger": return typeof value === "number" ? Number.isInteger(value) : undefined;
