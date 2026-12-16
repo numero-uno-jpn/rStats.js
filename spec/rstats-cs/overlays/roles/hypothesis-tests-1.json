@@ -41,23 +41,42 @@
               "evidence": "Second numeric sample; `NaN` values are omitted."
             }
           }
-        }
-      ]
-    },
-    {
-      "function": "aovEz",
-      "file": "functions/hypothesis-tests/aov-ez.json",
-      "overloads": [
+        },
         {
-          "overload": "sig-01",
-          "options": {
-            "options.id": {
-              "dataRole": "subject",
+          "overload": "sig-02",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
               "acceptedScales": [
-                "nominal"
+                "continuous"
               ],
-              "evidence": "Column of the subject identifiers."
+              "evidence": "`\"y ~ g\"`."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "group",
+              "acceptedScales": [
+                "nominal",
+                "ordinal",
+                "binary"
+              ],
+              "evidence": "`\"y ~ g\"`."
             }
+          ],
+          "keys": {
+            "options.levels": [
+              {
+                "appliesTo": "the grouping column of y ~ g",
+                "role": "group"
+              }
+            ]
           }
         }
       ]
@@ -99,7 +118,95 @@
               ],
               "evidence": "Weights: an array parallel to the rows of `data`, or the name of a numeric column."
             }
+          },
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "A formula such as `\"y ~ A * B\"`."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "predictor",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "A formula such as `\"y ~ A * B\"`."
+            }
+          ],
+          "keys": {
+            "options.levels": [
+              {
+                "appliesTo": "a factor on the right-hand side",
+                "role": "predictor"
+              }
+            ]
           }
+        }
+      ]
+    },
+    {
+      "function": "aovEz",
+      "file": "functions/hypothesis-tests/aov-ez.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.id": {
+              "dataRole": "subject",
+              "acceptedScales": [
+                "nominal"
+              ],
+              "evidence": "Column of the subject identifiers."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "bartlettTest",
+      "file": "functions/hypothesis-tests/bartlett-test.json",
+      "overloads": [
+        {
+          "overload": "sig-02",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "`\"y ~ g\"` (one variable on each side)."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "group",
+              "acceptedScales": [
+                "nominal",
+                "ordinal",
+                "binary"
+              ],
+              "evidence": "`\"y ~ g\"` (one variable on each side)."
+            }
+          ]
         }
       ]
     },
@@ -384,6 +491,33 @@
       "file": "functions/hypothesis-tests/cor-test.json",
       "overloads": [
         {
+          "overload": "formula-data-frame",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Formula specifying exactly two variables."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "predictor",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Formula specifying exactly two variables."
+            }
+          ]
+        },
+        {
           "overload": "two-samples",
           "arguments": {
             "x": {
@@ -399,43 +533,6 @@
                 "continuous"
               ],
               "evidence": "Second numeric sample; must have the same length as x."
-            }
-          }
-        }
-      ]
-    },
-    {
-      "function": "coxZph",
-      "file": "functions/hypothesis-tests/cox-zph.json",
-      "overloads": [
-        {
-          "overload": "sig-01",
-          "options": {
-            "options.transform": {
-              "dataRole": "time",
-              "acceptedScales": [
-                "survival-time",
-                "continuous"
-              ],
-              "evidence": "Transform of the merged stop times. Default `\"km\"`; a function receives all used rows in input order."
-            }
-          }
-        }
-      ]
-    },
-    {
-      "function": "coxphResiduals",
-      "file": "functions/hypothesis-tests/coxph-residuals.json",
-      "overloads": [
-        {
-          "overload": "sig-01",
-          "options": {
-            "options.weighted": {
-              "dataRole": "weight",
-              "acceptedScales": [
-                "continuous"
-              ],
-              "evidence": "Multiply by the case weights (R's `weighted`). Default `false` for `\"score\"` and `true` for `\"dfbeta\"` and\n`\"dfbetas\"`, as R."
             }
           }
         }
@@ -536,6 +633,43 @@
                 "continuous"
               ],
               "evidence": "Handling of tied event times. Default `\"efron\"`."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "coxphResiduals",
+      "file": "functions/hypothesis-tests/coxph-residuals.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.weighted": {
+              "dataRole": "weight",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Multiply by the case weights (R's `weighted`). Default `false` for `\"score\"` and `true` for `\"dfbeta\"` and\n`\"dfbetas\"`, as R."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "coxZph",
+      "file": "functions/hypothesis-tests/cox-zph.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.transform": {
+              "dataRole": "time",
+              "acceptedScales": [
+                "survival-time",
+                "continuous"
+              ],
+              "evidence": "Transform of the merged stop times. Default `\"km\"`; a function receives all used rows in input order."
             }
           }
         }
@@ -704,33 +838,6 @@
       ]
     },
     {
-      "function": "dunnTest",
-      "file": "functions/hypothesis-tests/dunn-test.json",
-      "overloads": [
-        {
-          "overload": "sig-01",
-          "arguments": {
-            "x": {
-              "dataRole": "response",
-              "acceptedScales": [
-                "continuous"
-              ],
-              "evidence": "Numeric response values."
-            },
-            "g": {
-              "dataRole": "group",
-              "acceptedScales": [
-                "binary",
-                "nominal",
-                "ordinal"
-              ],
-              "evidence": "Group label for each response."
-            }
-          }
-        }
-      ]
-    },
-    {
       "function": "dunnettTest",
       "file": "functions/hypothesis-tests/dunnett-test.json",
       "overloads": [
@@ -752,6 +859,33 @@
                 "ordinal"
               ],
               "evidence": "Group label for each response; the first group is the control."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "dunnTest",
+      "file": "functions/hypothesis-tests/dunn-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric response values."
+            },
+            "g": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "binary",
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "Group label for each response."
             }
           }
         }
