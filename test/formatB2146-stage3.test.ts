@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { format, toBlocks } from "../src/entries/format.js";
 import { metagen } from "../src/meta/metagen.js";
+import { rma } from "../src/models/metaAnalysis.js";
 import { metainf, metacum, trimfill } from "../src/meta/metaextra.js";
 
 const TE=[-0.3,-0.1,-0.5,0.1,-0.4];
@@ -38,8 +39,20 @@ describe("format 1.46.0 b2, stage 3", () => {
     expect(withoutMeasure.sm).toBeUndefined();
     expect(m["TE.common"]).toBe(withoutMeasure["TE.common"]);
     expect(format(m)).toContain(String(Number(Math.exp(m["TE.common"]).toFixed(4))));
-    expect(format(m)).toContain("Heterogeneity");
-    expect(format(m)).toContain("Test of heterogeneity");
+    const metaText=format(m);
+    expect(metaText).toContain("Heterogeneity");
+    expect(metaText).toContain("Test of heterogeneity");
+    expect(metaText).toContain("weights (common)");
+    expect(metaText).toContain("weights (random)");
+    expect(metaText).toContain("prediction");
+    expect(metaText).toContain("Details of meta-analysis methods");
+    expect(metaText).toContain("tau² estimator");
+    expect(metaText).toContain("CI of the random effects");
+    expect(metaText).toContain("CI of tau²");
+    expect(metaText).toContain("level of the pooled CIs");
+    const rmaText=format(rma(TE,seTE.map(v=>v*v)));
+    expect(rmaText).toContain("Test for heterogeneity");
+    expect(rmaText).not.toContain("Test of heterogeneity");
     const logOutput=format(m,{backtransf:false});
     expect(logOutput).toContain("lnOR");
     expect(logOutput).toContain(String(Number(m["TE.common"].toFixed(4))));
