@@ -55,3 +55,5 @@
 - `test/formatB2146-stage4.test.ts` を追加。全言語で未翻訳キーが露出しないこと、補完研究ラベルの連番を確認する。
 - 実行検証は行っていない。CI・typecheck・test は依頼者側での実行待ち。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは閲覧・参照・再現していない。公開ヘルプの記述のみ確認し、検索結果に混入した他パッケージのソースコード抜粋は使用していない。
+
+- API JSON 追記: `meta-analysis.json` に MetaCommonOptions/MetaResult/MetaInfluenceResult/TrimfillResult の新規プロパティを追加し、`output.json` に FormatOptions.backtransf を追加。英語要約の hash を SHA-256 の先頭12桁で照合。
