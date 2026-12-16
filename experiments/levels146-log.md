@@ -984,3 +984,4 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   グリッドと取り違える (既存の試験 4 件が Object.keys で落ちた) → U2 の「欄を足すと値と区別できない結果には付けない」に従い、
   リストには付けず、型から DataUsageResult を外して TSDoc に「各グリッドが数を持つ」と書いた。scaffold で契約 2 件を追随、
   日本語の API 2 件、試験 (test/dataUsage146.test.ts: リストの鍵は 2 つ、グリッドに数)。
+- (b2) format の改善を 2 体目の ChatGPT に (ユーザーの提案 2026-12-17): chatgpt/levels-146-b2 (a29366b1a3a9ec0a16a022e6c6751cba94c4a5cd)、指示書 briefs/levels/chatgpt-b2.ja.md、依頼文 experiments/levels146-chatgpt-request-b2.ja.md。区切り 1 表の汎用・glmSummary の coefNames・forecast → 2 cuminc・metaSubgroup → 3 studlab・trimfill と backtransf → 4 仕上げ。
