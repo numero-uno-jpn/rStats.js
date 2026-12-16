@@ -2544,16 +2544,9 @@
         {
           "index": 6,
           "when": "gamma is infinite",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "not isFinite(gamma)",
-            "requires": [
-              "gamma"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition is Infinity-specific for gamma. isFinite rejects both Infinity and NaN, and the DSL has no positive/negative-Infinity-only predicate; using not isFinite would also report NaN as this separate condition."
           }
         }
       ]
@@ -2628,7 +2621,7 @@
           "when": "gamma is NaN",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "twoSampleSurvivalNis condition 4 (gamma is NaN): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+            "description": "The condition is NaN-specific for gamma. isFinite rejects both NaN and Infinity, and the DSL has no NaN-only predicate; using not isFinite would conflate this condition with the separate Infinity case."
           }
         },
         {
@@ -2636,7 +2629,7 @@
           "when": "margin is infinite",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "twoSampleSurvivalNis condition 5 (margin is infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+            "description": "The condition is Infinity-specific for margin. isFinite rejects both Infinity and NaN, and the DSL has no Infinity-only predicate; using not isFinite would conflate this condition with the separate NaN case."
           }
         }
       ]
@@ -3216,7 +3209,7 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "options.alpha <= 0 or options.alpha >= 1",
+            "expression": "options.alpha != null and (options.alpha <= 0 or options.alpha >= 1)",
             "requires": [
               "options.alpha"
             ],
@@ -3231,7 +3224,7 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "options.power <= 0 or options.power >= 1",
+            "expression": "options.power != null and (options.power <= 0 or options.power >= 1)",
             "requires": [
               "options.power"
             ],
@@ -3242,9 +3235,17 @@
         {
           "index": 5,
           "when": "n is not at least 4 or does not exceed 3 + p",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "wpCorrelation condition 5 (n is not at least 4 or does not exceed 3 + p): the needed value is not available through a stable, named input path in this overload."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.n != null and (options.n < 4 or options.n <= 3 + options.p)",
+            "requires": [
+              "options.n",
+              "options.p"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -3254,7 +3255,7 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "options.r < -1 or options.r > 1",
+            "expression": "options.r != null and (options.r < -1 or options.r > 1)",
             "requires": [
               "options.r"
             ],
@@ -3279,9 +3280,16 @@
         {
           "index": 0,
           "when": "all three of n, f and power are given, so none is left out",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "wpRmanova condition 0 (all three of n, f and power are given, so none is left out): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.n != null and options.f != null and options.power != null",
+            "requires": [
+              "options"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -3318,9 +3326,17 @@
         {
           "index": 3,
           "when": "nscor lies below 1/(nm − 1)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The nscor lower bound depends on nm through the reciprocal expression 1/(nm - 1), which the current expression language cannot calculate."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.nm >= 2 and (options.nm - 1) * options.nscor < 1",
+            "requires": [
+              "options.nm",
+              "options.nscor"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -3345,7 +3361,7 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "options.n <= options.ng",
+            "expression": "options.n != null and options.n <= options.ng",
             "requires": [
               "options.n",
               "options.ng"
