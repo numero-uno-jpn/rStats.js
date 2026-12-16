@@ -497,7 +497,7 @@
   "MetaResult.sm#summary": {
     "hash": "b718e173cd6a",
     "en": "The summary measure of {@link metabin} or, when supplied, {@link metagen}; used by {@link metabias}' Harbord test and by {@link format} for display and back-transformation.",
-    "ja": "{@link metabin} の要約尺度、または指定した場合の {@link metagen} の要約尺度です。{@link metabias} と {@link format} での表示に使います。"
+    "ja": "{@link metabin} の要約尺度、または指定した場合の {@link metagen} の要約尺度です。{@link metabias} と表示に使います。"
   },
   "MetaResult.statistic.common#summary": {
     "hash": "5f5e82d50165",
