@@ -638,11 +638,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "options.method == \"Brent\" and (anyInfinite(options.lower) or anyInfinite(options.upper))",
+            "expression": "options.method == \"Brent\" and (options.lower == null or anyInfinite(options.lower) or options.upper == null or anyInfinite(options.upper))",
             "requires": [
-              "options.method",
-              "options.lower",
-              "options.upper"
+              "options.method"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -726,9 +724,16 @@
         {
           "index": 4,
           "when": "lower is NaN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "optimize condition 4 (lower is NaN): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(lower)",
+            "requires": [
+              "lower"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]

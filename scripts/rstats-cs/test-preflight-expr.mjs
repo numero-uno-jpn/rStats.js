@@ -25,6 +25,9 @@ assert.equal(evaluatePreflightExpression("anyDuplicated(x)", { x: [NaN, NaN] }),
 assert.equal(evaluatePreflightExpression("anyDuplicated(x)", { x: [0, -0] }), false);
 assert.equal(evaluatePreflightExpression("anyDuplicated(x)", { x: [0, 0] }), true);
 assert.equal(evaluatePreflightExpression("options.x != null", { options: { x: null } }), false);
+assert.equal(evaluatePreflightExpression("options.x == null", { options: {} }), true);
+assert.equal(evaluatePreflightExpression("options.x != null", { options: {} }), false);
+assert.equal(evaluatePreflightExpression("options.x != null", { options: { x: 2 } }), true);
 assert.equal(evaluatePreflightExpression("length(x) == 1", { x: 2 }), true);
 assert.equal(evaluatePreflightExpression("x + 2 * 3 == 7", { x: 1 }), true);
 assert.equal(evaluatePreflightExpression("(x - 5) / 2 == -2", { x: 1 }), true);

@@ -683,7 +683,7 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "options.lapack != true and not allFinite(x)",
+            "expression": "(options.lapack == null or options.lapack != true) and not allFinite(x)",
             "requires": [
               "x"
             ],

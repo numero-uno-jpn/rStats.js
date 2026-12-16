@@ -132,7 +132,11 @@ function evaluateNode(node, context) {
   if (node.kind === "or") return triOr(evaluateNode(node.left, context), evaluateNode(node.right, context));
   if (node.kind === "compare") {
     const a = evaluateNode(node.left, context), b = evaluateNode(node.right, context);
-    if (a === undefined || b === undefined) return undefined;
+    if (a === undefined || b === undefined) {
+      const undefinedIsNull = (a === undefined && node.right.kind === "literal" && node.right.value === null) || (b === undefined && node.left.kind === "literal" && node.left.value === null);
+      if (undefinedIsNull && (node.operator === "==" || node.operator === "!=")) return node.operator === "==";
+      return undefined;
+    }
     if (a === null || b === null) {
       if (node.operator === "==") return a === b;
       if (node.operator === "!=") return a !== b;

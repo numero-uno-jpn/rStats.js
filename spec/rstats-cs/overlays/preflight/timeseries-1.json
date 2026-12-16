@@ -1007,9 +1007,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "length(xi) != options.lag * options.differences",
+            "expression": "length(options.xi) != options.lag * options.differences",
             "requires": [
-              "xi",
+              "options.xi",
               "options.lag",
               "options.differences"
             ],
@@ -1507,9 +1507,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "length(x) < 2",
+            "expression": "length(y) < 2",
             "requires": [
-              "x"
+              "y"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1522,9 +1522,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "length(x) == 0",
+            "expression": "length(y) == 0",
             "requires": [
-              "x"
+              "y"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -3084,9 +3084,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "length(x) < 2",
+            "expression": "length(y) < 2",
             "requires": [
-              "x"
+              "y"
             ],
             "status": "pending",
             "certainty": "deterministic"

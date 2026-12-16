@@ -8,9 +8,16 @@
         {
           "index": 0,
           "when": "fewer than two loess fits are passed",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "anovaLoess condition 0 (fewer than two loess fits are passed): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(fits) < 2",
+            "requires": [
+              "fits"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -80,9 +87,17 @@
         {
           "index": 0,
           "when": "fewer than 4 points are given in x and y",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "interpSpline condition 0 (fewer than 4 points are given in x and y): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) < 4 or length(y) < 4",
+            "requires": [
+              "x",
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -397,9 +412,17 @@
         {
           "index": 1,
           "when": "there are fewer points than the order ord",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "periodicSpline condition 1 (there are fewer points than the order ord): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) < options.ord",
+            "requires": [
+              "x",
+              "options.ord"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -450,9 +473,18 @@
         {
           "index": 1,
           "when": "maxTerms is smaller than nterms",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "ppr condition 1 (maxTerms is smaller than nterms): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "options.maxTerms < options.nterms",
+            "requires": [
+              "options.maxTerms",
+              "options.nterms"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -473,17 +505,33 @@
         {
           "index": 3,
           "when": "the number of rows of x differs from the length of y",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "ppr condition 3 (the number of rows of x differs from the length of y): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not sameLength(x, y)",
+            "requires": [
+              "x",
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 4,
           "when": "weights have a different length from the number of cases",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "ppr condition 4 (weights have a different length from the number of cases): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not sameLength(options.weights, x)",
+            "requires": [
+              "options.weights",
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -523,7 +571,7 @@
           "when": "smMethod is not one of the allowed smoothers",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+            "description": "The `smMethod` option accepts only \"gcvspline\", \"spline\", or \"supsmu\"; validate this finite method set with the ordinary form choice control."
           }
         }
       ]
