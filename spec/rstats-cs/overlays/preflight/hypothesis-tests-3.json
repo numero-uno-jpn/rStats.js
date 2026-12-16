@@ -811,9 +811,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "T <= 0",
+            "expression": "options.T <= 0",
             "requires": [
-              "T"
+              "options.T"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -826,9 +826,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "r < 0",
+            "expression": "options.r < 0",
             "requires": [
-              "r"
+              "options.r"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -980,9 +980,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "power < 0 or power > 1",
+            "expression": "options.power < 0 or options.power > 1",
             "requires": [
-              "power"
+              "options.power"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1003,9 +1003,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "betweenVar < 0",
+            "expression": "options.betweenVar < 0",
             "requires": [
-              "betweenVar"
+              "options.betweenVar"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1318,9 +1318,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "sigLevel <= 0 or sigLevel >= 1",
+            "expression": "options.sigLevel <= 0 or options.sigLevel >= 1",
             "requires": [
-              "sigLevel"
+              "options.sigLevel"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1349,10 +1349,10 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "power <= sigLevel or power >= 1",
+            "expression": "options.options.power <= options.options.sigLevel or options.options.power >= 1",
             "requires": [
-              "power",
-              "sigLevel"
+              "options.power",
+              "options.sigLevel"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1440,9 +1440,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "sigLevel < 0 or sigLevel > 1",
+            "expression": "options.sigLevel < 0 or options.sigLevel > 1",
             "requires": [
-              "sigLevel"
+              "options.sigLevel"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1455,9 +1455,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "nullOddsRatio <= 0",
+            "expression": "options.nullOddsRatio <= 0",
             "requires": [
-              "nullOddsRatio"
+              "options.nullOddsRatio"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1524,9 +1524,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "not (isFinite(tol) and tol > 0)",
+            "expression": "not (isFinite(options.tol) and options.tol > 0)",
             "requires": [
-              "tol"
+              "options.tol"
             ],
             "status": "pending",
             "certainty": "deterministic"
