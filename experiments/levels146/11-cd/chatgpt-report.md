@@ -99,3 +99,11 @@
 - 未判定: その他の関数・欄。survival model / fitted model、予測・残差の出力、検定オプション等は入力データ列として扱っていない。
 - 検査: apply / schema validate / scaffold check は未実行。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、入力一覧と当該 repo の契約・TSDoc の説明のみを根拠にした。関数本体・ソース抜粋は参照していない。
+
+## 区切り B — models-1 (2026-12-16)
+
+- 対象: `inputs/models-1.json` (69 関数)。入力説明にデータの意味が明示された欄だけを抽出。
+- 付与: **9 欄 / 6 関数**。数値応答・予測子、共変量、重み、群などの根拠を保存。
+- 未判定: それ以外の 63 関数と残る欄。fit / model object、formula data-frame、係数・推定値・診断結果などは列役割を直接割り当てていない。
+- 検査: apply / schema validate / scaffold check は未実行。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、入力一覧と当該 repo の契約・TSDoc の説明のみを根拠にした。関数本体・ソース抜粋は参照していない。
