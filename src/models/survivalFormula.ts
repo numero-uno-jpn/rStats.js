@@ -203,6 +203,8 @@ function splitSpecials(rhs: FormulaNode): { rest: FormulaNode | undefined; strat
 /** Options of the formula frame */
 export interface SurvFrameOptions {
   weights?: readonly (number | null)[] | Float64Array | string;
+  /** Subject identifiers (coxph's id, 1.46.0): one per row of the data, or the name of a column; a missing one drops the row */
+  id?: readonly unknown[] | string;
   /** Levels given for columns (1.46.0): the event column of Surv() (two values), factors, strata and groups */
   levels?: LevelsOption;
   contrasts?: Record<string, DesignContrast>;
@@ -233,6 +235,8 @@ export interface SurvFrame {
   strata?: { codes: number[]; names: string[] };
   /** Cluster label per row used */
   cluster?: string[];
+  /** The subject identifier per row used (the option id), as text */
+  id?: string[];
   /** The cluster labels in R's factor order (the order of coxphResiduals' collapsed rows) */
   clusterLevels?: string[];
   /** The frailty() term: its call, label, and the level of each row used */
@@ -248,7 +252,7 @@ export interface SurvFrame {
   data: DataFrame;
 }
 
-const SYN = { time: "(time)", status: "(status)", start: "(start)", strata: "(strata)", cluster: "(cluster)", weights: "(weights)", frailty: "(frailty)" };
+const SYN = { time: "(time)", status: "(status)", start: "(start)", strata: "(strata)", cluster: "(cluster)", weights: "(weights)", frailty: "(frailty)", id: "(id)" };
 
 /** Reads `Surv(...) ~ rhs` on the data. */
 export function survFrame(formula: string, data: DataFrame, options: SurvFrameOptions = {}): SurvFrame {
@@ -303,6 +307,13 @@ export function survFrame(formula: string, data: DataFrame, options: SurvFrameOp
     if (w === undefined) throw new RangeError(`object '${String(options.weights)}' not found`);
     if (w.length !== n) throw new RangeError("variable lengths differ (found for '(weights)')");
     extra[SYN.weights] = Array.from(w as ArrayLike<number | null>, (v) => (v === null ? NaN : Number(v)));
+  }
+  if (options.id !== undefined) {
+    // a variable of the model frame, as R's id: a row with a missing id (null, undefined or NaN) is dropped
+    const v = typeof options.id === "string" ? data[options.id] : options.id;
+    if (v === undefined) throw new RangeError(`object '${String(options.id)}' not found`);
+    if (v.length !== n) throw new RangeError("variable lengths differ (found for '(id)')");
+    extra[SYN.id] = Array.from(v as ArrayLike<unknown>, (x) => (x === null || x === undefined || (typeof x === "number" && Number.isNaN(x)) ? null : String(x)));
   }
   const innerLevels: Record<string, string[]> = {};
   for (const c of inner) {
@@ -374,6 +385,7 @@ export function survFrame(formula: string, data: DataFrame, options: SurvFrameOp
     out.cluster = labels(SYN.cluster);
     out.clusterLevels = clusterLevels!;
   }
+  if (options.id !== undefined) out.id = labels(SYN.id);
   if (frailtyLevels !== undefined) {
     const codes = labels(SYN.frailty).map(Number);
     const used = [...new Set(codes)].sort((a, b) => a - b);

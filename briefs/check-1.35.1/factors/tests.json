@@ -1384,7 +1384,7 @@
         "control.tolerInf": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
         "control.timefix": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
         "start": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
-        "id": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
+        "id": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}],"edited":true},
         "strata": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
         "nocenter": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
         "cluster": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]}

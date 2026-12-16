@@ -182,7 +182,8 @@ function survfitCoxphFit(fit: CoxphFormulaResult, options: SurvfitCoxphFitOption
   if (kept === undefined) throw new TypeError("survfitCoxph needs a fit from coxph with a formula (or the arrays)");
   const { frame, options: o } = kept;
   const { time, status, x } = kept;
-  if (o.strata !== undefined || o.start !== undefined || o.cluster !== undefined) {
+  // (a robust variance clustered by the option id (1.46.0) is a clustering too: the refit below leaves the ids out)
+  if (o.strata !== undefined || o.start !== undefined || o.cluster !== undefined || (o.id !== undefined && fit.usedRobust)) {
     throw new RangeError("survfitCoxph: strata, clusters and counting-process data are not supported");
   }
   // the curves would need the offset in every risk score and a value of it for each profile (not implemented)

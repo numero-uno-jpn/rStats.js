@@ -850,3 +850,48 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   そのブロックを除いた値 (2.65165042944955) とも違う。rStats.js の長い形はエラーで、D0678・D1325 に記録済み。
 - 範囲外 (直していない): scaffold は `@param options` の「`"omit"` (default)」を options 引数そのものの defaultExpression
   "omit" と読む (kruskal・friedman・quade・fligner・bartlett の式の形も同じ)。
+
+### 3. coxph の式の形に id
+- R の probe 1 回目 (09-fixes/02-coxph-id): id は係数・対数尤度を変えない。n.id を返し、print に "unique id= 8" の行が足される。
+  分散は (A) 計数過程で 1 人のイベントが 1 回までなら変わらない (robust なし)。(B) 1 人に 2 回のイベントがあると既定で
+  robust になり、cluster(id) と同じ値 (var 0.04066487482079、naive.var 0.0632310901442913、robust se の列が増える)。
+  robust = FALSE で naive。id と cluster(cl) を両方与えると cluster の値。(C) 1 人 1 行で id が一意なら何も変わらない。
+  **(D) start なし (右側打ち切り) で id を 2 行ずつ共有し、id 1 に 2 回のイベント → robust、id ごとのクラスター
+  (var 0.466752940070207 = cluster(id))**。欠測の id は行を除く (na.fail ではエラー)、n.id は使った行の id の数
+  (F: 10 行・n.id 7)、文字の id も同じ。
+- rStats.js の配列の形は (D) で naive の分散だった (`repeatedIdEvents` と、id をクラスターにするのが start のときだけ)。
+  式の形の id を R に合わせるには fitCoxph のこの規則を直す必要があり、配列の形も同時に変わる (公開済みの版の誤り)。
+  止める条件 (「分散が変わるなど影響が大きく、R の出力だけでは規則が決まらない」) に当たるかを見るため、規則を決める
+  probe を 1 回足した。
+- R の probe 2 回目 (09-fixes/03-coxph-id-rule): (1) 右側打ち切りで id を共有しても 1 人のイベントが 1 回までなら robust に
+  ならない、robust = TRUE と id なら id ごとのクラスター (= cluster(id))、id なしの robust = TRUE は行ごと。(2) robust = FALSE
+  で naive。(4) id 1 の 2 回目のイベントの行を x の欠測で除くと robust にならない (使った行で数える)。(5) 計数過程でも同じ。
+  (6) strata の例は収束せず判断に使わない。(7) 整数の重みと id は robust にならない。
+  → 規則は R の出力で決まった: **既定の robust = (cluster がある) または (使った行の中で 2 回以上のイベントを持つ id がある)
+  または (整数でない重み)、start の有無によらない。クラスターは cluster、無ければ id、無ければ行**。止める条件には当たらない
+  と判断して実装した。
+- 実装: fitCoxph の 2 か所から `start !== undefined` を外した (コメントに probe)。式の形の `id` (配列または列の名前、survfit の
+  式の形と同じ型) を CoxphFormulaOptions に足し、survFrame が模型の枠の変数 "(id)" にする (欠測の行は枠が除き、dataUsage には
+  variable "(id)"・reason "missing" で残る。cluster() の "(cluster)" と同じ)。fitCoxph に o.id として渡すので、nId・robust・
+  クラスターは配列の形と同じ。dataUsage の parts.subject は配列の形と同じく start があるときだけ (withSubjects)。
+  residualInputs.id も配列の形と同じく start があるときだけ。option-keys を更新 (COXPH_FORMULA_KEYS は手書きの方にも id)。
+- TSDoc: CoxphOptions の id・robust・cluster と coxph の本文 (「counting-process `id`」を「使った行の中で 2 回以上のイベント
+  を持つ id」に)、CoxphFormulaOptions.id。仕様は scaffold の後、coxph.json の details の 1 行 (LLM の文) を手で直した。
+  日本語の API 5 件。
+- 試験 test/coxphId146.test.ts (7 件): probe 2 の A・B・C・E・F・G と probe 3 の 1・4・5 の R の値 (係数・var・naiveVar・
+  robustSe・z・p・rscore・n・nId)、dataUsage、naAction fail、エラー (列が無い・長さ・frailty・tt)、D は式と配列の両方。
+  coxph を使う試験 51 ファイル (822 件) も通る。
+- fuzzCoverage: 因子 coxph id の機械の水準が変わった (式の形で文字列を受けるため) → 指示どおり --write-factors は流さず、
+  factors/tests.json の coxph の id に "edited": true を付けて据え置き (1 行だけの差。最初に JSON を書き直したら書式が全部
+  変わったので戻し、sed で 1 行を直した = 外れの試み)。`--write-todo` で coxph の組と 3 つ組の hash だけが変わった (数は同じ)。
+- Choice U28 (推奨で実装): 式の形の dataUsage の parts.subject は start があるときだけ (配列の形と同じ)。他の案: id を
+  与えたら常に (R の n.id は start が無くても出る)。理由: 指示の「配列の形と同じ扱い」と DataUsageUnit の "subject" の説明
+  (計数過程の被験者) に合わせる。1 人 1 行なら行の数と同じになる。
+- Choice U29 (推奨で実装): id と frailty() または tt() の項の組み合わせはエラー ("the option 'id' together with a frailty() or
+  tt() term is not supported")。他の案: id を無視する (nId だけ)、tt の分割した行に id を運ぶ。理由: frailty の当てはめと tt の
+  分割は id を運ばず、R の挙動 (frailty と robust の関係、分割した行のクラスター) を確かめていないので、黙って違う値を返さない。
+- Choice U30 (推奨で実装): id で robust になった当てはめ (式の形) に survfitCoxph を使うとエラー (cluster と同じ文)。他の案:
+  id を外して当てはめ直す (今までの cluster 以外の扱い)。理由: survfitCoxph は id を外して当てはめ直すので、id のクラスターの
+  分散が消える。R の survfit(coxph) が robust の分散を使うかは確かめていない。id が一意か 1 人 1 回のイベントなら今までどおり。
+- 範囲外 (直していない): survfit の式の形で id の欠測の行は dataUsage の dropped に variable が付かない (reason "missing" だけ)。
+  coxph の式の形の "(id)" とは書き方が違う。

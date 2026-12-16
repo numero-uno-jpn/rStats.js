@@ -4156,7 +4156,7 @@
    ],
    "coxph": [
     2374,
-    "0505d6be9dbd"
+    "3637458459b2"
    ],
    "coxphResiduals": [
     5,
@@ -4890,7 +4890,7 @@
    ],
    "coxph": [
     815,
-    "52d44a5a788a"
+    "0502657e45ae"
    ],
    "crr": [
     33,
@@ -28365,6 +28365,7 @@
    "keys": {
     "tt": 0,
     "weights": 480,
+    "id": 60,
     "contrasts": 0,
     "naAction": 21,
     "ties": 338,
@@ -28378,7 +28379,6 @@
     "control.tolerInf": 0,
     "control.timefix": 0,
     "start": 60,
-    "id": 60,
     "strata": 0,
     "nocenter": 0,
     "cluster": 0

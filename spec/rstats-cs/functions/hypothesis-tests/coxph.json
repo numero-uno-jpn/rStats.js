@@ -133,7 +133,7 @@
                 "type": "typescript-type",
                 "required": false,
                 "tsType": "readonly (GroupLabel | null)[]",
-                "description": "Subject identifiers for counting-process data; missing identifiers drop their rows.",
+                "description": "Subject identifiers (R's `id`), one per observation; missing identifiers drop their rows. `nId` is the number of\ndistinct identifiers among the rows used. When an identifier has more than one event among the rows used, the\nvariance is the robust one by default (see `robust`), and the robust variance is clustered by identifier unless\n`cluster` is given, with or without `start` (as R; before 1.46.0 only with `start`).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -489,7 +489,7 @@
                 "type": "boolean",
                 "required": false,
                 "tsType": "boolean",
-                "description": "Whether to use the robust (Lin-Wei sandwich) variance. Default as R: `true` when `cluster` is given, a counting\nprocess `id` has repeated event rows, or some case weight is not an integer, else `false`. With `false` a\n`cluster` is ignored (with R's warning).",
+                "description": "Whether to use the robust (Lin-Wei sandwich) variance. Default as R: `true` when `cluster` is given, an `id` has\nmore than one event among the rows used, or some case weight is not an integer, else `false`. With `false` a\n`cluster` is ignored (with R's warning).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -508,7 +508,7 @@
                 "type": "typescript-type",
                 "required": false,
                 "tsType": "readonly (GroupLabel | null)[]",
-                "description": "Cluster labels, one per observation, for the robust variance (R's `cluster`): the observations of a cluster are\ntreated as correlated. Rows with a missing label (`null` or NaN) are dropped, like rows with a missing stratum.\nFor counting-process data, `id` supplies the subject clusters when `cluster` is absent. Without either, each row\nis its own cluster for the default robust variance of non-integer weights. At least two clusters are needed.",
+                "description": "Cluster labels, one per observation, for the robust variance (R's `cluster`): the observations of a cluster are\ntreated as correlated. Rows with a missing label (`null` or NaN) are dropped, like rows with a missing stratum.\n`id` supplies the subject clusters when `cluster` is absent (with or without `start`; before 1.46.0 only with\n`start`). Without either, each row is its own cluster for the default robust variance of non-integer weights. At\nleast two clusters are needed.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -642,6 +642,24 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "id",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "readonly (GroupLabel | null)[] | string",
+                "description": "Subject identifiers (R's `id`; 1.46.0): an array parallel to the rows of `data`, or the name of a column. As the\noption `id` of the matrix form: the rows with a missing id are dropped (an error with `naAction: \"fail\"`), `nId` is\nthe number of distinct ids among the rows used (R's `n.id`), and when an id has more than one event among the rows\nused the variance is the robust one by default, clustered by id unless the formula has a `cluster()` term. With\n`Surv(start, stop, status)`, `dataUsage` counts the subjects (its part `subject`). Not with a frailty() or tt() term.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               },
               {
                 "id": "contrasts",
@@ -971,7 +989,7 @@
                 "type": "boolean",
                 "required": false,
                 "tsType": "boolean",
-                "description": "Whether to use the robust (Lin-Wei sandwich) variance. Default as R: `true` when `cluster` is given, a counting\nprocess `id` has repeated event rows, or some case weight is not an integer, else `false`. With `false` a\n`cluster` is ignored (with R's warning).",
+                "description": "Whether to use the robust (Lin-Wei sandwich) variance. Default as R: `true` when `cluster` is given, an `id` has\nmore than one event among the rows used, or some case weight is not an integer, else `false`. With `false` a\n`cluster` is ignored (with R's warning).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -1037,9 +1055,9 @@
     ]
   },
   "semantics": {
-    "summary": "Cox proportional hazards regression. Equivalent to R's `survival::coxph()`. As\n`coxph(Surv(time, status) ~ x ...)` for right-censored data and `coxph(Surv(start, stop, status) ~ x ...)` for\ncounting-process data (with the option `start`), with the values of `summary(fit)`.\nWith `robust` (by default when `cluster` is given, a counting-process `id` has repeated event rows, or a case\nweight is not an integer) the variance is the robust (Lin-Wei sandwich) one, summed over the clusters (each\nobservation its own cluster without `cluster` or `id`), as R:\n`var` is the robust variance and `naiveVar` the model-based one; `se` (and `stdError`) stay the model-based standard\nerrors (R's `se(coef)`), while `z`, `p`, the intervals `lower`/`upper`, `wald` and `waldtest` use the robust ones\n(`robustSe`); `robscore` is the robust score test at `init`. The likelihood ratio and score tests and the R^2 ignore\nthe clustering.\n\nRows with a missing time, status, covariate, weight, stratum, cluster or id are dropped. With `start`, the time is\nthe stop time and the risk set is `start < t <= stop`; start and stop times are merged together unless\n`control.timefix` is false. Counting-process means are unweighted; right-censored means are weighted. With `id`,\n`nId` reports distinct subjects; `rsq` still uses the number of rows. R's warnings are returned in `warnings`.\nFit a Cox proportional hazards model from a formula. The call followed is `coxph(Surv(time, status) ~ ..., data)`:\nthe response `Surv(time, status)` (status 0/1, 1/2 or logical, or an expression such as `status == 2`) or\n`Surv(start, stop, status)`; on the right, any terms of a model formula (calls such as `log(x)`, `poly(x, 2)`,\n`ns(x, df = 3)`, factors, interactions, `.`), `strata(g)` (one or more variables, crossed; no coefficient) and\n`cluster(id)` (the robust variance, as the option `cluster`). Factors are coded as with an intercept, which the Cox\nmodel then leaves out. Rows with a missing value are dropped (`rows` lists those used).",
+    "summary": "Cox proportional hazards regression. Equivalent to R's `survival::coxph()`. As\n`coxph(Surv(time, status) ~ x ...)` for right-censored data and `coxph(Surv(start, stop, status) ~ x ...)` for\ncounting-process data (with the option `start`), with the values of `summary(fit)`.\nWith `robust` (by default when `cluster` is given, an `id` has more than one event among the rows used, or a case\nweight is not an integer) the variance is the robust (Lin-Wei sandwich) one, summed over the clusters (each\nobservation its own cluster without `cluster` or `id`), as R:\n`var` is the robust variance and `naiveVar` the model-based one; `se` (and `stdError`) stay the model-based standard\nerrors (R's `se(coef)`), while `z`, `p`, the intervals `lower`/`upper`, `wald` and `waldtest` use the robust ones\n(`robustSe`); `robscore` is the robust score test at `init`. The likelihood ratio and score tests and the R^2 ignore\nthe clustering.\n\nRows with a missing time, status, covariate, weight, stratum, cluster or id are dropped. With `start`, the time is\nthe stop time and the risk set is `start < t <= stop`; start and stop times are merged together unless\n`control.timefix` is false. Counting-process means are unweighted; right-censored means are weighted. With `id`,\n`nId` reports distinct subjects; `rsq` still uses the number of rows. R's warnings are returned in `warnings`.\nFit a Cox proportional hazards model from a formula. The call followed is `coxph(Surv(time, status) ~ ..., data)`:\nthe response `Surv(time, status)` (status 0/1, 1/2 or logical, or an expression such as `status == 2`) or\n`Surv(start, stop, status)`; on the right, any terms of a model formula (calls such as `log(x)`, `poly(x, 2)`,\n`ns(x, df = 3)`, factors, interactions, `.`), `strata(g)` (one or more variables, crossed; no coefficient) and\n`cluster(id)` (the robust variance, as the option `cluster`). Factors are coded as with an intercept, which the Cox\nmodel then leaves out. Rows with a missing value are dropped (`rows` lists those used).",
     "details": [
-      "The robust variance is used by default when cluster is given, a counting-process id repeats a subject's event rows, or a case weight is not an integer; with robust false a cluster is ignored with R's warning.",
+      "The robust variance is used by default when cluster is given, an id has more than one event among the rows used (with or without start; 1.46.0), or a case weight is not an integer; without cluster its clusters are the ids; with robust false a cluster is ignored with R's warning.",
       "Rows with a missing cluster label (null or NaN) are dropped like rows with a missing stratum, and at least two clusters are needed for the robust variance.",
       "With the robust variance, z, p, the intervals, and the Wald tests use the robust standard errors while se stays model-based; the likelihood ratio and score tests ignore clustering.",
       "With control.timefix true (default), event times (and start/stop times for counting-process data) within the aeqSurv tolerance are merged before fitting.",
@@ -2106,6 +2124,7 @@
       "test/coxZph.test.ts",
       "test/coxph.test.ts",
       "test/coxphCounting.test.ts",
+      "test/coxphId146.test.ts",
       "test/coxphResid.test.ts",
       "test/coxphRobust.test.ts",
       "test/coxphRobustScale.test.ts",
