@@ -33,8 +33,8 @@ describe("format 1.46.0 b2, stage 1", () => {
     expect(arBlocks[0]?.type==="table"?arBlocks[0].columns:undefined).toEqual(["Point Forecast","Lo 80","Hi 80","Lo 95","Hi 95"]);
     expect(arBlocks[0]?.type==="table"?arBlocks[0].rowNames:undefined).toEqual(["1","2","3","4"]);
     const indexed={...ar,index:[25,26,27,28]};
-    expect(toBlocks(indexed).find(b=>b.type==="table")?.type==="table"
-      ?toBlocks(indexed).find(b=>b.type==="table")!.rowNames:undefined).toEqual(["25","26","27","28"]);
+    const indexedTable=toBlocks(indexed).find(b=>b.type==="table");
+    expect(indexedTable?.type==="table"?indexedTable.rowNames:undefined).toEqual(["25","26","27","28"]);
     const one=forecast(forecastArima(y,{order:[1,0,0]}),{h:3,level:[90]});
     const oneTable=toBlocks(one).find(b=>b.type==="table");
     expect(oneTable?.type==="table"?oneTable.columns:undefined).toEqual(["Point Forecast","Lo 90","Hi 90"]);
