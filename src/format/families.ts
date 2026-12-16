@@ -652,8 +652,7 @@ function metaSummary(x: Obj, ctx: Ctx): Block[] {
       ]});
   }
   if ([x["Q"],x["df.Q"],x["pval.Q"]].every((v) => typeof v === "number" && Number.isFinite(v))) {
-    head.push({type:"table",title:msg("heterogeneityTest"),columns:[{label:"statistic"},{label:"df"},{label:"pValue"}],
-      rowNames:[{label:"Q"}],cells:[[ctx.num(x.Q as number),ctx.num(x["df.Q"] as number),ctx.pval(x["pval.Q"] as number)]]});
+    head.push(line(msg("heterogeneityTest", { df: ctx.num(x["df.Q"] as number), value: ctx.num(x.Q as number), p: ctx.pval(x["pval.Q"] as number) })));
   }
   if (rows.length) head.push({ type: "table", title: msg("pooledEstimates"),
     columns: [{ term: measure }, { label: "confInt" }, { label: "statistic" }, { label: "pValue" }],
