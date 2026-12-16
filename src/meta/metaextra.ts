@@ -416,7 +416,7 @@ export function metainf(m: MetaResult, options: Omit<MetaCommonOptions, "studlab
   checkOptions(options, METAINF_KEYS, "metainf"); // generated: option-keys.mjs
   // one step per study; omitting a study without weight gives the full fit (meta: experiments/check134-meta-log.md, 1, 3)
   const all = m.TE.map((_, i) => i);
-  return reported("metainf", { ...sequenceOf(m, all.map((i) => all.filter((j) => j !== i)), options.pooled ?? "common", options), studlab: (m.studlab ?? all.map((i) => String(i + 1))).map((s) => `Omitting ${s}`), sm: m.sm }, m);
+  return reported("metainf", { ...sequenceOf(m, all.map((i) => all.filter((j) => j !== i)), options.pooled ?? "common", options), studlab: m.studlab ?? all.map((i) => String(i + 1)), action: "omit", sm: m.sm }, m);
 }
 
 /**
@@ -436,7 +436,7 @@ export function metacum(m: MetaResult, options: Omit<MetaCommonOptions, "studlab
   // one step per study; adding a study without weight repeats the step before (NaN when there is none yet: meta,
   // experiments/check134-meta-log.md, 1, 3)
   const all = m.TE.map((_, i) => i);
-  return reported("metacum", { ...sequenceOf(m, all.map((j) => all.filter((i) => i <= j)), options.pooled ?? "common", options), studlab: (m.studlab ?? all.map((i) => String(i + 1))).map((s, i) => `Adding ${s} (k=${i + 1})`), sm: m.sm }, m);
+  return reported("metacum", { ...sequenceOf(m, all.map((j) => all.filter((i) => i <= j)), options.pooled ?? "common", options), studlab: m.studlab ?? all.map((i) => String(i + 1)), action: "add", sm: m.sm }, m);
 }
 
 /**

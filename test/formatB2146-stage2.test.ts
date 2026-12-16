@@ -44,9 +44,9 @@ describe("format 1.46.0 b2, stage 2", () => {
     expect(en).toContain("Test for subgroup differences:");
     expect(ja).toContain("サブグループ (共通効果):");
     expect(ja).toContain("サブグループ間の差の検定:");
-    expect(en).toContain("Between groups (common)");
-    expect(en).toContain("Within groups (common)");
-    expect(en).toContain("Between groups (random)");
+    expect(en).toContain("Between groups (common effect)");
+    expect(en).toContain("Within groups (common effect)");
+    expect(en).toContain("Between groups (random effects)");
     const tables = toBlocks(result).filter((b) => b.type === "table");
     expect(tables).toHaveLength(3);
     expect(tables[0]?.type === "table" ? tables[0].rowNames : undefined).toEqual(["x","y"]);

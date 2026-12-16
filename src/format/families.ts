@@ -605,7 +605,7 @@ const metaSubgroup: Family = {
     return {head:[
       common,random,
       {type:"table",title:msg("subgroupTests"),columns:[{label:"statistic"},{label:"df"},{label:"pValue"}],
-       rowNames:["Between groups (common)","Within groups (common)","Between groups (random)"],
+       rowNames:[msg("subgroupBetweenCommon"),msg("subgroupWithinCommon"),msg("subgroupBetweenRandom")],
        cells:[
         [ctx.num(x["Q.b.common"] as number),ctx.num(x["df.Q.b"] as number),ctx.pval(x["pval.Q.b.common"] as number)],
         [ctx.num(x["Q.w.common"] as number),ctx.num(x["df.Q.w"] as number),ctx.pval(x["pval.Q.w.common"] as number)],
@@ -637,7 +637,7 @@ function metaSummary(x: Obj, ctx: Ctx): Block[] {
   }
   if (rows.length) head.push({ type: "table", title: msg("pooledEstimates"),
     columns: [{ term: measure }, { label: "confInt" }, { label: "statistic" }, { label: "pValue" }],
-    rowNames: rows.map((p) => p === "common" ? "Common effect model" : "Random effects model"),
+    rowNames: rows.map((p) => msg(p === "common" ? "commonEffectModel" : "randomEffectsModel")),
     cells: rows.map((p) => [ctx.num(trans(x[`TE.${p}`] as number)),
       `[${ctx.num(trans(x[`lower.${p}`] as number))}; ${ctx.num(trans(x[`upper.${p}`] as number))}]`,
       ctx.num(x[`statistic.${p}`] as number), ctx.pval(x[`pval.${p}`] as number)]) });
@@ -663,7 +663,7 @@ const metaInfluence: Family = {
     const ratio=ctx.o.backtransf && ["OR","RR","HR","IRR","ROM"].includes(String(x.sm));
     const trans=(v:number)=>ratio?Math.exp(v):v;
     return { head:[{type:"table",columns:[{label:"estimate"},{label:"stdError"},{label:"confInt"},{label:"pValue"}],
-      rowNames:[...names],cells:names.map((_,i)=>[ctx.num(trans((x.TE as ArrayLike<number>)[i]!)),ctx.num((x.seTE as ArrayLike<number>)[i]!),
+      rowNames:names.map((name,i)=>x.action==="omit"?msg("omittingStudy",{study:name}):msg("addingStudy",{study:name,k:String(i+1)})),cells:names.map((_,i)=>[ctx.num(trans((x.TE as ArrayLike<number>)[i]!)),ctx.num((x.seTE as ArrayLike<number>)[i]!),
         `[${ctx.num(trans((x.lower as ArrayLike<number>)[i]!))}; ${ctx.num(trans((x.upper as ArrayLike<number>)[i]!))}]`,ctx.pval((x.pval as ArrayLike<number>)[i]!)])}],
       tail:warningBlocks(x),used:new Set(Object.keys(x))};
   },

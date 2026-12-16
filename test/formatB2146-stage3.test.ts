@@ -9,8 +9,11 @@ describe("format 1.46.0 b2, stage 3", () => {
     expect(m.studlab).toEqual(["Smith 2001","Jones 2003","Smith 2001"]);
     expect(()=>metagen([1,2],[0.1,0.2],{studlab:["one"]})).toThrow(/studlab/);
     expect(()=>metagen([1,2],[0.1,0.2],{studlab:["one"," "]})).toThrow(/studlab/);
-    expect(metainf(m).studlab).toEqual(["Omitting Smith 2001","Omitting Jones 2003","Omitting Smith 2001"]);
-    expect(metacum(m).studlab?.[1]).toBe("Adding Jones 2003 (k=2)");
+    expect(metainf(m).studlab).toEqual(["Smith 2001","Jones 2003","Smith 2001"]);
+    expect(metainf(m).action).toBe("omit");
+    expect(metacum(m).studlab[1]).toBe("Jones 2003");
+    expect(metacum(m).action).toBe("add");
+    expect(format(metainf(m))).toContain("Omitting Smith 2001");
   });
 
   it("back-transforms ratio measures by default and can retain the log scale", () => {
