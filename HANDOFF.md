@@ -5,7 +5,29 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態 (2026-12-16、セッション 84 の終わり: 1.45.1 公開済み、rstats-ui 0.1.1 公開済み)
+## 今の状態 (2026-12-16、セッション 85: 1.46.0 段階 (a) の rStats.js 側と仕様まで完成、未公開)
+
+作業ブランチ **dev/levels-1.46** (手元だけ、worktree `.claude/worktrees/levels146`、node_modules は本体への symlink、土台 origin/main
+13732bbd)。記録 **experiments/levels146-log.md** (時系列、決定もここ)、設計 briefs/levels/design-a-levels.ja.md・design-b-datausage.ja.md・
+datausage-audit.md。本体の node_modules は npm ci 済み (ajv・@typescript/typescript6 が抜けていた)。
+- 段階 (a) levels: 2 値 27・多値 37 関数に `levels`、既存の約 16 関数の型を数・論理値に (エージェント)。R との照合
+  experiments/levels146/01〜05、差異 D1488〜D1492、手引き 16 章。Choices C1〜C7・B1・B2・A1・E1・S1・S2・L1〜L5 はユーザーが
+  1 件ずつ決定 (L3 = roc・rocTest の型は ③ と一緒、L7 = factor-level-map は削除)。
+- 網羅の配列 (fuzz1351) は不要 (ユーザーの判断): 代わりに R なしの新旧一致の試験 test/levels146Same.test.ts (levels を持つ 87 関数を
+  src から数え、抜けがあれば落ちる)。todo.json の levels 60 件は exempt.json へ。
+- 私が直した誤り: frdAllPairsConoverTest が levels を黙って無視、**EM1** (公開済みの誤り、1.23.0 から): levels で因子にした数の列の
+  emmeans が止まる (bugs.json)、glmNb の行列の形の levels のエラーが glm の名前、tapply・aggregate の @param options。
+- 仕様: spec:validate 通過 (前は 176 件)、共通の型 level-list・level-list-map (80 関数・116 欄)、llm-fill は haiku-5.5 で $0.05。
+- 試験: 全体 Node 24 通過 (b9d38322 の時点、13225 件)、その後は関係するファイルだけ。Node 22・Linux はエージェントの時点。
+
+**次にやること:**
+1. 段階 (a) の独立レビュー (段階ごとにレビューする決定。前回は Sonnet のエージェント) → 直す。
+2. 段階 (b) dataUsage (設計 briefs/levels/design-b-datausage.ja.md、決定済み) → (c) 役割と尺度 → ③ rstats-ui の部品
+   (level-pair-picker・level-order-picker・入力エラー、roc の型 L3 も) → (d) preflight → 公開 (rstats-ui 0.2.0 と一緒)。
+3. 段階 (b) に回したもの: 式で naAction "fail" と並びにない値が重なるとき (R はエラー、今は欠測で落とす)。
+4. 規模の大きな項目は実行の前に必要性をユーザーに確かめる (2026-12-16 の指摘)。
+
+## 前の状態 (2026-12-16、セッション 84 の終わり: 1.45.1 公開済み、rstats-ui 0.1.1 公開済み)
 
 **1.45.1 を 2026-12-16 に公開** (main 84e3c89d、タグ v1.45.1、npm 承認済み (staged f709e990))。main とタグの push はユーザーの
 指示で (main は `!`、タグは私)。CI 緑 (Node 24・22・browser、Pages)。公開後の確認: npm の latest 1.45.1、jsDelivr の入口 19 と
