@@ -123,3 +123,11 @@
 - 未判定: 残りの関数・欄。fit object、filter coefficient、診断設定などは除外。
 - 検査: apply / schema validate / scaffold check は未実行。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、入力一覧と当該 repo の契約・TSDoc の説明のみを根拠にした。関数本体・ソース抜粋は参照していない。
+
+## 区切り B — multivariate-1 / smoothing-1 (2026-12-16)
+
+- 対象: `inputs/multivariate-1.json` (30 関数) と `inputs/smoothing-1.json` (25 関数)。
+- 付与: multivariate **6 欄 / 3 関数** (値・予測子・クラス群)、smoothing **12 欄 / 8 関数** (predictor / response)。各欄に入力説明を根拠として保存。
+- 未判定: その他の関数・欄。data frame / matrix の全体、fit object、式、距離・分割設定などは列役割を断定していない。
+- 検査: apply / schema validate / scaffold check は未実行。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、入力一覧と当該 repo の契約・TSDoc の説明のみを根拠にした。関数本体・ソース抜粋は参照していない。
