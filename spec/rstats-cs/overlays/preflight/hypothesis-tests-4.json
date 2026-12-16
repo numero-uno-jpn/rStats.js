@@ -99,9 +99,16 @@
         {
           "index": 7,
           "when": "a density-only option (bw, adjust or kernel) is given with the binormal method",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "smoothRoc condition 7 (a density-only option (bw, adjust or kernel) is given with the binormal method): the check requires enumerating or validating dynamic object keys."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.method == \"binormal\" and (options.bw != null or options.adjust != null or options.kernel != null)",
+            "requires": [
+              "options.method"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -789,8 +796,8 @@
           "index": 0,
           "when": "predictTime is omitted from options",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "survivalROC condition 0 (predictTime is omitted from options): the check requires enumerating or validating dynamic object keys."
+            "code": "choice-validation",
+            "description": "predictTime is a required numeric option for survivalROC; enforce required-field validation in the ordinary form/schema validator before calling the function."
           }
         },
         {
@@ -866,8 +873,8 @@
           "index": 0,
           "when": "type is not one of the listed prediction types",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "survregPredict condition 0 (type is not one of the listed prediction types): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "type is restricted to the documented prediction types; validate it with the ordinary form-choice control."
           }
         },
         {
@@ -1143,8 +1150,8 @@
           "index": 5,
           "when": "paired is specified in formula form",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "tTest condition 5 (paired is specified in formula form): the needed value is not available through a stable, named input path in this overload."
+            "code": "choice-validation",
+            "description": "The formula-data-frame overload does not accept a paired option; hide or reject paired for that overload in the form/schema validator."
           }
         },
         {
@@ -1575,8 +1582,8 @@
           "index": 7,
           "when": "an operation has a type other than tdc, cumtdc, event or cumevent",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "tmerge condition 7 (an operation has a type other than tdc, cumtdc, event or cumevent): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "Each operation type must be one of tdc, cumtdc, event, or cumevent; validate this finite operation-kind set before calling the function."
           }
         }
       ]
@@ -1760,8 +1767,8 @@
           "index": 4,
           "when": "the options object contains an unknown field",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "TukeyHSD condition 4 (the options object contains an unknown field): the check requires enumerating or validating dynamic object keys."
+            "code": "choice-validation",
+            "description": "TukeyHSD accepts only its declared option fields; reject any unrecognised options key in the ordinary schema validator."
           }
         }
       ]
@@ -2537,8 +2544,7 @@
           "index": 5,
           "when": "margin is NaN",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "twoSampleSurvivalEquivalence condition 5 (margin is NaN): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+            "code": "The condition is NaN-specific for margin. isFinite rejects both NaN and Infinity, and the DSL has no NaN-only predicate; using not isFinite would conflate this condition with a distinct non-finite case."
           }
         },
         {
@@ -2680,8 +2686,8 @@
           "index": 1,
           "when": "alternative is not one of the accepted names or unambiguous abbreviations",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "varTest condition 1 (alternative is not one of the accepted names or unambiguous abbreviations): the check requires enumerating or validating dynamic object keys."
+            "code": "choice-validation",
+            "description": "alternative must be one of the supported variance-test alternatives or an unambiguous abbreviation; validate it with the ordinary form-choice control."
           }
         },
         {
@@ -2920,9 +2926,16 @@
         {
           "index": 4,
           "when": "omega contains a non-finite value",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "vcovHC condition 4 (omega contains a non-finite value): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(options.omega)",
+            "requires": [
+              "options.omega"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2983,8 +2996,8 @@
           "index": 2,
           "when": "paired is specified in formula form",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "wilcoxTest condition 2 (paired is specified in formula form): the needed value is not available through a stable, named input path in this overload."
+            "code": "choice-validation",
+            "description": "The formula-data-frame overload does not accept a paired option; hide or reject paired for that overload in the form/schema validator."
           }
         },
         {
@@ -3435,8 +3448,8 @@
           "index": 4,
           "when": "alternative is not one of the allowed names or unambiguous abbreviations",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "zTest condition 4 (alternative is not one of the allowed names or unambiguous abbreviations): the check requires enumerating or validating dynamic object keys."
+            "code": "choice-validation",
+            "description": "alternative must be one of the supported z-test alternatives or an unambiguous abbreviation; validate it with the ordinary form-choice control."
           }
         },
         {
