@@ -157,6 +157,30 @@ try {
     spec.contract.overloads.find((overload) => overload.id === "formula").resultType = "not-registered";
   }, "references unknown result type ID");
 
+  // The parameterized shared type level-list (levels options, 1.46.0).
+  const tTestLevels = (spec, overloadId) => spec.contract.overloads.find((overload) => overload.id === overloadId).arguments
+    .find((argument) => argument.id === "options").options.find((option) => option.id === "levels");
+  await expectSpecFailure("level-list meaning outside its domain", "functions/hypothesis-tests/t-test.json", (spec) => {
+    tTestLevels(spec, "formula").keys[0].typeParameters.meaning = "nominal";
+  }, 'typeParameters.meaning "nominal" is not one of binary, ordered, reference-first');
+
+  await expectSpecFailure("binary level list without two values", "functions/models/glm.json", (spec) => {
+    tTestLevels(spec, "matrix").keys[0].typeParameters.count = { min: 2 };
+  }, "a binary level list has count 2");
+
+  await expectSpecFailure("level-list values from an unknown input", "functions/hypothesis-tests/chisq-test.json", (spec) => {
+    tTestLevels(spec, "factors").keys[0].typeParameters.valuesFrom = "z";
+  }, "typeParameters.valuesFrom names no input");
+
+  await expectSpecFailure("map of level lists without keys", "functions/hypothesis-tests/t-test.json", (spec) => {
+    delete tTestLevels(spec, "formula").keys;
+  }, "lists its keys");
+
+  await expectFailure("level-list without its parameters", (doc) => {
+    delete doc.types.find((type) => type.id === "level-list").parameters;
+  }, "which declares no parameters", originalRegistry);
+  await writeFile(registryPath, JSON.stringify(originalRegistry, null, 2) + "\n");
+
   // Provenance and pending markers written by scaffold.mjs.
   const scaffoldSpecPath = "functions/descriptive/weighted-mean.json";
   await expectSpecFailure("provenance names an absent field", scaffoldSpecPath, (spec) => {

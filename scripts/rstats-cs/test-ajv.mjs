@@ -262,6 +262,26 @@ try {
         console.log("PASS function: rejects invalid option required-flag types");
       }
 
+      // the keys of a levels option (1.46.0): one of key / keysFrom, and level-list counts of at least 1
+      const levelsOf = (doc) => doc.contract.overloads.find((overload) => overload.id === "formula").arguments
+        .find((arg) => arg.id === "options").options.find((item) => item.id === "levels");
+      for (const [label, mutate] of [
+        ["a levels key with both key and keysFrom", (key) => { key.key = "g"; }],
+        ["a levels key with neither key nor keysFrom", (key) => { delete key.keysFrom; }],
+        ["a level-list count below 1", (key) => { key.typeParameters.count = { min: 0 }; }],
+      ]) {
+        const levelsDocument = JSON.parse(await readFile(validData, "utf8"));
+        mutate(levelsOf(levelsDocument).keys[0]);
+        const levelsPath = join(temporaryDirectory, "function.invalid-levels-key.json");
+        await writeFile(levelsPath, JSON.stringify(levelsDocument, null, 2) + "\n");
+        if (validate(schema, levelsPath).status === 0) {
+          failures += 1;
+          console.error(`FAIL function: schema accepted ${label}`);
+        } else {
+          console.log(`PASS function: rejects ${label}`);
+        }
+      }
+
       const invalidOverloadResultType = JSON.parse(await readFile(validData, "utf8"));
       invalidOverloadResultType.contract.overloads[0].resultType = 42;
       const invalidOverloadResultTypePath = join(temporaryDirectory, "function.invalid-overload-result-type.json");

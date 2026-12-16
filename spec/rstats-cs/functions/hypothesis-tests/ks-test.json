@@ -93,6 +93,7 @@
                 "description": "Formula form: the order of the grouping column's two levels, keyed by the column's name (`{ g: [<x level>, <y level>] }`), as R's `y ~ factor(g, levels = ...)`: the first level is the sample x. Values are matched by their text (numbers and booleans may be given; the empty string is missing); a value not listed is missing and its row is dropped.",
                 "appliesTo": "formula overload only",
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "keys": [],
                 "provenance": {
                   "tsType": "typescript"
                 }
@@ -194,6 +195,18 @@
                 "required": false,
                 "description": "Formula form: the order of the grouping column's two levels, keyed by the column's name (`{ g: [<x level>, <y level>] }`), as R's `y ~ factor(g, levels = ...)`: the first level is the sample x. Values are matched by their text (numbers and booleans may be given; the empty string is missing); a value not listed is missing and its row is dropped.",
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "keys": [
+                  {
+                    "keysFrom": "data",
+                    "appliesTo": "the grouping column of y ~ g",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": 2,
+                      "meaning": "reference-first"
+                    },
+                    "description": "The first level is the sample x (the difference x - y); a value not listed is missing."
+                  }
+                ],
                 "provenance": {
                   "tsType": "typescript"
                 }

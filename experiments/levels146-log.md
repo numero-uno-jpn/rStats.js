@@ -276,3 +276,24 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   src の変更になるので範囲の外)。
 - 後: spec:validate 通過、scaffold --check 差なし、ui-metadata の levels の欄は表示名が契約から (labelSource explicit)、
   widget は record-input のまま。
+
+### ② 共通の型 level-list
+
+- common-types.schema に `parameters` (型を使う側が書く引数: id・required・description・acceptedValues)。`level-list` が
+  `count` (必須: 整数 = ちょうど、`{ "min": n }` = 以上)・`meaning` (必須: binary / ordered / reference-first)・
+  `valuesFrom` (任意: 同じ overload の入力の path) を宣言。`level-list-or-map` (btm の、鍵なしの並びか map) を追加。
+- function.schema: 選択肢 (と引数) に `typeParameters` (鍵なしの並び) と `keys` (map の鍵ごと: `key` か `keysFrom` のどちらか
+  一方、`appliesTo`、`type`、`typeParameters`、`description`)。
+  - `keysFrom` は鍵を入力から取る場合: 式の data の列 (`data`)、record の引数の名前 (aggregate の `by`、balTab の
+    `covariates`、naiveBayes の `x`)、因子の並びの位置 (split の `f[0]`…、tapply の `index[0]`…)。値はその鍵の指す入力から
+    なので valuesFrom は書かない。式の列の役割 (段階 (c)) までは `appliesTo` に文で役割 (「Surv() のイベントの列」など)。
+- validate.mjs: parameters の宣言の形、typeParameters の名前と値 (meaning は共通の型の acceptedValues)、必須の parameters、
+  binary は count 2、valuesFrom・keysFrom が overload の入力 (引数 → 選択肢か record の欄。構造を契約が書いていない引数の下は
+  そのまま認める: pilot.status)、level-list の map は keys が必須 (空なら「この overload ではどの鍵もない」)、鍵の重複
+  (key と appliesTo の組)。test-bootstrap に 5 つ (meaning の値・binary の数・valuesFrom・keys なし・parameters のない
+  level-list)、test-ajv に 3 つ (key と keysFrom の両方・どちらもなし・count 0)。
+- README に「Level lists」の節と検証の項目。
+- 手書きの 5 関数の keys: tTest・wilcoxTest・ksTest は式の群の列 (count 2、reference-first: 1 番目が x)、配列の形は
+  keys [] 。chisqTest の factors は x・y (ordered)、counts は []。glm の式は 2 項の応答 (reference-first: 1 番目が失敗) と
+  右辺の因子 (reference-first)、行列は y (binary、appliesTo 2 項の族)。
+- spec:validate 通過、scaffold --check 差なし (keys・typeParameters は手書きの欄として残る)。

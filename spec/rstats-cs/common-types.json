@@ -4645,14 +4645,45 @@
     {
       "id": "level-list",
       "kind": "vector",
-      "description": "The values of one input in order, as R's factor(x, levels = ...): distinct level-value items, none missing. Which order means what (the coding of two values, an ordinal scale, the reference first) and how values not listed are treated are stated by the contract that uses it.",
-      "itemType": "level-value"
+      "description": "The values of one input in order, as R's factor(x, levels = ...): distinct level-value items, none missing. A contract states for each use how many values (count), what the order means (meaning) and, for an argument, which input the values come from (valuesFrom); how values not listed are treated is stated by the function.",
+      "itemType": "level-value",
+      "parameters": [
+        {
+          "id": "count",
+          "required": true,
+          "description": "The number of values: exactly n (an integer; 2 for a binary coding) or at least n ({ \"min\": n }; the function checks the number of groups it needs)."
+        },
+        {
+          "id": "meaning",
+          "required": true,
+          "description": "binary: exactly two values, the first coded 0 and the second 1 (censored/event, control/case, control/treated, failure/success). ordered: the order is used as given, as a scale or sequence (an ordinal response's categories lowest first, doses, rating categories) or as the order of the output (groups, table rows, classes); no value is a reference. reference-first: the first value is the reference category (the baseline of treatment contrasts, the control group of many-to-one comparisons, the base class, the sample x of a two-group formula) and sets the direction of differences; the rest are in output order.",
+          "acceptedValues": [
+            "binary",
+            "ordered",
+            "reference-first"
+          ]
+        },
+        {
+          "id": "valuesFrom",
+          "required": false,
+          "description": "The input of the same overload whose distinct non-missing values are the candidates: an argument ID, then option or record-field IDs joined by dots (status, options.group, pilot.status). Omitted when the key is a data-frame column or a name in a record (the values then come from the entry the key names; the roles of formula columns are specified later)."
+        }
+      ]
     },
     {
       "id": "level-list-map",
       "kind": "map",
-      "description": "A levels option: level lists keyed by the input they order (an argument name such as status or g, a path into an argument such as pilot.status, or a data-frame column of a formula). The contract states the keys it accepts and the meaning of each list.",
+      "description": "A levels option: level lists keyed by the input they order (an argument name such as status or g, a path into an argument such as pilot.status, a data-frame column of a formula, a name in a record argument). The contract lists the keys it accepts (keys) with each list's parameters.",
       "valueType": "level-list"
+    },
+    {
+      "id": "level-list-or-map",
+      "kind": "semantic",
+      "description": "Either one level list (keyless, for the one input the function orders) or a level-list-map of several keys.",
+      "variants": [
+        "level-list",
+        "level-list-map"
+      ]
     },
     {
       "id": "level-input-vector",

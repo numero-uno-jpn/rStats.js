@@ -424,6 +424,32 @@
                   "order": 9
                 },
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "keys": [
+                  {
+                    "keysFrom": "data",
+                    "appliesTo": "a binomial response given as labels",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "reference-first"
+                    },
+                    "description": "The first level is the failure, the others success."
+                  },
+                  {
+                    "keysFrom": "data",
+                    "appliesTo": "a factor on the right-hand side",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "reference-first"
+                    },
+                    "description": "The first level is the reference (the baseline of treatment contrasts)."
+                  }
+                ],
                 "provenance": {
                   "tsType": "typescript"
                 }
@@ -855,6 +881,19 @@
                   "order": 10
                 },
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "keys": [
+                  {
+                    "key": "y",
+                    "appliesTo": "the binomial and quasibinomial families",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": 2,
+                      "meaning": "binary",
+                      "valuesFrom": "y"
+                    },
+                    "description": "[<failure value>, <success value>]."
+                  }
+                ],
                 "provenance": {
                   "tsType": "typescript"
                 }

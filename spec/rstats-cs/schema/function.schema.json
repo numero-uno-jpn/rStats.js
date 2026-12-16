@@ -404,6 +404,16 @@
         },
         "llmModel": {
           "$ref": "#/$defs/llmModel"
+        },
+        "typeParameters": {
+          "$ref": "#/$defs/typeParameters"
+        },
+        "keys": {
+          "type": "array",
+          "description": "The keys a map-typed argument accepts in this overload.",
+          "items": {
+            "$ref": "#/$defs/mapKey"
+          }
         }
       }
     },
@@ -946,6 +956,16 @@
         },
         "llmModel": {
           "$ref": "#/$defs/llmModel"
+        },
+        "typeParameters": {
+          "$ref": "#/$defs/typeParameters"
+        },
+        "keys": {
+          "type": "array",
+          "description": "The keys a map-typed option accepts in this overload (empty: none applies here).",
+          "items": {
+            "$ref": "#/$defs/mapKey"
+          }
         }
       }
     },
@@ -1029,6 +1049,105 @@
       "type": "string",
       "pattern": "^[a-z0-9-]+/[a-z0-9.-]+$",
       "description": "The OpenRouter model ID that wrote the fields of this object whose provenance is llm (or verified after an llm write)."
+    },
+    "typeParameters": {
+      "type": "object",
+      "description": "The parameters of a parameterized shared type (common-types.json `parameters`) for this use; scripts/rstats-cs/validate.mjs checks them against the declaring type. level-list: count, meaning, valuesFrom.",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "description": "level-list: the number of values, exactly (an integer) or at least ({ min }).",
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "min"
+              ],
+              "properties": {
+                "min": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          ]
+        },
+        "meaning": {
+          "type": "string",
+          "minLength": 1,
+          "description": "level-list: what the order means (common-types.json lists the values)."
+        },
+        "valuesFrom": {
+          "type": "string",
+          "minLength": 1,
+          "description": "level-list: the input whose distinct values are listed: an argument ID, then option or record-field IDs joined by dots (options.group, pilot.status)."
+        }
+      }
+    },
+    "mapKey": {
+      "type": "object",
+      "description": "One key of a map-typed value (such as a levels option): an exact key, or keys taken from an input (the names of a record argument, the columns of a formula's data frame, the positions of a list of factors), with the type of the value under it.",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The exact key."
+        },
+        "keysFrom": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The input the keys come from (an argument ID or a dotted path); the value of each key then comes from the entry it names."
+        },
+        "appliesTo": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Which keys or calls the entry describes (a role of a formula column, a family), in prose until roles are specified."
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Shared type ID of the value under the key (the map's valueType)."
+        },
+        "typeParameters": {
+          "$ref": "#/$defs/typeParameters"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "key"
+          ],
+          "not": {
+            "required": [
+              "keysFrom"
+            ]
+          }
+        },
+        {
+          "required": [
+            "keysFrom"
+          ],
+          "not": {
+            "required": [
+              "key"
+            ]
+          }
+        }
+      ]
     }
   }
 }
