@@ -1,10 +1,10 @@
 # Preflight verification summary
 
-- conditions: 3
-- expressions: 2
-- unsupported: 1
-- triggerTrue: 2
-- baselineFalse: 2
-- noBaselineCalls: 0
-- baselineUnknown: 0
-- verified: 2
+- conditions: 1104
+- expressions: 247
+- unsupported: 857
+- triggerTrue: 229
+- baselineFalse: 235
+- noBaselineCalls: 4
+- baselineUnknown: 4
+- verified: 217
