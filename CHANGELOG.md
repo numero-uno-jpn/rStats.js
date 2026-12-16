@@ -11,6 +11,37 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 ### Added
 
+- **`levels`: the coding and the order of categories.** An option `levels`, a record from an argument's name (or, in a
+  formula, a column's) to its values in order, as R's `factor(x, levels = ...)` (briefs/levels/design-a-levels.ja.md):
+  two values `[<0 value>, <1 value>]` for the event of the survival functions (`status` of `survfit`, `survdiff`,
+  `coxph`, `survfitCoxph`, `rmst2` (and its `arm`) and `survivalROC`, `event` of `survreg`, the event column of
+  `Surv()` in the formulas of `coxph`, `survreg`, `survfit`, `coxme` and `survSplit`), the response of `clogit`, `glm`
+  (matrix form, binomial),
+  `svyglm`, `glmnet` and `cvGlmnet` (binomial), `geeglm`, `btm` (`outcome`) and `cochranQTest`, the treatment of
+  `match`, `weightit`, `balTab` (`tr`) and `trimWeights` (`treat`), and the pilot data of `ssizeCT`, `powerCT`,
+  `ssizeEpi`, `powerEpi` and `numDEpi`; an order, whose first value is the control of the many-to-one tests
+  (`dunnettTest`, `kwManyOneDunnTest`, `manyOneUTest`, `kwManyOneConoverTest`, `glhtDunnett`, `frdManyOneNemenyiTest`,
+  `williamsTest`, `shirleyWilliamsTest`), sets the direction of the pairs of the all-pairs tests (`pairwiseTTest`,
+  `pairwiseWilcoxTest`, `TukeyHSD`, `kwAllPairsDunnTest` and the other `kwAllPairs*`, `dunnTest`, `tukeyTest`,
+  `gamesHowell`, `dscf`, `scheffeTest`, `tamhaneT2`, `frdAllPairsConoverTest`), the first sample (`x`) of the formulas
+  of `tTest`, `wilcoxTest`, `varTest`, `ansariTest`, `moodTest` and `ksTest`, the treatments of `pageTest` and
+  `free1way` (`groups`), the rows and columns of `chisqTest` and `mcnemarTest` (two factors), the weights of `kappa2`,
+  the causes and groups of `cuminc`, the groups of `survfit` and `survdiff`, the classes of `naiveBayes`, `lda` and
+  `glmnet` (multinomial), and the order of the output of `tableOneSmd`, `tapply`, `split` and `aggregate`. Values are
+  matched as R's `as.character` (numbers by their 15 significant digits, booleans as `"TRUE"` and `"FALSE"`); `null`,
+  `undefined`, NaN and the empty string stay missing (D1488). In the array forms a value not listed is an error (a
+  RangeError named `LevelsError`, with `messageId` and `params`; D1489); in a formula it is missing, as with R's
+  `factor()`, and its row is left out (`dataUsage`'s reason `notInLevels`; an error with `naAction: "fail"`). A key
+  that is neither a column of the data nor a variable of the formula gives a warning. The existing `levels` options
+  (`glm`, `glmer`, `multinom`, `polr`, `clm`, `clmm`, `lda`, `modelMatrix`, `jonckheereTest`, `xtabs`, `loglm`,
+  `balTab`, `btm`, `multiclassRoc`) take numbers and booleans too, with the same meaning; `lda`'s `groupLevels` stays.
+  Compared with R on the data coded by `factor(x, levels = ...)` (experiments/levels146/01-05), and every function's
+  call with labels and `levels` against its call on the data recoded by hand, whole results
+  (test/levels146Same.test.ts). Where R differs: `geeglm` takes a factor response that R's stops on (D1490); a control
+  group without observations is an error, where PMCMRplus takes the next level as the control (D1491); `kappa2`
+  weighs the categories in the order given, where irr sorts them as text (D1492). The types `LevelValue`,
+  `LevelsOption` and `LevelsErrorId`; new options arguments for `cochranQTest`, `dscf`, `gamesHowell`, `tukeyTest`,
+  `scheffeTest`, `tapply`, `split` and `aggregate`.
 - **`dataUsage`: the observations used and left out.** Every hypothesis test and model fit (299 functions:
   `experiments/levels146/06-datausage/targets.json`), and every result made from a fit (summaries, analyses of
   variance, confidence intervals, predictions, estimated marginal means, ...), reports in its field `dataUsage` what it
@@ -30,14 +61,39 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
   "(2 observations deleted due to missingness)" where a fit had it.
 - **rStats-CS:** the shared type `data-usage` (with `data-usage-unit`, `data-drop`, `data-drop-reason`) and the result
   field `dataUsage` in the contracts of 297 functions (written by the scaffold from TypeScript; the hand-written
-  contracts and their record types list it too); the check of the TypeScript shapes verifies recursive types.
-- The analysis guide's chapter 14 (missing values) has a section on `dataUsage`.
+  contracts and their record types list it too); the check of the TypeScript shapes verifies recursive types. For
+  `levels`, the shared type `level-list` (with `count`, `meaning`: binary, ordered or reference-first, and
+  `valuesFrom`), `level-list-map` and its `keys` (`key` or `keysFrom`) in the contracts of 80 functions; the unused
+  `factor-level-map` is removed.
+- The analysis guide's chapter 14 (missing values) has a section on `dataUsage`, and the new chapter 16 is on `levels`
+  (the labels of events, the control group, and the options that existed before, such as `roc`'s `levels`).
+- **`pageTest`'s formula form takes `naAction`** (`"omit"`, the default, or `"fail"`), as the formula forms of
+  `friedmanTest` and `quadeTest` (PMCMRplus's `pageTest` has no formula form; experiments/levels146/09-fixes/01).
+- **`coxph`'s formula form takes `id`** (an array parallel to the rows of the data, or a column's name), as survival's
+  `coxph(..., id = id)`: rows with a missing id are left out (an error with `naAction: "fail"`), `nId` is R's `n.id`,
+  an id with more than one event among the rows used makes the variance robust, clustered by id unless the formula
+  has `cluster()`, and with `Surv(start, stop, status)` `dataUsage` counts the subjects. Not with a frailty() or tt()
+  term, and `survfitCoxph` refuses a fit whose variance the ids made robust (D1493). experiments/levels146/09-fixes/02,
+  03.
 
 ### Changed
 
 - The results of `confint`, `predict`, `glmConfint`, `glmPredict`, `confintRma`, `predictRma`, `predictRmaMv`,
   `regtest`, `netmeasures`, `netsplit`, `predictLoess`, `boxTest`, `dmTest` and `checkresiduals` declare `dataUsage` in
   their types.
+
+### Fixed
+
+- **`emmeans`** (and the reference grid) of an `lm` or `glm` fit whose numeric column the formula's `levels` made a
+  factor took the column as a covariate, reduced it to its mean and stopped on "factor dose has new level ..."; the
+  grid now reads the fit's factors in the order of `levels`, as R's emmeans (experiments/levels146/05; EM1).
+- **`metamean`** left out a study with a missing mean without a word, where a missing study value is an error in the
+  other meta functions (D1425); a missing or infinite mean is now the error "metamean: means must be finite" (DU1).
+- **`coxph` with `id` and without `start`** (one or more rows per subject, right-censored) gave the model-based
+  variance when an id had more than one event, and `robust: true` clustered by row; as R, the variance is now robust
+  and clustered by id with or without `start` (experiments/levels146/09-fixes/02, 03; DU2).
+- **`qccGroups`** made an observation whose sample id is NaN a group of its own ("NaN") but left it out with a `null`
+  id; a NaN id is now missing too, as R's NA (R makes its NaN a group; D1494, DU3).
 
 ## 1.45.1 - 2026-12-16
 

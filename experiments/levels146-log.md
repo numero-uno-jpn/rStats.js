@@ -912,3 +912,22 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   残りの 17 件 (mqcc の crash 8 など) は前回と同じ。
 - 仕様は scaffold が summary を更新しただけ。validate 通過。日本語の API 1 件。fuzzCoverage は通る。
 - 範囲外 (直していない): id がすべて欠測のとき、rStats.js は空の結果 (names [] ・groups []) を返す (R はエラー、前から同じ)。
+
+### 5. CHANGELOG と誤りの台帳
+- CHANGELOG 1.46.0 (Unreleased): Added の先頭に段階 (a) の `levels` の項 (設計書と段階 (a) の記録から: 2 値と順序の対象、
+  値の照合、欠測、配列はエラー・式は欠測 (notInLevels・fail でエラー)、鍵の警告、既存の levels の型の拡張、R との照合と
+  levels146Same、D1488〜D1492、型、新しい options 引数)。rStats-CS の項に level-list などと factor-level-map の削除、手引き
+  16 章、pageTest の naAction と coxph の式の id の項を Added に。新しい Fixed の節に EM1 (段階 (a) の emmeans。台帳には
+  あったが CHANGELOG に無かった)・DU1 (metamean)・DU2 (coxph の id、start なし)・DU3 (qccGroups)。
+- reliability/bugs.json に DU1〜DU3 (EM1 と同じ形、EM1 の 4 字下げの書式に合わせて末尾に文字で足した)。接頭辞 DU は
+  「1.46.0 段階 (b) の dataUsage の後の修正で」の意味 (Choice U31)。
+  - DU1 metamean: since 1.43.0 (D1425 でほかの meta の関数が欠測をエラーにした版。それより前は metamean の挙動も meta と
+    同じで誤りではなかった)、low、foundBy review (段階 (b) のエージェントが読んで気づいた)。
+  - DU2 coxph の id (start なし): since null (配列の形の id は 1.4.0 からだが、start なしで受け付けた最初の版は確かめて
+    いない)、medium (黙ってモデルに基づく分散)、foundBy test (R の probe)。
+  - DU3 qccGroups: since 1.44.1 (D2 で NaN を群にした版)、low、foundBy contract。
+  - 段階 (a) で直した frdAllPairsConoverTest の levels の無視・jonckheereTest の論理値・chisqTest の度数の形などは、どれも
+    1.46.0 で足した levels の中の誤りで、公開済みの版には無いので台帳に入れない。
+- Choice U31 (推奨で実装): 台帳の接頭辞 DU。他の案: 分野ごとの新しい接頭辞 (MT10 のように既存の分野の続き)。理由: EV・OR・PF・
+  EM のように、見つけた作業ごとにまとまった接頭辞にしてきたため。docs/reliability.md は公開の手順で生成するので触っていない
+  (EM1 のときと同じ)。
