@@ -186,6 +186,6 @@
 
 - 対象: `conditions/causal-1.json` の 11 関数・**48 条件**。すべての条件に disposition を付与し、未処理を残していない。
 - 式: **25 件**を限定 DSL の式として `status: "pending"` で記録。長さ不一致、有限性、正整数、範囲、選択肢値の比較など、呼び出し前に値から決まる条件に限定した。
-- 未対応: **23 件**を `preflightUnsupported` に記録。理由別内訳は choice-validation 6、requires-fit 4、requires-computation 3、unsupported-structure 8、data-unavailable 1、natural-language 0。条件により form validator が既に扱うもの、モデル適合・distinct 値計算・任意列の走査が必要なものを明示した。
+- 未対応: **23 件**を `preflightUnsupported` に記録。理由別内訳は choice-validation 7、requires-fit 4、requires-computation 5、unsupported-structure 6、data-unavailable 1。条件により form validator が既に扱うもの、モデル適合・distinct 値計算・任意列の走査が必要なものを明示した。
 - 検証: trigger は実行していない。式の status はすべて pending のままで、verified へ変更していない。apply / schema / verifier の実行結果は未取得であり、次の check で確認する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、設計書、条件入力 JSON、既存の DSL 実装・検証スクリプト、契約の公開記述のみを根拠にした。trigger を実行せず、関数本体・ソース抜粋も参照していない。
