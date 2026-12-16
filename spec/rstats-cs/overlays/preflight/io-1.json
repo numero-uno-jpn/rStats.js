@@ -9,8 +9,8 @@
           "index": 0,
           "when": "levels is not one of default, labels, values or both",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires inspecting a collection, matrix shape, row-wise relationship, or dynamic grouping structure not yet expressible by the restricted DSL."
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
           }
         },
         {
@@ -32,7 +32,7 @@
           "when": "an option name is not one of the known readCsv options",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -46,7 +46,7 @@
           "when": "an option name is not one of the known options of readCsv2",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -60,7 +60,7 @@
           "when": "an option name is not one of the known readDelim options",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -74,7 +74,7 @@
           "when": "an option name is not one of the known options",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -88,7 +88,7 @@
           "when": "an option name is not known to readDta",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         },
         {
@@ -132,7 +132,7 @@
           "when": "an option name is not a known option of readSas",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -238,7 +238,7 @@
           "when": "an option name is not known to readXpt",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
