@@ -51,3 +51,11 @@
 - 根拠: 各欄の契約・TSDoc の説明に基づく `evidence` を overlay に記録。data-frame 全体やモデル object は列そのものではないため role を付けていない。
 - 検査: overlay の apply / schema validate / scaffold check はこの環境では実行していない。ユーザー側の検査結果を待つ。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、入力一覧と当該 repo の契約・TSDoc の説明のみを根拠にした。関数本体・ソース抜粋は参照していない。
+
+## 区切り B — descriptive-1 (2026-12-16)
+
+- 対象: `inputs/descriptive-1.json` (72 関数)。根拠が明示された数値サンプル・応答・予測子・群・重み・度数入力に限定して付与。
+- 付与: **42 欄**。numeric sample / observations は continuous response、lowess の x/y は predictor/response、density・weightedMean の重みは weight、medianChart の values/groups は response/group、paretoChart の category frequencies は count frequency、qccGroups の sample identifier は group とした。
+- 未判定: その他の関数・欄。data frame 全体、変換・整形用の列指定、単なる数値設定、説明が空の欄は推測で分類していない。
+- 検査: apply / schema validate / scaffold check は未実行。overlay の JSON 構造は取得後に parse し、重複関数エントリを統合した。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、入力一覧と当該 repo の契約・TSDoc の説明のみを根拠にした。関数本体・ソース抜粋は参照していない。
