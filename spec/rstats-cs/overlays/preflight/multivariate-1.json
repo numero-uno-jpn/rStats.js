@@ -227,16 +227,9 @@
         {
           "index": 7,
           "when": "k is not a whole number",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "not isInteger(k)",
-            "requires": [
-              "k"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For ckmeans, the verifier could not establish that this guard stays false on valid input: the trigger-side result was true, but at least one baseline result was unknown. The expression `not isInteger(k)` has no demonstrated safe separation for \"k is not a whole number\", so it is withdrawn to avoid an uncertain preflight warning."
           }
         }
       ]
@@ -1206,14 +1199,9 @@
         {
           "index": 2,
           "when": "neither x nor covmat is supplied",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "x == null and options.covmat == null",
-            "requires": [],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for princomp#2 evaluates false under `x == null and options.covmat == null`, so the expression misses the observed condition \"neither x nor covmat is supplied\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         },
         {
@@ -1241,16 +1229,9 @@
         {
           "index": 0,
           "when": "the loadings matrix contains NaN or an infinite value",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "not allFinite(x)",
-            "requires": [
-              "x"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The expression `not allFinite(x)` also evaluates true for a recorded valid promax call. It therefore violates the required false-on-valid-input property for \"the loadings matrix contains NaN or an infinite value\"; the available input context does not support a narrower safe guard, so this condition remains a function-level validation."
           }
         },
         {
