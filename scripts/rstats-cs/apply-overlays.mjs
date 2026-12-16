@@ -35,11 +35,12 @@ async function walk(dir) {
 }
 for (const path of await walk(resolve(overlayRoot, "roles"))) {
   const overlay = await readJson(path); summary.roleFiles++;
-  const specPath = overlay.file;
+  for (const entry of (overlay.functions ?? [overlay])) {
+  const specPath = entry.file;
   if (!catalogByFile.has(specPath)) { summary.missing.push({ path: relative(root,path), reason: "function file not in catalog", file: specPath }); continue; }
   const targetPath = resolve(specRoot, specPath);
   const spec = await readJson(targetPath);
-  for (const item of overlay.overloads ?? []) {
+  for (const item of entry.overloads ?? []) {
     const overload = spec.contract.overloads.find((entry) => entry.id === item.overload);
     if (!overload) { summary.missing.push({ path: relative(root,path), reason: "overload not found", overload: item.overload }); continue; }
     for (const [key, descriptor] of Object.entries(item.arguments ?? {})) {
@@ -67,13 +68,15 @@ for (const path of await walk(resolve(overlayRoot, "roles"))) {
     }
   }
   await writeJson(targetPath, spec);
+  }
 }
 for (const path of await walk(resolve(overlayRoot, "preflight"))) {
   const overlay = await readJson(path); summary.preflightFiles++;
-  if (!catalogByFile.has(overlay.file)) { summary.missing.push({ path: relative(root,path), reason: "function file not in catalog", file: overlay.file }); continue; }
-  const targetPath = resolve(specRoot, overlay.file);
+  for (const entry of (overlay.functions ?? [overlay])) {
+  if (!catalogByFile.has(entry.file)) { summary.missing.push({ path: relative(root,path), reason: "function file not in catalog", file: entry.file }); continue; }
+  const targetPath = resolve(specRoot, entry.file);
   const spec = await readJson(targetPath);
-  for (const item of overlay.conditions ?? []) {
+  for (const item of entry.conditions ?? []) {
     const condition = spec.errors?.conditions?.[item.index];
     if (!condition) { summary.missing.push({ path: relative(root,path), reason: "condition index not found", index: item.index }); continue; }
     if (condition.when !== item.when) { summary.missing.push({ path: relative(root,path), reason: "condition when mismatch", index: item.index, expected: item.when, actual: condition.when }); continue; }
@@ -83,6 +86,7 @@ for (const path of await walk(resolve(overlayRoot, "preflight"))) {
     else summary.missing.push({ path: relative(root,path), reason: "condition has no disposition", index: item.index });
   }
   await writeJson(targetPath, spec);
+  }
 }
 console.log(JSON.stringify(summary, null, 2));
 if (summary.missing.length) process.exitCode = 1;

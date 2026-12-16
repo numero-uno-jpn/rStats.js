@@ -1,18 +1,21 @@
 #!/usr/bin/env node
 /**
- * Verify preflight expressions against stored trigger examples and matching baseline calls.
- * Trigger payloads are parsed as data; no rStats.js function is imported or executed.
+ * Verify preflight expressions against stored trigger examples and baseline calls.
+ * Payloads are treated as data; no rStats.js function is imported or executed.
  */
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { evaluatePreflightExpression } from "./lib/preflight-expr.mjs";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-const readJson = async (path) => JSON.parse(await readFile(path,"utf8"));
-const base = await readJson(resolve(root,"experiments/levels146/11-cd/base-calls.json"));
-const overlayRoot = resolve(root,"spec/rstats-cs/overlays/preflight");
-const files = (await readdir(overlayRoot)).filter((name)=>name.endsWith(".json")).sort();
-const failures = [], summary = { expressions: 0, triggerTrue: 0, baselineFalse: 0, verified: 0, unsupported: 0 };
+const readJson = async (path) => JSON.parse(await readFile(path, "utf8"));
+const catalog = await readJson(resolve(root, "spec/rstats-cs/catalog.json"));
+const base = await readJson(resolve(root, "experiments/levels146/11-cd/base-calls.json"));
+const inputDir = resolve(root, "experiments/levels146/11-cd/conditions");
+const overlayDir = resolve(root, "spec/rstats-cs/overlays/preflight");
+const files = (await readdir(overlayDir)).filter((name) => name.endsWith(".json")).sort();
+const failures = [];
+const summary = { conditions: 0, expressions: 0, unsupported: 0, triggerTrue: 0, baselineFalse: 0, verified: 0 };
 function decode(value) {
   if (Array.isArray(value)) return value.map(decode);
   if (!value || typeof value !== "object") return value;
@@ -20,49 +23,64 @@ function decode(value) {
   if (value.$num === "Infinity") return Infinity;
   if (value.$num === "-Infinity") return -Infinity;
   if (value.$undefined === true) return undefined;
-  return Object.fromEntries(Object.entries(value).map(([key,item])=>[key,decode(item)]));
+  if (value.$typed && Array.isArray(value.values)) return value.values.map(decode);
+  return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, decode(item)]));
 }
-function contextFor(overload, args) {
+function namedValues(overload, args) {
   const values = {};
-  for (const [index,arg] of (overload.arguments ?? []).entries()) if (index < args.length) values[arg.id] = args[index];
+  (overload.arguments ?? []).forEach((arg, index) => { if (index < args.length) values[arg.id] = decode(args[index]); });
   return values;
 }
 for (const name of files) {
-  const overlay = await readJson(resolve(overlayRoot,name));
-  const conditionFile = resolve(root,"experiments/levels146/11-cd/conditions",name);
-  let conditions = [];
-  try { conditions = (await readJson(conditionFile)).find((entry)=>entry.file===overlay.file)?.conditions ?? []; } catch {}
-  for (const item of overlay.conditions ?? []) {
-    if (!item.preflight) { if (item.preflightUnsupported) summary.unsupported++; continue; }
-    summary.expressions++;
-    const source = conditions.find((condition)=>condition.index===item.index && condition.when===item.when);
-    const trigger = source?.trigger ? decode(JSON.parse(source.trigger)) : null;
-    const args = trigger?.arguments;
-    const triggerOverload = item.preflight.overloads[0];
-    const triggerValues = args ? contextFor({arguments:[]},args) : {};
-    const namedValues = {};
-    if (args) {
-      const contractArgs = item.argumentNames ?? [];
-      contractArgs.forEach((key,index)=>{ if(index<args.length) namedValues[key]=args[index]; });
+  const overlay = await readJson(resolve(overlayDir, name));
+  const conditionInput = await readJson(resolve(inputDir, name));
+  for (const entry of overlay.functions ?? [overlay]) {
+    const sourceEntry = conditionInput.find((item) => item.file === entry.file);
+    const catalogEntry = catalog.catalog.find((item) => item.spec === entry.file);
+    if (!sourceEntry || !catalogEntry) {
+      failures.push({ file: name, function: entry.function, reason: "source function or catalog entry missing" });
+      continue;
     }
-    const triggerResult = args ? evaluatePreflightExpression(item.preflight.expression,namedValues) : undefined;
-    if (triggerResult === true) summary.triggerTrue++;
-    const candidates = base.functions?.find((fn)=>fn.name===overlay.function)?.calls ?? [];
-    const baselineResults = [];
-    for (const call of candidates) {
-      const callArgs = decode(call.args ?? []);
-      const valueMap = {};
-      (item.argumentNames ?? []).forEach((key,index)=>{ if(index<callArgs.length)valueMap[key]=callArgs[index]; });
-      baselineResults.push(evaluatePreflightExpression(item.preflight.expression,valueMap));
+    const contract = await readJson(resolve(root, "spec/rstats-cs", entry.file));
+    const baseEntry = base.functions.find((item) => item.contractId === catalogEntry.id);
+    for (const item of entry.conditions ?? []) {
+      summary.conditions++;
+      if (!item.preflight) { if (item.preflightUnsupported) summary.unsupported++; continue; }
+      summary.expressions++;
+      const source = sourceEntry.conditions.find((condition) => condition.index === item.index && condition.when === item.when);
+      const trigger = source?.trigger ? decode(JSON.parse(source.trigger)) : null;
+      const triggerArgs = trigger?.arguments;
+      let triggerPass = false;
+      const testedBaseline = [];
+      for (const overloadId of item.preflight.overloads) {
+        const overload = contract.contract.overloads.find((candidate) => candidate.id === overloadId);
+        if (!overload) continue;
+        const candidates = sourceEntry.overloads.includes(overloadId) && Array.isArray(triggerArgs)
+          ? [triggerArgs] : [];
+        for (const args of candidates) {
+          const value = evaluatePreflightExpression(item.preflight.expression, namedValues(overload, args));
+          if (value === true) triggerPass = true;
+        }
+        for (const call of baseEntry?.calls ?? []) {
+          const args = call.args ?? [];
+          const required = overload.arguments.filter((arg) => arg.required).length;
+          const maximum = overload.arguments.some((arg) => arg.rest) ? Infinity : overload.arguments.length;
+          if (args.length < required || args.length > maximum) continue;
+          testedBaseline.push(evaluatePreflightExpression(item.preflight.expression, namedValues(overload, args)));
+        }
+      }
+      if (triggerPass) summary.triggerTrue++;
+      const baselinePass = testedBaseline.length > 0 && testedBaseline.every((value) => value === false);
+      if (baselinePass) summary.baselineFalse++;
+      if (triggerPass && baselinePass) {
+        summary.verified++;
+        if (process.argv.includes("--write")) item.preflight.status = "verified";
+      } else failures.push({ file: name, function: entry.function, index: item.index, triggerTrue: triggerPass, baselineResults: testedBaseline });
     }
-    const baselineFalse = baselineResults.length>0 && baselineResults.every((value)=>value===false);
-    if (baselineFalse) summary.baselineFalse++;
-    if (triggerResult===true && baselineFalse) { summary.verified++; if(process.argv.includes("--write")) item.preflight.status="verified"; }
-    else failures.push({file:name,index:item.index,triggerResult,baselineResults});
   }
-  if(process.argv.includes("--write")) await writeFile(resolve(overlayRoot,name),JSON.stringify(overlay,null,2)+"\n");
+  if (process.argv.includes("--write")) await writeFile(resolve(overlayDir, name), JSON.stringify(overlay, null, 2) + "\n");
 }
-await writeFile(resolve(root,"experiments/levels146/11-cd/preflight-verification-summary.md"),
-  "# Preflight verification summary\n\n"+Object.entries(summary).map(([key,value])=>"- "+key+": "+value).join("\n")+"\n");
-await writeFile(resolve(root,"experiments/levels146/11-cd/preflight-verification-failures.json"),JSON.stringify(failures,null,2)+"\n");
-console.log(JSON.stringify(summary,null,2));
+await writeFile(resolve(root, "experiments/levels146/11-cd/preflight-verification-summary.md"),
+  "# Preflight verification summary\n\n" + Object.entries(summary).map(([key, value]) => "- " + key + ": " + value).join("\n") + "\n");
+await writeFile(resolve(root, "experiments/levels146/11-cd/preflight-verification-failures.json"), JSON.stringify(failures, null, 2) + "\n");
+console.log(JSON.stringify(summary, null, 2));
