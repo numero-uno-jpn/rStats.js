@@ -803,11 +803,11 @@ const messages: Record<string, string> = {
   omittingStudy: "Se omite {study}",
   addingStudy: "Se añade {study} (k={k})",
   heterogeneity: "Heterogeneidad",
-  heterogeneityTest: "Prueba de heterogeneidad",
 };
 
 /** The method names and names of estimates of the tests (the English strings the results carry) */
 const terms: Record<string, string> = {
+  TE: "efecto del tratamiento",
   "Welch Two Sample t-test": "Prueba t de Welch para dos muestras",
   " Two Sample t-test": "Prueba t para dos muestras",
   "Two Sample t-test": "Prueba t para dos muestras",
