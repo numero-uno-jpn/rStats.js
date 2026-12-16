@@ -652,22 +652,50 @@ function metaSummary(x: Obj, ctx: Ctx): Block[] {
       ]});
   }
   if ([x["Q"],x["df.Q"],x["pval.Q"]].every((v) => typeof v === "number" && Number.isFinite(v))) {
-    head.push(line(msg("heterogeneityTest", { df: ctx.num(x["df.Q"] as number), value: ctx.num(x.Q as number), p: ctx.pval(x["pval.Q"] as number) })));
+    head.push(line(msg("metaHeterogeneityTest", { df: ctx.num(x["df.Q"] as number), value: ctx.num(x.Q as number), p: ctx.pval(x["pval.Q"] as number) })));
   }
-  if (rows.length) head.push({ type: "table", title: msg("pooledEstimates"),
-    columns: [{ term: measure }, { label: "confInt" }, { label: "statistic" }, { label: "pValue" }],
-    rowNames: rows.map((p) => msg(p === "common" ? "commonEffectModel" : "randomEffectsModel")),
-    cells: rows.map((p) => [ctx.num(trans(x[`TE.${p}`] as number)),
-      `[${ctx.num(trans(x[`lower.${p}`] as number))}; ${ctx.num(trans(x[`upper.${p}`] as number))}]`,
-      ctx.num(x[`statistic.${p}`] as number), ctx.pval(x[`pval.${p}`] as number)]) });
+  const hasPrediction = [x["seTE.predict"], x["lower.predict"], x["upper.predict"]].every((v) => typeof v === "number" && Number.isFinite(v));
+  if (rows.length || hasPrediction) {
+    const pooledRows = rows.map((p) => ({
+      name: msg(p === "common" ? "commonEffectModel" : "randomEffectsModel"),
+      effect: ctx.num(trans(x[`TE.${p}`] as number)),
+      se: typeof x[`seTE.${p}`] === "number" ? ctx.num(x[`seTE.${p}`] as number) : "",
+      interval: `[${ctx.num(trans(x[`lower.${p}`] as number))}; ${ctx.num(trans(x[`upper.${p}`] as number))}]`,
+      statistic: typeof x[`statistic.${p}`] === "number" ? ctx.num(x[`statistic.${p}`] as number) : "",
+      pValue: typeof x[`pval.${p}`] === "number" ? ctx.pval(x[`pval.${p}`] as number) : "",
+    }));
+    if (hasPrediction) pooledRows.push({
+      name: msg("prediction"),
+      effect: "",
+      se: ctx.num(x["seTE.predict"] as number),
+      interval: `[${ctx.num(trans(x["lower.predict"] as number))}; ${ctx.num(trans(x["upper.predict"] as number))}]`,
+      statistic: "",
+      pValue: "",
+    });
+    head.push({ type: "table", title: msg("pooledEstimates"),
+      columns: [{ term: measure }, { label: "stdError" }, { label: "confInt" }, { label: "statistic" }, { label: "pValue" }],
+      rowNames: pooledRows.map((r) => r.name),
+      cells: pooledRows.map((r) => [r.effect, r.se, r.interval, r.statistic, r.pValue]) });
+  }
   const effects = x.TE, standardErrors = x.seTE, studyLabels = x.studlab;
   if (isNumArray(effects) && isNumArray(standardErrors)) {
     const labels = isStrArray(studyLabels) && studyLabels.length === effects.length ? studyLabels : Array.from(effects, (_, i) => String(i + 1));
+    const wc = isNumArray(x["w.common"]) && x["w.common"].length === effects.length ? x["w.common"] : undefined;
+    const wr = isNumArray(x["w.random"]) && x["w.random"].length === effects.length ? x["w.random"] : undefined;
+    const columns: Text[] = [{ term: measure }, { label: "stdError" }, ...(wc ? [{ label: "w.common" }] : []), ...(wr ? [{ label: "w.random" }] : [])];
     head.push({ type: "table", title: msg("studyEstimates"),
-      columns: [{ term: measure }, { label: "stdError" }],
+      columns,
       rowNames: [...labels],
-      cells: Array.from(effects, (v, i) => [ctx.num(trans(v)), ctx.num(standardErrors[i]!)]) });
+      cells: Array.from(effects, (v, i) => [ctx.num(trans(v)), ctx.num(standardErrors[i]!), ...(wc ? [ctx.num(wc[i]!)] : []), ...(wr ? [ctx.num(wr[i]!)] : [])]) });
   }
+  const details: { label: string; value: Text }[] = [];
+  if (typeof x.methodTau === "string") details.push({ label: "methodTau", value: { term: x.methodTau } });
+  if (typeof x.methodRandomCi === "string") details.push({ label: "methodRandomCi", value: { term: x.methodRandomCi } });
+  if (typeof x.methodTauCi === "string") details.push({ label: "methodTauCi", value: { term: x.methodTauCi } });
+  if (typeof x.levelMa === "number") details.push({ label: "levelMa", value: ctx.num(100 * x.levelMa) });
+  if (typeof x.levelPredict === "number") details.push({ label: "levelPredict", value: ctx.num(100 * x.levelPredict) });
+  if (typeof x.levelHetstat === "number") details.push({ label: "levelHetstat", value: ctx.num(100 * x.levelHetstat) });
+  if (details.length) head.push({ type: "fields", title: msg("metaMethods"), rows: details });
   return head;
 }
 
