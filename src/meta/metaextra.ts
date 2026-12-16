@@ -340,10 +340,12 @@ export function metareg(m: MetaResult, mods: readonly (readonly number[])[]): Rm
  * @category Meta-analysis
  */
 export interface MetaInfluenceResult extends DataUsageResult {
+  /** Study labels, in the order of the leave-one-out or cumulative steps. */
+  studlab: string[];
+  /** The operation represented by each row: omit one study or add one study. */
+  action: "omit" | "add";
   /** Summary measure of the pooled estimates. */
   sm?: string;
-  /** Study labels, in the order of the leave-one-out or cumulative steps. */
-  studlab?: string[];
   /** The pooled estimate of each step. */
   TE: number[];
   /** The standard error of the pooled estimate of each step. */
