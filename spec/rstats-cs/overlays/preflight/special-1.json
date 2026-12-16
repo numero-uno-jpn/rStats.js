@@ -9,16 +9,16 @@
           "index": 0,
           "when": "x is between nu and about 90.9 nu so that the continued fraction needs more than 2^25 terms",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "besselJ condition 0 (x is between nu and about 90.9 nu so that the continued fraction needs more than 2^25 terms): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+            "code": "requires-computation",
+            "description": "The guard is based on the actual continued-fraction iteration count and is reached only when the asymptotic/series shortcuts do not decide the region. The count is approximately x−nu, but the branch selection depends on additional Bessel-region bounds; a simple x/nu inequality would flag inputs that return through a shortcut."
           }
         },
         {
           "index": 1,
           "when": "x is just below nu so that the recurrence needs more than 2^31 steps",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "besselJ condition 1 (x is just below nu so that the recurrence needs more than 2^31 steps): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "requires-computation",
+            "description": "The guard uses the rounded order n=Math.round(nu) and applies only when the selected branch needs the backward recurrence rather than the direct/asymptotic path. The DSL has no rounding operation and cannot evaluate the branch-selection bounds that decide whether the recurrence is reached."
           }
         }
       ]
