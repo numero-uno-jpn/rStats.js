@@ -752,17 +752,9 @@
         {
           "index": 5,
           "when": "scale.fix is true and scale.value is not positive",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "options.scale.fix == true and options.scale.value <= 0",
-            "requires": [
-              "options.scale.fix",
-              "options.scale.value"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The options object declares `scale.fix` and `scale.value` as literal keys containing dots, not as a nested `scale` object. The preflight path grammar splits dots into object traversal, so `options.scale.value` cannot address the declared `scale.value` key safely. Keep the dependent scale.fix / scale.value check in the function validator rather than reading a nonexistent nested path."
           }
         },
         {
