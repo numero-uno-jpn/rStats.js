@@ -710,9 +710,9 @@
     "ja": "各応答の群ラベルです。"
   },
   "frdAllPairsConoverTest(1)#@param options": {
-    "hash": "7e297eee8f71",
-    "en": "See {@link ConoverTestOptions}.",
-    "ja": "{@link ConoverTestOptions} を参照してください。"
+    "hash": "88ff7f738331",
+    "en": "See {@link ConoverTestOptions}; its `levels` takes the key `groups` here (`{ groups: [...] }`, the\n  order of the groups, as {@link frdManyOneNemenyiTest}).",
+    "ja": "{@link ConoverTestOptions} を参照してください。ここでは `levels` の鍵は `groups` です (`{ groups: [...] }`、群の\n  順序。{@link frdManyOneNemenyiTest} と同じ)。"
   },
   "frdAllPairsConoverTest(1)#@param y": {
     "hash": "4f0f0df39413",

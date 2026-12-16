@@ -205,6 +205,306 @@
       "fn": "corTest",
       "key": "naAction",
       "reason": "compared with R outside the covering arrays: test/naaction143.test.ts (oracle/naaction143.R) checks the formula form's statistic under \"omit\" and R's error under \"fail\" (1.43.0, the user's decision to compare it before the release)"
+    },
+    {
+      "fn": "match",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "tableOneSmd",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "trimWeights",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "weightit",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "aggregate",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "split",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "tapply",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "coxme",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "cvGlmnet",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "geeglm",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "glmnet",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "ansariTest",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "chisqTest",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "clogit",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "cochranQTest",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "coxph",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "cuminc",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "dscfAllPairsTest",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "dunnettTest",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "dunnTest",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "frdAllPairsConoverTest",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "frdManyOneNemenyiTest",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "free1way",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "gamesHowellTest",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "glhtDunnett",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "kappa2",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "ksTest",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "kwAllPairsConoverTest",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "kwAllPairsDunnTest",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "kwAllPairsNemenyiTest",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "kwManyOneConoverTest",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "kwManyOneDunnTest",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "manyOneUTest",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "mcnemarTest",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "moodTest",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "numDEpi",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "pageTest",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "pairwiseTTest",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "pairwiseWilcoxTest",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "powerCT",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "powerEpi",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "rmst2",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "scheffeTest",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "shirleyWilliamsTest",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "ssizeCT",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "ssizeEpi",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "survdiff",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "survfit",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "survfitCoxph",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "survivalROC",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "survreg",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "survSplit",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "svyglm",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "tamhaneT2Test",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "tTest",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "TukeyHSD",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "tukeyTest",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "varTest",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "wilcoxTest",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "williamsTest",
+      "key": "levels",
+      "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
     }
   ],
   "values": [

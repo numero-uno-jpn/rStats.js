@@ -356,7 +356,8 @@ export function frdAllPairsConoverTest(y: readonly (readonly number[])[], option
  * @param y Response values, one per block-by-group combination.
  * @param groups Group label for each response.
  * @param blocks Block label for each response; each group/block combination occurs once.
- * @param options See {@link ConoverTestOptions}.
+ * @param options See {@link ConoverTestOptions}; its `levels` takes the key `groups` here (`{ groups: [...] }`, the
+ *   order of the groups, as {@link frdManyOneNemenyiTest}).
  */
 export function frdAllPairsConoverTest(y: Sample, groups: readonly GroupLabel[], blocks: readonly GroupLabel[], options?: ConoverTestOptions): PMCMRResult;
 export function frdAllPairsConoverTest(
@@ -371,7 +372,10 @@ export function frdAllPairsConoverTest(
   const long = Array.isArray(a);
   const options = (long ? c : a) ?? {};
   const adjust = adjustMethod(options as ConoverTestOptions);
-  const B = blocksOf(y, long ? (a as readonly GroupLabel[]) : undefined, long ? b : undefined);
+  // the long form's groups in the order of levels.groups (1.46.0; the option had been accepted and ignored)
+  const lv = long ? groupLevels(a as readonly GroupLabel[], (options as ConoverTestOptions).levels, "frdAllPairsConoverTest", "groups") : undefined;
+  if (!long && (options as ConoverTestOptions).levels !== undefined) throw new RangeError("frdAllPairsConoverTest: levels apply to the form (y, groups, blocks)");
+  const B = blocksOf(y, lv?.g, long ? b : undefined, lv?.order);
   const nb = B.y.length;
   const k = B.labels.length;
   const { sums2, sq4 } = blockRanks(B.y);

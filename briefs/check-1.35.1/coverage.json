@@ -481,8 +481,8 @@
  "totals": {
   "functions": 845,
   "uncoveredFunctions": 1,
-  "keys": 3158,
-  "uncoveredKeys": 296,
+  "keys": 3098,
+  "uncoveredKeys": 236,
   "values": 2069,
   "uncoveredValues": 265,
   "pairs": 491029,
@@ -496,8 +496,8 @@
   "causal": {
    "functions": 10,
    "uncoveredFunctions": 0,
-   "keys": 42,
-   "uncoveredKeys": 4,
+   "keys": 38,
+   "uncoveredKeys": 0,
    "values": 27,
    "uncoveredValues": 0,
    "pairs": 5474,
@@ -510,8 +510,8 @@
   "descriptive": {
    "functions": 68,
    "uncoveredFunctions": 0,
-   "keys": 174,
-   "uncoveredKeys": 3,
+   "keys": 171,
+   "uncoveredKeys": 0,
    "values": 78,
    "uncoveredValues": 0,
    "pairs": 33319,
@@ -580,8 +580,8 @@
   "mixed": {
    "functions": 22,
    "uncoveredFunctions": 0,
-   "keys": 97,
-   "uncoveredKeys": 13,
+   "keys": 96,
+   "uncoveredKeys": 12,
    "values": 61,
    "uncoveredValues": 14,
    "pairs": 19032,
@@ -636,8 +636,8 @@
   "regression": {
    "functions": 91,
    "uncoveredFunctions": 0,
-   "keys": 264,
-   "uncoveredKeys": 3,
+   "keys": 261,
+   "uncoveredKeys": 0,
    "values": 206,
    "uncoveredValues": 0,
    "pairs": 62151,
@@ -678,8 +678,8 @@
   "tests": {
    "functions": 277,
    "uncoveredFunctions": 1,
-   "keys": 1207,
-   "uncoveredKeys": 187,
+   "keys": 1158,
+   "uncoveredKeys": 138,
    "values": 1042,
    "uncoveredValues": 106,
    "pairs": 178309,
@@ -1052,34 +1052,6 @@
   ],
   "options": [
    [
-    "match",
-    "levels"
-   ],
-   [
-    "tableOneSmd",
-    "levels"
-   ],
-   [
-    "trimWeights",
-    "levels"
-   ],
-   [
-    "weightit",
-    "levels"
-   ],
-   [
-    "aggregate",
-    "levels"
-   ],
-   [
-    "split",
-    "levels"
-   ],
-   [
-    "tapply",
-    "levels"
-   ],
-   [
     "contrast",
     "by"
    ],
@@ -1424,10 +1396,6 @@
     "nesting"
    ],
    [
-    "coxme",
-    "levels"
-   ],
-   [
     "glmer",
     "weights"
    ],
@@ -1476,22 +1444,6 @@
     "type"
    ],
    [
-    "cvGlmnet",
-    "levels"
-   ],
-   [
-    "geeglm",
-    "levels"
-   ],
-   [
-    "glmnet",
-    "levels"
-   ],
-   [
-    "ansariTest",
-    "levels"
-   ],
-   [
     "aov",
     "weights"
    ],
@@ -1501,10 +1453,6 @@
    ],
    [
     "aov",
-    "levels"
-   ],
-   [
-    "chisqTest",
     "levels"
    ],
    [
@@ -1520,24 +1468,12 @@
     "nMinus1"
    ],
    [
-    "clogit",
-    "levels"
-   ],
-   [
-    "cochranQTest",
-    "levels"
-   ],
-   [
     "coxph",
     "tt"
    ],
    [
     "coxph",
     "contrasts"
-   ],
-   [
-    "coxph",
-    "levels"
    ],
    [
     "coxph",
@@ -1608,22 +1544,6 @@
     "names"
    ],
    [
-    "cuminc",
-    "levels"
-   ],
-   [
-    "dscfAllPairsTest",
-    "levels"
-   ],
-   [
-    "dunnettTest",
-    "levels"
-   ],
-   [
-    "dunnTest",
-    "levels"
-   ],
-   [
     "factanal",
     "covmat"
    ],
@@ -1660,26 +1580,6 @@
     "midp"
    ],
    [
-    "frdAllPairsConoverTest",
-    "levels"
-   ],
-   [
-    "frdManyOneNemenyiTest",
-    "levels"
-   ],
-   [
-    "free1way",
-    "levels"
-   ],
-   [
-    "gamesHowellTest",
-    "levels"
-   ],
-   [
-    "glhtDunnett",
-    "levels"
-   ],
-   [
     "glm",
     "link"
    ],
@@ -1712,34 +1612,6 @@
     "dispersion"
    ],
    [
-    "kappa2",
-    "levels"
-   ],
-   [
-    "ksTest",
-    "levels"
-   ],
-   [
-    "kwAllPairsConoverTest",
-    "levels"
-   ],
-   [
-    "kwAllPairsDunnTest",
-    "levels"
-   ],
-   [
-    "kwAllPairsNemenyiTest",
-    "levels"
-   ],
-   [
-    "kwManyOneConoverTest",
-    "levels"
-   ],
-   [
-    "kwManyOneDunnTest",
-    "levels"
-   ],
-   [
     "lm",
     "weights"
    ],
@@ -1750,14 +1622,6 @@
    [
     "lm",
     "intercept"
-   ],
-   [
-    "manyOneUTest",
-    "levels"
-   ],
-   [
-    "mcnemarTest",
-    "levels"
    ],
    [
     "metabias",
@@ -1840,28 +1704,12 @@
     "nullEffect"
    ],
    [
-    "moodTest",
-    "levels"
-   ],
-   [
     "netmeta",
     "referenceGroup"
    ],
    [
-    "numDEpi",
-    "levels"
-   ],
-   [
-    "pageTest",
-    "levels"
-   ],
-   [
     "pairwiseTTest",
     "paired"
-   ],
-   [
-    "pairwiseTTest",
-    "levels"
    ],
    [
     "pairwiseWilcoxTest",
@@ -1878,18 +1726,6 @@
    [
     "pairwiseWilcoxTest",
     "tolRoot"
-   ],
-   [
-    "pairwiseWilcoxTest",
-    "levels"
-   ],
-   [
-    "powerCT",
-    "levels"
-   ],
-   [
-    "powerEpi",
-    "levels"
    ],
    [
     "ranktest",
@@ -1988,36 +1824,12 @@
     "slab"
    ],
    [
-    "rmst2",
-    "levels"
-   ],
-   [
-    "scheffeTest",
-    "levels"
-   ],
-   [
-    "shirleyWilliamsTest",
-    "levels"
-   ],
-   [
-    "ssizeCT",
-    "levels"
-   ],
-   [
-    "ssizeEpi",
-    "levels"
-   ],
-   [
     "step",
     "scope"
    ],
    [
     "stepAIC",
     "scope"
-   ],
-   [
-    "survdiff",
-    "levels"
    ],
    [
     "survfit",
@@ -2028,16 +1840,8 @@
     "times"
    ],
    [
-    "survfit",
-    "levels"
-   ],
-   [
     "survfitCoxph",
     "times"
-   ],
-   [
-    "survfitCoxph",
-    "levels"
    ],
    [
     "survfitCoxph",
@@ -2080,16 +1884,8 @@
     "control.timefix"
    ],
    [
-    "survivalROC",
-    "levels"
-   ],
-   [
     "survreg",
     "contrasts"
-   ],
-   [
-    "survreg",
-    "levels"
    ],
    [
     "survreg",
@@ -2160,24 +1956,12 @@
     "newOffset"
    ],
    [
-    "survSplit",
-    "levels"
-   ],
-   [
-    "svyglm",
-    "levels"
-   ],
-   [
     "svyglm",
     "link"
    ],
    [
     "svyglm",
     "family.link"
-   ],
-   [
-    "tamhaneT2Test",
-    "levels"
    ],
    [
     "trimfill",
@@ -2208,32 +1992,8 @@
     "maxiter"
    ],
    [
-    "tTest",
-    "levels"
-   ],
-   [
-    "TukeyHSD",
-    "levels"
-   ],
-   [
-    "tukeyTest",
-    "levels"
-   ],
-   [
-    "varTest",
-    "levels"
-   ],
-   [
     "wilcoxTest",
     "tolRoot"
-   ],
-   [
-    "wilcoxTest",
-    "levels"
-   ],
-   [
-    "williamsTest",
-    "levels"
    ]
   ],
   "values": [
@@ -5386,7 +5146,6 @@
    "via": 36,
    "keys": {
     "estimand": 94,
-    "levels": 0,
     "M": 99,
     "caliper": 97
    },
@@ -5560,8 +5319,7 @@
    "direct": 30,
    "via": 0,
    "keys": {
-    "factor": 18,
-    "levels": 0
+    "factor": 18
    },
    "values": {},
    "axes": {
@@ -5602,8 +5360,7 @@
    "keys": {
     "at": 40,
     "lower": 30,
-    "treat": 24,
-    "levels": 0
+    "treat": 24
    },
    "values": {},
    "axes": {
@@ -5641,7 +5398,6 @@
    "via": 463,
    "keys": {
     "method": 769,
-    "levels": 0,
     "link": 739,
     "estimand": 729,
     "stabilize": 617
@@ -5780,9 +5536,7 @@
    ],
    "direct": 47,
    "via": 0,
-   "keys": {
-    "levels": 0
-   },
+   "keys": {},
    "values": {},
    "axes": {
     "na": 33,
@@ -8148,7 +7902,6 @@
    "via": 0,
    "keys": {
     "drop": 22,
-    "levels": 0,
     "sep": 18
    },
    "values": {},
@@ -8347,9 +8100,7 @@
    ],
    "direct": 57,
    "via": 0,
-   "keys": {
-    "levels": 0
-   },
+   "keys": {},
    "values": {},
    "axes": {
     "na": 35,
@@ -18066,7 +17817,6 @@
     "ties": 42,
     "weights": 47,
     "contrasts": 23,
-    "levels": 0,
     "vfixed": 35,
     "vinit": 31,
     "sparse": 45,
@@ -21762,7 +21512,6 @@
     "grouped": 189,
     "keep": 185,
     "family": 221,
-    "levels": 0,
     "typeMultinomial": 184,
     "alpha": 184,
     "lambda": 130,
@@ -21913,7 +21662,6 @@
     "id": 512,
     "waves": 307,
     "family": 404,
-    "levels": 0,
     "link": 239,
     "corstr": 399,
     "std.err": 240,
@@ -22293,7 +22041,6 @@
    "via": 0,
    "keys": {
     "family": 185,
-    "levels": 0,
     "typeMultinomial": 152,
     "alpha": 156,
     "lambda": 111,
@@ -27008,7 +26755,6 @@
     "exact": 61,
     "confInt": 65,
     "confLevel": 75,
-    "levels": 0,
     "naAction": 12
    },
    "values": {
@@ -27778,7 +27524,6 @@
    "via": 0,
    "keys": {
     "correct": 61,
-    "levels": 0,
     "p": 21,
     "rescaleP": 13,
     "simulatePValue": 0,
@@ -27931,7 +27676,6 @@
    "via": 0,
    "keys": {
     "method": 81,
-    "levels": 0,
     "confLevel": 83,
     "control": 106,
     "control.eps": 76,
@@ -27978,9 +27722,7 @@
    ],
    "direct": 31,
    "via": 0,
-   "keys": {
-    "levels": 0
-   },
+   "keys": {},
    "values": {},
    "axes": {
     "na": 19,
@@ -28625,7 +28367,6 @@
     "weights": 480,
     "contrasts": 0,
     "naAction": 21,
-    "levels": 0,
     "ties": 338,
     "init": 0,
     "control": 0,
@@ -28886,8 +28627,7 @@
     "group": 55,
     "strata": 53,
     "rho": 89,
-    "cencode": 74,
-    "levels": 0
+    "cencode": 74
    },
    "values": {},
    "axes": {
@@ -29139,9 +28879,7 @@
    ],
    "direct": 56,
    "via": 0,
-   "keys": {
-    "levels": 0
-   },
+   "keys": {},
    "values": {},
    "axes": {
     "na": 39,
@@ -29176,8 +28914,7 @@
    "direct": 78,
    "via": 0,
    "keys": {
-    "alternative": 44,
-    "levels": 0
+    "alternative": 44
    },
    "values": {
     "alternative=greater": 15,
@@ -29221,8 +28958,7 @@
    "via": 0,
    "keys": {
     "method": 105,
-    "altp": 80,
-    "levels": 0
+    "altp": 80
    },
    "values": {
     "method=bh": 13,
@@ -30215,8 +29951,7 @@
    "direct": 117,
    "via": 0,
    "keys": {
-    "pAdjustMethod": 92,
-    "levels": 0
+    "pAdjustMethod": 92
    },
    "values": {
     "pAdjustMethod=BH": 10,
@@ -30299,8 +30034,7 @@
    "direct": 59,
    "via": 0,
    "keys": {
-    "alternative": 31,
-    "levels": 0
+    "alternative": 31
    },
    "values": {
     "alternative=greater": 9,
@@ -30343,7 +30077,6 @@
    "direct": 344,
    "via": 338,
    "keys": {
-    "levels": 0,
     "blocks": 128,
     "event": 137,
     "weights": 179,
@@ -30536,9 +30269,7 @@
    ],
    "direct": 60,
    "via": 0,
-   "keys": {
-    "levels": 0
-   },
+   "keys": {},
    "values": {},
    "axes": {
     "na": 36,
@@ -30573,8 +30304,7 @@
    "direct": 60,
    "via": 0,
    "keys": {
-    "alternative": 41,
-    "levels": 0
+    "alternative": 41
    },
    "values": {
     "alternative=greater": 14,
@@ -31884,8 +31614,7 @@
    "direct": 75,
    "via": 0,
    "keys": {
-    "weight": 51,
-    "levels": 0
+    "weight": 51
    },
    "values": {
     "weight=equal": 16,
@@ -32062,8 +31791,7 @@
    "keys": {
     "naAction": 12,
     "alternative": 172,
-    "exact": 144,
-    "levels": 0
+    "exact": 144
    },
    "values": {
     "naAction=fail": 6,
@@ -32113,8 +31841,7 @@
    "direct": 153,
    "via": 0,
    "keys": {
-    "pAdjustMethod": 121,
-    "levels": 0
+    "pAdjustMethod": 121
    },
    "values": {
     "pAdjustMethod=BH": 12,
@@ -32163,8 +31890,7 @@
    "direct": 138,
    "via": 0,
    "keys": {
-    "pAdjustMethod": 106,
-    "levels": 0
+    "pAdjustMethod": 106
    },
    "values": {
     "pAdjustMethod=BH": 14,
@@ -32212,8 +31938,7 @@
    "direct": 71,
    "via": 0,
    "keys": {
-    "dist": 35,
-    "levels": 0
+    "dist": 35
    },
    "values": {
     "dist=Chisquare": 16,
@@ -32256,7 +31981,6 @@
    "via": 0,
    "keys": {
     "alternative": 122,
-    "levels": 0,
     "pAdjustMethod": 150
    },
    "values": {
@@ -32308,7 +32032,6 @@
    "via": 0,
    "keys": {
     "pAdjustMethod": 148,
-    "levels": 0,
     "alternative": 120
    },
    "values": {
@@ -33072,7 +32795,6 @@
    "via": 0,
    "keys": {
     "pAdjustMethod": 148,
-    "levels": 0,
     "alternative": 120
    },
    "values": {
@@ -33209,8 +32931,7 @@
    "direct": 81,
    "via": 0,
    "keys": {
-    "correct": 32,
-    "levels": 0
+    "correct": 32
    },
    "values": {},
    "axes": {
@@ -34220,7 +33941,6 @@
    "via": 0,
    "keys": {
     "alternative": 38,
-    "levels": 0,
     "naAction": 12
    },
    "values": {
@@ -34697,7 +34417,6 @@
    "keys": {
     "x1": 31,
     "x2": 31,
-    "levels": 0,
     "alpha": 25
    },
    "values": {},
@@ -34971,8 +34690,7 @@
    "direct": 58,
    "via": 0,
    "keys": {
-    "alternative": 31,
-    "levels": 0
+    "alternative": 31
    },
    "values": {
     "alternative=greater": 10,
@@ -35129,7 +34847,6 @@
    "keys": {
     "poolSd": 44,
     "paired": 0,
-    "levels": 0,
     "pAdjustMethod": 71,
     "alternative": 45
    },
@@ -35193,7 +34910,6 @@
     "correct": 39,
     "confLevel": 0,
     "tolRoot": 0,
-    "levels": 0,
     "pAdjustMethod": 55,
     "alternative": 38
    },
@@ -35666,7 +35382,6 @@
     "time": 31,
     "status": 31,
     "group": 31,
-    "levels": 0,
     "alpha": 26
    },
    "values": {},
@@ -35708,7 +35423,6 @@
     "x1": 32,
     "x2": 32,
     "failureFlag": 16,
-    "levels": 0,
     "alpha": 24
    },
    "values": {},
@@ -37765,8 +37479,7 @@
     "tau": 60,
     "covariates": 64,
     "covariateNames": 36,
-    "confLevel": 69,
-    "levels": 0
+    "confLevel": 69
    },
    "values": {},
    "axes": {
@@ -37996,9 +37709,7 @@
    ],
    "direct": 59,
    "via": 0,
-   "keys": {
-    "levels": 0
-   },
+   "keys": {},
    "values": {},
    "axes": {
     "na": 39,
@@ -38157,8 +37868,7 @@
    "keys": {
     "alternative": 114,
     "method": 107,
-    "nperm": 105,
-    "levels": 0
+    "nperm": 105
    },
    "values": {
     "alternative=greater": 38,
@@ -38253,7 +37963,6 @@
     "time": 33,
     "status": 33,
     "group": 33,
-    "levels": 0,
     "alpha": 27
    },
    "values": {},
@@ -38295,7 +38004,6 @@
     "x1": 31,
     "x2": 31,
     "failureFlag": 14,
-    "levels": 0,
     "alpha": 25
    },
    "values": {},
@@ -38587,8 +38295,7 @@
    "direct": 234,
    "via": 0,
    "keys": {
-    "rho": 126,
-    "levels": 0
+    "rho": 126
    },
    "values": {},
    "axes": {
@@ -38638,7 +38345,6 @@
     "confInt": 326,
     "times": 0,
     "group": 108,
-    "levels": 0,
     "start": 80,
     "id": 160,
     "weights": 502,
@@ -38711,7 +38417,6 @@
     "confType": 97,
     "confInt": 82,
     "times": 0,
-    "levels": 0,
     "ties": 84,
     "weights": 150,
     "init": 0,
@@ -38781,7 +38486,6 @@
    "via": 0,
    "keys": {
     "predictTime": 88,
-    "levels": 0,
     "cutValues": 35,
     "method": 45,
     "span": 43,
@@ -38834,7 +38538,6 @@
     "weights": 250,
     "contrasts": 0,
     "naAction": 21,
-    "levels": 0,
     "dist": 278,
     "scale": 0,
     "init": 0,
@@ -39038,8 +38741,7 @@
     "event": 38,
     "episode": 37,
     "id": 38,
-    "zero": 61,
-    "levels": 0
+    "zero": 61
    },
    "values": {},
    "axes": {
@@ -39081,7 +38783,6 @@
    "keys": {
     "weights": 229,
     "family": 372,
-    "levels": 0,
     "link": 0,
     "epsilon": 230,
     "maxit": 218,
@@ -39172,8 +38873,7 @@
    "direct": 66,
    "via": 0,
    "keys": {
-    "welch": 31,
-    "levels": 0
+    "welch": 31
    },
    "values": {},
    "axes": {
@@ -39666,8 +39366,7 @@
     "mu": 94,
     "paired": 30,
     "varEqual": 110,
-    "confLevel": 83,
-    "levels": 0
+    "confLevel": 83
    },
    "values": {
     "naAction=fail": 6,
@@ -39776,8 +39475,7 @@
    "direct": 36,
    "via": 0,
    "keys": {
-    "confLevel": 9,
-    "levels": 0
+    "confLevel": 9
    },
    "values": {},
    "axes": {
@@ -39825,9 +39523,7 @@
    ],
    "direct": 59,
    "via": 0,
-   "keys": {
-    "levels": 0
-   },
+   "keys": {},
    "values": {},
    "axes": {
     "na": 39,
@@ -40329,7 +40025,6 @@
     "ratio": 56,
     "alternative": 45,
     "confLevel": 48,
-    "levels": 0,
     "naAction": 12
    },
    "values": {
@@ -40545,7 +40240,6 @@
     "confInt": 130,
     "confLevel": 132,
     "tolRoot": 0,
-    "levels": 0,
     "naAction": 12
    },
    "values": {
@@ -40651,8 +40345,7 @@
    "direct": 66,
    "via": 0,
    "keys": {
-    "alternative": 28,
-    "levels": 0
+    "alternative": 28
    },
    "values": {
     "alternative=greater": 14,

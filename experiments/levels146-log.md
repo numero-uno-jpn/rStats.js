@@ -172,3 +172,26 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   String で照合のまま。E1 LevelsError は export しない。
 - 未対応: 式の naAction "fail" と並びにない値 (testNaFail・failBeforeFit は levels を見ないので、欠測にして落とす。
   R の na.fail はエラー) は段階 (b) の dataUsage と一緒に。
+
+## 2026-12-16 (セッション 85) — 新旧の呼び出しの一致と、網羅の配列の扱い (メインのセッション)
+
+- **ユーザーの決定**: 網羅の配列 (区切り 6) は要らない。levels は入力を付け替えるだけで、その後の計算は照合済み。
+  「新しい呼び出し方 (ラベルと levels) と古い呼び出し方 (手で付け替えたデータ) が一致すること」を R なしで見る。
+  あわせて、エージェントが todo.json に載せた levels の 60 件は exempt.json に理由つきで移す (やらない宿題に見えるため)。
+  ユーザーの指摘: 計画のうち規模の大きなものは、実行の前に必要性を確かめる。
+- test/levels146Same.test.ts (96 件): 結果を丸ごと比べる (選んだ欄だけでなく)。2 値は 0/1、多値は並びどおりに並ぶ
+  ラベル (`Q0Q` < `Q1Q` …) に付け替えて呼び、結果のラベルを書き戻して比べる。既存の levels の型の拡張は、数・論理値と
+  文字の levels。fit が入力をそのまま持つ欄 (formulaInfo.data・formulaParts・model.data・fitOptions.levels・
+  clmState.options.levels) は比べずに、その fit を読む関数 (survfit・coxZph・survregPredict・predict・drop1・step・anova・
+  multinomPredict・clmPredict) の結果で確かめた。最後の試験が src の生成された鍵の一覧から levels を持つ関数 (87) を
+  数え、ここに例がなく EXEMPT (asFactor・addmargins・ftable・marginTable・propTable: 別の意味、roc・rocTest: 設計で不変)
+  にもない関数があれば落ちる。
+- **見つけた誤り**: frdAllPairsConoverTest が levels を受け付けて黙って無視していた (区切り 3 の配線漏れ、エージェントの
+  試験に入っていなかった)。長い形で frdManyOneNemenyiTest と同じく鍵 `groups` で並べるように直した (行列の形で levels は
+  エラー)。TSDoc と日本語の訳 1 件。
+- **範囲の外で見つけたこと (1.45.1 の main にもある)**: 数の列を levels で因子にした lm・glm の fit に emmeans(fit, "dose")
+  を呼ぶと "factor dose has new level 5.33333333333333" で止まる (参照グリッドが列を数として平均を取る)。文字の列なら
+  動く。levels の値の型 (文字・数) によらない。ユーザーに直すかを聞く。試験からは外した。
+- todo.json の levels 60 件を exempt.json へ (理由: 付け替えは experiments/levels146 と levels146Binary・Order で R と、
+  結果の一致は levels146Same で)。fuzz-coverage --write-todo で同じ todo.json になることを確かめ、coverage.json を更新
+  (未照合の鍵 296 → 236)。試験: levels146 の 5 本・fuzzCoverage・conover の関係する 6 本・checkOptions、typecheck 通過。
