@@ -785,6 +785,12 @@ const messages: Record<string, string> = {
   usageEmptyGroup: "exclusão de {units} junto com todo o seu grupo",
   usageInvalidValue: "exclusão de {units} por valores inválidos",
   usageUnmatched: "exclusão de {units} sem pareamento",
+  cumincTests: "Testes de Gray:",
+  cumincEstimates: "Estimativas:",
+  cumincVariances: "Variâncias:",
+  subgroupCommon: "Subgrupos (efeito comum):",
+  subgroupRandom: "Subgrupos (efeitos aleatórios):",
+  subgroupTests: "Teste das diferenças entre subgrupos:",
 };
 
 /** The method names and names of estimates of the tests (the English strings the results carry) */

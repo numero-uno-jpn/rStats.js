@@ -785,6 +785,12 @@ const messages: Record<string, string> = {
   usageEmptyGroup: "随所在组整体排除 {units}",
   usageInvalidValue: "因无效值排除 {units}",
   usageUnmatched: "因无匹配排除 {units}",
+  cumincTests: "Gray 检验：",
+  cumincEstimates: "估计值：",
+  cumincVariances: "方差：",
+  subgroupCommon: "亚组（共同效应）：",
+  subgroupRandom: "亚组（随机效应）：",
+  subgroupTests: "亚组差异检验：",
 };
 
 /** The method names and names of estimates of the tests (the English strings the results carry) */

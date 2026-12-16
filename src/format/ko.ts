@@ -785,6 +785,12 @@ const messages: Record<string, string> = {
   usageEmptyGroup: "그룹 전체와 함께 {units} 제외",
   usageInvalidValue: "유효하지 않은 값으로 {units} 제외",
   usageUnmatched: "매칭 상대가 없어 {units} 제외",
+  cumincTests: "Gray 검정:",
+  cumincEstimates: "추정값:",
+  cumincVariances: "분산:",
+  subgroupCommon: "하위 그룹 (공통 효과):",
+  subgroupRandom: "하위 그룹 (랜덤 효과):",
+  subgroupTests: "하위 그룹 차이 검정:",
 };
 
 /** The method names and names of estimates of the tests (the English strings the results carry) */

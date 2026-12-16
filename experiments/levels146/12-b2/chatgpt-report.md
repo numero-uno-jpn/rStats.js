@@ -26,3 +26,6 @@
 - Choice V3: subgroup の信頼区間は結果に存在しないため生成せず、保持された推定値・SE・Q・tau² を表示。
 - 試験は次の区切り 2 の補完コミットで追加。typecheck・試験未実行。check-2 未提出。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは閲覧・参照・再現していない。根拠は本リポジトリの TypeScript 実装と依頼者提供の print-reference.txt のみ。ウェブ検索なし。
+
+- 補完: `src/format/{zh,ko,es,de,fr,pt}.ts` に同じ6つの見出しを追加し、辞書を8言語でそろえた。`test/formatB2146-stage2.test.ts` を追加。試験未実行。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは閲覧・参照・再現していない。依頼者提供の print-reference.txt とリポジトリ内 TypeScript のみを使用。
