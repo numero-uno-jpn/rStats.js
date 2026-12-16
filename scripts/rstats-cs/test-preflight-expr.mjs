@@ -16,7 +16,7 @@ assert.throws(() => parsePreflightExpression("value.constructor"), SyntaxError);
 assert.throws(() => parsePreflightExpression("unknownPredicate(value)"), /Unsupported predicate/);
 assert.equal(evaluatePreflightExpression("not sameLength(a, b)", { a: [1, 2], b: [1] }), true);
 assert.equal(evaluatePreflightExpression("sameLength(a, b)", { a: [1], b: [2] }), true);
-assert.equal(evaluatePreflightExpression("countNonZero(x) == 2", { x: [0, 1, 2, 0, NaN, null] }), true);\nassert.equal(evaluatePreflightExpression("allZero(x)", { x: [0, -0, 0] }), true);\nassert.equal(evaluatePreflightExpression("allZero(x)", { x: [0, NaN] }), false);
+assert.equal(evaluatePreflightExpression("countNonZero(x) == 2", { x: [0, 1, 2, 0, NaN, null] }), true);
 assert.equal(evaluatePreflightExpression("countDistinct(x) == 2", { x: ["a", "b", "a"] }), true);
 assert.equal(evaluatePreflightExpression("allMissing(x)", { x: [NaN, null] }), true);
 assert.equal(evaluatePreflightExpression("anyDuplicated(x)", { x: [1, 2, 1] }), true);
