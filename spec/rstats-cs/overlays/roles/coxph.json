@@ -58,6 +58,34 @@
           }
         ]
       }
+    },
+    {
+      "overload": "sig-01",
+      "arguments": {
+        "time": {
+          "dataRole": "time",
+          "acceptedScales": [
+            "survival-time",
+            "continuous"
+          ],
+          "evidence": "The argument description identifies follow-up/stop times."
+        },
+        "status": {
+          "dataRole": "event",
+          "acceptedScales": [
+            "binary",
+            "nominal"
+          ],
+          "evidence": "The argument description identifies the event indicator and documents its accepted event codings."
+        },
+        "x": {
+          "dataRole": "covariate",
+          "acceptedScales": [
+            "continuous"
+          ],
+          "evidence": "The argument description identifies x as the covariate matrix, one row per observation."
+        }
+      }
     }
   ]
 }

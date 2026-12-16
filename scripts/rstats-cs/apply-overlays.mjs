@@ -53,7 +53,7 @@ for (const path of await walk(resolve(overlayRoot, "roles"))) {
       if (!target) { summary.missing.push({ path: relative(root,path), reason: "option not found", overload: item.overload, key }); continue; }
       setSemantic(target, descriptor, key);
     }
-    if (item.columnRoles) { overload.columnRoles = item.columnRoles.map(({ evidence, ...role }) => ({ ...role, provenance: "llm" })); summary.columnRoles += item.columnRoles.length; }
+    if (item.columnRoles) { const provenance = overload.provenance; delete overload.provenance; overload.columnRoles = item.columnRoles.map(({ evidence, ...role }) => ({ ...role, provenance: "llm" })); if (provenance !== undefined) overload.provenance = provenance; summary.columnRoles += item.columnRoles.length; }
     for (const [key, role] of Object.entries(item.keys ?? {})) {
       const target = findDescriptor(overload, key);
       if (!target) { summary.missing.push({ path: relative(root,path), reason: "map owner not found", overload: item.overload, key }); continue; }

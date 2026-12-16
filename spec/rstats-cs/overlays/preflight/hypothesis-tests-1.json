@@ -1,0 +1,49 @@
+{
+  "formatVersion": "0.1.0",
+  "functions": [
+    {
+      "function": "coxph",
+      "file": "functions/hypothesis-tests/coxph.json",
+      "conditions": [
+        {
+          "index": 4,
+          "when": "a case weight is infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(options.weights)",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 7,
+          "when": "confLevel is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.confLevel <= 0 or options.confLevel >= 1",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "a counting-process interval has start not less than stop",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "判定には各行の start と stop の対応比較が必要で、初版 DSL の配列要素単位の比較では表現できない。"
+          }
+        }
+      ]
+    }
+  ]
+}

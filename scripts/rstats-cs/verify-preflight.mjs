@@ -13,7 +13,9 @@ const catalog = await readJson(resolve(root, "spec/rstats-cs/catalog.json"));
 const base = await readJson(resolve(root, "experiments/levels146/11-cd/base-calls.json"));
 const inputDir = resolve(root, "experiments/levels146/11-cd/conditions");
 const overlayDir = resolve(root, "spec/rstats-cs/overlays/preflight");
-const files = (await readdir(overlayDir)).filter((name) => name.endsWith(".json")).sort();
+let files = [];
+try { files = (await readdir(overlayDir)).filter((name) => name.endsWith(".json")).sort(); }
+catch (error) { if (error.code !== "ENOENT") throw error; }
 const failures = [];
 const summary = { conditions: 0, expressions: 0, unsupported: 0, triggerTrue: 0, baselineFalse: 0, verified: 0 };
 function decode(value) {

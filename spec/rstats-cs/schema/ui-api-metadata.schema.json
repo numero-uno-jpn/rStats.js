@@ -1067,6 +1067,14 @@
         },
         "evidence": {
           "type": "string"
+        },
+        "provenance": {
+          "type": "string",
+          "enum": [
+            "llm",
+            "human",
+            "verified"
+          ]
         }
       }
     },
