@@ -485,10 +485,10 @@
   "uncoveredKeys": 236,
   "values": 2069,
   "uncoveredValues": 265,
-  "pairs": 491107,
-  "uncoveredPairs": 101620,
-  "triples": 185011,
-  "uncoveredTriples": 68130,
+  "pairs": 492427,
+  "uncoveredPairs": 102396,
+  "triples": 185185,
+  "uncoveredTriples": 68218,
   "axisGaps": 3497,
   "functionsWithAxisGaps": 614
  },
@@ -682,10 +682,10 @@
    "uncoveredKeys": 138,
    "values": 1042,
    "uncoveredValues": 106,
-   "pairs": 178387,
-   "uncoveredPairs": 53175,
-   "triples": 55762,
-   "uncoveredTriples": 22337,
+   "pairs": 179707,
+   "uncoveredPairs": 53951,
+   "triples": 55936,
+   "uncoveredTriples": 22425,
    "axisGaps": 1492,
    "functionsWithAxisGaps": 234
   },
@@ -4367,44 +4367,48 @@
     "381276c64005"
    ],
    "metabin": [
-    1059,
-    "5e640d5d3ea6"
+    1157,
+    "7170ea3a27a9"
    ],
    "metacont": [
-    695,
-    "5fc300a4f43a"
+    769,
+    "80735a6079dd"
    ],
    "metacor": [
-    776,
-    "e4345436a25e"
+    850,
+    "b7612b3ea5e4"
    ],
    "metacum": [
     1538,
     "a7314b10206e"
    ],
    "metagen": [
-    624,
-    "421e9c2d8a64"
+    769,
+    "de1d7d720384"
    ],
    "metainc": [
-    925,
-    "2464fa92c4a4"
+    1008,
+    "d0659b9a1669"
    ],
    "metainf": [
     1536,
     "1e46ea8220b2"
    ],
    "metamean": [
-    1037,
-    "3e6eae0658af"
+    1120,
+    "b7dcfd13df98"
    ],
    "metaprop": [
-    1206,
-    "7bcbe10ed1ba"
+    1298,
+    "64ffb256bfc0"
+   ],
+   "metapropGlmm": [
+    35,
+    "2b2a6b570931"
    ],
    "metarate": [
-    1296,
-    "67d6394003ee"
+    1388,
+    "a4ea4f416aff"
    ],
    "moodTest": [
     233,
@@ -4913,8 +4917,8 @@
     "753323c86ae3"
    ],
    "metabin": [
-    2223,
-    "1acd8495a339"
+    2311,
+    "83941ec6986c"
    ],
    "pairwiseTTest": [
     268,
@@ -33168,15 +33172,15 @@
     "pow2",
     "offset"
    ],
-   "factors": 26,
+   "factors": 27,
    "groups": 3,
    "pairs": {
-    "total": 3521,
-    "uncovered": 1059
+    "total": 3693,
+    "uncovered": 1157
    },
    "triples": {
-    "total": 6162,
-    "uncovered": 2223
+    "total": 6336,
+    "uncovered": 2311
    }
   },
   "metacont": {
@@ -33236,11 +33240,11 @@
     "pow2",
     "offset"
    ],
-   "factors": 20,
+   "factors": 21,
    "groups": 0,
    "pairs": {
-    "total": 1913,
-    "uncovered": 695
+    "total": 2041,
+    "uncovered": 769
    },
    "triples": {
     "total": 0,
@@ -33304,11 +33308,11 @@
     "pow2",
     "offset"
    ],
-   "factors": 20,
+   "factors": 21,
    "groups": 0,
    "pairs": {
-    "total": 1853,
-    "uncovered": 776
+    "total": 1979,
+    "uncovered": 850
    },
    "triples": {
     "total": 0,
@@ -33439,11 +33443,11 @@
     "pow2",
     "offset"
    ],
-   "factors": 19,
+   "factors": 21,
    "groups": 0,
    "pairs": {
-    "total": 1673,
-    "uncovered": 624
+    "total": 1917,
+    "uncovered": 769
    },
    "triples": {
     "total": 0,
@@ -33510,11 +33514,11 @@
     "pow2",
     "offset"
    ],
-   "factors": 22,
+   "factors": 23,
    "groups": 0,
    "pairs": {
-    "total": 2372,
-    "uncovered": 925
+    "total": 2514,
+    "uncovered": 1008
    },
    "triples": {
     "total": 0,
@@ -33649,11 +33653,11 @@
     "pow2",
     "offset"
    ],
-   "factors": 21,
+   "factors": 22,
    "groups": 0,
    "pairs": {
-    "total": 2168,
-    "uncovered": 1037
+    "total": 2304,
+    "uncovered": 1120
    },
    "triples": {
     "total": 0,
@@ -33721,11 +33725,11 @@
     "pow2",
     "offset"
    ],
-   "factors": 22,
+   "factors": 23,
    "groups": 0,
    "pairs": {
-    "total": 2718,
-    "uncovered": 1206
+    "total": 2870,
+    "uncovered": 1298
    },
    "triples": {
     "total": 0,
@@ -33772,11 +33776,11 @@
     "pow2",
     "offset"
    ],
-   "factors": 11,
+   "factors": 12,
    "groups": 0,
    "pairs": {
-    "total": 546,
-    "uncovered": 0
+    "total": 616,
+    "uncovered": 35
    },
    "triples": {
     "total": 0,
@@ -33844,11 +33848,11 @@
     "offset",
     "outlier"
    ],
-   "factors": 22,
+   "factors": 23,
    "groups": 0,
    "pairs": {
-    "total": 2648,
-    "uncovered": 1296
+    "total": 2798,
+    "uncovered": 1388
    },
    "triples": {
     "total": 0,

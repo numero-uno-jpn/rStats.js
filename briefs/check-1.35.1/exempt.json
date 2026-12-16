@@ -510,6 +510,56 @@
       "fn": "williamsTest",
       "key": "levels",
       "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"
+    },
+    {
+      "fn": "metabin",
+      "key": "studlab",
+      "reason": "1.46.0 (b2): the studies' labels (meta's studlab), carried to the results and the rows of format(); no computation depends on them (rStats Studio's request). Checked by test/formatB2146-stage3.test.ts and stage4 with R's printed output (experiments/levels146/10-format-b2)"
+    },
+    {
+      "fn": "metacont",
+      "key": "studlab",
+      "reason": "1.46.0 (b2): the studies' labels (meta's studlab), carried to the results and the rows of format(); no computation depends on them (rStats Studio's request). Checked by test/formatB2146-stage3.test.ts and stage4 with R's printed output (experiments/levels146/10-format-b2)"
+    },
+    {
+      "fn": "metacor",
+      "key": "studlab",
+      "reason": "1.46.0 (b2): the studies' labels (meta's studlab), carried to the results and the rows of format(); no computation depends on them (rStats Studio's request). Checked by test/formatB2146-stage3.test.ts and stage4 with R's printed output (experiments/levels146/10-format-b2)"
+    },
+    {
+      "fn": "metagen",
+      "key": "sm",
+      "reason": "1.46.0 (b2): the name of metagen's summary measure (meta's sm), kept in the result for format()'s back-transformation of ratio measures (backtransf); no computation depends on it. Checked by test/formatB2146-stage3.test.ts against R's printed output (experiments/levels146/10-format-b2)"
+    },
+    {
+      "fn": "metagen",
+      "key": "studlab",
+      "reason": "1.46.0 (b2): the studies' labels (meta's studlab), carried to the results and the rows of format(); no computation depends on them (rStats Studio's request). Checked by test/formatB2146-stage3.test.ts and stage4 with R's printed output (experiments/levels146/10-format-b2)"
+    },
+    {
+      "fn": "metainc",
+      "key": "studlab",
+      "reason": "1.46.0 (b2): the studies' labels (meta's studlab), carried to the results and the rows of format(); no computation depends on them (rStats Studio's request). Checked by test/formatB2146-stage3.test.ts and stage4 with R's printed output (experiments/levels146/10-format-b2)"
+    },
+    {
+      "fn": "metamean",
+      "key": "studlab",
+      "reason": "1.46.0 (b2): the studies' labels (meta's studlab), carried to the results and the rows of format(); no computation depends on them (rStats Studio's request). Checked by test/formatB2146-stage3.test.ts and stage4 with R's printed output (experiments/levels146/10-format-b2)"
+    },
+    {
+      "fn": "metaprop",
+      "key": "studlab",
+      "reason": "1.46.0 (b2): the studies' labels (meta's studlab), carried to the results and the rows of format(); no computation depends on them (rStats Studio's request). Checked by test/formatB2146-stage3.test.ts and stage4 with R's printed output (experiments/levels146/10-format-b2)"
+    },
+    {
+      "fn": "metapropGlmm",
+      "key": "studlab",
+      "reason": "1.46.0 (b2): the studies' labels (meta's studlab), carried to the results and the rows of format(); no computation depends on them (rStats Studio's request). Checked by test/formatB2146-stage3.test.ts and stage4 with R's printed output (experiments/levels146/10-format-b2)"
+    },
+    {
+      "fn": "metarate",
+      "key": "studlab",
+      "reason": "1.46.0 (b2): the studies' labels (meta's studlab), carried to the results and the rows of format(); no computation depends on them (rStats Studio's request). Checked by test/formatB2146-stage3.test.ts and stage4 with R's printed output (experiments/levels146/10-format-b2)"
     }
   ],
   "values": [
