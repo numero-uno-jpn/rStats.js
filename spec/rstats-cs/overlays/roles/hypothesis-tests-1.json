@@ -1,0 +1,852 @@
+{
+  "formatVersion": "0.1.0",
+  "domain": "hypothesis-tests",
+  "functions": [
+    {
+      "function": "adTest",
+      "file": "functions/hypothesis-tests/ad-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric sample; `NaN` values are omitted. At least 8 observations are required."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "ansariTest",
+      "file": "functions/hypothesis-tests/ansari-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "First numeric sample; `NaN` values are omitted."
+            },
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Second numeric sample; `NaN` values are omitted."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "aovEz",
+      "file": "functions/hypothesis-tests/aov-ez.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.id": {
+              "dataRole": "subject",
+              "acceptedScales": [
+                "nominal"
+              ],
+              "evidence": "Column of the subject identifiers."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "aov",
+      "file": "functions/hypothesis-tests/aov.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "binary",
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "An array of samples (groups), or one sample with group labels `g`."
+            },
+            "g": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "binary",
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "Group labels, parallel to `x`."
+            }
+          }
+        },
+        {
+          "overload": "sig-02",
+          "options": {
+            "options.weights": {
+              "dataRole": "weight",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Weights: an array parallel to the rows of `data`, or the name of a numeric column."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "binomCI",
+      "file": "functions/hypothesis-tests/binom-ci.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "success-count",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Number of successes."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "binomDiffCI",
+      "file": "functions/hypothesis-tests/binom-diff-ci.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x1": {
+              "dataRole": "success-count",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Successes in group 1."
+            },
+            "n1": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Trials in group 1."
+            },
+            "x2": {
+              "dataRole": "success-count",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Successes in group 2."
+            },
+            "n2": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Trials in group 2."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "binomDiffEquivalenceTest",
+      "file": "functions/hypothesis-tests/binom-diff-equivalence-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x1": {
+              "dataRole": "success-count",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Successes in group 1."
+            },
+            "n1": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Trials in group 1."
+            },
+            "x2": {
+              "dataRole": "success-count",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Successes in group 2."
+            },
+            "n2": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Trials in group 2."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "binomRatioCI",
+      "file": "functions/hypothesis-tests/binom-ratio-ci.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x1": {
+              "dataRole": "success-count",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Successes in group 1."
+            },
+            "n1": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Trials in group 1."
+            },
+            "x2": {
+              "dataRole": "success-count",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Successes in group 2."
+            },
+            "n2": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Trials in group 2."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "binomTest",
+      "file": "functions/hypothesis-tests/binom-test.json",
+      "overloads": [
+        {
+          "overload": "counts",
+          "arguments": {
+            "x": {
+              "dataRole": "success-count",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Number of successes, or a two-element pair [successes, failures]."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "bootTTOST",
+      "file": "functions/hypothesis-tests/boot-ttost.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Sample (NaN values are dropped; for paired samples, the pairs with a NaN)."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "boschlooTest",
+      "file": "functions/hypothesis-tests/boschloo-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "table": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "A 2 x 2 table of counts: rows are the groups, column 1 the events."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "brunnerMunzelTest",
+      "file": "functions/hypothesis-tests/brunner-munzel-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "First numeric sample; `NaN` values are omitted. At least two observations are required."
+            },
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Second numeric sample; `NaN` values are omitted. At least two observations are required."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "chisqTest",
+      "file": "functions/hypothesis-tests/chisq-test.json",
+      "overloads": [
+        {
+          "overload": "counts",
+          "arguments": {
+            "x": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Non-negative finite counts as a vector or rectangular matrix."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "clogit",
+      "file": "functions/hypothesis-tests/clogit.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "y": {
+              "dataRole": "event",
+              "acceptedScales": [
+                "binary",
+                "nominal"
+              ],
+              "evidence": "The case indicator, coded as R's `Surv()` reads clogit's response: 0/1 (1 a case), 1/2 (2 a case; the coding\nwhen the largest value is 2) or true/false (true a case); any other value is an error. With `levels.y`, any two\nvalues (such as `\"control\"` and `\"case\"`)."
+            },
+            "x": {
+              "dataRole": "covariate",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric covariate matrix, one row per observation."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "cohensD",
+      "file": "functions/hypothesis-tests/cohens-d.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric sample; `NaN` values are omitted."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "corTest",
+      "file": "functions/hypothesis-tests/cor-test.json",
+      "overloads": [
+        {
+          "overload": "two-samples",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "First numeric sample."
+            },
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Second numeric sample; must have the same length as x."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "coxZph",
+      "file": "functions/hypothesis-tests/cox-zph.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.transform": {
+              "dataRole": "time",
+              "acceptedScales": [
+                "survival-time",
+                "continuous"
+              ],
+              "evidence": "Transform of the merged stop times. Default `\"km\"`; a function receives all used rows in input order."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "coxphResiduals",
+      "file": "functions/hypothesis-tests/coxph-residuals.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.weighted": {
+              "dataRole": "weight",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Multiply by the case weights (R's `weighted`). Default `false` for `\"score\"` and `true` for `\"dfbeta\"` and\n`\"dfbetas\"`, as R."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "coxph",
+      "file": "functions/hypothesis-tests/coxph.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "time": {
+              "dataRole": "time",
+              "acceptedScales": [
+                "survival-time",
+                "continuous"
+              ],
+              "evidence": "Follow-up/stop times; with `start`, these are the stop times."
+            },
+            "status": {
+              "dataRole": "event",
+              "acceptedScales": [
+                "binary",
+                "nominal"
+              ],
+              "evidence": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\nthe largest value is 2) or true/false (true an event), with or without `start`; any other value is an error. With\n`levels.status`, any two values (such as `\"alive\"` and `\"dead\"`)."
+            },
+            "x": {
+              "dataRole": "covariate",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "The covariate matrix, one row per observation (at least one column)."
+            }
+          },
+          "options": {
+            "options.id": {
+              "dataRole": "subject",
+              "acceptedScales": [
+                "nominal"
+              ],
+              "evidence": "Subject identifiers (R's `id`), one per observation; missing identifiers drop their rows. `nId` is the number of\ndistinct identifiers among the rows used. When an identifier has more than one event am…"
+            },
+            "options.ties": {
+              "dataRole": "time",
+              "acceptedScales": [
+                "survival-time",
+                "continuous"
+              ],
+              "evidence": "Handling of tied event times. Default `\"efron\"`."
+            },
+            "options.weights": {
+              "dataRole": "weight",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Case weights (positive). A weight that is not an integer switches the robust variance on (see `robust`)."
+            },
+            "options.cluster": {
+              "dataRole": "cluster",
+              "acceptedScales": [
+                "nominal"
+              ],
+              "evidence": "Cluster labels, one per observation, for the robust variance (R's `cluster`): the observations of a cluster are\ntreated as correlated. Rows with a missing label (`null` or NaN) are dropped, like rows …"
+            }
+          }
+        },
+        {
+          "overload": "sig-02",
+          "options": {
+            "options.tt": {
+              "dataRole": "time",
+              "acceptedScales": [
+                "survival-time",
+                "continuous"
+              ],
+              "evidence": "The time-transform functions of the formula's tt() terms (R's `tt`): one function, or one per tt() term in their\norder. Each is called once with the covariate's values and the event times at which the…"
+            },
+            "options.weights": {
+              "dataRole": "weight",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Case weights: an array parallel to the rows of `data`, or the name of a column."
+            },
+            "options.id": {
+              "dataRole": "subject",
+              "acceptedScales": [
+                "nominal"
+              ],
+              "evidence": "Subject identifiers (R's `id`; 1.46.0): an array parallel to the rows of `data`, or the name of a column. As the\noption `id` of the matrix form: the rows with a missing id are dropped (an error with `…"
+            },
+            "options.ties": {
+              "dataRole": "time",
+              "acceptedScales": [
+                "survival-time",
+                "continuous"
+              ],
+              "evidence": "Handling of tied event times. Default `\"efron\"`."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "crr",
+      "file": "functions/hypothesis-tests/crr.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "time": {
+              "dataRole": "time",
+              "acceptedScales": [
+                "survival-time",
+                "continuous"
+              ],
+              "evidence": "Follow-up times (finite; negative values are allowed)."
+            },
+            "status": {
+              "dataRole": "event",
+              "acceptedScales": [
+                "binary",
+                "nominal"
+              ],
+              "evidence": "Event codes."
+            },
+            "cov1": {
+              "dataRole": "covariate",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Baseline covariate matrix (rows are observations); pass undefined when using only cov2."
+            }
+          },
+          "options": {
+            "options.cov2": {
+              "dataRole": "covariate",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Time-dependent covariate matrix, one row per observation."
+            },
+            "options.cengroup": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "binary",
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "Censoring groups, one label per observation (R's `cengroup`): the censoring distribution is estimated separately\nwithin each group, and a competing event's weight uses its own group's curve (0 after t…"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "cuminc",
+      "file": "functions/hypothesis-tests/cuminc.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "time": {
+              "dataRole": "time",
+              "acceptedScales": [
+                "survival-time",
+                "continuous"
+              ],
+              "evidence": "Follow-up times (finite and non-negative)."
+            },
+            "status": {
+              "dataRole": "event",
+              "acceptedScales": [
+                "binary",
+                "nominal"
+              ],
+              "evidence": "Event codes; every code other than `cencode` is a competing event cause."
+            }
+          },
+          "options": {
+            "options.group": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "binary",
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "Group labels, one per observation. Omitted: one group."
+            },
+            "options.strata": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "binary",
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "Stratification labels for Gray's test; curves remain group-specific."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "cvmTest",
+      "file": "functions/hypothesis-tests/cvm-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric sample; `NaN` values are omitted. At least 8 observations are required."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "diagnosticTests",
+      "file": "functions/hypothesis-tests/diagnostic-tests.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "table": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "The 2 × 2 table of counts (an array of two rows)."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "dscfAllPairsTest",
+      "file": "functions/hypothesis-tests/dscf-all-pairs-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric response values."
+            },
+            "g": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "binary",
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "Group label for each response value."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "dunnTest",
+      "file": "functions/hypothesis-tests/dunn-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric response values."
+            },
+            "g": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "binary",
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "Group label for each response."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "dunnettTest",
+      "file": "functions/hypothesis-tests/dunnett-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric response values."
+            },
+            "g": {
+              "dataRole": "group",
+              "acceptedScales": [
+                "binary",
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "Group label for each response; the first group is the control."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "epiSsequb",
+      "file": "functions/hypothesis-tests/epi-ssequb.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.nfractional": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "`true`: the group sizes as computed, not rounded (fractional). Default `false`: whole group sizes, each rounded\nup (with `n` given, the control group's size rounded up and the rest of `n` the treatmen…"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "epiSsequc",
+      "file": "functions/hypothesis-tests/epi-ssequc.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.nfractional": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "`true`: the group sizes as computed, not rounded (fractional). Default `false`: whole group sizes, each rounded\nup (with `n` given, the control group's size rounded up and the rest of `n` the treatmen…"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "epiSsninfb",
+      "file": "functions/hypothesis-tests/epi-ssninfb.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.nfractional": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "`true`: the group sizes as computed, not rounded (fractional). Default `false`: whole group sizes, each rounded\nup (with `n` given, the control group's size rounded up and the rest of `n` the treatmen…"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "epiSsninfc",
+      "file": "functions/hypothesis-tests/epi-ssninfc.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.nfractional": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "`true`: the group sizes as computed, not rounded (fractional). Default `false`: whole group sizes, each rounded\nup (with `n` given, the control group's size rounded up and the rest of `n` the treatmen…"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "epiSssupb",
+      "file": "functions/hypothesis-tests/epi-sssupb.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.nfractional": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "`true`: the group sizes as computed, not rounded (fractional). Default `false`: whole group sizes, each rounded\nup (with `n` given, the control group's size rounded up and the rest of `n` the treatmen…"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
