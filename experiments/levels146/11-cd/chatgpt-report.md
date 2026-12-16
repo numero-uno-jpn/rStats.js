@@ -462,3 +462,14 @@
 - 追加の個別監査では、optional option の既定値、nested path、overload 制限、配列長と行数の違いを確認。例として、tsFilter の省略 method は既定の convolution として扱い、tmerge の first-call 条件は呼出し履歴を固定 path で確認できないため式を撤回した。
 - 実行検証の制限: この接続環境では Node/npm を実行できないため、`node scripts/rstats-cs/test-preflight-expr.mjs`、`npm run spec:validate`、`apply-overlays`、scaffold check、`verify-preflight.mjs` の再実行・通過は主張しない。今回の件数・理由・index / when / overload / path の確認は GitHub 上の JSON とコードを用いた静的監査である。最終実行検査が済むまでは全式を pending のままとする。
 - クリーンルーム確認: R / R パッケージ / GPL ソース、関数本体・ソース抜粋は参照せず、指定条件 JSON、入力定義、公開契約・TSDoc、DSL と検査資料のみを根拠にした。
+
+## check-8 最終対応・評価器確定 (2026-12-17)
+
+- check-8 の `recheck-3.json` **475 件**を全件 index / when で照合し、**16 件を式、459 件を個別の unsupported 理由**に分類した。未処理・未照合 **0 件**。同じ unsupported 理由文の重複は 0 件。式はすべて `pending` とし、trigger / baseline の実行検証前に verified へ変更していない。
+- 新規式は固定パスで確かめられる条件だけに限定した。Q3 の最終述語は `countFinite` **2 件**、`anyGreater` **1 件**、`isGiven` **2 件**で使用。countFinite は有限数を再帰的に数え、anyGreater は同じ長さの数値配列を位置ごとに比較し、isGiven は固定パスの値が undefined 以外として与えられたかを判定する。null は「与えられた値」と扱う。
+- `preflight-verification-failures.json` の外れ **59 件**を処理: `trigger-or-baseline-mismatch` **41 件**、`baseline-undetermined` **18 件**は式を撤回し、それぞれの trigger / baseline の失敗理由を記した unsupported に変更した。`no-baseline-call-for-overload` **151 件**はユーザー決定どおり維持し、verified とせず警告扱いのままにした。
+- `geeglm` 条件 5 は `scale.fix` と `scale.value` がドットを含む literal key であり、`options.scale.value` は存在しない nested path であるため、誤った式を撤回して unsupported に変更した。
+- 全 20 shard の最終 coverage: **2,597 / 2,597**、expression **906**、`preflightUnsupported` **1,691**、missing **0**。unsupported の理由別内訳: `choice-validation` **610**、`unsupported-structure` **661**、`requires-computation` **174**、`requires-fit` **136**、`data-unavailable` **110**。
+- 評価器の語彙をここで固定した。追加述語の自己試験には、有限値数・入れ子配列・NaN / Infinity / null / 非数値、配列の要素比較・長さ不一致、given / null / undefined の境界を追加した。以後、述語の追加は行わない。
+- 実行検証の制限: この接続では Node/npm を実行できないため、`node scripts/rstats-cs/test-preflight-expr.mjs`、`npm run spec:validate`、`apply-overlays`、scaffold check、`verify-preflight.mjs` の実行通過は主張しない。全 shard の JSON parse、coverage、理由 code、対象 475 件の index / when と disposition、59 件の失敗式の撤回を GitHub 上で静的監査した。最終実行結果はユーザー側の再検査で確認する。
+- クリーンルーム確認: R / R パッケージ / GPL ソースおよび関数本体・ソース抜粋は参照せず、指定条件 JSON、入力定義、公開契約・TSDoc、DSL 実装・自己試験と検査資料のみを根拠にした。
