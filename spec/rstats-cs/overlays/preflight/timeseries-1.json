@@ -3171,9 +3171,18 @@
         {
           "index": 0,
           "when": "the method is convolution and the filter f is longer than the series x",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "tsFilter condition 0 (the method is convolution and the filter f is longer than the series x): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.method == \"convolution\" and length(f) > length(x)",
+            "requires": [
+              "options.method",
+              "f",
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
