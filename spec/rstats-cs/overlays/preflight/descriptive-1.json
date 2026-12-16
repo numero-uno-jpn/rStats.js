@@ -293,8 +293,8 @@
           "index": 5,
           "when": "options contains a key other than method or use",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "options contains a key other than method or use: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         },
         {
@@ -355,8 +355,8 @@
           "index": 5,
           "when": "options contains a key other than method or use",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "options contains a key other than method or use: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         },
         {
@@ -611,8 +611,8 @@
           "index": 1,
           "when": "options contains a key other than lag or differences",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "options contains a key other than lag or differences: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -743,8 +743,8 @@
           "index": 2,
           "when": "options contains a name that is not an ewma option",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "options contains a name that is not an ewma option: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -825,8 +825,8 @@
           "index": 1,
           "when": "options contains a key that ftable does not recognise",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "options contains a key that ftable does not recognise: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -922,8 +922,8 @@
           "index": 2,
           "when": "options contains a key other than type or naRm",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "options contains a key other than type or naRm: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -1132,8 +1132,8 @@
           "index": 1,
           "when": "options contains a key other than trim or naRm",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "options contains a key other than trim or naRm: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -1193,7 +1193,7 @@
           "when": "options contains an unknown key",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "options contains an unknown key: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -1753,9 +1753,16 @@
         {
           "index": 0,
           "when": "y contains no value that is not missing",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "y contains no value that is not missing: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "allMissing(y)",
+            "requires": [
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1790,9 +1797,16 @@
         {
           "index": 0,
           "when": "y contains no value that is not missing, for example when every element is NaN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "y contains no value that is not missing, for example when every element is NaN: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "allMissing(y)",
+            "requires": [
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1844,8 +1858,8 @@
           "index": 3,
           "when": "options contains a key other than type or naRm",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "options contains a key other than type or naRm: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -1859,7 +1873,7 @@
           "when": "options contains an unknown key",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "options contains an unknown key: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -1881,7 +1895,7 @@
           "when": "options contains a key other than tiesMethod or naLast",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "options contains a key other than tiesMethod or naLast: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -1925,7 +1939,7 @@
           "when": "options contains an unknown key",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "options contains an unknown key: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -2021,7 +2035,7 @@
           "when": "options contains a name that is not a known option",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "options contains a name that is not a known option: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -2079,7 +2093,7 @@
           "when": "options contains an unknown key",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "options contains an unknown key: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -2113,9 +2127,17 @@
         {
           "index": 0,
           "when": "nbins is null",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "nbins is null: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "nbins == null",
+            "requires": [
+              "nbins"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2129,9 +2151,17 @@
         {
           "index": 2,
           "when": "nbins truncated towards 0 is negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "nbins truncated towards 0 is negative: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "nbins < 0",
+            "requires": [
+              "nbins"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2153,7 +2183,7 @@
           "when": "options contains an unknown key",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "options contains an unknown key: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
