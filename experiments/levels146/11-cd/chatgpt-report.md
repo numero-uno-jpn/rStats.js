@@ -170,3 +170,14 @@
 - ここまで作成した roles overlays は 16 ファイル。入力一覧に対する function / file / overload / argument / option の参照照合を実施し、確認対象で不一致は解消した。
 - B は全 923 関数の完了ではなく継続中。未処理の分野・shard、および説明不足で未判定にした欄が残る。各 overlay の適用・schema validate・scaffold check は未実行であり、検査済みとは主張しない。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、入口指示書、設計書、入力一覧と当該 repo の契約・TSDoc の説明のみを根拠にした。関数本体・ソース抜粋は参照していない。
+
+## 区切り B — check-4 対応・完了 (2026-12-16)
+
+- 回答した check: **check-4**。overload の `pending` 順序、式 overload 44 件、roles overlay のない 8 入力 shard を処理。
+- `apply-overlays.mjs`: overload の `columnRoles` を節固有の鍵の後、`provenance`・`pending` の前に再配置。`pending` は重複を除き名前順で最後に置く。check-4 の coxph の scaffold 差分に対応。
+- 式 overload: 未設定だった **44 overload 全て**に selector を追加。単純な左辺・右辺、`Surv()` の時間・イベント引数、`strata()` など、契約説明で特定できる列に限定。式 overload は既存 5 件と合わせ **49/49 件**に columnRoles を持つ。
+- 合計: 役割・尺度の欄 **728** (check-4 で適用検査済み)、columnRoles **97 selector** (既存 11 + 今回 86)、mapKey の `role` **38** (既存 5 + 今回 33)。今回の追加は 44 overload / 86 selector / 33 mapKey role。
+- 未判定: **13 箇所**。式の列対応 9 件 — aggregate の左辺、manova / glmer の `cbind` 応答、survSplit / naiveBayes の `.`、clmm / coxme / glmer のランダム効果グループ、emmipData の `by`。mapKey の役割が一意でない 4 件 — coxph / survreg の「factor or strata」、multinom の「response or factor」、naiveBayes の「class or categorical column」。推測で割り当てていない。
+- roles overlay のない 8 shard: distributions-2 (乱数生成数・分布パラメータ)、emmeans-1 (推定・対比等の設定)、format-1 (表示形式)、io-1 (入出力形式・列構成)、linalg-1 (汎用行列・ベクトル演算)、locales-1 (言語・地域設定)、numerics-1 (数値計算制御)、special-1 (特殊関数の引数)。いずれも分析データ列の役割を明示する入力欄がなく、空 overlay は作成していない。
+- 検査: check-4 では roleFields 728、schema / metadata / verifier は通過し、scaffold は coxph の overload 1 件のみ差分。今回の追加分について Node/npm の再実行はできていないため、schema・apply・scaffold の再検査は次の check で確認する。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、入口指示書、設計書、入力 JSON、契約・TSDoc の説明と check-4 の結果のみを根拠にした。関数本体・ソース抜粋は参照していない。
