@@ -1190,9 +1190,16 @@
         {
           "index": 2,
           "when": "sigLevel is not strictly between 0 and 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "sigLevel is not strictly between 0 and 1: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "sigLevel <= 0 or sigLevel >= 1",
+            "requires": [
+              "sigLevel"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1214,9 +1221,17 @@
         {
           "index": 5,
           "when": "power is not strictly between sigLevel and 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "power is not strictly between sigLevel and 1: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "power <= sigLevel or power >= 1",
+            "requires": [
+              "power",
+              "sigLevel"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1412,25 +1427,46 @@
         {
           "index": 1,
           "when": "power is not a probability",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "power is not a probability: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "power < 0 or power > 1",
+            "requires": [
+              "power"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 2,
           "when": "sd is not a positive finite number",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "sd is not a positive finite number: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(sd) and sd > 0)",
+            "requires": [
+              "sd"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 3,
           "when": "n is less than 2 when given",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "n is less than 2 when given: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "n < 2",
+            "requires": [
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1444,9 +1480,16 @@
         {
           "index": 5,
           "when": "tol is not a positive finite number",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "tol is not a positive finite number: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(tol) and tol > 0)",
+            "requires": [
+              "tol"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1726,25 +1769,46 @@
         {
           "index": 1,
           "when": "effect size f is negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "effect size f is negative: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "f < 0",
+            "requires": [
+              "f"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 2,
           "when": "number of groups k is less than 2",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "number of groups k is less than 2: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "k < 2",
+            "requires": [
+              "k"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 3,
           "when": "number of observations per group n is less than 2",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "number of observations per group n is less than 2: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "n < 2",
+            "requires": [
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -1772,25 +1836,46 @@
         {
           "index": 2,
           "when": "df is zero, negative, NaN or infinite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "df is zero, negative, NaN or infinite: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(df) or df <= 0",
+            "requires": [
+              "df"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 3,
           "when": "w is negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "w is negative: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "w < 0",
+            "requires": [
+              "w"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 4,
           "when": "N is less than 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "N is less than 1: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "N < 1",
+            "requires": [
+              "N"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -1810,25 +1895,46 @@
         {
           "index": 1,
           "when": "f2 is negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "f2 is negative: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "f2 < 0",
+            "requires": [
+              "f2"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 2,
           "when": "numerator degrees of freedom u is less than 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "numerator degrees of freedom u is less than 1: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "u < 1",
+            "requires": [
+              "u"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 3,
           "when": "denominator degrees of freedom v is less than 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "denominator degrees of freedom v is less than 1: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "v < 1",
+            "requires": [
+              "v"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
