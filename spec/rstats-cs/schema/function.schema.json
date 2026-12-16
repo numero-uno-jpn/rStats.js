@@ -690,6 +690,9 @@
                   "description": {
                     "type": "string",
                     "minLength": 1
+                  },
+                  "provenance": {
+                    "$ref": "#/$defs/source"
                   }
                 }
               }
@@ -1297,6 +1300,9 @@
             "success-count",
             "failure-count"
           ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/source"
         }
       },
       "oneOf": [

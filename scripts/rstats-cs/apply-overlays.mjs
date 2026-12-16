@@ -63,6 +63,7 @@ for (const path of await walk(resolve(overlayRoot, "roles"))) {
           (assignment.appliesTo === undefined || entry.appliesTo === assignment.appliesTo));
         if (!mapKey) { summary.missing.push({ path: relative(root,path), reason: "data map key not found", overload: item.overload, key, appliesTo: assignment.appliesTo }); continue; }
         mapKey.role = assignment.role;
+        mapKey.provenance = "llm";
         summary.keyRoles++;
       }
     }
@@ -81,7 +82,7 @@ for (const path of await walk(resolve(overlayRoot, "preflight"))) {
     if (!condition) { summary.missing.push({ path: relative(root,path), reason: "condition index not found", index: item.index }); continue; }
     if (condition.when !== item.when) { summary.missing.push({ path: relative(root,path), reason: "condition when mismatch", index: item.index, expected: item.when, actual: condition.when }); continue; }
     if (item.preflight && item.preflightUnsupported) { summary.missing.push({ path: relative(root,path), reason: "both preflight and unsupported supplied", index: item.index }); continue; }
-    if (item.preflight) { condition.preflight = { ...item.preflight, status: "pending", provenance: "llm" }; delete condition.preflightUnsupported; summary.conditions++; }
+    if (item.preflight) { condition.preflight = { ...item.preflight, status: item.preflight.status ?? "pending", provenance: "llm" }; delete condition.preflightUnsupported; summary.conditions++; }
     else if (item.preflightUnsupported) { condition.preflightUnsupported = item.preflightUnsupported; delete condition.preflight; summary.unsupported++; }
     else summary.missing.push({ path: relative(root,path), reason: "condition has no disposition", index: item.index });
   }

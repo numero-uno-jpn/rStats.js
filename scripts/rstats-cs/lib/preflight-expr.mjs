@@ -3,15 +3,16 @@
  * Supported syntax is deliberately limited to literals, input paths, comparisons,
  * boolean operators, parentheses, and a fixed set of aggregate predicates.
  */
-const TOKEN = /\s*(?:(\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(<=|>=|==|!=|<|>)|([A-Za-z_$][A-Za-z0-9_$]*(?:\.[A-Za-z_$][A-Za-z0-9_$]*)*)|(\()|(\))|(,))/gy;
+const TOKEN = /\s*(?:([+-]?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(<=|>=|==|!=|<|>)|([A-Za-z_$][A-Za-z0-9_$]*(?:\.[A-Za-z_$][A-Za-z0-9_$]*)*)|(\()|(\))|(,))/gy;
 const FUNCTIONS = new Set(["length","isFinite","allFinite","allNonNegativeFinite","isInteger","allInteger"]);
 export function parsePreflightExpression(source) {
   if (typeof source !== "string" || !source.trim()) throw new SyntaxError("Expression must be a non-empty string");
+  const sourceText = source.trim();
   const tokens = [];
   let offset = 0;
-  while (offset < source.length) {
+  while (offset < sourceText.length) {
     TOKEN.lastIndex = offset;
-    const match = TOKEN.exec(source);
+    const match = TOKEN.exec(sourceText);
     if (!match) throw new SyntaxError("Unexpected token at " + offset);
     offset = TOKEN.lastIndex;
     const [, number, quoted, operator, identifier, left, right, comma] = match;
