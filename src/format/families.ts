@@ -484,9 +484,12 @@ const medpolish: Family = {
 
 const glmSummary: Family = {
   name: "glmSummary",
-  test: (x) => Array.isArray(x.coefNames) && x.coefNames.every((v) => typeof v === "string") &&
-    isNumArray(x.estimate) && isNumArray(x.stdError) && isNumArray(x.statistic) && isNumArray(x.pValue) &&
-    [x.estimate, x.stdError, x.statistic, x.pValue].every((v) => (v as ArrayLike<number>).length === x.coefNames.length),
+  test: (x) => {
+    const names = x.coefNames;
+    return Array.isArray(names) && names.every((v) => typeof v === "string") &&
+      isNumArray(x.estimate) && isNumArray(x.stdError) && isNumArray(x.statistic) && isNumArray(x.pValue) &&
+      [x.estimate, x.stdError, x.statistic, x.pValue].every((v) => (v as ArrayLike<number>).length === names.length);
+  },
   layout(x, ctx) {
     const names = x.coefNames as string[];
     const estimate = x.estimate as ArrayLike<number>;
