@@ -430,3 +430,17 @@
 - 直前の audit (expression 256 / unsupported 2,341) 以降、thetaMd / thetaMl 等の追加 guard と今回の hypothesis-tests-4・timeseries-1・distributions-1 の scalar guard 拡張を反映した集計。pending は verified ではない。
 - overlay の JSON は GitHub 上で各 20 ファイルを parse して集計した。Node/npm による apply-overlays・schema validation・scaffold check・preflight verifier はこの接続環境では実行していないため、ユーザー側で最終検査が必要。
 - クリーンルーム確認: 指定された条件・入力 JSON、契約・TSDoc、設計書、既存 DSL のみを参照。R / R パッケージ / GPL ソース、関数本体・ソース抜粋は参照していない。
+
+## check-7 対応・全候補再監査 (2026-12-17)
+
+- check-6 の `recheck-candidates.json` **892 件**を現行 overlay と照合。式 **444 件**、未対応 **448 件**。全件の overlay / function / index / when が一致し、未照合 0 件。
+- check-7 の `recheck-2.json` **907 件**を現行 overlay と照合。式 **245 件**、未対応 **662 件**。全件が一致し、未照合 0 件。
+- 追加で **74 条件**を pending expression に変更。固定パスで読める数値範囲、整数性、配列長、重複、有限性、欠測、行列要素の検査に限定した。fit / formula / 動的列 / 数値計算に依存する条件は式を推測せず未対応を維持。
+- 全 20 shard の coverage: **2,597 / 2,597 条件**。pending expression **855 件**、preflightUnsupported **1,742 件**。未対応理由は choice-validation **586**、unsupported-structure **744**、data-unavailable **115**、requires-computation **168**、requires-fit **129**。
+- check-7 の理由重複条件: choice-validation を除き、同一の理由文を 6 件以上に使うものは **0 件**。choice-validation に残る定型理由は通常の form/schema validator に委ねる分類として扱う。特に alternative が null の 11 条件は、関数名・条件番号を含む個別理由に修正した。
+- Q3 の述語は計 6 種に整理。式中の出現回数は sameLength **34**、countDistinct **17**、allMissing **6**、anyDuplicated **4**、anyMissing **27**、anyInfinite **10**。allLess は使用 0 件のため除去した。anyMissing / anyInfinite はスカラー・ベクトル・入れ子配列を扱い、値の型から判定できない場合は unknown とする。
+- Q4: DSL に二項の + / - / * / / と単項 - を実装済み。有限数どうしだけを演算し、ゼロ除算、非数値、非有限の演算結果は unknown。任意コード実行はなく、演算子の優先順位と境界例の自己試験を追加した。
+- Q5: verifier は式の parse error を `reason: "parse-error"` として記録し、`parseErrors` に加算したうえで次の条件へ続行する実装を確認した。
+- 指摘された 3 件: acf2Ar#2 は添字アクセスを DSL 外として個別理由付き unsupported を維持。fourier#4 は `options.K > options.frequency / 2` として四則演算で表現。tsoutliers#0 は overload に存在する `options.frequency` を参照する式へ修正。
+- すべての新規式は `status: "pending"`。この接続では Node/npm を実行できないため、自己試験、`spec:validate`、`apply-overlays`、scaffold、verifier の実行通過は主張しない。静的な JSON / path / index / when 照合のみを実施した。
+- クリーンルーム確認: R / R パッケージ / GPL ソース、関数本体・ソース抜粋は参照せず、指定された条件・入力 JSON、公開契約・TSDoc、DSL 実装と検査資料のみを根拠にした。

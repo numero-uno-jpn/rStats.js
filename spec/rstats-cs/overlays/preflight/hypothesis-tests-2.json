@@ -209,7 +209,7 @@
           "when": "alternative is null",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "alternative is null: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "frdManyOneNemenyiTest condition 0: alternative is explicitly null. Null is not one of the supported alternative labels, so the ordinary form-choice validator must reject it before the function is called."
           }
         },
         {
@@ -465,7 +465,7 @@
           "when": "alternative is null",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "alternative is null: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "glhtDunnett condition 0: alternative is explicitly null. Null is not one of the supported alternative labels, so the ordinary form-choice validator must reject it before the function is called."
           }
         },
         {
@@ -1179,7 +1179,7 @@
           "when": "alternative is null",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "alternative is null: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "jonckheereTest condition 4: alternative is explicitly null. Null is not one of the supported alternative labels, so the ordinary form-choice validator must reject it before the function is called."
           }
         }
       ]
@@ -1479,7 +1479,7 @@
           "when": "alternative is null",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "alternative is null: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "kwManyOneDunnTest condition 0: alternative is explicitly null. Null is not one of the supported alternative labels, so the ordinary form-choice validator must reject it before the function is called."
           }
         },
         {
@@ -1533,7 +1533,7 @@
           "when": "alternative is null",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "alternative is null: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "lblTest condition 2: alternative is explicitly null. Null is not one of the supported alternative labels, so the ordinary form-choice validator must reject it before the function is called."
           }
         },
         {
@@ -1822,7 +1822,7 @@
           "when": "alternative is null",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "alternative is null: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "manyOneUTest condition 1: alternative is explicitly null. Null is not one of the supported alternative labels, so the ordinary form-choice validator must reject it before the function is called."
           }
         },
         {
@@ -2554,7 +2554,7 @@
           "when": "alternative is null",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "alternative is null: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "description": "moodTest condition 0: alternative is explicitly null. Null is not one of the supported alternative labels, so the ordinary form-choice validator must reject it before the function is called."
           }
         },
         {
