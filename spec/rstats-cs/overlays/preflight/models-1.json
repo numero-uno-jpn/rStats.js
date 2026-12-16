@@ -242,16 +242,9 @@
         {
           "index": 0,
           "when": "more than one options object is given",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "length(rest) > 1",
-            "requires": [
-              "rest"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For clmAnova, the verifier could not establish that this guard stays false on valid input: the trigger-side result was false, but at least one baseline result was unknown. The expression `length(rest) > 1` has no demonstrated safe separation for \"more than one options object is given\", so it is withdrawn to avoid an uncertain preflight warning."
           }
         },
         {
@@ -737,16 +730,9 @@
         {
           "index": 4,
           "when": "a weight is negative",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
-            "requires": [
-              "options.weights"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for geeglm#4 evaluates false under `allFinite(options.weights) and not allNonNegativeFinite(options.weights)`, so the expression misses the observed condition \"a weight is negative\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         },
         {
@@ -804,16 +790,9 @@
         {
           "index": 0,
           "when": "fewer than two fits are given",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "length(fits) < 2",
-            "requires": [
-              "fits"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "For glmNbAnova, the verifier could not establish that this guard stays false on valid input: the trigger-side result was false, but at least one baseline result was unknown. The expression `length(fits) < 2` has no demonstrated safe separation for \"fewer than two fits are given\", so it is withdrawn to avoid an uncertain preflight warning."
           }
         },
         {
@@ -957,96 +936,49 @@
         {
           "index": 5,
           "when": "Prior weights contain negative values",
-          "preflight": {
-            "overloads": [
-              "formula",
-              "matrix"
-            ],
-            "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
-            "requires": [
-              "options.weights"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for glm#5 evaluates false under `allFinite(options.weights) and not allNonNegativeFinite(options.weights)`, so the expression misses the observed condition \"Prior weights contain negative values\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         },
         {
           "index": 6,
           "when": "epsilon is non-positive or non-finite",
-          "preflight": {
-            "overloads": [
-              "formula",
-              "matrix"
-            ],
-            "expression": "not (isFinite(options.epsilon) and options.epsilon > 0)",
-            "requires": [
-              "options.epsilon"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for glm#6 evaluates false under `not (isFinite(options.epsilon) and options.epsilon > 0)`, so the expression misses the observed condition \"epsilon is non-positive or non-finite\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         },
         {
           "index": 7,
           "when": "maxit is non-positive or non-finite",
-          "preflight": {
-            "overloads": [
-              "formula",
-              "matrix"
-            ],
-            "expression": "not (isFinite(options.maxit) and options.maxit > 0)",
-            "requires": [
-              "options.maxit"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for glm#7 evaluates false under `not (isFinite(options.maxit) and options.maxit > 0)`, so the expression misses the observed condition \"maxit is non-positive or non-finite\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         },
         {
           "index": 8,
           "when": "Prior weights contain a non-finite value",
-          "preflight": {
-            "overloads": [
-              "formula",
-              "matrix"
-            ],
-            "expression": "not allFinite(options.weights)",
-            "requires": [
-              "options.weights"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for glm#8 evaluates false under `not allFinite(options.weights)`, so the expression misses the observed condition \"Prior weights contain a non-finite value\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         },
         {
           "index": 9,
           "when": "An offset contains a non-finite value",
-          "preflight": {
-            "overloads": [
-              "formula",
-              "matrix"
-            ],
-            "expression": "not allFinite(options.offset)",
-            "requires": [
-              "options.offset"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for glm#9 evaluates false under `not allFinite(options.offset)`, so the expression misses the observed condition \"An offset contains a non-finite value\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         },
         {
           "index": 10,
           "when": "The number of weights or offsets differs from the number of response rows",
-          "preflight": {
-            "overloads": [
-              "matrix"
-            ],
-            "expression": "(options.weights != null and not sameLength(options.weights, y)) or (options.offset != null and not sameLength(options.offset, y))",
-            "requires": [
-              "y"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for glm#10 evaluates false under `(options.weights != null and not sameLength(options.weights, y)) or (options.offset != null and not sameLength(options.offset, y))`, so the expression misses the observed condition \"The number of weights or offsets differs from the number of response rows\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         }
       ]
@@ -1377,16 +1309,9 @@
         {
           "index": 0,
           "when": "no fits are given",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "length(fits) == 0",
-            "requires": [
-              "fits"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "For loglmAnova, the verifier could not establish that this guard stays false on valid input: the trigger-side result was false, but at least one baseline result was unknown. The expression `length(fits) == 0` has no demonstrated safe separation for \"no fits are given\", so it is withdrawn to avoid an uncertain preflight warning."
           }
         }
       ]
@@ -1837,16 +1762,9 @@
         {
           "index": 0,
           "when": "fewer than two fitted models are passed",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "length(fits) < 2",
-            "requires": [
-              "fits"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "For nlsAnova, the verifier could not establish that this guard stays false on valid input: the trigger-side result was false, but at least one baseline result was unknown. The expression `length(fits) < 2` has no demonstrated safe separation for \"fewer than two fitted models are passed\", so it is withdrawn to avoid an uncertain preflight warning."
           }
         },
         {
@@ -1996,16 +1914,9 @@
         {
           "index": 5,
           "when": "lower or upper bounds are given with the default algorithm",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "options.algorithm == \"default\" and (options.lower != null or options.upper != null)",
-            "requires": [
-              "options"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for nls#5 evaluates false under `options.algorithm == \"default\" and (options.lower != null or options.upper != null)`, so the expression misses the observed condition \"lower or upper bounds are given with the default algorithm\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         },
         {
@@ -2040,31 +1951,17 @@
         {
           "index": 0,
           "when": "a single polr fit is passed",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "length(fits) == 1",
-            "requires": [
-              "fits"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "For polrAnova, the verifier could not establish that this guard stays false on valid input: the trigger-side result was false, but at least one baseline result was unknown. The expression `length(fits) == 1` has no demonstrated safe separation for \"a single polr fit is passed\", so it is withdrawn to avoid an uncertain preflight warning."
           }
         },
         {
           "index": 1,
           "when": "no fits are passed",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "length(fits) == 0",
-            "requires": [
-              "fits"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "For polrAnova, the verifier could not establish that this guard stays false on valid input: the trigger-side result was false, but at least one baseline result was unknown. The expression `length(fits) == 0` has no demonstrated safe separation for \"no fits are passed\", so it is withdrawn to avoid an uncertain preflight warning."
           }
         },
         {
@@ -2451,16 +2348,9 @@
         {
           "index": 0,
           "when": "the object has fewer than 3 levels",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "length(object.ability) < 3 or length(object.estimate) < 3",
-            "requires": [
-              "object"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "For qvcalc, the verifier could not establish that this guard stays false on valid input: the trigger-side result was true, but at least one baseline result was unknown. The expression `length(object.ability) < 3 or length(object.estimate) < 3` has no demonstrated safe separation for \"the object has fewer than 3 levels\", so it is withdrawn to avoid an uncertain preflight warning."
           }
         },
         {
