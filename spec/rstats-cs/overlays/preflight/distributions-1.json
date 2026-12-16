@@ -108,7 +108,7 @@
           "when": "rate and scale are both supplied but their product differs from 1 by at least 1e-15",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "description": "dgamma condition 0 (rate and scale are both supplied but their product differs from 1 by at least 1e-15): the needed value is not available through a stable, named input path in this overload."
           }
         },
         {
@@ -144,7 +144,7 @@
           "when": "the params object contains a key that the chosen distribution does not take, such as ncp for chisq",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "distSummary condition 0 (the params object contains a key that the chosen distribution does not take, such as ncp for chisq): the check requires enumerating or validating dynamic object keys."
           }
         },
         {
@@ -152,7 +152,7 @@
           "when": "the distribution name is not in the supported catalog",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "distSummary condition 1 (the distribution name is not in the supported catalog): the check requires enumerating or validating dynamic object keys."
           }
         }
       ]
@@ -313,7 +313,7 @@
           "when": "options.size differs from the sum of x",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "dmultinom condition 6 (options.size differs from the sum of x): the check requires enumerating or validating dynamic object keys."
           }
         }
       ]
@@ -327,7 +327,7 @@
           "when": "neither `prob` nor `mu` is given",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "dnbinom condition 0 (neither `prob` nor `mu` is given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -335,7 +335,7 @@
           "when": "both `prob` and `mu` are given",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "dnbinom condition 1 (both `prob` and `mu` are given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         }
       ]
@@ -461,7 +461,7 @@
           "when": "Sigma is not p x p, where p is the length of mu (a row length differs from p)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "mvrnorm condition 0 (Sigma is not p x p, where p is the length of mu (a row length differs from p)): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -469,7 +469,7 @@
           "when": "Sigma has a negative eigenvalue beyond the tolerance relative to the largest eigenvalue",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "mvrnorm condition 1 (Sigma has a negative eigenvalue beyond the tolerance relative to the largest eigenvalue): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -522,7 +522,7 @@
           "when": "rows of Sigma have different lengths",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the existing fixed-path predicates."
+            "description": "mvrnorm condition 5 (rows of Sigma have different lengths): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -551,7 +551,7 @@
           "when": "state is not a valid L'Ecuyer-CMRG state, for example because it has six elements instead of seven",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "nextRNGStream condition 0 (state is not a valid L'Ecuyer-CMRG state, for example because it has six elements instead of seven): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         }
       ]
@@ -565,7 +565,7 @@
           "when": "state is not a valid L'Ecuyer-CMRG state, for example when it does not hold seven integers",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "nextRNGSubStream condition 0 (state is not a valid L'Ecuyer-CMRG state, for example when it does not hold seven integers): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         }
       ]
@@ -717,7 +717,7 @@
           "when": "lower does not have exactly two elements",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "pbvnorm condition 2 (lower does not have exactly two elements): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -725,7 +725,7 @@
           "when": "upper does not have exactly two elements",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "pbvnorm condition 3 (upper does not have exactly two elements): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         }
       ]
@@ -795,7 +795,7 @@
           "when": "rate and scale are both supplied but their product differs from 1 by at least 1e-15",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "description": "pgamma condition 0 (rate and scale are both supplied but their product differs from 1 by at least 1e-15): the needed value is not available through a stable, named input path in this overload."
           }
         },
         {
@@ -944,7 +944,7 @@
           "when": "neither options.prob nor options.mu is given",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "pnbinom condition 0 (neither options.prob nor options.mu is given): the check requires enumerating or validating dynamic object keys."
           }
         },
         {
@@ -952,7 +952,7 @@
           "when": "both options.prob and options.mu are given",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "pnbinom condition 1 (both options.prob and options.mu are given): the check requires enumerating or validating dynamic object keys."
           }
         }
       ]
@@ -1008,7 +1008,7 @@
           "when": "sizes does not have exactly two elements",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "psmirnov condition 0 (sizes does not have exactly two elements): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -1031,7 +1031,7 @@
           "when": "a sample size is zero",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "psmirnov condition 2 (a sample size is zero): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -1039,7 +1039,7 @@
           "when": "alternative is not one of the three allowed strings",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "psmirnov condition 3 (alternative is not one of the three allowed strings): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -1047,7 +1047,7 @@
           "when": "z is given but its length is not m + n",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "psmirnov condition 4 (z is given but its length is not m + n): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -1211,7 +1211,7 @@
           "when": "classes is infinite",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "qbirthday condition 2 (classes is infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -1296,7 +1296,7 @@
           "when": "rate and scale are both supplied but their product differs from 1 by at least 1e-15",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "description": "qgamma condition 0 (rate and scale are both supplied but their product differs from 1 by at least 1e-15): the needed value is not available through a stable, named input path in this overload."
           }
         },
         {
@@ -1326,7 +1326,7 @@
           "when": "the internal limit check fails for very large parameters, where the standard deviation exceeds 2^21 (the check applies when limitTime is set)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "qhyper condition 1 (the internal limit check fails for very large parameters, where the standard deviation exceeds 2^21 (the check applies when limitTime is set)): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         }
       ]
@@ -1410,7 +1410,7 @@
           "when": "neither corr nor sigma is given",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "qmvnorm condition 0 (neither corr nor sigma is given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         }
       ]
@@ -1445,7 +1445,7 @@
           "when": "both prob and mu are given",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "qnbinom condition 0 (both prob and mu are given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -1453,7 +1453,7 @@
           "when": "neither prob nor mu is given",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "qnbinom condition 1 (neither prob nor mu is given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         }
       ]
@@ -1523,7 +1523,7 @@
           "when": "sizes does not contain exactly two sample sizes",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "qsmirnov condition 0 (sizes does not contain exactly two sample sizes): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -1561,7 +1561,7 @@
           "when": "alternative is not one of the three allowed names",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "qsmirnov condition 3 (alternative is not one of the three allowed names): the check requires enumerating or validating dynamic object keys."
           }
         },
         {
@@ -1569,7 +1569,7 @@
           "when": "z is given with a length other than m + n",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "qsmirnov condition 4 (z is given with a length other than m + n): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         }
       ]
@@ -1639,7 +1639,7 @@
           "when": "m and n are so large that the required table would take more than 2^29 steps to build",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "description": "qwilcox condition 0 (m and n are so large that the required table would take more than 2^29 steps to build): the needed value is not available through a stable, named input path in this overload."
           }
         },
         {
@@ -1647,7 +1647,7 @@
           "when": "the table would lose accuracy near the centre for m = n = 550 or larger",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "description": "qwilcox condition 1 (the table would lose accuracy near the centre for m = n = 550 or larger): the needed value is not available through a stable, named input path in this overload."
           }
         },
         {
@@ -1655,7 +1655,7 @@
           "when": "lowerTail is given as null",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "qwilcox condition 2 (lowerTail is given as null): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         }
       ]
@@ -1669,7 +1669,7 @@
           "when": "sigma is an empty matrix, so the dimension p is 0",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the existing fixed-path predicates."
+            "description": "rWishart condition 0 (sigma is an empty matrix, so the dimension p is 0): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -1677,7 +1677,7 @@
           "when": "a row of sigma has a length different from p, so sigma is not square",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "rWishart condition 1 (a row of sigma has a length different from p, so sigma is not square): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -1700,7 +1700,7 @@
           "when": "df is smaller than the matrix dimension p",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the existing fixed-path predicates."
+            "description": "rWishart condition 3 (df is smaller than the matrix dimension p): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         }
       ]
@@ -1714,7 +1714,7 @@
           "when": "n is NaN, infinite, not greater than -1, or not less than 2^31",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "r2dtable condition 0 (n is NaN, infinite, not greater than -1, or not less than 2^31): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -1722,7 +1722,7 @@
           "when": "the sum of r differs from the sum of c",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "r2dtable condition 1 (the sum of r differs from the sum of c): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -1730,7 +1730,7 @@
           "when": "the grand total is above 2147483647",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "description": "r2dtable condition 2 (the grand total is above 2147483647): the needed value is not available through a stable, named input path in this overload."
           }
         },
         {
@@ -1738,7 +1738,7 @@
           "when": "n is at least 1 and the grand total is above 2^24 (16777216)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "r2dtable condition 3 (n is at least 1 and the grand total is above 2^24 (16777216)): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         }
       ]
@@ -1766,7 +1766,7 @@
           "when": "the options object contains a key that rbeta does not define",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "rbeta condition 0 (the options object contains a key that rbeta does not define): the check requires enumerating or validating dynamic object keys."
           }
         }
       ]
@@ -1808,7 +1808,7 @@
           "when": "the options object contains a key other than rate or scale",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "rgamma condition 0 (the options object contains a key other than rate or scale): the check requires enumerating or validating dynamic object keys."
           }
         }
       ]
@@ -1850,7 +1850,7 @@
           "when": "size is negative (truncated value below zero, here size at or below -1 before truncation)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "rmultinom condition 0 (size is negative (truncated value below zero, here size at or below -1 before truncation)): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -1858,7 +1858,7 @@
           "when": "size is 2^31 or more",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "rmultinom condition 1 (size is 2^31 or more): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -1866,7 +1866,7 @@
           "when": "a prob element is negative",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "rmultinom condition 2 (a prob element is negative): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -1874,7 +1874,7 @@
           "when": "a prob element is non-finite",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "rmultinom condition 3 (a prob element is non-finite): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -1882,7 +1882,7 @@
           "when": "prob has no positive value (all weights zero)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "rmultinom condition 4 (prob has no positive value (all weights zero)): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -1890,7 +1890,7 @@
           "when": "n is negative (at or below -1 before truncation)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "rmultinom condition 5 (n is negative (at or below -1 before truncation)): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -1898,7 +1898,7 @@
           "when": "n is non-finite",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "rmultinom condition 6 (n is non-finite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         }
       ]
@@ -1912,7 +1912,7 @@
           "when": "the requested kind is not supported; nothing is changed",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "RNGkind condition 0 (the requested kind is not supported; nothing is changed): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         }
       ]
@@ -1926,7 +1926,7 @@
           "when": "neither prob nor mu is given",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "rnbinom condition 0 (neither prob nor mu is given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -1934,7 +1934,7 @@
           "when": "both prob and mu are given",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "rnbinom condition 1 (both prob and mu are given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         }
       ]
@@ -1962,7 +1962,7 @@
           "when": "the sample size n is 2^27 or larger",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "rsignrank condition 0 (the sample size n is 2^27 or larger): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         }
       ]
@@ -1976,7 +1976,7 @@
           "when": "sizes does not have exactly two entries",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "rsmirnov condition 0 (sizes does not have exactly two entries): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -1984,7 +1984,7 @@
           "when": "a sample size is zero, negative or not an integer",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "rsmirnov condition 1 (a sample size is zero, negative or not an integer): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -1992,7 +1992,7 @@
           "when": "z does not have m + n values",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "rsmirnov condition 2 (z does not have m + n values): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -2000,7 +2000,7 @@
           "when": "alternative is not one of the three allowed strings",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "rsmirnov condition 3 (alternative is not one of the three allowed strings): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         }
       ]
@@ -2014,7 +2014,7 @@
           "when": "the options object contains a key other than ncp",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "rt condition 0 (the options object contains a key other than ncp): the check requires enumerating or validating dynamic object keys."
           }
         }
       ]
@@ -2056,7 +2056,7 @@
           "when": "the sum m + n exceeds 2147483647",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "rwilcox condition 0 (the sum m + n exceeds 2147483647): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -2064,7 +2064,7 @@
           "when": "the second sample size n exceeds 2^24 (16777216)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "rwilcox condition 1 (the second sample size n exceeds 2^24 (16777216)): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         }
       ]
@@ -2078,7 +2078,7 @@
           "when": "n is negative, not finite, or above 4.5e15",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "sampleInt condition 0 (n is negative, not finite, or above 4.5e15): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -2086,7 +2086,7 @@
           "when": "n is NaN",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "sampleInt condition 1 (n is NaN): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -2094,7 +2094,7 @@
           "when": "replace is given as null",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "sampleInt condition 2 (replace is given as null): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -2102,7 +2102,7 @@
           "when": "size is at or below -1",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "sampleInt condition 3 (size is at or below -1): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -2110,7 +2110,7 @@
           "when": "a positive size is requested from an empty population (n = 0)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "sampleInt condition 4 (a positive size is requested from an empty population (n = 0)): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -2118,7 +2118,7 @@
           "when": "size is 2^31 or more together with prob",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "sampleInt condition 5 (size is 2^31 or more together with prob): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -2126,7 +2126,7 @@
           "when": "prob has a length different from n",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "sampleInt condition 6 (prob has a length different from n): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -2157,7 +2157,7 @@
           "when": "options.size is larger than the number of candidates while options.replace is false",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "sample condition 0 (options.size is larger than the number of candidates while options.replace is false): the check requires enumerating or validating dynamic object keys."
           }
         },
         {
@@ -2165,7 +2165,7 @@
           "when": "options.size is negative (at or below -1)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "sample condition 1 (options.size is negative (at or below -1)): the check requires enumerating or validating dynamic object keys."
           }
         },
         {
@@ -2173,7 +2173,7 @@
           "when": "options.size is not a finite number",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+            "description": "sample condition 2 (options.size is not a finite number): the needed value is not available through a stable, named input path in this overload."
           }
         },
         {
@@ -2205,7 +2205,7 @@
           "when": "x is empty and a positive sample size is requested",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "sample condition 5 (x is empty and a positive sample size is requested): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -2213,7 +2213,7 @@
           "when": "options.size is 2^31 or more while options.prob is given",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "sample condition 6 (options.size is 2^31 or more while options.prob is given): the check requires enumerating or validating dynamic object keys."
           }
         }
       ]
@@ -2227,7 +2227,7 @@
           "when": "the kind code is not one of 10403, 403, 10407 or 407",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "setRandomSeed condition 0 (the kind code is not one of 10403, 403, 10407 or 407): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -2235,7 +2235,7 @@
           "when": "the L'Ecuyer-CMRG state does not have 7 integers",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "setRandomSeed condition 1 (the L'Ecuyer-CMRG state does not have 7 integers): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -2243,7 +2243,7 @@
           "when": "a state element is not a 32-bit integer",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "setRandomSeed condition 2 (a state element is not a 32-bit integer): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         },
         {
@@ -2251,7 +2251,7 @@
           "when": "the L'Ecuyer-CMRG seeds are invalid, here the first three are all zero",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "setRandomSeed condition 3 (the L'Ecuyer-CMRG seeds are invalid, here the first three are all zero): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         }
       ]
@@ -2265,7 +2265,7 @@
           "when": "seed is NaN (or NA, which is converted to NaN)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "setSeed condition 0 (seed is NaN (or NA, which is converted to NaN)): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -2273,7 +2273,7 @@
           "when": "seed is positive or negative infinity",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "setSeed condition 1 (seed is positive or negative infinity): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -2281,7 +2281,7 @@
           "when": "seed is finite but its absolute value exceeds 2147483647",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "setSeed condition 2 (seed is finite but its absolute value exceeds 2147483647): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         }
       ]
@@ -2295,7 +2295,7 @@
           "when": "handler is neither a function nor null",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "setWarningHandler condition 0 (handler is neither a function nor null): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         }
       ]
