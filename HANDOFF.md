@@ -5,22 +5,25 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態 (2026-12-16、セッション 84: 1.45.1 は独立レビュー済み・公開の手順の途中、rstats-ui 0.1.1 公開済み)
+## 今の状態 (2026-12-16、セッション 84 の終わり: 1.45.1 公開済み、rstats-ui 0.1.1 公開済み)
 
-**再開したら最初に: 1.45.1 の公開の手順。** 作業ブランチ dev/levels-1.45.1 (手元だけ、worktree `.claude/worktrees/levels1451`、
-HEAD 8e203367)。中身: 生存時間の配列版が Surv() と同じ 0/1・1/2・論理値 (R の規則: 最大値がちょうど 2 なら 1/2)、黙って誤る 7 件
-(EV1〜EV7)、多値の順序の誤り 4 件 (OR1 lda の groupLevels、OR2・OR3 naiveBayes・glmnet の数のクラスの並び、OR4 contrast の ref)、
-anova 系の表の欠けたセルを空欄に (PF1)、差異 D1481〜D1487、監査 briefs/levels/audit.md・order-audit.md、記録
-experiments/levels-log.md と experiments/levels/。試験: 全体 Node 24 13081 通過、Node 22 は既知の precleanroomBits 4 件だけ、Linux は
-関係するファイル。
-1. **独立コードレビュー済み** (セッション 84、Sonnet のエージェント): 確認 1 件 (lda の数のクラスが文字の順、OR5)、同じ誤りを
-   loglm にも見つけた (OR6)。R で確かめて直した (experiments/levels/09-lda-loglm-numeric、記録は experiments/levels-log.md の
-   末尾、報告 experiments/levels1451-review.md)。全体 Node 24 13082 通過、Node 22 は既知の precleanroomBits 4 件だけ。
-2. 公開の手順 (下の「公開の手順」): 版 1.45.1、demo の VERSION v1.45.1 / PREVIOUS v1.45.0、README・CDN、CHANGELOG の日付、ROADMAP、
-   大きさの表、検査一式 → main に 1 コミット → CI → タグ → npm の承認 → 確認。push はユーザーが `!` で。
-3. 公開の後: dev/levels-1.45.1 を archive/levels-1.45.1 に (消す前にユーザーに確認)。rStats Studio への返事はユーザーが渡す
+**1.45.1 を 2026-12-16 に公開** (main 84e3c89d、タグ v1.45.1、npm 承認済み (staged f709e990))。main とタグの push はユーザーの
+指示で (main は `!`、タグは私)。CI 緑 (Node 24・22・browser、Pages)。公開後の確認: npm の latest 1.45.1、jsDelivr の入口 19 と
+chunk、計 98 ファイルすべて 200、Pages の API 英日 1.45.1、公開中のデモ (playwright: v1.45.1、退避なし、エラー 0)。
+- 中身: 生存時間の配列版が Surv() と同じ 0/1・1/2・論理値 (R の規則: 最大値がちょうど 2 なら 1/2)、黙って誤る 7 件 (EV1〜EV7)、
+  多値の順序の誤り 6 件 (OR1 lda の groupLevels、OR2・OR3 naiveBayes・glmnet の数のクラス、OR4 contrast の ref、OR5 lda の数の
+  クラス、OR6 loglm の数の列)、anova 系の表の欠けたセルを空欄に (PF1)、差異 D1481〜D1487。監査 briefs/levels/audit.md・
+  order-audit.md、記録 experiments/levels-log.md と experiments/levels/。
+- 独立コードレビュー (Sonnet のエージェント、experiments/levels1451-review.md): 確認 1 件 (OR5)、同じ誤りを loglm にも (OR6)、
+  R で確かめて直した (experiments/levels/09-lda-loglm-numeric)。全体 Node 24 13082 通過、Node 22 は既知の precleanroomBits 4 件
+  だけ、Linux (Node 24・22) は関係する 5 ファイル。
+- docs/plotting.md (英日) の CDN は 1.44.7・1.45.0 で上げ忘れていた (1.44.6 のまま)。今回 1.45.1 に。公開の手順には書いてある。
+
+**再開したら最初に:**
+1. 作業ブランチ dev/levels-1.45.1 (worktree `.claude/worktrees/levels1451`) を archive/levels-1.45.1 に push し、手元の
+   ブランチと worktree を消すか (消す前にユーザーに確認)。rStats Studio への返事はユーザーが渡す
    (~/.claude/plans/levels-146/reply-to-studio.ja.md)。
-4. **その次は 1.46.0** (計画 ~/.claude/plans/expressive-splashing-quilt.md の末尾、設計書 ~/.claude/plans/levels-146/ を
+2. **1.46.0** (計画 ~/.claude/plans/expressive-splashing-quilt.md の末尾、設計書 ~/.claude/plans/levels-146/ を
    briefs/levels/ へ移してから): 段階 (a) levels (2 値・多値) と UI の部品 → (b) dataUsage → (c) 入力の役割と尺度 → (d) preflight
    (rstats-ui)。設計書の 6 点はすべて推奨どおりに決定済み。1.46.0 の後の候補 (警告の多言語化・R のコードの生成・解析の保存・
    Web Worker・論文の書式・前処理・検定の案内) もユーザーが「ぜひ実現したい」。
