@@ -371,3 +371,12 @@
 - この集計は現行 overlay JSON の件数監査であり、Node/npm による `apply-overlays`・schema validation・scaffold check・verifier の再実行結果ではない。pending は verified を意味しない。特に check-5 の verifier 結果はユーザー側で再実行して確認する。
 - check-5 の修正内容は上記「check-5 対応」節のとおり。validate の formula/data-frame overload 判定、emmipData の columnRoles 除外、評価器の 5 述語と自己試験を現行 branch 上で確認した。
 - クリーンルーム確認: R / R パッケージ / GPL ソースは参照せず、指定された条件・入力 JSON、契約・TSDoc、設計書、既存検査出力だけを根拠にした。関数本体・ソース抜粋は参照していない。
+
+## 評価器の追加監査・修正 (2026-12-16)
+
+- `evaluatePreflightExpression` の `requires` 処理を修正。optional path が存在しない場合は条件非適用として false、path は存在するが値が明示的に undefined の場合は unknown (undefined) とする。既存自己試験の期待値と実装が矛盾していた問題を解消。
+- `anyDuplicated` を二重走査から Set を使う線形走査へ変更。NaN の重複を検出し、Object.is に合わせて +0 と -0 は別値として扱う。
+- 自己試験に重複なし、NaN、符号付きゼロの境界例を追加。
+- GitHub 上のソースと試験を確認した修正であり、この接続環境では Node/npm を実行できないため試験通過は未確認。ユーザー側で `node scripts/rstats-cs/test-preflight-expr.mjs` を再実行する。
+- coverage audit の shard 数は **20** (19 ではない)。合計 **2,597 / 2,597**、式 256 (pending)、未対応 2,341。未対応理由: unsupported-structure 1,463、data-unavailable 290、choice-validation 285、requires-computation 160、requires-fit 143。
+- クリーンルーム確認: R / R パッケージ / GPL ソースは参照せず、指定された設計書、入力 JSON、既存評価器・自己試験と検査出力のみを根拠にした。
