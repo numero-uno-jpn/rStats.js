@@ -398,7 +398,7 @@ function splitBar(formula: string): [string, string | undefined] {
 export function betareg(formula: string, data: DataFrame, options: BetaregOptions = {}): BetaregResult {
   checkOptions(options, BETAREG_KEYS, "betareg"); // generated: option-keys.mjs
   options = naOptions(options, ["weights"]); // generated: na-normalize.mjs
-  return withNaAction(betaregFit(formula, data, withoutNaAction(options)), options, data, "betareg");
+  return withNaAction(() => betaregFit(formula, data, withoutNaAction(options)), options, data, "betareg");
 }
 
 function betaregFit(formula: string, data: DataFrame, options: BetaregOptions = {}): BetaregResult {

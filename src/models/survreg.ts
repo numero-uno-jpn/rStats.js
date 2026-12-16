@@ -949,7 +949,7 @@ export interface SurvregFormulaOptions extends Omit<
 
 function survregFormula(formula: string, data: DataFrame, options: SurvregFormulaOptions): SurvregResult {
   failBeforeFit(formula, data, options, "survreg");
-  return withNaAction(survregFormulaFit(formula, data, withoutNaAction(options)), options, data, "survreg");
+  return withNaAction(() => survregFormulaFit(formula, data, withoutNaAction(options)), options, data, "survreg");
 }
 
 function survregFormulaFit(formula: string, data: DataFrame, options: SurvregFormulaOptions): SurvregResult {

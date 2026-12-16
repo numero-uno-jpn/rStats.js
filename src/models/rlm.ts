@@ -759,7 +759,7 @@ function sStart(
 export function rlm(formula: string, data: DataFrame, options: RlmOptions = {}): RlmResult {
   checkOptions(options, RLM_KEYS, "rlm"); // generated: option-keys.mjs
   options = naOptions(options, ["init", "weights"]); // generated: na-normalize.mjs
-  return withNaAction(rlmFit(formula, data, withoutNaAction(options)), options, data, "rlm");
+  return withNaAction(() => rlmFit(formula, data, withoutNaAction(options)), options, data, "rlm");
 }
 
 function rlmFit(formula: string, data: DataFrame, options: RlmOptions = {}): RlmResult {

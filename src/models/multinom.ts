@@ -267,7 +267,7 @@ function probabilities(x: readonly (readonly number[])[], coef: readonly (readon
 export function multinom(formula: string, data: DataFrame, options: MultinomOptions = {}): MultinomResult {
   checkOptions(options, MULTINOM_KEYS, "multinom"); // generated: option-keys.mjs
   options = naOptions(options, ["weights"]); // generated: na-normalize.mjs
-  return withNaAction(multinomFit(formula, data, withoutNaAction(options)), options, data, "multinom");
+  return withNaAction(() => multinomFit(formula, data, withoutNaAction(options)), options, data, "multinom");
 }
 
 function multinomFit(formula: string, data: DataFrame, options: MultinomOptions = {}): MultinomResult {

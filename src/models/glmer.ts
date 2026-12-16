@@ -422,7 +422,7 @@ export function glmer(formula: string, data: DataFrame, options?: GlmerOptions):
   checkOptions(options, GLMER_KEYS, "glmer"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "start"), GLMER_START_KEYS, "glmer", "start"); // generated: option-keys.mjs
   failBeforeFit(formula, data, options, "glmer");
-  return withNaAction(glmerFit(formula, data, withoutNaAction(options)), options, data, "glmer");
+  return withNaAction(() => glmerFit(formula, data, withoutNaAction(options)), options, data, "glmer");
 }
 
 function glmerFit(formula: string, data: DataFrame, options?: GlmerOptions): GlmerResult {

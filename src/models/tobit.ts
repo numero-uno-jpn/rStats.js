@@ -120,7 +120,7 @@ export function tobit(formula: string, data: DataFrame, options: TobitOptions = 
   checkOptions(nestedOptions(options, "control"), TOBIT_CONTROL_KEYS, "tobit", "control"); // generated: option-keys.mjs
   options = naOptions(options, ["weights"]); // generated: na-normalize.mjs
   failBeforeFit(formula, data, options, "tobit");
-  return withNaAction(tobitFit(formula, data, withoutNaAction(options)), options, data, "tobit");
+  return withNaAction(() => tobitFit(formula, data, withoutNaAction(options)), options, data, "tobit");
 }
 
 function tobitFit(formula: string, data: DataFrame, options: TobitOptions = {}): TobitResult {

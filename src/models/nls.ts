@@ -751,7 +751,7 @@ export function nls(formula: string, data: DataFrame, options: NlsOptions = {}):
   // the rows left out for a missing value only (the rows of weight 0 are left out of the fit but not for a missing
   // value, 1.43.0 review)
   const frame: { rows?: readonly number[]; used?: readonly number[] } = {};
-  const fit = withNaAction(nlsFit(formula, data, withoutNaAction(options), frame), options, data, "nls", frame.rows);
+  const fit = withNaAction(() => nlsFit(formula, data, withoutNaAction(options), frame), options, data, "nls", () => frame.rows);
   // the rows of weight 0 are out of residuals and fitted: naResid pads them with NaN under "exclude" (D1447)
   const used = new Set(frame.used);
   const zero = (frame.rows ?? []).filter((i) => !used.has(i));

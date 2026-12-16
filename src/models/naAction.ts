@@ -8,7 +8,7 @@
 // Provenance: written for rStats.js (1.43.0), from R's outputs (experiments/na143-probe1.R, na143-probe2.R) and the
 // help pages' text; no R source read. 1.46.0: the same rows give the fit's dataUsage (src/internal/dataUsage.ts).
 
-import { attachUsage, currentUsage, fitUsage, fullUsage, Usage, withUsage, type DataUsageResult } from "../internal/dataUsage.js";
+import { attachUsage, currentUsage, fitUsage, fullUsage, Usage, usageOf, withUsage, type DataUsageResult } from "../internal/dataUsage.js";
 
 
 /**
@@ -136,7 +136,7 @@ export function frameRows(data: object): number | undefined {
 export function finishNaAction<T extends object>(fit: T, action: NaAction, nInput: number | undefined, rows: readonly number[] | undefined = rowsUsed(fit), sink: Usage | undefined = currentUsage()): T {
   if (rows === undefined) {
     // the rows used are not known: the counts are those recorded by the model frame (1.46.0)
-    if (sink !== undefined && nInput !== undefined && sink.nInput === nInput) attachUsage(fit, sink);
+    if (sink !== undefined && nInput !== undefined && sink.nInput === nInput && usageOf(fit) === undefined) attachUsage(fit, sink);
     return fit;
   }
   naFail(action, rows.length, nInput);
@@ -148,11 +148,19 @@ export function finishNaAction<T extends object>(fit: T, action: NaAction, nInpu
  * fit, or a function that fits (1.46.0): run with a sink of dataUsage, so that the reasons of the rows its model frame
  * leaves out are known.
  */
-export function withNaAction<T extends object>(fit: T | (() => T), options: { naAction?: unknown } | undefined, data: object, fn: string, rows?: readonly number[]): T {
+export function withNaAction<T extends object>(
+  fit: T | (() => T),
+  options: { naAction?: unknown } | undefined,
+  data: object,
+  fn: string,
+  rows?: readonly number[] | (() => readonly number[] | undefined),
+): T {
   const nInput = frameRows(data);
   const sink = typeof fit === "function" ? new Usage("row", -1) : currentUsage();
   const value = typeof fit === "function" ? withUsage(sink, fit as () => T) : fit;
-  return finishNaAction(value, naActionOption(options?.naAction, fn), nInput, rows ?? rowsUsed(value), sink);
+  // (rows given as a function: read after the fit, which fills them)
+  const given = typeof rows === "function" ? rows() : rows;
+  return finishNaAction(value, naActionOption(options?.naAction, fn), nInput, given ?? rowsUsed(value), sink);
 }
 
 /**

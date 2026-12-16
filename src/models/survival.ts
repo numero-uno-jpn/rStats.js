@@ -488,7 +488,7 @@ export interface SurvfitFormulaOptions extends Omit<SurvfitOptions, "group" | "s
 }
 
 function survfitFormula(formula: string, data: DataFrame, options: SurvfitFormulaOptions): SurvfitResult {
-  return withNaAction(survfitFormulaFit(formula, data, options), options, data, "survfit");
+  return withNaAction(() => survfitFormulaFit(formula, data, options), options, data, "survfit");
 }
 
 function survfitFormulaFit(formula: string, data: DataFrame, options: SurvfitFormulaOptions): SurvfitResult {

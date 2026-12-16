@@ -424,7 +424,7 @@ const LMER_UNSUPPORTED = ["weights", "offset", "subset", "na.action", "control",
 export function lmer(formula: string, data: DataFrame, options?: LmerOptions): LmerResult {
   checkLmerOptions("lmer", options, LMER_UNSUPPORTED);
   checkOptions(options, LMER_KEYS, "lmer"); // generated: option-keys.mjs
-  return withNaAction(lmerFit(formula, data, withoutNaAction(options)), options, data, "lmer");
+  return withNaAction(() => lmerFit(formula, data, withoutNaAction(options)), options, data, "lmer");
 }
 
 function lmerFit(formula: string, data: DataFrame, options?: LmerOptions): LmerResult {

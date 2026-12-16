@@ -670,7 +670,7 @@ export function geeglm(formula: string, data: DataFrame, options: GeeOptions): G
   // the rows left out for a missing value are those not in the model frame (the rows of weight 0 are in it, but not in
   // the fit's rows, 1.43.0 review)
   const frame: { rows?: readonly number[] } = {};
-  return withNaAction(geeglmFit(formula, data, withoutNaAction(options), frame), options, data, "geeglm", frame.rows);
+  return withNaAction(() => geeglmFit(formula, data, withoutNaAction(options), frame), options, data, "geeglm", () => frame.rows);
 }
 
 function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame: { rows?: readonly number[] } = {}): GeeResult {

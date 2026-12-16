@@ -400,7 +400,7 @@ export function coxme(formula: string, data: DataFrame, options: CoxmeOptions = 
   checkOptions(nestedOptions(options, "control"), COXME_CONTROL_KEYS, "coxme", "control"); // generated: option-keys.mjs
   options = naOptions(options, ["sparse"]); // generated: na-normalize.mjs
   failBeforeFit(formula, data, options, "coxme");
-  return withNaAction(coxmeFit(formula, data, withoutNaAction(options)), options, data, "coxme");
+  return withNaAction(() => coxmeFit(formula, data, withoutNaAction(options)), options, data, "coxme");
 }
 
 function coxmeFit(formula: string, data: DataFrame, options: CoxmeOptions = {}): CoxmeResult {

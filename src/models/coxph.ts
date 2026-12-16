@@ -1100,7 +1100,7 @@ function expandForTt(f: SurvFrame, ttCols: readonly { cols: number[]; fn: TimeTr
 
 function coxphFormula(formula: string, data: DataFrame, options: CoxphFormulaOptions): CoxphFormulaResult {
   failBeforeFit(formula, data, options, "coxph");
-  return withNaAction(coxphFormulaFit(formula, data, withoutNaAction(options)), options, data, "coxph");
+  return withNaAction(() => coxphFormulaFit(formula, data, withoutNaAction(options)), options, data, "coxph");
 }
 
 function coxphFormulaFit(formula: string, data: DataFrame, options: CoxphFormulaOptions): CoxphFormulaResult {

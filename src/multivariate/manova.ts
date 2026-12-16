@@ -241,7 +241,7 @@ function statRow(roots0: readonly number[], p: number, q: number, v: number, nam
  */
 export function manova(formula: string, data: DataFrame, options: ManovaOptions = {}): ManovaFit {
   checkOptions(options, MANOVA_KEYS, "manova"); // generated: option-keys.mjs
-  return withNaAction(manovaFit(formula, data, options), options, data, "manova");
+  return withNaAction(() => manovaFit(formula, data, options), options, data, "manova");
 }
 
 function manovaFit(formula: string, data: DataFrame, options: ManovaOptions = {}): ManovaFit {
