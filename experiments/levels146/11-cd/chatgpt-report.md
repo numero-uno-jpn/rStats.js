@@ -181,3 +181,11 @@
 - roles overlay のない 8 shard: distributions-2 (乱数生成数・分布パラメータ)、emmeans-1 (推定・対比等の設定)、format-1 (表示形式)、io-1 (入出力形式・列構成)、linalg-1 (汎用行列・ベクトル演算)、locales-1 (言語・地域設定)、numerics-1 (数値計算制御)、special-1 (特殊関数の引数)。いずれも分析データ列の役割を明示する入力欄がなく、空 overlay は作成していない。
 - 検査: check-4 では roleFields 728、schema / metadata / verifier は通過し、scaffold は coxph の overload 1 件のみ差分。今回の追加分について Node/npm の再実行はできていないため、schema・apply・scaffold の再検査は次の check で確認する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、入口指示書、設計書、入力 JSON、契約・TSDoc の説明と check-4 の結果のみを根拠にした。関数本体・ソース抜粋は参照していない。
+
+## 区切り C — causal-1 (2026-12-16)
+
+- 対象: `conditions/causal-1.json` の 11 関数・**48 条件**。すべての条件に disposition を付与し、未処理を残していない。
+- 式: **25 件**を限定 DSL の式として `status: "pending"` で記録。長さ不一致、有限性、正整数、範囲、選択肢値の比較など、呼び出し前に値から決まる条件に限定した。
+- 未対応: **23 件**を `preflightUnsupported` に記録。理由別内訳は choice-validation 6、requires-fit 4、requires-computation 3、unsupported-structure 8、data-unavailable 1、natural-language 0。条件により form validator が既に扱うもの、モデル適合・distinct 値計算・任意列の走査が必要なものを明示した。
+- 検証: trigger は実行していない。式の status はすべて pending のままで、verified へ変更していない。apply / schema / verifier の実行結果は未取得であり、次の check で確認する。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、設計書、条件入力 JSON、既存の DSL 実装・検証スクリプト、契約の公開記述のみを根拠にした。trigger を実行せず、関数本体・ソース抜粋も参照していない。
