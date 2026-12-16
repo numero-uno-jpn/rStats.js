@@ -1845,7 +1845,7 @@
           "when": "all proportions are 1",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The propTrendTest condition concerns all, proportions in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"all proportions are 0 or all are 1: the test for trend is not defined\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported."
+            "description": "When every non-missing score in propTrendTest is 1, the fitted trend has no score variation toward a lower proportion: the regression has no usable score contrast, so the function must reject the all-one boundary case. The DSL cannot derive the retained score/proportion relationship after missing-value filtering."
           }
         },
         {
