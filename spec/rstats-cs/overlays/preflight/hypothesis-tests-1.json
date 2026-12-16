@@ -1479,8 +1479,8 @@
           "index": 2,
           "when": "x is a string other than \"best\"",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "x is a string other than \"best\": this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "code": "choice-validation",
+            "description": "The `x` selector accepts the literal \"best\" or numeric coordinates; reject other string values in the ordinary choice/type validator."
           }
         },
         {
@@ -2336,8 +2336,8 @@
           "index": 0,
           "when": "type is not \"score\", \"dfbeta\" or \"dfbetas\"",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "type is not \"score\", \"dfbeta\" or \"dfbetas\": this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "code": "choice-validation",
+            "description": "The `type` option accepts only \"score\", \"dfbeta\", or \"dfbetas\"; validate this finite set with the ordinary form choice control."
           }
         },
         {
@@ -2919,8 +2919,8 @@
           "index": 0,
           "when": "options.sidedTest is given a value other than 1 or 2 (it is validated even though equivalence does not use it)",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "options.sidedTest is given a value other than 1 or 2 (it is validated even though equivalence does not use it): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "code": "choice-validation",
+            "description": "The `sidedTest` option accepts only 1 or 2; validate this finite numeric choice with the ordinary form control."
           }
         }
       ]
@@ -2933,8 +2933,8 @@
           "index": 0,
           "when": "options.sidedTest is given a value other than 1 or 2",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "options.sidedTest is given a value other than 1 or 2: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "code": "choice-validation",
+            "description": "The `sidedTest` option accepts only 1 or 2; validate this finite numeric choice with the ordinary form control."
           }
         },
         {
@@ -2955,8 +2955,8 @@
           "index": 0,
           "when": "options.sidedTest is given a value other than 1 or 2",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "options.sidedTest is given a value other than 1 or 2: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "code": "choice-validation",
+            "description": "The `sidedTest` option accepts only 1 or 2; validate this finite numeric choice with the ordinary form control."
           }
         }
       ]
@@ -3164,8 +3164,8 @@
           "index": 1,
           "when": "sidedTest is given a value other than 1 or 2",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "sidedTest is given a value other than 1 or 2: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "code": "choice-validation",
+            "description": "The `sidedTest` option accepts only 1 or 2; validate this finite numeric choice with the ordinary form control."
           }
         }
       ]

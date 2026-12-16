@@ -2496,8 +2496,8 @@
           "index": 0,
           "when": "an options key that is not recognised by rlmSummary is supplied",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "rlmSummary condition 0 (an options key that is not recognised by rlmSummary is supplied): the check requires enumerating or validating dynamic object keys."
+            "code": "choice-validation",
+            "description": "The `rlmSummary` options object contains an undeclared key; validate option names against the function's declared option set before invocation."
           }
         }
       ]

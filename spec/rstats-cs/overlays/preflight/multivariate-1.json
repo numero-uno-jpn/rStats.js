@@ -749,8 +749,8 @@
           "index": 0,
           "when": "method is given as a value other than \"plug-in\"",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "ldaPredict condition 0 (method is given as a value other than \"plug-in\"): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "The `method` option accepts only \"plug-in\"; validate this finite method choice with the ordinary form control."
           }
         },
         {
@@ -787,8 +787,8 @@
           "index": 0,
           "when": "method is given a value other than \"moment\"",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "lda condition 0 (method is given a value other than \"moment\"): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "The `method` option accepts only \"moment\"; validate this finite method choice with the ordinary form control."
           }
         },
         {

@@ -730,8 +730,8 @@
           "index": 0,
           "when": "options.type is any value other than 10",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "options.type is any value other than 10: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "code": "choice-validation",
+            "description": "The `type` option accepts only the documented value 10; reject other values in the ordinary form choice validator."
           }
         },
         {
@@ -2241,8 +2241,8 @@
           "index": 3,
           "when": "Peto's method is requested with a summary measure other than OR",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "Peto's method is requested with a summary measure other than OR: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "code": "choice-validation",
+            "description": "When method is Peto, the summary measure must be OR; enforce this conditional option compatibility in form validation."
           }
         },
         {

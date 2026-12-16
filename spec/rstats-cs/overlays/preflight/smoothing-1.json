@@ -694,8 +694,8 @@
           "index": 3,
           "when": "endrule is not \"median\", \"keep\" or \"constant\"",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "runmed condition 3 (endrule is not \"median\", \"keep\" or \"constant\"): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "The `endrule` option accepts only \"median\", \"keep\", or \"constant\"; validate this finite choice set with the ordinary form control."
           }
         },
         {

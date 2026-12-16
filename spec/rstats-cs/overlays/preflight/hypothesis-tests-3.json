@@ -439,8 +439,8 @@
           "index": 1,
           "when": "correct is a number other than 0, 1, 2 or 3",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "correct is a number other than 0, 1, 2 or 3: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+            "code": "choice-validation",
+            "description": "The `correct` option accepts only 0, 1, 2, or 3; validate this finite numeric choice with the ordinary form control."
           }
         }
       ]

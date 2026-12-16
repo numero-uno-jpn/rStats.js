@@ -215,8 +215,8 @@
           "index": 1,
           "when": "options.method is given as a value other than \"Richardson\", such as \"simple\"",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "hessian condition 1 (options.method is given as a value other than \"Richardson\", such as \"simple\"): the check requires enumerating or validating dynamic object keys."
+            "code": "choice-validation",
+            "description": "The `method` option for this Hessian operation accepts only \"Richardson\"; reject unsupported method values with the ordinary choice validator."
           }
         }
       ]

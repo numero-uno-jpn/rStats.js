@@ -1687,8 +1687,8 @@
           "index": 0,
           "when": "options.nit is given a value other than -1 or 0",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "kalmanSmooth condition 0 (options.nit is given a value other than -1 or 0): the check requires enumerating or validating dynamic object keys."
+            "code": "choice-validation",
+            "description": "The `nit` option accepts only -1 or 0; validate this finite numeric choice with the ordinary form control."
           }
         },
         {
