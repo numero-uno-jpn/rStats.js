@@ -8,17 +8,31 @@
         {
           "index": 0,
           "when": "digits is not a whole number from 1 to 22 (here 0)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "format condition 0 (digits is not a whole number from 1 to 22 (here 0)): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.digits < 1",
+            "requires": [
+              "options.digits"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "digits is not a whole number from 1 to 22 (here a fraction)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "format condition 1 (digits is not a whole number from 1 to 22 (here a fraction)): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isInteger(options.digits)",
+            "requires": [
+              "options.digits"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -41,7 +55,7 @@
           "when": "locale is given as a string instead of a locale object",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "format condition 3 (locale is given as a string instead of a locale object): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The locale input must be an instance of the FormatLocale object shape, not merely a string. The restricted DSL has no type/instance predicate for distinguishing a locale object from a string, so this cannot be expressed as a safe scalar guard."
           }
         },
         {
@@ -61,9 +75,16 @@
         {
           "index": 0,
           "when": "digits is not a whole number from 1 to 22",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "print condition 0 (digits is not a whole number from 1 to 22): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isInteger(options.digits) and options.digits >= 1 and options.digits <= 22)",
+            "requires": [
+              "options.digits"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -71,7 +92,7 @@
           "when": "digits is NaN",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "print condition 1 (digits is NaN): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+            "description": "This condition singles out NaN specifically. The available numeric predicate isFinite returns false for both NaN and positive/negative Infinity, and the DSL has no NaN-only predicate; using it would conflate distinct error conditions."
           }
         },
         {
@@ -95,7 +116,7 @@
           "when": "a field of the locale object is not a known locale key",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "print condition 4 (a field of the locale object is not a known locale key): the check requires enumerating or validating dynamic object keys."
+            "description": "The invalid field is a dynamically enumerated key inside options.locale. The DSL can read named paths but cannot enumerate an object's own keys to compare them with the locale schema."
           }
         }
       ]
@@ -137,9 +158,16 @@
         {
           "index": 0,
           "when": "digits is a non-integer or outside 1 to 22",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "toBlocks condition 0 (digits is a non-integer or outside 1 to 22): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isInteger(options.digits) and options.digits >= 1 and options.digits <= 22)",
+            "requires": [
+              "options.digits"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -147,7 +175,7 @@
           "when": "digits is NaN",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "toBlocks condition 1 (digits is NaN): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+            "description": "This condition singles out NaN specifically. The available numeric predicate isFinite returns false for both NaN and positive/negative Infinity, and the DSL has no NaN-only predicate; using it would conflate distinct error conditions."
           }
         },
         {
@@ -163,7 +191,7 @@
           "when": "locale is a string rather than a locale object",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "toBlocks condition 3 (locale is a string rather than a locale object): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "description": "The locale input must be an instance of the FormatLocale object shape, not merely a string. The restricted DSL has no type/instance predicate for distinguishing a locale object from a string, so this cannot be expressed as a safe scalar guard."
           }
         },
         {
