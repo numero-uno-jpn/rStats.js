@@ -57,3 +57,14 @@
 - 既存の `format.test.ts` の `metagen`・`rma` スナップショット差分は、新しい meta 表示を導入したことによる意図した変更と判断。スナップショットの更新が必要（更新は依頼者側）。
 - この環境では typecheck・Vitest・API 抽出検査を実行していない。修正後の再検査を依頼者に依頼する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、check-1、既存 TypeScript、公開 API の型と依頼者提供の print-reference.txt のみを根拠に修正した。
+
+
+## check-2 対応 — 型・metagen の尺度・汎用表・forecast・trimfill
+- 対応した check: check-2 の 1〜6。依頼者決定 V6 に従い、`metagen` に `sm?: string` を追加。推定計算は変えず、指定値を結果に保持し、既存の指数変換・表示経路に渡す。TSDoc と日本語 API を更新。
+- `families.ts` の `studlab` はローカル変数を型ガードし、callback 内の `unknown` を解消。
+- 汎用表は、数値だけでなく文字列セルを含む `{ rows, cols, values }` も表として扱う。対応分析 summary の先頭 `name` 列は行名へ移し、重複表示しない。
+- forecast の `toBlocks` は言語中立のメッセージノードを返す仕様を維持。試験は `resolveText` で英語列名を確かめ、表示文字列も検査する。
+- trimfill の手本データは実際の結果 `side = "right"` に合わせ、7 言語の試験期待を更新。計算結果の側を試験側で固定しない。
+- `format.test.ts` の `families > metagen` snapshot 差分は、新しい meta 表示による意図した変更と判断。**snapshot を更新してよい** (更新は依頼者側)。
+- typecheck・Vitest・API 抽出検査はこの環境では実行していない。check-3 で再検査を依頼する。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、check-2、既存 TypeScript、リポジトリ内の公開 API 型・表示実装・依頼者提供の print-reference.txt のみを根拠に修正した。
