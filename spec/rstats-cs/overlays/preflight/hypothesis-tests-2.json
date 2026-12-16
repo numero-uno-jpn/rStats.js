@@ -111,7 +111,7 @@
           "when": "B is not a positive integer when simulation is enabled",
           "preflightUnsupported": {
             "code": "data-unavailable",
-            "description": "The condition input has no verified trigger call, so a failing invocation is unavailable to ground this expression."
+            "description": "fisherTest condition 3 (B is not a positive integer when simulation is enabled): the needed value is not available through a stable, named input path in this overload."
           }
         },
         {
