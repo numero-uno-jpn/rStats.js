@@ -4235,23 +4235,23 @@
     "ja": "全体のメタ分析から引き継いだ尺度です。存在する場合に限ります。"
   },
   "MetaSubgroupResult.lower.common.w#summary": {
-    "hash": "bfbbde662deb",
-    "en": "Lower bounds of the common-effect intervals for the subgroups.",
+    "hash": "56f4c57a0361",
+    "en": "Lower bound of the common-effect interval for each subgroup.",
     "ja": "各サブグループの共通効果モデルによる信頼区間の下限です。"
   },
   "MetaSubgroupResult.upper.common.w#summary": {
-    "hash": "257ff38c1a1d",
-    "en": "Upper bounds of the common-effect intervals for the subgroups.",
+    "hash": "d4d8a239c83b",
+    "en": "Upper bound of the common-effect interval for each subgroup.",
     "ja": "各サブグループの共通効果モデルによる信頼区間の上限です。"
   },
   "MetaSubgroupResult.lower.random.w#summary": {
-    "hash": "a4b008a290e5",
-    "en": "Lower bounds of the random-effects intervals for the subgroups.",
+    "hash": "6a1e137bb606",
+    "en": "Lower bound of the random-effects interval for each subgroup.",
     "ja": "各サブグループの変量効果モデルによる信頼区間の下限です。"
   },
   "MetaSubgroupResult.upper.random.w#summary": {
-    "hash": "9d1821958cdd",
-    "en": "Upper bounds of the random-effects intervals for the subgroups.",
+    "hash": "9a8d9f9ce2f3",
+    "en": "Upper bound of the random-effects interval for each subgroup.",
     "ja": "各サブグループの変量効果モデルによる信頼区間の上限です。"
   },
   "MetaSubgroupResult.I2.w#summary": {

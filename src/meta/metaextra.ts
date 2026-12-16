@@ -66,15 +66,17 @@ export interface MetaSubgroupResult extends DataUsageResult {
   sm?: string;
   /** The common-effect estimate of each subgroup. */
   "TE.common.w": number[];
-  /** Lower and upper bounds of each subgroup common-effect interval. */
+  /** Lower bound of the common-effect interval for each subgroup. */
   "lower.common.w": number[];
+  /** Upper bound of the common-effect interval for each subgroup. */
   "upper.common.w": number[];
   /** The standard error of the common-effect estimate of each subgroup. */
   "seTE.common.w": number[];
   /** The random-effects estimate of each subgroup. */
   "TE.random.w": number[];
-  /** Lower and upper bounds of each subgroup random-effects interval. */
+  /** Lower bound of the random-effects interval for each subgroup. */
   "lower.random.w": number[];
+  /** Upper bound of the random-effects interval for each subgroup. */
   "upper.random.w": number[];
   /** The standard error of the random-effects estimate of each subgroup. */
   "seTE.random.w": number[];
