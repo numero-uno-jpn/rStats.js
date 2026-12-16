@@ -34,3 +34,11 @@
 - 件数: check-2 時点の代表条件は式 2、unsupported 1。check-2 で報告された 2 件は、trigger 真かつ baseline 偽になる設計。再実行結果は未取得のため verified 件数は未確定。baseline call 不足は新しい独立カウンタ。
 - 検査: この実行環境では Node/npm を起動できず、`scaffold --check`・`spec:validate`・自己試験・verifier の再実行は未確認。check-2 の通過報告を受けて修正したが、再検査を通過したとは主張しない。
 - クリーンルーム確認: R・R パッケージ・GPL ソースを参照せず、入口指示書、設計書、契約・TSDoc、check-2 の検査結果のみを根拠にした。関数本体・ソース抜粋は参照していない。
+
+## 区切り A — check-3 対応 (2026-12-16)
+
+- 回答した check: **check-3**。残っていた pending の鍵順を修正。
+- `apply-overlays.mjs`: semantic 欄の整形時に `pending` を一度除外し、節固有の鍵 → 名前順の `provenance` → 重複除去・名前順の `pending` の順に再構築する。pending がない節には鍵を追加しない。
+- 検査: check-3 で報告された scaffold 差分は coxph の選択肢 1 件のみ。修正後の実行結果は未取得であり、clean とは断定しない。
+- 区切り A はユーザーの check-3 指示に基づき修正完了として扱い、区切り B に進む。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、入口指示書、設計書、契約・TSDoc、入力一覧、check-3 の結果のみを根拠にした。関数本体・ソース抜粋は参照していない。
