@@ -682,11 +682,21 @@ function metaSummary(x: Obj, ctx: Ctx): Block[] {
     const labels = isStrArray(studyLabels) && studyLabels.length === effects.length ? studyLabels : Array.from(effects, (_, i) => String(i + 1));
     const wc = isNumArray(x["w.common"]) && x["w.common"].length === effects.length ? x["w.common"] : undefined;
     const wr = isNumArray(x["w.random"]) && x["w.random"].length === effects.length ? x["w.random"] : undefined;
+    // meta prints the normalized percentage weights (%W), not the raw inverse-variance weights retained in the result.
+    const weightPercent = (weights: ArrayLike<number>, i: number): string => {
+      let max = 0;
+      for (const value of Array.from(weights)) if (Number.isFinite(value) && value > max) max = value;
+      const value = weights[i]!;
+      if (!(max > 0) || !Number.isFinite(value)) return ctx.num(value);
+      let total = 0;
+      for (const item of Array.from(weights)) if (Number.isFinite(item) && item > 0) total += item / max;
+      return total > 0 ? `${ctx.num(100 * (value / max) / total)}%` : ctx.num(value);
+    };
     const columns: Text[] = [{ term: measure }, { label: "SE" }, ...(wc ? [{ label: "w.common" }] : []), ...(wr ? [{ label: "w.random" }] : [])];
     head.push({ type: "table", title: msg("studyEstimates"),
       columns,
       rowNames: [...labels],
-      cells: Array.from(effects, (v, i) => [ctx.num(trans(v)), ctx.num(standardErrors[i]!), ...(wc ? [ctx.num(wc[i]!)] : []), ...(wr ? [ctx.num(wr[i]!)] : [])]) });
+      cells: Array.from(effects, (v, i) => [ctx.num(trans(v)), ctx.num(standardErrors[i]!), ...(wc ? [weightPercent(wc, i)] : []), ...(wr ? [weightPercent(wr, i)] : [])]) });
   }
   const details: { label: string; value: Text }[] = [];
   if (typeof x.methodTau === "string") details.push({ label: "methodTau", value: { term: x.methodTau } });
