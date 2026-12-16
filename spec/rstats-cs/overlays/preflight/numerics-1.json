@@ -49,8 +49,8 @@
           "index": 5,
           "when": "method is neither a unique prefix of constant nor of linear",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
           }
         },
         {
@@ -132,9 +132,16 @@
         {
           "index": 4,
           "when": "outerIterations is less than 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.outerIterations < 1",
+            "requires": [
+              "options.outerIterations"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -206,17 +213,31 @@
         {
           "index": 2,
           "when": "subdivisions is less than 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.subdivisions < 1",
+            "requires": [
+              "options.subdivisions"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 3,
           "when": "relTol is negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.relTol < 0",
+            "requires": [
+              "options.relTol"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -230,9 +251,16 @@
         {
           "index": 5,
           "when": "absTol is negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.absTol < 0",
+            "requires": [
+              "options.absTol"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -244,9 +272,16 @@
         {
           "index": 0,
           "when": "options.r is greater than 512",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "r > 512",
+            "requires": [
+              "r"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -290,17 +325,31 @@
         {
           "index": 3,
           "when": "iterlim is less than 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.iterlim < 1",
+            "requires": [
+              "options.iterlim"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 4,
           "when": "gradtol is negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.gradtol < 0",
+            "requires": [
+              "options.gradtol"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -383,8 +432,8 @@
           "index": 1,
           "when": "options.method is a string that is not one of the allowed methods",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
           }
         },
         {
@@ -399,8 +448,8 @@
           "index": 3,
           "when": "options contains a key that is not a known ODE option",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -413,8 +462,8 @@
           "index": 0,
           "when": "method is not one of the supported methods",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
           }
         },
         {
@@ -428,9 +477,16 @@
         {
           "index": 2,
           "when": "reltol is negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "reltol < 0",
+            "requires": [
+              "reltol"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -550,9 +606,16 @@
         {
           "index": 0,
           "when": "n is zero or negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.n <= 0",
+            "requires": [
+              "options.n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -567,8 +630,8 @@
           "index": 2,
           "when": "method is not one of the listed spline methods",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
           }
         },
         {
@@ -645,7 +708,7 @@
           "when": "an option name is not one of the known splinefun options",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -689,9 +752,16 @@
         {
           "index": 4,
           "when": "maxiter is less than 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.maxiter < 1",
+            "requires": [
+              "options.maxiter"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
