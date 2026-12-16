@@ -19,6 +19,10 @@ assert.equal(evaluatePreflightExpression("allLess(a, b)", { a: [1, 2], b: [2, 3]
 assert.equal(evaluatePreflightExpression("countDistinct(x) == 2", { x: ["a", "b", "a"] }), true);
 assert.equal(evaluatePreflightExpression("allMissing(x)", { x: [NaN, null] }), true);
 assert.equal(evaluatePreflightExpression("anyDuplicated(x)", { x: [1, 2, 1] }), true);
+assert.equal(evaluatePreflightExpression("anyDuplicated(x)", { x: [1, 2, 3] }), false);
+assert.equal(evaluatePreflightExpression("anyDuplicated(x)", { x: [NaN, NaN] }), true);
+assert.equal(evaluatePreflightExpression("anyDuplicated(x)", { x: [0, -0] }), false);
+assert.equal(evaluatePreflightExpression("anyDuplicated(x)", { x: [0, 0] }), true);
 assert.equal(evaluatePreflightExpression("options.x != null", { options: { x: null } }), false);
 assert.equal(evaluatePreflightExpression("length(x) == 1", { x: 2 }), true);
 assert.equal(evaluatePreflightExpression("n < 1", { n: undefined }, { requires: ["n"] }), false);
