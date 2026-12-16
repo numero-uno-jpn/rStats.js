@@ -737,6 +737,7 @@ const messages: Record<string, string> = {
   rmaFixed: "固定効果モデル (k = {k})",
   rmaRandom: "変量効果モデル (k = {k}、tau² の推定法: {method})",
   heterogeneityTest: "異質性の検定: Q(自由度 {df}) = {value}、p = {p}",
+  metaHeterogeneityTest: "異質性の検定: Q(自由度 {df}) = {value}、p = {p}",
   moderatorsTest: "調整変数の検定: QM(自由度 {df}) = {value}、p = {p}",
   modelResults: "モデルの結果:",
   arimaFit: "sigma² = {sigma2}、対数尤度 = {loglik}、AIC = {aic}",
