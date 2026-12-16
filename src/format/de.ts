@@ -255,8 +255,6 @@ const labels: Record<string, string> = {
   methodRandomCi: "KI der Zufallseffekte",
   methodTauCi: "KI von tau²",
   levelMa: "Niveau der gepoolten KI",
-  levelHetstat: "Niveau der Heterogenitätsintervalle",
-  levelPredict: "Niveau des Vorhersageintervalls",
   sm: "Effektmaß",
   emmean: "emmean",
   "lower.CL": "untere KI-Grenze",
