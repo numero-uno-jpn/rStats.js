@@ -61,7 +61,7 @@ describe("format 1.46.0 b2, stage 1", () => {
     const cmd=cmdscale(dmat,{k:2,eig:true});
     const iso=isoMDS(dmat,{trace:false});
     const sam=sammon(dmat,{trace:false});
-    for(const result of [mvSummary,caS,km,cmd,iso,sam]){
+    for(const result of [mvSummary,caResult,caS,km,cmd,iso,sam]){
       expect(toBlocks(result).some(b=>b.type==="table")).toBe(true);
       expect(format(result).length).toBeGreaterThan(0);
       expect(format(result,{locale:localeJa()}).length).toBeGreaterThan(0);
