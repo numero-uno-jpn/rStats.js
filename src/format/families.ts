@@ -630,10 +630,9 @@ function warningBlocks(x: Obj): Block[] {
 }
 
 function metaSummary(x: Obj, ctx: Ctx): Block[] {
-  const ratio = ["OR", "RR", "HR", "IRR", "ROM"].includes(String(x.sm));
-  const back = ctx.o.backtransf && ratio;
-  const trans = (v: number): number => back ? Math.exp(v) : v;
-  const measure = typeof x.sm === "string" ? x.sm : "TE";
+  const ratio = backtransforms(x,ctx);
+  const trans = (v: number): number => ratio ? Math.exp(v) : v;
+  const measure = measureLabel(x,ctx);
   const pooled = ["common", "random"] as const;
   const rows = pooled.filter((p) => num0(x[`TE.${p}`]) && num0(x[`lower.${p}`]) && num0(x[`upper.${p}`]));
   const head: Block[] = [];
@@ -669,11 +668,13 @@ const metaInfluence: Family = {
     isNumArray(x[k]) && (x[k] as ArrayLike<number>).length === x.studlab.length),
   layout(x, ctx) {
     const names=x.studlab as string[];
-    const ratio=ctx.o.backtransf && ["OR","RR","HR","IRR","ROM"].includes(String(x.sm));
+    const measure=measureLabel(x,ctx);
+    const ratio=backtransforms(x,ctx);
     const trans=(v:number)=>ratio?Math.exp(v):v;
-    return { head:[{type:"table",columns:[{label:"estimate"},{label:"stdError"},{label:"confInt"},{label:"pValue"}],
-      rowNames:names.map((name,i)=>x.action==="omit"?msg("omittingStudy",{study:name}):msg("addingStudy",{study:name,k:String(i+1)})),cells:names.map((_,i)=>[ctx.num(trans((x.TE as ArrayLike<number>)[i]!)),ctx.num((x.seTE as ArrayLike<number>)[i]!),
-        `[${ctx.num(trans((x.lower as ArrayLike<number>)[i]!))}; ${ctx.num(trans((x.upper as ArrayLike<number>)[i]!))}]`,ctx.pval((x.pval as ArrayLike<number>)[i]!)])}],
+    return { head:[{type:"table",columns:[{term:measure},{label:"stdError"},{label:"confInt"},{label:"pValue"},{label:"tau2"},{label:"tau"},{label:"I2"}],
+      rowNames:names.map((name,i)=>x.action==="omit"?msg("omittingStudy",{study:name}):msg("addingStudy",{study:name,k:String(i+1)})),
+      cells:names.map((_,i)=>{const tau2=(x.tau2 as ArrayLike<number>)[i]!,i2=(x.I2 as ArrayLike<number>)[i]!;return [ctx.num(trans((x.TE as ArrayLike<number>)[i]!)),ctx.num((x.seTE as ArrayLike<number>)[i]!),
+        `[${ctx.num(trans((x.lower as ArrayLike<number>)[i]!))}; ${ctx.num(trans((x.upper as ArrayLike<number>)[i]!))}]`,ctx.pval((x.pval as ArrayLike<number>)[i]!),ctx.num(tau2),ctx.num(Math.sqrt(tau2)),`${ctx.num(100*i2)}%`];})}],
       tail:warningBlocks(x),used:new Set(Object.keys(x))};
   },
 };
