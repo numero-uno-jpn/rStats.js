@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { glm, glmSummary } from "../src/index.js";
-import { format, localeJa, toBlocks } from "../src/entries/format.js";
+import { format, localeJa, resolveText, toBlocks } from "../src/entries/format.js";
 import { ca, caSummary, cmdscale, dist, isoMDS, kmeans, manova, manovaSummary, sammon } from "../src/entries/multivariate.js";
 import { ets, forecast, forecastArima } from "../src/entries/timeseries.js";
 
@@ -47,7 +47,8 @@ describe("format 1.46.0 b2, stage 1", () => {
     expect(stringTable?.type==="table"?stringTable.rowNames:undefined).toEqual(["Q1","Q2","Q3","Q4"]);
     const one=forecast(forecastArima(y,{order:[1,0,0]}),{h:3,level:[90]});
     const oneTable=toBlocks(one).find(b=>b.type==="table");
-    expect(oneTable?.type==="table"?oneTable.columns:undefined).toEqual(["Point Forecast","Lo 90","Hi 90"]);
+    expect(oneTable?.type==="table"?oneTable.columns.map((column)=>resolveText(column)):undefined).toEqual(["Point Forecast","Lo 90","Hi 90"]);
+    expect(format(one)).toContain("Point Forecast");
     expect(format(ar,{locale:localeJa()})).toContain("予測値");
   });
 
