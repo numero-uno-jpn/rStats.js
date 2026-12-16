@@ -255,8 +255,6 @@ const labels: Record<string, string> = {
   methodRandomCi: "随机效应的置信区间",
   methodTauCi: "tau² 的置信区间",
   levelMa: "合并区间的水平",
-  levelHetstat: "异质性区间的水平",
-  levelPredict: "预测区间的水平",
   sm: "汇总指标",
   emmean: "emmean",
   "lower.CL": "置信下限",
