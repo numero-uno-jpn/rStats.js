@@ -374,7 +374,9 @@ export function metapropGlmm(event: readonly number[], n: readonly number[], opt
   // experiments/fuzz1351-tests-Cmeta.json)
   const keep = event.map((_, i) => i).filter((i) => !Number.isNaN(event[i]!) && !Number.isNaN(n[i]!));
   if (keep.length < k0) {
-    const r = unreported(() => metapropGlmm(keep.map((i) => event[i]!), keep.map((i) => n[i]!), { ...options, studlab: undefined }));
+    const { studlab: _studlab, ...optionsWithoutStudlab } = options;
+    void _studlab;
+    const r = unreported(() => metapropGlmm(keep.map((i) => event[i]!), keep.map((i) => n[i]!), optionsWithoutStudlab));
     const te = new Array<number>(k0).fill(NaN), se = new Array<number>(k0).fill(NaN);
     keep.forEach((i, j) => { te[i] = r.TE[j]!; se[i] = r.seTE[j]!; });
     const omitted = k0 - keep.length;
