@@ -106,9 +106,17 @@
         {
           "index": 0,
           "when": "rate and scale are both supplied but their product differs from 1 by at least 1e-15",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "dgamma condition 0 (rate and scale are both supplied but their product differs from 1 by at least 1e-15): the needed value is not available through a stable, named input path in this overload."
+          "preflight": {
+            "overloads": [
+              "vectorized"
+            ],
+            "expression": "options.rate != null and options.scale != null and (options.rate * options.scale <= 0.999999999999999 or options.rate * options.scale >= 1.000000000000001)",
+            "requires": [
+              "options.rate",
+              "options.scale"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -143,8 +151,8 @@
           "index": 0,
           "when": "the params object contains a key that the chosen distribution does not take, such as ncp for chisq",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "distSummary condition 0 (the params object contains a key that the chosen distribution does not take, such as ncp for chisq): the check requires enumerating or validating dynamic object keys."
+            "code": "choice-validation",
+            "description": "The allowed params keys depend on the selected distribution (for example, ncp is not valid for chisq); validate the params object against that distribution's declared parameter schema."
           }
         },
         {
@@ -313,7 +321,7 @@
           "when": "options.size differs from the sum of x",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "dmultinom condition 6 (options.size differs from the sum of x): the check requires enumerating or validating dynamic object keys."
+            "description": "The condition compares options.size with the sum of every count in x. The DSL has no sum/reduction predicate, so it cannot calculate the vector total from the fixed input path."
           }
         }
       ]
@@ -326,16 +334,24 @@
           "index": 0,
           "when": "neither `prob` nor `mu` is given",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "dnbinom condition 0 (neither `prob` nor `mu` is given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "Exactly one of options.prob and options.mu is required; enforce this one-of rule in the ordinary conditional required-field validator."
           }
         },
         {
           "index": 1,
           "when": "both `prob` and `mu` are given",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "dnbinom condition 1 (both `prob` and `mu` are given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.prob != null and options.mu != null",
+            "requires": [
+              "options.prob",
+              "options.mu"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -461,15 +477,15 @@
           "when": "Sigma is not p x p, where p is the length of mu (a row length differs from p)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "mvrnorm condition 0 (Sigma is not p x p, where p is the length of mu (a row length differs from p)): the check requires inspecting collection contents, dimensions, or row/column relationships."
+            "description": "Sigma must have p rows and every row must have p entries, where p=length(mu). The DSL can compare outer lengths but cannot inspect every nested row length."
           }
         },
         {
           "index": 1,
           "when": "Sigma has a negative eigenvalue beyond the tolerance relative to the largest eigenvalue",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "mvrnorm condition 1 (Sigma has a negative eigenvalue beyond the tolerance relative to the largest eigenvalue): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "requires-computation",
+            "description": "The condition is based on the minimum eigenvalue of Sigma relative to the largest eigenvalue and tol; it requires an eigendecomposition, not a fixed-path scalar comparison."
           }
         },
         {
@@ -522,7 +538,7 @@
           "when": "rows of Sigma have different lengths",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "mvrnorm condition 5 (rows of Sigma have different lengths): the check requires inspecting collection contents, dimensions, or row/column relationships."
+            "description": "The condition requires checking every row of Sigma for the same length. The DSL has no row iterator or all-rows-same-length predicate."
           }
         },
         {
@@ -550,8 +566,8 @@
           "index": 0,
           "when": "state is not a valid L'Ecuyer-CMRG state, for example because it has six elements instead of seven",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "nextRNGStream condition 0 (state is not a valid L'Ecuyer-CMRG state, for example because it has six elements instead of seven): the check requires inspecting collection contents, dimensions, or row/column relationships."
+            "code": "choice-validation",
+            "description": "A valid L'Ecuyer-CMRG state must contain exactly seven integers, begin with kind code 10407, and satisfy the seed-word range/nonzero invariants; validate the complete state schema before calling nextRNGStream."
           }
         }
       ]
@@ -564,8 +580,8 @@
           "index": 0,
           "when": "state is not a valid L'Ecuyer-CMRG state, for example when it does not hold seven integers",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "nextRNGSubStream condition 0 (state is not a valid L'Ecuyer-CMRG state, for example when it does not hold seven integers): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "A valid L'Ecuyer-CMRG state must contain exactly seven integers, begin with kind code 10407, and satisfy the seed-word range/nonzero invariants; validate the complete state schema before calling nextRNGSubStream."
           }
         }
       ]
@@ -807,9 +823,17 @@
         {
           "index": 0,
           "when": "rate and scale are both supplied but their product differs from 1 by at least 1e-15",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "pgamma condition 0 (rate and scale are both supplied but their product differs from 1 by at least 1e-15): the needed value is not available through a stable, named input path in this overload."
+          "preflight": {
+            "overloads": [
+              "vectorized"
+            ],
+            "expression": "options.rate != null and options.scale != null and (options.rate * options.scale <= 0.999999999999999 or options.rate * options.scale >= 1.000000000000001)",
+            "requires": [
+              "options.rate",
+              "options.scale"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -957,16 +981,24 @@
           "index": 0,
           "when": "neither options.prob nor options.mu is given",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "pnbinom condition 0 (neither options.prob nor options.mu is given): the check requires enumerating or validating dynamic object keys."
+            "code": "choice-validation",
+            "description": "Exactly one of options.prob and options.mu is required; enforce this one-of rule in the ordinary conditional required-field validator."
           }
         },
         {
           "index": 1,
           "when": "both options.prob and options.mu are given",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "pnbinom condition 1 (both options.prob and options.mu are given): the check requires enumerating or validating dynamic object keys."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.prob != null and options.mu != null",
+            "requires": [
+              "options.prob",
+              "options.mu"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -1077,7 +1109,7 @@
           "when": "z is given but its length is not m + n",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "psmirnov condition 4 (z is given but its length is not m + n): the check requires inspecting collection contents, dimensions, or row/column relationships."
+            "description": "z must have length m+n, but m and n are the two elements of the sizes vector. The DSL cannot index that vector or reduce its entries to calculate m+n."
           }
         },
         {
@@ -1240,8 +1272,8 @@
           "index": 2,
           "when": "classes is infinite",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "qbirthday condition 2 (classes is infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+            "code": "choice-validation",
+            "description": "classes must be a finite positive integer; enforce the numeric finite/integer constraint in the ordinary argument validator rather than conflating Infinity with NaN."
           }
         },
         {
@@ -1324,9 +1356,17 @@
         {
           "index": 0,
           "when": "rate and scale are both supplied but their product differs from 1 by at least 1e-15",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "qgamma condition 0 (rate and scale are both supplied but their product differs from 1 by at least 1e-15): the needed value is not available through a stable, named input path in this overload."
+          "preflight": {
+            "overloads": [
+              "vectorized"
+            ],
+            "expression": "options.rate != null and options.scale != null and (options.rate * options.scale <= 0.999999999999999 or options.rate * options.scale >= 1.000000000000001)",
+            "requires": [
+              "options.rate",
+              "options.scale"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1355,8 +1395,8 @@
           "index": 1,
           "when": "the internal limit check fails for very large parameters, where the standard deviation exceeds 2^21 (the check applies when limitTime is set)",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "qhyper condition 1 (the internal limit check fails for very large parameters, where the standard deviation exceeds 2^21 (the check applies when limitTime is set)): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "requires-computation",
+            "description": "The limit is determined by the hypergeometric standard deviation and the internal table/iteration limitTime calculation; it requires evaluating the distribution's work estimate, not a simple bound on one input."
           }
         }
       ]
@@ -1439,8 +1479,8 @@
           "index": 0,
           "when": "neither corr nor sigma is given",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "qmvnorm condition 0 (neither corr nor sigma is given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "Exactly one of corr or sigma must be supplied; enforce this one-of rule in the ordinary conditional required-field validator."
           }
         }
       ]
@@ -1473,17 +1513,25 @@
         {
           "index": 0,
           "when": "both prob and mu are given",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "qnbinom condition 0 (both prob and mu are given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.prob != null and options.mu != null",
+            "requires": [
+              "options.prob",
+              "options.mu"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "neither prob nor mu is given",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "qnbinom condition 1 (neither prob nor mu is given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "Exactly one of options.prob and options.mu is required; enforce this one-of rule in the ordinary conditional required-field validator."
           }
         }
       ]
@@ -1598,8 +1646,8 @@
           "index": 3,
           "when": "alternative is not one of the three allowed names",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "qsmirnov condition 3 (alternative is not one of the three allowed names): the check requires enumerating or validating dynamic object keys."
+            "code": "choice-validation",
+            "description": "alternative must be one of the three documented two-sample Smirnov alternatives; validate the finite alternative set with the ordinary form-choice control."
           }
         },
         {
@@ -1607,7 +1655,7 @@
           "when": "z is given with a length other than m + n",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "qsmirnov condition 4 (z is given with a length other than m + n): the check requires inspecting collection contents, dimensions, or row/column relationships."
+            "description": "z must have length m+n, but m and n are the two entries of the sizes vector. The DSL cannot index that vector or reduce its entries to calculate m+n."
           }
         }
       ]
@@ -1676,24 +1724,31 @@
           "index": 0,
           "when": "m and n are so large that the required table would take more than 2^29 steps to build",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "qwilcox condition 0 (m and n are so large that the required table would take more than 2^29 steps to build): the needed value is not available through a stable, named input path in this overload."
+            "code": "requires-computation",
+            "description": "The work limit is m times the requested table length J+1, where J depends on the target quantile and the smaller-tail search. Computing J requires running the discrete-quantile search, so m and n alone are insufficient."
           }
         },
         {
           "index": 1,
           "when": "the table would lose accuracy near the centre for m = n = 550 or larger",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "qwilcox condition 1 (the table would lose accuracy near the centre for m = n = 550 or larger): the needed value is not available through a stable, named input path in this overload."
+            "code": "requires-computation",
+            "description": "Accuracy loss is determined by the table's internal valid-end index and whether the requested quantile reaches the unstable center. The documented m=n>=550 region is only an approximation, not an exact preflight boundary."
           }
         },
         {
           "index": 2,
           "when": "lowerTail is given as null",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "qwilcox condition 2 (lowerTail is given as null): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.lowerTail == null",
+            "requires": [
+              "options.lowerTail"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -1722,7 +1777,7 @@
           "when": "a row of sigma has a length different from p, so sigma is not square",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "rWishart condition 1 (a row of sigma has a length different from p, so sigma is not square): the check requires inspecting collection contents, dimensions, or row/column relationships."
+            "description": "Sigma must be square, which requires checking the length of every nested row against the outer matrix dimension; the DSL has no row iterator or matrix-shape predicate."
           }
         },
         {
@@ -1743,9 +1798,17 @@
         {
           "index": 3,
           "when": "df is smaller than the matrix dimension p",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "rWishart condition 3 (df is smaller than the matrix dimension p): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "df < length(sigma)",
+            "requires": [
+              "df",
+              "sigma"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -1773,24 +1836,24 @@
           "index": 1,
           "when": "the sum of r differs from the sum of c",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "r2dtable condition 1 (the sum of r differs from the sum of c): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "requires-computation",
+            "description": "The condition compares sum(r) with sum(c). The DSL has no vector sum/reduction predicate for either margin vector."
           }
         },
         {
           "index": 2,
           "when": "the grand total is above 2147483647",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "r2dtable condition 2 (the grand total is above 2147483647): the needed value is not available through a stable, named input path in this overload."
+            "code": "requires-computation",
+            "description": "The grand total is the sum of the row margins (or column margins); the DSL has no sum/reduction predicate to calculate it before comparing with 2147483647."
           }
         },
         {
           "index": 3,
           "when": "n is at least 1 and the grand total is above 2^24 (16777216)",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "r2dtable condition 3 (n is at least 1 and the grand total is above 2^24 (16777216)): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "requires-computation",
+            "description": "The grand total is the sum of the row or column margins; the DSL has no sum/reduction predicate to compare it with 2^24 when n>=1."
           }
         }
       ]
@@ -1817,8 +1880,8 @@
           "index": 0,
           "when": "the options object contains a key that rbeta does not define",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "rbeta condition 0 (the options object contains a key that rbeta does not define): the check requires enumerating or validating dynamic object keys."
+            "code": "choice-validation",
+            "description": "rbeta accepts only its declared option keys; reject unknown keys in the ordinary option-schema validator."
           }
         }
       ]
@@ -1859,8 +1922,8 @@
           "index": 0,
           "when": "the options object contains a key other than rate or scale",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "rgamma condition 0 (the options object contains a key other than rate or scale): the check requires enumerating or validating dynamic object keys."
+            "code": "choice-validation",
+            "description": "rgamma accepts only rate and scale option keys; reject every other key in the ordinary option-schema validator."
           }
         }
       ]
@@ -2026,16 +2089,24 @@
           "index": 0,
           "when": "neither prob nor mu is given",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "rnbinom condition 0 (neither prob nor mu is given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "Exactly one of options.prob and options.mu is required; enforce this one-of rule in the ordinary conditional required-field validator."
           }
         },
         {
           "index": 1,
           "when": "both prob and mu are given",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "rnbinom condition 1 (both prob and mu are given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.prob != null and options.mu != null",
+            "requires": [
+              "options.prob",
+              "options.mu"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -2114,7 +2185,7 @@
           "when": "z does not have m + n values",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "rsmirnov condition 2 (z does not have m + n values): the expected length is the sum of the two entries in sizes; the restricted DSL cannot index those entries or sum a vector, so it cannot calculate the required m + n value from this input."
+            "description": "z must have length m+n, but m and n are the two elements of the sizes vector. The DSL cannot index that vector or reduce its entries to calculate m+n."
           }
         },
         {
@@ -2135,8 +2206,8 @@
           "index": 0,
           "when": "the options object contains a key other than ncp",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "rt condition 0 (the options object contains a key other than ncp): the check requires enumerating or validating dynamic object keys."
+            "code": "choice-validation",
+            "description": "rt accepts only the ncp option key; reject every other key in the ordinary option-schema validator."
           }
         }
       ]
@@ -2229,8 +2300,8 @@
           "index": 1,
           "when": "n is NaN",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "sampleInt condition 1 (n is NaN): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+            "code": "choice-validation",
+            "description": "n must be a finite nonnegative integer; enforce the numeric finite/integer constraint in the ordinary argument validator rather than treating NaN as a separate structural case."
           }
         },
         {
@@ -2369,9 +2440,16 @@
         {
           "index": 2,
           "when": "options.size is not a finite number",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "sample condition 2 (options.size is not a finite number): the needed value is not available through a stable, named input path in this overload."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.size)",
+            "requires": [
+              "options.size"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2440,8 +2518,8 @@
           "index": 0,
           "when": "the kind code is not one of 10403, 403, 10407 or 407",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "setRandomSeed condition 0 (the kind code is not one of 10403, 403, 10407 or 407): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "The first state element must be one of the four supported RNG kind codes 10403, 403, 10407, or 407; validate the RNG-state discriminant in the ordinary state-schema validator."
           }
         },
         {
@@ -2463,16 +2541,16 @@
           "index": 2,
           "when": "a state element is not a 32-bit integer",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "setRandomSeed condition 2 (a state element is not a 32-bit integer): the check requires inspecting collection contents, dimensions, or row/column relationships."
+            "code": "choice-validation",
+            "description": "Every RNG-state element must be a signed 32-bit integer; validate the element type and range in the ordinary state-schema validator."
           }
         },
         {
           "index": 3,
           "when": "the L'Ecuyer-CMRG seeds are invalid, here the first three are all zero",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "setRandomSeed condition 3 (the L'Ecuyer-CMRG seeds are invalid, here the first three are all zero): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "For an L'Ecuyer-CMRG state, the first three seed words cannot all be zero; enforce this state-specific invariant in the ordinary RNG-state validator."
           }
         }
       ]
@@ -2485,16 +2563,16 @@
           "index": 0,
           "when": "seed is NaN (or NA, which is converted to NaN)",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "setSeed condition 0 (seed is NaN (or NA, which is converted to NaN)): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+            "code": "choice-validation",
+            "description": "seed must be a finite number; reject NaN in the ordinary numeric argument validator."
           }
         },
         {
           "index": 1,
           "when": "seed is positive or negative infinity",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "setSeed condition 1 (seed is positive or negative infinity): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "seed must be a finite number; reject positive or negative Infinity in the ordinary numeric argument validator."
           }
         },
         {
@@ -2522,8 +2600,8 @@
           "index": 0,
           "when": "handler is neither a function nor null",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "setWarningHandler condition 0 (handler is neither a function nor null): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "handler must be either a function or null; enforce this function-or-null union type in the ordinary argument validator."
           }
         }
       ]
