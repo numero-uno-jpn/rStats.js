@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { format, localeJa } from "../src/entries/format.js";
-import type { FormatLocale } from "../src/format/locale.js";
+import { format, localeJa, toBlocks, type FormatLocale } from "../src/entries/format.js";
 import { localeZh } from "../src/format/zh.js";
 import { localeKo } from "../src/format/ko.js";
 import { localeEs } from "../src/format/es.js";
@@ -10,57 +9,54 @@ import { localePt } from "../src/format/pt.js";
 import { metagen } from "../src/meta/metagen.js";
 import { metaSubgroup, metacum, metainf, trimfill } from "../src/meta/metaextra.js";
 
+const TE=[-0.3,-0.1,-0.5,0.1,-0.4];
+const seTE=[0.2,0.15,0.25,0.3,0.18];
+const studlab=["Smith 2001","Jones 2003","Smith 2001","Lee 2005","Garcia 2007"];
+const TE2=[-0.8,-0.3,-0.4,-0.6,-0.5,-0.2,-0.7];
+const seTE2=[0.2,0.25,0.18,0.22,0.2,0.3,0.19];
+const filledLabels=["S1","S2","S3","S4","S5","S6","S7"];
+
 describe("format 1.46.0 b2, stage 4", () => {
-  it("has translated meta headings and side labels in every non-English locale", () => {
-    const m=metagen([-2,0.1,0.2,0.3,0.4],[0.1,0.1,0.1,0.1,0.1],{studlab:["A","B","C","D","E"]});
-    const tf=trimfill(m,{side:"right"});
-    const locales: Array<[FormatLocale,string,string,string]> = [
-      [localeJa(),"研究ごとの推定値:","統合推定値:","右"],
-      [localeZh(),"各研究的估计值：","合并估计值：","右"],
-      [localeKo(),"연구별 추정값:","통합 추정값:","오른쪽"],
-      [localeEs(),"Estimaciones por estudio:","Estimaciones combinadas:","derecha"],
-      [localeDe(),"Schätzungen je Studie:","Gepoolte Schätzungen:","rechts"],
-      [localeFr(),"Estimations par étude :","Estimations combinées :","droite"],
-      [localePt(),"Estimativas por estudo:","Estimativas combinadas:","direita"],
+  it("translates meta, subgroup, influence, and trim-fill output in every non-English locale", () => {
+    const m=metagen(TE,seTE,{sm:"OR",studlab});
+    const sg=metaSubgroup(m,["x","x","y","y","y"],rows=>metagen(rows.map(i=>TE[i]!),rows.map(i=>seTE[i]!)));
+    const tf=trimfill(metagen(TE2,seTE2,{sm:"OR",studlab:filledLabels}));
+    expect(tf.k0).toBe(2);
+    const cases:Array<[FormatLocale,string,string,string,string,string,string,string,string]> = [
+      [localeJa(),"研究ごとの推定値:","統合推定値:","異質性","群間 (共通効果)","共通効果モデル","除外: Smith 2001","追加: Smith 2001 (k=1)","左"],
+      [localeZh(),"各研究的估计值：","合并估计值：","异质性","组间（共同效应）","共同效应模型","排除：Smith 2001","加入：Smith 2001（k=1）","左"],
+      [localeKo(),"연구별 추정값:","통합 추정값:","이질성","그룹 간 (공통 효과)","공통 효과 모형","제외: Smith 2001","추가: Smith 2001 (k=1)","왼쪽"],
+      [localeEs(),"Estimaciones por estudio:","Estimaciones combinadas:","Heterogeneidad","Entre grupos (efecto común)","Modelo de efecto común","Se omite Smith 2001","Se añade Smith 2001 (k=1)","izquierda"],
+      [localeDe(),"Schätzungen je Studie:","Gepoolte Schätzungen:","Heterogenität","Zwischen Gruppen (gemeinsamer Effekt)","Common-Effect-Modell","Ohne Studie Smith 2001","Studie Smith 2001 hinzugefügt (k=1)","links"],
+      [localeFr(),"Estimations par étude :","Estimations combinées :","Hétérogénéité","Entre les groupes (effet commun)","Modèle à effet commun","Sans l’étude Smith 2001","Ajout de Smith 2001 (k=1)","gauche"],
+      [localePt(),"Estimativas por estudo:","Estimativas combinadas:","Heterogeneidade","Entre grupos (efeito comum)","Modelo de efeito comum","Excluindo Smith 2001","Adicionando Smith 2001 (k=1)","esquerda"],
     ];
-    for(const [locale,studyTitle,pooledTitle,sideTitle] of locales){
-      const s=format(tf,{locale});
-      expect(s).toContain(studyTitle);
-      expect(s).toContain(pooledTitle);
-      expect(s).toContain(sideTitle);
-      expect(s).not.toContain("trimfillNote");
-      expect(s).not.toContain("studyEstimates");
-      expect(s).not.toContain("pooledEstimates");
+    for(const [locale,studyTitle,pooledTitle,hetTitle,between,common,omit,add,side] of cases){
+      const mText=format(m,{locale}),sgText=format(sg,{locale}),infText=format(metainf(m),{locale}),cumText=format(metacum(m),{locale}),tfText=format(tf,{locale});
+      expect(mText).toContain(studyTitle);
+      expect(mText).toContain(pooledTitle);
+      expect(mText).toContain(hetTitle);
+      expect(mText).toContain(common);
+      expect(sgText).toContain(between);
+      expect(infText).toContain(omit);
+      expect(cumText).toContain(add);
+      expect(tfText).toContain(studyTitle);
+      expect(tfText).toContain(pooledTitle);
+      expect(tfText).toContain(side);
+      expect(tfText).not.toContain("trimfillNote");
+      expect(tfText).not.toContain("studyEstimates");
+      expect(tfText).not.toContain("pooledEstimates");
     }
   });
 
-  it("localizes pooled model, subgroup test, and leave-one-out row names", () => {
-    const te=[-0.3,-0.2,-0.1,0.1,0.2], se=[0.1,0.12,0.11,0.1,0.13];
-    const m=metagen(te,se,{studlab:["A","B","C","D","E"]});
-    const sg=metaSubgroup(m,["x","x","y","y","y"],rows=>metagen(rows.map(i=>te[i]!),rows.map(i=>se[i]!)));
-    const cases:Array<[FormatLocale,string,string,string,string,string]> = [
-      [localeJa(),"共通効果モデル","変量効果モデル","群間 (共通効果)","除外: A","追加: A (k=1)"],
-      [localeZh(),"共同效应模型","随机效应模型","组间（共同效应）","排除：A","加入：A（k=1）"],
-      [localeKo(),"공통 효과 모형","무작위 효과 모형","그룹 간 (공통 효과)","제외: A","추가: A (k=1)"],
-      [localeEs(),"Modelo de efecto común","Modelo de efectos aleatorios","Entre grupos (efecto común)","Se omite A","Se añade A (k=1)"],
-      [localeDe(),"Common-Effect-Modell","Random-Effects-Modell","Zwischen Gruppen (gemeinsamer Effekt)","Ohne Studie A","Studie A hinzugefügt (k=1)"],
-      [localeFr(),"Modèle à effet commun","Modèle à effets aléatoires","Entre les groupes (effet commun)","Sans l’étude A","Ajout de A (k=1)"],
-      [localePt(),"Modelo de efeito comum","Modelo de efeitos aleatórios","Entre grupos (efeito comum)","Excluindo A","Adicionando A (k=1)"],
-    ];
-    for(const [locale,pooled,random,between,omit,add] of cases){
-      expect(format(m,{locale})).toContain(pooled);
-      expect(format(m,{locale})).toContain(random);
-      expect(format(sg,{locale})).toContain(between);
-      expect(format(metainf(m),{locale})).toContain(omit);
-      expect(format(metacum(m),{locale})).toContain(add);
-    }
-  });
-
-  it("keeps the original study labels and adds unique labels for filled studies", () => {
-    const m=metagen([-2,0.1,0.2,0.3,0.4],[0.1,0.1,0.1,0.1,0.1],{studlab:["A","B","C","D","E"]});
-    const tf=trimfill(m,{side:"right"});
-    expect(tf.k0).toBeGreaterThan(0);
-    expect(tf.studlab.slice(0,5)).toEqual(["A","B","C","D","E"]);
-    expect(tf.studlab.slice(5)).toEqual(Array.from({length:tf.k0},(_,i)=>`Filled study ${i+1}`));
+  it("keeps the original trim-fill study labels and appends two filled labels", () => {
+    const m=metagen(TE2,seTE2,{sm:"OR",studlab:filledLabels});
+    const tf=trimfill(m);
+    expect(tf.k0).toBe(2);
+    expect(tf.studlab.slice(0,7)).toEqual(filledLabels);
+    expect(tf.studlab.slice(7)).toEqual(["Filled study 1","Filled study 2"]);
+    expect(tf.studlab.length).toBe(tf.TE.length);
+    const tables=toBlocks(tf).filter(b=>b.type==="table");
+    expect(tables.some(b=>b.type==="table" && b.rowNames?.includes("S1"))).toBe(true);
   });
 });
