@@ -115,7 +115,7 @@
       "file": "functions/descriptive/cumsum.json",
       "overloads": [
         {
-          "overload": "sig-01",
+          "overload": "vector",
           "arguments": {
             "x": {
               "dataRole": "response",
@@ -179,7 +179,7 @@
       "file": "functions/descriptive/diff.json",
       "overloads": [
         {
-          "overload": "sig-01",
+          "overload": "vector",
           "arguments": {
             "x": {
               "dataRole": "response",
@@ -215,7 +215,7 @@
       "file": "functions/descriptive/fivenum.json",
       "overloads": [
         {
-          "overload": "sig-01",
+          "overload": "vector",
           "arguments": {
             "x": {
               "dataRole": "response",
@@ -230,10 +230,10 @@
     },
     {
       "function": "geometricMean",
-      "file": "functions/descriptive/geometric-mean.json",
+      "file": "functions/descriptive/geometricMean.json",
       "overloads": [
         {
-          "overload": "sig-01",
+          "overload": "vector",
           "arguments": {
             "x": {
               "dataRole": "response",
@@ -269,7 +269,7 @@
       "file": "functions/descriptive/iqr.json",
       "overloads": [
         {
-          "overload": "sig-01",
+          "overload": "vector",
           "arguments": {
             "x": {
               "dataRole": "response",
@@ -323,7 +323,7 @@
       "file": "functions/descriptive/mean.json",
       "overloads": [
         {
-          "overload": "sig-01",
+          "overload": "vector",
           "arguments": {
             "x": {
               "dataRole": "response",
@@ -338,10 +338,10 @@
     },
     {
       "function": "meanAD",
-      "file": "functions/descriptive/mean-ad.json",
+      "file": "functions/descriptive/meanAD.json",
       "overloads": [
         {
-          "overload": "sig-01",
+          "overload": "vector",
           "arguments": {
             "x": {
               "dataRole": "response",
@@ -359,7 +359,7 @@
       "file": "functions/descriptive/median.json",
       "overloads": [
         {
-          "overload": "sig-01",
+          "overload": "vector",
           "arguments": {
             "x": {
               "dataRole": "response",
@@ -377,7 +377,7 @@
       "file": "functions/descriptive/modes.json",
       "overloads": [
         {
-          "overload": "sig-01",
+          "overload": "vector",
           "arguments": {
             "x": {
               "dataRole": "response",
@@ -395,7 +395,7 @@
       "file": "functions/descriptive/prod.json",
       "overloads": [
         {
-          "overload": "sig-01",
+          "overload": "vector",
           "arguments": {
             "x": {
               "dataRole": "response",
@@ -467,7 +467,7 @@
       "file": "functions/descriptive/range.json",
       "overloads": [
         {
-          "overload": "sig-01",
+          "overload": "vector",
           "arguments": {
             "x": {
               "dataRole": "response",
@@ -485,7 +485,7 @@
       "file": "functions/descriptive/rank.json",
       "overloads": [
         {
-          "overload": "sig-01",
+          "overload": "vector",
           "arguments": {
             "x": {
               "dataRole": "response",
@@ -503,7 +503,7 @@
       "file": "functions/descriptive/sd.json",
       "overloads": [
         {
-          "overload": "sig-01",
+          "overload": "vector",
           "arguments": {
             "x": {
               "dataRole": "response",
@@ -539,7 +539,7 @@
       "file": "functions/descriptive/sum.json",
       "overloads": [
         {
-          "overload": "sig-01",
+          "overload": "vector",
           "arguments": {
             "x": {
               "dataRole": "response",
@@ -557,7 +557,7 @@
       "file": "functions/descriptive/variance.json",
       "overloads": [
         {
-          "overload": "sig-01",
+          "overload": "vector",
           "arguments": {
             "x": {
               "dataRole": "response",
