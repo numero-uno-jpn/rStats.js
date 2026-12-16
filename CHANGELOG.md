@@ -65,6 +65,22 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
   `levels`, the shared type `level-list` (with `count`, `meaning`: binary, ordered or reference-first, and
   `valuesFrom`), `level-list-map` and its `keys` (`key` or `keysFrom`) in the contracts of 80 functions; the unused
   `factor-level-map` is removed.
+- **rStats-CS: the roles and scales of the data inputs** (for an application's column pickers and `rstats-ui` 0.2.0):
+  the shared types `data-role` (response, predictor, covariate, group, time, event, strata, subject, cluster, weight,
+  offset, exposure, frequency, success-count, failure-count) and `data-scale` (continuous, ordinal, binary, count,
+  nominal, survival-time); `dataRole` and `acceptedScales` on 728 arguments and options; `columnRoles` on 94 selectors
+  of the formula overloads (the left side, a simple column of the right side, or a position of `Surv()`, `strata()`,
+  ... ; transformations and interactions are left undecided); and the `role` of the 38 keys of `levels` taken from the
+  data's columns. Written as reviewed overlays (`spec/rstats-cs/overlays/roles`) and copied into the contracts by
+  `scripts/rstats-cs/apply-overlays.mjs`; every value records its source and evidence.
+- **rStats-CS: preflight rules for every error condition** (2597): a condition has either a `preflight` block (906: the
+  overloads, an expression in a small language without `eval`, the inputs it reads, and its status) or a reason why it
+  cannot be checked before the computation (`preflightUnsupported`, 1691: 610 of them are checks of the choices that the
+  form's own validation does). `scripts/rstats-cs/lib/preflight-expr.mjs` evaluates the expressions (comparisons,
+  arithmetic, `and`/`or`/`not` and 15 predicates such as `allFinite`, `sameLength`, `countDistinct`, `anyMissing`;
+  an input that is not given takes its default, or makes the rule not apply), and
+  `scripts/rstats-cs/verify-preflight.mjs` checks each expression against the verified call that raises the error and
+  the valid calls of the overload: 752 rules are verified (an application should treat only those as errors).
 - The analysis guide's chapter 14 (missing values) has a section on `dataUsage`, and the new chapter 16 is on `levels`
   (the labels of events, the control group, and the options that existed before, such as `roc`'s `levels`).
 - **`pageTest`'s formula form takes `naAction`** (`"omit"`, the default, or `"fail"`), as the formula forms of

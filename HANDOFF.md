@@ -5,26 +5,31 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態 (2026-12-16、セッション 86: 1.46.0 段階 (a)・(b) 完成、(c)・(d) の仕様の側を ChatGPT が作業中、未公開)
+## 今の状態 (2026-12-17、セッション 86: 1.46.0 は (b2) を残して完成、未公開)
 
 作業ブランチ **dev/levels-1.46** (手元だけ、worktree `.claude/worktrees/levels146`、node_modules は本体への symlink、土台 origin/main
-13732bbd)。記録 **experiments/levels146-log.md** (時系列、決定もここ。段階 (b) は「# 1.46.0 段階 (b)」の節から)。設計
-briefs/levels/design-a-levels・design-b-datausage・design-c-roles・design-d-preflight (.ja.md)。
+13732bbd)。記録 **experiments/levels146-log.md** (時系列、決定もここ)。設計 briefs/levels/design-a-levels・design-b-datausage・
+design-c-roles・design-d-preflight (.ja.md)。
 
-- **段階 (a) levels**: 完成 (セッション 85、独立レビュー L1〜L5 まで)。差異 D1488〜D1492、手引き 16 章、EM1。
-- **段階 (b) dataUsage**: 完成。エージェント 3 体 (src・表示と仕様と文書と契約の監査・範囲外の修正)、対象 299 関数、表示 8 言語、
-  仕様 297 契約、手引き 14 章 7 節。範囲外の修正: metamean の NaN の平均をエラー (D1425 を保つ)、pageTest の式に naAction、coxph の
-  式に id (配列の形の start なしの robust 分散の公開済みの誤り DU2 も)、qccGroups の NaN の id (D1494)。Choices U1〜U31 はすべて
-  ユーザーが決定 (U3・U12 だけ推奨と違い単位 cell・group を足した)。ChatGPT の独立レビュー 2 回 (浅い 1 回 + 深い 4 回分):
-  B1 (match の unmatched を新しい理由に) と C3-1 (emm_list の型から dataUsage を外す) を直し、C2-1 は約束どおりで記録だけ。
-  全体 Node 24 通過は 3 体目の時点 (9eea1a11b、13298 件)。その後の修正 (B1・C3-1) は関係するファイルだけ → 全体を流し直し中。
-- **(c) 役割と尺度・(d) preflight**: 設計書の下書きは ChatGPT。決定 R1〜R9・P1〜P9 は推奨、**P10 は「1.46.0 で全 2597 件の
-  エラーの条件に判定式か判定できない理由」**。仕様の側の実装を ChatGPT が一時ブランチ **chatgpt/levels-146-spec** で作業中:
-  区切り A (仕組み: schema・apply-overlays・評価器 lib/preflight-expr.mjs・verify-preflight) 完了、B (役割と尺度: 728 欄・
-  columnRoles 96・mapKey role 38) 完了、C (判定式) は 1104/2597 件 (式 247、確認済み 217)。検査は私が一時 worktree
-  `$CLAUDE_JOB_DIR/tmp/spec-wt` で run-checks.sh (experiments/levels146/chatgpt-tools/、道具の説明も) を流し、`experiments/levels146/11-cd/check-<番号>.md` を
-  そのブランチに push する往復 (check-5 まで)。契約の JSON は ChatGPT が直接書かず overlays に書き、取り込むときに私が
-  apply-overlays.mjs を流してコミットする。
+- **段階 (a) levels・(b) dataUsage**: 完成 (エージェント 3 体 + ChatGPT のレビュー 2 回)。Choices U1〜U31 決定済み。
+- **(c) 役割と尺度・(d) preflight の仕様の側**: ChatGPT (chatgpt/levels-146-spec、check-1〜9) が完成、merge 済み (70f03e7b・b876c36e)。
+  役割と尺度 728 欄・columnRoles 94・key role 38、エラーの条件 2597 件に式 906 (verified 752) か理由 1691。評価器は確定。Q1〜Q4 決定済み。
+- **rstats-ui 0.2.0** (別の repo `~/repos/EMUYN/rstats-ui`、ブランチ **chatgpt/ui-146** 16bd21fa、まだ main に入れていない): ChatGPT が完成
+  (check-1〜7)。typecheck・試験 188・ブラウザの試験は通過。test/ui146.browser.mjs は 1.46.0 のメタデータとパッケージが要るので公開の後。
+- **(b2) format の改善** (Studio の依頼 6 件 + 表の 6 関数): ChatGPT が chatgpt/levels-146-b2 で作業中 (check-4 まで。metagen の表示から
+  消えた重み・予測区間・SE・方法の行を戻させている、rma の語の共有を分ける)。検査は `$CLAUDE_JOB_DIR/tmp/b2-wt` で
+  run-checks-b2 (experiments/levels146/chatgpt-tools/ に入れる)。
+- 全体の試験: B1・C3-1 の後の 6876f1cb で Node 24 通過 (13301)、Node 22 は既知の precleanroomBits 4 件だけ。(c)(d) の merge と (b2) の後に
+  もう一度。
+
+**次にやること:**
+1. (b2) を仕上げる → dev/levels-1.46 に merge (scaffold で仕様を追随、metagen の sm・studlab の契約) → 全体の試験 (Node 24・22)・Linux。
+2. 1.46.0 の src の差分の独立レビュー (段階ごとのレビューは済み、(b2) の分は未)。
+3. 公開: rStats.js 1.46.0 (公開の手順は下) → rstats-ui: chatgpt/ui-146 を main に、metadata/・locales/ を 1.46.0 から作り直し
+   (scripts/build-metadata.mjs --ref v1.46.0)、依存の版、ui146.browser、0.2.0 (タグ + release.yml)。Studio への返事
+   (~/.claude/plans/levels-146/reply-to-studio-format.ja.md) はユーザーが渡す。
+4. 範囲外の小さな所見 (levels146-log.md の 3 体目の節の 5 件) は未決。一時ブランチ chatgpt/** (rStats.js に 5 本、rstats-ui に 1 本) は
+   公開の後に消すかユーザーに聞く。
 
 **ChatGPT との作業の決まり** (ユーザーの決定、記憶 feedback-chatgpt-report-into-branch): 一時ブランチ chatgpt/** (Actions は動かない)
 を作業ツリーに触れず一時的なインデックスで作って push (experiments/levels146/chatgpt-tools/mkbranch.sh)、指示書 briefs/levels/chatgpt-*.ja.md、
