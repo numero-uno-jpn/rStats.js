@@ -703,6 +703,9 @@ const labels: Record<string, string> = {
 };
 
 const messages: Record<string, string> = {
+  forecastPoint: "予測値",
+  forecastLower: "下限 {level}",
+  forecastUpper: "上限 {level}",
   pLess: "< {value}",
   "alternative.two.sided": "対立仮説: 真の{name}は {value} と等しくない",
   "alternative.less": "対立仮説: 真の{name}は {value} より小さい",
