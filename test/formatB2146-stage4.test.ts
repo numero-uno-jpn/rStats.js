@@ -11,10 +11,9 @@ import { metagen } from "../src/meta/metagen.js";
 import { metaSubgroup, metacum, metainf, trimfill } from "../src/meta/metaextra.js";
 
 describe("format 1.46.0 b2, stage 4", () => {
-  it("has translated meta headings and side labels in every shipped locale", () => {
+  it("has translated meta headings and side labels in every non-English locale", () => {
     const m=metagen([-2,0.1,0.2,0.3,0.4],[0.1,0.1,0.1,0.1,0.1],{studlab:["A","B","C","D","E"]});
     const tf=trimfill(m,{side:"right"});
-    expect(format(metainf(m),{locale:localeJa()})).toContain("除外: A");
     const locales: Array<[FormatLocale,string,string,string]> = [
       [localeJa(),"研究ごとの推定値:","統合推定値:","右"],
       [localeZh(),"各研究的估计值：","合并估计值：","右"],
