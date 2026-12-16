@@ -795,6 +795,7 @@ const messages: Record<string, string> = {
   studyEstimates: "各研究的估计值：",
   pooledEstimates: "合并估计值：",
   metaMethods: "Meta 分析方法详情：",
+  prediction: "预测区间",
   numberStudies: "研究数：k = {k}",
   trimfillNote: "剪补法：在{side}侧添加了 {k0} 项研究。",
   commonEffectModel: "共同效应模型",

@@ -795,6 +795,7 @@ const messages: Record<string, string> = {
   studyEstimates: "Estimaciones por estudio:",
   pooledEstimates: "Estimaciones combinadas:",
   metaMethods: "Detalles de los métodos del metaanálisis:",
+  prediction: "Intervalo de predicción",
   numberStudies: "Número de estudios: k = {k}",
   trimfillNote: "Trim-and-fill: se añadieron {k0} estudios en la parte {side}.",
   commonEffectModel: "Modelo de efecto común",

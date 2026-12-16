@@ -614,6 +614,11 @@
     "en": "Result of {@link glmSummary}: the quantities of R's `summary(glm)`.",
     "ja": "{@link glmSummary} の結果です。R の `summary(glm)` の量です。"
   },
+  "GlmSummary.coefNames#summary": {
+    "hash": "d0204ebd9d17",
+    "en": "Names of the model-matrix columns represented by the coefficient table, in its pivot order.",
+    "ja": "係数表に含まれるモデル行列の列名です (ピボット順)。"
+  },
   "GlmSummary.covScaled#summary": {
     "hash": "d6326b01c99f",
     "en": "covUnscaled times the dispersion.",
@@ -1443,10 +1448,5 @@
     "hash": "907ba32a5b2e",
     "en": "The moment estimate of theta: the value at which the Pearson statistic, the sum of w (y - mu)^2 / V with the\nvariance V = mu + mu^2 / theta, equals the residual degrees of freedom. Equivalent to R's `MASS::theta.mm(y, mu, dfr, weights = )`. A fitted `glm`\nin place of the data is `theta.mm(fit)`, with the fit's prior weights (R's takes the weights as 1 there). `Infinity` when the Poisson statistic does not exceed `dfr`, as R.",
     "ja": "theta のモーメント推定値です。Pearson 統計量 (分散を V = mu + mu^2 / theta とした w (y - mu)^2 / V の和) が残差の自由度に等しくなる値です。R の `MASS::theta.mm(y, mu, dfr, weights = )` と同等です。データの代わりに当てはめた `glm` を渡すと `theta.mm(fit)` で、fit の事前の重みを使います (R はそこで重みを 1 とします)。Poisson 統計量が `dfr` を超えないときは、R と同じく `Infinity` です。"
-  },
-  "GlmSummary.coefNames#summary": {
-    "hash": "d0204ebd9d17",
-    "en": "Names of the model-matrix columns represented by the coefficient table, in its pivot order.",
-    "ja": "係数表に含まれるモデル行列の列名です (ピボット順)。"
   }
 }

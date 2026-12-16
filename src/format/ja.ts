@@ -793,6 +793,7 @@ const messages: Record<string, string> = {
   studyEstimates: "研究ごとの推定値:",
   pooledEstimates: "統合推定値:",
   metaMethods: "メタ分析の方法の詳細:",
+  prediction: "予測区間",
   numberStudies: "研究数: k = {k}",
   trimfillNote: "トリム・アンド・フィル: {k0} 件の研究を{side}側に追加。",
   commonEffectModel: "共通効果モデル",

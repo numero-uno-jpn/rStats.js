@@ -699,11 +699,11 @@ function metaSummary(x: Obj, ctx: Ctx): Block[] {
       rowNames: [...labels],
       cells: Array.from(effects, (v, i) => [ctx.num(trans(v)), ctx.num(standardErrors[i]!), ...(wcPercent ? [wcPercent[i]!] : []), ...(wrPercent ? [wrPercent[i]!] : [])]) });
   }
-  const details: { label: string; value: Text }[] = [];
-  if (typeof x.methodTau === "string") details.push({ label: "methodTau", value: { term: x.methodTau } });
-  if (typeof x.methodRandomCi === "string") details.push({ label: "methodRandomCi", value: { term: x.methodRandomCi } });
-  if (typeof x.methodTauCi === "string") details.push({ label: "methodTauCi", value: { term: x.methodTauCi } });
-  if (typeof x.levelMa === "number") details.push({ label: "levelMa", value: ctx.num(x.levelMa) });
+  const details: { label: Text; value: Text }[] = [];
+  if (typeof x.methodTau === "string") details.push({ label: { label: "methodTau" }, value: { term: x.methodTau } });
+  if (typeof x.methodRandomCi === "string") details.push({ label: { label: "methodRandomCi" }, value: { term: x.methodRandomCi } });
+  if (typeof x.methodTauCi === "string") details.push({ label: { label: "methodTauCi" }, value: { term: x.methodTauCi } });
+  if (typeof x.levelMa === "number") details.push({ label: { label: "levelMa" }, value: ctx.num(x.levelMa) });
   if (details.length) head.push({ type: "fields", title: msg("metaMethods"), rows: details });
   return head;
 }
