@@ -160,7 +160,7 @@ export function metaSubgroup(overall: MetaResult, subgroup: readonly (string | n
     if (tau2Common === undefined) return f;
     // the random part with the common tau2
     const j = finiteIdx(f); const r = metaCore(j.map((i) => f.TE[i]!), j.map((i) => f.seTE[i]!), { ...options, fixedTau2: tau2Common });
-    return { ...f, "TE.random": r["TE.random"], "seTE.random": r["seTE.random"], tau2: tau2Common };
+    return { ...f, "TE.random": r["TE.random"], "seTE.random": r["seTE.random"], "lower.random": r["lower.random"], "upper.random": r["upper.random"], tau2: tau2Common };
   });
   const teC = fits.map((f) => f["TE.common"]), seC = fits.map((f) => f["seTE.common"]), teR = fits.map((f) => f["TE.random"]), seR = fits.map((f) => f["seTE.random"]);
   const withStudies = fits.filter((f) => f.k > 0);

@@ -656,7 +656,7 @@ const meta: Family = {
 
 const metaInfluence: Family = {
   name: "metaInfluence",
-  test: (x) => isStrArray(x.studlab) && ["TE","seTE","lower","upper","pval"].every((k) =>
+  test: (x) => (x.action === "omit" || x.action === "add") && isStrArray(x.studlab) && ["TE","seTE","lower","upper","pval"].every((k) =>
     isNumArray(x[k]) && (x[k] as ArrayLike<number>).length === x.studlab.length),
   layout(x, ctx) {
     const names=x.studlab as string[];

@@ -50,3 +50,5 @@
 - 多言語仕上げ: subgroup 検定の行名、共通/変量効果モデル名、metainf/metacum の「除外/追加」ラベルを8言語で翻訳。研究ラベル本体は翻訳せず保持。
 
 - API 翻訳追補: MetaInfluenceResult.action の TSDoc と日本語 API 訳を追加。
+
+- metaSubgroup の tauCommon 指定時も、共通 tau² で再計算した変量効果の信頼区間を表示するように修正。
