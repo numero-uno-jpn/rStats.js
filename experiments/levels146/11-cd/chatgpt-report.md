@@ -59,3 +59,11 @@
 - 未判定: その他の関数・欄。data frame 全体、変換・整形用の列指定、単なる数値設定、説明が空の欄は推測で分類していない。
 - 検査: apply / schema validate / scaffold check は未実行。overlay の JSON 構造は取得後に parse し、重複関数エントリを統合した。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、入力一覧と当該 repo の契約・TSDoc の説明のみを根拠にした。関数本体・ソース抜粋は参照していない。
+
+## 区切り B — hypothesis-tests-1 (2026-12-16)
+
+- 対象: `inputs/hypothesis-tests-1.json`。説明に明記されたサンプル、応答・予測子、時間、イベント、群、共変量、重み、度数・成功数・失敗数、subject / cluster を抽出。
+- 付与: **66 欄 / 31 関数**。各欄の `evidence` に入力説明をそのまま根拠として保持。overload ごとの違いは分けて記録。
+- 未判定: 入力説明がない欄、モデル object、式・data-frame 全体、統計量・設定値など。単語や関数名だけでの分類は行っていない。
+- 検査: overlay は入力一覧の記述から生成。apply / schema validate / scaffold check は未実行のため、反映後の整合性は未確認。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、入力一覧と当該 repo の契約・TSDoc の説明のみを根拠にした。関数本体・ソース抜粋は参照していない。
