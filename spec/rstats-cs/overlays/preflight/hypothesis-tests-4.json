@@ -803,9 +803,16 @@
         {
           "index": 1,
           "when": "method is \"NNE\" and neither span nor lambda is given",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "survivalROC condition 1 (method is \"NNE\" and neither span nor lambda is given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.method == \"NNE\" and options.span == null and options.lambda == null",
+            "requires": [
+              "options"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -826,9 +833,16 @@
         {
           "index": 3,
           "when": "lambda is zero and span is not given",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "survivalROC condition 3 (lambda is zero and span is not given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.lambda == 0 and options.span == null",
+            "requires": [
+              "options.lambda"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1218,25 +1232,49 @@
         {
           "index": 3,
           "when": "a sample has fewer than 2 observations",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "tTOST condition 3 (a sample has fewer than 2 observations): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) < 2 or (y != null and length(y) < 2)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 4,
           "when": "rmCorrection is requested for paired samples where x or y is constant",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "tTOST condition 4 (rmCorrection is requested for paired samples where x or y is constant): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.paired == true and options.rmCorrection == true and (countDistinct(x) == 1 or countDistinct(y) == 1)",
+            "requires": [
+              "x",
+              "y",
+              "options.paired",
+              "options.rmCorrection"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 5,
           "when": "paired is true but no second sample is given",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "tTOST condition 5 (paired is true but no second sample is given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.paired == true and y == null",
+            "requires": [
+              "options.paired"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2788,25 +2826,46 @@
         {
           "index": 3,
           "when": "grp1 is given without grp2",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "vcalc condition 3 (grp1 is given without grp2): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.grp1 != null and options.grp2 == null",
+            "requires": [
+              "options"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 4,
           "when": "time2 is given without time1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "vcalc condition 4 (time2 is given without time1): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.time2 != null and options.time1 == null",
+            "requires": [
+              "options"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 5,
           "when": "obs is given without rho",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "vcalc condition 5 (obs is given without rho): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.obs != null and options.rho == null",
+            "requires": [
+              "options"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2828,9 +2887,16 @@
         {
           "index": 7,
           "when": "time1 is given without phi",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "vcalc condition 7 (time1 is given without phi): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.time1 != null and options.phi == null",
+            "requires": [
+              "options"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -3090,9 +3156,16 @@
         {
           "index": 0,
           "when": "alpha is not in (0, 0.5)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "wilcoxTOST condition 0 (alpha is not in (0, 0.5)): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(options.alpha) and options.alpha > 0 and options.alpha < 0.5)",
+            "requires": [
+              "options.alpha"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -3113,9 +3186,16 @@
         {
           "index": 2,
           "when": "paired is true but y is omitted",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "wilcoxTOST condition 2 (paired is true but y is omitted): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.paired == true and y == null",
+            "requires": [
+              "options.paired"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -3403,9 +3483,16 @@
         {
           "index": 6,
           "when": "the sample size is to be solved for but f is 0, so the power is alpha at every n",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "wpRmanova condition 6 (the sample size is to be solved for but f is 0, so the power is alpha at every n): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.n == null and options.f == 0",
+            "requires": [
+              "options"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {

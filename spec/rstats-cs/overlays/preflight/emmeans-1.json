@@ -32,17 +32,32 @@
         {
           "index": 3,
           "when": "exclude or include is given together with interaction",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "contrast condition 3 (exclude or include is given together with interaction): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.interaction != null and (options.exclude != null or options.include != null)",
+            "requires": [
+              "options"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 4,
           "when": "exclude is given with the \"poly\" method",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "contrast condition 4 (exclude is given with the \"poly\" method): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "method == \"poly\" and options.exclude != null",
+            "requires": [
+              "method",
+              "options"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
