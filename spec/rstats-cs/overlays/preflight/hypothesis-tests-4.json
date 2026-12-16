@@ -198,9 +198,9 @@
               "sig-01",
               "sig-02"
             ],
-            "expression": "alpha < 0 or alpha > 1",
+            "expression": "options.alpha < 0 or options.alpha > 1",
             "requires": [
-              "alpha"
+              "options.alpha"
             ],
             "status": "pending",
             "certainty": "deterministic"
