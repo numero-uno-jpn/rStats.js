@@ -77,6 +77,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
   03.
 
 
+- **Meta-analysis formatting:** summaries include study counts, heterogeneity intervals/tests and pooled estimates; leave-one-out and cumulative tables include study names, tau², tau and I². Subgroup summaries show common/random effects, confidence intervals and subgroup tests.
 - **Meta-analysis study labels:** `studlab` is accepted by the meta-analysis functions as one non-empty label per input study (duplicates are allowed). Results retain the labels; `metainf`, `metacum` and `trimfill` carry them into their step and filled-study rows. The formatted meta-analysis output uses them as row names.
 - **`format`, `print` and `toBlocks` back-transformation:** ratio measures (OR, RR, HR, IRR and ROM) are exponentiated for display by default; `backtransf: false` keeps the logarithmic scale.
 
