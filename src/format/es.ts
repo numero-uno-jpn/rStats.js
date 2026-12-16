@@ -795,6 +795,13 @@ const messages: Record<string, string> = {
   pooledEstimates: "Estimaciones combinadas:",
   numberStudies: "Número de estudios: k = {k}",
   trimfillNote: "Trim-and-fill: se añadieron {k0} estudios en el lado {side}.",
+  commonEffectModel: "Modelo de efecto común",
+  randomEffectsModel: "Modelo de efectos aleatorios",
+  subgroupBetweenCommon: "Entre grupos (efecto común)",
+  subgroupWithinCommon: "Dentro de los grupos (efecto común)",
+  subgroupBetweenRandom: "Entre grupos (efectos aleatorios)",
+  omittingStudy: "Se omite {study}",
+  addingStudy: "Se añade {study} (k={k})",
 };
 
 /** The method names and names of estimates of the tests (the English strings the results carry) */
