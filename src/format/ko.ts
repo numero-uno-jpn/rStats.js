@@ -705,6 +705,9 @@ const labels: Record<string, string> = {
 };
 
 const messages: Record<string, string> = {
+  forecastPoint: "점 예측",
+  forecastLower: "하한 {level}",
+  forecastUpper: "상한 {level}",
   pLess: "< {value}",
   "alternative.two.sided": "대립가설: {name}의 참값은 {value}이(가) 아님",
   "alternative.less": "대립가설: {name}의 참값은 {value}보다 작음",
