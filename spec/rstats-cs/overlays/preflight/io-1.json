@@ -160,7 +160,7 @@
           "when": "skip is negative, fractional, or Infinity",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific structural or semantic inspection that is not safely expressible with the current fixed-path DSL."
+            "description": "readXlsx condition 0 (skip is negative, fractional, or Infinity): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -168,7 +168,7 @@
           "when": "nMax is negative or fractional",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific structural or semantic inspection that is not safely expressible with the current fixed-path DSL."
+            "description": "readXlsx condition 1 (nMax is negative or fractional): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -176,7 +176,7 @@
           "when": "guessMax is negative or fractional",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific structural or semantic inspection that is not safely expressible with the current fixed-path DSL."
+            "description": "readXlsx condition 2 (guessMax is negative or fractional): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -216,7 +216,7 @@
           "when": "the cells to read exceed 2^27 cells and no smaller range is given",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific structural or semantic inspection that is not safely expressible with the current fixed-path DSL."
+            "description": "readXlsx condition 7 (the cells to read exceed 2^27 cells and no smaller range is given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         }
       ]
