@@ -75,3 +75,5 @@
 - API TSDoc 修正: subgroup の各下限・上限を個別のコメントに分け、抽出対象と日本語訳の hash を一致させた。
 
 - `backtransf` の実行時型検査を追加。TypeScript 型を迂回した非 boolean 値は明示的な TypeError とする。
+
+- trimfill の試験データを非対称な5研究に変更し、k0 が正になるケースで補完ラベルを検査。表示側も right に統一。

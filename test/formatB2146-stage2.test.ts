@@ -20,9 +20,6 @@ describe("format 1.46.0 b2, stage 2", () => {
     expect(ja).toContain("分散:");
     const tables = toBlocks(fit).filter((b) => b.type === "table");
     expect(tables).toHaveLength(3);
-    expect(en).toContain("Between groups (common)");
-    expect(en).toContain("Within groups (common)");
-    expect(en).toContain("Between groups (random)");
     expect(tables[0]?.type === "table" ? tables[0].rowNames : undefined).toEqual(["1","2"]);
     expect(tables[1]?.type === "table" ? tables[1].rowNames : undefined).toEqual(["A 1","B 1","A 2","B 2"]);
     const timeColumns = [...new Set(fit.curves.flatMap((c) => c.time.filter((t) => t !== 0)))].sort((a,b)=>a-b).map(String);
@@ -47,6 +44,9 @@ describe("format 1.46.0 b2, stage 2", () => {
     expect(en).toContain("Test for subgroup differences:");
     expect(ja).toContain("サブグループ (共通効果):");
     expect(ja).toContain("サブグループ間の差の検定:");
+    expect(en).toContain("Between groups (common)");
+    expect(en).toContain("Within groups (common)");
+    expect(en).toContain("Between groups (random)");
     const tables = toBlocks(result).filter((b) => b.type === "table");
     expect(tables).toHaveLength(3);
     expect(tables[0]?.type === "table" ? tables[0].rowNames : undefined).toEqual(["x","y"]);

@@ -28,7 +28,7 @@ const METAINF_KEYS = [
   "methodTau", "methodRandomCi", "methodTauCi", "level", "levelMa", "levelPredict", "levelHetstat", "pooled",
 ] as const;
 const METACUM_KEYS = [
-  "methodTau", "methodRandomCi", "methodTauCi", "level", "levelMa", "levelPredict", "levelHetstat", "pooled", "studlab",
+  "methodTau", "methodRandomCi", "methodTauCi", "level", "levelMa", "levelPredict", "levelHetstat", "pooled",
 ] as const;
 const TRIMFILL_KEYS = /* @__PURE__ */ new Set([
   "methodTau", "methodRandomCi", "methodTauCi", "level", "levelMa", "levelPredict", "levelHetstat", "side", "maxiter",

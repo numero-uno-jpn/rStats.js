@@ -12,16 +12,16 @@ import { trimfill } from "../src/meta/metaextra.js";
 
 describe("format 1.46.0 b2, stage 4", () => {
   it("has translated meta headings and side labels in every shipped locale", () => {
-    const m=metagen([-0.3,-0.2,-0.1,0.1,0.2],[0.1,0.12,0.11,0.1,0.13],{studlab:["A","B","C","D","E"]});
-    const tf=trimfill(m,{side:"left"});
+    const m=metagen([-2,0.1,0.2,0.3,0.4],[0.1,0.1,0.1,0.1,0.1],{studlab:["A","B","C","D","E"]});
+    const tf=trimfill(m,{side:"right"});
     const locales: Array<[FormatLocale,string,string,string]> = [
-      [localeJa(),"研究ごとの推定値:","統合推定値:","左"],
+      [localeJa(),"研究ごとの推定値:","統合推定値:","右"],
       [localeZh(),"各研究的估计值：","合并估计值：","左"],
-      [localeKo(),"연구별 추정값:","통합 추정값:","왼쪽"],
-      [localeEs(),"Estimaciones por estudio:","Estimaciones combinadas:","izquierda"],
-      [localeDe(),"Schätzungen je Studie:","Gepoolte Schätzungen:","links"],
-      [localeFr(),"Estimations par étude :","Estimations combinées :","gauche"],
-      [localePt(),"Estimativas por estudo:","Estimativas combinadas:","esquerda"],
+      [localeKo(),"연구별 추정값:","통합 추정값:","오른쪽"],
+      [localeEs(),"Estimaciones por estudio:","Estimaciones combinadas:","derecha"],
+      [localeDe(),"Schätzungen je Studie:","Gepoolte Schätzungen:","rechts"],
+      [localeFr(),"Estimations par étude :","Estimations combinées :","droite"],
+      [localePt(),"Estimativas por estudo:","Estimativas combinadas:","direita"],
     ];
     for(const [locale,studyTitle,pooledTitle,sideTitle] of locales){
       const s=format(tf,{locale});

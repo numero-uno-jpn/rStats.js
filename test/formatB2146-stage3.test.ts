@@ -23,11 +23,12 @@ describe("format 1.46.0 b2, stage 3", () => {
   });
 
   it("shows trim-and-fill pooled results and the number of added studies", () => {
-    const m=metagen([-0.3,-0.2,-0.1,0.1,0.2],[0.1,0.12,0.11,0.1,0.13],{studlab:["A","B","C","D","E"]});
-    const tf=trimfill(m,{side:"left"});
+    const m=metagen([-2,0.1,0.2,0.3,0.4],[0.1,0.1,0.1,0.1,0.1],{studlab:["A","B","C","D","E"]});
+    const tf=trimfill(m,{side:"right"});
     expect(tf.studlab?.slice(0,5)).toEqual(["A","B","C","D","E"]);
-    expect(format(tf)).toContain("研究数");
+    expect(format(tf)).toContain("Number of studies");
     expect(tf.studlab?.length).toBe(tf.TE.length);
+    expect(tf.k0).toBeGreaterThan(0);
     expect(format(tf)).toContain("Trim-and-fill");
   });
 });
