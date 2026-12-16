@@ -91,7 +91,7 @@ export { mcnemarTest, type McnemarTestOptions, type McnemarTestResult } from "..
 export { varTest, bartlettTest, type VarTestOptions, type VarTestResult, type BartlettTestResult } from "../htest/varTest.js";
 export {
   kruskalTest, friedmanTest, cochranQTest, quadeTest, flignerTest, moodTest, pageTest,
-  type ChisqStatTestResult, type QuadeTestResult, type MoodTestOptions, type PageTestOptions,
+  type ChisqStatTestResult, type QuadeTestResult, type MoodTestOptions, type PageTestOptions, type CochranQTestOptions,
 } from "../htest/rankTests.js";
 export { onewayTest, shapiroTest, type OnewayTestOptions, type OnewayTestResult } from "../htest/onewayTest.js";
 export { mantelhaenTest, type MantelhaenTestOptions, type MantelhaenTestResult } from "../htest/mantelhaenTest.js";
@@ -104,6 +104,7 @@ export {
 } from "../htest/pairwise.js";
 export { aov, TukeyHSD, zTest, type TukeyHSDOptions, type TukeyHSDResult, type ZTestOptions } from "../htest/aov.js";
 export type { GroupLabel } from "../htest/groups.js";
+export { LevelsError, type LevelValue, type LevelsOption, type LevelsErrorId } from "../internal/levels.js";
 export { lm, confint, predict, type LmOptions, type LmResult, type ConfintOptions, type PredictOptions } from "../models/lm.js";
 export {
   lmHatvalues, lmRstandard, lmRstudent, lmCooksDistance, type LmRstandardOptions,
@@ -511,6 +512,7 @@ export {
   type PowerEpiPilotResult,
   type SSizeEpiPilotResult,
   type NumDEpiPilotResult,
+  type SurvivalPilotOptions,
 } from "../htest/sampleSize.js";
 export {
   powerEpiInt,

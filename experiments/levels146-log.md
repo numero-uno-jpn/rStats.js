@@ -42,3 +42,26 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   `LevelsOption` に広げた (区切り 4 の先取り。式の経路は modelFrame が数・論理値を文字にする)。直接並びを読む所は
   `givenLevelTexts` (xtabs・balTab・naiveBayes) か String (loglin: 値を String で照合する関数なので意味を保つ)。
 - 試験 test/levels146Binary.test.ts (生存時間 7 件)、関係する既存の試験 43 ファイル 1094 件は通過。
+
+### 区切り 2b: 残りの 2 値の関数
+
+- rmst2 (`status`・`arm`)、survivalROC (`status`)、clogit (`y`: 再帰の呼び出しには levels を渡さない)、glm の行列と svyglm
+  (`y`、binomial・quasibinomial だけ。共通の `binomialLevels`)、glmnet・cvGlmnet (`y`: binomial は 2 つ、multinomial は
+  クラスの並び。欠測の y は今と同じく R のエラー)、geeglm (式: 応答の列、binomial だけ、ちょうど 2 つ。説明変数の factor
+  にも効く)、btm、match・weightit・balTab・trimWeights (`tr`・`treat`)、cochranQTest (`y`、選択肢の引数を新しく足した)、
+  ssizeCT・powerCT・ssizeEpi・powerEpi・numDEpi (`pilot.status`・`pilot.group`・`pilot.x1`・`pilot.failureFlag`。選択肢の
+  型 `SurvivalPilotOptions` を新しく)。
+- probe 02-binary: glm (factor(y, levels) の両向き、quasibinomial)、svyglm、glmnet binomial (classnames "yes" "no")、
+  multinomial のクラスの並び (mid hi lo)、clogit (`case == "case"`) は R と一致。glmnet の切片は 1.45.1 で記録した定数の
+  ずれのまま (中心化して 2e-3 で一致)。
+- **R との違い**: geeglm は factor の応答で R が止まる ("NA/NaN/Inf in 'y'")。rStats.js は levels で 0/1 にして glm と同じく
+  受ける (R の 0/1 の応答の結果と一致)。差異の DB に r-fails で記録する (区切り 5)。
+- **Choice B1 (btm)**: btm の既存の `levels` は選手の並びの配列 (鍵なし)。設計書の表は鍵 `outcome` だが、配列の形を変えずに
+  足すため、`levels` を「配列 = 選手 (今まで)」か「オブジェクト `{ players?, outcome? }`」の和の型にした。推奨: このまま。
+- **Choice B2 (balTab)**: 既存の `levels` は共変量の名前が鍵。鍵 `tr` を処置に当て、共変量にも `tr` があればエラー
+  (あいまい)。推奨: このまま。
+- **Choice B3**: ssize などの数の形 (pilot でない) の選択肢にも `levels` の鍵が生成器の都合で通る (位置ごとに鍵をまとめる
+  ため)。無視される。推奨: 今は記録だけ。
+- rmst2・survivalROC・match・weightit・balTab・trimWeights・btm・cochranQTest・pilot の関数は「0/1 に直したデータ」が照合する
+  R の形なので、levels の結果が rStats.js の 0/1 の結果 (fixture で R と照合済み) と同一であることを試験にした。
+- 試験 test/levels146Binary.test.ts (16 件)、関係する既存の試験 38 ファイル 314 件は通過。

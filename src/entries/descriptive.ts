@@ -63,3 +63,4 @@ export {
 export type { Sample } from "../htest/types.js";
 export type { DataFrame } from "../models/modelFrame.js";
 export { medpolish, type MedpolishOptions, type MedpolishResult } from "../models/tukeyEda.js";
+export { LevelsError, type LevelValue, type LevelsOption, type LevelsErrorId } from "../internal/levels.js";

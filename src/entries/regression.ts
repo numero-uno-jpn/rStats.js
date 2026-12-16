@@ -273,3 +273,4 @@ export {
   type GlmNbAnovaRow,
   type GlmNbAnovaResult,
 } from "../models/glmNb.js";
+export { LevelsError, type LevelValue, type LevelsOption, type LevelsErrorId } from "../internal/levels.js";

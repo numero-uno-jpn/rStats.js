@@ -66,3 +66,4 @@ export {
   type CoxmeOptions, type CoxmeResult, type CoxmeVarCorr, type CoxmeRanef, type CoxmeTest, type CoxmeAnovaRow,
   type CoxmeAnovaResult,
 } from "../models/coxme.js";
+export { LevelsError, type LevelValue, type LevelsOption, type LevelsErrorId } from "../internal/levels.js";

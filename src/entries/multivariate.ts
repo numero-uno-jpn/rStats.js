@@ -20,3 +20,4 @@ export { ca, caSummary, caCoord, type CaFit, type CaOptions, type CaInputTable, 
 export { mjca, type MjcaFit, type MjcaInputTable, type MjcaOptions, type MjcaMatrix, type MjcaLevelsN } from "../multivariate/mjca.js";
 export { sammon, type SammonOptions, type SammonMatrix, type SammonInputTable, type SammonTrace, type SammonResult } from "../multivariate/sammon.js";
 export { isoMDS, type IsoMDSOptions, type IsoMDSResult, type IsoMDSTrace, type IsoMDSMatrix } from "../multivariate/isoMDS.js";
+export { LevelsError, type LevelValue, type LevelsOption, type LevelsErrorId } from "../internal/levels.js";
