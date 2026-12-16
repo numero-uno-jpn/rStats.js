@@ -96,3 +96,14 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   文字の順に並べる (probe 03 で levels を与えても同じ値)。rStats.js は levels の並びで重みを付ける。probe 04 で R に並びの
   順の数 (c=1, a=2, b=3) を与えた値 0.558011049723757 と一致。差異の DB へ。
 - 試験 test/levels146Order.test.ts (12 件)、関係する既存の試験 59 ファイル 402 件は通過。
+
+### 区切り 4: 既存の levels の型を広げる
+
+- 区切り 2a で先に広げた modelMatrix・glm・glmer・lmer・multinom・polr・clm・clmm・rq・lda (式)・naiveBayes・xtabs・loglin・
+  balTab・btm に加え、jonckheereTest の `levels` (配列) を `LevelValue[]` に (照合は levelKey: 真偽値は "TRUE"/"FALSE")。
+  multiclassRoc・roc は前から真偽値を含む型。
+- 意味は変えない: 式は modelFrame が数・論理値を R の as.character の文字にする。loglm は値を String で照合する関数なので、
+  与えた並びも String (真偽値 true は "true") にして前と同じ照合を保った (**Choice D1**: loglm と xtabs で照合の規則が違う
+  のはそのまま。推奨: このまま、記録だけ)。
+- 試験 test/levels146Widen.test.ts (4 件): lm・glm・modelMatrix・multinom・polr・clm・glmer・clmm・lda (式)・xtabs・loglm・
+  jonckheereTest・multiclassRoc・balTab・btm で、数・論理値の並びが文字の並びと同一の結果。

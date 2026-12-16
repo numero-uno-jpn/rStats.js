@@ -16,7 +16,7 @@ import { pgamma1 } from "../distributions/gamma.js";
 import { pnorm } from "../distributions/normal.js";
 import { dwilcox1 } from "../distributions/wilcox.js";
 import { optionalArgs } from "../internal/optionalArgs.js";
-import { levelText, numberLevels } from "../internal/levels.js";
+import { levelKey, levelText, numberLevels, type LevelValue } from "../internal/levels.js";
 import { ldexp, scaleToUnit, squareOver } from "../internal/summary.js";
 import { compareCodePoints } from "../models/modelFrame.js";
 import type { GroupLabel } from "./groups.js";
@@ -194,8 +194,11 @@ export interface JonckheereTestOptions {
   exact?: boolean;
   /** `"DescTools"` (default: `JonckheereTerpstraTest`) or `"clinfun"` (`jonckheere.test`). */
   variant?: "DescTools" | "clinfun";
-  /** The order of the groups. Default: the labels sorted (numbers as numbers, strings by code point). */
-  levels?: readonly GroupLabel[];
+  /**
+   * The order of the groups. Default: the labels sorted (numbers as numbers, strings by code point). Matched by their
+   * text, as R's `factor(g, levels = ...)` (a boolean as "TRUE" / "FALSE").
+   */
+  levels?: readonly LevelValue[];
 }
 
 /**
@@ -220,7 +223,7 @@ const TIES = "Sample data with ties \n p-value based on normal approximation. Sp
  * The groups in order: the labels sorted (numbers as numbers, strings by code point) or as `levels`. Pairs with a NaN
  * are dropped, and with `finiteOnly` also those with an infinite value or numeric label
  */
-function orderedGroups(x: Sample, g: readonly GroupLabel[], levels: readonly GroupLabel[] | undefined, finiteOnly = false): number[][] {
+function orderedGroups(x: Sample, g: readonly GroupLabel[], levels: readonly LevelValue[] | undefined, finiteOnly = false): number[][] {
   const xs = Array.from(x);
   if (xs.length !== g.length) throw new RangeError("'x' and 'g' must have the same length");
   const bad = (v: unknown): boolean => v === null || v === undefined || (typeof v === "number" && (finiteOnly ? !Number.isFinite(v) : Number.isNaN(v)));
@@ -230,7 +233,8 @@ function orderedGroups(x: Sample, g: readonly GroupLabel[], levels: readonly Gro
   if (levels === undefined) g = numberLevels(g);
   let order: string[];
   if (levels !== undefined) {
-    order = levels.map(levelText);
+    // (by their text as R's as.character, 1.46.0: numbers and booleans too)
+    order = levels.map((l) => levelKey(l, false) ?? levelText(l));
     // 1.44.3 (U3): a repeated level (by its text, as R's factor()) is an error, as in R; the map below kept its last
     // position and reordered the groups without a message
     const dup = order.findIndex((l, i) => order.indexOf(l) !== i);
