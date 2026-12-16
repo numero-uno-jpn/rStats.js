@@ -1,0 +1,441 @@
+{
+  "formatVersion": "0.1.0",
+  "functions": [
+    {
+      "function": "baujatPlotData",
+      "file": "functions/plot/baujat-plot-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the fit argument is undefined or is not a fit that rmaMh, rmaPeto or rma produced",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "biplotData",
+      "file": "functions/plot/biplot-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a chosen component is not an integer between 1 and the number of components of the fit",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "boxplotData",
+      "file": "functions/plot/boxplot-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known boxplotData options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "coefPlotData",
+      "file": "functions/plot/coef-plot-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "level is not strictly between 0 and 1",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "level is NaN",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 2,
+          "when": "options contains a key that is not a known option",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "coxphForestData",
+      "file": "functions/plot/coxph-forest-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the fit argument is not a coxph result created from a formula",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dendrogramData",
+      "file": "functions/plot/dendrogram-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option key is not one of the known dendrogramData options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "densityPlotData",
+      "file": "functions/plot/density-plot-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a missing value (NaN) is present in x while naRm is false",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 1,
+          "when": "bw is a rule other than nrd0 or nrd, such as the unsupported ucv, bcv or SJ",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "emmPlotData",
+      "file": "functions/plot/emm-plot-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the first argument is not a grid from emmeans",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        },
+        {
+          "index": 1,
+          "when": "level is not strictly between 0 and 1",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "an option name is not known to emmPlotData",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "emmipData",
+      "file": "functions/plot/emmip-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "The level is not strictly between 0 and 1",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "The formula has no x variable",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "An option name is not recognised",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "forecastPlotData",
+      "file": "functions/plot/forecast-plot-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "frequency is not a positive number",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "forestPlotData",
+      "file": "functions/plot/forest-plot-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the number of labels differs from the number of studies",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the fit is a meta-regression (rma with moderators), so there is no single pooled estimate",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the options object contains a name that is not a known option",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "funnelPlotData",
+      "file": "functions/plot/funnel-plot-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "n is not an integer, or is less than 2",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "n is a non-integer number",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "an option name is not a known field of the options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "histPlotData",
+      "file": "functions/plot/hist-plot-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of breaks, right, includeLowest",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "labbePlotData",
+      "file": "functions/plot/labbe-plot-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the fit does not come from rmaMh or rmaPeto",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        },
+        {
+          "index": 1,
+          "when": "an option name is not recognised",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "ordinalProbData",
+      "file": "functions/plot/ordinal-prob-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the first argument is not a fit of clm, clmm or polr",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition depends on fitted-model terms, coefficients, or model-derived state unavailable from fixed input paths."
+          }
+        },
+        {
+          "index": 1,
+          "when": "type is neither \"prob\" nor \"cum.prob\"",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "level is not strictly between 0 and 1",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "n is not an integer of 2 or more",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "variable is not a variable of the fit's data",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "from or to is not finite, or from is not less than to",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "predictionBandData",
+      "file": "functions/plot/prediction-band-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "level is 0, which is not strictly greater than 0",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "level is 1, which is not strictly less than 1",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "level is 1.5, which lies outside the open interval (0, 1)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "options contains a name that is not a known option",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "survPlotData",
+      "file": "functions/plot/surv-plot-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fun is not one of surv, event, cumhaz or cloglog",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "survTableData",
+      "file": "functions/plot/surv-table-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.times contains a non-finite value such as NaN",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options is not an object (for example a string)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "options is null",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        },
+        {
+          "index": 3,
+          "when": "options contains a key other than times",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    }
+  ]
+}
