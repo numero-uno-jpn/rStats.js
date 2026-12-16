@@ -1032,9 +1032,16 @@
         {
           "index": 6,
           "when": "alpha is outside (0, 1)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "alpha is outside (0, 1): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "alpha <= 0 or alpha >= 1",
+            "requires": [
+              "alpha"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1995,9 +2002,16 @@
         {
           "index": 1,
           "when": "a count in x is negative or not finite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "a count in x is negative or not finite: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allNonNegativeFinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2332,17 +2346,31 @@
         {
           "index": 2,
           "when": "a TE value is not finite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "a TE value is not finite: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(TE)",
+            "requires": [
+              "TE"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 3,
           "when": "a seTE value is negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "a seTE value is negative: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allNonNegativeFinite(seTE)",
+            "requires": [
+              "seTE"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2724,9 +2752,16 @@
         {
           "index": 6,
           "when": "tau2 is negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "tau2 is negative: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "tau2 < 0",
+            "requires": [
+              "tau2"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2774,9 +2809,16 @@
         {
           "index": 0,
           "when": "power is not strictly between 0 and 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "power is not strictly between 0 and 1: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "power <= 0 or power >= 1",
+            "requires": [
+              "power"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2790,33 +2832,61 @@
         {
           "index": 2,
           "when": "theta is not positive and finite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "theta is not positive and finite: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(theta) and theta > 0)",
+            "requires": [
+              "theta"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 3,
           "when": "p is outside [0, 1]",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "p is outside [0, 1]: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "p < 0 or p > 1",
+            "requires": [
+              "p"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 4,
           "when": "rho2 is outside [0, 1]",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "rho2 is outside [0, 1]: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "rho2 < 0 or rho2 > 1",
+            "requires": [
+              "rho2"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 5,
           "when": "options.alpha is outside [0, 1]",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "options.alpha is outside [0, 1]: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.alpha < 0 or options.alpha > 1",
+            "requires": [
+              "options.alpha"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
