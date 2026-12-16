@@ -21,6 +21,8 @@ describe("format 1.46.0 b2, stage 1", () => {
     expect(ja).toContain("gb");
     expect(en).not.toContain("covUnscaled");
     expect(format(s,{full:true})).toContain("covUnscaled");
+    const emptySummary={coefNames:[],estimate:[],stdError:[],statistic:[],pValue:[]};
+    expect(toBlocks(emptySummary).some(b=>b.type==="table")).toBe(true);
   });
 
   it("combines ARIMA and ETS forecasts, and retains a supplied time index", () => {
@@ -77,5 +79,7 @@ describe("format 1.46.0 b2, stage 1", () => {
     expect(table?.type==="table"?table.rowNames:undefined).toEqual(["r1","r2"]);
     expect(table?.type==="table"?table.columns:undefined).toEqual(["c1","c2"]);
     expect(table?.type==="table"?table.cells:undefined).toEqual([["1","2"],["3","4"]]);
+    const legacy=toBlocks({rows:["old"],columns:["value"],values:[[5]]}).find(b=>b.type==="table");
+    expect(legacy?.type==="table"?legacy.columns:undefined).toEqual(["value"]);
   });
 });
