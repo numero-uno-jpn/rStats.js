@@ -800,6 +800,8 @@ const messages: Record<string, string> = {
   subgroupBetweenRandom: "群間 (変量効果)",
   omittingStudy: "除外: {study}",
   addingStudy: "追加: {study} (k={k})",
+  heterogeneity: "異質性",
+  heterogeneityTest: "異質性の検定",
 };
 
 /** The common method names and names of estimates of the tests (the English strings the results carry) */

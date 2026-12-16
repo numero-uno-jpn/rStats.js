@@ -805,6 +805,8 @@ const messages: Record<string, string> = {
   subgroupBetweenRandom: "Between groups (random effects)",
   omittingStudy: "Omitting {study}",
   addingStudy: "Adding {study} (k={k})",
+  heterogeneity: "Heterogeneity",
+  heterogeneityTest: "Test of heterogeneity",
 };
 
 /** English: the default locale, and the fallback of the others */

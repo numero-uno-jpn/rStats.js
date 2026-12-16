@@ -802,6 +802,8 @@ const messages: Record<string, string> = {
   subgroupBetweenRandom: "그룹 간 (무작위 효과)",
   omittingStudy: "제외: {study}",
   addingStudy: "추가: {study} (k={k})",
+  heterogeneity: "이질성",
+  heterogeneityTest: "이질성 검정",
 };
 
 /** The method names and names of estimates of the tests (the English strings the results carry) */

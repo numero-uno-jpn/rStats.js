@@ -802,6 +802,8 @@ const messages: Record<string, string> = {
   subgroupBetweenRandom: "组间（随机效应）",
   omittingStudy: "排除：{study}",
   addingStudy: "加入：{study}（k={k}）",
+  heterogeneity: "异质性",
+  heterogeneityTest: "异质性检验",
 };
 
 /** The method names and names of estimates of the tests (the English strings the results carry) */
