@@ -20,25 +20,6 @@
       ]
     },
     {
-      "function": "survSplit",
-      "file": "functions/hypothesis-tests/surv-split.json",
-      "overloads": [
-        {
-          "overload": "sig-01",
-          "options": {
-            "options.end": {
-              "dataRole": "time",
-              "acceptedScales": [
-                "survival-time",
-                "continuous"
-              ],
-              "evidence": "The name of the stop variable. When given, it holds the split stop times and the response's time variable keeps\nits values (as R's survSplit with `end`, also for a plain variable; a name of another va…"
-            }
-          }
-        }
-      ]
-    },
-    {
       "function": "survdiff",
       "file": "functions/hypothesis-tests/survdiff.json",
       "overloads": [
@@ -69,70 +50,6 @@
                 "ordinal"
               ],
               "evidence": "Group labels, one per observation (in the order of `levels.group` when given)."
-            }
-          }
-        }
-      ]
-    },
-    {
-      "function": "survfitCoxph",
-      "file": "functions/hypothesis-tests/survfit-coxph.json",
-      "overloads": [
-        {
-          "overload": "sig-01",
-          "arguments": {
-            "time": {
-              "dataRole": "time",
-              "acceptedScales": [
-                "survival-time",
-                "continuous"
-              ],
-              "evidence": "Follow-up times for the Cox model."
-            },
-            "status": {
-              "dataRole": "event",
-              "acceptedScales": [
-                "binary",
-                "nominal"
-              ],
-              "evidence": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\nthe largest value is 2) or true/false (true an event); any other value is an error. With `levels.status`, any two\nvalues."
-            },
-            "x": {
-              "dataRole": "covariate",
-              "acceptedScales": [
-                "continuous",
-                "ordinal",
-                "binary",
-                "nominal"
-              ],
-              "evidence": "Numeric covariate matrix, one row per observation."
-            }
-          },
-          "options": {
-            "options.weights": {
-              "dataRole": "weight",
-              "acceptedScales": [
-                "continuous"
-              ],
-              "evidence": "Case weights (positive). A weight that is not an integer switches the robust variance on (see `robust`)."
-            },
-            "options.ties": {
-              "dataRole": "time",
-              "acceptedScales": [
-                "survival-time",
-                "continuous"
-              ],
-              "evidence": "Handling of tied event times. Default `\"efron\"`."
-            },
-            "options.nocenter": {
-              "dataRole": "covariate",
-              "acceptedScales": [
-                "continuous",
-                "ordinal",
-                "binary",
-                "nominal"
-              ],
-              "evidence": "Covariates whose values all lie in this set are neither centred nor scaled. Default `[-1, 0, 1]`."
             }
           }
         }
@@ -213,6 +130,123 @@
               ],
               "evidence": "Subject identifiers (counting-process data): an array parallel to the rows of `data`, or the name of a column."
             }
+          },
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-call-argument",
+                "call": "Surv",
+                "position": 1
+              },
+              "role": "time",
+              "acceptedScales": [
+                "survival-time",
+                "continuous"
+              ],
+              "evidence": "A formula such as `\"Surv(time, status) ~ sex\"`."
+            },
+            {
+              "selector": {
+                "kind": "formula-call-argument",
+                "call": "Surv",
+                "position": 2
+              },
+              "role": "event",
+              "acceptedScales": [
+                "binary",
+                "nominal"
+              ],
+              "evidence": "A formula such as `\"Surv(time, status) ~ sex\"`."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "group",
+              "acceptedScales": [
+                "nominal",
+                "ordinal",
+                "binary"
+              ],
+              "evidence": "A formula such as `\"Surv(time, status) ~ sex\"`."
+            }
+          ],
+          "keys": {
+            "options.levels": [
+              {
+                "appliesTo": "the event column of Surv()",
+                "role": "event"
+              },
+              {
+                "appliesTo": "a grouping column",
+                "role": "group"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "function": "survfitCoxph",
+      "file": "functions/hypothesis-tests/survfit-coxph.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "time": {
+              "dataRole": "time",
+              "acceptedScales": [
+                "survival-time",
+                "continuous"
+              ],
+              "evidence": "Follow-up times for the Cox model."
+            },
+            "status": {
+              "dataRole": "event",
+              "acceptedScales": [
+                "binary",
+                "nominal"
+              ],
+              "evidence": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\nthe largest value is 2) or true/false (true an event); any other value is an error. With `levels.status`, any two\nvalues."
+            },
+            "x": {
+              "dataRole": "covariate",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "Numeric covariate matrix, one row per observation."
+            }
+          },
+          "options": {
+            "options.weights": {
+              "dataRole": "weight",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Case weights (positive). A weight that is not an integer switches the robust variance on (see `robust`)."
+            },
+            "options.ties": {
+              "dataRole": "time",
+              "acceptedScales": [
+                "survival-time",
+                "continuous"
+              ],
+              "evidence": "Handling of tied event times. Default `\"efron\"`."
+            },
+            "options.nocenter": {
+              "dataRole": "covariate",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "Covariates whose values all lie in this set are neither centred nor scaled. Default `[-1, 0, 1]`."
+            }
           }
         }
       ]
@@ -232,6 +266,96 @@
               ],
               "evidence": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\nthe largest value is 2) or true/false (true an event); any other value is an error. With `levels.status`, any two\nvalues. (R's survivalROC reads 1 as the event whatever the coding, so its 1/2 resu…"
             }
+          }
+        }
+      ]
+    },
+    {
+      "function": "survreg",
+      "file": "functions/hypothesis-tests/survreg.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "event": {
+              "dataRole": "event",
+              "acceptedScales": [
+                "binary",
+                "nominal"
+              ],
+              "evidence": "The event indicator. Right and left censoring: coded as R's `Surv()` reads it, 0/1 (1 an event), 1/2 (2 an\nevent; the coding when the largest value is 2) or true/false (true an event), any other value an error; with\n`levels.event`, any two values. Interval data: 0 = right, 1 = exact, 2 = left, 3 = i…"
+            }
+          },
+          "options": {
+            "options.weights": {
+              "dataRole": "weight",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Case weights, one per observation (positive). Default all 1."
+            }
+          }
+        },
+        {
+          "overload": "sig-02",
+          "options": {
+            "options.weights": {
+              "dataRole": "weight",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Case weights: an array parallel to the rows of `data`, or the name of a column."
+            }
+          },
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-call-argument",
+                "call": "Surv",
+                "position": 1
+              },
+              "role": "time",
+              "acceptedScales": [
+                "survival-time",
+                "continuous"
+              ],
+              "evidence": "- a `Surv(time, status) ~ predictors` model formula."
+            },
+            {
+              "selector": {
+                "kind": "formula-call-argument",
+                "call": "Surv",
+                "position": 2
+              },
+              "role": "event",
+              "acceptedScales": [
+                "binary",
+                "nominal"
+              ],
+              "evidence": "- a `Surv(time, status) ~ predictors` model formula."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "predictor",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "- the columns referenced by the response and predictor terms."
+            }
+          ],
+          "keys": {
+            "options.levels": [
+              {
+                "appliesTo": "the event column of Surv()",
+                "role": "event"
+              }
+            ]
           }
         }
       ]
@@ -297,41 +421,56 @@
       ]
     },
     {
-      "function": "survreg",
-      "file": "functions/hypothesis-tests/survreg.json",
+      "function": "survSplit",
+      "file": "functions/hypothesis-tests/surv-split.json",
       "overloads": [
         {
           "overload": "sig-01",
-          "arguments": {
-            "event": {
-              "dataRole": "event",
+          "options": {
+            "options.end": {
+              "dataRole": "time",
+              "acceptedScales": [
+                "survival-time",
+                "continuous"
+              ],
+              "evidence": "The name of the stop variable. When given, it holds the split stop times and the response's time variable keeps\nits values (as R's survSplit with `end`, also for a plain variable; a name of another va…"
+            }
+          },
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-call-argument",
+                "call": "Surv",
+                "position": 1
+              },
+              "role": "time",
+              "acceptedScales": [
+                "survival-time",
+                "continuous"
+              ],
+              "evidence": "Such as `\"Surv(time, status) ~ .\"`."
+            },
+            {
+              "selector": {
+                "kind": "formula-call-argument",
+                "call": "Surv",
+                "position": 2
+              },
+              "role": "event",
               "acceptedScales": [
                 "binary",
                 "nominal"
               ],
-              "evidence": "The event indicator. Right and left censoring: coded as R's `Surv()` reads it, 0/1 (1 an event), 1/2 (2 an\nevent; the coding when the largest value is 2) or true/false (true an event), any other value an error; with\n`levels.event`, any two values. Interval data: 0 = right, 1 = exact, 2 = left, 3 = i…"
+              "evidence": "Such as `\"Surv(time, status) ~ .\"`."
             }
-          },
-          "options": {
-            "options.weights": {
-              "dataRole": "weight",
-              "acceptedScales": [
-                "continuous"
-              ],
-              "evidence": "Case weights, one per observation (positive). Default all 1."
-            }
-          }
-        },
-        {
-          "overload": "sig-02",
-          "options": {
-            "options.weights": {
-              "dataRole": "weight",
-              "acceptedScales": [
-                "continuous"
-              ],
-              "evidence": "Case weights: an array parallel to the rows of `data`, or the name of a column."
-            }
+          ],
+          "keys": {
+            "options.levels": [
+              {
+                "appliesTo": "the status column of Surv() given as a column name",
+                "role": "event"
+              }
+            ]
           }
         }
       ]
@@ -349,24 +488,6 @@
                 "continuous"
               ],
               "evidence": "Numeric response vector, parallel to the rows of `x` (with `levels.y`, binomial, any two labels)."
-            }
-          }
-        }
-      ]
-    },
-    {
-      "function": "tTest",
-      "file": "functions/hypothesis-tests/t-test.json",
-      "overloads": [
-        {
-          "overload": "samples",
-          "options": {
-            "options.paired": {
-              "dataRole": "response",
-              "acceptedScales": [
-                "continuous"
-              ],
-              "evidence": "When true, compare paired observations by testing the mean of x minus y; a second sample y is required."
             }
           }
         }
@@ -418,6 +539,24 @@
                 "nominal"
               ],
               "evidence": "Further covariates of the censoring model (one row per subject), for `\"cox\"` and `\"aalen\"`."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "tTest",
+      "file": "functions/hypothesis-tests/t-test.json",
+      "overloads": [
+        {
+          "overload": "samples",
+          "options": {
+            "options.paired": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "When true, compare paired observations by testing the mean of x minus y; a second sample y is required."
             }
           }
         }
@@ -483,6 +622,43 @@
               "evidence": "Second numeric sample; `NaN` values are omitted."
             }
           }
+        },
+        {
+          "overload": "sig-02",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "`\"y ~ g\"`."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "group",
+              "acceptedScales": [
+                "nominal",
+                "ordinal",
+                "binary"
+              ],
+              "evidence": "`\"y ~ g\"`."
+            }
+          ],
+          "keys": {
+            "options.levels": [
+              {
+                "appliesTo": "the grouping column of y ~ g",
+                "role": "group"
+              }
+            ]
+          }
         }
       ]
     },
@@ -509,6 +685,49 @@
               ],
               "evidence": "The time points of the second condition of contrast-type estimates (with time1, grp1, grp2 and phi): the estimate\nis the contrast of the conditions (grp1, time1) and (grp2, time2), within-subjects whe…"
             }
+          }
+        }
+      ]
+    },
+    {
+      "function": "wilcoxTest",
+      "file": "functions/hypothesis-tests/wilcox-test.json",
+      "overloads": [
+        {
+          "overload": "formula-data-frame",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "y ~ g for two independent groups; y ~ 1 for one sample; Pair(a,b) ~ 1 for paired samples."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "group",
+              "acceptedScales": [
+                "nominal",
+                "ordinal",
+                "binary"
+              ],
+              "evidence": "y ~ g for two independent groups; y ~ 1 for one sample; Pair(a,b) ~ 1 for paired samples."
+            }
+          ],
+          "keys": {
+            "options.levels": [
+              {
+                "appliesTo": "the grouping column of y ~ g",
+                "role": "group"
+              }
+            ]
           }
         }
       ]
