@@ -575,28 +575,45 @@ const cuminc: Family = {
 const metaSubgroup: Family = {
   name: "metaSubgroup",
   test: (x) => isStrArray(x.levels) &&
-    ["k.w","TE.common.w","seTE.common.w","TE.random.w","seTE.random.w","Q.w","tau2.w"].every((k) =>
-      isNumArray(x[k]) && (x[k] as ArrayLike<number>).length === x.levels.length) &&
+    ["k.w","TE.common.w","seTE.common.w","lower.common.w","upper.common.w","TE.random.w","seTE.random.w","lower.random.w","upper.random.w","Q.w","I2.w","tau2.w"]
+      .every((k) => isNumArray(x[k]) && (x[k] as ArrayLike<number>).length === x.levels.length) &&
     num0(x["Q.b.common"]) && num0(x["Q.b.random"]),
   layout(x, ctx) {
     const levels=x.levels as string[];
-    const ratio=ctx.o.backtransf && ["OR","RR","HR","IRR","ROM"].includes(String(x.sm));
+    const measure=typeof x.sm==="string"?x.sm:"TE";
+    const ratio=ctx.o.backtransf && ["OR","RR","HR","IRR","ROM"].includes(measure);
     const trans=(v:number)=>ratio?Math.exp(v):v;
-    const make=(keys:string[], title:string):Block=>({type:"table",title:msg(title),columns:keys.map(k=>({label:k})),
-      rowNames:[...levels],cells:levels.map((_,i)=>keys.map((k,j)=>{const v=(x[k] as ArrayLike<number>)[i]!;return ctx.num(j===1?trans(v):v);}))});
-    const common=make(["k.w","TE.common.w","seTE.common.w","Q.w"],"subgroupCommon");
-    const random=make(["k.w","TE.random.w","seTE.random.w","tau2.w"],"subgroupRandom");
-    return { head:[
-      common,
-      random,
+    const ci=(lo:number,hi:number)=>`[${ctx.num(trans(lo))}; ${ctx.num(trans(hi))}]`;
+    const common:Block={type:"table",title:msg("subgroupCommon"),
+      columns:[{label:"k"},{term:measure},{label:"confInt"},{label:"Q"},{label:"I2"}],
+      rowNames:[...levels],cells:levels.map((_,i)=>[
+        ctx.num((x["k.w"] as ArrayLike<number>)[i]!),
+        ctx.num(trans((x["TE.common.w"] as ArrayLike<number>)[i]!)),
+        ci((x["lower.common.w"] as ArrayLike<number>)[i]!, (x["upper.common.w"] as ArrayLike<number>)[i]!),
+        ctx.num((x["Q.w"] as ArrayLike<number>)[i]!),
+        `${ctx.num(100*(x["I2.w"] as ArrayLike<number>)[i]!)}%`,
+      ])};
+    const random:Block={type:"table",title:msg("subgroupRandom"),
+      columns:[{label:"k"},{term:measure},{label:"confInt"},{label:"tau2"},{label:"tau"}],
+      rowNames:[...levels],cells:levels.map((_,i)=>[
+        ctx.num((x["k.w"] as ArrayLike<number>)[i]!),
+        ctx.num(trans((x["TE.random.w"] as ArrayLike<number>)[i]!)),
+        ci((x["lower.random.w"] as ArrayLike<number>)[i]!, (x["upper.random.w"] as ArrayLike<number>)[i]!),
+        ctx.num((x["tau2.w"] as ArrayLike<number>)[i]!),
+        ctx.num(Math.sqrt((x["tau2.w"] as ArrayLike<number>)[i]!)),
+      ])};
+    return {head:[
+      common,random,
       {type:"table",title:msg("subgroupTests"),columns:[{label:"statistic"},{label:"df"},{label:"pValue"}],
-       rowNames:["common","random"],cells:[
+       rowNames:["Between groups (common)","Within groups (common)","Between groups (random)"],
+       cells:[
         [ctx.num(x["Q.b.common"] as number),ctx.num(x["df.Q.b"] as number),ctx.pval(x["pval.Q.b.common"] as number)],
-        [ctx.num(x["Q.b.random"] as number),ctx.num(x["df.Q.b"] as number),ctx.pval(x["pval.Q.b.random"] as number)]]}
+        [ctx.num(x["Q.w.common"] as number),ctx.num(x["df.Q.w"] as number),ctx.pval(x["pval.Q.w.common"] as number)],
+        [ctx.num(x["Q.b.random"] as number),ctx.num(x["df.Q.b"] as number),ctx.pval(x["pval.Q.b.random"] as number)],
+       ]},
     ],tail:warningBlocks(x),used:new Set(Object.keys(x))};
   },
 };
-
 
 function warningBlocks(x: Obj): Block[] {
   const warnings=Array.isArray(x.warnings)?x.warnings.filter((w):w is string=>typeof w==="string" && w!==""):[];

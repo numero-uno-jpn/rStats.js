@@ -20,6 +20,7 @@ describe("format 1.46.0 b2, stage 2", () => {
     expect(ja).toContain("分散:");
     const tables = toBlocks(fit).filter((b) => b.type === "table");
     expect(tables).toHaveLength(3);
+    expect(tables[0]?.type === "table" ? tables[0].columns : undefined).toEqual(["k","OR","confidence interval","Q","I²"]);
     expect(tables[0]?.type === "table" ? tables[0].rowNames : undefined).toEqual(["1","2"]);
     expect(tables[1]?.type === "table" ? tables[1].rowNames : undefined).toEqual(["A 1","B 1","A 2","B 2"]);
     const timeColumns = [...new Set(fit.curves.flatMap((c) => c.time.filter((t) => t !== 0)))].sort((a,b)=>a-b).map(String);

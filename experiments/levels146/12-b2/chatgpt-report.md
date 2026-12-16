@@ -61,3 +61,5 @@
 - 最終レビュー補足: meta/cuminc/trimfill/subgroup の warning を専用の末尾リストとして残す。metaSubgroup の比尺度も backtransf の設定に従う。
 
 - 重大な静的レビュー修正: metaother の option-key 配列を全関数について再構成し、studlab を各 Set/配列の内側に配置。metaSubgroup の指数変換は丸め済み文字列でなく元の数値に対して行う。
+
+- Choice V4 の確認: R の公開ヘルプは `studlab` を研究ラベルのベクトルとして説明し、各研究の数に対応する使用例を示すが、重複・欠測ラベルの扱いを規定していない。そこで重複は有効な表示名として許し、欠測・空文字・空白だけの名前は明確な行名にならないためエラーとした。metainf/metacum/trimfill は元の fit のラベルを引き継ぎ、これらの後処理関数で別の `studlab` は受け取らない。
