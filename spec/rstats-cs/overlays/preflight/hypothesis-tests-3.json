@@ -807,16 +807,9 @@
         {
           "index": 3,
           "when": "a time base in T is zero or negative",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "options.T <= 0",
-            "requires": [
-              "options.T"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "options.T accepts either one number or a vector with one time base per count. The DSL's scalar comparison cannot test each vector element; allNonNegativeFinite also permits zero, while combining it with countNonZero would conflate this condition with non-finite values."
           }
         },
         {
