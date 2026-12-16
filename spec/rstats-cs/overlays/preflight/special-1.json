@@ -32,7 +32,7 @@
           "when": "an option name is not recognised by the function",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -46,7 +46,7 @@
           "when": "an option name is not recognised by lchoose",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -74,7 +74,7 @@
           "when": "an option name is not one of the known trigamma options",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
