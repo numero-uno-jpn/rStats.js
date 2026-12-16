@@ -60,7 +60,7 @@ TukeyHSD(x, g, { levels: { g: ["ctl", "lo", "mid", "hi"] } }).names;
 
 | Case | Array forms | Formulas |
 | --- | --- | --- |
-| A value not listed (and not missing) | an error naming the values and their rows (`LevelsError`) | missing, its row dropped, as R |
+| A value not listed (and not missing) | an error naming the values and their rows (a RangeError named LevelsError) | missing, its row dropped, as R |
 | A value listed twice | an error | an error |
 | A binary input with other than two values listed | an error | (the factor's own rule) |
 | A listed value without data | left to the function (an empty group is dropped; a control group without data is an error) | as R |
