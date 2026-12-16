@@ -189,3 +189,13 @@
 - 未対応: **23 件**を `preflightUnsupported` に記録。理由別内訳は choice-validation 7、requires-fit 4、requires-computation 5、unsupported-structure 6、data-unavailable 1。条件により form validator が既に扱うもの、モデル適合・distinct 値計算・任意列の走査が必要なものを明示した。
 - 検証: trigger は実行していない。式の status はすべて pending のままで、verified へ変更していない。apply / schema / verifier の実行結果は未取得であり、次の check で確認する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、設計書、条件入力 JSON、既存の DSL 実装・検証スクリプト、契約の公開記述のみを根拠にした。trigger を実行せず、関数本体・ソース抜粋も参照していない。
+
+## 区切り C — descriptive-1 (2026-12-16)
+
+- 対象: `conditions/descriptive-1.json` の 55 関数・**181 条件**。全条件に式または未対応理由を割り当てた。
+- 式: **68 件**を限定 DSL の `status: "pending"` として記録。長さ、有限性、整数性、数値範囲、option の相互条件など、値だけで判定できる条件に限定。
+- 未対応: **113 件**。理由別内訳は choice-validation 22、requires-fit 8、requires-computation 16、unsupported-structure 63、data-unavailable 4。列・行列の動的走査、distinct / sorted / complete-case 判定、fit / chart 内部状態などを必要とする条件は式にしていない。
+- 参照監査: 全 181 件の `index` と `when` を条件入力に照合。全 expression の `requires` と overload ID も入力 shard に照合し、不一致・参照欠落なし。
+- 検証: trigger は実行せず、式はすべて pending。apply / schema / verifier の実行結果は未取得。
+- 区切り C 累計: **229 / 2597 条件**を処理 (式 93、未対応 136)。未対応理由の累計は choice-validation 29、requires-fit 12、requires-computation 21、unsupported-structure 69、data-unavailable 5。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、設計書、条件・入力 JSON、既存 DSL 実装と公開契約の記述のみを根拠にした。trigger は実行せず、関数本体・ソース抜粋も参照していない。
