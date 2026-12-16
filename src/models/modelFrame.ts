@@ -10,7 +10,7 @@
 // a variable use the levels present (`presentLevels`).
 
 import type { Sample } from "../htest/types.js";
-import { levelText } from "../internal/levels.js";
+import { levelKey, type LevelValue } from "../internal/levels.js";
 
 /**
  * A data frame: an object of columns of equal length. `null` (and `NaN` in a numeric column) is a missing value.
@@ -38,8 +38,13 @@ export interface ModelFrame {
 
 /** Options for {@link modelFrame}. */
 export interface ModelFrameOptions {
-  /** The order of the levels of factors (`factor(x, levels = ...)`); values not among them are missing. */
-  levels?: Record<string, readonly string[]>;
+  /**
+   * The order of the levels of factors (`factor(x, levels = ...)`); values not among them are missing. The levels are
+   * matched by their text as R's as.character writes them (numbers with 15 digits, booleans "TRUE" / "FALSE"), so
+   * numbers and booleans may be given as well as strings (1.46.0). A missing value (null, NaN, the empty string) is not
+   * a level, and an empty string in the column is missing (the user's decision (a)-1 of 2026-12-16).
+   */
+  levels?: Readonly<Record<string, readonly LevelValue[]>>;
   /** Weights: an array parallel to the rows of the data, or the name of a numeric column. */
   weights?: Sample | string;
   /** Drop the levels of the columns with `levels` given that have no row left (not those of boolean columns). */
@@ -71,7 +76,7 @@ type LevelSource = "given" | "values" | "logical";
 function convert(
   name: string,
   col: Raw,
-  levels: readonly string[] | undefined,
+  levels: readonly LevelValue[] | undefined,
 ): { v: FrameVariable; missing: boolean[]; source?: LevelSource } {
   if (col instanceof Float64Array && levels === undefined) {
     const values = Array.from(col);
@@ -89,18 +94,28 @@ function convert(
     const values = vals.map((x) => (isMissing(x) ? NaN : (x as number)));
     return { v: { kind: "numeric", values }, missing: values.map((x) => Number.isNaN(x)) };
   }
-  const str = (x: number | string | boolean | null | undefined): string | null =>
-    isMissing(x) ? null : typeof x === "boolean" ? (x ? "TRUE" : "FALSE") : levelText(x as number | string);
+  // the text of a value as R's as.character writes it (shared with the levels of the array forms, internal/levels.ts);
+  // with levels given an empty string is missing too (the user's decision (a)-1; R keeps "" as a value, so the row of
+  // an "" not among the levels is dropped as in R, but "" cannot be listed)
+  const str = (x: number | string | boolean | null | undefined): string | null => levelKey(x, levels !== undefined) ?? null;
   const labels = vals.map(str);
   let lev: string[];
   if (levels !== undefined) {
-    lev = Array.from(levels, String);
+    if (!Array.isArray(levels)) throw new TypeError(`levels of '${name}' must be an array`);
+    lev = Array.from(levels, (l) => {
+      const t = levelKey(l);
+      if (t === undefined) throw new TypeError(`levels of '${name}' must be numbers, strings or booleans`);
+      if (t === null) throw new RangeError(`levels of '${name}' cannot contain a missing value (null, NaN or the empty string "")`);
+      return t;
+    });
     const dup = lev.findIndex((l, i) => lev.indexOf(l) !== i);
     if (dup >= 0) throw new RangeError(`factor level [${dup + 1}] is duplicated`);
   }
   else if (kind === "boolean") lev = ["FALSE", "TRUE"];
   else lev = [...new Set(labels.filter((x): x is string => x !== null))].sort(compareCodePoints);
   const pos = new Map(lev.map((l, i) => [l, i]));
+  // a value not among the given levels is missing, as in R (its row is dropped)
+  // TODO(1.46.0 b): dataUsage notInLevels
   const codes = labels.map((l) => (l === null ? -1 : (pos.get(l) ?? -1)));
   const source: LevelSource = levels !== undefined ? "given" : kind === "boolean" ? "logical" : "values";
   return { v: { kind: "factor", levels: lev, codes }, missing: codes.map((c) => c < 0), source };

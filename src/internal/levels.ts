@@ -47,3 +47,252 @@ export function levelText(v: unknown): string {
   if (v === -Infinity) return "-Inf";
   return formatR(v);
 }
+
+// ---------------------------------------------------------------------------------------------------------------------
+// The `levels` option (1.46.0, briefs/levels/design-a-levels.ja.md): the values of an input in order, as R's
+// factor(x, levels = ...). For a binary input the list is [the value for 0, the value for 1] (censored / event,
+// control / case, untreated / treated, failure / success); for a categorical input the first is the reference (the
+// control group, the base category) and the order is that of the groups in the result. Values are matched by their
+// text as R's as.character writes them, the rule of the model frames (src/models/modelFrame.ts): a number with 15
+// significant digits, a boolean "TRUE" / "FALSE", a string as it is; so true and "TRUE" are one value, as are 1 and
+// "1". A missing value (null, undefined, NaN, and the empty string: the user's decision (a)-1 of 2026-12-16; R's
+// factor() keeps "" as a level, differences/) stays missing. In the array forms a value that is not missing and not
+// among the levels is an error (LevelsError); the formulas keep R's rule (such a row is missing).
+
+/**
+ * A value of a level in the `levels` option: matched by its text as R's `as.character` writes it, so `true` and
+ * `"TRUE"` are the same value, as are `1` and `"1"`.
+ *
+ * @category Data frames
+ */
+export type LevelValue = string | number | boolean;
+
+/**
+ * The `levels` option: for each input, its values in order (R's `factor(x, levels = ...)`). In the array forms the
+ * keys are the names of the arguments (`status`, `g`; a nested argument as `"pilot.status"`), in the formulas the
+ * names of the columns. For a binary input the list is `[the value for 0, the value for 1]`; for a categorical input
+ * the first value is the reference (the control group or base category) and the order is that of the result.
+ *
+ * @category Data frames
+ */
+export type LevelsOption = Readonly<Record<string, readonly LevelValue[]>>;
+
+/** The identifiers of the messages of a LevelsError, for a translation of its text (as the input errors of rstats-ui) */
+export type LevelsErrorId =
+  | "levels.unlisted"
+  | "levels.duplicated"
+  | "levels.binaryCount"
+  | "levels.missingLevel"
+  | "levels.empty"
+  | "levels.notArray"
+  | "levels.notObject"
+  | "levels.unknownKey"
+  | "levels.mixedTypes"
+  | "levels.allMissing";
+
+/**
+ * An error of the `levels` option or of the values it codes: a RangeError (a TypeError's cases, a list that is not an
+ * array or values of mixed types, are RangeErrors too, so that one class catches them) with the identifier of its
+ * message and the parameters of the text, for a translation (the input errors of rstats-ui).
+ *
+ * @category Data frames
+ */
+export class LevelsError extends RangeError {
+  /** The identifier of the message, such as `"levels.unlisted"` */
+  readonly messageId: LevelsErrorId;
+  /** The parameters of the message: `fn`, `name`, `levels`, `found` and others by message */
+  readonly params: Readonly<Record<string, unknown>>;
+  constructor(message: string, messageId: LevelsErrorId, params: Readonly<Record<string, unknown>>) {
+    super(message);
+    this.name = "LevelsError";
+    this.messageId = messageId;
+    this.params = params;
+  }
+}
+
+const isMissingValue = (v: unknown): boolean => v === null || v === undefined || (typeof v === "number" && Number.isNaN(v));
+
+/**
+ * The text by which a value is matched against the levels (R's as.character): a boolean "TRUE" / "FALSE", a number
+ * as R writes it (levelText), a string as it is; `null` for a missing value (null, undefined, NaN, and "" when
+ * `emptyIsMissing`, the rule when levels are given). Other kinds of value (objects) return `undefined`.
+ */
+export function levelKey(v: unknown, emptyIsMissing = true): string | null | undefined {
+  if (isMissingValue(v)) return null;
+  if (typeof v === "boolean") return v ? "TRUE" : "FALSE";
+  if (typeof v === "number") return levelText(v);
+  if (typeof v === "string") return v === "" && emptyIsMissing ? null : v;
+  return undefined;
+}
+
+/** A value shown in a message: a string quoted, a number or boolean as JavaScript writes it */
+const shown = (v: unknown): string => (typeof v === "string" ? JSON.stringify(v) : String(v));
+
+/** The key of `levels` in a message: quoted when it is not a plain identifier ("pilot.status") */
+const keyShown = (name: string): string => (/^[A-Za-z_$][\w$]*$/.test(name) ? name : JSON.stringify(name));
+
+/** What applyLevels needs to know of the call, for the messages */
+export interface LevelsCall {
+  /** The function's name */
+  fn: string;
+  /** The argument's name, the key of `levels` (`"status"`, `"pilot.status"`) */
+  name: string;
+  /** Exactly two levels, [the value for 0, the value for 1] */
+  binary?: boolean;
+  /** The input is the status of survival data: the message names cuminc and crr for more than two kinds of event */
+  survival?: boolean;
+}
+
+/**
+ * The checked list of levels of one input: an array of numbers, strings or booleans with no missing value and no two
+ * of the same text, of two values for a binary input (at least one otherwise). Returns the texts of the levels.
+ */
+export function levelList(list: unknown, call: LevelsCall): string[] {
+  const { fn, name } = call;
+  if (!Array.isArray(list)) {
+    throw new LevelsError(`${fn}: levels.${name} must be an array of values (numbers, strings or booleans)`, "levels.notArray", { fn, name });
+  }
+  const texts = list.map((v) => {
+    const t = levelKey(v);
+    if (t === undefined) {
+      throw new LevelsError(`${fn}: levels.${name} must contain numbers, strings or booleans`, "levels.notArray", { fn, name });
+    }
+    if (t === null) {
+      throw new LevelsError(`${fn}: levels.${name} cannot contain a missing value (null, NaN or the empty string ""); found ${shown(v)}`,
+        "levels.missingLevel", { fn, name, value: v });
+    }
+    return t;
+  });
+  const dup = texts.findIndex((t, i) => texts.indexOf(t) !== i);
+  if (dup >= 0) {
+    throw new LevelsError(`${fn}: levels.${name} has the value ${shown(list[dup])} twice (factor level [${dup + 1}] is duplicated)`,
+      "levels.duplicated", { fn, name, value: list[dup], position: dup + 1 });
+  }
+  if (call.binary && texts.length !== 2) {
+    throw new LevelsError(`${fn}: levels.${name} must have exactly two values, [<0 value>, <1 value>]; it has ${texts.length}`,
+      "levels.binaryCount", { fn, name, count: texts.length });
+  }
+  if (texts.length === 0) throw new LevelsError(`${fn}: levels.${name} is empty`, "levels.empty", { fn, name });
+  return texts;
+}
+
+/** The result of applyLevels */
+export interface LevelCodes {
+  /** For each value, its position among the levels (0 based: for a binary input 0 or 1); NaN for a missing value */
+  codes: number[];
+  /** The texts of the levels, as R writes them (`as.character`) */
+  levels: string[];
+}
+
+/**
+ * Codes the values of an input of an array form by the levels given (see the head of this section): each value its
+ * position in `list`, NaN for a missing value. A value that is not missing and not among the levels, values of
+ * mixed kinds (numbers and strings: a JavaScript array can mix them, an R vector cannot) and an input with no
+ * value that is not missing are errors (LevelsError), as is a bad list (levelList).
+ */
+export function applyLevels(values: ArrayLike<unknown>, list: unknown, call: LevelsCall): LevelCodes {
+  const levels = levelList(list, call);
+  const { fn, name } = call;
+  const pos = new Map(levels.map((l, i) => [l, i]));
+  const codes = new Array<number>(values.length);
+  const kinds = new Set<string>();
+  // the values not among the levels, in the order of their first row, with their number of rows
+  const unlisted = new Map<string, { value: unknown; rows: number }>();
+  let present = 0;
+  for (let i = 0; i < values.length; i++) {
+    const v = values[i];
+    const t = levelKey(v);
+    if (t === undefined) {
+      throw new LevelsError(`${fn}: '${name}' must contain numbers, strings or booleans; found a value of type ${typeof v}`,
+        "levels.mixedTypes", { fn, name, kinds: [typeof v] });
+    }
+    if (t === null) {
+      codes[i] = NaN;
+      continue;
+    }
+    kinds.add(typeof v);
+    present++;
+    const k = pos.get(t);
+    if (k !== undefined) codes[i] = k;
+    else {
+      codes[i] = NaN;
+      const u = unlisted.get(t);
+      if (u === undefined) unlisted.set(t, { value: v, rows: 1 });
+      else u.rows++;
+    }
+  }
+  if (kinds.size > 1) {
+    const ks = [...kinds].sort();
+    throw new LevelsError(`${fn}: '${name}' mixes ${ks.join(" and ")} values; give values of one kind`, "levels.mixedTypes", { fn, name, kinds: ks });
+  }
+  if (present === 0) {
+    throw new LevelsError(`${fn}: '${name}' has no value that is not missing`, "levels.allMissing", { fn, name });
+  }
+  if (unlisted.size > 0) {
+    const all = [...unlisted.values()];
+    const first = all.slice(0, 5).map((u) => `${shown(u.value)} (${u.rows} row${u.rows === 1 ? "" : "s"})`);
+    const more = all.length > 5 ? `, and ${all.length - 5} more value${all.length - 5 === 1 ? "" : "s"}` : "";
+    const listShown = `[${(list as readonly unknown[]).map(shown).join(", ")}]`;
+    const form = call.binary ? "[<0 value>, <1 value>]" : "[<every value, in order>]";
+    const survival = call.survival ? "\nWith more than two kinds of event, see cuminc or crr." : "";
+    throw new LevelsError(
+      `${fn}: '${name}' has values not among levels ${listShown}: ${first.join(", ")}${more}.\n` +
+        `List every value in levels: { ${keyShown(name)}: ${form} }, or make the others missing (null).${survival}`,
+      "levels.unlisted",
+      { fn, name, levels: [...(list as readonly unknown[])], found: all.map((u) => ({ value: u.value, rows: u.rows })) },
+    );
+  }
+  return { codes, levels };
+}
+
+/**
+ * The list of levels given for `name` in a `levels` option, or `undefined` when there is none. `levels` must be an
+ * object (keyed by name); a key whose value is `undefined` is not given.
+ */
+export function levelsOf(levels: unknown, name: string, fn: string): unknown {
+  if (levels === undefined) return undefined;
+  if (typeof levels !== "object" || levels === null || Array.isArray(levels)) {
+    throw new LevelsError(`${fn}: 'levels' must be an object of lists keyed by the names of the inputs, as { ${keyShown(name)}: [...] }`,
+      "levels.notObject", { fn });
+  }
+  return Object.hasOwn(levels, name) ? (levels as Record<string, unknown>)[name] : undefined;
+}
+
+/**
+ * Checks that every key of a `levels` option of an array form is one of `known` (the arguments that take levels):
+ * a misspelt key would otherwise be ignored.
+ */
+export function checkLevelsKeys(levels: unknown, known: readonly string[], fn: string): void {
+  if (levels === undefined) return;
+  if (typeof levels !== "object" || levels === null || Array.isArray(levels)) {
+    throw new LevelsError(`${fn}: 'levels' must be an object of lists keyed by the names of the inputs, as { ${keyShown(known[0] ?? "x")}: [...] }`,
+      "levels.notObject", { fn });
+  }
+  for (const key of Object.keys(levels)) {
+    if (!known.includes(key)) {
+      throw new LevelsError(`${fn}: unknown key '${key}' in levels (known: ${known.join(", ")})`, "levels.unknownKey", { fn, key, known: [...known] });
+    }
+  }
+}
+
+/**
+ * The values of an input with the levels given for `name` applied, when they are: for a binary input the numbers 0
+ * and 1 (NaN missing), for a categorical input the texts of the levels (NaN missing) with the order of the levels.
+ * Returns `undefined` when no levels are given for `name` (the function's own rules apply).
+ */
+export function binaryLevels(values: ArrayLike<unknown>, levels: unknown, call: Omit<LevelsCall, "binary">): number[] | undefined {
+  const list = levelsOf(levels, call.name, call.fn);
+  if (list === undefined) return undefined;
+  return applyLevels(values, list, { ...call, binary: true }).codes;
+}
+
+/**
+ * A categorical input with the levels given for `name`: each value replaced by the text of its level (NaN for a
+ * missing value) and the order of the levels; `undefined` when no levels are given for `name`.
+ */
+export function orderedLevels(values: ArrayLike<unknown>, levels: unknown, call: Omit<LevelsCall, "binary">): { labels: (string | number)[]; order: string[] } | undefined {
+  const list = levelsOf(levels, call.name, call.fn);
+  if (list === undefined) return undefined;
+  const { codes, levels: order } = applyLevels(values, list, call);
+  return { labels: codes.map((c) => (Number.isNaN(c) ? NaN : order[c]!)), order };
+}
