@@ -554,9 +554,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "type == \"circular\" and not sameLength(x, y)",
+            "expression": "options.type == \"circular\" and not sameLength(x, y)",
             "requires": [
-              "type",
+              "options.type",
               "x",
               "y"
             ],
@@ -779,16 +779,9 @@
         {
           "index": 5,
           "when": "all times contain a missing value",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "allMissing(times)",
-            "requires": [
-              "times"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition refers to time values that are not exposed as a fixed input path by this overload; the available inputs are the two error vectors and options."
           }
         },
         {
@@ -1198,17 +1191,9 @@
         {
           "index": 3,
           "when": "Z does not have the same length as the state a",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "not sameLength(Z, a)",
-            "requires": [
-              "Z",
-              "a"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition compares internal state-space model components (Z and the filtered state a) nested in the supplied model object; their structure is not specified as independently addressable inputs."
           }
         },
         {

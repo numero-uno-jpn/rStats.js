@@ -356,3 +356,9 @@
 - 未対応: 230 件。入力検証・fit / 数値計算・データ列 / 構造依存を理由別に記録。
 - 検証: index / when を保持。Node/npm / baseline verifier の再実行は未確認。
 - クリーンルーム確認: R / R パッケージ / GPL ソースは参照せず、条件・入力 JSON と公開契約・TSDoc の記述のみを根拠にした。関数本体・ソース抜粋は参照していない。
+
+## 区切り C — Q3 の適用集計・参照修正 (2026-12-16)
+
+- 追加述語で式にできた条件は **29 件**: sameLength 18、countDistinct 5、allMissing 4、anyDuplicated 2。allLess は実際の条件が動的列名 / 内部モデル構造に依存し、固定パスで安全に適用できる対象は 0 件だった。
+- timeseries-1 の convolve は type を options.type に修正。dmTest の time 参照と kalmanForecast の内部モデル参照は、入力契約から固定パスとして確認できないため式を撤回して未対応に戻した。
+- 上記 29 件は pending の式であり、verified を意味しない。
