@@ -109,9 +109,17 @@
         {
           "index": 3,
           "when": "B is not a positive integer when simulation is enabled",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "fisherTest condition 3 (B is not a positive integer when simulation is enabled): the needed value is not available through a stable, named input path in this overload."
+          "preflight": {
+            "overloads": [
+              "contingency-table"
+            ],
+            "expression": "options.simulatePValue == true and not (isInteger(options.B) and options.B > 0)",
+            "requires": [
+              "options.simulatePValue",
+              "options.B"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
