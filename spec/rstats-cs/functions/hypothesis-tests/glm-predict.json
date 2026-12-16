@@ -139,7 +139,7 @@
             }
           }
         ],
-        "tsSignature": "(given: GlmResult, options?: GlmPredictOptions): DataUsageResult & { fit: number[]; seFit: number[]; nonEstimable?: number[]; warnings?: string[]; }",
+        "tsSignature": "(given: GlmResult, options?: GlmPredictOptions): { fit: number[]; seFit: number[]; nonEstimable?: number[]; warnings?: string[]; dataUsage?: DataUsage; }",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",

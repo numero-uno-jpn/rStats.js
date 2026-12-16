@@ -7,6 +7,38 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.46.0 - Unreleased
+
+### Added
+
+- **`dataUsage`: the observations used and left out.** Every hypothesis test and model fit (299 functions:
+  `experiments/levels146/06-datausage/targets.json`), and every result made from a fit (summaries, analyses of
+  variance, confidence intervals, predictions, estimated marginal means, ...), reports in its field `dataUsage` what it
+  counts (`unit`: rows, pairs of a paired test, blocks, studies of a meta-analysis, subjects, series, the cells of a
+  table of counts, groups of counts of successes and trials or of a mixed model's grouping factor), how many units it
+  was given (`nInput`) and used (`nUsed`), and those left out by reason (`missing`, `missingWeight`, `zeroWeight`,
+  `nonFinite`, `missingLabel`, `notInLevels`, `incompletePair`, `incompleteBlock`, `emptyGroup`, `invalidValue`) and
+  variable, with their 0-based rows (`dropped`), and the counts of each sample, group, fit of a comparison, subject or
+  grouping factor's levels (`parts`). Also when nothing was left out (`dropped: []`). Not an R object: its counts were
+  compared with R's `nobs()`, `naprint(na.action)`, the degrees of freedom of the complete cases, `n.id` and `ngrps()`
+  (experiments/levels146/06-datausage/01-counts). `nUsed` of a Cox model is the rows used (R's `fit$n`), not R's
+  `nobs()` (the number of events). The types `DataUsage`, `DataDrop`, `DataUsageUnit`, `DataDropReason` and
+  `DataUsageResult`.
+- **`format`, `print` and `toBlocks`:** the counts in one line at the end of a result, in the 8 languages ("n = 48 (2
+  rows left out for missing values: 1 row in x, 1 row in group)", "n = 50 (none left out)", "n = 4 cells (none left
+  out)"); `toBlocks` gives it as one block (`{ type: "line", text: { msg: "usageLine", ... } }`). It replaces R's line
+  "(2 observations deleted due to missingness)" where a fit had it.
+- **rStats-CS:** the shared type `data-usage` (with `data-usage-unit`, `data-drop`, `data-drop-reason`) and the result
+  field `dataUsage` in the contracts of 297 functions (written by the scaffold from TypeScript; the hand-written
+  contracts and their record types list it too); the check of the TypeScript shapes verifies recursive types.
+- The analysis guide's chapter 14 (missing values) has a section on `dataUsage`.
+
+### Changed
+
+- The results of `confint`, `predict`, `glmConfint`, `glmPredict`, `confintRma`, `predictRma`, `predictRmaMv`,
+  `regtest`, `netmeasures`, `netsplit`, `predictLoess`, `boxTest`, `dmTest` and `checkresiduals` declare `dataUsage` in
+  their types.
+
 ## 1.45.1 - 2026-12-16
 
 A debugging release: no new functions. The event indicator of the survival functions' array forms is read as R's

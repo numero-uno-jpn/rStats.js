@@ -35,7 +35,7 @@
             }
           }
         ],
-        "tsSignature": "(fit: NetmetaResult): DataUsageResult & Record<\"compare.common\" | \"compare.random\" | \"direct.common\" | \"direct.random\" | \"indirect.common\" | \"indirect.random\", NetsplitPart> & { \"prop.random\": number[]; \"prop.common\": number[]; warnings: string[]; }",
+        "tsSignature": "(fit: NetmetaResult): Record<\"compare.common\" | \"compare.random\" | \"direct.common\" | \"direct.random\" | \"indirect.common\" | \"indirect.random\", NetsplitPart> & { \"prop.random\": number[]; \"prop.common\": number[]; warnings: string[]; dataUsage?: DataUsage; }",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",

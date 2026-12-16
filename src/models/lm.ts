@@ -12,7 +12,7 @@
 // residuals, effects Q'y and sums of squares in double-double on the columns kept (src/models/ddLeastSquares.ts), and
 // keeps what the analyses of variance need (the effects, the model matrix, the terms).
 
-import type { DataUsageResult } from "../internal/dataUsage.js";
+import type { DataUsage } from "../internal/dataUsage.js";
 // generated: na-normalize.mjs (import)
 import { naNumbers, naOptions } from "../internal/missing.js";
 import { pf1 } from "../distributions/f.js";
@@ -653,7 +653,9 @@ export function confint(
   lower: number[];
   /** Upper limits, one per coefficient (R's second column, `97.5 %` by default). */
   upper: number[];
-} & DataUsageResult {
+  /** The observations used and left out (1.46.0). */
+  dataUsage?: DataUsage;
+} {
   checkOptions(options, CONFINT_KEYS, "confint"); // generated: option-keys.mjs
   const level = options.level ?? 0.95;
   // R's confint gives NaN limits for a level outside (0, 1) and predict an interval of some other coverage; an error
@@ -733,7 +735,9 @@ export function predict(
   nonEstimable?: number[];
   /** R's warning for those rows; present only when there are some. */
   warnings?: string[];
-} & DataUsageResult {
+  /** The observations used and left out (1.46.0). */
+  dataUsage?: DataUsage;
+} {
   checkOptions(options, PREDICT_KEYS, "predict"); // generated: option-keys.mjs
   newdata = naNumbers(newdata); // generated: na-normalize.mjs
   let X: number[][];

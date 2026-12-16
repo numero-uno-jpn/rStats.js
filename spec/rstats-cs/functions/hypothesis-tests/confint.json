@@ -89,7 +89,7 @@
             }
           }
         ],
-        "tsSignature": "(fit: LmResult, options?: ConfintOptions): DataUsageResult & { lower: number[]; upper: number[]; }",
+        "tsSignature": "(fit: LmResult, options?: ConfintOptions): { lower: number[]; upper: number[]; dataUsage?: DataUsage; }",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",

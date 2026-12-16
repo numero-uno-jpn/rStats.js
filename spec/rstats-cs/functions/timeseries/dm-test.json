@@ -156,7 +156,7 @@
             }
           }
         ],
-        "tsSignature": "(e1: readonly number[], e2: readonly number[], options?: DmTestOptions): DataUsageResult & { statistic: number; parameter: number; pValue: number; warnings: string[]; }",
+        "tsSignature": "(e1: readonly number[], e2: readonly number[], options?: DmTestOptions): { statistic: number; parameter: number; pValue: number; warnings: string[]; dataUsage?: DataUsage; }",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",

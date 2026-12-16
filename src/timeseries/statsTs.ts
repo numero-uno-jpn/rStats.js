@@ -2,7 +2,7 @@
 // rStats.js from the behaviour specification oracle/tsmeta-behaviour.md with the details found in
 // experiments/tsmeta120-log.md (items 10-12). No R or package source was read.
 
-import type { DataUsageResult } from "../internal/dataUsage.js";
+import type { DataUsage } from "../internal/dataUsage.js";
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
@@ -128,7 +128,9 @@ export function boxTest(x: readonly number[], options: BoxTestOptions = {}): {
   method: string;
   /** R's warnings, each once, in R's order (an empty array when there are none). */
   warnings: string[];
-} & DataUsageResult {
+  /** The observations used and left out (1.46.0). */
+  dataUsage?: DataUsage;
+} {
   checkOptions(options, BOX_TEST_KEYS, "boxTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const type = options.type ?? "Box-Pierce"; const fitdf = options.fitdf ?? 0;

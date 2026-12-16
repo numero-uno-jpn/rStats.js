@@ -14,7 +14,7 @@ to the input rows) and `"fail"`. The data are R's `airquality`: daily air qualit
 
 ```js
 import { mean, tTest, kruskalTest, lm, lmRstandard, naResid } from "@numero-uno-jpn/rstats";
-import { format } from "@numero-uno-jpn/rstats/format";
+import { format, localeJa } from "@numero-uno-jpn/rstats/format";
 ```
 
 Write a missing value as `NaN` (`Number.NaN`); a column read from a file by `/io` or parsed from JSON may have `null`,
@@ -117,3 +117,30 @@ tTest("Ozone ~ Month", mayAndAugust, { naAction: "fail" });  // error: "missing 
 
 The [differences from R](../differences-from-r.md) list the cases where rStats.js and R treat missing values
 differently (for example `NaN` in the output where R prints `NA`).
+
+## 7. What was used and left out: `dataUsage`
+
+From 1.46.0 every test and fit, and every result made from a fit, says which observations it used and which it left
+out, in its field `dataUsage` (not an R object): what it counts (`unit`), how many units it was given (`nInput`) and
+used (`nUsed`), and those left out by reason and variable with their 0-based rows (`dropped`; `parts` for each sample
+or group). `format` shows them in one line at the end, in place of R's line "(42 observations deleted due to
+missingness)".
+
+| R | rStats.js |
+| --- | --- |
+| `nobs(fit)` | `fit.dataUsage.nUsed` |
+| `na.action(fit)` | `fit.dataUsage.dropped` (by reason and variable) |
+
+```js
+fit.dataUsage.nUsed;                    // 111 (R's nobs(fit)) of nInput 153
+fit.dataUsage.dropped;                  // missing: 2 rows in Ozone and Solar.R, 5 in Solar.R only, 35 in Ozone only
+format(fit);                            // ... "n = 111 (42 rows left out for missing values: 2 rows in Ozone and Solar.R, 5 rows in Solar.R, 35 rows in Ozone)"
+format(fit, { locale: localeJa() });    // ... "n = 111 (欠測で 42 行を除外: Ozone・Solar.R 2 行、Solar.R 5 行、Ozone 35 行)"
+tTest(may, august).dataUsage;           // nInput 62, nUsed 52: 5 missing in x (May), 5 in y (August); parts x and y
+kruskalTest(aq.Temp, month).dataUsage;  // nUsed 150 of 153: 3 rows with a missing label ("missingLabel")
+```
+
+The unit is the row, except for the pairs of a paired test, the blocks of Friedman's and Quade's tests, the studies of
+a meta-analysis, the cells of a table of counts and the groups of counts of successes and trials (`propTest`). A row
+of weight 0 stays in a fit but is not counted in `nUsed`, as R's `nobs()` does not count it. For a Cox model, `nUsed`
+is the rows used (R's `fit$n`), not R's `nobs()`, which is the number of events.

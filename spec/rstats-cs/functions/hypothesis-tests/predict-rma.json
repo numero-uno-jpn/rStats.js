@@ -130,7 +130,7 @@
             }
           }
         ],
-        "tsSignature": "(object: RmaResult, options?: PredictRmaOptions): DataUsageResult & { pred: number | number[]; se: number | number[]; \"ci.lb\": number | number[]; \"ci.ub\": number | number[]; \"pi.lb\": number | number[]; \"pi.ub\": number | number[]; warnings: string[]; }",
+        "tsSignature": "(object: RmaResult, options?: PredictRmaOptions): { pred: number | number[]; se: number | number[]; \"ci.lb\": number | number[]; \"ci.ub\": number | number[]; \"pi.lb\": number | number[]; \"pi.ub\": number | number[]; warnings: string[]; dataUsage?: DataUsage; }",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",

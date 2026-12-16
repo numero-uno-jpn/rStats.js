@@ -79,6 +79,14 @@ export interface DataDrop {
  * a fit, also when nothing was left out (`dropped` is then `[]`); a summary that returns a number (`mean` with `naRm`)
  * cannot carry it.
  *
+ * R's counts: for a linear or generalized linear model (and `nls`), `nUsed` is R's `nobs()` (rows of weight 0 not
+ * counted), and the rows of `dropped` other than those of weight 0 are R's `na.action` (the count of `naprint`). For a
+ * Cox model, `nUsed` is the rows used (R's `fit$n`), not R's `nobs()`, which is the number of events; the part
+ * `subject` is R's `n.id`. For a mixed model, the part of a grouping factor is R's `ngrps()`. For a meta-analysis,
+ * `nUsed` and `nInput` are R's `k` and `k.all`. R's `quade.test` counts a block with a missing value among its blocks;
+ * here it is left out (`"incompleteBlock"`). `format()` shows the counts in a line of their own, in place of R's
+ * `naprint` line.
+ *
  * @category Hypothesis tests
  */
 export interface DataUsage {

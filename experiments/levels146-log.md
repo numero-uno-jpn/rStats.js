@@ -696,3 +696,27 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   持つ record 型の検査がすべて「確かめられない」に落ちる)。理由: 検査を弱めない。新しい不一致は出なかった。
 - **U27 tsumTOST**: 推奨 = 契約に任意の項目が付くまま (共有の結果の型による)。他の案 = tsumTOST の型を分ける。理由: 型の
   変更が大きく、任意の項目なので誤りではない。
+
+### 区切り 4: 文書
+- **外れた試み (区切り 3 の型)**: 14 関数の戻り値の型に `& DataUsageResult` を足したところ、`api-ja-extract.mjs` (TypeDoc の
+  JSON を歩く) が intersection の中の object literal を歩かず、confint・glmPredict などの結果の項目の説明 (en・ja) が 71 件
+  消えた (docs/ja/api の 355 行の削除)。docs/ja/api を戻し、型は object literal の中に `dataUsage?: DataUsage` を TSDoc つきで
+  足す形に替えた (`07-format/type-results.py members`)。2 回目の置き換えで、もとから DataUsageResult を import していた 5
+  ファイルの import まで DataUsage に替えてしまい、typecheck で気づいて両方を import する形に直した。netsplit は Record との
+  intersection のままなので、項目の説明は抽出されない (以前から同じ)。仕様は作り直して差なし・spec:validate 通過を再確認。
+- TSDoc: `DataUsage` に R の数との関係 (lm・glm・nls の nobs と na.action、Cox の nUsed は fit$n で nobs (事象の数) ではない、
+  subject は n.id、混合モデルは ngrps、メタ分析は k と k.all、quade.test の不完全なブロック (D0280)、format の行) を書いた。
+  R と挙動が違う所は新しくないので、差異の DB には足していない (quade は D0280、rma の NA は D1335 で既出)。
+- 日本語の API: `api-ja-extract.mjs` の未訳 29 件 (新しい型 5 つの 16 件と、14 関数の dataUsage の項目 13 件) を
+  TRANSLATING.md に沿って訳した。自己チェック (⟦code⟧・{@link}・インラインコードの数と中身) は変えた 6 ファイルで 0 件。
+  終わりに untranslated 0・stale 0。全ファイルにかけると、変えていない 4 件 (descriptive-statistics の ewma・qcc、
+  multiple-comparisons の ScheffePostHocResult.names、regression の mleConfint) が不一致と出る (以前から、範囲外)。
+  新しく決めた用語: data usage → 使った観測と除いた観測 (結果のフィールドの説明)、unit (dataUsage の単位) → 単位、
+  subject (dataUsage の単位) → 対象者 (ユーザーの単位の一覧に合わせた。用語集の「被験者」は被験者間因子の文脈)、
+  pair (dataUsage の単位) → 対 (用語集の pairs of observations「組」とは別。ユーザーの一覧に合わせた)。
+- 手引き 14 章 (英日): 7 節「使った観測と除いた観測: `dataUsage`」(lm の nUsed 111 = R の nobs・dropped の 3 組・format の
+  英日の行・2 標本の t の x と y・群ラベルの欠測 3 行、単位と重み 0・Cox の注意)。import に localeJa。`test/guide14.test.ts`
+  に 7 節の試験 (行の番号をデータから数え、R の omitted と一致)。
+- CHANGELOG: `## 1.46.0 - Unreleased` を作り、Added (dataUsage・format の行・rStats-CS・手引き) と Changed (14 関数の型)。
+  段階 (a) の levels の項はまだ無い (メインのセッションが書く)。
+- typecheck と、demo・手引き・dataUsage の試験 20 ファイル (641 件) が通る。

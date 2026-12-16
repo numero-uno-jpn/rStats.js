@@ -76,7 +76,7 @@
             }
           }
         ],
-        "tsSignature": "(fit: NetmetaResult, options?: { random?: boolean; }): DataUsageResult & { proportion: Record<string, number>; warnings: string[]; }",
+        "tsSignature": "(fit: NetmetaResult, options?: { random?: boolean; }): { proportion: Record<string, number>; warnings: string[]; dataUsage?: DataUsage; }",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",

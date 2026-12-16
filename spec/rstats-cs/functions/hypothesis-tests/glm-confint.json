@@ -157,7 +157,7 @@
             }
           }
         ],
-        "tsSignature": "(given: GlmResult, options?: GlmConfintOptions): DataUsageResult & { lower: number[]; upper: number[]; }",
+        "tsSignature": "(given: GlmResult, options?: GlmConfintOptions): { lower: number[]; upper: number[]; dataUsage?: DataUsage; }",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",

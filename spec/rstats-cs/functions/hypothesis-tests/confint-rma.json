@@ -103,7 +103,7 @@
             }
           }
         ],
-        "tsSignature": "(object: RmaResult, options?: ConfintRmaOptions): DataUsageResult & { random: { dim: number[]; rowNames: string[]; colNames: string[]; rows: { estimate: number; \"ci.lb\": number; \"ci.ub\": number; }[]; }; digits: Record<string, string>; \"ci.null\": boolean; \"lb.sign\": string; \"ub.sign\": string; \"tau2.min\": string; warnings: string[]; }",
+        "tsSignature": "(object: RmaResult, options?: ConfintRmaOptions): { random: { dim: number[]; rowNames: string[]; colNames: string[]; rows: { estimate: number; \"ci.lb\": number; \"ci.ub\": number; }[]; }; digits: Record<string, string>; \"ci.null\": boolean; \"lb.sign\": string; \"ub.sign\": string; \"tau2.min\": string; warnings: string[]; dataUsage?: DataUsage; }",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",

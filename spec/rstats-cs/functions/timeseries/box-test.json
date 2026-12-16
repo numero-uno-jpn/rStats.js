@@ -125,7 +125,7 @@
             }
           }
         ],
-        "tsSignature": "(x: readonly number[], options?: BoxTestOptions): DataUsageResult & { statistic: number; parameter: number; pValue: number; method: string; warnings: string[]; }",
+        "tsSignature": "(x: readonly number[], options?: BoxTestOptions): { statistic: number; parameter: number; pValue: number; method: string; warnings: string[]; dataUsage?: DataUsage; }",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",

@@ -3,7 +3,7 @@
 // behaviour specification oracle/tsmeta-behaviour.md with the details found in experiments/tsmeta120-log.md (items
 // 28-32, 52-60). No R or package source was read.
 
-import type { DataUsageResult } from "../internal/dataUsage.js";
+import type { DataUsage } from "../internal/dataUsage.js";
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers } from "../internal/missing.js";
 import { pt } from "../distributions/t.js";
@@ -461,7 +461,9 @@ export function dmTest(e1: readonly number[], e2: readonly number[], options: Dm
   pValue: number;
   /** R's warnings, each once, in R's order (an empty array when there are none). */
   warnings: string[];
-} & DataUsageResult {
+  /** The observations used and left out (1.46.0). */
+  dataUsage?: DataUsage;
+} {
   checkOptions(options, DM_TEST_KEYS, "dmTest"); // generated: option-keys.mjs
   e1 = naNumbers(e1); // generated: na-normalize.mjs
   e2 = naNumbers(e2); // generated: na-normalize.mjs
@@ -589,7 +591,9 @@ export function checkresiduals(residuals: readonly number[], options: { frequenc
   lag: number;
   /** R's warnings, each once, in R's order (an empty array when there are none). */
   warnings: string[];
-} & DataUsageResult {
+  /** The observations used and left out (1.46.0). */
+  dataUsage?: DataUsage;
+} {
   checkOptions(options, CHECKRESIDUALS_KEYS, "checkresiduals"); // generated: option-keys.mjs
   residuals = naNumbers(residuals); // generated: na-normalize.mjs
   const m = options.frequency ?? 1; const df = options.df ?? 0;

@@ -2639,6 +2639,11 @@
     "en": "Box-Pierce or Ljung-Box test of white noise (stats' `Box.test()`): r_k the autocorrelations (mean removed, divided by\nn), Q = n sum r_k^2 or n (n + 2) sum r_k^2 / (n - k), chi-squared on lag - fitdf degrees of freedom.\nEquivalent to R's `Box.test()`. As R, `lag` is truncated toward zero, a negative lag is an error, and lag 0 or a lag of\nn or more (one observation, too) gives a statistic and p-value of NaN (R's NA).",
     "ja": "白色雑音に対する Box-Pierce 検定または Ljung-Box 検定です (stats の `Box.test()`): r_k は自己相関 (平均を除き、n で除算)、Q = n sum r_k^2 または n (n + 2) sum r_k^2 / (n - k) です。自由度 lag - fitdf のカイ二乗分布を使用します。\nR の `Box.test()` と同等です。R と同じく、`lag` は 0 に向かって切り捨てられ、負の lag はエラーで、lag が 0 の場合や n 以上の場合 (観測 1 つも) は、統計量と p 値が NaN (R の NA) になります。"
   },
+  "boxTest.dataUsage#summary": {
+    "hash": "3c90ef77142d",
+    "en": "The observations used and left out (1.46.0).",
+    "ja": "使った観測と除いた観測です (1.46.0)。"
+  },
   "boxTest.method#summary": {
     "hash": "ed62e6826bbb",
     "en": "The name of the test.",
@@ -2698,6 +2703,11 @@
     "hash": "e7c80b1dea06",
     "en": "The Ljung-Box test of a model's residuals (forecast's `checkresiduals()`, without the plots): lag = min(2m, n/5) for\nseasonal data or min(10, n/5), at least df + 3, df = the number of ARMA coefficients (0 for plain residuals; R's\ncheckresiduals of a series ignores its df, so `df` stands for the model R would be given). Missing residuals at the\nends are dropped and those inside interpolated ({@link naInterp}), as R's. A frequency of 0 or below and a negative `df` are errors.\nEquivalent to `forecast::checkresiduals()` in R.",
     "ja": "モデルの残差に対する Ljung-Box 検定です (forecast の `checkresiduals()`。プロットなし)。季節データでは lag = min(2m, n/5)、それ以外では min(10, n/5) とし、少なくとも df + 3 とします。df は ARMA 係数の数です (通常の残差では 0。R の系列に対する checkresiduals は df を無視するので、`df` は R に与えられるモデルを表します)。両端の欠測の残差は除き、内部のものは補間します ({@link naInterp})。R と同じです。0 以下の frequency と負の `df` はエラーです。\nR の `forecast::checkresiduals()` と同等です。"
+  },
+  "checkresiduals.dataUsage#summary": {
+    "hash": "3c90ef77142d",
+    "en": "The observations used and left out (1.46.0).",
+    "ja": "使った観測と除いた観測です (1.46.0)。"
   },
   "checkresiduals.lag#summary": {
     "hash": "ba3a711c9a80",
@@ -2898,6 +2908,11 @@
     "hash": "d3af9cf0ed06",
     "en": "The Diebold-Mariano test with the Harvey-Leybourne-Newbold correction (forecast's `dm.test()`): d = |e1|^power -\n|e2|^power, its variance from the autocovariances up to h - 1 (over n), t(n - 1). As forecast, h below 1 or above the\nnumber of errors is an error, missing differences at the ends are dropped (an internal one is an error, as R's\nna.omit of a series), and a variance of 0 or below with h > 1 gives the warning \"Variance is negative. Try varestimator = bartlett. Proceeding\nwith horizon h=1.\" and the test with h = 1. Unlike R (whose parameter is c(h, power)), `parameter` is the t's degrees\nof freedom.\nEquivalent to `forecast::dm.test()` in R.",
     "ja": "Harvey-Leybourne-Newbold 補正を伴う Diebold-Mariano 検定です (forecast の `dm.test()`): d = |e1|^power - |e2|^power とし、その分散は n で除した h - 1 までの自己共分散から求めます。t(n - 1) を使用します。forecast と同じく、h が 1 未満または誤差の数より大きい場合はエラーで、両端の欠測の差は除かれ (内部のものは、R の系列の na.omit と同じくエラー)、h > 1 で分散が 0 以下のときは警告 \"Variance is negative. Try varestimator = bartlett. Proceeding with horizon h=1.\" が出て、h = 1 で検定します。R (パラメータは c(h, power)) と異なり、`parameter` は t の自由度です。\nR の `forecast::dm.test()` と同等です。"
+  },
+  "dmTest.dataUsage#summary": {
+    "hash": "3c90ef77142d",
+    "en": "The observations used and left out (1.46.0).",
+    "ja": "使った観測と除いた観測です (1.46.0)。"
   },
   "dmTest.pValue#summary": {
     "hash": "ec3f29bb0e73",

@@ -919,6 +919,11 @@
     "en": "Profile likelihood confidence intervals for the coefficients of a generalized linear model (NaN for aliased\ncolumns, and for a limit that the profile does not reach), for a `glm` fit. Equivalent to R's `confint()`. With\nthe exact solutions of the profile equations, where R interpolates a spline through a grid of profile points (and\nis up to about 5e-4 standard errors from them).",
     "ja": "一般化線形モデルの係数のプロファイル尤度信頼区間です (縮退した列と、プロファイルが到達しない限界では NaN です)。`glm` の当てはめに対するものです。R の `confint()` と同等です。\nプロファイルの方程式の厳密解を用います (R は、プロファイルの点の格子を通るスプラインで補間しますが、その値は厳密解から最大で約 5e-4 標準誤差ずれます)。"
   },
+  "glmConfint.dataUsage#summary": {
+    "hash": "3c90ef77142d",
+    "en": "The observations used and left out (1.46.0).",
+    "ja": "使った観測と除いた観測です (1.46.0)。"
+  },
   "glmConfint.lower#summary": {
     "hash": "c8f030a17881",
     "en": "Lower limits, one per coefficient (R's first column, `2.5 %` by default).",
@@ -1143,6 +1148,11 @@
     "hash": "bcf1afcd9b4a",
     "en": "Predictions of a generalized linear model with their standard errors, for a `glm` fit. Equivalent to R's\n`predict(fit, newdata, type, se.fit = TRUE)`. Aliased columns are left out, as R does.",
     "ja": "`glm` の当てはめについて、一般化線形モデルの予測値とその標準誤差です。R の\n`predict(fit, newdata, type, se.fit = TRUE)` と同等です。縮退した列は R と同じく除かれます。"
+  },
+  "glmPredict.dataUsage#summary": {
+    "hash": "3c90ef77142d",
+    "en": "The observations used and left out (1.46.0).",
+    "ja": "使った観測と除いた観測です (1.46.0)。"
   },
   "glmPredict.fit#summary": {
     "hash": "4d8deb82176b",

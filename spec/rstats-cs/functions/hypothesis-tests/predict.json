@@ -135,7 +135,7 @@
             }
           }
         ],
-        "tsSignature": "(fit: LmResult, newdata: DataFrame | MatrixInput | Sample, options?: PredictOptions): DataUsageResult & { fit: number[]; seFit: number[]; lwr?: number[]; upr?: number[]; nonEstimable?: number[]; warnings?: string[]; }",
+        "tsSignature": "(fit: LmResult, newdata: DataFrame | MatrixInput | Sample, options?: PredictOptions): { fit: number[]; seFit: number[]; lwr?: number[]; upr?: number[]; nonEstimable?: number[]; warnings?: string[]; dataUsage?: DataUsage; }",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",

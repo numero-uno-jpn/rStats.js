@@ -1439,6 +1439,11 @@
     "en": "Confidence intervals for the coefficients of a linear model (NaN for aliased columns), for an `lm` fit.\nEquivalent to R's `confint()`.",
     "ja": "`lm` の当てはめについて、線形モデルの係数の信頼区間です (縮退した列は NaN)。\nR の `confint()` と同等です。"
   },
+  "confint.dataUsage#summary": {
+    "hash": "3c90ef77142d",
+    "en": "The observations used and left out (1.46.0).",
+    "ja": "使った観測と除いた観測です (1.46.0)。"
+  },
   "confint.lower#summary": {
     "hash": "c8f030a17881",
     "en": "Lower limits, one per coefficient (R's first column, `2.5 %` by default).",
@@ -1798,6 +1803,11 @@
     "hash": "81001f86b293",
     "en": "Predictions of a linear model at new values of the predictors, with standard errors and optionally intervals, for\nan `lm` fit (`se.fit = TRUE`). Equivalent to R's `predict()`. Aliased columns are left out, as R does.",
     "ja": "線形モデルの、説明変数の新しい値に対する予測です。\n`lm` の当てはめについて、標準誤差と、必要に応じて区間を返します (`se.fit = TRUE` に対応)。R の `predict()` と同等です。縮退した列は、R と同じく除きます。"
+  },
+  "predict.dataUsage#summary": {
+    "hash": "3c90ef77142d",
+    "en": "The observations used and left out (1.46.0).",
+    "ja": "使った観測と除いた観測です (1.46.0)。"
   },
   "predict.fit#summary": {
     "hash": "1a7957ed1a5e",

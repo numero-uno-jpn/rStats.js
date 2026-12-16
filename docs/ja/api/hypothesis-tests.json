@@ -1109,6 +1109,86 @@
     "en": "Warnings, as nortest gives them (empty when there are none).",
     "ja": "nortest が出す警告です (警告がない場合は空)。"
   },
+  "DataDrop#summary": {
+    "hash": "9e99cff615c4",
+    "en": "Units left out for one reason (and one set of variables), in {@link DataUsage}'s `dropped`.",
+    "ja": "1 つの理由 (と 1 組の変数) で除いた単位です。{@link DataUsage} の `dropped` に入ります。"
+  },
+  "DataDrop.count#summary": {
+    "hash": "faf394553bf4",
+    "en": "How many units were left out.",
+    "ja": "除いた単位の数です。"
+  },
+  "DataDrop.reason#summary": {
+    "hash": "c051ea0b9981",
+    "en": "Why the units were left out.",
+    "ja": "単位を除いた理由です。"
+  },
+  "DataDrop.rows#summary": {
+    "hash": "b0f61e7ee0cf",
+    "en": "The 0-based indices of the units left out, in the input (the rows of the data, the elements of a sample).",
+    "ja": "除いた単位の 0 始まりの番号です。入力での番号です (データの行、標本の要素)。"
+  },
+  "DataDrop.variable#summary": {
+    "hash": "944619e763ea",
+    "en": "The variable whose value left them out, when known (the first one when several).",
+    "ja": "その値によって単位が除かれた変数です。分かる場合に付きます (複数あれば最初の 1 つ)。"
+  },
+  "DataDrop.variables#summary": {
+    "hash": "d8ecf2ab5867",
+    "en": "All the variables whose values left them out, when there are more than one.",
+    "ja": "その値によって単位が除かれた変数のすべてです。2 つ以上ある場合に付きます。"
+  },
+  "DataDropReason#summary": {
+    "hash": "2dff7e396081",
+    "en": "Why units were left out of a computation:\n- `\"missing\"`: a missing value (NaN, or `null` / `undefined` in a data frame) in a variable;\n- `\"missingWeight\"`: a missing weight;\n- `\"zeroWeight\"`: a weight of 0 (the row stays in a fit's rows and per-row outputs, as in R, but is not counted as\n  used: R's `nobs()` and degrees of freedom leave it out);\n- `\"nonFinite\"`: an infinite value where only finite values are used;\n- `\"missingLabel\"`: a missing group label;\n- `\"notInLevels\"`: a value that is not among the levels given by the option `levels` (R's `factor(x, levels)`\n  makes it NA);\n- `\"incompletePair\"`: a pair with a missing value in either member;\n- `\"incompleteBlock\"`: a block with a missing value in one of its cells;\n- `\"emptyGroup\"`: the unit's group was left out as a whole;\n- `\"invalidValue\"`: a value outside the range the computation takes.",
+    "ja": "計算から単位を除いた理由です。\n- `\"missing\"`: 変数の欠測値 (NaN、またはデータフレームの `null` / `undefined`)。\n- `\"missingWeight\"`: 重みの欠測値。\n- `\"zeroWeight\"`: 重み 0 (R と同じく、その行は当てはめの行と行ごとの出力に残りますが、使った数には\n  数えません。R の `nobs()` と自由度もその行を除きます)。\n- `\"nonFinite\"`: 有限の値だけを使う所での無限大の値。\n- `\"missingLabel\"`: 群のラベルの欠測値。\n- `\"notInLevels\"`: オプション `levels` で与えた水準にない値 (R の `factor(x, levels)`\n  はこれを NA にします)。\n- `\"incompletePair\"`: どちらかの要素が欠測値の対。\n- `\"incompleteBlock\"`: セルのどれかが欠測値のブロック。\n- `\"emptyGroup\"`: その単位の群がまとめて除かれた。\n- `\"invalidValue\"`: 計算が受け付ける範囲の外の値。"
+  },
+  "DataUsage#summary": {
+    "hash": "1e3952cbd9e6",
+    "en": "The observations a test or a fit used and left out (1.46.0; not an R object). `nInput` is `nUsed` plus the sum of\nthe counts of `dropped` (the rows of weight 0 included). Present on every test and fit and on the results made from\na fit, also when nothing was left out (`dropped` is then `[]`); a summary that returns a number (`mean` with `naRm`)\ncannot carry it.\n\nR's counts: for a linear or generalized linear model (and `nls`), `nUsed` is R's `nobs()` (rows of weight 0 not\ncounted), and the rows of `dropped` other than those of weight 0 are R's `na.action` (the count of `naprint`). For a\nCox model, `nUsed` is the rows used (R's `fit$n`), not R's `nobs()`, which is the number of events; the part\n`subject` is R's `n.id`. For a mixed model, the part of a grouping factor is R's `ngrps()`. For a meta-analysis,\n`nUsed` and `nInput` are R's `k` and `k.all`. R's `quade.test` counts a block with a missing value among its blocks;\nhere it is left out (`\"incompleteBlock\"`). `format()` shows the counts in a line of their own, in place of R's\n`naprint` line.",
+    "ja": "検定や当てはめが使った観測と除いた観測です (1.46.0。R のオブジェクトではありません)。`nInput` は `nUsed` に\n`dropped` の数の和を足したものです (重み 0 の行も含みます)。すべての検定と当てはめ、当てはめから作る結果に付きます。\n何も除かなかったときも付きます (そのとき `dropped` は `[]`)。数を返す要約 (`naRm` つきの `mean`)\nには付けられません。\n\nR の数との関係: 線形モデルと一般化線形モデル (と `nls`) では、`nUsed` は R の `nobs()` です (重み 0 の行は\n数えません)。`dropped` の重み 0 以外の行は R の `na.action` です (`naprint` の数)。Cox\nモデルでは、`nUsed` は使った行の数 (R の `fit$n`) で、事象の数である R の `nobs()` ではありません。部分\n`subject` は R の `n.id` です。混合モデルでは、グループ化因子の部分が R の `ngrps()` です。メタ分析では、\n`nUsed` と `nInput` が R の `k` と `k.all` です。R の `quade.test` は欠測値のあるブロックをブロックの数に数えますが、\nここでは除きます (`\"incompleteBlock\"`)。`format()` はこの数を、R の\n`naprint` の行の代わりに 1 行で示します。"
+  },
+  "DataUsage.dropped#summary": {
+    "hash": "6cba08fa231a",
+    "en": "The units left out, by reason (`[]` when none was).",
+    "ja": "除いた単位です。理由ごとに分けます (何も除かなかったときは `[]`)。"
+  },
+  "DataUsage.nInput#summary": {
+    "hash": "cd68e0d2c5c8",
+    "en": "The number of units in the input.",
+    "ja": "入力の単位の数です。"
+  },
+  "DataUsage.nUsed#summary": {
+    "hash": "3b5e2b0360c0",
+    "en": "The number of units the computation used.",
+    "ja": "計算に使った単位の数です。"
+  },
+  "DataUsage.parts#summary": {
+    "hash": "027a079f0f4f",
+    "en": "The counts of each sample (`x` and `y` of a two-sample test), each group (by its label), each fit of a comparison\n(by its position, `\"1\"`, `\"2\"`, ...), or of the subjects or groups of a fit (`\"subject\"`; a grouping factor's name,\nwith the unit `\"group\"`).",
+    "ja": "標本ごと (2 標本の検定の `x` と `y`)、群ごと (そのラベルで)、比較する当てはめごと\n(位置で `\"1\"`、`\"2\"`、...)、または当てはめの対象者や群 (`\"subject\"`。グループ化因子の名前で、\n単位は `\"group\"`) の数です。"
+  },
+  "DataUsage.unit#summary": {
+    "hash": "d4f5215663c4",
+    "en": "What is counted.",
+    "ja": "数える単位です。"
+  },
+  "DataUsageResult#summary": {
+    "hash": "f1153a690c26",
+    "en": "The field of a result that reports the observations used and left out.",
+    "ja": "使った観測と除いた観測を報告する、結果のフィールドです。"
+  },
+  "DataUsageResult.dataUsage#summary": {
+    "hash": "3c90ef77142d",
+    "en": "The observations used and left out (1.46.0).",
+    "ja": "使った観測と除いた観測です (1.46.0)。"
+  },
+  "DataUsageUnit#summary": {
+    "hash": "84725ab9f8a7",
+    "en": "What a result's {@link DataUsage} counts: input rows (`\"row\"`), pairs of a paired test (`\"pair\"`), blocks of a\nblocked design (`\"block\"`), studies of a meta-analysis (`\"study\"`), subjects (`\"subject\"`: those of a survival fit\nin the counting process form, or of a repeated measures design), series (`\"series\"`), the cells of a table of counts\n(`\"cell\"`: a contingency table, the counts of a goodness-of-fit test), or groups (`\"group\"`: the groups of counts of\nsuccesses and trials or of events, as `propTest`'s, one for `binomTest(7, 20)`; the levels of a mixed model's\ngrouping factor). For a table or groups of counts, the units are the counts given, not the observations they count.",
+    "ja": "結果の {@link DataUsage} が数えるものです: 入力の行 (`\"row\"`)、対応のある検定の対 (`\"pair\"`)、\nブロック計画のブロック (`\"block\"`)、メタ分析の研究 (`\"study\"`)、対象者 (`\"subject\"`: 計数過程の形の生存時間の当てはめや\n反復測定の計画の対象者)、系列 (`\"series\"`)、度数の表のセル\n(`\"cell\"`: 分割表、適合度検定の度数)、群 (`\"group\"`: 成功数と試行数、または事象の数の群。`propTest` の群など。\n`binomTest(7, 20)` では 1 群。混合モデルのグループ化因子の水準)。度数の表や群では、\n単位は与えた数の個数で、それらが数える観測の数ではありません。"
+  },
   "DiagnosticMeasure#summary": {
     "hash": "958e5031830c",
     "en": "An estimate with its confidence interval.",

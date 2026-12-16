@@ -59,3 +59,35 @@ for name, path in FUNCS:
         s = re.sub(r'(\nimport [^\n]*\n)', lambda m: m.group(1) + f'import type {{ DataUsageResult }} from "{rel}";\n', s, count=1)
     open(path, "w").write(s)
     print(f"{name}: {path}")
+
+# ---- second try (the first one, `& DataUsageResult`, hid the TSDoc of the literal's members from the API reference's
+# extraction, scripts/api-ja-extract.mjs: TypeDoc's intersection is not walked): the member dataUsage inside the object
+# literal itself, with its TSDoc. Run with "members" as the argument.
+if len(sys.argv) > 1 and sys.argv[1] == "members":
+    MEMBER = "/** The observations used and left out (1.46.0). */"
+    for name, path in FUNCS:
+        s = open(path).read()
+        k = s.index(f"export function {name}(")
+        p = match(s, s.index("(", k))
+        e = type_end(s, p + 1)
+        t = s[p + 1:e]
+        t2 = re.sub(r"\s*&\s*DataUsageResult$", "", t)
+        assert t2 != t, name
+        close = t2.rstrip().rfind("}")
+        assert close > 0, name
+        # the indentation of the literal's members: that of the line before the closing brace, or two more than its own
+        line_start = t2.rfind("\n", 0, close) + 1
+        if t2[line_start:close].strip() == "":
+            ind = t2[line_start:close]
+            prev = t2[:line_start].rstrip("\n")
+            member_ind = re.match(r"\s*", prev[prev.rfind("\n") + 1:]).group(0)
+            t3 = t2[:line_start] + f"{member_ind}{MEMBER}\n{member_ind}dataUsage?: DataUsage;\n" + t2[line_start:]
+        else:
+            # a literal on one line: `{ a: T; b: U }` → `{ a: T; b: U; dataUsage?: DataUsage }` (no TSDoc on one line)
+            before = t2[:close].rstrip()
+            sep = "" if before.endswith(";") else ";"
+            t3 = before + sep + f" {MEMBER} dataUsage?: DataUsage " + t2[close:]
+        s = s[:p + 1] + t3 + s[e:]
+        s = s.replace('import type { DataUsageResult } from "../internal/dataUsage.js";\n', 'import type { DataUsage } from "../internal/dataUsage.js";\n', 1)
+        open(path, "w").write(s)
+        print(f"{name}: member")

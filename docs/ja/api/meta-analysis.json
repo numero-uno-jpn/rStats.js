@@ -3019,6 +3019,11 @@
     "en": "True when the Q-profile confidence set is empty (both bounds below 0, reported as [0, 0]), as metafor; otherwise\nfalse (before 1.34.1 always false).",
     "ja": "Q-profile の信頼集合が空のとき (両方の限界が 0 未満で、[0, 0] として報告します) は metafor と同じく true、それ以外は\nfalse です (1.34.1 より前は常に false)。"
   },
+  "confintRma.dataUsage#summary": {
+    "hash": "3c90ef77142d",
+    "en": "The observations used and left out (1.46.0).",
+    "ja": "使った観測と除いた観測です (1.46.0)。"
+  },
   "confintRma.digits#summary": {
     "hash": "b14bbb7552f6",
     "en": "Fixed display settings: the number of digits for each kind of output.",
@@ -3624,6 +3629,11 @@
     "en": "Network measures (netmeta's `netmeasures()`): the direct evidence proportion of each comparison, v_network / v_direct\n(0 without direct evidence), for the random-effects model (default, as netmeta when the fit has one) or the\ncommon-effect model. netmeta's mean path length and minimal parallelism are not provided (log 101: not reproduced).\nEquivalent to `netmeta::netmeasures()` in R.",
     "ja": "ネットワーク指標です (netmeta の `netmeasures()`): 各比較の直接エビデンス割合 v_network / v_direct (直接エビデンスがない場合は 0) を求めます。変量効果モデル (既定。netmeta と同じく、当てはめに変量効果モデルがある場合) または共通効果モデルを使用します。netmeta の平均経路長と最小並列性は提供しません (log 101: 再現していません)。\nR の `netmeta::netmeasures()` と同等です。"
   },
+  "netmeasures.dataUsage#summary": {
+    "hash": "3c90ef77142d",
+    "en": "The observations used and left out (1.46.0).",
+    "ja": "使った観測と除いた観測です (1.46.0)。"
+  },
   "netmeasures.proportion#summary": {
     "hash": "1556f76dadd4",
     "en": "The direct evidence proportion of each comparison \"treatment:treatment\" (0 without direct evidence).",
@@ -3784,6 +3794,11 @@
     "en": "The upper bounds of the confidence intervals.",
     "ja": "信頼区間の上限です。"
   },
+  "predictRma.dataUsage#summary": {
+    "hash": "3c90ef77142d",
+    "en": "The observations used and left out (1.46.0).",
+    "ja": "使った観測と除いた観測です (1.46.0)。"
+  },
   "predictRma.pi.lb#summary": {
     "hash": "d874fed636a7",
     "en": "The lower bounds of the prediction intervals.",
@@ -3838,6 +3853,11 @@
     "hash": "27258be47d88",
     "en": "The upper bounds of the confidence intervals.",
     "ja": "信頼区間の上限です。"
+  },
+  "predictRmaMv.dataUsage#summary": {
+    "hash": "3c90ef77142d",
+    "en": "The observations used and left out (1.46.0).",
+    "ja": "使った観測と除いた観測です (1.46.0)。"
   },
   "predictRmaMv.gamma2.level#summary": {
     "hash": "af1e3cce9773",
@@ -3948,6 +3968,11 @@
     "hash": "b0bda362e265",
     "en": "The upper bound of the confidence interval of est (NaN where est is).",
     "ja": "est の信頼区間の上限です (est が NaN なら NaN)。"
+  },
+  "regtest.dataUsage#summary": {
+    "hash": "3c90ef77142d",
+    "en": "The observations used and left out (1.46.0).",
+    "ja": "使った観測と除いた観測です (1.46.0)。"
   },
   "regtest.dfs#summary": {
     "hash": "169550eb7de7",
