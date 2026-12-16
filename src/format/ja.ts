@@ -344,8 +344,6 @@ const labels: Record<string, string> = {
   methodRandomCi: "変量効果の信頼区間",
   methodTauCi: "tau² の信頼区間",
   levelMa: "統合区間の水準",
-  levelHetstat: "異質性の区間の水準",
-  levelPredict: "予測区間の水準",
   sm: "要約指標",
   emmean: "emmean",
   SE: "標準誤差",
