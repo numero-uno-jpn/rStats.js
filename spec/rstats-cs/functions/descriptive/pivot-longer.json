@@ -329,7 +329,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "`cols` must select at least one column."
+        "observedMessage": "`cols` must select at least one column.",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.cols != null and length(options.cols) == 0",
+          "requires": [
+            "options.cols"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a selected column named in cols does not exist in data",
@@ -359,7 +371,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Column `zz` doesn't exist."
+        "observedMessage": "Column `zz` doesn't exist.",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "a selected column named in cols does not exist in data: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "namesTo contains \".value\" more than once",
@@ -397,7 +414,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "`names_to` may contain \".value\" only once"
+        "observedMessage": "`names_to` may contain \".value\" only once",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "namesTo contains \".value\" more than once: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "two pivoted columns give the same value column for one key",
@@ -435,7 +457,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the names give the value column 't' twice for one key"
+        "observedMessage": "the names give the value column 't' twice for one key",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "two pivoted columns give the same value column for one key: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

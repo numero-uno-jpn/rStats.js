@@ -224,7 +224,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "qmvnorm: give 'corr' or 'sigma'"
+        "observedMessage": "qmvnorm: give 'corr' or 'sigma'",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "Exactly one of corr or sigma must be supplied; enforce this one-of rule in the ordinary conditional required-field validator.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

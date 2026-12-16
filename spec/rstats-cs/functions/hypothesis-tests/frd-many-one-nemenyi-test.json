@@ -125,8 +125,17 @@
             "description": "Response values, one per block-by-group combination.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Response values, one per block-by-group combination."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -343,7 +352,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "option 'alternative' of frdManyOneNemenyiTest is null (R's NA); leave it out for its default"
+        "observedMessage": "option 'alternative' of frdManyOneNemenyiTest is null (R's NA); leave it out for its default",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "frdManyOneNemenyiTest condition 0: alternative is explicitly null. Null is not one of the supported alternative labels, so the ordinary form-choice validator must reject it before the function is called.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alternative is not one of the allowed values or abbreviations",
@@ -380,7 +394,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid alternative \"both\" (expected \"two.sided\", \"less\" or \"greater\")"
+        "observedMessage": "invalid alternative \"both\" (expected \"two.sided\", \"less\" or \"greater\")",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

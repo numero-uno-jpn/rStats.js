@@ -208,7 +208,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid 'xmin' value"
+        "observedMessage": "invalid 'xmin' value",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(lower)",
+          "requires": [
+            "lower"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "upper is not finite (including NaN)",
@@ -230,7 +242,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid 'xmax' value"
+        "observedMessage": "invalid 'xmax' value",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(upper)",
+          "requires": [
+            "upper"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "lower is not less than upper",
@@ -250,7 +274,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'xmin' not less than 'xmax'"
+        "observedMessage": "'xmin' not less than 'xmax'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "lower >= upper",
+          "requires": [
+            "lower",
+            "upper"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.tol is not a positive finite number",
@@ -273,7 +310,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'tol' must be a positive finite number"
+        "observedMessage": "'tol' must be a positive finite number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isFinite(options.tol) and options.tol > 0)",
+          "requires": [
+            "options.tol"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "lower is NaN",
@@ -295,7 +344,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid 'xmin' value"
+        "observedMessage": "invalid 'xmin' value",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "anyMissing(lower)",
+          "requires": [
+            "lower"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

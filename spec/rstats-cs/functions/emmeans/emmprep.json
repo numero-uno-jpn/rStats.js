@@ -210,7 +210,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for emmprep (known: df, sigma, measure)"
+        "observedMessage": "unknown option 'foo' for emmprep (known: df, sigma, measure)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "emmprep condition 0 (options contains a key that is not an emmprep option): the check requires enumerating or validating dynamic object keys.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

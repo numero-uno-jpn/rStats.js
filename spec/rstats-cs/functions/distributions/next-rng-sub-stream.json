@@ -103,7 +103,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the state must be a .Random.seed of L'Ecuyer-CMRG (kind code 10407 or 407)"
+        "observedMessage": "the state must be a .Random.seed of L'Ecuyer-CMRG (kind code 10407 or 407)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "A valid L'Ecuyer-CMRG state must contain exactly seven integers, begin with kind code 10407, and satisfy the seed-word range/nonzero invariants; validate the complete state schema before calling nextRNGSubStream.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

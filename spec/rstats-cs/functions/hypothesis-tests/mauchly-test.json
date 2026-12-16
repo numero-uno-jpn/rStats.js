@@ -51,9 +51,20 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "group",
+                "acceptedScales": [
+                  "binary",
+                  "nominal",
+                  "ordinal"
+                ],
+                "notes": [
+                  "Semantic evidence: Between-subjects group labels, parallel to the rows of `y` (the residuals are taken from the group means)."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -202,7 +213,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "y must be a matrix with at least one column"
+        "observedMessage": "y must be a matrix with at least one column",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For mauchlyTest, y, no, columns must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"y must be a matrix with at least one column\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a row of y has a different length from the first row",
@@ -230,7 +246,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "y must be a matrix with at least one column"
+        "observedMessage": "y must be a matrix with at least one column",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The mauchlyTest condition compares row, y, different, length across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"y must be a matrix with at least one column\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "group has a different number of labels from the rows of y",
@@ -270,7 +291,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'group' must have one label per row of y"
+        "observedMessage": "'group' must have one label per row of y",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For mauchlyTest, group, different, number, labels must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'group' must have one label per row of y\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a kept row of y contains an infinite value",
@@ -306,7 +332,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "y must not contain infinite values"
+        "observedMessage": "y must not contain infinite values",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The check is on rows retained after missing-row filtering. Applying the aggregate to the original y either suppresses an infinite value when another row contains a missing value or inspects rows that will be discarded; the DSL cannot perform the same row selection.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "there are no residual degrees of freedom (one complete row and no groups)",
@@ -333,7 +364,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "no residual degrees of freedom: 1 complete row(s) for 1 group(s)"
+        "observedMessage": "no residual degrees of freedom: 1 complete row(s) for 1 group(s)",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The mauchlyTest check requires there, no, residual, degrees as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"no residual degrees of freedom: 1 complete row(s) for 1 group(s)\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the residual degrees of freedom are fewer than the tested dimensions",
@@ -365,7 +401,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "too few residual degrees of freedom for the test: 1 for 2 dimension(s)"
+        "observedMessage": "too few residual degrees of freedom for the test: 1 for 2 dimension(s)",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The mauchlyTest check requires residual, degrees, freedom, fewer as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"too few residual degrees of freedom for the test: 1 for 2 dimension(s)\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "X spans the whole space tested by M, so no dimensions remain",
@@ -420,7 +461,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "X spans M: the test has no dimensions"
+        "observedMessage": "X spans M: the test has no dimensions",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The mauchlyTest condition compares X, spans, whole, space across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"X spans M: the test has no dimensions\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

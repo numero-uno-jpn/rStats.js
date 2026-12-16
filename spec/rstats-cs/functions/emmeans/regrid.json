@@ -193,7 +193,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "regrid: the first argument must be a grid"
+        "observedMessage": "regrid: the first argument must be a grid",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "regrid condition 0 (the first argument is not an EmmGrid): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "transform is not one of the listed scale names",
@@ -239,7 +244,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "regrid: unknown transform 'foo'"
+        "observedMessage": "regrid: unknown transform 'foo'",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "A finite option choice or required option value is handled by ordinary form validation.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

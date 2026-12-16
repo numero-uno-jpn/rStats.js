@@ -178,7 +178,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "matrix must be square"
+        "observedMessage": "matrix must be square",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "asDist condition 0 (the matrix is not square (a row length differs from the number of rows)): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the matrix is empty",
@@ -196,7 +201,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "matrix must be square"
+        "observedMessage": "matrix must be square",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "asDist condition 1 (the matrix is empty): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "labels is given with a length different from the number of rows",
@@ -228,7 +238,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "labels must have one entry per row"
+        "observedMessage": "labels must have one entry per row",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "asDist condition 2 (labels is given with a length different from the number of rows): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not recognised",
@@ -258,7 +273,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for asDist (known: labels, diag, upper)"
+        "observedMessage": "unknown option 'foo' for asDist (known: labels, diag, upper)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -120,7 +120,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'theta' must be positive"
+        "observedMessage": "'theta' must be positive",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "theta <= 0",
+          "requires": [
+            "theta"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "theta is NaN",
@@ -140,7 +152,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'theta' must be positive"
+        "observedMessage": "'theta' must be positive",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "anyMissing(theta)",
+          "requires": [
+            "theta"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

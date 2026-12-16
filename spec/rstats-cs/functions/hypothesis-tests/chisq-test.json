@@ -18,7 +18,16 @@
             "required": true,
             "description": "Non-negative finite counts as a vector or rectangular matrix.",
             "tsType": "Counts | readonly Counts[]",
+            "dataRole": "frequency",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: Non-negative finite counts as a vector or rectangular matrix."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "tsType": "typescript"
             }
           },
@@ -411,37 +420,72 @@
       {
         "when": "a count is negative or non-finite",
         "message": "A RangeError is raised.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The chisqTest condition is based on the retained set after count, negative, non, finite are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"A RangeError is raised.\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a matrix is not rectangular or has invalid dimensions",
         "message": "A TypeError or RangeError is raised.",
-        "kind": "Error"
+        "kind": "Error",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The chisqTest condition compares matrix, rectangular, invalid, dimensions across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"A TypeError or RangeError is raised.\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x and y factor vectors have different lengths",
         "message": "A length-mismatch error is raised.",
-        "kind": "Error"
+        "kind": "Error",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For chisqTest, x, y, factor, vectors must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"A length-mismatch error is raised.\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "p has an invalid length, negative/non-finite values, or does not sum to one while rescaleP is false",
         "message": "A RangeError is raised.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The chisqTest condition is based on the retained set after p, invalid, length, negative are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"A RangeError is raised.\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "B is not a positive integer when simulatePValue is true",
         "message": "A RangeError is raised.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The chisqTest condition depends on the derived quantity B, positive, integer, simulatePValue after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"A RangeError is raised.\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "nMinus1 is used for goodness-of-fit, with simulatePValue, or with correct explicitly true",
         "message": "A RangeError is raised.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The chisqTest check requires nMinus1, used, goodness, fit as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"A RangeError is raised.\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains an unknown key",
         "message": "An unknown-option TypeError is raised.",
-        "kind": "TypeError"
+        "kind": "TypeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [

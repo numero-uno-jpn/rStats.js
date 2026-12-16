@@ -1360,7 +1360,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "non-numeric y is supported only for binomial or multinomial families"
+        "observedMessage": "non-numeric y is supported only for binomial or multinomial families",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "A non-numeric response is supported only with the binomial or multinomial family; validate response type and family compatibility before calling cvGlmnet.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "family is binomial and the factor y has three classes",
@@ -1416,7 +1421,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "binomial factor y must have exactly two classes"
+        "observedMessage": "binomial factor y must have exactly two classes",
+        "preflight": {
+          "overloads": [
+            "sig-02"
+          ],
+          "expression": "options.family == \"binomial\" and not anyMissing(y) and countDistinct(y) > 2",
+          "requires": [
+            "options.family",
+            "y"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "foldid is omitted for a numeric response",
@@ -1464,7 +1482,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "foldid is required and must match y"
+        "observedMessage": "foldid is required and must match y",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "For a numeric response, foldid is required by this overload; enforce this conditional required-field rule in the ordinary form/schema validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "foldid length differs from the length of a multinomial response",
@@ -1517,7 +1540,21 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "foldid is required and must match y"
+        "observedMessage": "foldid is required and must match y",
+        "preflight": {
+          "overloads": [
+            "sig-02"
+          ],
+          "expression": "options.family == \"multinomial\" and not sameLength(options.foldid, y)",
+          "requires": [
+            "options.family",
+            "options.foldid",
+            "y"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "foldid defines fewer than three folds",
@@ -1573,7 +1610,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "at least three folds are required"
+        "observedMessage": "at least three folds are required",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "not anyMissing(options.foldid) and countDistinct(options.foldid) < 3",
+          "requires": [
+            "options.foldid"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

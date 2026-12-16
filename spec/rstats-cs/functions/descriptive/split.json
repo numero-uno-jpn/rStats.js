@@ -538,7 +538,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "x must be an array or a data frame"
+        "observedMessage": "x must be an array or a data frame",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "with several factors, two combinations of levels join to the same group name with the separator",
@@ -569,7 +574,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the group names joined with '.' are not unique ('a.b.c'); use another sep"
+        "observedMessage": "the group names joined with '.' are not unique ('a.b.c'); use another sep",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "with several factors, two combinations of levels join to the same group name with the separator: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

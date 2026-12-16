@@ -278,7 +278,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of \"Richardson\""
+        "observedMessage": "'arg' should be one of \"Richardson\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.method is given as a value other than \"Richardson\", such as \"simple\"",
@@ -303,7 +308,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "hessian supports only method \"Richardson\""
+        "observedMessage": "hessian supports only method \"Richardson\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The `method` option for this Hessian operation accepts only \"Richardson\"; reject unsupported method values with the ordinary choice validator.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

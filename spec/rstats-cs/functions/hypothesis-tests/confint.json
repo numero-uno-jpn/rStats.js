@@ -174,7 +174,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'level' must be between 0 and 1"
+        "observedMessage": "'level' must be between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.level <= 0 or options.level >= 1",
+          "requires": [
+            "options.level"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the level is not strictly between 0 and 1 (here it equals 0)",
@@ -213,7 +225,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'level' must be between 0 and 1"
+        "observedMessage": "'level' must be between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.level <= 0 or options.level >= 1",
+          "requires": [
+            "options.level"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the level is NaN",
@@ -253,7 +277,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(options.level)",
+          "requires": [
+            "options.level"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the options object contains a key that is not a known confint option",
@@ -292,7 +328,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for confint (known: level)"
+        "observedMessage": "unknown option 'foo' for confint (known: level)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

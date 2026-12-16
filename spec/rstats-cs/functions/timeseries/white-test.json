@@ -24,8 +24,17 @@
             "description": "Time-series observations tested for neglected nonlinear structure.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Time-series observations tested for neglected nonlinear structure."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",

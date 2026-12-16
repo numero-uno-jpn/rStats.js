@@ -391,7 +391,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the matrix must be square (got 2 x 3)"
+        "observedMessage": "the matrix must be square (got 2 x 3)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "A square-matrix check requires comparing the outer row count with every row's length. The DSL has no matrix-dimension or all-row-length predicate.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x has zero dimension",
@@ -409,7 +414,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the matrix has zero dimension"
+        "observedMessage": "the matrix has zero dimension",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "chol condition 1 (x has zero dimension): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.tol is NaN",
@@ -441,7 +451,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "chol condition 2 (options.tol is NaN): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x is not positive definite and pivot is not requested (a leading minor is not positive)",
@@ -468,7 +483,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the matrix is not positive definite: the leading minor of order 2 is not positive"
+        "observedMessage": "the matrix is not positive definite: the leading minor of order 2 is not positive",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "chol condition 3 (x is not positive definite and pivot is not requested (a leading minor is not positive)): a numerical result or data-derived quantity must first be computed.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

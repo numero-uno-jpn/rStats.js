@@ -502,7 +502,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'nE' must be positive and finite"
+        "observedMessage": "'nE' must be positive and finite",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "nE <= 0",
+          "requires": [
+            "nE"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "pE is outside [0, 1]",
@@ -524,7 +537,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'pE' must be in [0, 1]"
+        "observedMessage": "'pE' must be in [0, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "pE < 0 or pE > 1",
+          "requires": [
+            "pE"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "RR is not positive",
@@ -546,7 +571,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'RR' must be positive and finite"
+        "observedMessage": "'RR' must be positive and finite",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "RR <= 0",
+          "requires": [
+            "RR"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "nE is not a number",
@@ -568,7 +606,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'nE' must be numeric"
+        "observedMessage": "'nE' must be numeric",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The powerCT check must distinguish the invalid type/value combination in nE, number from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"'nE' must be numeric\" remains a type-specific function check.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "nE is NaN",
@@ -592,7 +635,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'nE' must be positive and finite"
+        "observedMessage": "'nE' must be positive and finite",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The powerCT condition is based on the retained set after nE, NaN are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"'nE' must be positive and finite\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alpha is outside [0, 1]",
@@ -617,7 +665,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'alpha' must be a probability in [0, 1]"
+        "observedMessage": "'alpha' must be a probability in [0, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "options.alpha < 0 or options.alpha > 1",
+          "requires": [
+            "options.alpha"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

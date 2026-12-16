@@ -99,7 +99,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the matrix must be square (got 2 x 3)"
+        "observedMessage": "the matrix must be square (got 2 x 3)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "schur condition 0 (the matrix is not square): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the matrix has zero dimension (empty array)",
@@ -117,7 +122,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the matrix has zero dimension"
+        "observedMessage": "the matrix has zero dimension",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "schur condition 1 (the matrix has zero dimension (empty array)): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an entry is NaN",
@@ -146,7 +156,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the matrix contains NaN or infinite values"
+        "observedMessage": "the matrix contains NaN or infinite values",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "anyMissing(x)",
+          "requires": [
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an entry is infinite",
@@ -175,7 +197,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the matrix contains NaN or infinite values"
+        "observedMessage": "the matrix contains NaN or infinite values",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "schur condition 3 is specific to an infinite matrix entry. The available aggregate finite check also rejects NaN; the missing-value check cannot isolate Infinity when both occur in the matrix, so a safe exact guard is unavailable.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

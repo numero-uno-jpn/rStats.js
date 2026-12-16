@@ -218,7 +218,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'kind' should be one of \"3RS3R\", \"3RSS\", \"3RSR\", \"3R\", \"3\", \"S\""
+        "observedMessage": "'kind' should be one of \"3RS3R\", \"3RSS\", \"3RSR\", \"3R\", \"3\", \"S\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x contains a NaN value",
@@ -242,7 +247,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "attempt to smooth NA values"
+        "observedMessage": "attempt to smooth NA values",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "anyMissing(x)",
+          "requires": [
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "endrule is neither \"Tukey\" nor \"copy\"",
@@ -269,7 +286,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'endrule' must be \"Tukey\" or \"copy\""
+        "observedMessage": "'endrule' must be \"Tukey\" or \"copy\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

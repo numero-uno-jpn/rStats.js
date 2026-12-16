@@ -24,8 +24,17 @@
             "description": "Numeric time series, with missing observations allowed.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric time series, with missing observations allowed."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",

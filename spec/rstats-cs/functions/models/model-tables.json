@@ -258,7 +258,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "weighted aov is not supported"
+        "observedMessage": "weighted aov is not supported",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "Whether the model was fitted with weights is stored in the fitted model frame/call and is not exposed as a stable scalar argument to modelTables.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a name in cterms is not a term of the model",
@@ -322,7 +327,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'cterms' argument must match terms in model object"
+        "observedMessage": "'cterms' argument must match terms in model object",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "modelTables condition 1 (a name in cterms is not a term of the model): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "type is neither 'effects' nor 'means'",
@@ -384,7 +394,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'type' must be \"effects\" or \"means\""
+        "observedMessage": "'type' must be \"effects\" or \"means\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

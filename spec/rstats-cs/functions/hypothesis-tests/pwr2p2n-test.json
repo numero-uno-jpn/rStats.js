@@ -251,7 +251,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "exactly one of h, n1, n2, power, and sig.level must be NULL"
+        "observedMessage": "exactly one of h, n1, n2, power, and sig.level must be NULL",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For pwr2p2nTest, no, option, more, one must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"exactly one of h, n1, n2, power, and sig.level must be NULL\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the first group size is less than 2",
@@ -274,7 +279,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "number of observations in the first group must be at least 2"
+        "observedMessage": "number of observations in the first group must be at least 2",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For pwr2p2nTest, first, group, size, less must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"number of observations in the first group must be at least 2\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the second group size is less than 2",
@@ -297,7 +307,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "number of observations in the second group must be at least 2"
+        "observedMessage": "number of observations in the second group must be at least 2",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For pwr2p2nTest, second, group, size, less must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"number of observations in the second group must be at least 2\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alternative is null",
@@ -320,7 +335,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "pwr2p2nTest condition 3: alternative is explicitly null. Null is not one of the supported alternative labels, so the ordinary form-choice validator must reject it before the function is called.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alternative is not one of the allowed values or an unambiguous abbreviation of them",
@@ -344,7 +364,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “two.sided”, “less”, “greater”"
+        "observedMessage": "'arg' should be one of “two.sided”, “less”, “greater”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

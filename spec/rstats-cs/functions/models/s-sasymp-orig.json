@@ -24,8 +24,17 @@
             "description": "Predictor values at which the original asymptotic curve is evaluated.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "predictor",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Predictor values at which the original asymptotic curve is evaluated."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",

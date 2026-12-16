@@ -376,7 +376,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "A finite option choice or required option value is handled by ordinary form validation.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

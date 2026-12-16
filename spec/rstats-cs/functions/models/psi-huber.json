@@ -192,7 +192,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "k must be positive and finite"
+        "observedMessage": "k must be positive and finite",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.k == 0",
+          "requires": [
+            "options.k"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the tuning constant k is negative",
@@ -217,7 +229,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "k must be positive and finite"
+        "observedMessage": "k must be positive and finite",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.k < 0",
+          "requires": [
+            "options.k"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the tuning constant k is NaN",
@@ -243,7 +267,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "anyMissing(options.k)",
+          "requires": [
+            "options.k"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the tuning constant k is infinite",
@@ -270,7 +306,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "k must be positive and finite"
+        "observedMessage": "k must be positive and finite",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The condition is Infinity-specific for options.k. isFinite rejects both Infinity and NaN, and the DSL has no Infinity-only predicate; using not isFinite would conflate this condition with the separate NaN case.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

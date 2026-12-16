@@ -36,8 +36,18 @@
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "time",
+            "acceptedScales": [
+              "survival-time",
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Follow-up times."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "verified",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -54,7 +64,17 @@
             "tsType": "readonly (boolean | null | number | string)[]",
             "description": "The event indicator, coded as R's `Surv()` reads it within each arm: 0/1 (1 an event), 1/2 (2 an event;\nthe coding when the arm's largest value is 2) or true/false (true an event). Values no coding defines are omitted\nwith a warning (as survRM2). The default tau reads the events with the same coding (survRM2 counts a 1 as an event\nthere, also in a 1/2-coded arm). With `levels.status`, any two values.",
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "event",
+            "acceptedScales": [
+              "binary",
+              "nominal"
+            ],
+            "notes": [
+              "Semantic evidence: The event indicator, coded as R's `Surv()` reads it within each arm: 0/1 (1 an event), 1/2 (2 an event;\nthe coding when the arm's largest value is 2) or true/false (true an event). Values no coding defines are omitted\nwith a warning (as survRM2). The default tau reads the events with the same coding…"
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -121,9 +141,21 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "covariate",
+                "acceptedScales": [
+                  "continuous",
+                  "ordinal",
+                  "binary",
+                  "nominal"
+                ],
+                "notes": [
+                  "Semantic evidence: Numeric covariates, one row per observation. A vector is treated as one column; rows with missing values are omitted."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -140,9 +172,21 @@
                 "conditional": "covariates != null",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "covariate",
+                "acceptedScales": [
+                  "continuous",
+                  "ordinal",
+                  "binary",
+                  "nominal"
+                ],
+                "notes": [
+                  "Semantic evidence: Optional names of matrix columns; a vector is named \"covariates\", an unnamed matrix has empty names."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -224,7 +268,19 @@
                 }
               }
             ],
+            "dataRole": "covariate",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "nominal"
+            ],
+            "notes": [
+              "Semantic evidence: Restriction time, covariates, optional matrix column names and confidence level."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "default": "typescript",
               "description": "tsdoc",
               "id": "typescript",
@@ -315,7 +371,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'time', 'status' and 'arm' must have the same length"
+        "observedMessage": "'time', 'status' and 'arm' must have the same length",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The rmst2 condition depends on the derived quantity time, status, arm, different after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'time', 'status' and 'arm' must have the same length\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "tau is zero or negative",
@@ -377,7 +438,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'tau' must be greater than zero"
+        "observedMessage": "'tau' must be greater than zero",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The rmst2 condition depends on the derived quantity tau, zero, negative after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'tau' must be greater than zero\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "tau exceeds the default upper bound",
@@ -439,7 +505,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'tau' must be at most 8: the minimum of the largest times allowed by both arms"
+        "observedMessage": "'tau' must be at most 8: the minimum of the largest times allowed by both arms",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The rmst2 condition depends on the derived quantity tau, exceeds, default, upper after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'tau' must be at most 8: the minimum of the largest times allowed by both arms\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "tau is below the first observed time",
@@ -501,7 +572,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'tau' must not be below the first observed time"
+        "observedMessage": "'tau' must not be below the first observed time",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The rmst2 condition concerns tau, below, first, observed in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"'tau' must not be below the first observed time\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a follow-up time is negative",
@@ -560,7 +636,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "negative follow-up times are not supported"
+        "observedMessage": "negative follow-up times are not supported",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The rmst2 condition depends on the derived quantity follow, up, time, negative after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"negative follow-up times are not supported\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the arm indicator contains only one level",
@@ -592,7 +673,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "both arms 0 and 1 are required"
+        "observedMessage": "both arms 0 and 1 are required",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For rmst2, arm, indicator, contains, one must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"both arms 0 and 1 are required\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "covariates have a different number of rows than observations",
@@ -658,7 +744,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'covariates' must have one row per observation"
+        "observedMessage": "'covariates' must have one row per observation",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The rmst2 condition compares covariates, different, number, rows across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"'covariates' must have one row per observation\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "confLevel is not strictly between 0 and 1",
@@ -720,7 +811,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'confLevel' must be between 0 and 1"
+        "observedMessage": "'confLevel' must be between 0 and 1",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For rmst2, confLevel, strictly, between must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'confLevel' must be between 0 and 1\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

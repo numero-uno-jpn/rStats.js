@@ -52,9 +52,18 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "predictor",
+                "acceptedScales": [
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: New predictor values: a matrix with the columns of `x` (no column of ones), or for a fit from a formula a data\nframe with the formula's variables (its calls reuse what they learned in the fit; its off…"
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -127,7 +136,16 @@
                 }
               }
             ],
+            "dataRole": "predictor",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: See {@link GlmPredictOptions}; includes new predictor values and the prediction scale."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "default": "typescript",
               "description": "tsdoc",
               "id": "typescript",
@@ -234,7 +252,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "newdata as a data frame needs a fit from a formula"
+        "observedMessage": "newdata as a data frame needs a fit from a formula",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The glmPredict check requires newdata, data, frame, but as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"newdata as a data frame needs a fit from a formula\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "newoffset has a different number of values than there are rows in newdata",
@@ -286,7 +309,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "newoffset must have one value per row of newdata"
+        "observedMessage": "newoffset must have one value per row of newdata",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The glmPredict condition compares newoffset, different, number, values across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"newoffset must have one value per row of newdata\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "type is neither \"link\" nor \"response\"",
@@ -333,7 +361,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid 'type': prob"
+        "observedMessage": "invalid 'type': prob",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a matrix newdata has a different number of columns than the fit has predictors",
@@ -399,7 +432,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "newdata must have one column per predictor of the fit"
+        "observedMessage": "newdata must have one column per predictor of the fit",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The glmPredict check requires matrix, newdata, different, number as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"newdata must have one column per predictor of the fit\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

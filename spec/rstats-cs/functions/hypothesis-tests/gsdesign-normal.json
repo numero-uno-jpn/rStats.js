@@ -323,7 +323,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "gsdesignNormal: 'ifrac' must be an array of numbers"
+        "observedMessage": "gsdesignNormal: 'ifrac' must be an array of numbers",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The gsdesignNormal condition concerns ifrac, array in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"gsdesignNormal: 'ifrac' must be an array of numbers\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "information fractions do not increase to 1",
@@ -344,7 +349,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The gsdesignNormal condition concerns information, fractions, do, increase in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"ifrac\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "delta is 0",
@@ -366,7 +376,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "gsdesignNormal: 'delta' must be a finite number other than 0"
+        "observedMessage": "gsdesignNormal: 'delta' must be a finite number other than 0",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "delta == 0",
+          "requires": [
+            "delta"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "delta is NaN",
@@ -390,7 +412,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "gsdesignNormal: 'delta' must be a finite number other than 0"
+        "observedMessage": "gsdesignNormal: 'delta' must be a finite number other than 0",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(delta)",
+          "requires": [
+            "delta"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "sd is not positive",
@@ -415,7 +449,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "gsdesignNormal: 'sd' must be positive"
+        "observedMessage": "gsdesignNormal: 'sd' must be positive",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.sd <= 0",
+          "requires": [
+            "options.sd"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is unknown",
@@ -440,7 +486,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for gsdesignNormal (known: sd, r, sigLevel, power, deltaEb, deltaFb, alternative)"
+        "observedMessage": "unknown option 'foo' for gsdesignNormal (known: sd, r, sigLevel, power, deltaEb, deltaFb, alternative)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "an option name is unknown: this requires data-structure inspection or a computation outside the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

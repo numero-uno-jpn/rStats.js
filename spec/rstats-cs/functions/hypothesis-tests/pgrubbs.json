@@ -149,7 +149,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Grubbs type 11 is not supported (type 10 only)"
+        "observedMessage": "Grubbs type 11 is not supported (type 10 only)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "type == 11",
+          "requires": [
+            "type"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "type is 20, which is not supported",
@@ -169,7 +181,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Grubbs type 20 is not supported (type 10 only)"
+        "observedMessage": "Grubbs type 20 is not supported (type 10 only)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "type == 20",
+          "requires": [
+            "type"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "type is NaN, so the type check fails",
@@ -191,7 +215,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Grubbs type NaN is not supported (type 10 only)"
+        "observedMessage": "Grubbs type NaN is not supported (type 10 only)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The pgrubbs condition is based on the retained set after type, NaN, so, check are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"Grubbs type NaN is not supported (type 10 only)\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

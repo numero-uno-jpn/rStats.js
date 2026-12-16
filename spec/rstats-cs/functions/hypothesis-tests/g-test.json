@@ -217,7 +217,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "all entries of 'x' must be nonnegative and finite"
+        "observedMessage": "all entries of 'x' must be nonnegative and finite",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The gTest condition depends on the derived quantity count, negative after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"all entries of 'x' must be nonnegative and finite\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "all counts are 0",
@@ -238,7 +243,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "at least one entry of 'x' must be positive"
+        "observedMessage": "at least one entry of 'x' must be positive",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The gTest condition concerns all, counts in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"at least one entry of 'x' must be positive\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a count is infinite",
@@ -261,7 +271,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "all entries of 'x' must be nonnegative and finite"
+        "observedMessage": "all entries of 'x' must be nonnegative and finite",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The gTest condition is based on the retained set after count, infinite are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"all entries of 'x' must be nonnegative and finite\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x is neither an array of counts nor of rows",
@@ -279,7 +294,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' must be an array of counts or of rows"
+        "observedMessage": "'x' must be an array of counts or of rows",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an entry of a vector x is not a number",
@@ -299,7 +319,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The gTest check must distinguish the invalid type/value combination in entry, vector, x, number from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"the entries of 'x' must be numbers\" remains a type-specific function check.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "correct is not one of the allowed corrections",
@@ -329,7 +354,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “none”, “williams”, “yates”"
+        "observedMessage": "'arg' should be one of “none”, “williams”, “yates”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "correct is given as null",
@@ -358,7 +388,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The gTest condition concerns correct, given, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"'arg' must be NULL or a character vector\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

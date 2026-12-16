@@ -185,7 +185,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the matrix contains NaN or infinite values"
+        "observedMessage": "the matrix contains NaN or infinite values",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "anyMissing(x)",
+          "requires": [
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a matrix element is infinite",
@@ -214,7 +226,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the matrix contains NaN or infinite values"
+        "observedMessage": "the matrix contains NaN or infinite values",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "svd condition 1 is specific to an infinite matrix entry. The available aggregate finite check also rejects NaN; the missing-value check cannot isolate Infinity when both occur in the matrix, so a safe exact guard is unavailable.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not recognised",
@@ -244,7 +261,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for svd (known: nu, nv)"
+        "observedMessage": "unknown option 'foo' for svd (known: nu, nv)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

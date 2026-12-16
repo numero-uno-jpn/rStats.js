@@ -24,7 +24,17 @@
             "description": "The case indicator, coded as R's `Surv()` reads clogit's response: 0/1 (1 a case), 1/2 (2 a case; the coding\nwhen the largest value is 2) or true/false (true a case); any other value is an error. With `levels.y`, any two\nvalues (such as `\"control\"` and `\"case\"`).",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "event",
+            "acceptedScales": [
+              "binary",
+              "nominal"
+            ],
+            "notes": [
+              "Semantic evidence: The case indicator, coded as R's `Surv()` reads clogit's response: 0/1 (1 a case), 1/2 (2 a case; the coding\nwhen the largest value is 2) or true/false (true a case); any other value is an error. With `levels.y`, any two\nvalues (such as `\"control\"` and `\"case\"`)."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -42,8 +52,17 @@
             "description": "Numeric covariate matrix, one row per observation.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "covariate",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric covariate matrix, one row per observation."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -279,7 +298,12 @@
           "trigger": "verified"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'y' must be coded 0/1 (1 = case), 1/2 (2 = case) or true/false (true = case); found 0, 1, 2"
+        "observedMessage": "'y' must be coded 0/1 (1 = case), 1/2 (2 = case) or true/false (true = case); found 0, 1, 2",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The clogit check requires value, fits, none, Surv as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"'y' must be coded 0/1 (1 = case), 1/2 (2 = case) or true/false (true = case); found 0, 1, 2\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "y, x and strata do not have the same length",
@@ -321,7 +345,21 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'y', 'x' and 'strata' must have the same length"
+        "observedMessage": "'y', 'x' and 'strata' must have the same length",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(y) != length(x) or length(y) != length(strata)",
+          "requires": [
+            "y",
+            "x",
+            "strata"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the method option is not exact, approximate or breslow",
@@ -367,7 +405,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid 'method': foo"
+        "observedMessage": "invalid 'method': foo",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "control.iterMax is negative",
@@ -415,7 +458,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'iterMax' must be a non-negative integer"
+        "observedMessage": "'iterMax' must be a non-negative integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.control.iterMax < 0",
+          "requires": [
+            "options.control"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the covariate rows do not all have the same positive number of finite values",
@@ -459,7 +514,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' must have the same positive number of finite covariates in every row"
+        "observedMessage": "'x' must have the same positive number of finite covariates in every row",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The clogit condition compares covariate, rows, do, all across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"'x' must have the same positive number of finite covariates in every row\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

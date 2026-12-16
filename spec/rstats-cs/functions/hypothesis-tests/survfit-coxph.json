@@ -24,8 +24,18 @@
             "description": "Follow-up times for the Cox model.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "time",
+            "acceptedScales": [
+              "survival-time",
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Follow-up times for the Cox model."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -43,7 +53,17 @@
             "description": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\nthe largest value is 2) or true/false (true an event); any other value is an error. With `levels.status`, any two\nvalues.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "event",
+            "acceptedScales": [
+              "binary",
+              "nominal"
+            ],
+            "notes": [
+              "Semantic evidence: The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\nthe largest value is 2) or true/false (true an event); any other value is an error. With `levels.status`, any two\nvalues."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -61,8 +81,20 @@
             "description": "Numeric covariate matrix, one row per observation.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "covariate",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "nominal"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric covariate matrix, one row per observation."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -250,9 +282,18 @@
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
+                "dataRole": "weight",
+                "acceptedScales": [
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: Case weights (positive). A weight that is not an integer switches the robust variance on (see `robust`)."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "verified",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -274,10 +315,20 @@
                 "conditional": "fitClass == null",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "time",
+                "acceptedScales": [
+                  "survival-time",
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: Handling of tied event times. Default `\"efron\"`."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "acceptedValues": "typescript",
                   "conditional": "verified",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -444,9 +495,21 @@
                 "conditional": "fitClass == null",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "covariate",
+                "acceptedScales": [
+                  "continuous",
+                  "ordinal",
+                  "binary",
+                  "nominal"
+                ],
+                "notes": [
+                  "Semantic evidence: Covariates whose values all lie in this set are neither centred nor scaled. Default `[-1, 0, 1]`."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "verified",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -743,7 +806,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid 'confType': bad"
+        "observedMessage": "invalid 'confType': bad",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "confType is restricted to four documented confidence-curve types; validate it with the ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "confInt is not strictly between 0 and 1",
@@ -799,7 +867,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'confInt' must be between 0 and 1"
+        "observedMessage": "'confInt' must be between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "options.confInt <= 0 or options.confInt >= 1",
+          "requires": [
+            "options.confInt"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "times contains a missing value",
@@ -858,7 +939,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing values are not allowed in times"
+        "observedMessage": "missing values are not allowed in times",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "anyMissing(options.times)",
+          "requires": [
+            "options.times"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a row of newdata does not have one value per column of x",
@@ -919,7 +1013,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "each row of 'newdata' must have one value per column of 'x'"
+        "observedMessage": "each row of 'newdata' must have one value per column of 'x'",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "survfitCoxph condition 3 (a row of newdata does not have one value per column of x): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

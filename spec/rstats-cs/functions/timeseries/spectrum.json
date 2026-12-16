@@ -429,7 +429,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'kernel.foo' for spectrum (known: coef, m, name)"
+        "observedMessage": "unknown option 'kernel.foo' for spectrum (known: coef, m, name)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "spectrum condition 0 (options.kernel contains an unknown field): the check requires enumerating or validating dynamic object keys.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains an unknown field",
@@ -459,7 +464,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for spectrum (known: method, nFreq, order, arMethod, spans, kernel, taper, pad, fast, demean, detrend, frequency, naAction)"
+        "observedMessage": "unknown option 'foo' for spectrum (known: method, nFreq, order, arMethod, spans, kernel, taper, pad, fast, demean, detrend, frequency, naAction)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "spectrum condition 1 (options contains an unknown field): the check requires enumerating or validating dynamic object keys.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

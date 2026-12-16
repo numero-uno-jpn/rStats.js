@@ -24,8 +24,17 @@
             "description": "Response values (missing values are dropped).",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Response values (missing values are dropped)."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -43,8 +52,19 @@
             "description": "Group labels, parallel to `x` (groups in the order of the sorted labels).",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "group",
+            "acceptedScales": [
+              "binary",
+              "nominal",
+              "ordinal"
+            ],
+            "notes": [
+              "Semantic evidence: Group labels, parallel to `x` (groups in the order of the sorted labels)."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -222,7 +242,17 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.dist == null",
+          "requires": [],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.dist is a string that matches neither \"Tukey\" nor \"Chisquare\"",
@@ -258,7 +288,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “Tukey”, “Chisquare”"
+        "observedMessage": "'arg' should be one of “Tukey”, “Chisquare”",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The kwAllPairsNemenyiTest condition compares options.dist, string, that, matches across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"'arg' should be one of “Tukey”, “Chisquare”\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.dist is the empty string",
@@ -294,7 +329,17 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “Tukey”, “Chisquare”"
+        "observedMessage": "'arg' should be one of “Tukey”, “Chisquare”",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.dist == \"\"",
+          "requires": [],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -173,7 +173,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the matrix contains NaN or infinite values"
+        "observedMessage": "the matrix contains NaN or infinite values",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "(options.lapack == null or options.lapack != true) and not allFinite(x)",
+          "requires": [
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "tol is negative",
@@ -203,7 +215,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'tol' must be a non-negative finite number"
+        "observedMessage": "'tol' must be a non-negative finite number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.tol < 0",
+          "requires": [
+            "options.tol"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "tol is infinite",
@@ -235,7 +259,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'tol' must be a non-negative finite number"
+        "observedMessage": "'tol' must be a non-negative finite number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(options.tol) and not anyMissing(options.tol)",
+          "requires": [
+            "options.tol"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

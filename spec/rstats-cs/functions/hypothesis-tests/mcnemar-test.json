@@ -23,7 +23,16 @@
             "tsType": "readonly (number | string)[] | readonly (readonly number[])[]",
             "description": "Square table of counts as an array of rows, or the first of two paired samples of category codes.",
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "frequency",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: Square table of counts as an array of rows, or the first of two paired samples of category codes."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -108,7 +117,16 @@
                 }
               }
             ],
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Second paired sample of category codes, when `x` is a sample. May be omitted (and the options passed in\nits place) when `x` is a table."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
@@ -280,7 +298,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' must be square with at least two rows and columns"
+        "observedMessage": "'x' must be square with at least two rows and columns",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The mcnemarTest condition compares x, square, fewer, two across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"'x' must be square with at least two rows and columns\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a count in x is negative or not finite",
@@ -307,7 +330,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "all entries of 'x' must be nonnegative and finite"
+        "observedMessage": "all entries of 'x' must be nonnegative and finite",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The expression `not allNonNegativeFinite(x)` also evaluates true for a recorded valid mcnemarTest call. It therefore violates the required false-on-valid-input property for \"a count in x is negative or not finite\"; the available input context does not support a narrower safe guard, so this condition remains a function-level validation.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a count in x is NaN",
@@ -336,7 +364,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "all entries of 'x' must be nonnegative and finite"
+        "observedMessage": "all entries of 'x' must be nonnegative and finite",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The mcnemarTest condition is based on the retained set after count, x, NaN are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"all entries of 'x' must be nonnegative and finite\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x is not a table and y is not supplied",
@@ -358,7 +391,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'y' is required when 'x' is not a table"
+        "observedMessage": "'y' is required when 'x' is not a table",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The mcnemarTest condition compares x, table, y, supplied across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"'y' is required when 'x' is not a table\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the table has no off-diagonal (discordant) counts",
@@ -385,7 +423,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the table has no discordant pairs"
+        "observedMessage": "the table has no discordant pairs",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The mcnemarTest condition compares table, no, off, diagonal across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"the table has no discordant pairs\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not recognised",
@@ -415,7 +458,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for mcnemarTest (known: correct)"
+        "observedMessage": "unknown option 'foo' for mcnemarTest (known: correct)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

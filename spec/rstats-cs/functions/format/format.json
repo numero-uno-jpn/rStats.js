@@ -242,7 +242,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "format: 'digits' must be a whole number from 1 to 22: 0"
+        "observedMessage": "format: 'digits' must be a whole number from 1 to 22: 0",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.digits < 1",
+          "requires": [
+            "options.digits"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "digits is not a whole number from 1 to 22 (here a fraction)",
@@ -263,7 +275,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "format: 'digits' must be a whole number from 1 to 22: 2.5"
+        "observedMessage": "format: 'digits' must be a whole number from 1 to 22: 2.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isInteger(options.digits)",
+          "requires": [
+            "options.digits"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "digits is above 22",
@@ -284,7 +308,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "format: 'digits' must be a whole number from 1 to 22: 23"
+        "observedMessage": "format: 'digits' must be a whole number from 1 to 22: 23",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.digits > 22",
+          "requires": [
+            "options.digits"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "locale is given as a string instead of a locale object",
@@ -305,7 +341,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "format: 'locale' must be a locale object such as localeJa(), not \"ja\""
+        "observedMessage": "format: 'locale' must be a locale object such as localeJa(), not \"ja\"",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The locale input must be an instance of the FormatLocale object shape, not merely a string. The restricted DSL has no type/instance predicate for distinguishing a locale object from a string, so this cannot be expressed as a safe scalar guard.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not known to format",
@@ -326,7 +367,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'colour' for format (known: locale, as, digits, full, explain)"
+        "observedMessage": "unknown option 'colour' for format (known: locale, as, digits, full, explain)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

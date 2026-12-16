@@ -249,7 +249,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "exactly one of n, d, power, and sig.level must be NULL"
+        "observedMessage": "exactly one of n, d, power, and sig.level must be NULL",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For pwrTTest, more, one, n, d must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"exactly one of n, d, power, and sig.level must be NULL\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "number of observations is less than 2",
@@ -270,7 +275,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "number of observations in each group must be at least 2"
+        "observedMessage": "number of observations in each group must be at least 2",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The pwrTTest condition depends on the derived quantity number, observations, less after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"number of observations in each group must be at least 2\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alternative is not one of the allowed alternatives or an unambiguous abbreviation",
@@ -292,7 +302,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “two.sided”, “less”, “greater”"
+        "observedMessage": "'arg' should be one of “two.sided”, “less”, “greater”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "type is not one of the allowed test types",
@@ -314,7 +329,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “two.sample”, “one.sample”, “paired”"
+        "observedMessage": "'arg' should be one of “two.sample”, “one.sample”, “paired”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "type is given as null",
@@ -335,7 +355,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The pwrTTest condition concerns type, given, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"'arg' must be NULL or a character vector\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not recognised",
@@ -357,7 +382,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for pwrTTest (known: n, d, type, sigLevel, power, alternative)"
+        "observedMessage": "unknown option 'foo' for pwrTTest (known: n, d, type, sigLevel, power, alternative)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

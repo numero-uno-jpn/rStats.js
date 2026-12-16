@@ -264,7 +264,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "a limit is NA or NaN"
+        "observedMessage": "a limit is NA or NaN",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "anyMissing(lower)",
+          "requires": [
+            "lower"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "upper is NaN",
@@ -286,7 +298,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "a limit is NA or NaN"
+        "observedMessage": "a limit is NA or NaN",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "anyMissing(upper)",
+          "requires": [
+            "upper"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "subdivisions is less than 1",
@@ -309,7 +333,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid parameter values"
+        "observedMessage": "invalid parameter values",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.subdivisions < 1",
+          "requires": [
+            "options.subdivisions"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "relTol is negative",
@@ -332,7 +368,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid parameter values"
+        "observedMessage": "invalid parameter values",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.relTol < 0",
+          "requires": [
+            "options.relTol"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "absTol is zero and relTol is below the minimum attainable tolerance",
@@ -356,7 +404,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid parameter values"
+        "observedMessage": "invalid parameter values",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "When absTol is zero, relTol is compared with the runtime's minimum attainable relative tolerance, which is tied to machine precision. Reproducing the exact platform tolerance requires runtime numeric-environment metadata.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "absTol is negative",
@@ -379,7 +432,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid parameter values"
+        "observedMessage": "invalid parameter values",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.absTol < 0",
+          "requires": [
+            "options.absTol"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -338,7 +338,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "ssizePaired2x2: 'power' must be strictly between 0 and 1"
+        "observedMessage": "ssizePaired2x2: 'power' must be strictly between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "power <= 0 or power >= 1",
+          "requires": [
+            "power"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "nmax is not a positive integer",
@@ -361,7 +373,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "ssizePaired2x2: 'nmax' must be a positive integer"
+        "observedMessage": "ssizePaired2x2: 'nmax' must be a positive integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isInteger(options.nmax) and options.nmax > 0)",
+          "requires": [
+            "options.nmax"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the target power is not reached with at most nmax pairs",
@@ -384,7 +408,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "ssizePaired2x2: the power does not reach 0.8 with at most 5 pairs"
+        "observedMessage": "ssizePaired2x2: the power does not reach 0.8 with at most 5 pairs",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The check evaluates achieved power over candidate pair counts up to `nmax`; it requires repeated power calculations rather than a fixed input comparison.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not recognised",
@@ -407,7 +436,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for ssizePaired2x2 (known: nmax, sigLevel, alternative, strict, nullOddsRatio, errbound, tsmethod)"
+        "observedMessage": "unknown option 'foo' for ssizePaired2x2 (known: nmax, sigLevel, alternative, strict, nullOddsRatio, errbound, tsmethod)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition is an option-choice or primitive field validation already handled by the form validator.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

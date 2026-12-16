@@ -83,9 +83,18 @@
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
+                "dataRole": "weight",
+                "acceptedScales": [
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: Case weights, one per row of `data` (non-negative; need not be integers), or the name of a column of `data`."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -263,6 +272,33 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: MultinomOptions): MultinomResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "nominal"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "predictor",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "nominal"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -343,7 +379,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'decay' must be a non-negative number"
+        "observedMessage": "'decay' must be a non-negative number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.decay < 0",
+          "requires": [
+            "options.decay"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "maxit is not a positive integer",
@@ -378,7 +426,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'maxit' must be a positive integer"
+        "observedMessage": "'maxit' must be a positive integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isInteger(options.maxit) and options.maxit > 0)",
+          "requires": [
+            "options.maxit"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the formula has no response",
@@ -410,7 +470,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the formula must have a response"
+        "observedMessage": "the formula must have a response",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "multinom condition 2 (the formula has no response): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a weight is negative",
@@ -449,7 +514,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
+          "requires": [
+            "options.weights"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "naAction is \"fail\" and a model variable has a missing value",
@@ -486,7 +563,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing values in object"
+        "observedMessage": "missing values in object",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "multinom condition 4 (naAction is \"fail\" and a model variable has a missing value): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the response has fewer than two classes",
@@ -518,7 +600,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "need two or more classes to fit a multinom model"
+        "observedMessage": "need two or more classes to fit a multinom model",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The number of response classes is derived from the observed response values or factor levels after formula/data resolution; the DSL cannot enumerate those dynamic classes.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the formula contains an offset() term",
@@ -556,7 +643,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "offset() terms are not supported by multinom"
+        "observedMessage": "offset() terms are not supported by multinom",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "multinom condition 6 (the formula contains an offset() term): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

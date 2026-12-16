@@ -94,7 +94,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "All elements of ranking matrix must be between 0 and 1."
+        "observedMessage": "All elements of ranking matrix must be between 0 and 1.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The netposet condition is based on the retained set after non, missing, element, P are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"All elements of ranking matrix must be between 0 and 1.\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

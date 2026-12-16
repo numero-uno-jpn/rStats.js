@@ -359,7 +359,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'pb' must be numeric"
+        "observedMessage": "'pb' must be numeric",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition is a primitive numeric type check for pb; string rejection belongs to ordinary form validation.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "pb is outside [0, 1]",
@@ -379,7 +384,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'pb' must be in [0, 1]"
+        "observedMessage": "'pb' must be in [0, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "pb < 0 or pb > 1",
+          "requires": [
+            "pb"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "pb + pc is greater than 1",
@@ -399,7 +416,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "probabilities must be finite, non-negative and not all 0"
+        "observedMessage": "probabilities must be finite, non-negative and not all 0",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The powerPaired2x2 condition concerns pb, pc, greater in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"probabilities must be finite, non-negative and not all 0\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "npairs is not a nonnegative safe integer",
@@ -419,7 +441,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'npairs' must be a nonnegative safe integer"
+        "observedMessage": "'npairs' must be a nonnegative safe integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "npairs < 0 or not isInteger(npairs)",
+          "requires": [
+            "npairs"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "npairs exceeds 100000",
@@ -439,7 +473,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'npairs' must be a nonnegative safe integer"
+        "observedMessage": "'npairs' must be a nonnegative safe integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "npairs > 100000",
+          "requires": [
+            "npairs"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "sigLevel is outside [0, 1]",
@@ -462,7 +508,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'alpha' must be a probability in [0, 1]"
+        "observedMessage": "'alpha' must be a probability in [0, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.sigLevel < 0 or options.sigLevel > 1",
+          "requires": [
+            "options.sigLevel"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "nullOddsRatio is zero or negative",
@@ -485,7 +543,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'nullOddsRatio' must be positive and finite"
+        "observedMessage": "'nullOddsRatio' must be positive and finite",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.nullOddsRatio <= 0",
+          "requires": [
+            "options.nullOddsRatio"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alternative is not \"two.sided\" or \"one.sided\"",
@@ -508,7 +578,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “two.sided”, “one.sided”"
+        "observedMessage": "'arg' should be one of “two.sided”, “one.sided”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "alternative is not \"two.sided\" or \"one.sided\": this requires data-structure inspection or a computation outside the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

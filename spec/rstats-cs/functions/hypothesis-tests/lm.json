@@ -130,7 +130,9 @@
                       },
                       "meaning": "reference-first"
                     },
-                    "description": "The first level is the reference (the baseline of treatment contrasts)."
+                    "description": "The first level is the reference (the baseline of treatment contrasts).",
+                    "role": "predictor",
+                    "provenance": "llm"
                   }
                 ],
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -183,6 +185,33 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: LmFormulaOptions): LmFormulaResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "predictor",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "nominal"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -406,7 +435,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the formula has no response"
+        "observedMessage": "the formula has no response",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For lm, formula, no, response, left must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"the formula has no response\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the rows of the predictor matrix have different lengths",
@@ -436,7 +470,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "all rows of the matrix must have the same length"
+        "observedMessage": "all rows of the matrix must have the same length",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For lm, rows, predictor, matrix, different must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"all rows of the matrix must have the same length\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the predictors and the response have different numbers of rows",
@@ -462,7 +501,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "variable lengths differ (found for 'x')"
+        "observedMessage": "variable lengths differ (found for 'x')",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For lm, predictors, response, different, numbers must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"variable lengths differ (found for 'x')\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the weights array has a different length from the response",
@@ -495,7 +539,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "variable lengths differ (found for '(weights)')"
+        "observedMessage": "variable lengths differ (found for '(weights)')",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For lm, weights, array, different, length must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"variable lengths differ (found for '(weights)')\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a weight is negative",
@@ -529,7 +578,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing or negative weights not allowed"
+        "observedMessage": "missing or negative weights not allowed",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The lm condition depends on the derived quantity weight, negative after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"missing or negative weights not allowed\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "naAction is \"fail\" and a model variable has a missing value",
@@ -564,7 +618,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing values in object"
+        "observedMessage": "missing values in object",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The lm check requires naAction, fail, model, variable as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"missing values in object\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not known to lm",
@@ -594,7 +653,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'bogus' for lm (known: weights, contrasts, levels, naAction, intercept)"
+        "observedMessage": "unknown option 'bogus' for lm (known: weights, contrasts, levels, naAction, intercept)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

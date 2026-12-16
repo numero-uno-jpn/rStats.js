@@ -363,7 +363,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "not supported for a QR decomposition computed with lapack: true"
+        "observedMessage": "not supported for a QR decomposition computed with lapack: true",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The `lapack` flag is stored in the QR decomposition object. The condition depends on that fitted object's construction metadata, not a scalar call argument.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

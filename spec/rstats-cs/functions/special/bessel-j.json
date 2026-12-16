@@ -105,7 +105,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "besselJ: x = 500000000, nu = 100000000 needs a continued fraction of about 400000000 terms (at most 2^25)"
+        "observedMessage": "besselJ: x = 500000000, nu = 100000000 needs a continued fraction of about 400000000 terms (at most 2^25)",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The guard is based on the actual continued-fraction iteration count and is reached only when the asymptotic/series shortcuts do not decide the region. The count is approximately x−nu, but the branch selection depends on additional Bessel-region bounds; a simple x/nu inequality would flag inputs that return through a shortcut.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x is just below nu so that the recurrence needs more than 2^31 steps",
@@ -124,7 +129,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "besselJ: x = 2900000000, nu = 3000000000 needs a recurrence of about 3000000000 steps (at most 2^31)"
+        "observedMessage": "besselJ: x = 2900000000, nu = 3000000000 needs a recurrence of about 3000000000 steps (at most 2^31)",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The guard uses the rounded order n=Math.round(nu) and applies only when the selected branch needs the backward recurrence rather than the direct/asymptotic path. The DSL has no rounding operation and cannot evaluate the branch-selection bounds that decide whether the recurrence is reached.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

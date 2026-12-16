@@ -185,7 +185,16 @@
                 "required": false,
                 "description": "Request exact p-value; omission selects exactness according to sample sizes and ties.",
                 "tsType": "boolean",
+                "dataRole": "frequency",
+                "acceptedScales": [
+                  "count"
+                ],
+                "notes": [
+                  "Semantic evidence: Request exact p-value; omission selects exactness according to sample sizes and ties."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
+                  "dataRole": "llm",
                   "tsType": "typescript"
                 }
               },
@@ -204,7 +213,9 @@
                       "count": 2,
                       "meaning": "reference-first"
                     },
-                    "description": "The first level is the sample x (the difference x - y); a value not listed is missing."
+                    "description": "The first level is the sample x (the difference x - y); a value not listed is missing.",
+                    "role": "group",
+                    "provenance": "llm"
                   }
                 ],
                 "provenance": {
@@ -219,6 +230,32 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: KsTestOptions): KsTestResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "group",
+            "acceptedScales": [
+              "nominal",
+              "ordinal",
+              "binary"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "tsSignature": "typescript"
         }
@@ -348,27 +385,52 @@
       {
         "when": "the supplied CDF returns values outside [0,1] or invalid non-monotone probabilities",
         "message": "A RangeError is raised.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The ksTest condition concerns supplied, CDF, returns, values in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"A RangeError is raised.\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the one-sample exact algorithm exceeds its work limit",
         "message": "A RangeError is raised.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The ksTest condition depends on the derived quantity one, sample, exact, algorithm after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"A RangeError is raised.\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "formula does not identify exactly two groups",
         "message": "A formula validation error is raised.",
-        "kind": "Error"
+        "kind": "Error",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For ksTest, formula, does, identify, exactly must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"A formula validation error is raised.\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "naAction is not omit or fail",
         "message": "A RangeError is raised.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains an unknown key",
         "message": "An unknown-option TypeError is raised.",
-        "kind": "TypeError"
+        "kind": "TypeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [

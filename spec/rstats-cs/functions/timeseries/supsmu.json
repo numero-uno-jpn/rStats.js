@@ -137,9 +137,18 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "weight",
+                "acceptedScales": [
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: Weights of the observations. Default: equal."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -248,7 +257,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'span' must be between 0 and 1."
+        "observedMessage": "'span' must be between 0 and 1.",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.span != \"cv\" and not (isFinite(options.span) and options.span >= 0 and options.span <= 1)",
+          "requires": [
+            "options.span"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "span is a number greater than 1",
@@ -280,7 +301,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'span' must be between 0 and 1."
+        "observedMessage": "'span' must be between 0 and 1.",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "isFinite(options.span) and options.span > 1",
+          "requires": [
+            "options.span"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the weights vector length differs from the number of observations",
@@ -315,7 +348,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "number of weights must match number of observations."
+        "observedMessage": "number of weights must match number of observations.",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not sameLength(options.wt, x)",
+          "requires": [
+            "options.wt",
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "periodic is true and some finite x lies outside [0, 1]",
@@ -347,7 +393,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' must be between 0 and 1 for periodic smooth"
+        "observedMessage": "'x' must be between 0 and 1 for periodic smooth",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "supsmu condition 3 (periodic is true and some finite x lies outside [0, 1]): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "every observation has a missing or infinite value, so none is left",
@@ -377,7 +428,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "no finite observations"
+        "observedMessage": "no finite observations",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "supsmu condition 4 (every observation has a missing or infinite value, so none is left): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

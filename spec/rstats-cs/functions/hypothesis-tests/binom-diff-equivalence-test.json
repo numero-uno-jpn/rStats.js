@@ -47,8 +47,17 @@
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "success-count",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: Successes in group 1."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "verified",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -65,7 +74,16 @@
             "tsType": "number",
             "description": "Trials in group 1.",
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "frequency",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: Trials in group 1."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -109,8 +127,17 @@
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "success-count",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: Successes in group 2."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "verified",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -127,7 +154,16 @@
             "tsType": "number",
             "description": "Trials in group 2.",
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "frequency",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: Trials in group 2."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -325,7 +361,17 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'margin' is required"
+        "observedMessage": "'margin' is required",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isGiven(options.margin)",
+          "requires": [],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the margin is not in (0, 1)",
@@ -349,7 +395,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'margin' must be a single number in (0, 1)"
+        "observedMessage": "'margin' must be a single number in (0, 1)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.margin <= 0 or options.margin >= 1",
+          "requires": [
+            "options.margin"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alpha is not in (0, 0.5)",
@@ -374,7 +432,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'alpha' must be a single number in (0, 0.5)"
+        "observedMessage": "'alpha' must be a single number in (0, 0.5)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.alpha <= 0 or options.alpha >= 0.5",
+          "requires": [
+            "options.alpha"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the method is not one of the listed statistics or an unambiguous abbreviation of one",
@@ -399,7 +469,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “mn”, “mee”, “wald”"
+        "observedMessage": "'arg' should be one of “mn”, “mee”, “wald”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a count is not an integer or is negative",
@@ -423,7 +498,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x1' must be a nonnegative integer"
+        "observedMessage": "'x1' must be a nonnegative integer",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The binomDiffEquivalenceTest condition depends on the derived quantity count, integer, negative after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'x1' must be a nonnegative integer\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a count is not a number",
@@ -447,7 +527,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x1' must be a number"
+        "observedMessage": "'x1' must be a number",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The binomDiffEquivalenceTest check must distinguish the invalid type/value combination in count, number from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"'x1' must be a number\" remains a type-specific function check.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the number of successes in a group exceeds its number of trials",
@@ -471,7 +556,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x1' must not be greater than 'n1'"
+        "observedMessage": "'x1' must not be greater than 'n1'",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For binomDiffEquivalenceTest, number, successes, group, exceeds must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'x1' must not be greater than 'n1'\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a number of trials is zero",
@@ -495,7 +585,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'n1' must be positive"
+        "observedMessage": "'n1' must be positive",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The binomDiffEquivalenceTest condition depends on the derived quantity number, trials, zero after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'n1' must be positive\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

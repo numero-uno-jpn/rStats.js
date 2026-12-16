@@ -135,7 +135,9 @@
                       "count": 2,
                       "meaning": "binary"
                     },
-                    "description": "[<0 value>, <1 value>]; a value not listed is missing."
+                    "description": "[<0 value>, <1 value>]; a value not listed is missing.",
+                    "role": "response",
+                    "provenance": "llm"
                   },
                   {
                     "keysFrom": "data",
@@ -147,7 +149,9 @@
                       },
                       "meaning": "reference-first"
                     },
-                    "description": "The first level is the reference."
+                    "description": "The first level is the reference.",
+                    "role": "predictor",
+                    "provenance": "llm"
                   }
                 ],
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -451,6 +455,37 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options: GeeOptions): GeeResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "count",
+              "nominal"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "predictor",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "nominal"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -531,7 +566,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "id is required"
+        "observedMessage": "id is required",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The cluster identifier option id is required for geeglm; enforce required-field validation before calling the function.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the family is negative.binomial",
@@ -572,7 +612,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the negative.binomial family is not available in geeglm"
+        "observedMessage": "the negative.binomial family is not available in geeglm",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The selected family is the unsupported negative-binomial family for geeglm; constrain the family selector to the families this function supports.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "epsilon is not a positive finite number",
@@ -613,7 +658,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid convergence controls"
+        "observedMessage": "invalid convergence controls",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isFinite(options.epsilon) and options.epsilon > 0)",
+          "requires": [
+            "options.epsilon"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "corstr is userdefined and zcor is not given",
@@ -654,7 +711,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "zcor is required for userdefined and fixed working correlations"
+        "observedMessage": "zcor is required for userdefined and fixed working correlations",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "When corstr is userdefined, zcor is conditionally required; enforce this dependent required-field rule in the ordinary form/schema validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a weight is negative",
@@ -700,7 +762,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The recorded error trigger for geeglm#4 evaluates false under `allFinite(options.weights) and not allNonNegativeFinite(options.weights)`, so the expression misses the observed condition \"a weight is negative\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "scale.fix is true and scale.value is not positive",
@@ -743,7 +810,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The options object declares `scale.fix` and `scale.value` as literal keys containing dots, not as a nested `scale` object. The preflight path grammar splits dots into object traversal, so `options.scale.value` cannot address the declared `scale.value` key safely. Keep the dependent scale.fix / scale.value check in the function validator rather than reading a nonexistent nested path.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "corstr is not one of the supported working correlations",
@@ -784,7 +856,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown working correlation"
+        "observedMessage": "unknown working correlation",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "std.err is given as a value other than \"san.se\"",
@@ -825,7 +902,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "std.err = \"model\" is not supported; use \"san.se\""
+        "observedMessage": "std.err = \"model\" is not supported; use \"san.se\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

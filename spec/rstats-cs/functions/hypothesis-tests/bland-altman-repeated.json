@@ -375,7 +375,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'subject' must have the length of 'x'"
+        "observedMessage": "'subject' must have the length of 'x'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(subject) != length(x)",
+          "requires": [
+            "subject",
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x and y (as pairs) have different lengths",
@@ -406,7 +419,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' and 'y' must have the same length (pairs)"
+        "observedMessage": "'x' and 'y' must have the same length (pairs)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(x) != length(y)",
+          "requires": [
+            "x",
+            "y"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.ySubject is given with the default trueValue \"varying\"",
@@ -449,7 +475,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'ySubject' is for trueValue \"constant\" only"
+        "observedMessage": "'ySubject' is for trueValue \"constant\" only",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For blandAltmanRepeated, options.ySubject, given, default, trueValue must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'ySubject' is for trueValue \"constant\" only\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "fewer than 2 subjects are given",
@@ -478,7 +509,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "at least 2 subjects are needed"
+        "observedMessage": "at least 2 subjects are needed",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For blandAltmanRepeated, fewer, subjects, given must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"at least 2 subjects are needed\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "no subject has replicates with trueValue \"varying\", so the within-subject variance is not defined",
@@ -507,7 +543,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "no subject has replicates: the within-subject variance is not defined"
+        "observedMessage": "no subject has replicates: the within-subject variance is not defined",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For blandAltmanRepeated, no, subject, replicates, trueValue must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"no subject has replicates: the within-subject variance is not defined\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.confLevel is not strictly between 0 and 1",
@@ -545,7 +586,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'confLevel' must be a number between 0 and 1"
+        "observedMessage": "'confLevel' must be a number between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.confLevel <= 0 or options.confLevel >= 1",
+          "requires": [
+            "options.confLevel"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.trueValue is not one of \"varying\" or \"constant\"",
@@ -583,7 +636,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “varying”, “constant”"
+        "observedMessage": "'arg' should be one of “varying”, “constant”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.method is not \"anova\" or \"zou\"",
@@ -621,7 +679,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “anova”, “zou”"
+        "observedMessage": "'arg' should be one of “anova”, “zou”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "options.method is not \"anova\" or \"zou\": this requires data-structure inspection or a computation outside the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

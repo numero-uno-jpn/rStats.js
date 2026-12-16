@@ -378,6 +378,33 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: TobitOptions): TobitResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "predictor",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "nominal"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -459,7 +486,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "all(left < right) is not TRUE"
+        "observedMessage": "all(left < right) is not TRUE",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.left >= options.right",
+          "requires": [
+            "options.left",
+            "options.right"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the left limit is NaN",
@@ -493,7 +533,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The left limit is NaN specifically. isFinite rejects both NaN and Infinity, while Tobit permits infinite censoring limits; the DSL has no NaN-only predicate that preserves this distinction.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the formula has no response on its left-hand side",
@@ -518,7 +563,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the formula must have a response"
+        "observedMessage": "the formula must have a response",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "tobit condition 2 (the formula has no response on its left-hand side): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the formula contains an offset() term",
@@ -553,7 +603,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "offset() terms are not supported by tobit"
+        "observedMessage": "offset() terms are not supported by tobit",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "tobit condition 3 (the formula contains an offset() term): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the response column is not numeric",
@@ -583,7 +638,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the response must be numeric"
+        "observedMessage": "the response must be numeric",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "tobit condition 4 (the response column is not numeric): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not recognised",
@@ -616,7 +676,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for tobit (known: naAction, left, right, dist, df, parms, weights, contrasts, control)"
+        "observedMessage": "unknown option 'foo' for tobit (known: naAction, left, right, dist, df, parms, weights, contrasts, control)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "naAction is \"fail\" and a model variable has a missing value",
@@ -651,7 +716,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing values in object"
+        "observedMessage": "missing values in object",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The missing-value check applies only to variables actually referenced by the formula and depends on naAction=\"fail\". The DSL cannot parse the formula to resolve its variable names and then scan those selected data-frame columns.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -165,7 +165,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'keep' has 2 values for 4 rows"
+        "observedMessage": "'keep' has 2 values for 4 rows",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The mask length must be compared with the row count of a data-frame object. The DSL has no data-frame row-count accessor, and length(data) would count columns rather than rows.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.select names a column that is not in data",
@@ -201,7 +206,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "undefined columns selected"
+        "observedMessage": "undefined columns selected",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "options.select names a column that is not in data: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

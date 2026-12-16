@@ -230,7 +230,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "level must be between 0 and 1"
+        "observedMessage": "level must be between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.level <= 0 or options.level >= 1",
+          "requires": [
+            "options.level"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "level is NaN",
@@ -281,7 +293,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "anyMissing(options.level)",
+          "requires": [
+            "options.level"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method is neither 'profile' nor 'wald'",
@@ -331,7 +355,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "method must be 'profile' or 'wald'"
+        "observedMessage": "method must be 'profile' or 'wald'",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a name in parm is not a parameter of the fitted model",
@@ -383,7 +412,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown parameter: Q"
+        "observedMessage": "unknown parameter: Q",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "nlsConfint condition 3 (a name in parm is not a parameter of the fitted model): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -287,7 +287,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "twoSampleSurvivalEquality: 'alpha' must be strictly between 0 and 1"
+        "observedMessage": "twoSampleSurvivalEquality: 'alpha' must be strictly between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "alpha <= 0 or alpha >= 1",
+          "requires": [
+            "alpha"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "beta is not strictly between 0 and 1",
@@ -312,7 +324,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "twoSampleSurvivalEquality: 'beta' must be strictly between 0 and 1"
+        "observedMessage": "twoSampleSurvivalEquality: 'beta' must be strictly between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "beta <= 0 or beta >= 1",
+          "requires": [
+            "beta"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "lam1 is zero, negative, or not finite",
@@ -337,7 +361,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "twoSampleSurvivalEquality: 'lam1' must be positive and finite"
+        "observedMessage": "twoSampleSurvivalEquality: 'lam1' must be positive and finite",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isFinite(lam1) and lam1 > 0)",
+          "requires": [
+            "lam1"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "taccrual is greater than ttotal",
@@ -362,7 +398,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "twoSampleSurvivalEquality: 'taccrual' must not exceed 'ttotal'"
+        "observedMessage": "twoSampleSurvivalEquality: 'taccrual' must not exceed 'ttotal'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "taccrual > ttotal",
+          "requires": [
+            "taccrual",
+            "ttotal"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "k is zero, negative, or not finite",
@@ -387,7 +436,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "twoSampleSurvivalEquality: 'k' must be positive and finite"
+        "observedMessage": "twoSampleSurvivalEquality: 'k' must be positive and finite",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isFinite(k) and k > 0)",
+          "requires": [
+            "k"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "gamma is infinite or NaN",
@@ -414,7 +475,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "twoSampleSurvivalEquality: 'gamma' must be a finite number"
+        "observedMessage": "twoSampleSurvivalEquality: 'gamma' must be a finite number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(gamma)",
+          "requires": [
+            "gamma"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

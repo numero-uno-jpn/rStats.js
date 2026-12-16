@@ -310,7 +310,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "confLevel must be in (0, 1)"
+        "observedMessage": "confLevel must be in (0, 1)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.confLevel <= 0 or options.confLevel >= 1",
+          "requires": [
+            "options.confLevel"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "nmc is less than 2",
@@ -396,7 +408,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "nmc must be at least 2"
+        "observedMessage": "nmc must be at least 2",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.nmc < 2",
+          "requires": [
+            "options.nmc"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -24,8 +24,17 @@
             "description": "Response values.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Response values."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -43,8 +52,19 @@
             "description": "Group labels, parallel to `x` (groups in the order of the sorted labels).",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "group",
+            "acceptedScales": [
+              "binary",
+              "nominal",
+              "ordinal"
+            ],
+            "notes": [
+              "Semantic evidence: Group labels, parallel to `x` (groups in the order of the sorted labels)."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -212,7 +232,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'bogus' for kwAllPairsDunnTest (known: pAdjustMethod)"
+        "observedMessage": "unknown option 'bogus' for kwAllPairsDunnTest (known: pAdjustMethod)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.pAdjustMethod is given as null",
@@ -248,7 +273,17 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' must be NULL or a character vector: 'pAdjustMethod' is null"
+        "observedMessage": "'arg' must be NULL or a character vector: 'pAdjustMethod' is null",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.pAdjustMethod == null",
+          "requires": [],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

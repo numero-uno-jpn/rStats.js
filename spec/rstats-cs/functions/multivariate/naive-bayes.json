@@ -167,6 +167,33 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: NaiveBayesOptions): NaiveBayesFit",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "nominal"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "predictor",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "nominal"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -446,7 +473,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'lapace' for naiveBayes (known: laplace, levels, naAction, names)"
+        "observedMessage": "unknown option 'lapace' for naiveBayes (known: laplace, levels, naAction, names)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the formula string does not match the supported form",
@@ -474,7 +506,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "naiveBayes: not a formula: \"not a formula\""
+        "observedMessage": "naiveBayes: not a formula: \"not a formula\"",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "naiveBayes condition 1 (the formula string does not match the supported form): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the response named in the formula is not a column of data",
@@ -502,7 +539,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "naiveBayes: no column named \"z\""
+        "observedMessage": "naiveBayes: no column named \"z\"",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "naiveBayes condition 2 (the response named in the formula is not a column of data): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a predictor named in the formula is not a column of data",
@@ -530,7 +572,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "naiveBayes: no column named \"z\""
+        "observedMessage": "naiveBayes: no column named \"z\"",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "naiveBayes condition 3 (a predictor named in the formula is not a column of data): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a column has a different number of values from the class column",
@@ -559,7 +606,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "naiveBayes: column \"x1\" has 3 values, the class 2"
+        "observedMessage": "naiveBayes: column \"x1\" has 3 values, the class 2",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "naiveBayes condition 4 (a column has a different number of values from the class column): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "laplace is negative",
@@ -590,7 +642,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "laplace must be a nonnegative number"
+        "observedMessage": "laplace must be a nonnegative number",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "options.laplace < 0",
+          "requires": [
+            "options.laplace"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "laplace is not a finite number",
@@ -623,7 +688,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "laplace must be a nonnegative number"
+        "observedMessage": "laplace must be a nonnegative number",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "not isFinite(options.laplace)",
+          "requires": [
+            "options.laplace"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "names does not give one name per predictor column of the matrix x",
@@ -659,7 +737,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "naiveBayes: names must have one name per column"
+        "observedMessage": "naiveBayes: names must have one name per column",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "naiveBayes condition 7 (names does not give one name per predictor column of the matrix x): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

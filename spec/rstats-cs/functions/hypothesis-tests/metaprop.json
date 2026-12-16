@@ -89,8 +89,17 @@
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "frequency",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: Study sample sizes corresponding to `event`."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",

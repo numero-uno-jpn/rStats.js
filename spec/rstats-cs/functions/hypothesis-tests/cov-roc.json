@@ -295,7 +295,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "roc1 and roc2 must be curves from roc()"
+        "observedMessage": "roc1 and roc2 must be curves from roc()",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The covRoc condition concerns roc1, roc2, curve, returned in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"roc1 and roc2 must be curves from roc()\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "bootN is not an integer from 1 to 2^24 for the bootstrap method",
@@ -350,7 +355,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "bootN must be an integer from 1 to 2^24"
+        "observedMessage": "bootN must be an integer from 1 to 2^24",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The covRoc check must distinguish the invalid type/value combination in bootN, integer, bootstrap, method from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"bootN must be an integer from 1 to 2^24\" remains a type-specific function check.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

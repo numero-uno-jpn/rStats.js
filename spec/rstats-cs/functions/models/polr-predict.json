@@ -203,7 +203,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown prediction type 'median'"
+        "observedMessage": "unknown prediction type 'median'",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a factor predictor in newdata has a level not seen when fitting",
@@ -251,7 +256,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "factor grp has new level c"
+        "observedMessage": "factor grp has new level c",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The allowed factor levels are stored in the fitted model's xlevels; comparing newdata values against them requires reading fit metadata and factor-level sets.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a variable used in the formula is missing from newdata",
@@ -300,7 +310,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "object 'dose' not found"
+        "observedMessage": "object 'dose' not found",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "polrPredict condition 2 (a variable used in the formula is missing from newdata): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "rowNames length differs from the number of rows in newdata",
@@ -354,7 +369,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "rowNames must have the same length as newdata"
+        "observedMessage": "rowNames must have the same length as newdata",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "rowNames length must be compared with the number of rows in a data-frame object. The DSL cannot enumerate its columns or obtain its row count.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "newdata has no columns, so the number of rows cannot be determined",
@@ -398,7 +418,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "cannot determine the number of rows in newdata"
+        "observedMessage": "cannot determine the number of rows in newdata",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "polrPredict condition 4 (newdata has no columns, so the number of rows cannot be determined): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "rowNames is given without newdata and its length differs from the number of fitted observations",
@@ -444,7 +469,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "rowNames must have the same length as the fitted observations"
+        "observedMessage": "rowNames must have the same length as the fitted observations",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "When newdata is absent, the expected rowNames length is the number of observations retained in the fitted model frame; that count is stored in fit metadata.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

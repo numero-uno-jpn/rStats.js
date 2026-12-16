@@ -442,7 +442,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown chart type \"foo\""
+        "observedMessage": "unknown chart type \"foo\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an xbar, R or S chart is given data that is not a matrix (one row per group)",
@@ -467,7 +472,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "a \"xbar\" chart needs one row per group"
+        "observedMessage": "a \"xbar\" chart needs one row per group",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "an xbar, R or S chart is given data that is not a matrix (one row per group): this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "sizes are not given for a p chart",
@@ -491,7 +501,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "sample 'sizes' must be given for a p chart"
+        "observedMessage": "sample 'sizes' must be given for a p chart",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "sizes are not given for a p chart: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a c chart is given group sizes that are not all equal",
@@ -521,7 +536,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "all sizes must be be equal for a c chart"
+        "observedMessage": "all sizes must be be equal for a c chart",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.type == \"c\" and countDistinct(options.sizes) > 1",
+          "requires": [
+            "options.type",
+            "options.sizes"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "newdata does not have the same form (matrix or vector) as data",
@@ -557,7 +585,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "newdata must have the form of data"
+        "observedMessage": "newdata must have the form of data",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "newdata does not have the same form (matrix or vector) as data: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "newdata is given for a p chart without newsizes",
@@ -588,7 +621,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'newsizes' must be given for newdata"
+        "observedMessage": "'newsizes' must be given for newdata",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "newdata is given for a p chart without newsizes: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "confidenceLevel is not in the open interval (0, 1)",
@@ -615,7 +653,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "confidenceLevel must be in (0, 1)"
+        "observedMessage": "confidenceLevel must be in (0, 1)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.confidenceLevel <= 0 or options.confidenceLevel >= 1",
+          "requires": [
+            "options.confidenceLevel"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "nsigmas is not positive and neither confidenceLevel nor limits is given",
@@ -642,7 +692,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "nsigmas must be positive"
+        "observedMessage": "nsigmas must be positive",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "nsigmas is not positive and neither confidenceLevel nor limits is given: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -24,8 +24,17 @@
             "description": "Sample sizes in the first group, one value per study.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "frequency",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: Sample sizes in the first group, one value per study."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -93,8 +102,17 @@
             "description": "Sample sizes in the second group, one value per study.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "frequency",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: Sample sizes in the second group, one value per study."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -457,7 +475,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "metacont: sd must be finite and non-negative"
+        "observedMessage": "metacont: sd must be finite and non-negative",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The metacont condition depends on the derived quantity sd1, sd2, value, negative after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"metacont: sd must be finite and non-negative\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a mean m1 or m2 is not finite",
@@ -500,7 +523,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "metacont: means must be finite"
+        "observedMessage": "metacont: means must be finite",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The metacont condition is based on the retained set after mean, m1, m2, finite are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"metacont: means must be finite\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

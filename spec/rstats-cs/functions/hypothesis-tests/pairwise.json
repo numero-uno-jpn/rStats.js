@@ -24,8 +24,19 @@
             "description": "Arm-level study data: treatment labels and study labels, with sample sizes and either event counts or means and standard deviations.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "group",
+            "acceptedScales": [
+              "binary",
+              "nominal",
+              "ordinal"
+            ],
+            "notes": [
+              "Semantic evidence: Arm-level study data: treatment labels and study labels, with sample sizes and either event counts or means and standard deviations."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -189,7 +200,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Argument 'incr' must be larger equal 0."
+        "observedMessage": "Argument 'incr' must be larger equal 0.",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.incr < 0",
+          "requires": [
+            "options.incr"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "incr is NaN",
@@ -228,7 +251,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(options.incr)",
+          "requires": [
+            "options.incr"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "data contains a field that pairwise does not know",
@@ -266,7 +301,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for pairwise (known: treat, studlab, n, event, mean, sd)"
+        "observedMessage": "unknown option 'foo' for pairwise (known: treat, studlab, n, event, mean, sd)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The pairwise condition is based on the retained set after data, contains, field, that are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"unknown option 'foo' for pairwise (known: treat, studlab, n, event, mean, sd)\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -282,7 +282,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "length(Tr) != nrow(X)"
+        "observedMessage": "length(Tr) != nrow(X)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(tr) != length(x)",
+          "requires": [
+            "tr",
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.estimand is not ATT, ATE or ATC",
@@ -310,7 +323,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid 'estimand': ATX"
+        "observedMessage": "invalid 'estimand': ATX",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.estimand != \"ATT\" and options.estimand != \"ATE\" and options.estimand != \"ATC\"",
+          "requires": [
+            "options.estimand"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.M is not a positive integer",
@@ -338,7 +363,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'M' must be a positive integer"
+        "observedMessage": "'M' must be a positive integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.M < 1 or not isInteger(options.M)",
+          "requires": [
+            "options.M"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.caliper is not a positive finite number",
@@ -366,7 +403,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'caliper' must be a positive number"
+        "observedMessage": "'caliper' must be a positive number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(options.caliper) or options.caliper <= 0",
+          "requires": [
+            "options.caliper"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "tr contains NaN",
@@ -393,7 +442,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Match(): input includes NAs"
+        "observedMessage": "Match(): input includes NAs",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(tr)",
+          "requires": [
+            "tr"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x contains a non-finite value",
@@ -420,7 +481,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Match(): input includes NAs"
+        "observedMessage": "Match(): input includes NAs",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(x)",
+          "requires": [
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "tr contains only treated or only control observations",
@@ -445,7 +518,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Treatment indicator ('Tr') must contain both treatment and control observations"
+        "observedMessage": "Treatment indicator ('Tr') must contain both treatment and control observations",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "countDistinct(tr) != 2",
+          "requires": [
+            "tr"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

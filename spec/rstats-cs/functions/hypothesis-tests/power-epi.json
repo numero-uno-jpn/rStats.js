@@ -469,7 +469,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'n' must be positive and finite"
+        "observedMessage": "'n' must be positive and finite",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "n <= 0",
+          "requires": [
+            "n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "theta is zero",
@@ -491,7 +504,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'theta' must be positive and finite"
+        "observedMessage": "'theta' must be positive and finite",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "theta <= 0",
+          "requires": [
+            "theta"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "p lies outside [0, 1]",
@@ -513,7 +539,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'p' must be in [0, 1]"
+        "observedMessage": "'p' must be in [0, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "p < 0 or p > 1",
+          "requires": [
+            "p"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "psi lies outside [0, 1]",
@@ -535,7 +573,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'psi' must be in [0, 1]"
+        "observedMessage": "'psi' must be in [0, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "psi < 0 or psi > 1",
+          "requires": [
+            "psi"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "rho2 lies outside [0, 1]",
@@ -557,7 +607,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'rho2' must be in [0, 1]"
+        "observedMessage": "'rho2' must be in [0, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "rho2 < 0 or rho2 > 1",
+          "requires": [
+            "rho2"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.alpha lies outside [0, 1]",
@@ -582,7 +644,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'alpha' must be a probability in [0, 1]"
+        "observedMessage": "'alpha' must be a probability in [0, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "options.alpha < 0 or options.alpha > 1",
+          "requires": [
+            "options.alpha"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n is not a number",
@@ -604,7 +679,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'n' must be numeric"
+        "observedMessage": "'n' must be numeric",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The powerEpi check must distinguish the invalid type/value combination in n, number from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"'n' must be numeric\" remains a type-specific function check.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

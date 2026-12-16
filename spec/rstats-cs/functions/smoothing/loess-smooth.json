@@ -266,7 +266,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'length.out' must be a non-negative number"
+        "observedMessage": "'length.out' must be a non-negative number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.evaluation < 0",
+          "requires": [
+            "options.evaluation"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.evaluation is NaN",
@@ -297,7 +309,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "loessSmooth condition 1 (options.evaluation is NaN): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "fewer than two usable x values remain",
@@ -320,7 +337,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "span is too small"
+        "observedMessage": "span is too small",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The guard counts x values that remain usable after missing-value removal and any paired response filtering. The DSL cannot perform that row-aligned filtering and count.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not recognised",
@@ -350,7 +372,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for loessSmooth (known: span, degree, family, evaluation)"
+        "observedMessage": "unknown option 'foo' for loessSmooth (known: span, degree, family, evaluation)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -54,7 +54,16 @@
             "tsType": "Sample",
             "description": "Numbers of trials.",
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "frequency",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: Numbers of trials."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -140,7 +149,16 @@
             "tsType": "Sample",
             "description": "Numbers of trials in the groups, corresponding to `x`.",
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "frequency",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: Numbers of trials in the groups, corresponding to `x`."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -278,7 +296,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x', 'n' and 'score' must have the same length"
+        "observedMessage": "'x', 'n' and 'score' must have the same length",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The propTrendTest condition depends on the derived quantity score, vector, different, length after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'x', 'n' and 'score' must have the same length\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an element of n is zero",
@@ -303,7 +326,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "elements of 'n' must be positive and finite"
+        "observedMessage": "elements of 'n' must be positive and finite",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The propTrendTest condition depends on the derived quantity element, n, zero after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"elements of 'n' must be positive and finite\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an element of x is larger than the matching element of n",
@@ -328,7 +356,17 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "elements of 'x' must be between 0 and 'n'"
+        "observedMessage": "elements of 'x' must be between 0 and 'n'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "anyGreater(x, n)",
+          "requires": [],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "all proportions are 0",
@@ -355,7 +393,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "all proportions are 0 or all are 1: the test for trend is not defined"
+        "observedMessage": "all proportions are 0 or all are 1: the test for trend is not defined",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The propTrendTest condition concerns all, proportions in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"all proportions are 0 or all are 1: the test for trend is not defined\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "all proportions are 1",
@@ -382,7 +425,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "all proportions are 0 or all are 1: the test for trend is not defined"
+        "observedMessage": "all proportions are 0 or all are 1: the test for trend is not defined",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "When every non-missing score in propTrendTest is 1, the fitted trend has no score variation toward a lower proportion: the regression has no usable score contrast, so the function must reject the all-one boundary case. The DSL cannot derive the retained score/proportion relationship after missing-value filtering.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a non-missing score is infinite",
@@ -416,7 +464,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "non-missing scores must be finite"
+        "observedMessage": "non-missing scores must be finite",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The propTrendTest condition is based on the retained set after non, missing, score, infinite are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"non-missing scores must be finite\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "all non-missing scores are equal",
@@ -448,7 +501,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "at least 2 distinct non-missing scores are needed"
+        "observedMessage": "at least 2 distinct non-missing scores are needed",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The propTrendTest condition is based on the retained set after all, non, missing, scores are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"at least 2 distinct non-missing scores are needed\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "every score is NaN, so no group remains for the regression",
@@ -481,7 +539,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "no non-missing scores"
+        "observedMessage": "no non-missing scores",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For propTrendTest, every, score, NaN, so must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"no non-missing scores\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

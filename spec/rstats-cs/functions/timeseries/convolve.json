@@ -184,7 +184,21 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "length mismatch in convolution"
+        "observedMessage": "length mismatch in convolution",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.type == \"circular\" and not sameLength(x, y)",
+          "requires": [
+            "options.type",
+            "x",
+            "y"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "y is empty and type is \"open\"",
@@ -206,7 +220,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'y' must not be empty"
+        "observedMessage": "'y' must not be empty",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(y) == 0 and options.type == \"open\"",
+          "requires": [
+            "y",
+            "options.type"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "type is \"filter\" and y is longer than x",
@@ -235,7 +262,21 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'y' must not be longer than 'x' for type \"filter\""
+        "observedMessage": "'y' must not be longer than 'x' for type \"filter\"",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.type == \"filter\" and length(y) > length(x)",
+          "requires": [
+            "options.type",
+            "y",
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "y is empty and type is \"filter\"",
@@ -257,7 +298,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'y' must not be empty"
+        "observedMessage": "'y' must not be empty",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(y) == 0 and options.type == \"filter\"",
+          "requires": [
+            "y",
+            "options.type"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "type is not one of \"circular\", \"open\", \"filter\"",
@@ -285,7 +339,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'type' should be one of \"circular\", \"open\", \"filter\""
+        "observedMessage": "'type' should be one of \"circular\", \"open\", \"filter\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -645,7 +645,21 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02",
+            "sig-03"
+          ],
+          "expression": "not (isFinite(options.level) and options.level > 0 and options.level < 1)",
+          "requires": [
+            "options.level"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "rhs has a number of values different from the number of rows of L",
@@ -710,7 +724,22 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02",
+            "sig-03"
+          ],
+          "expression": "not sameLength(options.rhs, L)",
+          "requires": [
+            "options.rhs",
+            "L"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "rhs contains NaN or an infinite value",
@@ -767,7 +796,21 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02",
+            "sig-03"
+          ],
+          "expression": "not allFinite(options.rhs)",
+          "requires": [
+            "options.rhs"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options is not a plain object (for example null)",
@@ -820,7 +863,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "options must be a plain object; reject null, arrays, and other container types in the ordinary schema validator.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -87,7 +87,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'acf' must be of length two or more"
+        "observedMessage": "'acf' must be of length two or more",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(acf) < 2",
+          "requires": [
+            "acf"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a value of the sequence is missing or infinite",
@@ -111,7 +123,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing or infinite values in 'acf'"
+        "observedMessage": "missing or infinite values in 'acf'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(acf)",
+          "requires": [
+            "acf"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "acf[0] is not strictly positive",
@@ -133,7 +157,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'acf' is not positive definite"
+        "observedMessage": "'acf' is not positive definite",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The condition inspects the first element of the acf array (acf[0]); indexed paths are outside the fixed-path expression language, so this element cannot be addressed safely.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a partial autocorrelation has modulus 1 or more, so the sequence is not positive definite",
@@ -155,7 +184,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'acf' is not positive definite"
+        "observedMessage": "'acf' is not positive definite",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "acf2Ar condition 3 (a partial autocorrelation has modulus 1 or more, so the sequence is not positive definite): a numerical result or data-derived quantity must first be computed.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

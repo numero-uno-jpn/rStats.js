@@ -266,7 +266,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "only method = 'plug-in' is supported"
+        "observedMessage": "only method = 'plug-in' is supported",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The `method` option accepts only \"plug-in\"; validate this finite method choice with the ordinary form control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a newdata row has a different number of columns from the fitted model",
@@ -321,7 +326,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "newdata must be a finite matrix with the fitted number of columns"
+        "observedMessage": "newdata must be a finite matrix with the fitted number of columns",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "ldaPredict condition 1 (a newdata row has a different number of columns from the fitted model): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a newdata element is infinite",
@@ -377,7 +387,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "newdata must be a finite matrix with the fitted number of columns"
+        "observedMessage": "newdata must be a finite matrix with the fitted number of columns",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "ldaPredict condition 2 (a newdata element is infinite): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "dimen is 0",
@@ -426,7 +441,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "dimen must be between 1 and the number of discriminant dimensions"
+        "observedMessage": "dimen must be between 1 and the number of discriminant dimensions",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.dimen == 0",
+          "requires": [
+            "options.dimen"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

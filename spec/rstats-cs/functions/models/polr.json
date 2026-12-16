@@ -199,7 +199,9 @@
                       },
                       "meaning": "ordered"
                     },
-                    "description": "The categories lowest first (the order of the thresholds)."
+                    "description": "The categories lowest first (the order of the thresholds).",
+                    "role": "response",
+                    "provenance": "llm"
                   },
                   {
                     "keysFrom": "data",
@@ -211,7 +213,9 @@
                       },
                       "meaning": "reference-first"
                     },
-                    "description": "The first level is the reference (the baseline of treatment contrasts)."
+                    "description": "The first level is the reference (the baseline of treatment contrasts).",
+                    "role": "predictor",
+                    "provenance": "llm"
                   }
                 ],
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -330,6 +334,33 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: PolrOptions): PolrResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "ordinal"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "predictor",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "nominal"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -416,7 +447,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'maxit' must be a positive integer"
+        "observedMessage": "'maxit' must be a positive integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isInteger(options.maxit) and options.maxit > 0)",
+          "requires": [
+            "options.maxit"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.method is not one of the five supported links",
@@ -455,7 +498,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown method 'gumbel'"
+        "observedMessage": "unknown method 'gumbel'",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the formula has an offset() term and options.offset is also given",
@@ -501,7 +549,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "specify the offset in the formula or options, not both"
+        "observedMessage": "specify the offset in the formula or options, not both",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "polr condition 2 (the formula has an offset() term and options.offset is also given): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the response column is numeric rather than a factor",
@@ -537,7 +590,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "response must be a factor"
+        "observedMessage": "response must be a factor",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "polr condition 3 (the response column is numeric rather than a factor): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the response factor has fewer than three levels",
@@ -569,7 +627,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "response must have 3 or more levels"
+        "observedMessage": "response must have 3 or more levels",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The response factor is selected by the formula's left-hand side and its levels are stored in the data/factor metadata. The DSL cannot parse the formula and resolve that response column.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a prior weight is negative",
@@ -614,7 +677,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allNonNegativeFinite(options.weights)",
+          "requires": [
+            "options.weights"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an offset value is infinite",
@@ -662,7 +737,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "offset must contain finite values"
+        "observedMessage": "offset must contain finite values",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "polr condition 6 concerns an infinite offset value. The available aggregate finite check also rejects NaN; the missing-value check cannot isolate Infinity when both occur in the offset vector, so a safe exact guard is unavailable.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.start is given for a design with aliased (duplicate) columns",
@@ -714,7 +794,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "start cannot be given for a rank-deficient design; remove the aliased columns"
+        "observedMessage": "start cannot be given for a rank-deficient design; remove the aliased columns",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "polr condition 7 (options.start is given for a design with aliased (duplicate) columns): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

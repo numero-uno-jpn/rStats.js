@@ -86,9 +86,18 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "weight",
+                "acceptedScales": [
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: Multiply the residuals by the case weights. Default `false`."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -98,7 +107,16 @@
                 }
               }
             ],
+            "dataRole": "weight",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Residual type and whether to multiply by case weights."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "default": "typescript",
               "description": "tsdoc",
               "id": "typescript",
@@ -179,7 +197,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid residual type"
+        "observedMessage": "invalid residual type",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The residual type is restricted to the documented finite set of residual labels; validate it with the ordinary form-choice control.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

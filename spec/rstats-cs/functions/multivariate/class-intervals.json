@@ -24,8 +24,17 @@
             "description": "- the values",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: - the values"
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -746,7 +755,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for classIntervals (known: style, intervalClosure, dataPrecision, fixedBreaks, sdM, thr, iqrMult, type, method, algorithm, iterMax, nstart, rtimes, largeN, sampProp, warnLargeN, warnSmallN, level, scalest, gridsize, rangeX, truncate, iterBase, baseCenters, hclustMethod)"
+        "observedMessage": "unknown option 'foo' for classIntervals (known: style, intervalClosure, dataPrecision, fixedBreaks, sdM, thr, iqrMult, type, method, algorithm, iterMax, nstart, rtimes, largeN, sampProp, warnLargeN, warnSmallN, level, scalest, gridsize, rangeX, truncate, iterBase, baseCenters, hclustMethod)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "style is not one of the 14 listed styles",
@@ -773,7 +787,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "style must be one of \"fixed\", \"sd\", \"equal\", \"pretty\", \"quantile\", \"kmeans\", \"hclust\", \"bclust\", \"fisher\", \"jenks\", \"dpih\", \"headtails\", \"maximum\", \"box\""
+        "observedMessage": "style must be one of \"fixed\", \"sd\", \"equal\", \"pretty\", \"quantile\", \"kmeans\", \"hclust\", \"bclust\", \"fisher\", \"jenks\", \"dpih\", \"headtails\", \"maximum\", \"box\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "intervalClosure is neither \"left\" nor \"right\"",
@@ -800,7 +819,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "intervalClosure must be \"left\" or \"right\""
+        "observedMessage": "intervalClosure must be \"left\" or \"right\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x has no finite values",
@@ -821,7 +845,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "var has no finite values"
+        "observedMessage": "var has no finite values",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "classIntervals condition 3 (x has no finite values): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x has exactly one finite value",
@@ -841,7 +870,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "single unique value"
+        "observedMessage": "single unique value",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "classIntervals condition 4 (x has exactly one finite value): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n is not a whole number of at least 1",
@@ -865,7 +899,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "n must be a whole number of classes"
+        "observedMessage": "n must be a whole number of classes",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isInteger(n) and n >= 1)",
+          "requires": [
+            "n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "style is \"fixed\" and fixedBreaks has fewer than two values",
@@ -895,7 +941,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "style \"fixed\" needs fixedBreaks with at least two values"
+        "observedMessage": "style \"fixed\" needs fixedBreaks with at least two values",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.style == \"fixed\" and (options.fixedBreaks == null or length(options.fixedBreaks) < 2)",
+          "requires": [
+            "options.style"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -254,7 +254,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' and 'y' lengths differ"
+        "observedMessage": "'x' and 'y' lengths differ",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not sameLength(x, y)",
+          "requires": [
+            "x",
+            "y"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "rangeX is decreasing",
@@ -285,7 +298,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'rangeX' must be increasing"
+        "observedMessage": "'rangeX' must be increasing",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The two endpoints of `rangeX` must be read by position and compared in order. The DSL has no vector-indexing predicate for this two-element range.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "nPoints is negative",
@@ -313,7 +331,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'length.out' must be a non-negative number"
+        "observedMessage": "'length.out' must be a non-negative number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.nPoints < 0",
+          "requires": [
+            "options.nPoints"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "kernel is neither \"box\" nor \"normal\"",
@@ -341,7 +371,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'kernel' must be \"box\" or \"normal\""
+        "observedMessage": "'kernel' must be \"box\" or \"normal\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x is empty and neither rangeX nor xPoints is given, so there are no evaluation points",
@@ -361,7 +396,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "ksmooth: no data: give 'rangeX' or 'xPoints'"
+        "observedMessage": "ksmooth: no data: give 'rangeX' or 'xPoints'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(x) == 0 and options.rangeX == null and options.xPoints == null",
+          "requires": [
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

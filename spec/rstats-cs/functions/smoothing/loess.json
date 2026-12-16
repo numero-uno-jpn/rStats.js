@@ -24,8 +24,17 @@
             "description": "Predictor vector or matrix, with one row per observation.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "predictor",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Predictor vector or matrix, with one row per observation."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -43,8 +52,17 @@
             "description": "Numeric response for each observation.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric response for each observation."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -1026,7 +1044,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "span is too small"
+        "observedMessage": "span is too small",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(y) == 1",
+          "requires": [
+            "y"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the lengths of x and y differ",
@@ -1052,7 +1082,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "loess: 'x' and 'y' lengths differ"
+        "observedMessage": "loess: 'x' and 'y' lengths differ",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "loess condition 1 (the lengths of x and y differ): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a predictor or the response is NaN or infinite",
@@ -1081,7 +1116,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "NA/NaN/Inf in foreign function call (arg 2)"
+        "observedMessage": "NA/NaN/Inf in foreign function call (arg 2)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "loess condition 2 (a predictor or the response is NaN or infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "more than four predictors are given",
@@ -1126,7 +1166,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "only 1-4 predictors are allowed"
+        "observedMessage": "only 1-4 predictors are allowed",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The predictor count comes from the number of columns in matrix x or the number of formula terms resolved against data. The DSL cannot inspect matrix column count or formula terms.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "degree is not 0, 1 or 2",
@@ -1158,7 +1203,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'degree' must be 0, 1 or 2"
+        "observedMessage": "'degree' must be 0, 1 or 2",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The `degree` option accepts only 0, 1, or 2; validate this finite numeric choice with the ordinary form control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "span is zero",
@@ -1190,7 +1240,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "span is too small"
+        "observedMessage": "span is too small",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "options.span == 0",
+          "requires": [
+            "options.span"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "family is neither \"gaussian\" nor \"symmetric\"",
@@ -1222,7 +1285,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'family' must be \"gaussian\" or \"symmetric\""
+        "observedMessage": "'family' must be \"gaussian\" or \"symmetric\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "iterations is below 1",
@@ -1255,7 +1323,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "as.integer(iterations) > 0L is not TRUE"
+        "observedMessage": "as.integer(iterations) > 0L is not TRUE",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "options.iterations < 1",
+          "requires": [
+            "options.iterations"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -225,7 +225,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'nFreq' must be at least 1"
+        "observedMessage": "'nFreq' must be at least 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.nFreq < 1",
+          "requires": [
+            "options.nFreq"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "order is negative",
@@ -257,7 +269,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'order.max' must be >= 0"
+        "observedMessage": "'order.max' must be >= 0",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.order < 0",
+          "requires": [
+            "options.order"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "order is not below the length of x",
@@ -289,7 +313,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'order.max' must be < 'n.obs'"
+        "observedMessage": "'order.max' must be < 'n.obs'",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "specAr condition 2 (order is not below the length of x): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "frequency is 0 or below",
@@ -321,7 +350,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'frequency' must be positive"
+        "observedMessage": "'frequency' must be positive",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.frequency <= 0",
+          "requires": [
+            "options.frequency"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

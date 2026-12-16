@@ -103,9 +103,18 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "group",
+                "acceptedScales": [
+                  "binary"
+                ],
+                "notes": [
+                  "Semantic evidence: The option description identifies treat as the binary treatment values for a plain vector of weights."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -258,9 +267,18 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "group",
+                "acceptedScales": [
+                  "binary"
+                ],
+                "notes": [
+                  "Semantic evidence: The option description identifies treat as the binary treatment values for a plain vector of weights."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -378,7 +396,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'at' must be a positive number"
+        "observedMessage": "'at' must be a positive number",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "options.at <= 0",
+          "requires": [
+            "options.at"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "at is infinite",
@@ -406,7 +437,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'at' must be a positive number"
+        "observedMessage": "'at' must be a positive number",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "not isFinite(options.at)",
+          "requires": [
+            "options.at"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "at is NaN",
@@ -433,7 +477,20 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "not isFinite(options.at)",
+          "requires": [
+            "options.at"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "treat is given with a length different from the weights vector",
@@ -463,7 +520,21 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'treat' must have the length of 'w'"
+        "observedMessage": "'treat' must have the length of 'w'",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "length(options.treat) != length(w)",
+          "requires": [
+            "options.treat",
+            "w"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains a name that is not a known option",
@@ -490,7 +561,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for trimWeights (known: at, lower, treat)"
+        "observedMessage": "unknown option 'foo' for trimWeights (known: at, lower, treat)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "For trimWeights, options contains a name that is not a known option; this finite-choice or option-key rule can be rejected by the form validator before calling the library.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

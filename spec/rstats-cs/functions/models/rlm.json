@@ -196,9 +196,18 @@
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
+                "dataRole": "weight",
+                "acceptedScales": [
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: Non-negative observation weights, or a column name."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -511,6 +520,33 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: RlmOptions): RlmResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "predictor",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "nominal"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -595,7 +631,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "method must be 'M' or 'MM'"
+        "observedMessage": "method must be 'M' or 'MM'",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "maxit is not a positive integer",
@@ -632,7 +673,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "maxit must be a positive integer"
+        "observedMessage": "maxit must be a positive integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isInteger(options.maxit) and options.maxit > 0)",
+          "requires": [
+            "options.maxit"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an observation weight is negative",
@@ -674,7 +727,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
+          "requires": [
+            "options.weights"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the formula has no response",
@@ -708,7 +773,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid formula: the response must be a variable name followed by '~'"
+        "observedMessage": "invalid formula: the response must be a variable name followed by '~'",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "rlm condition 3 (the formula has no response): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "naAction is \"fail\" and a model variable contains a missing value",
@@ -747,7 +817,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing values in object"
+        "observedMessage": "missing values in object",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "rlm condition 4 (naAction is \"fail\" and a model variable contains a missing value): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "init is a string other than \"ls\" or \"lts\"",
@@ -784,7 +859,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "init must be 'ls', 'lts' or a numeric coefficient vector"
+        "observedMessage": "init must be 'ls', 'lts' or a numeric coefficient vector",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "A string init value must be ls or lts; numeric starting vectors are a separate accepted form, so validate the string branch with the ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "psi is \"hampel\" and the corners are not ordered 0 < a < b < c",
@@ -823,7 +903,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Hampel psi requires 0 < a < b < c"
+        "observedMessage": "Hampel psi requires 0 < a < b < c",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The rule depends on selecting the Hampel psi function and then checking the ordered tuning corners 0 < a < b < c. The psi input may be a function object, so its identity cannot be safely reduced to a fixed scalar path.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

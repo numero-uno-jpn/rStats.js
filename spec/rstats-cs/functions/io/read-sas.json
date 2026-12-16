@@ -212,7 +212,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "readSas: the file must be given as an ArrayBuffer or a typed array of its bytes"
+        "observedMessage": "readSas: the file must be given as an ArrayBuffer or a typed array of its bytes",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not a known option of readSas",
@@ -233,7 +238,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for readSas (known: encoding, colSelect, skip, nMax, dates)"
+        "observedMessage": "unknown option 'foo' for readSas (known: encoding, colSelect, skip, nMax, dates)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

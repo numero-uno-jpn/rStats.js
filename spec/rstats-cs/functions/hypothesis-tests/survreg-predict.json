@@ -106,9 +106,21 @@
                 "conditional": "newdata == null",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "covariate",
+                "acceptedScales": [
+                  "continuous",
+                  "ordinal",
+                  "binary",
+                  "nominal"
+                ],
+                "notes": [
+                  "Semantic evidence: New covariates, one row per case, without the intercept column. Default: the fit's own rows."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -195,7 +207,19 @@
                 }
               }
             ],
+            "dataRole": "covariate",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "nominal"
+            ],
+            "notes": [
+              "Semantic evidence: Prediction type, quantile probabilities and optional new covariates."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "default": "typescript",
               "description": "tsdoc",
               "id": "typescript",
@@ -306,7 +330,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid prediction type"
+        "observedMessage": "invalid prediction type",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "type is restricted to the documented prediction types; validate it with the ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "newX rows do not have the number of columns of the fitted coefficients",
@@ -378,7 +407,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "newX has the wrong number of columns"
+        "observedMessage": "newX has the wrong number of columns",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "survregPredict condition 1 (newX rows do not have the number of columns of the fitted coefficients): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "newStrata has a different length from newX",
@@ -452,7 +486,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "variable lengths differ (found for 'newStrata')"
+        "observedMessage": "variable lengths differ (found for 'newStrata')",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not sameLength(options.newStrata, options.newX)",
+          "requires": [
+            "options.newStrata",
+            "options.newX"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "newdata is given but the fit was not made from a formula",
@@ -521,7 +568,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "newdata needs a fit from survreg with a formula"
+        "observedMessage": "newdata needs a fit from survreg with a formula",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "survregPredict condition 3 (newdata is given but the fit was not made from a formula): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

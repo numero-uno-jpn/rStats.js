@@ -23,7 +23,16 @@
             "tsType": "readonly Counts[]",
             "description": "A 2 x 2 table of counts as an array of rows.",
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "frequency",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: A 2 x 2 table of counts as an array of rows."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -200,7 +209,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'table' must be a 2 x 2 table"
+        "observedMessage": "'table' must be a 2 x 2 table",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The oddsRatio condition compares table, does, two, rows across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"'table' must be a 2 x 2 table\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an entry of the table is negative",
@@ -227,7 +241,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'table[0][0]' must be a nonnegative integer"
+        "observedMessage": "'table[0][0]' must be a nonnegative integer",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The oddsRatio condition compares entry, table, negative across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"'table[0][0]' must be a nonnegative integer\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an entry of the table is not an integer",
@@ -254,7 +273,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'table[0][0]' must be a nonnegative integer"
+        "observedMessage": "'table[0][0]' must be a nonnegative integer",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The oddsRatio condition compares entry, table, integer across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"'table[0][0]' must be a nonnegative integer\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "all entries of the table are zero",
@@ -281,7 +305,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "all entries of the table are zero"
+        "observedMessage": "all entries of the table are zero",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The oddsRatio condition compares all, entries, table, zero across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"all entries of the table are zero\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the method is not one of the listed methods or an unambiguous abbreviation of one",
@@ -311,7 +340,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “midp”, “fisher”, “wald”, “score”"
+        "observedMessage": "'arg' should be one of “midp”, “fisher”, “wald”, “score”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the method is given as null",
@@ -340,7 +374,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The oddsRatio condition concerns method, given, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"'arg' must be NULL or a character vector\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the exact distribution of x11 given the margins has more than 2^23 values",
@@ -367,7 +406,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the exact distribution of the 2 x 2 table has 10000001 values, more than 2^23: use method \"wald\" or \"score\""
+        "observedMessage": "the exact distribution of the 2 x 2 table has 10000001 values, more than 2^23: use method \"wald\" or \"score\"",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The oddsRatio condition depends on the derived quantity exact, distribution, x11, given after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"the exact distribution of the 2 x 2 table has 10000001 values, more than 2^23: use method \"wald\" or \"score\"\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method is \"fisher\" and an entry is above 2^31 - 1",
@@ -397,7 +441,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'table' has entries too large for the conditional MLE (above 2^31 - 1): use method \"wald\" or \"score\""
+        "observedMessage": "'table' has entries too large for the conditional MLE (above 2^31 - 1): use method \"wald\" or \"score\"",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The oddsRatio condition concerns method, fisher, entry, above in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"'table' has entries too large for the conditional MLE (above 2^31 - 1): use method \"wald\" or \"score\"\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

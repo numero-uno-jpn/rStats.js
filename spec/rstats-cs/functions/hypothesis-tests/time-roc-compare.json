@@ -223,7 +223,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'bogus' for timeROCCompare (known: adjusted)"
+        "observedMessage": "unknown option 'bogus' for timeROCCompare (known: adjusted)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition is an option-choice or primitive field validation already handled by the form validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the adjusted option is given as null",
@@ -303,7 +308,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing value where TRUE/FALSE needed: 'adjusted' is null"
+        "observedMessage": "missing value where TRUE/FALSE needed: 'adjusted' is null",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.adjusted == null",
+          "requires": [
+            "options.adjusted"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the two fits dropped different subjects with missing values",
@@ -384,7 +401,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "timeROCCompare condition 2 (the two fits dropped different subjects with missing values): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

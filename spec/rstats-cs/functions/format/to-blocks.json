@@ -245,7 +245,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "toBlocks: 'digits' must be a whole number from 1 to 22: 0"
+        "observedMessage": "toBlocks: 'digits' must be a whole number from 1 to 22: 0",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isInteger(options.digits) and options.digits >= 1 and options.digits <= 22)",
+          "requires": [
+            "options.digits"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "digits is NaN",
@@ -267,7 +279,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "This condition singles out NaN specifically. The available numeric predicate isFinite returns false for both NaN and positive/negative Infinity, and the DSL has no NaN-only predicate; using it would conflate distinct error conditions.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "digits is null",
@@ -287,7 +304,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "locale is a string rather than a locale object",
@@ -308,7 +330,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "toBlocks: 'locale' must be a locale object such as localeJa(), not \"ja\""
+        "observedMessage": "toBlocks: 'locale' must be a locale object such as localeJa(), not \"ja\"",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The locale input must be an instance of the FormatLocale object shape, not merely a string. The restricted DSL has no type/instance predicate for distinguishing a locale object from a string, so this cannot be expressed as a safe scalar guard.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "locale is null",
@@ -328,7 +355,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

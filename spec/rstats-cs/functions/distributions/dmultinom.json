@@ -47,8 +47,17 @@
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "frequency",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: - Counts, a vector of K non-negative integers."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "verified",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -207,7 +216,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "x and prob must have the same length"
+        "observedMessage": "x and prob must have the same length",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not sameLength(x, prob)",
+          "requires": [
+            "x",
+            "prob"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a prob element is negative",
@@ -232,7 +254,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "probabilities must be finite and non-negative"
+        "observedMessage": "probabilities must be finite and non-negative",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "allFinite(prob) and not allNonNegativeFinite(prob)",
+          "requires": [
+            "prob"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a prob element is non-finite",
@@ -259,7 +293,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "probabilities must be finite and non-negative"
+        "observedMessage": "probabilities must be finite and non-negative",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(prob)",
+          "requires": [
+            "prob"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "all prob elements are 0",
@@ -284,7 +330,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "probabilities must not all be 0"
+        "observedMessage": "probabilities must not all be 0",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(prob) > 0 and allNonNegativeFinite(prob) and countNonZero(prob) == 0",
+          "requires": [
+            "prob"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an x element is negative",
@@ -309,7 +367,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "x must be non-negative integers"
+        "observedMessage": "x must be non-negative integers",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "allFinite(x) and not allNonNegativeFinite(x)",
+          "requires": [
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an x element is not an integer",
@@ -334,7 +404,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "x must be non-negative integers"
+        "observedMessage": "x must be non-negative integers",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allInteger(x)",
+          "requires": [
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.size differs from the sum of x",
@@ -364,7 +446,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "size must equal the sum of x"
+        "observedMessage": "size must equal the sum of x",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The condition compares options.size with the sum of every count in x. The DSL has no sum/reduction predicate, so it cannot calculate the vector total from the fixed input path.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

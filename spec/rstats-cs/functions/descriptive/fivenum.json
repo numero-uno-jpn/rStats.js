@@ -21,7 +21,16 @@
             "required": true,
             "description": "Numeric observations; NaN values are always omitted.",
             "tsType": "Sample",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric observations; NaN values are always omitted."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "tsType": "typescript"
             }
           }

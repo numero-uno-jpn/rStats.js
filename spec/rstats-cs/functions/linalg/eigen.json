@@ -160,7 +160,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the matrix must be square (got 2 x 3)"
+        "observedMessage": "the matrix must be square (got 2 x 3)",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "eigen condition 0 (x is not square (rows and columns differ)): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x has zero dimension (an empty matrix)",
@@ -178,7 +183,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the matrix has zero dimension"
+        "observedMessage": "the matrix has zero dimension",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "eigen condition 1 (x has zero dimension (an empty matrix)): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x contains a NaN entry",
@@ -207,7 +217,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the matrix contains NaN or infinite values"
+        "observedMessage": "the matrix contains NaN or infinite values",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "anyMissing(x)",
+          "requires": [
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x contains an infinite entry",
@@ -236,7 +258,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the matrix contains NaN or infinite values"
+        "observedMessage": "the matrix contains NaN or infinite values",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "eigen condition 3 examines whether the matrix contains an infinite entry. The available aggregate finite check also rejects NaN; the missing-value check cannot isolate Infinity when both occur in the matrix, so a safe exact guard is unavailable.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

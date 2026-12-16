@@ -317,7 +317,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "DeLong's interval needs at least 2 controls and 2 cases"
+        "observedMessage": "DeLong's interval needs at least 2 controls and 2 cases",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The ciAuc condition depends on the derived quantity DeLong, s, interval, requested after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"DeLong's interval needs at least 2 controls and 2 cases\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a partial AUC is requested with method \"delong\"",
@@ -358,7 +363,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "DeLong method is not supported for partial AUC. Use method=\"bootstrap\" instead."
+        "observedMessage": "DeLong method is not supported for partial AUC. Use method=\"bootstrap\" instead.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The ciAuc condition concerns partial, AUC, requested, method in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"DeLong method is not supported for partial AUC. Use method=\"bootstrap\" instead.\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "confLevel is outside [0, 1]",
@@ -395,7 +405,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "confLevel must be a number between 0 and 1"
+        "observedMessage": "confLevel must be a number between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.confLevel < 0 or options.confLevel > 1",
+          "requires": [
+            "options.confLevel"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "bootN is not an integer from 1 to 2^24",
@@ -433,7 +455,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "bootN must be an integer from 1 to 2^24"
+        "observedMessage": "bootN must be an integer from 1 to 2^24",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.bootN < 1 or options.bootN > 16777216 or not isInteger(options.bootN)",
+          "requires": [
+            "options.bootN"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method is not one of the choices, or an unambiguous abbreviation of them",
@@ -470,7 +504,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “delong”, “bootstrap”"
+        "observedMessage": "'arg' should be one of “delong”, “bootstrap”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the bootstrap is stratified and the curve has fewer than 2 controls or fewer than 2 cases",
@@ -504,7 +543,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "a stratified bootstrap needs at least 2 controls and 2 cases"
+        "observedMessage": "a stratified bootstrap needs at least 2 controls and 2 cases",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The ciAuc condition depends on the derived quantity bootstrap, stratified, curve, fewer after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"a stratified bootstrap needs at least 2 controls and 2 cases\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

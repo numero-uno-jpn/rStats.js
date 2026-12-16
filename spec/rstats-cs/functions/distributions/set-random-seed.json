@@ -115,7 +115,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unsupported RNG kind code 10404 (supported: 10403, 403, 10407, 407)"
+        "observedMessage": "unsupported RNG kind code 10404 (supported: 10403, 403, 10407, 407)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The first state element must be one of the four supported RNG kind codes 10403, 403, 10407, or 407; validate the RNG-state discriminant in the ordinary state-schema validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the L'Ecuyer-CMRG state does not have 7 integers",
@@ -138,7 +143,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the random seed state of L'Ecuyer-CMRG must have 7 integers"
+        "observedMessage": "the random seed state of L'Ecuyer-CMRG must have 7 integers",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The expression `length(state) != 7` also evaluates true for a recorded valid setRandomSeed call. It therefore violates the required false-on-valid-input property for \"the L'Ecuyer-CMRG state does not have 7 integers\"; the available input context does not support a narrower safe guard, so this condition remains a function-level validation.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a state element is not a 32-bit integer",
@@ -164,7 +174,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the random seed state must hold 32-bit integers"
+        "observedMessage": "the random seed state must hold 32-bit integers",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "Every RNG-state element must be a signed 32-bit integer; validate the element type and range in the ordinary state-schema validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the L'Ecuyer-CMRG seeds are invalid, here the first three are all zero",
@@ -190,7 +205,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid L'Ecuyer-CMRG state: the first three seeds must be below 4294967087 and not all zero, the last three below 4294944443"
+        "observedMessage": "invalid L'Ecuyer-CMRG state: the first three seeds must be below 4294967087 and not all zero, the last three below 4294944443",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "For an L'Ecuyer-CMRG state, the first three seed words cannot all be zero; enforce this state-specific invariant in the ordinary RNG-state validator.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

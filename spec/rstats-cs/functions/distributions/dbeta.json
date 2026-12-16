@@ -116,7 +116,12 @@
       {
         "when": "options contains a key outside the function's documented option set",
         "message": "An unknown-option TypeError is raised for dbeta.",
-        "kind": "TypeError"
+        "kind": "TypeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": []

@@ -325,7 +325,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "wpRmanova: exactly one of 'n', 'f' and 'power' must be left out (or null)"
+        "observedMessage": "wpRmanova: exactly one of 'n', 'f' and 'power' must be left out (or null)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.n != null and options.f != null and options.power != null",
+          "requires": [
+            "options"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the number of measurements nm is less than 2",
@@ -348,7 +360,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "wpRmanova: there must be at least 2 measurements (nm >= 2)"
+        "observedMessage": "wpRmanova: there must be at least 2 measurements (nm >= 2)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.nm < 2",
+          "requires": [
+            "options.nm"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the between-effect test (type 0) is requested with only one group",
@@ -372,7 +396,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "wpRmanova: the between-effect test needs at least 2 groups (ng >= 2)"
+        "observedMessage": "wpRmanova: the between-effect test needs at least 2 groups (ng >= 2)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.type == 0 and options.ng == 1",
+          "requires": [
+            "options.type",
+            "options.ng"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "nscor lies below 1/(nm − 1)",
@@ -396,7 +433,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "wpRmanova: 'nscor' must be in [1/(nm - 1), 1] = [0.3333333333333333, 1]"
+        "observedMessage": "wpRmanova: 'nscor' must be in [1/(nm - 1), 1] = [0.3333333333333333, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.nm >= 2 and (options.nm - 1) * options.nscor < 1",
+          "requires": [
+            "options.nm",
+            "options.nscor"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alpha is not strictly between 0 and 1",
@@ -420,7 +470,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "wpRmanova: 'alpha' must be strictly between 0 and 1"
+        "observedMessage": "wpRmanova: 'alpha' must be strictly between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.alpha <= 0 or options.alpha >= 1",
+          "requires": [
+            "options.alpha"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the given sample size n does not exceed the number of groups ng",
@@ -443,7 +505,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "wpRmanova: 'n' must exceed the number of groups 'ng' (and be finite)"
+        "observedMessage": "wpRmanova: 'n' must exceed the number of groups 'ng' (and be finite)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.n != null and options.n <= options.ng",
+          "requires": [
+            "options.n",
+            "options.ng"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the sample size is to be solved for but f is 0, so the power is alpha at every n",
@@ -466,7 +541,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "wpRmanova: the sample size cannot be determined when 'f' is 0: the power is alpha at every n"
+        "observedMessage": "wpRmanova: the sample size cannot be determined when 'f' is 0: the power is alpha at every n",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.n == null and options.f == 0",
+          "requires": [
+            "options"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "type is not 0, 1 or 2",
@@ -490,7 +577,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "wpRmanova: 'type' must be 0 (between), 1 (within) or 2 (interaction)"
+        "observedMessage": "wpRmanova: 'type' must be 0 (between), 1 (within) or 2 (interaction)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The type parameter is restricted to the three literal values 0, 1, and 2; this is finite-choice validation.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

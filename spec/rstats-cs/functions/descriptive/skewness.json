@@ -24,8 +24,17 @@
             "description": "Numeric sample.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric sample."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -167,7 +176,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Invalid 'type' argument."
+        "observedMessage": "Invalid 'type' argument.",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.type != 1 and options.type != 2 and options.type != 3",
+          "requires": [
+            "options.type"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "type is 2 and fewer than 3 complete observations remain",
@@ -191,7 +212,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Need at least 3 complete observations."
+        "observedMessage": "Need at least 3 complete observations.",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "type is 2 and fewer than 3 complete observations remain: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains a name that is not a known option",
@@ -216,7 +242,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for skewness (known: type)"
+        "observedMessage": "unknown option 'foo' for skewness (known: type)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

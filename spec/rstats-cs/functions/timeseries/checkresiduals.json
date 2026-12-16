@@ -24,8 +24,17 @@
             "description": "Model residuals or a numeric residual series.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Model residuals or a numeric residual series."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -203,7 +212,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "checkresiduals: 'frequency' must be positive"
+        "observedMessage": "checkresiduals: 'frequency' must be positive",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.frequency <= 0",
+          "requires": [
+            "options.frequency"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "df is negative",
@@ -235,7 +256,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "checkresiduals: 'df' must be at least 0"
+        "observedMessage": "checkresiduals: 'df' must be at least 0",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.df < 0",
+          "requires": [
+            "options.df"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the residual series has no observations",
@@ -253,7 +286,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'ts' object must have one or more observations"
+        "observedMessage": "'ts' object must have one or more observations",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "checkresiduals condition 2 (the residual series has no observations): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

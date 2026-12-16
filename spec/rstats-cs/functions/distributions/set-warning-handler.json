@@ -87,7 +87,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "handler must be a function or null"
+        "observedMessage": "handler must be a function or null",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "handler must be either a function or null; enforce this function-or-null union type in the ordinary argument validator.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

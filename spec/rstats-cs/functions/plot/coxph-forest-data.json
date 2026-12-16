@@ -129,7 +129,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "coxphForestData needs a coxph fit from a formula"
+        "observedMessage": "coxphForestData needs a coxph fit from a formula",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "coxphForestData condition 0 (the fit argument is not a coxph result created from a formula): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

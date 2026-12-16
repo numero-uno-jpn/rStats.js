@@ -24,8 +24,17 @@
             "description": "Numeric time-series observations.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric time-series observations."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -160,7 +169,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "meanf: the series is empty"
+        "observedMessage": "meanf: the series is empty",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "meanf condition 0 (the series is empty after missing values are removed): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

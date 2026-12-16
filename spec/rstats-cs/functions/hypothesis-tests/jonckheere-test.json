@@ -43,8 +43,19 @@
             "description": "Group labels, parallel to `x`, in the order of the alternative.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "group",
+            "acceptedScales": [
+              "binary",
+              "nominal",
+              "ordinal"
+            ],
+            "notes": [
+              "Semantic evidence: Group labels, parallel to `x`, in the order of the alternative."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -259,7 +270,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid variant \"foo\""
+        "observedMessage": "invalid variant \"foo\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "variant is \"clinfun\" and exact is given",
@@ -292,7 +308,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "clinfun's jonckheere.test has no option 'exact'"
+        "observedMessage": "clinfun's jonckheere.test has no option 'exact'",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The jonckheereTest condition concerns variant, clinfun, exact, given, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"clinfun's jonckheere.test has no option 'exact'\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "all observations are in the same group (DescTools variant)",
@@ -322,7 +343,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "all observations are in the same group"
+        "observedMessage": "all observations are in the same group",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For jonckheereTest, all, observations, same, group must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"all observations are in the same group\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alternative is not one of the allowed choices",
@@ -354,7 +380,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “two.sided”, “increasing”, “decreasing”"
+        "observedMessage": "'arg' should be one of “two.sided”, “increasing”, “decreasing”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alternative is null",
@@ -385,7 +416,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "jonckheereTest condition 4: alternative is explicitly null. Null is not one of the supported alternative labels, so the ordinary form-choice validator must reject it before the function is called.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

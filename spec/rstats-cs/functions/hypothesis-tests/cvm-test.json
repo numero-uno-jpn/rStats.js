@@ -24,8 +24,17 @@
             "description": "Numeric sample; `NaN` values are omitted. At least 8 observations are required.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric sample; `NaN` values are omitted. At least 8 observations are required."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -107,7 +116,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "sample size must be greater than 7"
+        "observedMessage": "sample size must be greater than 7",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The cvmTest condition is based on the retained set after fewer, values, remain, NaN are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"sample size must be greater than 7\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a NaN value is present so that only 7 values remain after it is dropped",
@@ -136,7 +150,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "sample size must be greater than 7"
+        "observedMessage": "sample size must be greater than 7",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The cvmTest condition is based on the retained set after NaN, value, present, so are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"sample size must be greater than 7\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

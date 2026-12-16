@@ -196,7 +196,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "rsmirnov: 'sizes' must be two sample sizes"
+        "observedMessage": "rsmirnov: 'sizes' must be two sample sizes",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(sizes) != 2",
+          "requires": [
+            "sizes"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a sample size is zero, negative or not an integer",
@@ -218,7 +230,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "rsmirnov: the sample sizes must be positive integers"
+        "observedMessage": "rsmirnov: the sample sizes must be positive integers",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(sizes) == 2 and (not allInteger(sizes) or not allNonNegativeFinite(sizes) or countNonZero(sizes) < 2)",
+          "requires": [
+            "sizes"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "z does not have m + n values",
@@ -247,7 +271,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "rsmirnov: 'z' must have m + n values"
+        "observedMessage": "rsmirnov: 'z' must have m + n values",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "z must have length m+n, but m and n are the two elements of the sizes vector. The DSL cannot index that vector or reduce its entries to calculate m+n.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alternative is not one of the three allowed strings",
@@ -286,7 +315,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "rsmirnov: 'alternative' must be \"two.sided\", \"less\" or \"greater\""
+        "observedMessage": "rsmirnov: 'alternative' must be \"two.sided\", \"less\" or \"greater\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "rsmirnov condition 3 (alternative is not one of the three allowed strings): the alternative argument is a finite set of supported hypothesis labels and belongs in the ordinary form-choice validator.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

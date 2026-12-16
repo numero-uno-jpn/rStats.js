@@ -24,8 +24,17 @@
             "description": "Forecast errors from the first forecasting method, aligned by observation.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Forecast errors from the first forecasting method, aligned by observation."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -43,8 +52,17 @@
             "description": "Forecast errors from the second forecasting method, aligned with `e1`.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Forecast errors from the second forecasting method, aligned with `e1`."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -132,9 +150,18 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "response",
+                "acceptedScales": [
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: Power applied to absolute forecast errors before comparing losses."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -233,7 +260,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "h must be at least 1"
+        "observedMessage": "h must be at least 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.h < 1",
+          "requires": [
+            "options.h"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "h is larger than the number of forecast errors",
@@ -263,7 +302,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "h cannot be longer than the number of forecast errors"
+        "observedMessage": "h cannot be longer than the number of forecast errors",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The horizon h is compared with the number of usable paired forecast errors after alignment and missing-value handling. That usable error count is not a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "e1 and e2 have different lengths",
@@ -289,7 +333,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "dmTest: e1 and e2 must have the same length"
+        "observedMessage": "dmTest: e1 and e2 must have the same length",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not sameLength(e1, e2)",
+          "requires": [
+            "e1",
+            "e2"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alternative is not one of the allowed values",
@@ -319,7 +376,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of \"two.sided\", \"less\", \"greater\""
+        "observedMessage": "'arg' should be one of \"two.sided\", \"less\", \"greater\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the loss differential has a missing value between its first and last valid times",
@@ -350,7 +412,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "time series contains internal NAs"
+        "observedMessage": "time series contains internal NAs",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "dmTest condition 4 (the loss differential has a missing value between its first and last valid times): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "all times contain a missing value",
@@ -377,7 +444,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "all times contain an NA"
+        "observedMessage": "all times contain an NA",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "The condition refers to time values that are not exposed as a fixed input path by this overload; the available inputs are the two error vectors and options.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the variance of the DM statistic is zero at horizon 1",
@@ -408,7 +480,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Variance of DM statistic is zero"
+        "observedMessage": "Variance of DM statistic is zero",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "dmTest condition 6 (the variance of the DM statistic is zero at horizon 1): a numerical result or data-derived quantity must first be computed.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

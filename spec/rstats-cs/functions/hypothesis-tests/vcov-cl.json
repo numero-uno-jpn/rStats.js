@@ -267,7 +267,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'fit' must be the result of lm or glm"
+        "observedMessage": "'fit' must be the result of lm or glm",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "vcovCL condition 0 (fit is not the result of lm or glm): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "cluster has a different number of labels than the observations used by the fit",
@@ -311,7 +316,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "number of observations in 'cluster' and 'estfun()' do not match"
+        "observedMessage": "number of observations in 'cluster' and 'estfun()' do not match",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The cluster vector length must be compared with the number of observations retained by the fitted model; that fitted row count is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the clustering has fewer than two distinct clusters",
@@ -356,7 +366,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "at least two clusters are needed"
+        "observedMessage": "at least two clusters are needed",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "countDistinct(options.cluster) < 2",
+          "requires": [
+            "options.cluster"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "type is HC1 and there are not more observations than coefficients",
@@ -392,7 +414,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "HC1 covariances need more observations than coefficients"
+        "observedMessage": "HC1 covariances need more observations than coefficients",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "vcovCL condition 3 (type is HC1 and there are not more observations than coefficients): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "type is not one of the listed choices",
@@ -432,7 +459,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “HC”, “HC0”, “HC1”, “HC2”, “HC3”"
+        "observedMessage": "'arg' should be one of “HC”, “HC0”, “HC1”, “HC2”, “HC3”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition is an option-choice or primitive field validation already handled by the form validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "cadjust is not true or false",
@@ -472,7 +504,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'cadjust' must be true or false"
+        "observedMessage": "'cadjust' must be true or false",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "cadjust is a boolean option; reject values other than true or false in the ordinary primitive-type validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "cluster is neither an array of labels nor an array of such arrays",
@@ -512,7 +549,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'cluster' must be an array of labels or an array of such arrays"
+        "observedMessage": "'cluster' must be an array of labels or an array of such arrays",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "vcovCL condition 6 (cluster is neither an array of labels nor an array of such arrays): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

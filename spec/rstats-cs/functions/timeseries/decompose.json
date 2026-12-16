@@ -190,7 +190,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "time series has no or less than 2 periods"
+        "observedMessage": "time series has no or less than 2 periods",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.frequency <= 1",
+          "requires": [
+            "options.frequency"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x has fewer than two complete periods (length less than 2 * frequency)",
@@ -218,7 +230,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "time series has no or less than 2 periods"
+        "observedMessage": "time series has no or less than 2 periods",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(x) < 2 * options.frequency",
+          "requires": [
+            "x",
+            "options.frequency"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

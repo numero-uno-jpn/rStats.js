@@ -127,7 +127,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'n.ahead' is NA"
+        "observedMessage": "'n.ahead' is NA",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "anyMissing(nAhead)",
+          "requires": [
+            "nAhead"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "nAhead is null (NA), which is not documented as nullable",
@@ -162,7 +174,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'n.ahead' is NA"
+        "observedMessage": "'n.ahead' is NA",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The recorded error trigger for predictAr#1 evaluates false under `nAhead == null`, so the expression misses the observed condition \"nAhead is null (NA), which is not documented as nullable\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -135,10 +135,22 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "covariate",
+                "acceptedScales": [
+                  "continuous",
+                  "ordinal",
+                  "binary",
+                  "nominal"
+                ],
+                "notes": [
+                  "Semantic evidence: Censoring weights: `\"marginal\"` (default, Kaplan-Meier), `\"cox\"` or `\"aalen\"` (models of the censoring with the\nmarker and `otherMarkers` as covariates)."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "acceptedValues": "typescript",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -155,8 +167,20 @@
                 "description": "Further covariates of the censoring model (one row per subject), for `\"cox\"` and `\"aalen\"`.",
                 "constraints": [],
                 "llmModel": "anthropic/claude-haiku-5.5",
+                "dataRole": "covariate",
+                "acceptedScales": [
+                  "continuous",
+                  "ordinal",
+                  "binary",
+                  "nominal"
+                ],
+                "notes": [
+                  "Semantic evidence: Further covariates of the censoring model (one row per subject), for `\"cox\"` and `\"aalen\"`."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -312,7 +336,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "weighting must be marginal for computing the iid representation (as R)"
+        "observedMessage": "weighting must be marginal for computing the iid representation (as R)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.iid == true and options.weighting != \"marginal\"",
+          "requires": [
+            "options.iid"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not one of the known timeROC options",
@@ -353,7 +389,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for timeROC (known: times, cause, weighting, otherMarkers, iid, roc)"
+        "observedMessage": "unknown option 'foo' for timeROC (known: times, cause, weighting, otherMarkers, iid, roc)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition is an option-choice or primitive field validation already handled by the form validator.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

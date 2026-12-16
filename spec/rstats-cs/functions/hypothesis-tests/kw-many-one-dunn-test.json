@@ -24,8 +24,17 @@
             "description": "Numeric response values.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric response values."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -246,7 +255,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "kwManyOneDunnTest condition 0: alternative is explicitly null. Null is not one of the supported alternative labels, so the ordinary form-choice validator must reject it before the function is called.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alternative is a string that matches none of the allowed alternatives",
@@ -288,7 +302,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid alternative \"both\" (expected \"two.sided\", \"less\" or \"greater\")"
+        "observedMessage": "invalid alternative \"both\" (expected \"two.sided\", \"less\" or \"greater\")",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "alternative is a string that matches none of the allowed alternatives: this requires data-structure inspection or a computation outside the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains a field name that is not known to kwManyOneDunnTest",
@@ -330,7 +349,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for kwManyOneDunnTest (known: pAdjustMethod, alternative)"
+        "observedMessage": "unknown option 'foo' for kwManyOneDunnTest (known: pAdjustMethod, alternative)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "pAdjustMethod is given as null",
@@ -372,7 +396,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' must be NULL or a character vector: 'pAdjustMethod' is null"
+        "observedMessage": "'arg' must be NULL or a character vector: 'pAdjustMethod' is null",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The kwManyOneDunnTest condition concerns pAdjustMethod, given, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"'arg' must be NULL or a character vector: 'pAdjustMethod' is null\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

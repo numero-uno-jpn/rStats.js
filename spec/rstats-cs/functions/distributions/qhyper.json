@@ -213,7 +213,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for qhyper (known: lowerTail, logP)"
+        "observedMessage": "unknown option 'foo' for qhyper (known: lowerTail, logP)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition is an option-choice or primitive field validation already handled by the form validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the internal limit check fails for very large parameters, where the standard deviation exceeds 2^21 (the check applies when limitTime is set)",
@@ -234,7 +239,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "qhyper: m = 100000000000000, n = 100000000000000, k = 100000000000000 has a standard deviation of about 3.54e+6 (at most 2^21)"
+        "observedMessage": "qhyper: m = 100000000000000, n = 100000000000000, k = 100000000000000 has a standard deviation of about 3.54e+6 (at most 2^21)",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The limit is determined by the hypergeometric standard deviation and the internal table/iteration limitTime calculation; it requires evaluating the distribution's work estimate, not a simple bound on one input.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

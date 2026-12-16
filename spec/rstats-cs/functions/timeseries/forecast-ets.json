@@ -234,7 +234,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Forecast horizon out of bounds"
+        "observedMessage": "Forecast horizon out of bounds",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.h < 1",
+          "requires": [
+            "options.h"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains a name that is not a known forecastEts option",
@@ -271,7 +283,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for forecastEts (known: h, level, npaths, seed, biasadj)"
+        "observedMessage": "unknown option 'foo' for forecastEts (known: h, level, npaths, seed, biasadj)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

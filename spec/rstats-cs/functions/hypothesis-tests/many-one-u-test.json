@@ -24,8 +24,17 @@
             "description": "Response values.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Response values."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -43,8 +52,19 @@
             "description": "Group labels, parallel to `x` (groups in the order of the sorted labels).",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "group",
+            "acceptedScales": [
+              "binary",
+              "nominal",
+              "ordinal"
+            ],
+            "notes": [
+              "Semantic evidence: Group labels, parallel to `x` (groups in the order of the sorted labels)."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -240,7 +260,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "for 'p.adjust.method = single-step' at least\n\n                      k = 3 groups are required."
+        "observedMessage": "for 'p.adjust.method = single-step' at least\n\n                      k = 3 groups are required.",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For manyOneUTest, default, single, step, adjustment must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"for 'p.adjust.method = single-step' at least\n\n                      k = 3 groups are required.\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alternative is null",
@@ -282,7 +307,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "option 'alternative' of manyOneUTest is null (R's NA); leave it out for its default"
+        "observedMessage": "option 'alternative' of manyOneUTest is null (R's NA); leave it out for its default",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "manyOneUTest condition 1: alternative is explicitly null. Null is not one of the supported alternative labels, so the ordinary form-choice validator must reject it before the function is called.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alternative is a string that is not a permitted alternative",
@@ -324,7 +354,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid alternative \"up\" (expected \"two.sided\", \"less\" or \"greater\")"
+        "observedMessage": "invalid alternative \"up\" (expected \"two.sided\", \"less\" or \"greater\")",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "alternative is a string that is not a permitted alternative: this requires data-structure inspection or a computation outside the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not recognised",
@@ -366,7 +401,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for manyOneUTest (known: pAdjustMethod, alternative)"
+        "observedMessage": "unknown option 'foo' for manyOneUTest (known: pAdjustMethod, alternative)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "pAdjustMethod is null, which is not permitted",
@@ -408,7 +448,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' must be NULL or a character vector: 'pAdjustMethod' is null"
+        "observedMessage": "'arg' must be NULL or a character vector: 'pAdjustMethod' is null",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The manyOneUTest condition concerns pAdjustMethod, which, permitted, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"'arg' must be NULL or a character vector: 'pAdjustMethod' is null\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

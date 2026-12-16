@@ -110,9 +110,19 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "time",
+                "acceptedScales": [
+                  "survival-time",
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: The name of the stop variable. When given, it holds the split stop times and the response's time variable keeps\nits values (as R's survSplit with `end`, also for a plain variable; a name of another va…"
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -217,7 +227,9 @@
                       "count": 2,
                       "meaning": "binary"
                     },
-                    "description": "[<censored value>, <event value>]; a value not listed is missing."
+                    "description": "[<censored value>, <event value>]; a value not listed is missing.",
+                    "role": "event",
+                    "provenance": "llm"
                   }
                 ],
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -243,6 +255,34 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options: SurvSplitOptions): DataFrame",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-call-argument",
+              "call": "Surv",
+              "position": 1
+            },
+            "role": "time",
+            "acceptedScales": [
+              "survival-time",
+              "continuous"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-call-argument",
+              "call": "Surv",
+              "position": 2
+            },
+            "role": "event",
+            "acceptedScales": [
+              "binary",
+              "nominal"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -301,7 +341,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "data must be an object of columns"
+        "observedMessage": "data must be an object of columns",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "survSplit condition 0 (data is not an object of columns (null or a non-object)): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "cut is not an array of numbers",
@@ -332,7 +377,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "cut must be a vector of finite numbers"
+        "observedMessage": "cut must be a vector of finite numbers",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "survSplit condition 1 (cut is not an array of numbers): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a cut point is not finite",
@@ -367,7 +417,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "cut must be a vector of finite numbers"
+        "observedMessage": "cut must be a vector of finite numbers",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(options.cut)",
+          "requires": [
+            "options.cut"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the left side of the formula is not a Surv call",
@@ -400,7 +462,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the response must be Surv(time, status) or Surv(start, stop, status)"
+        "observedMessage": "the response must be Surv(time, status) or Surv(start, stop, status)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "survSplit condition 3 (the left side of the formula is not a Surv call): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the Surv call has one argument instead of two or three",
@@ -433,7 +500,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Surv() needs two or three arguments here"
+        "observedMessage": "Surv() needs two or three arguments here",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The check parses the response formula and counts the arguments inside `Surv(...)`; the restricted DSL does not parse formula calls.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "for Surv(time, status) data, an observed time is not greater than zero",
@@ -467,7 +539,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'zero' parameter must be less than any observed times"
+        "observedMessage": "'zero' parameter must be less than any observed times",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The relevant time column is selected from the `Surv(time, status)` formula and must be scanned for non-positive observations; the column is not a fixed named scalar path.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -458,7 +458,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "metainc: events must be finite and non-negative"
+        "observedMessage": "metainc: events must be finite and non-negative",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The metainc condition depends on the derived quantity event, count, e1, e2 after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"metainc: events must be finite and non-negative\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an event count in e1 or e2 is infinite or NaN",
@@ -489,7 +494,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "metainc: events must be finite and non-negative"
+        "observedMessage": "metainc: events must be finite and non-negative",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The metainc condition is based on the retained set after event, count, e1, e2 are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"metainc: events must be finite and non-negative\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

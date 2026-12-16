@@ -249,7 +249,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing values in 'knots' or 'x'"
+        "observedMessage": "missing values in 'knots' or 'x'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "anyMissing(knots) or anyMissing(x)",
+          "requires": [
+            "knots",
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "ord is not a positive integer",
@@ -284,7 +297,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'ord' must be positive integer, at most the number of knots"
+        "observedMessage": "'ord' must be positive integer, at most the number of knots",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isInteger(options.ord) and options.ord > 0)",
+          "requires": [
+            "options.ord"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "there are fewer than 2*ord - 1 knots",
@@ -314,7 +339,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "need at least 2*ord -1 (=7) knots"
+        "observedMessage": "need at least 2*ord -1 (=7) knots",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(knots) < 2 * options.ord - 1",
+          "requires": [
+            "knots",
+            "options.ord"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "all knots are equal, so no interval exists",
@@ -343,7 +381,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the knots are all equal: there is no interval on which the B-splines are defined"
+        "observedMessage": "the knots are all equal: there is no interval on which the B-splines are defined",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "countDistinct(knots) == 1",
+          "requires": [
+            "knots"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a derivs value is not less than ord",
@@ -379,7 +429,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "derivs = 4 >= ord = 4, but should be in {0,..,ord-1}"
+        "observedMessage": "derivs = 4 >= ord = 4, but should be in {0,..,ord-1}",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "Every requested derivative order must be compared with `ord`; this is a vector-wide bound check, and the DSL has no all-elements-less-than predicate.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a derivs value is negative",
@@ -414,7 +469,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'derivs' must be non-negative integers"
+        "observedMessage": "'derivs' must be non-negative integers",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "(isFinite(options.derivs) and options.derivs < 0) or (allFinite(options.derivs) and not allNonNegativeFinite(options.derivs))",
+          "requires": [
+            "options.derivs"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x lies outside the inner knots and outerOk is not true",
@@ -445,7 +512,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the 'x' data must be in the range 4 to 6 unless you set 'outer.ok = TRUE'"
+        "observedMessage": "the 'x' data must be in the range 4 to 6 unless you set 'outer.ok = TRUE'",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The check scans x against the inner knot interval and also depends on `outerOk`. It requires deriving knot boundaries and testing every x value against them.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "derivs is an empty array",
@@ -480,7 +552,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "length of 'derivs' is larger than length of 'x'"
+        "observedMessage": "length of 'derivs' is larger than length of 'x'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(options.derivs) == 0",
+          "requires": [
+            "options.derivs"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

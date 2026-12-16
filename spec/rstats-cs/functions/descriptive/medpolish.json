@@ -203,7 +203,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the rows of 'x' must have the same length"
+        "observedMessage": "the rows of 'x' must have the same length",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "the rows of x do not all have the same length: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "maxiter is negative",
@@ -233,7 +238,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'maxiter' must be a non-negative integer"
+        "observedMessage": "'maxiter' must be a non-negative integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.maxiter < 0 or not isInteger(options.maxiter)",
+          "requires": [
+            "options.maxiter"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x contains a missing value and naRm is false",
@@ -262,7 +279,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing or infinite values in 'x' (use naRm: true)"
+        "observedMessage": "missing or infinite values in 'x' (use naRm: true)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(x) and options.naRm == false",
+          "requires": [
+            "x",
+            "options.naRm"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x contains an infinite value and naRm is false",
@@ -291,7 +321,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing or infinite values in 'x' (use naRm: true)"
+        "observedMessage": "missing or infinite values in 'x' (use naRm: true)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(x) and options.naRm == false",
+          "requires": [
+            "x",
+            "options.naRm"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

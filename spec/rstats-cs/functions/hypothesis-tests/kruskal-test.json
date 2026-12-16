@@ -43,8 +43,19 @@
             "description": "Group labels, parallel to `x`.\n\nThere is also a formula form, `kruskalTest(\"y ~ g\", data)` (next overload).",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "group",
+            "acceptedScales": [
+              "binary",
+              "nominal",
+              "ordinal"
+            ],
+            "notes": [
+              "Semantic evidence: Group labels, parallel to `x`.\n\nThere is also a formula form, `kruskalTest(\"y ~ g\", data)` (next overload)."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -154,6 +165,32 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: TestNaActionOptions): ChisqStatTestResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "group",
+            "acceptedScales": [
+              "nominal",
+              "ordinal",
+              "binary"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -238,7 +275,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing values in object"
+        "observedMessage": "missing values in object",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For kruskalTest, formula, used, naAction, fail must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"missing values in object\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the samples form only one group, so there are fewer than two groups",
@@ -262,7 +304,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "all observations are in the same group"
+        "observedMessage": "all observations are in the same group",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For kruskalTest, samples, form, one, group must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"all observations are in the same group\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not one of the known keys of kruskalTest",
@@ -297,7 +344,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for kruskalTest (known: naAction)"
+        "observedMessage": "unknown option 'foo' for kruskalTest (known: naAction)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

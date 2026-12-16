@@ -191,7 +191,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Data must be seasonal to use `ocsb.test`. Check your ts frequency."
+        "observedMessage": "Data must be seasonal to use `ocsb.test`. Check your ts frequency.",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.frequency <= 1",
+          "requires": [
+            "options.frequency"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

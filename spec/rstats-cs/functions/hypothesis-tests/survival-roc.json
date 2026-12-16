@@ -43,7 +43,17 @@
             "description": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\nthe largest value is 2) or true/false (true an event); any other value is an error. With `levels.status`, any two\nvalues. (R's survivalROC reads 1 as the event whatever the coding, so its 1/2 results differ.)",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "event",
+            "acceptedScales": [
+              "binary",
+              "nominal"
+            ],
+            "notes": [
+              "Semantic evidence: The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\nthe largest value is 2) or true/false (true an event); any other value is an error. With `levels.status`, any two\nvalues. (R's survivalROC reads 1 as the event whatever the coding, so its 1/2 resu…"
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -366,7 +376,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'predictTime' must be a finite number"
+        "observedMessage": "'predictTime' must be a finite number",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "predictTime is a required numeric option for survivalROC; enforce required-field validation in the ordinary form/schema validator before calling the function.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method is \"NNE\" and neither span nor lambda is given",
@@ -423,7 +438,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "method \"NNE\" requires 'span' or 'lambda'"
+        "observedMessage": "method \"NNE\" requires 'span' or 'lambda'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.method == \"NNE\" and options.span == null and options.lambda == null",
+          "requires": [
+            "options"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "span is negative",
@@ -480,7 +507,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'span' must be a finite number at least 0"
+        "observedMessage": "'span' must be a finite number at least 0",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.span < 0",
+          "requires": [
+            "options.span"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "lambda is zero and span is not given",
@@ -537,7 +576,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'lambda' must be a positive finite number"
+        "observedMessage": "'lambda' must be a positive finite number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.lambda == 0 and options.span == null",
+          "requires": [
+            "options.lambda"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "window is neither \"symmetric\" nor \"asymmetric\"",
@@ -595,7 +646,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'window' must be \"symmetric\" or \"asymmetric\""
+        "observedMessage": "'window' must be \"symmetric\" or \"asymmetric\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "window accepts only the literal values symmetric and asymmetric; validate it with the ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a value fits none of Surv()'s codings: 0/1, 1/2 (2 the event, the coding when the largest value is 2) or true/false",
@@ -650,7 +706,12 @@
           "trigger": "verified"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'status' must be coded 0/1 (1 = event), 1/2 (2 = event) or true/false (true = event); found 0, 1, 2"
+        "observedMessage": "'status' must be coded 0/1 (1 = event), 1/2 (2 = event) or true/false (true = event); found 0, 1, 2",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The `status` vector must be checked element by element against the accepted codings 0/1, 1/2, or true/false. The DSL has no array-membership predicate for a finite set of allowed values.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method is neither \"KM\" nor \"NNE\"",
@@ -707,7 +768,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'method' must be \"KM\" or \"NNE\""
+        "observedMessage": "'method' must be \"KM\" or \"NNE\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "method accepts only KM or NNE; validate it with the ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "no subjects remain after removing NA",
@@ -731,7 +797,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "no subjects (without NA)"
+        "observedMessage": "no subjects (without NA)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The check counts complete cases jointly across time, status, and marker after missing-value removal; separate per-vector missingness predicates cannot establish that no aligned subject remains.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

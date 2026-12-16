@@ -340,7 +340,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "qsmirnov: 'sizes' must be two sample sizes"
+        "observedMessage": "qsmirnov: 'sizes' must be two sample sizes",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "length(sizes) != 2",
+          "requires": [
+            "sizes"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a sample size is less than 1",
@@ -362,7 +375,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "qsmirnov: the sample sizes must be positive integers"
+        "observedMessage": "qsmirnov: the sample sizes must be positive integers",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allNonNegativeFinite(sizes) or countNonZero(sizes) != length(sizes)",
+          "requires": [
+            "sizes"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a sample size is not an integer",
@@ -384,7 +409,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "qsmirnov: the sample sizes must be positive integers"
+        "observedMessage": "qsmirnov: the sample sizes must be positive integers",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allInteger(sizes)",
+          "requires": [
+            "sizes"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alternative is not one of the three allowed names",
@@ -409,7 +446,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "qsmirnov: 'alternative' must be \"two.sided\", \"less\" or \"greater\""
+        "observedMessage": "qsmirnov: 'alternative' must be \"two.sided\", \"less\" or \"greater\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "alternative must be one of the three documented two-sample Smirnov alternatives; validate the finite alternative set with the ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "z is given with a length other than m + n",
@@ -438,7 +480,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "qsmirnov: 'z' must have m + n values"
+        "observedMessage": "qsmirnov: 'z' must have m + n values",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "z must have length m+n, but m and n are the two entries of the sizes vector. The DSL cannot index that vector or reduce its entries to calculate m+n.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

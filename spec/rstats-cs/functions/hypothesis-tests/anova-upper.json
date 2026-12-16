@@ -156,7 +156,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Anova() needs a fit from lm() with a formula"
+        "observedMessage": "Anova() needs a fit from lm() with a formula",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The Anova check requires fit, object, effects, array as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"Anova() needs a fit from lm() with a formula\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the type option is a value other than 2, 3, \"II\" or \"III\"",
@@ -196,7 +201,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid type (1): use 2 or 3"
+        "observedMessage": "invalid type (1): use 2 or 3",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "the type option is a value other than 2, 3, \"II\" or \"III\": this requires data-structure inspection or a computation outside the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the residual degrees of freedom of the fit are 0",
@@ -229,7 +239,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "residual df = 0"
+        "observedMessage": "residual df = 0",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The Anova check requires residual, degrees, freedom, fit as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"residual df = 0\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the residual sum of squares is 0 or within rounding error of 0",
@@ -266,7 +281,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "residual sum of squares is 0 (within rounding error)"
+        "observedMessage": "residual sum of squares is 0 (within rounding error)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The Anova check requires residual, sum, squares, within as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"residual sum of squares is 0 (within rounding error)\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "type is 3 and the model has aliased (linearly dependent) coefficients",
@@ -318,7 +338,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "there are aliased coefficients in the model"
+        "observedMessage": "there are aliased coefficients in the model",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The Anova check requires type, model, aliased, linearly as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"there are aliased coefficients in the model\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

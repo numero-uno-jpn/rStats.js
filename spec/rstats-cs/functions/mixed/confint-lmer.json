@@ -306,7 +306,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'level' must be a number"
+        "observedMessage": "'level' must be a number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(options.level)",
+          "requires": [
+            "options.level"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method is not \"profile\", \"Wald\" or \"boot\"",
@@ -356,7 +368,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid 'method': bootstrap"
+        "observedMessage": "invalid 'method': bootstrap",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "method is restricted to profile, Wald, or boot; validate it with the ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not one of the known options",
@@ -406,7 +423,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'lvl' for confintLmer (known: level, method, parm, signames, nsim, bootType, seed)"
+        "observedMessage": "unknown option 'lvl' for confintLmer (known: level, method, parm, signames, nsim, bootType, seed)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

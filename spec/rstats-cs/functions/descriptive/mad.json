@@ -24,8 +24,17 @@
             "description": "Numeric sample.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric sample."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -217,7 +226,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'low' and 'high' cannot be both TRUE"
+        "observedMessage": "'low' and 'high' cannot be both TRUE",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.low == true and options.high == true",
+          "requires": [
+            "options.low",
+            "options.high"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "low is set for an even count and fewer than k non-missing deviations exist, here the x has a missing value with naRm not set so no deviations are non-missing",
@@ -245,7 +267,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'partial' index 2 outside bounds"
+        "observedMessage": "'partial' index 2 outside bounds",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "low is set for an even count and fewer than k non-missing deviations exist, here the x has a missing value with naRm not set so no deviations are non-missing: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "low is set for an empty sample so that k = 0",
@@ -266,7 +293,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'partial' index 0 outside bounds"
+        "observedMessage": "'partial' index 0 outside bounds",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(x) == 0 and options.low == true",
+          "requires": [
+            "x",
+            "options.low"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

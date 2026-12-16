@@ -284,7 +284,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "DeLong's variance needs at least 2 controls and 2 cases"
+        "observedMessage": "DeLong's variance needs at least 2 controls and 2 cases",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The check counts control and case observations from the curve's class labels; the DSL has no grouped value-count predicate for this curve object.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not one of the known option names",
@@ -325,7 +330,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for varRoc (known: method, partialAuc, focus, correct, bootN, bootStratified)"
+        "observedMessage": "unknown option 'foo' for varRoc (known: method, partialAuc, focus, correct, bootN, bootStratified)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition is an option-choice or primitive field validation already handled by the form validator.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -414,7 +414,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for emmTest (known: joint, level, adjust, by, type, null, side, delta, df, crossAdjust, biasAdjust, sigma)"
+        "observedMessage": "unknown option 'foo' for emmTest (known: joint, level, adjust, by, type, null, side, delta, df, crossAdjust, biasAdjust, sigma)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "A finite option choice or required option value is handled by ordinary form validation.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

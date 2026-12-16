@@ -100,7 +100,9 @@
                         "min": 1
                       },
                       "meaning": "ordered"
-                    }
+                    },
+                    "role": "group",
+                    "provenance": "llm"
                   }
                 ],
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -127,6 +129,21 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, fun: (values: number[]) => AggregateValue, options?: AggregateOptions): DataFrame",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "group",
+            "acceptedScales": [
+              "nominal",
+              "ordinal",
+              "binary"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -317,7 +334,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The formula overload requires formula to be a string; enforce the argument's primitive string type in the ordinary overload/schema validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the formula has no '~'",
@@ -346,7 +368,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid formula: missing '~'"
+        "observedMessage": "invalid formula: missing '~'",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "the formula has no '~': this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the left-hand side of the formula is not a variable, cbind(...) of variables, or '.'",
@@ -375,7 +402,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid formula: the left-hand side must be a variable, cbind(...) of variables or '.'"
+        "observedMessage": "invalid formula: the left-hand side must be a variable, cbind(...) of variables or '.'",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "the left-hand side of the formula is not a variable, cbind(...) of variables, or '.': this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the data argument of the formula form is not an object of columns",
@@ -395,7 +427,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the data must be an object of columns"
+        "observedMessage": "the data must be an object of columns",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The formula overload requires data to be an object of columns; enforce the data-frame/container type in the ordinary schema validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the data-frame form is given an x that is not an object",
@@ -420,7 +457,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "x must be a data frame"
+        "observedMessage": "x must be a data frame",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The data-frame overload requires x to be an object of columns; enforce the data-frame/container type in the ordinary schema validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the by argument names no grouping column",
@@ -445,7 +487,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'by' must name at least one grouping column"
+        "observedMessage": "'by' must name at least one grouping column",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "the by argument names no grouping column: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the variables of the formula have different lengths",
@@ -475,7 +522,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "variable lengths differ (found for 'y')"
+        "observedMessage": "variable lengths differ (found for 'y')",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "the variables of the formula have different lengths: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -223,7 +223,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' and 'y' must have the same length"
+        "observedMessage": "'x' and 'y' must have the same length",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(x) != length(y)",
+          "requires": [
+            "x",
+            "y"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "fewer than 3 complete pairs remain after dropping missing values",
@@ -248,7 +261,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "at least 3 complete pairs are needed"
+        "observedMessage": "at least 3 complete pairs are needed",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The blandAltmanRegression condition is based on the retained set after fewer, complete, pairs, remain are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"at least 3 complete pairs are needed\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "all pair means are equal, so the bias has no slope",
@@ -275,7 +293,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the means of the pairs are all equal: the bias has no slope"
+        "observedMessage": "the means of the pairs are all equal: the bias has no slope",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The blandAltmanRegression condition is based on the retained set after all, pair, means, equal are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"the means of the pairs are all equal: the bias has no slope\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a value of x or y is infinite",
@@ -304,7 +327,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' must not contain infinite values"
+        "observedMessage": "'x' must not contain infinite values",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(x) or not allFinite(y)",
+          "requires": [
+            "x",
+            "y"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

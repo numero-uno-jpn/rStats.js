@@ -140,9 +140,18 @@
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
+                "dataRole": "weight",
+                "acceptedScales": [
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: Non-negative case weights, or the name of a data column."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -227,7 +236,9 @@
                       },
                       "meaning": "ordered"
                     },
-                    "description": "The categories lowest first (the order of the thresholds)."
+                    "description": "The categories lowest first (the order of the thresholds).",
+                    "role": "response",
+                    "provenance": "llm"
                   },
                   {
                     "keysFrom": "data",
@@ -239,7 +250,9 @@
                       },
                       "meaning": "reference-first"
                     },
-                    "description": "The first level is the reference (the baseline of treatment contrasts)."
+                    "description": "The first level is the reference (the baseline of treatment contrasts).",
+                    "role": "predictor",
+                    "provenance": "llm"
                   }
                 ],
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -293,6 +306,33 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: ClmmOptions): ClmmResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "ordinal"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "predictor",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "nominal"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -386,7 +426,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'nAGQ' must be 0 or 1 (Laplace), an integer from 2 to 100, or from -2 to -100"
+        "observedMessage": "'nAGQ' must be 0 or 1 (Laplace), an integer from 2 to 100, or from -2 to -100",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.nAGQ >= -1.5 and options.nAGQ < -0.5",
+          "requires": [
+            "options.nAGQ"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "link is not one of the supported links",
@@ -433,7 +485,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'link' should be one of \"logit\", \"probit\", \"cloglog\", \"loglog\", \"cauchit\""
+        "observedMessage": "'link' should be one of \"logit\", \"probit\", \"cloglog\", \"loglog\", \"cauchit\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "link must be one of the supported cumulative-link functions; validate the finite link-name set with the ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "threshold is not one of the supported structures",
@@ -480,7 +537,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'threshold' should be one of \"flexible\", \"symmetric\", \"symmetric2\", \"equidistant\""
+        "observedMessage": "'threshold' should be one of \"flexible\", \"symmetric\", \"symmetric2\", \"equidistant\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "threshold must be one of the supported threshold structures; validate the finite threshold-structure set with the ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a case weight is negative",
@@ -534,7 +596,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "negative weights or weights of NA, NaN or Inf are not allowed"
+        "observedMessage": "negative weights or weights of NA, NaN or Inf are not allowed",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
+          "requires": [
+            "options.weights"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "quadrature is requested with more than one random-effects term or column",
@@ -581,7 +655,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Quadrature methods are only available with a single random effects term with one column"
+        "observedMessage": "Quadrature methods are only available with a single random effects term with one column",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The number of random-effects terms/columns is encoded in the formula's random-effects AST and factor expansion; the DSL cannot parse or count those terms.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "start has the wrong length for the thresholds, fixed effects and variance parameters",
@@ -631,7 +710,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "length of start is 2 should equal 4"
+        "observedMessage": "length of start is 2 should equal 4",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The required start length is derived from threshold parameters, fixed-effect design columns, and random-effect variance parameters after formula/factor expansion; it must be computed from the model specification.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the response in the formula is not a factor",
@@ -675,7 +759,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "response in 'formula' needs to be a factor"
+        "observedMessage": "response in 'formula' needs to be a factor",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The response factor is selected by the formula's left-hand side and its factor metadata; the DSL cannot parse the formula and resolve the response column's runtime type.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "data is not an object of columns",
@@ -694,7 +783,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "data must be an object of columns"
+        "observedMessage": "data must be an object of columns",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "data must be a data-frame/object of columns; enforce the data argument's primitive/container type in the ordinary schema validator.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

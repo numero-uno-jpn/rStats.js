@@ -24,8 +24,17 @@
             "description": "- the values",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: - the values"
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -243,7 +252,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "x must be an array of numbers"
+        "observedMessage": "x must be an array of numbers",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "ckmeans condition 0 (x is not an array): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x is empty",
@@ -261,7 +275,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "x must have at least one value"
+        "observedMessage": "x must have at least one value",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(x) == 0",
+          "requires": [
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x contains a non-finite value",
@@ -286,7 +312,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "x must have finite values only"
+        "observedMessage": "x must have finite values only",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(x)",
+          "requires": [
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method is not one of the allowed names",
@@ -312,7 +350,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "method must be \"linear\", \"loglinear\" or \"quadratic\""
+        "observedMessage": "method must be \"linear\", \"loglinear\" or \"quadratic\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "estimateK is not one of the allowed names",
@@ -341,7 +384,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "estimateK must be \"BIC\" or \"BIC 3.4.12\""
+        "observedMessage": "estimateK must be \"BIC\" or \"BIC 3.4.12\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "y has a number of weights different from the number of values and is not a single number",
@@ -370,7 +418,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "y must have one weight per value of x, or be one number"
+        "observedMessage": "y must have one weight per value of x, or be one number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(options.y) != 1 and not sameLength(options.y, x)",
+          "requires": [
+            "options.y",
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a weight is negative or not finite",
@@ -400,7 +461,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "y must be finite and nonnegative"
+        "observedMessage": "y must be finite and nonnegative",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allNonNegativeFinite(options.y)",
+          "requires": [
+            "options.y"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "k is not a whole number",
@@ -423,7 +496,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "k must be whole numbers"
+        "observedMessage": "k must be whole numbers",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For ckmeans, the verifier could not establish that this guard stays false on valid input: the trigger-side result was true, but at least one baseline result was unknown. The expression `not isInteger(k)` has no demonstrated safe separation for \"k is not a whole number\", so it is withdrawn to avoid an uncertain preflight warning.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

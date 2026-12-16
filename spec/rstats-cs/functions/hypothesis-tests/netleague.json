@@ -245,7 +245,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Argument 'digits' must be larger equal 0."
+        "observedMessage": "Argument 'digits' must be larger equal 0.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The netleague condition depends on the derived quantity digits, negative after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"Argument 'digits' must be larger equal 0.\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "digits is NaN",
@@ -291,7 +296,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The netleague condition is based on the retained set after digits, NaN are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"Argument 'digits' must be larger equal 0.\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "digits is not a whole number",
@@ -336,7 +346,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "netleague: 'digits' must be a whole number"
+        "observedMessage": "netleague: 'digits' must be a whole number",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The netleague condition concerns digits, whole, number in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"netleague: 'digits' must be a whole number\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

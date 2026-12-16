@@ -43,8 +43,17 @@
             "description": "Study sample sizes corresponding to `event`.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "frequency",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: Study sample sizes corresponding to `event`."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -255,7 +264,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "metapropGlmm: at least two studies"
+        "observedMessage": "metapropGlmm: at least two studies",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The metapropGlmm condition depends on the derived quantity fewer, two, studies, supplied after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"metapropGlmm: at least two studies\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a level option is not a number strictly between 0 and 1 (shown here for levelMa)",
@@ -285,7 +299,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Argument 'level.ma' must be a numeric between 0 and 1."
+        "observedMessage": "Argument 'level.ma' must be a numeric between 0 and 1.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For metapropGlmm, level, option, number, strictly must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"Argument 'level.ma' must be a numeric between 0 and 1.\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

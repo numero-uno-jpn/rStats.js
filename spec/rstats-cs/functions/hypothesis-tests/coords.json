@@ -230,7 +230,17 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Numeric 'x' has length 0"
+        "observedMessage": "Numeric 'x' has length 0",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(x) == 0",
+          "requires": [],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a threshold in x is NaN",
@@ -269,7 +279,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the thresholds must be numbers (not NaN)"
+        "observedMessage": "the thresholds must be numbers (not NaN)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The coords condition is based on the retained set after threshold, x, NaN are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"the thresholds must be numbers (not NaN)\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "bestWeights is not a numeric array of length 2",
@@ -309,7 +324,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'best.weights' must be a numeric vector of length 2"
+        "observedMessage": "'best.weights' must be a numeric vector of length 2",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The coords check must distinguish the invalid type/value combination in bestWeights, numeric, array, length from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"'best.weights' must be a numeric vector of length 2\" remains a type-specific function check.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the prevalence bestWeights[1] is not in the open interval (0, 1)",
@@ -350,7 +370,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "prevalence ('best.weights[2]') must be in the interval ]0,1[."
+        "observedMessage": "prevalence ('best.weights[2]') must be in the interval ]0,1[.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The coords condition concerns prevalence, bestWeights, open, interval in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"prevalence ('best.weights[2]') must be in the interval ]0,1[.\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the cost bestWeights[0] is not a positive finite number",
@@ -391,7 +416,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the cost ('bestWeights[0]') must be a positive finite number"
+        "observedMessage": "the cost ('bestWeights[0]') must be a positive finite number",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The coords condition is based on the retained set after cost, bestWeights, positive, finite are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"the cost ('bestWeights[0]') must be a positive finite number\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "bestMethod is not one of the listed criteria or an unambiguous abbreviation of them",
@@ -429,7 +459,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “youden”, “closest.topleft”, “topleft”"
+        "observedMessage": "'arg' should be one of “youden”, “closest.topleft”, “topleft”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "bestMethod is null",
@@ -467,7 +502,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' must be NULL or a character vector: 'bestMethod' is null"
+        "observedMessage": "'arg' must be NULL or a character vector: 'bestMethod' is null",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The coords condition concerns bestMethod, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"'arg' must be NULL or a character vector: 'bestMethod' is null\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

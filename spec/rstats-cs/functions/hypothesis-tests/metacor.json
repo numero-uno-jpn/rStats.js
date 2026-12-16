@@ -67,8 +67,17 @@
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "frequency",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: Sample sizes corresponding to `cor`."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -363,7 +372,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "metacor: cor must lie in [-1, 1]"
+        "observedMessage": "metacor: cor must lie in [-1, 1]",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The metacor condition concerns correlation, lies, outside in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"metacor: cor must lie in [-1, 1]\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a sample size is not above 3 with the default sm = \"ZCOR\"",
@@ -386,7 +400,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "metacor: n must exceed 3"
+        "observedMessage": "metacor: n must exceed 3",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The metacor condition concerns sample, size, above, default in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"metacor: n must exceed 3\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a sample size is NaN with sm = \"ZCOR\"",
@@ -411,7 +430,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "metacor: n must exceed 3"
+        "observedMessage": "metacor: n must exceed 3",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The metacor condition is based on the retained set after sample, size, NaN, sm are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"metacor: n must exceed 3\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a correlation of 1 is used with sm = \"ZCOR\"",
@@ -434,7 +458,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "metacor: a correlation of 1 or -1 has an infinite Fisher z (use sm = \"COR\")"
+        "observedMessage": "metacor: a correlation of 1 or -1 has an infinite Fisher z (use sm = \"COR\")",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The metacor condition concerns correlation, used, sm, ZCOR in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"metacor: a correlation of 1 or -1 has an infinite Fisher z (use sm = \"COR\")\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a sample size is not above 1 with sm = \"COR\"",
@@ -460,7 +489,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "metacor: n must exceed 1"
+        "observedMessage": "metacor: n must exceed 1",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The metacor condition concerns sample, size, above, sm in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"metacor: n must exceed 1\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a correlation is NaN",
@@ -485,7 +519,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "metacor: cor must lie in [-1, 1]"
+        "observedMessage": "metacor: cor must lie in [-1, 1]",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The metacor condition is based on the retained set after correlation, NaN are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"metacor: cor must lie in [-1, 1]\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

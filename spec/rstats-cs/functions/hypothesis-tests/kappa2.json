@@ -196,7 +196,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'ratings' must be a matrix with two columns"
+        "observedMessage": "'ratings' must be a matrix with two columns",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The kappa2 condition compares row, ratings, does, exactly across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"'ratings' must be a matrix with two columns\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "every row contains a missing value, so no complete rating pair remains",
@@ -221,7 +226,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "no complete rating pairs"
+        "observedMessage": "no complete rating pairs",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The kappa2 condition compares every, row, contains, missing across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"no complete rating pairs\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "only one complete rating pair remains after dropping missing rows",
@@ -244,7 +254,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "at least 2 complete rating pairs are needed"
+        "observedMessage": "at least 2 complete rating pairs are needed",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The kappa2 condition compares one, complete, rating, pair across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"at least 2 complete rating pairs are needed\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the weight option is given as null",
@@ -273,7 +288,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The kappa2 condition concerns weight, option, given, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"'arg' must be NULL or a character vector\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the weight option is not one of the listed weight names or an unambiguous abbreviation of one",
@@ -303,7 +323,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “unweighted”, “equal”, “squared”"
+        "observedMessage": "'arg' should be one of “unweighted”, “equal”, “squared”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

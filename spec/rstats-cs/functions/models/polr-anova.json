@@ -137,7 +137,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "anova is not implemented for a single \"polr\" object"
+        "observedMessage": "anova is not implemented for a single \"polr\" object",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "For polrAnova, the verifier could not establish that this guard stays false on valid input: the trigger-side result was false, but at least one baseline result was unknown. The expression `length(fits) == 1` has no demonstrated safe separation for \"a single polr fit is passed\", so it is withdrawn to avoid an uncertain preflight warning.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "no fits are passed",
@@ -153,7 +158,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "polrAnova requires at least two fits"
+        "observedMessage": "polrAnova requires at least two fits",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "For polrAnova, the verifier could not establish that this guard stays false on valid input: the trigger-side result was false, but at least one baseline result was unknown. The expression `length(fits) == 0` has no demonstrated safe separation for \"no fits are passed\", so it is withdrawn to avoid an uncertain preflight warning.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the smaller model contains a term that the larger model does not contain",
@@ -234,7 +244,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "models are not nested"
+        "observedMessage": "models are not nested",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "polrAnova condition 2 (the smaller model contains a term that the larger model does not contain): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

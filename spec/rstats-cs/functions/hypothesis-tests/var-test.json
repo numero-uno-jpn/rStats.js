@@ -24,8 +24,17 @@
             "description": "First numeric sample; `NaN` values are omitted.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: First numeric sample; `NaN` values are omitted."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -43,8 +52,17 @@
             "description": "Second numeric sample; `NaN` values are omitted.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Second numeric sample; `NaN` values are omitted."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -411,7 +429,9 @@
                       "count": 2,
                       "meaning": "reference-first"
                     },
-                    "description": "The first level is the sample x (the difference x - y); a value not listed is missing."
+                    "description": "The first level is the sample x (the difference x - y); a value not listed is missing.",
+                    "role": "group",
+                    "provenance": "llm"
                   }
                 ],
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -436,6 +456,32 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: VarTestOptions): VarTestResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "group",
+            "acceptedScales": [
+              "nominal",
+              "ordinal",
+              "binary"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -515,7 +561,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'ratio' must be a single positive number"
+        "observedMessage": "'ratio' must be a single positive number",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "not (isFinite(options.ratio) and options.ratio > 0)",
+          "requires": [
+            "options.ratio"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alternative is not one of the accepted names or unambiguous abbreviations",
@@ -545,7 +604,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid alternative \"up\" (expected \"two.sided\", \"less\" or \"greater\")"
+        "observedMessage": "invalid alternative \"up\" (expected \"two.sided\", \"less\" or \"greater\")",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "alternative must be one of the supported variance-test alternatives or an unambiguous abbreviation; validate it with the ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alternative is null",
@@ -574,7 +638,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "For varTest, alternative is null; reject this unsupported literal or option choice in the form validator before calling the library.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "confLevel is not a finite number strictly between 0 and 1",
@@ -604,7 +673,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'conf.level' must be a single number between 0 and 1"
+        "observedMessage": "'conf.level' must be a single number between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "not (isFinite(options.confLevel) and options.confLevel > 0 and options.confLevel < 1)",
+          "requires": [
+            "options.confLevel"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x has fewer than two non-NaN observations",
@@ -631,7 +713,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "not enough 'x' observations"
+        "observedMessage": "not enough 'x' observations",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "varTest condition 4 (x has fewer than two non-NaN observations): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "both samples have zero variance",
@@ -658,7 +745,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "both samples have zero variance"
+        "observedMessage": "both samples have zero variance",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "varTest condition 5 (both samples have zero variance): a numerical result or data-derived quantity must first be computed.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "formula with naAction 'fail' and a missing value in a formula variable",
@@ -693,7 +785,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing values in object"
+        "observedMessage": "missing values in object",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "varTest condition 6 (formula with naAction 'fail' and a missing value in a formula variable): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

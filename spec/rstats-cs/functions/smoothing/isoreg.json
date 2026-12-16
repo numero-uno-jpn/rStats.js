@@ -117,7 +117,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' and 'y' lengths differ"
+        "observedMessage": "'x' and 'y' lengths differ",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not sameLength(x, y)",
+          "requires": [
+            "x",
+            "y"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x contains a missing value (NaN)",
@@ -146,7 +159,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing values not allowed"
+        "observedMessage": "missing values not allowed",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "anyMissing(x)",
+          "requires": [
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "y contains a missing value (NaN)",
@@ -175,7 +200,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing values not allowed"
+        "observedMessage": "missing values not allowed",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "anyMissing(y)",
+          "requires": [
+            "y"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the sum of y is infinite because y contains an infinite value",
@@ -202,7 +239,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "non-finite sum(y) == inf is not allowed"
+        "observedMessage": "non-finite sum(y) == inf is not allowed",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "isoreg condition 3 concerns an infinite response value. The available aggregate finite check also rejects NaN; the missing-value check cannot isolate Infinity when both occur in y, so a safe exact guard is unavailable.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

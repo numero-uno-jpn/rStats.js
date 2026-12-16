@@ -370,6 +370,30 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: NlsOptions): NlsResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "predictor",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -449,7 +473,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "formula must be a string"
+        "observedMessage": "formula must be a string",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "formula must be a string; enforce the primitive argument-type check in the ordinary form/schema validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the formula contains more than one '~'",
@@ -486,7 +515,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "formula must contain exactly one '~'"
+        "observedMessage": "formula must contain exactly one '~'",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "nls condition 1 (the formula contains more than one '~'): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "no start is given and the formula has no self-starting SS model",
@@ -518,7 +552,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "start must be supplied for a formula without a self-starting model"
+        "observedMessage": "start must be supplied for a formula without a self-starting model",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "nls condition 2 (no start is given and the formula has no self-starting SS model): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a starting value is infinite",
@@ -557,7 +596,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "starting values must be finite"
+        "observedMessage": "starting values must be finite",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The starting values are stored in a named object whose keys depend on the model parameters. allFinite could inspect the values but would also reject NaN, whereas this condition isolates Infinity; the DSL cannot safely enumerate the parameter values and distinguish the non-finite cases.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a response or predictor value is infinite",
@@ -596,7 +640,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "NA/NaN/Inf in the response or the predictors: row 2 has an infinite value"
+        "observedMessage": "NA/NaN/Inf in the response or the predictors: row 2 has an infinite value",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The response and predictor columns are selected by names parsed from the formula and data frame. A recursive allFinite check on the whole data frame would also inspect nonnumeric factor/string columns and cannot isolate Infinity from NaN.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "lower or upper bounds are given with the default algorithm",
@@ -636,7 +685,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "lower and upper bounds are supported only by algorithm 'port'"
+        "observedMessage": "lower and upper bounds are supported only by algorithm 'port'",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The recorded error trigger for nls#5 evaluates false under `options.algorithm == \"default\" and (options.lower != null or options.upper != null)`, so the expression misses the observed condition \"lower or upper bounds are given with the default algorithm\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "control.maxiter is not a positive integer",
@@ -676,7 +730,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "maxiter must be a positive integer"
+        "observedMessage": "maxiter must be a positive integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isInteger(options.control.maxiter) and options.control.maxiter > 0)",
+          "requires": [
+            "options.control"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the response does not contain a single formula side with a nonempty right-hand side",
@@ -713,7 +779,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "formula has an empty right-hand side"
+        "observedMessage": "formula has an empty right-hand side",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "nls condition 7 (the response does not contain a single formula side with a nonempty right-hand side): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

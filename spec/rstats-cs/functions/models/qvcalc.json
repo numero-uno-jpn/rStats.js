@@ -125,7 +125,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "qvcalc needs at least 3 levels"
+        "observedMessage": "qvcalc needs at least 3 levels",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For qvcalc, the verifier could not establish that this guard stays false on valid input: the trigger-side result was true, but at least one baseline result was unknown. The expression `length(object.ability) < 3 or length(object.estimate) < 3` has no demonstrated safe separation for \"the object has fewer than 3 levels\", so it is withdrawn to avoid an uncertain preflight warning.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the covariance matrix contains a non-finite value",
@@ -168,7 +173,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "qvcalc: the covariance matrix has missing values"
+        "observedMessage": "qvcalc: the covariance matrix has missing values",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(object.vcov)",
+          "requires": [
+            "object"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

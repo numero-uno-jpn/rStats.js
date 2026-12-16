@@ -490,7 +490,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Mantel-Haenszel method can only be used with measures OR, RR, RD, IRR, and IRD."
+        "observedMessage": "Mantel-Haenszel method can only be used with measures OR, RR, RD, IRR, and IRD.",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the number of studies k is zero, for example when all input arrays are empty",
@@ -514,7 +519,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Processing terminated since k = 0."
+        "observedMessage": "Processing terminated since k = 0.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The rmaMh condition depends on the derived quantity number, studies, k, zero after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"Processing terminated since k = 0.\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -36,8 +36,17 @@
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "success-count",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: Numbers of successes, or a table of rows `[successes, failures]`."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "verified",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -172,7 +181,16 @@
                 }
               }
             ],
+            "dataRole": "frequency",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: Numbers of trials (omitted, and the options passed in its place, when `x` is a table)."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
@@ -387,7 +405,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'n' must be given"
+        "observedMessage": "'n' must be given",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The propTest condition concerns n, given, undefined, object, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"'n' must be given\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x and n have different lengths",
@@ -411,7 +434,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' and 'n' must have the same length"
+        "observedMessage": "'x' and 'n' must have the same length",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The propTest condition depends on the derived quantity x, n, different, lengths after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'x' and 'n' must have the same length\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an element of x is negative",
@@ -436,7 +464,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "elements of 'x' must be nonnegative"
+        "observedMessage": "elements of 'x' must be nonnegative",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The propTest condition depends on the derived quantity element, x, negative after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"elements of 'x' must be nonnegative\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an element of x is greater than the corresponding element of n",
@@ -455,7 +488,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "elements of 'x' must not be greater than those of 'n'"
+        "observedMessage": "elements of 'x' must not be greater than those of 'n'",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The propTest condition concerns element, x, greater, corresponding in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"elements of 'x' must not be greater than those of 'n'\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an element of p is not strictly between 0 and 1",
@@ -477,7 +515,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "elements of 'p' must be in (0,1)"
+        "observedMessage": "elements of 'p' must be in (0,1)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The propTest condition concerns element, p, strictly, between in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"elements of 'p' must be in (0,1)\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the confidence level is not a single number strictly between 0 and 1",
@@ -499,7 +542,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'conf.level' must be a single number between 0 and 1"
+        "observedMessage": "'conf.level' must be a single number between 0 and 1",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For propTest, confidence, level, single, number must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'conf.level' must be a single number between 0 and 1\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the alternative is not one of the allowed names",
@@ -521,7 +569,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid alternative \"both\" (expected \"two.sided\", \"less\" or \"greater\")"
+        "observedMessage": "invalid alternative \"both\" (expected \"two.sided\", \"less\" or \"greater\")",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "no p is given and all pooled proportions are 0 or all are 1",
@@ -546,7 +599,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "all proportions are 0 or all are 1: the test of equal proportions is not defined"
+        "observedMessage": "all proportions are 0 or all are 1: the test of equal proportions is not defined",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The propTest condition concerns no, p, given, all, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"all proportions are 0 or all are 1: the test of equal proportions is not defined\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

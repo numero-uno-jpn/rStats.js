@@ -23,7 +23,16 @@
             "required": true,
             "description": "Ordered numeric observations.",
             "tsType": "Sample",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Ordered numeric observations."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "tsType": "typescript"
             }
           },
@@ -99,7 +108,16 @@
             "required": true,
             "description": "Ordered numeric observations.",
             "tsType": "Sample",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Ordered numeric observations."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "tsType": "typescript"
             }
           },
@@ -197,22 +215,42 @@
       {
         "when": "type is not an integer in 1..9",
         "message": "A RangeError states that type must be an integer in 1..9.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The type option is a bounded method selector and is handled by the form's choice and range validation.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a probability is outside [0, 1] by more than 100 machine epsilons",
         "message": "A RangeError states that probs is outside [0,1].",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The recorded error trigger for quantile#1 evaluates false under `probs < -0.00000000000002220446049250313 or probs > 1.00000000000002220446049250313`, so the expression misses the observed condition \"a probability is outside [0, 1] by more than 100 machine epsilons\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x contains NaN and naRm is false",
         "message": "A RangeError states that missing values and NaN values are not allowed when naRm is false.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The recorded error trigger for quantile#2 evaluates false under `options.naRm == false and anyMissing(x)`, so the expression misses the observed condition \"x contains NaN and naRm is false\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains a key other than type or naRm",
         "message": "An unknown-option TypeError is raised for quantile.",
-        "kind": "TypeError"
+        "kind": "TypeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": []

@@ -278,7 +278,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "fit must be a result returned by glmer"
+        "observedMessage": "fit must be a result returned by glmer",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The input must be a fitted glmer result. Determining the fit class and required model components requires inspecting the fitted object.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.newparams contains a key other than theta, beta and sigma",
@@ -339,7 +344,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'newparams.tau' for simulateGlmer (known: theta, beta, sigma)"
+        "observedMessage": "unknown option 'newparams.tau' for simulateGlmer (known: theta, beta, sigma)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "newparams accepts only the documented random-effects parameter names; validate the supplied keys against the fitted model's random-effects schema.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

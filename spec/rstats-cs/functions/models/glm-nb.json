@@ -106,7 +106,9 @@
                       },
                       "meaning": "reference-first"
                     },
-                    "description": "The first level is the reference (the baseline of treatment contrasts)."
+                    "description": "The first level is the reference (the baseline of treatment contrasts).",
+                    "role": "predictor",
+                    "provenance": "llm"
                   }
                 ],
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -282,6 +284,34 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: GlmNbFormulaOptions): GlmNbFormulaResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "count",
+              "continuous"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "predictor",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "nominal"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -645,7 +675,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "maximum number of iterations must be > 0"
+        "observedMessage": "maximum number of iterations must be > 0",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "options.maxit <= 0",
+          "requires": [
+            "options.maxit"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "initTheta is zero, negative or infinite",
@@ -679,7 +722,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'initTheta' must be positive and finite"
+        "observedMessage": "'initTheta' must be positive and finite",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "not (isFinite(options.initTheta) and options.initTheta > 0)",
+          "requires": [
+            "options.initTheta"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "all responses are zero",
@@ -706,7 +762,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "glmNb: all the responses are zero, so theta cannot be estimated"
+        "observedMessage": "glmNb: all the responses are zero, so theta cannot be estimated",
+        "preflight": {
+          "overloads": [
+            "sig-02"
+          ],
+          "expression": "length(y) > 0 and countNonZero(y) == 0",
+          "requires": [
+            "y"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a response is negative",
@@ -733,7 +801,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "negative values not allowed for the 'Poisson' family"
+        "observedMessage": "negative values not allowed for the 'Poisson' family",
+        "preflight": {
+          "overloads": [
+            "sig-02"
+          ],
+          "expression": "allFinite(y) and not allNonNegativeFinite(y)",
+          "requires": [
+            "y"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a variable of the model has a missing value and naAction is \"fail\"",
@@ -766,7 +846,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing values in object"
+        "observedMessage": "missing values in object",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "glmNb condition 4 (a variable of the model has a missing value and naAction is \"fail\"): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

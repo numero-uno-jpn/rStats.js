@@ -158,7 +158,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "all rows of the matrix must have the same length"
+        "observedMessage": "all rows of the matrix must have the same length",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "the rows of the matrix do not all have the same length: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.center is an array whose length differs from the number of columns of x",
@@ -190,7 +195,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "length of 'center' must equal the number of columns of 'x'"
+        "observedMessage": "length of 'center' must equal the number of columns of 'x'",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The expected length is the number of columns in matrix x, which is the length of each nested row; the DSL cannot index a row or inspect all row lengths to derive that column count.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.scale is an array whose length differs from the number of columns of x",
@@ -224,7 +234,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "length of 'scale' must equal the number of columns of 'x'"
+        "observedMessage": "length of 'scale' must equal the number of columns of 'x'",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The expected length is the number of columns in matrix x, which is the length of each nested row; the DSL cannot index a row or inspect all row lengths to derive that column count.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

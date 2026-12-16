@@ -248,7 +248,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid 'test': Wald"
+        "observedMessage": "invalid 'test': Wald",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "level is not strictly between 0 and 1",
@@ -292,7 +297,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'level' must be in (0, 1)"
+        "observedMessage": "'level' must be in (0, 1)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.level <= 0 or options.level >= 1",
+          "requires": [
+            "options.level"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a parm index is not an integer or lies outside 0 to p-1, where p is the number of coefficients",
@@ -338,7 +355,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid coefficient index 5"
+        "observedMessage": "invalid coefficient index 5",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The glmConfint check requires parm, index, integer, lies as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"invalid coefficient index 5\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a parm index is negative",
@@ -384,7 +406,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid coefficient index -1"
+        "observedMessage": "invalid coefficient index -1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.parm < 0",
+          "requires": [
+            "options.parm"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "level is NaN",
@@ -429,7 +463,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(options.level)",
+          "requires": [
+            "options.level"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -50,9 +50,18 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "subject",
+                "acceptedScales": [
+                  "nominal"
+                ],
+                "notes": [
+                  "Semantic evidence: Column of the subject identifiers."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -354,7 +363,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Either between or within need to be non-NULL!"
+        "observedMessage": "Either between or within need to be non-NULL!",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The aovEz condition concerns neither, between, nor, within, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"Either between or within need to be non-NULL!\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a factor name is repeated within the same factor list",
@@ -399,7 +413,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "duplicated factor names in 'within': W"
+        "observedMessage": "duplicated factor names in 'within': W",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For aovEz, the verifier could not establish that this guard stays false on valid input: the trigger-side result was true, but at least one baseline result was unknown. The expression `anyDuplicated(options.within)` has no demonstrated safe separation for \"a factor name is repeated within the same factor list\", so it is withdrawn to avoid an uncertain preflight warning.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the same factor appears in both between and within",
@@ -442,7 +461,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "factors in both 'between' and 'within': W"
+        "observedMessage": "factors in both 'between' and 'within': W",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For aovEz, same, factor, appears, both must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"factors in both 'between' and 'within': W\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "type is neither 2 nor 3",
@@ -485,7 +509,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid type (4): use 2 or 3"
+        "observedMessage": "invalid type (4): use 2 or 3",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "correction is not GG, HF or none",
@@ -528,7 +557,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid 'correction': Foo"
+        "observedMessage": "invalid 'correction': Foo",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The aovEz condition concerns correction, GG, HF, none in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"invalid 'correction': Foo\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the response column is not numeric",
@@ -564,7 +598,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the response 'y' must be numeric"
+        "observedMessage": "the response 'y' must be numeric",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For aovEz, response, column, numeric must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"the response 'y' must be numeric\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the response contains a non-finite value",
@@ -601,7 +640,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For aovEz, response, contains, non, finite must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"must be finite\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a within-subjects or between-subjects factor has only one level",
@@ -643,7 +687,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Factor \"W\" consists of one level only. Remove factor from model?"
+        "observedMessage": "Factor \"W\" consists of one level only. Remove factor from model?",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For aovEz, within, subjects, between, factor must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"Factor \"W\" consists of one level only. Remove factor from model?\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

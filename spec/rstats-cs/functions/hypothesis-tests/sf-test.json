@@ -23,7 +23,16 @@
             "tsType": "Sample",
             "description": "Numeric sample; `NaN` values are omitted. Between 5 and 5000 observations are required.",
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric sample; `NaN` values are omitted. Between 5 and 5000 observations are required."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -105,7 +114,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "sample size must be between 5 and 5000"
+        "observedMessage": "sample size must be between 5 and 5000",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The sfTest condition is based on the retained set after fewer, non, NaN, observations are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"sample size must be between 5 and 5000\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "all values are identical",
@@ -129,7 +143,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "all 'x' values are identical"
+        "observedMessage": "all 'x' values are identical",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The sfTest condition depends on the derived quantity all, values, identical after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"all 'x' values are identical\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the sample contains an infinite value",
@@ -155,7 +174,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' must be finite"
+        "observedMessage": "'x' must be finite",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The sfTest condition is based on the retained set after sample, contains, infinite, value are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"'x' must be finite\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

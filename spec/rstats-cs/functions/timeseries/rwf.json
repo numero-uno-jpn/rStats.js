@@ -24,8 +24,17 @@
             "description": "Numeric time-series observations.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric time-series observations."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -212,7 +221,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'lag' must be at least 1"
+        "observedMessage": "'lag' must be at least 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.lag < 1",
+          "requires": [
+            "options.lag"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the series has fewer than lag + 1 values",
@@ -232,7 +253,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "rwf: at least 2 values are needed (got 1)"
+        "observedMessage": "rwf: at least 2 values are needed (got 1)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(y) < options.lag + 1",
+          "requires": [
+            "y",
+            "options.lag"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "drift is true but the series has no non-missing steps",
@@ -258,7 +292,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "0 (non-NA) cases"
+        "observedMessage": "0 (non-NA) cases",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "rwf condition 2 (drift is true but the series has no non-missing steps): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

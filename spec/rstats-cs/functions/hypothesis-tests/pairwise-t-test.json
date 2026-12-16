@@ -24,8 +24,17 @@
             "description": "Response values.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Response values."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -43,8 +52,19 @@
             "description": "Group labels, parallel to `x`.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "group",
+            "acceptedScales": [
+              "binary",
+              "nominal",
+              "ordinal"
+            ],
+            "notes": [
+              "Semantic evidence: Group labels, parallel to `x`."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -281,7 +301,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "pooling of SD is incompatible with paired tests"
+        "observedMessage": "pooling of SD is incompatible with paired tests",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.paired == true and options.poolSd == true",
+          "requires": [
+            "options.paired",
+            "options.poolSd"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "there is only one group",
@@ -308,7 +341,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "there must be at least two groups"
+        "observedMessage": "there must be at least two groups",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "countDistinct(g) < 2",
+          "requires": [
+            "g"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the alternative option is null",
@@ -340,7 +385,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "option 'alternative' of pairwiseTTest is null (R's NA); leave it out for its default"
+        "observedMessage": "option 'alternative' of pairwiseTTest is null (R's NA); leave it out for its default",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The alternative hypothesis is a finite named choice; null is not an accepted label and should be rejected by the form's ordinary choice validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the alternative option is not one of the accepted names",
@@ -372,7 +422,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid alternative \"up\" (expected \"two.sided\", \"less\" or \"greater\")"
+        "observedMessage": "invalid alternative \"up\" (expected \"two.sided\", \"less\" or \"greater\")",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "there are no residual degrees of freedom (one observation per group)",
@@ -397,7 +452,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "no residual degrees of freedom"
+        "observedMessage": "no residual degrees of freedom",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "Residual degrees of freedom depend on the per-group observation counts and the pooled model degrees of freedom; these require aggregating group membership rather than reading a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the pooled within-group sum of squares is zero",
@@ -426,7 +486,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the pooled within-group variance is 0"
+        "observedMessage": "the pooled within-group variance is 0",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The pooled within-group sum of squares requires calculating each group's deviations from its own mean and summing squared residuals; no such groupwise statistic is exposed by the DSL.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

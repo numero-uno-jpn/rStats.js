@@ -219,7 +219,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for glmResiduals (known: type)"
+        "observedMessage": "unknown option 'foo' for glmResiduals (known: type)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the residual kind is given both as the second argument and as options.type",
@@ -264,7 +269,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'type' is given both as an argument and in the options"
+        "observedMessage": "'type' is given both as an argument and in the options",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The glmResiduals check requires residual, kind, given, both as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"'type' is given both as an argument and in the options\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

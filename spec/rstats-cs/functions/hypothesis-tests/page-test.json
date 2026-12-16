@@ -150,8 +150,17 @@
             "description": "Numeric observations.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric observations."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -169,8 +178,19 @@
             "description": "Treatment labels, parallel to x.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "group",
+            "acceptedScales": [
+              "binary",
+              "nominal",
+              "ordinal"
+            ],
+            "notes": [
+              "Semantic evidence: Treatment labels, parallel to x."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -453,6 +473,32 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: PageTestOptions): HTest",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "group",
+            "acceptedScales": [
+              "nominal",
+              "ordinal",
+              "binary"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -537,7 +583,21 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x', 'groups' and 'blocks' must have the same length"
+        "observedMessage": "'x', 'groups' and 'blocks' must have the same length",
+        "preflight": {
+          "overloads": [
+            "sig-02"
+          ],
+          "expression": "not sameLength(x, groups) or not sameLength(x, blocks)",
+          "requires": [
+            "x",
+            "groups",
+            "blocks"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an observation is Infinity or otherwise non-finite in the long form",
@@ -574,7 +634,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing or non-finite values are not allowed"
+        "observedMessage": "missing or non-finite values are not allowed",
+        "preflight": {
+          "overloads": [
+            "sig-02"
+          ],
+          "expression": "not allFinite(x)",
+          "requires": [
+            "x"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a treatment or block label is NaN",
@@ -611,7 +683,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing treatment or block labels are not allowed"
+        "observedMessage": "missing treatment or block labels are not allowed",
+        "preflight": {
+          "overloads": [
+            "sig-02"
+          ],
+          "expression": "anyMissing(groups) or anyMissing(blocks)",
+          "requires": [
+            "groups",
+            "blocks"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "fewer than two treatments are present in the long form",
@@ -646,7 +731,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "at least two treatments and one block are required"
+        "observedMessage": "at least two treatments and one block are required",
+        "preflight": {
+          "overloads": [
+            "sig-02"
+          ],
+          "expression": "countDistinct(groups) < 2",
+          "requires": [
+            "groups"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the matrix has fewer than two columns",
@@ -671,7 +768,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'y' must be a non-empty matrix with at least two columns"
+        "observedMessage": "'y' must be a non-empty matrix with at least two columns",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For pageTest, matrix, fewer, two, columns must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'y' must be a non-empty matrix with at least two columns\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the matrix contains a missing (NaN) value",
@@ -699,7 +801,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The condition is NaN-specific within a nested matrix. anyMissing only scans a flat vector, while allFinite recursively scans matrices but also rejects Infinity; neither can isolate NaN in this nested input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the matrix contains an infinite value",
@@ -728,7 +835,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing or non-finite values are not allowed in a block"
+        "observedMessage": "missing or non-finite values are not allowed in a block",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The condition is Infinity-specific within a nested matrix. allFinite recursively detects non-finite cells but also rejects NaN, and the DSL has no Infinity-only predicate.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the alternative is an unrecognised string",
@@ -758,7 +870,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid alternative \"x\" (expected \"two.sided\", \"less\" or \"greater\")"
+        "observedMessage": "invalid alternative \"x\" (expected \"two.sided\", \"less\" or \"greater\")",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "the alternative is an unrecognised string: this requires data-structure inspection or a computation outside the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

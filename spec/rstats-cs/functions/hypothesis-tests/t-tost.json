@@ -481,7 +481,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'alpha' must be a single number in (0, 0.5)"
+        "observedMessage": "'alpha' must be a single number in (0, 0.5)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.alpha <= 0 or options.alpha >= 0.5",
+          "requires": [
+            "options.alpha"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a sample contains an infinite value",
@@ -515,7 +527,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' must not contain infinite values"
+        "observedMessage": "'x' must not contain infinite values",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "tTOST condition 1 (a sample contains an infinite value): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a sample contains a string instead of a number",
@@ -547,7 +564,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' must be numeric"
+        "observedMessage": "'x' must be numeric",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The check requires examining every sample element's primitive type; the DSL has no element-type predicate for mixed numeric/string arrays.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a sample has fewer than 2 observations",
@@ -576,7 +598,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "not enough 'x' observations"
+        "observedMessage": "not enough 'x' observations",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(x) < 2 or (y != null and length(y) < 2)",
+          "requires": [
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "rmCorrection is requested for paired samples where x or y is constant",
@@ -610,7 +644,22 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the correlation of the pairs is undefined (x or y is constant: the standard deviation is zero), so the repeated-measures correction (rmCorrection) cannot be computed"
+        "observedMessage": "the correlation of the pairs is undefined (x or y is constant: the standard deviation is zero), so the repeated-measures correction (rmCorrection) cannot be computed",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.paired == true and options.rmCorrection == true and (countDistinct(x) == 1 or countDistinct(y) == 1)",
+          "requires": [
+            "x",
+            "y",
+            "options.paired",
+            "options.rmCorrection"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "paired is true but no second sample is given",
@@ -640,7 +689,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'y' is required when paired is true"
+        "observedMessage": "'y' is required when paired is true",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.paired == true and y == null",
+          "requires": [
+            "options.paired"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "no bounds are given",
@@ -670,7 +731,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the equivalence bounds are required: 'eqb', or 'lowEqbound' and 'highEqbound'"
+        "observedMessage": "the equivalence bounds are required: 'eqb', or 'lowEqbound' and 'highEqbound'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.eqb == null and options.lowEqbound == null and options.highEqbound == null",
+          "requires": [
+            "options"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an unknown choice is given for hypothesis",
@@ -702,7 +775,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "For tTOST, an unknown choice is given for hypothesis; reject this unsupported literal or option choice in the form validator before calling the library.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

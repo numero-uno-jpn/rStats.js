@@ -284,7 +284,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "level must be between 0 and 1"
+        "observedMessage": "level must be between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.level <= 0 or options.level >= 1",
+          "requires": [
+            "options.level"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "type is \"percentile\"",
@@ -333,7 +345,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "percentile prediction intervals require bootstrap inference"
+        "observedMessage": "percentile prediction intervals require bootstrap inference",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "type is restricted to the supported interval methods; percentile is not a supported method for rqPredictInterval, so reject it with the ordinary form-choice validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the direct bandwidth h places tau minus h or tau plus h outside the unit interval",
@@ -382,7 +399,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "direct interval bandwidth leaves the unit interval"
+        "observedMessage": "direct interval bandwidth leaves the unit interval",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The direct interval bandwidth is computed internally from the fit's retained response count, fitted tau, and requested level. It is not a supplied scalar option, and the DSL cannot call the bandwidth calculation.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -213,7 +213,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "twoSampleProportionEquality: 'alpha' must be strictly between 0 and 1"
+        "observedMessage": "twoSampleProportionEquality: 'alpha' must be strictly between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "alpha <= 0 or alpha >= 1",
+          "requires": [
+            "alpha"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "beta is not strictly between 0 and 1",
@@ -235,7 +247,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "twoSampleProportionEquality: 'beta' must be strictly between 0 and 1"
+        "observedMessage": "twoSampleProportionEquality: 'beta' must be strictly between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "beta <= 0 or beta >= 1",
+          "requires": [
+            "beta"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "p1 is outside [0, 1]",
@@ -257,7 +281,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "twoSampleProportionEquality: 'p1' must be a probability in [0, 1]"
+        "observedMessage": "twoSampleProportionEquality: 'p1' must be a probability in [0, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "p1 < 0 or p1 > 1",
+          "requires": [
+            "p1"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "p2 is outside [0, 1]",
@@ -279,7 +315,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "twoSampleProportionEquality: 'p2' must be a probability in [0, 1]"
+        "observedMessage": "twoSampleProportionEquality: 'p2' must be a probability in [0, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "p2 < 0 or p2 > 1",
+          "requires": [
+            "p2"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "k is zero, negative, or not finite",
@@ -301,7 +349,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "twoSampleProportionEquality: 'k' must be positive and finite"
+        "observedMessage": "twoSampleProportionEquality: 'k' must be positive and finite",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isFinite(k) and k > 0)",
+          "requires": [
+            "k"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

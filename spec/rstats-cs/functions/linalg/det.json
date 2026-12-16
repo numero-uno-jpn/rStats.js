@@ -93,7 +93,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the matrix must be square (got 2 x 3)"
+        "observedMessage": "the matrix must be square (got 2 x 3)",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "det condition 0 (the matrix is not square (rows and columns differ)): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

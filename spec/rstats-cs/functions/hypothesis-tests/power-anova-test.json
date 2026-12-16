@@ -273,7 +273,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "exactly one of 'groups', 'n', 'between.var', 'within.var', 'power', and 'sig.level' must be NULL"
+        "observedMessage": "exactly one of 'groups', 'n', 'between.var', 'within.var', 'power', and 'sig.level' must be NULL",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The powerAnovaTest condition concerns no, argument, left, unknown, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"exactly one of 'groups', 'n', 'between.var', 'within.var', 'power', and 'sig.level' must be NULL\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "groups is given as less than 2",
@@ -298,7 +303,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "number of groups must be at least 2"
+        "observedMessage": "number of groups must be at least 2",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For powerAnovaTest, groups, given, less must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"number of groups must be at least 2\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n is given as less than 2",
@@ -323,7 +333,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "number of observations in each group must be at least 2"
+        "observedMessage": "number of observations in each group must be at least 2",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The powerAnovaTest condition concerns n, given, less, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"number of observations in each group must be at least 2\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "power is given outside the range 0 to 1",
@@ -348,7 +363,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'power' must be a probability"
+        "observedMessage": "'power' must be a probability",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.power < 0 or options.power > 1",
+          "requires": [
+            "options.power"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "withinVar is given as 0 (not positive)",
@@ -373,7 +400,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'withinVar' must be a positive finite number"
+        "observedMessage": "'withinVar' must be a positive finite number",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The powerAnovaTest condition depends on the derived quantity withinVar, given, positive after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'withinVar' must be a positive finite number\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "betweenVar is negative",
@@ -398,7 +430,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'betweenVar' must be a nonnegative finite number"
+        "observedMessage": "'betweenVar' must be a nonnegative finite number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.betweenVar < 0",
+          "requires": [
+            "options.betweenVar"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "betweenVar is 0 and groups is the unknown to be solved for",
@@ -423,7 +467,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'groups' cannot be determined when 'betweenVar' is 0: the power does not depend on it"
+        "observedMessage": "'groups' cannot be determined when 'betweenVar' is 0: the power does not depend on it",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For powerAnovaTest, betweenVar, groups, unknown, be must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'groups' cannot be determined when 'betweenVar' is 0: the power does not depend on it\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

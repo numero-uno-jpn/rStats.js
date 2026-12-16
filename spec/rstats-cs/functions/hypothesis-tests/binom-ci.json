@@ -47,8 +47,17 @@
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "success-count",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: Number of successes."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "verified",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -265,7 +274,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'n' must be positive"
+        "observedMessage": "'n' must be positive",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "n == 0",
+          "requires": [
+            "n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x is greater than n",
@@ -284,7 +305,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' must not be greater than 'n'"
+        "observedMessage": "'x' must not be greater than 'n'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "x > n",
+          "requires": [
+            "x",
+            "n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x is not an integer",
@@ -303,7 +337,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' must be a nonnegative integer"
+        "observedMessage": "'x' must be a nonnegative integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "x < 0 or not isInteger(x)",
+          "requires": [
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x is not a number",
@@ -322,7 +368,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' must be a number"
+        "observedMessage": "'x' must be a number",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The binomCI check must distinguish the invalid type/value combination in x, number from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"'x' must be a number\" remains a type-specific function check.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n is greater than 2^53",
@@ -341,7 +392,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'n' must be at most 2^53"
+        "observedMessage": "'n' must be at most 2^53",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "n > 9007199254740992",
+          "requires": [
+            "n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method is not one of the listed methods",
@@ -363,7 +426,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “wilson”, “wald”, “wilsoncc”, “agresti-coull”, “jeffreys”, “clopper-pearson”, “midp”"
+        "observedMessage": "'arg' should be one of “wilson”, “wald”, “wilsoncc”, “agresti-coull”, “jeffreys”, “clopper-pearson”, “midp”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "confLevel is outside (0, 1)",
@@ -385,7 +453,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'confLevel' must be a single number in (0, 1)"
+        "observedMessage": "'confLevel' must be a single number in (0, 1)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.confLevel <= 0 or options.confLevel >= 1",
+          "requires": [
+            "options.confLevel"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

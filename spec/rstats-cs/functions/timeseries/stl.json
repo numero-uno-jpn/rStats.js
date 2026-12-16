@@ -24,8 +24,17 @@
             "description": "Numeric seasonal time series to decompose.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric seasonal time series to decompose."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -495,7 +504,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "stl: series is not periodic or has less than two periods"
+        "observedMessage": "stl: series is not periodic or has less than two periods",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.frequency < 2 or length(x) <= 2 * options.frequency",
+          "requires": [
+            "options.frequency",
+            "x"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "sWindow is not given",
@@ -547,7 +569,17 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "argument \"s.window\" is missing, with no default"
+        "observedMessage": "argument \"s.window\" is missing, with no default",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.sWindow == null",
+          "requires": [],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

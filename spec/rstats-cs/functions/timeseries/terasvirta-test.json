@@ -215,7 +215,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "minimum lag is 1"
+        "observedMessage": "minimum lag is 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.lag < 1",
+          "requires": [
+            "options.lag"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the series is too short for the requested lag, so no regression rows remain",
@@ -240,7 +252,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Teraesvirta Neural Network Test: the series is too short (3 values for lag 5)"
+        "observedMessage": "Teraesvirta Neural Network Test: the series is too short (3 values for lag 5)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "terasvirtaTest condition 1 (the series is too short for the requested lag, so no regression rows remain): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

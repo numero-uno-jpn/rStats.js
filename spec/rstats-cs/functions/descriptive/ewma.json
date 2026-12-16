@@ -266,7 +266,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "lambda must be in [0, 1]"
+        "observedMessage": "lambda must be in [0, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.lambda > 1",
+          "requires": [
+            "options.lambda"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "lambda is less than 0",
@@ -292,7 +304,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "lambda must be in [0, 1]"
+        "observedMessage": "lambda must be in [0, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.lambda < 0",
+          "requires": [
+            "options.lambda"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains a name that is not an ewma option",
@@ -318,7 +342,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for ewma (known: sizes, center, stdDev, lambda, nsigmas, newdata, newsizes)"
+        "observedMessage": "unknown option 'foo' for ewma (known: sizes, center, stdDev, lambda, nsigmas, newdata, newsizes)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

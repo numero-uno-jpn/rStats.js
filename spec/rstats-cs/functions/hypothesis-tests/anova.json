@@ -121,7 +121,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "anova() needs fits from lm() or aov() with a formula"
+        "observedMessage": "anova() needs fits from lm() or aov() with a formula",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The anova check requires first, argument, object, carrying as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"anova() needs fits from lm() or aov() with a formula\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "two fits were made on datasets of different sizes",
@@ -176,7 +181,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "models were not all fitted to the same size of dataset"
+        "observedMessage": "models were not all fitted to the same size of dataset",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The anova check requires two, fits, were, made as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"models were not all fitted to the same size of dataset\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "two fits of the same size were made on different rows of the data, because missing values fell on different rows",
@@ -233,7 +243,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "models were not all fitted to the same rows of the data"
+        "observedMessage": "models were not all fitted to the same rows of the data",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The anova check requires two, fits, same, size as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"models were not all fitted to the same rows of the data\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

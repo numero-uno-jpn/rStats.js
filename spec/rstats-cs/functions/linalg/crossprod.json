@@ -125,7 +125,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "non-conformable arguments (2 and 3 rows)"
+        "observedMessage": "non-conformable arguments (2 and 3 rows)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "crossprod condition 0 (x and y do not have the same number of rows): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

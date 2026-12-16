@@ -153,7 +153,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "NAs in x"
+        "observedMessage": "NAs in x",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For runsTest, the verifier could not establish that this guard stays false on valid input: the trigger-side result was true, but at least one baseline result was unknown. The expression `anyMissing(x)` has no demonstrated safe separation for \"x contains a missing value (null, undefined or NaN)\", so it is withdrawn to avoid an uncertain preflight warning.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x contains a NaN number",
@@ -178,7 +183,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "NAs in x"
+        "observedMessage": "NAs in x",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For runsTest, the verifier could not establish that this guard stays false on valid input: the trigger-side result was true, but at least one baseline result was unknown. The expression `anyMissing(x)` has no demonstrated safe separation for \"x contains a NaN number\", so it is withdrawn to avoid an uncertain preflight warning.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x takes three or more distinct values, or only one value",
@@ -201,7 +211,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "runsTest: x must take exactly two values"
+        "observedMessage": "runsTest: x must take exactly two values",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "countDistinct(x) != 2",
+          "requires": [
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains a key that is not a known option of runsTest",
@@ -227,7 +249,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'alternatif' for runsTest (known: alternative)"
+        "observedMessage": "unknown option 'alternatif' for runsTest (known: alternative)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

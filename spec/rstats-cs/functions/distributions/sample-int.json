@@ -167,7 +167,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "n must be a non-negative number up to 4.5e15"
+        "observedMessage": "n must be a non-negative number up to 4.5e15",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(n) or n < 0 or n > 4500000000000000",
+          "requires": [
+            "n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n is NaN",
@@ -187,7 +199,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "n must be a non-negative number up to 4.5e15"
+        "observedMessage": "n must be a non-negative number up to 4.5e15",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "n must be a finite nonnegative integer; enforce the numeric finite/integer constraint in the ordinary argument validator rather than treating NaN as a separate structural case.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "replace is given as null",
@@ -208,7 +225,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid 'replace' argument"
+        "observedMessage": "invalid 'replace' argument",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.replace == null",
+          "requires": [
+            "options.replace"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "size is at or below -1",
@@ -229,7 +258,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "size must be a non-negative number"
+        "observedMessage": "size must be a non-negative number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.size <= -1",
+          "requires": [
+            "options.size"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a positive size is requested from an empty population (n = 0)",
@@ -250,7 +291,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "cannot take a sample from an empty population"
+        "observedMessage": "cannot take a sample from an empty population",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "n == 0 and options.size > 0",
+          "requires": [
+            "n",
+            "options.size"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "size is 2^31 or more together with prob",
@@ -277,7 +331,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "size must be less than 2^31 with prob"
+        "observedMessage": "size must be less than 2^31 with prob",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.size >= 2147483648 and options.prob != null",
+          "requires": [
+            "options.size",
+            "options.prob"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "prob has a length different from n",
@@ -301,7 +368,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "prob must have length n"
+        "observedMessage": "prob must have length n",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(options.prob) != n",
+          "requires": [
+            "options.prob",
+            "n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "size exceeds n when sampling without replacement",
@@ -323,7 +403,21 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "cannot take a sample larger than the population when replace is false"
+        "observedMessage": "cannot take a sample larger than the population when replace is false",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.replace == false and options.size > n",
+          "requires": [
+            "options.replace",
+            "options.size",
+            "n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

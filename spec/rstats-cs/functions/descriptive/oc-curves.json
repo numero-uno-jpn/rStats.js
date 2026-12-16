@@ -181,7 +181,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Operating characteristic curves not available for this type of chart."
+        "observedMessage": "Operating characteristic curves not available for this type of chart.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The recorded error trigger for ocCurves#0 evaluates false under `chart.type == \"xbar.one\" or chart.type == \"g\"`, so the expression misses the observed condition \"the chart is an individual-measurements chart (xbar.one) or a g chart\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the chart's group sizes are not all equal",
@@ -217,7 +222,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Operating characteristic curves available only for equal sample sizes!"
+        "observedMessage": "Operating characteristic curves available only for equal sample sizes!",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "the chart's group sizes are not all equal: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the grid of points for the curve would exceed 1e6 points because the chart's center is too large",
@@ -247,7 +257,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the OC curve of this c chart would need 2014144 points (more than 1e6): its center is too large"
+        "observedMessage": "the OC curve of this c chart would need 2014144 points (more than 1e6): its center is too large",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "the grid of points for the curve would exceed 1e6 points because the chart's center is too large: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

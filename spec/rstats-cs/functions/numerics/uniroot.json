@@ -277,7 +277,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'tol' must be a positive finite number"
+        "observedMessage": "'tol' must be a positive finite number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isFinite(options.tol) and options.tol > 0)",
+          "requires": [
+            "options.tol"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "lower is not less than upper",
@@ -297,7 +309,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "lower < upper  is not fulfilled"
+        "observedMessage": "lower < upper  is not fulfilled",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "lower >= upper",
+          "requires": [
+            "lower",
+            "upper"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "f(lower) and f(upper) have the same sign and the interval is not extended",
@@ -316,7 +341,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "uniroot condition 2 (f(lower) and f(upper) have the same sign and the interval is not extended): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "f(lower) evaluates to NaN",
@@ -335,7 +365,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "uniroot condition 3 (f(lower) evaluates to NaN): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "maxiter is less than 1",
@@ -358,7 +393,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'maxiter' must be a positive integer"
+        "observedMessage": "'maxiter' must be a positive integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.maxiter < 1",
+          "requires": [
+            "options.maxiter"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "lower is infinite",
@@ -382,7 +429,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(lower) and not anyMissing(lower)",
+          "requires": [
+            "lower"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

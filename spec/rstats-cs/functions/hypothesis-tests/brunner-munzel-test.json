@@ -24,8 +24,17 @@
             "description": "First numeric sample; `NaN` values are omitted. At least two observations are required.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: First numeric sample; `NaN` values are omitted. At least two observations are required."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -43,8 +52,17 @@
             "description": "Second numeric sample; `NaN` values are omitted. At least two observations are required.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Second numeric sample; `NaN` values are omitted. At least two observations are required."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -210,7 +228,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "not enough 'x' observations"
+        "observedMessage": "not enough 'x' observations",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The brunnerMunzelTest condition is based on the retained set after NaN, removal, first, sample are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"not enough 'x' observations\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "after NaN removal, the second sample has fewer than two observations",
@@ -235,7 +258,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "not enough 'y' observations"
+        "observedMessage": "not enough 'y' observations",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The brunnerMunzelTest condition is based on the retained set after NaN, removal, second, sample are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"not enough 'y' observations\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.alternative is null",
@@ -265,7 +293,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "option 'alternative' of brunnerMunzelTest is null (R's NA); leave it out for its default"
+        "observedMessage": "option 'alternative' of brunnerMunzelTest is null (R's NA); leave it out for its default",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "options.alternative is null: this requires data-structure inspection or a computation outside the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.alternative is not one of the allowed names or unambiguous abbreviations",
@@ -295,7 +328,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid alternative \"both\" (expected \"two.sided\", \"less\" or \"greater\")"
+        "observedMessage": "invalid alternative \"both\" (expected \"two.sided\", \"less\" or \"greater\")",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.confLevel is outside the interval from 0 to 1",
@@ -325,7 +363,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "confLevel must be a number between 0 and 1"
+        "observedMessage": "confLevel must be a number between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.confLevel < 0 or options.confLevel > 1",
+          "requires": [
+            "options.confLevel"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

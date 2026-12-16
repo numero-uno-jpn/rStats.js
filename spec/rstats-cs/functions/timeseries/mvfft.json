@@ -141,7 +141,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the columns must have the same length"
+        "observedMessage": "the columns must have the same length",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "mvfft condition 0 (the columns differ in length): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

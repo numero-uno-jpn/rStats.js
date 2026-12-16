@@ -144,9 +144,18 @@
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
+                "dataRole": "weight",
+                "acceptedScales": [
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: Prior weights (non-negative): one per row of `data` (`null` or NaN is missing and drops the row), or the name of\na numeric column. For the binomial family with proportions as the response, the numbers…"
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -163,9 +172,18 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "offset",
+                "acceptedScales": [
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: Offset added to the linear predictor: one per row of `data` (`null` or NaN drops the row), or a column name."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -250,7 +268,9 @@
                       },
                       "meaning": "reference-first"
                     },
-                    "description": "The first level is the failure, the others success."
+                    "description": "The first level is the failure, the others success.",
+                    "role": "response",
+                    "provenance": "llm"
                   },
                   {
                     "keysFrom": "data",
@@ -262,7 +282,9 @@
                       },
                       "meaning": "reference-first"
                     },
-                    "description": "The first level is the reference."
+                    "description": "The first level is the reference.",
+                    "role": "predictor",
+                    "provenance": "llm"
                   }
                 ],
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -315,6 +337,37 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: GlmerOptions): GlmerResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "count",
+              "nominal"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "predictor",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "nominal"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -403,7 +456,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "\"quasi\" families cannot be used in glmer"
+        "observedMessage": "\"quasi\" families cannot be used in glmer",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The quasi family is not supported by glmer; restrict the family selector to the documented GlmerFamilyName values.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "family is gaussian with the identity link (a linear mixed model)",
@@ -445,7 +503,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "family gaussian with the identity link is a linear mixed model: use lmer (R's glmer calls lmer with a deprecation warning)"
+        "observedMessage": "family gaussian with the identity link is a linear mixed model: use lmer (R's glmer calls lmer with a deprecation warning)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.family == \"gaussian\" and options.link == \"identity\"",
+          "requires": [
+            "options.family",
+            "options.link"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "nAGQ > 1 with the gaussian family",
@@ -486,7 +557,20 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.family == \"gaussian\" and options.nAGQ > 1",
+          "requires": [
+            "options.family",
+            "options.nAGQ"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "poisson response with a non-integer count and nAGQ <= 1",
@@ -527,7 +611,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "glmer: the poisson response has a non-integer count (1.5), where the log-likelihood is -Inf for every parameter: no estimate (R warns \"non-integer x = 1.500000\" and returns its starting values)"
+        "observedMessage": "glmer: the poisson response has a non-integer count (1.5), where the log-likelihood is -Inf for every parameter: no estimate (R warns \"non-integer x = 1.500000\" and returns its starting values)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The response is the formula's left-hand-side column, whose name is dynamic. Checking that every Poisson count is an integer requires formula parsing, selecting that data column, and an elementwise integer predicate.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options is not an object",
@@ -566,7 +655,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "options must be an object"
+        "observedMessage": "options must be an object",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "options must be a plain object when supplied; reject strings and other non-object values in the ordinary container-type validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "naAction is \"fail\" and a model variable has a missing value",
@@ -607,7 +701,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing values in object"
+        "observedMessage": "missing values in object",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The missing-value check applies only to variables referenced by the formula and depends on naAction=\"fail\". The DSL cannot parse the formula to resolve and scan the selected data-frame columns.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the start information of a random-effects column is above 2^40 (poisson counts near 1e12)",
@@ -648,7 +747,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "glmer: the scale of the response (or of the prior weights) is outside what the Laplace criterion can resolve: the information about the random effects at the start is 7000000000000.186 (about 2^-40 to 2^40 is supported; lme4's Laplace criterion leaves out the dispersion, so for poisson, inverse.gaus"
+        "observedMessage": "glmer: the scale of the response (or of the prior weights) is outside what the Laplace criterion can resolve: the information about the random effects at the start is 7000000000000.186 (about 2^-40 to 2^40 is supported; lme4's Laplace criterion leaves out the dispersion, so for poisson, inverse.gaus",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The start-information threshold is calculated from the random-effects design columns and the response/prior-weight scale at initial values. It requires constructing and evaluating the model design.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

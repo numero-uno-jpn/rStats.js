@@ -262,7 +262,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "x and y must have the same number of rows"
+        "observedMessage": "x and y must have the same number of rows",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "cancor condition 0 (x and y have different numbers of rows): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x has fewer than two rows",
@@ -290,7 +295,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "at least two rows and one column are required"
+        "observedMessage": "at least two rows and one column are required",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "cancor condition 1 (x has fewer than two rows): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x contains NaN, NA or infinite values",
@@ -334,7 +344,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "NA/NaN/Inf in foreign function call (arg 1)"
+        "observedMessage": "NA/NaN/Inf in foreign function call (arg 1)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(x)",
+          "requires": [
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "tol is negative",
@@ -379,7 +401,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'tol' must be a non-negative finite number"
+        "observedMessage": "'tol' must be a non-negative finite number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.tol < 0",
+          "requires": [
+            "options.tol"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "every column of x is constant, so x has rank 0",
@@ -421,7 +455,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "at least one non-constant column is required in each matrix"
+        "observedMessage": "at least one non-constant column is required in each matrix",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "cancor condition 4 (every column of x is constant, so x has rank 0): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

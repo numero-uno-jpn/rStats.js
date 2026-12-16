@@ -97,7 +97,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "seed must be a finite number"
+        "observedMessage": "seed must be a finite number",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "seed must be a finite number; reject NaN in the ordinary numeric argument validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "seed is positive or negative infinity",
@@ -117,7 +122,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "seed must be a finite number"
+        "observedMessage": "seed must be a finite number",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "seed must be a finite number; reject positive or negative Infinity in the ordinary numeric argument validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "seed is finite but its absolute value exceeds 2147483647",
@@ -135,7 +145,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "seed must be a 32-bit integer"
+        "observedMessage": "seed must be a 32-bit integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "seed < -2147483647 or seed > 2147483647",
+          "requires": [
+            "seed"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

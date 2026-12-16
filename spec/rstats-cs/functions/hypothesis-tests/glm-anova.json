@@ -172,7 +172,17 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "no fits to compare"
+        "observedMessage": "no fits to compare",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(fits) == 0",
+          "requires": [],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "test is a string that is not one of the allowed tests",
@@ -223,7 +233,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid 'test': AIC"
+        "observedMessage": "invalid 'test': AIC",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "several fits were made with different families",
@@ -304,7 +319,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "models were not all fitted with the same family and link"
+        "observedMessage": "models were not all fitted with the same family and link",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The glmAnova check requires several, fits, were, made as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"models were not all fitted with the same family and link\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "several fits are of class glmNb",
@@ -379,7 +399,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "fits of glmNb are compared by glmNbAnova (likelihood ratios, each fit with its own theta)"
+        "observedMessage": "fits of glmNb are compared by glmNbAnova (likelihood ratios, each fit with its own theta)",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The glmAnova check requires several, fits, class, glmNb as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"fits of glmNb are compared by glmNbAnova (likelihood ratios, each fit with its own theta)\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "several fits were made on datasets of different sizes",
@@ -454,7 +479,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "models were not all fitted to the same size of dataset"
+        "observedMessage": "models were not all fitted to the same size of dataset",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The glmAnova check requires several, fits, were, made as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"models were not all fitted to the same size of dataset\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

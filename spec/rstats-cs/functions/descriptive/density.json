@@ -24,8 +24,17 @@
             "description": "Numeric sample for kernel density estimation.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric sample for kernel density estimation."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -139,9 +148,18 @@
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
+                "dataRole": "weight",
+                "acceptedScales": [
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: The option description identifies non-negative finite weights, one per observation of x."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -334,7 +352,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' contains missing values"
+        "observedMessage": "'x' contains missing values",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(x) and options.naRm == false",
+          "requires": [
+            "x",
+            "options.naRm"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "fewer than 2 values are given and the bandwidth is automatic",
@@ -354,7 +385,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "need at least 2 points to select a bandwidth automatically"
+        "observedMessage": "need at least 2 points to select a bandwidth automatically",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(x) < 2 and (options.bw == null or not isFinite(options.bw))",
+          "requires": [
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "bw is a number that is not positive",
@@ -380,7 +423,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'bw' is not positive."
+        "observedMessage": "'bw' is not positive.",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.bw <= 0",
+          "requires": [
+            "options.bw"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "bw names an unsupported rule such as ucv",
@@ -406,7 +461,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "density: the bandwidth rule 'ucv' is not offered by rStats.js; give \"nrd0\", \"nrd\" or a number"
+        "observedMessage": "density: the bandwidth rule 'ucv' is not offered by rStats.js; give \"nrd0\", \"nrd\" or a number",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "bw names an unsupported rule such as ucv: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "kernel is not a known kernel name or unique prefix",
@@ -432,7 +492,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of \"gaussian\", \"epanechnikov\", \"rectangular\", \"triangular\", \"biweight\", \"cosine\", \"optcosine\""
+        "observedMessage": "'arg' should be one of \"gaussian\", \"epanechnikov\", \"rectangular\", \"triangular\", \"biweight\", \"cosine\", \"optcosine\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "kernel is not a known kernel name or unique prefix: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a weight is negative",
@@ -461,7 +526,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'weights' must not be negative"
+        "observedMessage": "'weights' must not be negative",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
+          "requires": [
+            "options.weights"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "weights and x have different lengths",
@@ -489,7 +566,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' and 'weights' have unequal length"
+        "observedMessage": "'x' and 'weights' have unequal length",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not sameLength(x, options.weights)",
+          "requires": [
+            "x",
+            "options.weights"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "from is not finite",
@@ -515,7 +605,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(options.from)",
+          "requires": [
+            "options.from"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

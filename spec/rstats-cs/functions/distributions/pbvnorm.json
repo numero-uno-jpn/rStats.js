@@ -141,7 +141,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'rho' must be in [-1, 1]"
+        "observedMessage": "'rho' must be in [-1, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "rho > 1",
+          "requires": [
+            "rho"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "rho is NaN",
@@ -169,7 +181,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'rho' must be in [-1, 1]"
+        "observedMessage": "'rho' must be in [-1, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(rho)",
+          "requires": [
+            "rho"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "lower does not have exactly two elements",
@@ -194,7 +218,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'lower' and 'upper' must have length 2"
+        "observedMessage": "'lower' and 'upper' must have length 2",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(lower) != 2",
+          "requires": [
+            "lower"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "upper does not have exactly two elements",
@@ -221,7 +257,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'lower' and 'upper' must have length 2"
+        "observedMessage": "'lower' and 'upper' must have length 2",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(upper) != 2",
+          "requires": [
+            "upper"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

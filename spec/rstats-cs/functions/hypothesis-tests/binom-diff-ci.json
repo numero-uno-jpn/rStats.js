@@ -47,8 +47,17 @@
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "success-count",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: Successes in group 1."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "verified",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -65,7 +74,16 @@
             "tsType": "number",
             "description": "Trials in group 1.",
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "frequency",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: Trials in group 1."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -109,8 +127,17 @@
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "success-count",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: Successes in group 2."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "verified",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -127,7 +154,16 @@
             "tsType": "number",
             "description": "Trials in group 2.",
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "frequency",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: Trials in group 2."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -327,7 +363,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x1' must be a nonnegative integer"
+        "observedMessage": "'x1' must be a nonnegative integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "x1 < 0 or not isInteger(x1)",
+          "requires": [
+            "x1"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x1 is greater than n1",
@@ -348,7 +396,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x1' must not be greater than 'n1'"
+        "observedMessage": "'x1' must not be greater than 'n1'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "x1 > n1",
+          "requires": [
+            "x1",
+            "n1"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n1 is zero",
@@ -369,7 +430,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'n1' must be positive"
+        "observedMessage": "'n1' must be positive",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "n1 == 0",
+          "requires": [
+            "n1"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x1 is not a number (for example a string)",
@@ -390,7 +463,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x1' must be a number"
+        "observedMessage": "'x1' must be a number",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The binomDiffCI check must distinguish the invalid type/value combination in x1, number, example, string from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"'x1' must be a number\" remains a type-specific function check.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method is not one of the listed methods or an unambiguous abbreviation of them",
@@ -414,7 +492,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “ac”, “wald”, “score”, “mn”, “mee”"
+        "observedMessage": "'arg' should be one of “ac”, “wald”, “score”, “mn”, “mee”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "sides is not one of the listed values or an unambiguous abbreviation of them",
@@ -438,7 +521,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “two.sided”, “left”, “right”"
+        "observedMessage": "'arg' should be one of “two.sided”, “left”, “right”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

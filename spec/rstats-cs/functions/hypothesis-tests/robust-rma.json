@@ -203,7 +203,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Length of variable specified via 'cluster' (3) does not match length of data (4)."
+        "observedMessage": "Length of variable specified via 'cluster' (3) does not match length of data (4).",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The robustRma check requires length, cluster, differs, number as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"Length of variable specified via 'cluster' (3) does not match length of data (4).\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the number of clusters n is not larger than the number of model coefficients p",
@@ -243,7 +248,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Number of clusters must be larger than the number of model coefficients."
+        "observedMessage": "Number of clusters must be larger than the number of model coefficients.",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The robustRma check requires number, clusters, n, larger as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"Number of clusters must be larger than the number of model coefficients.\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

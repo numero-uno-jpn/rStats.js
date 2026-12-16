@@ -229,7 +229,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "powerEpiInt: 'n' must be positive and finite"
+        "observedMessage": "powerEpiInt: 'n' must be positive and finite",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "n <= 0",
+          "requires": [
+            "n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "theta is zero (not positive)",
@@ -254,7 +266,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "powerEpiInt: 'theta' must be positive and finite"
+        "observedMessage": "powerEpiInt: 'theta' must be positive and finite",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "theta <= 0",
+          "requires": [
+            "theta"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "psi is greater than 1 (not a probability)",
@@ -279,7 +303,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "powerEpiInt: 'psi' must be a probability"
+        "observedMessage": "powerEpiInt: 'psi' must be a probability",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "psi < 0 or psi > 1",
+          "requires": [
+            "psi"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "covariates contains a key that is not one of the accepted fields",
@@ -305,7 +341,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for powerEpiInt (known: p, G, rho2, p00, p01, p10, p11, mya, myb, myc, myd)"
+        "observedMessage": "unknown option 'foo' for powerEpiInt (known: p, G, rho2, p00, p01, p10, p11, mya, myb, myc, myd)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains a key other than alpha",
@@ -333,7 +374,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'beta' for powerEpiInt (known: alpha)"
+        "observedMessage": "unknown option 'beta' for powerEpiInt (known: alpha)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

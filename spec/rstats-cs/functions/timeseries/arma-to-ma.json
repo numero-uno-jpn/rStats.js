@@ -145,7 +145,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid value of lag.max"
+        "observedMessage": "invalid value of lag.max",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "lagMax < 1",
+          "requires": [
+            "lagMax"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

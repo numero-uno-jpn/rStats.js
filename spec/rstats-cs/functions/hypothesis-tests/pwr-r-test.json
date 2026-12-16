@@ -229,7 +229,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "exactly one of n, r, power, and sig.level must be NULL"
+        "observedMessage": "exactly one of n, r, power, and sig.level must be NULL",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For pwrRTest, none, n, r, power must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"exactly one of n, r, power, and sig.level must be NULL\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "number of observations is below 4",
@@ -250,7 +255,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "number of observations must be at least 4"
+        "observedMessage": "number of observations must be at least 4",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The pwrRTest condition depends on the derived quantity number, observations, below after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"number of observations must be at least 4\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "correlation r has absolute value greater than 1",
@@ -271,7 +281,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'r' must be in [-1, 1]"
+        "observedMessage": "'r' must be in [-1, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.r > 1 or options.r < -1",
+          "requires": [
+            "options.r"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alternative is an unrecognised or ambiguous string",
@@ -293,7 +315,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “two.sided”, “less”, “greater”"
+        "observedMessage": "'arg' should be one of “two.sided”, “less”, “greater”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "alternative is an unrecognised or ambiguous string: this requires data-structure inspection or a computation outside the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alternative is null",
@@ -314,7 +341,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "pwrRTest condition 4: alternative is explicitly null. Null is not one of the supported alternative labels, so the ordinary form-choice validator must reject it before the function is called.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

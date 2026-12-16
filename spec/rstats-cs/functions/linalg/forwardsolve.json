@@ -507,7 +507,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for forwardsolve (known: k, upperTri, transpose)"
+        "observedMessage": "unknown option 'foo' for forwardsolve (known: k, upperTri, transpose)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a diagonal element of the used triangle is exactly zero",
@@ -538,7 +543,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "singular matrix: diagonal element 1 is zero"
+        "observedMessage": "singular matrix: diagonal element 1 is zero",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "forwardsolve condition 1 (a diagonal element of the used triangle is exactly zero): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -193,7 +193,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "incompatible arguments"
+        "observedMessage": "incompatible arguments",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "Sigma must have p rows and every row must have p entries, where p=length(mu). The DSL can compare outer lengths but cannot inspect every nested row length.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "Sigma has a negative eigenvalue beyond the tolerance relative to the largest eigenvalue",
@@ -225,7 +230,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'Sigma' is not positive definite"
+        "observedMessage": "'Sigma' is not positive definite",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The condition is based on the minimum eigenvalue of Sigma relative to the largest eigenvalue and tol; it requires an eigendecomposition, not a fixed-path scalar comparison.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n is 0",
@@ -257,7 +267,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "non-conformable arguments"
+        "observedMessage": "non-conformable arguments",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "n == 0",
+          "requires": [
+            "n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n is negative",
@@ -289,7 +311,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid arguments"
+        "observedMessage": "invalid arguments",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "n < 0",
+          "requires": [
+            "n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an element of Sigma is not finite (infinite)",
@@ -323,7 +357,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'Sigma' must be finite"
+        "observedMessage": "'Sigma' must be finite",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(Sigma)",
+          "requires": [
+            "Sigma"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "rows of Sigma have different lengths",
@@ -354,7 +400,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "all rows of the matrix must have the same length"
+        "observedMessage": "all rows of the matrix must have the same length",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The condition requires checking every row of Sigma for the same length. The DSL has no row iterator or all-rows-same-length predicate.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.tol is NaN or null",
@@ -391,7 +442,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing value where TRUE/FALSE needed"
+        "observedMessage": "missing value where TRUE/FALSE needed",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(options.tol) or options.tol == null",
+          "requires": [
+            "options.tol"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

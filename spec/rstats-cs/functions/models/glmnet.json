@@ -2174,7 +2174,21 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "alpha must be in [0, 1]"
+        "observedMessage": "alpha must be in [0, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02",
+            "sig-03"
+          ],
+          "expression": "options.alpha < 0 or options.alpha > 1",
+          "requires": [
+            "options.alpha"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the predictor matrix has fewer than two rows or columns, or its rows have unequal length",
@@ -2204,7 +2218,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "x must be a rectangular matrix with at least two columns and two rows"
+        "observedMessage": "x must be a rectangular matrix with at least two columns and two rows",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The condition combines a minimum row count, a minimum column count, and equal lengths for every nested row. The DSL can read the outer length but cannot index rows or inspect all nested row lengths.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a predictor or numeric response value is not finite",
@@ -2242,7 +2261,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "x and y must contain only finite values"
+        "observedMessage": "x and y must contain only finite values",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(x) or not allFinite(y)",
+          "requires": [
+            "x",
+            "y"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a binomial response value lies outside [0, 1]",
@@ -2286,7 +2318,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "binomial y must be in [0, 1]"
+        "observedMessage": "binomial y must be in [0, 1]",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The binomial response is a numeric vector and must be elementwise within [0, 1]. allNonNegativeFinite can detect negative values but there is no aggregate upper-bound predicate to detect values greater than 1 across the vector.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a labelled response is given with the gaussian family",
@@ -2330,7 +2367,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "non-numeric y is supported only for binomial or multinomial families"
+        "observedMessage": "non-numeric y is supported only for binomial or multinomial families",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "A labelled response is incompatible with the gaussian family; validate the response representation and family together in the ordinary form/schema validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a lower coefficient limit is positive",
@@ -2374,7 +2416,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Lower limits should be non-positive"
+        "observedMessage": "Lower limits should be non-positive",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "lowerLimits accepts either a scalar or a vector and the error is triggered by any positive element. The DSL has no any-greater-than aggregate for a mixed-sign vector; allNonNegativeFinite only helps when every element is nonnegative.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a poisson response is all zero, so the intercept has no finite estimate",
@@ -2418,7 +2465,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "poisson y is all 0: the intercept has no finite estimate"
+        "observedMessage": "poisson y is all 0: the intercept has no finite estimate",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.family == \"poisson\" and length(y) > 0 and countNonZero(y) == 0",
+          "requires": [
+            "options.family",
+            "y"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

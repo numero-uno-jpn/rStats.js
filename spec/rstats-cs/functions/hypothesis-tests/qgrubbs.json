@@ -161,7 +161,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Grubbs type 11 is not supported (type 10 only)"
+        "observedMessage": "Grubbs type 11 is not supported (type 10 only)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The qgrubbs check must distinguish the invalid type/value combination in type, which, supported from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"Grubbs type 11 is not supported (type 10 only)\" remains a type-specific function check.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "type is 20, which is not supported",
@@ -181,7 +186,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Grubbs type 20 is not supported (type 10 only)"
+        "observedMessage": "Grubbs type 20 is not supported (type 10 only)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The qgrubbs check must distinguish the invalid type/value combination in type, which, supported from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"Grubbs type 20 is not supported (type 10 only)\" remains a type-specific function check.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -18,7 +18,16 @@
             "required": true,
             "description": "Ordered numeric observations.",
             "tsType": "Sample",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Ordered numeric observations."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "tsType": "typescript"
             }
           },

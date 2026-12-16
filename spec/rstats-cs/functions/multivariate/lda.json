@@ -24,8 +24,17 @@
             "description": "Predictor matrix.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "predictor",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Predictor matrix."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -43,8 +52,18 @@
             "description": "Class labels.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "group",
+            "acceptedScales": [
+              "nominal",
+              "ordinal"
+            ],
+            "notes": [
+              "Semantic evidence: Class labels."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -298,8 +317,17 @@
             "description": "Predictor matrix or vector-or-matrix input.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "predictor",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Predictor matrix or vector-or-matrix input."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -317,8 +345,18 @@
             "description": "Class label for each observation.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "group",
+            "acceptedScales": [
+              "nominal",
+              "ordinal"
+            ],
+            "notes": [
+              "Semantic evidence: Class label for each observation."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -772,7 +810,9 @@
                       },
                       "meaning": "ordered"
                     },
-                    "description": "The order of the classes."
+                    "description": "The order of the classes.",
+                    "role": "response",
+                    "provenance": "llm"
                   },
                   {
                     "keysFrom": "data",
@@ -784,7 +824,9 @@
                       },
                       "meaning": "reference-first"
                     },
-                    "description": "The first level is the reference (the baseline of treatment contrasts)."
+                    "description": "The first level is the reference (the baseline of treatment contrasts).",
+                    "role": "predictor",
+                    "provenance": "llm"
                   }
                 ],
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -837,6 +879,34 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: LdaOptions & { CV?: false; }): LdaFit",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "nominal",
+              "ordinal"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "predictor",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "nominal"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -1058,7 +1128,9 @@
                       },
                       "meaning": "ordered"
                     },
-                    "description": "The order of the classes."
+                    "description": "The order of the classes.",
+                    "role": "response",
+                    "provenance": "llm"
                   },
                   {
                     "keysFrom": "data",
@@ -1070,7 +1142,9 @@
                       },
                       "meaning": "reference-first"
                     },
-                    "description": "The first level is the reference (the baseline of treatment contrasts)."
+                    "description": "The first level is the reference (the baseline of treatment contrasts).",
+                    "role": "predictor",
+                    "provenance": "llm"
                   }
                 ],
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -1123,6 +1197,34 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options: LdaOptions & { CV: true; }): LdaCVResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "nominal",
+              "ordinal"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "predictor",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "nominal"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -1213,7 +1315,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "only method = 'moment' is supported"
+        "observedMessage": "only method = 'moment' is supported",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The `method` option accepts only \"moment\"; validate this finite method choice with the ordinary form control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not recognised",
@@ -1253,7 +1360,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for lda (known: naAction, method, prior, tol, CV, xNames, groupLevels, levels)"
+        "observedMessage": "unknown option 'foo' for lda (known: naAction, method, prior, tol, CV, xNames, groupLevels, levels)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the predictor matrix contains an infinite value",
@@ -1292,7 +1404,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "infinite, NA or NaN values in 'x'"
+        "observedMessage": "infinite, NA or NaN values in 'x'",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "lda condition 2 (the predictor matrix contains an infinite value): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the formula response does not name a column of data",
@@ -1324,7 +1441,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "formula response must name a grouping column in data"
+        "observedMessage": "formula response must name a grouping column in data",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "lda condition 3 (the formula response does not name a column of data): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a grouping label is NaN",
@@ -1363,7 +1485,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing value where TRUE/FALSE needed"
+        "observedMessage": "missing value where TRUE/FALSE needed",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "lda condition 4 (a grouping label is NaN): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

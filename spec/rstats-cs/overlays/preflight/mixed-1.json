@@ -88,7 +88,7 @@
             "requires": [
               "options.nAGQ"
             ],
-            "status": "pending",
+            "status": "verified",
             "certainty": "deterministic"
           }
         },
@@ -119,7 +119,7 @@
             "requires": [
               "options.weights"
             ],
-            "status": "pending",
+            "status": "verified",
             "certainty": "deterministic"
           }
         },
@@ -322,7 +322,7 @@
             "requires": [
               "options.weights"
             ],
-            "status": "pending",
+            "status": "verified",
             "certainty": "deterministic"
           }
         },
@@ -345,7 +345,7 @@
             "requires": [
               "options.sparse"
             ],
-            "status": "pending",
+            "status": "verified",
             "certainty": "deterministic"
           }
         },
@@ -360,7 +360,7 @@
             "requires": [
               "options.control"
             ],
-            "status": "pending",
+            "status": "verified",
             "certainty": "deterministic"
           }
         }
@@ -511,7 +511,7 @@
               "options.family",
               "options.link"
             ],
-            "status": "pending",
+            "status": "verified",
             "certainty": "deterministic"
           }
         },
@@ -527,7 +527,7 @@
               "options.family",
               "options.nAGQ"
             ],
-            "status": "pending",
+            "status": "verified",
             "certainty": "deterministic"
           }
         },
@@ -738,7 +738,7 @@
             "requires": [
               "options.ddf"
             ],
-            "status": "pending",
+            "status": "verified",
             "certainty": "deterministic"
           }
         },

@@ -22,7 +22,16 @@
             "required": true,
             "description": "Number of successes, or a two-element pair [successes, failures].",
             "tsType": "number | readonly [number, number]",
+            "dataRole": "success-count",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: Number of successes, or a two-element pair [successes, failures]."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "tsType": "typescript"
             }
           },
@@ -210,47 +219,92 @@
       {
         "when": "x is a string or contains string-valued counts",
         "message": "A TypeError reports a non-numeric argument.",
-        "kind": "TypeError"
+        "kind": "TypeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The binomTest check must distinguish the invalid type/value combination in x, string, contains, valued from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"A TypeError reports a non-numeric argument.\" remains a type-specific function check.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x is a two-element pair whose length is not 2",
         "message": "A RangeError states that x has an incorrect length.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The binomTest condition is based on the retained set after x, two, element, pair are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"A RangeError states that x has an incorrect length.\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x or either count in the pair is negative or non-integer",
         "message": "A RangeError states that x must be nonnegative and integer.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The condition combines a scalar-or-pair union with element-wise nonnegativity and integer checks. The current scalar comparison `x < 0` cannot inspect both counts in the pair or detect fractional values, so it is not a faithful guard.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x is scalar and n is absent or is not numeric",
         "message": "A TypeError states that n is required when x is a single number.",
-        "kind": "TypeError"
+        "kind": "TypeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The binomTest condition concerns x, scalar, n, absent, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"A TypeError states that n is required when x is a single number.\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n is not a positive integer at least as large as the success count, or the pair total is zero or overflows",
         "message": "A RangeError states that n must be a positive integer at least as large as x.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The condition combines the scalar n bound, the success-count comparison, pair-total handling, and overflow protection. The expression only checked positivity/integer-ness of n and missed the x-versus-n and pair-overflow branches; no single fixed-path expression captures the union.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains an unknown key",
         "message": "An unknown-option TypeError is raised.",
-        "kind": "TypeError"
+        "kind": "TypeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "p is outside the closed interval [0, 1]",
         "message": "A RangeError states that p must be between 0 and 1.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The binomTest condition concerns p, outside, closed, interval in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"A RangeError states that p must be between 0 and 1.\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alternative is empty, invalid, or ambiguously abbreviated",
         "message": "A RangeError describing the invalid alternative is raised.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "alternative is empty, invalid, or ambiguously abbreviated: this requires data-structure inspection or a computation outside the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "confLevel is not finite or is outside the open interval (0, 1)",
         "message": "A RangeError states that confLevel must be strictly between 0 and 1.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For binomTest, confLevel, finite, outside, open must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"A RangeError states that confLevel must be strictly between 0 and 1.\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": []

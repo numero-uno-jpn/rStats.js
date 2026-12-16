@@ -166,7 +166,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' contains missing values"
+        "observedMessage": "'x' contains missing values",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The condition is specifically about NaN; allFinite also rejects Infinity, so it would over-report on otherwise valid inputs.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x contains an infinite value",
@@ -204,7 +209,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' contains infinite values"
+        "observedMessage": "'x' contains infinite values",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The infinity guard must distinguish Infinity from NaN across the vector. `not allFinite(x) and not anyMissing(x)` misses mixed vectors containing both Infinity and a missing value; without an any-infinite predicate, the exact condition cannot be isolated.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "i is not an integer index within 0 to p - 1",
@@ -240,7 +250,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "column index 3 out of range (0 to 2)"
+        "observedMessage": "column index 3 out of range (0 to 2)",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The upper bound for i depends on the number of columns in the input matrix, which is not exposed by the current DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "j is negative",
@@ -276,7 +291,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "column index -1 out of range (0 to 2)"
+        "observedMessage": "column index -1 out of range (0 to 2)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "j < 0",
+          "requires": [
+            "j"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "i and j refer to the same column",
@@ -312,7 +339,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'i' and 'j' must be different columns"
+        "observedMessage": "'i' and 'j' must be different columns",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "i == j",
+          "requires": [
+            "i",
+            "j"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

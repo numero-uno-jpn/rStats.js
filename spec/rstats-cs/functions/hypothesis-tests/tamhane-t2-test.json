@@ -43,8 +43,19 @@
             "description": "Group labels parallel to x; omit for a list of samples.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "group",
+            "acceptedScales": [
+              "binary",
+              "nominal",
+              "ordinal"
+            ],
+            "notes": [
+              "Semantic evidence: Group labels parallel to x; omit for a list of samples."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -207,7 +218,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for tamhaneT2Test (known: welch)"
+        "observedMessage": "unknown option 'foo' for tamhaneT2Test (known: welch)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition is an option-choice or primitive field validation already handled by the form validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.welch is given as null",
@@ -239,7 +255,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing value where TRUE/FALSE needed: 'welch' is null"
+        "observedMessage": "missing value where TRUE/FALSE needed: 'welch' is null",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.welch == null",
+          "requires": [
+            "options.welch"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

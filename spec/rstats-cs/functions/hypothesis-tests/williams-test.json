@@ -24,8 +24,17 @@
             "description": "Response values (missing values are dropped).",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Response values (missing values are dropped)."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -43,8 +52,19 @@
             "description": "Group labels, parallel to `x`: the control and the doses in the order of the sorted labels (e.g. \"0\", \"1\",\n\"2\"), the first being the control.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "group",
+            "acceptedScales": [
+              "binary",
+              "nominal",
+              "ordinal"
+            ],
+            "notes": [
+              "Semantic evidence: Group labels, parallel to `x`: the control and the doses in the order of the sorted labels (e.g. \"0\", \"1\",\n\"2\"), the first being the control."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -217,7 +237,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "infinite values are not allowed"
+        "observedMessage": "infinite values are not allowed",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The condition concerns any infinite response element. The available aggregate finite check also rejects NaN, and the missing-value check cannot isolate Infinity when both occur, so a safe exact guard is unavailable.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.alternative is not one of the allowed choices",
@@ -253,7 +278,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “greater”, “less”"
+        "observedMessage": "'arg' should be one of “greater”, “less”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition is an option-choice or primitive field validation already handled by the form validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.alternative is null",
@@ -288,7 +318,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "For williamsTest, options.alternative is null; reject this unsupported literal or option choice in the form validator before calling the library.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "there are more than 10 dose levels (11 doses after the control)",
@@ -357,7 +392,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Critical t-values are only available for up to 10 dose levels."
+        "observedMessage": "Critical t-values are only available for up to 10 dose levels.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "williamsTest condition 3 (there are more than 10 dose levels (11 doses after the control)): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

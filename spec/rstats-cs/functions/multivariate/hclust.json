@@ -167,7 +167,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "d must be a dist object; use asDist() for a square matrix"
+        "observedMessage": "d must be a dist object; use asDist() for a square matrix",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "hclust condition 0 (d is not a dist object (for example a plain square matrix)): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the dist object has fewer than 2 objects",
@@ -194,7 +199,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "must have n >= 2 objects to cluster"
+        "observedMessage": "must have n >= 2 objects to cluster",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The minimum-size check uses the number of original objects represented by the distance object, which is stored as distance-object metadata rather than a fixed numeric argument.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the length of d.values does not equal n(n-1)/2",
@@ -218,7 +228,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid dissimilarity object"
+        "observedMessage": "invalid dissimilarity object",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "hclust condition 2 (the length of d.values does not equal n(n-1)/2): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a dissimilarity value is NaN or infinite",
@@ -245,7 +260,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "dissimilarities must be finite"
+        "observedMessage": "dissimilarities must be finite",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "hclust condition 3 (a dissimilarity value is NaN or infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.members has a length different from n",
@@ -282,7 +302,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid length or values of members"
+        "observedMessage": "invalid length or values of members",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "hclust condition 4 (options.members has a length different from n): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an entry of options.members is zero or negative",
@@ -320,7 +345,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid length or values of members"
+        "observedMessage": "invalid length or values of members",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "hclust condition 5 (an entry of options.members is zero or negative): the check requires enumerating or validating dynamic object keys.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

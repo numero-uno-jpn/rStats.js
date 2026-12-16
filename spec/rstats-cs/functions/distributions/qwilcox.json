@@ -188,7 +188,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The work limit is m times the requested table length J+1, where J depends on the target quantile and the smaller-tail search. Computing J requires running the discrete-quantile search, so m and n alone are insufficient.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the table would lose accuracy near the centre for m = n = 550 or larger",
@@ -207,7 +212,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "Accuracy loss is determined by the table's internal valid-end index and whether the requested quantile reaches the unstable center. The documented m=n>=550 region is only an approximation, not an exact preflight boundary.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "lowerTail is given as null",
@@ -230,7 +240,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing value where TRUE/FALSE needed: 'lowerTail' is null"
+        "observedMessage": "missing value where TRUE/FALSE needed: 'lowerTail' is null",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.lowerTail == null",
+          "requires": [
+            "options.lowerTail"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

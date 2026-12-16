@@ -110,32 +110,62 @@
       {
         "when": "options contains an unknown key",
         "message": "An unknown-option TypeError is raised.",
-        "kind": "TypeError"
+        "kind": "TypeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method is empty, invalid, or an ambiguous abbreviation",
         "message": "A RangeError describing the invalid method is raised.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "method is empty, invalid, or an ambiguous abbreviation: this requires data-structure inspection or a computation outside the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n is smaller than the number of non-NaN p-values",
         "message": "A RangeError states that n must be at least the number of non-NaN p-values.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The pAdjust condition is based on the retained set after n, smaller, number, non are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"A RangeError states that n must be at least the number of non-NaN p-values.\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n is infinite",
         "message": "A RangeError states that n must be finite.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The recorded error trigger for pAdjust#3 evaluates false under `not isFinite(options.n)`, so the expression misses the observed condition \"n is infinite\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method is Hommel and n is not an integer",
         "message": "A RangeError states that n must be an integer for Hommel.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The recorded error trigger for pAdjust#4 evaluates false under `options.method == \"Hommel\" and not isInteger(options.n)`, so the expression misses the observed condition \"method is Hommel and n is not an integer\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method is Hommel and n exceeds 65536",
         "message": "A RangeError states the maximum supported Hommel n.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The recorded error trigger for pAdjust#5 evaluates false under `options.method == \"Hommel\" and options.n > 65536`, so the expression misses the observed condition \"method is Hommel and n exceeds 65536\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": []

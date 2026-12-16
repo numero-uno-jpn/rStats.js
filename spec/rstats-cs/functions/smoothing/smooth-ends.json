@@ -116,7 +116,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "bandwidth 'k' must be >= 1 and odd!"
+        "observedMessage": "bandwidth 'k' must be >= 1 and odd!",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "isInteger(k) and isInteger(k / 2)",
+          "requires": [
+            "k"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "k is less than 1",
@@ -143,7 +155,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "bandwidth 'k' must be >= 1 and odd!"
+        "observedMessage": "bandwidth 'k' must be >= 1 and odd!",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "k < 1",
+          "requires": [
+            "k"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

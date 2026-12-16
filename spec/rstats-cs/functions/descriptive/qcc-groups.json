@@ -43,8 +43,18 @@
             "description": "Sample identifier for each observation in `data`.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "group",
+            "acceptedScales": [
+              "nominal",
+              "ordinal"
+            ],
+            "notes": [
+              "Semantic evidence: The argument description identifies sample as the sample identifier for each observation."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -115,7 +125,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "data and sample must have the same length"
+        "observedMessage": "data and sample must have the same length",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(data) != length(sample)",
+          "requires": [
+            "data",
+            "sample"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

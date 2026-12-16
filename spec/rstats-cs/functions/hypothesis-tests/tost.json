@@ -294,7 +294,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'epsilon' must be a positive number"
+        "observedMessage": "'epsilon' must be a positive number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isFinite(options.epsilon) and options.epsilon > 0)",
+          "requires": [
+            "options.epsilon"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "confLevel is 0.5 or less",
@@ -324,7 +336,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'confLevel' must be greater than 0.5"
+        "observedMessage": "'confLevel' must be greater than 0.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.confLevel <= 0.5",
+          "requires": [
+            "options.confLevel"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "confLevel is 1 or greater",
@@ -354,7 +378,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'conf.level' must be a single number between 0 and 1"
+        "observedMessage": "'conf.level' must be a single number between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.confLevel >= 1",
+          "requires": [
+            "options.confLevel"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alpha is 0.5 or greater (or not in (0, 0.5))",
@@ -384,7 +420,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'alpha' must be a single number in (0, 0.5)"
+        "observedMessage": "'alpha' must be a single number in (0, 0.5)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.alpha <= 0 or options.alpha >= 0.5",
+          "requires": [
+            "options.alpha"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "y is not supplied",
@@ -409,7 +457,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'y' is required"
+        "observedMessage": "'y' is required",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The two-sample TOST requires a second sample `y`; enforce this conditional required-argument rule in form validation.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -111,7 +111,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' needs at least two items"
+        "observedMessage": "'x' needs at least two items",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For cronbachAlpha, x, fewer, two, items must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'x' needs at least two items\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x has fewer than two subjects (rows)",
@@ -134,7 +139,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' needs at least two subjects"
+        "observedMessage": "'x' needs at least two subjects",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For cronbachAlpha, x, fewer, two, subjects must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'x' needs at least two subjects\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "fewer than two items remain after constant items are removed",
@@ -165,7 +175,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' needs at least two items that are not constant"
+        "observedMessage": "'x' needs at least two items that are not constant",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The cronbachAlpha condition depends on the derived quantity fewer, two, items, remain after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'x' needs at least two items that are not constant\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x contains a missing value (NaN)",
@@ -198,7 +213,17 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' contains missing values"
+        "observedMessage": "'x' contains missing values",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "anyMissing(x)",
+          "requires": [],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x contains an infinite value",
@@ -231,7 +256,17 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' contains infinite values"
+        "observedMessage": "'x' contains infinite values",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(x) and not anyMissing(x)",
+          "requires": [],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

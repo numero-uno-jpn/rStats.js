@@ -514,7 +514,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'d' must be a nonempty numeric (double) vector"
+        "observedMessage": "'d' must be a nonempty numeric (double) vector",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(start) == 0",
+          "requires": [
+            "start"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "scale is zero, negative, or not finite",
@@ -539,7 +551,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'scale' must be positive and finite"
+        "observedMessage": "'scale' must be positive and finite",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "countNonZero(options.scale) < length(options.scale) or not allNonNegativeFinite(options.scale)",
+          "requires": [
+            "options.scale"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a start value is NaN (missing)",
@@ -563,7 +587,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing value in 'start'"
+        "observedMessage": "missing value in 'start'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "anyMissing(start)",
+          "requires": [
+            "start"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a lower bound is greater than the matching upper bound",
@@ -595,7 +631,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'lower' must not be greater than 'upper'"
+        "observedMessage": "'lower' must not be greater than 'upper'",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "Each lower-bound element must be compared with the upper-bound element at the same index. The DSL has no paired element-wise vector comparison.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the objective is not finite at the start",
@@ -615,7 +656,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "nlminb condition 4 (the objective is not finite at the start): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the hessian returns a NaN entry",
@@ -639,7 +685,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "nlminb condition 5 (the hessian returns a NaN entry): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the gradient has the wrong length or contains missing values",
@@ -663,7 +714,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "nlminb condition 6 (the gradient has the wrong length or contains missing values): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

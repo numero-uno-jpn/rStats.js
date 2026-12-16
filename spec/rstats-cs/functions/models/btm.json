@@ -108,9 +108,21 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "covariate",
+                "acceptedScales": [
+                  "continuous",
+                  "ordinal",
+                  "binary",
+                  "nominal"
+                ],
+                "notes": [
+                  "Semantic evidence: The model of the abilities, without a response: `\"~ ..\"` (default, one ability per player), `\"~ .. + home\"` (with\na contest-level variable from `contestCovariates`), or player covariates indexed by th…"
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -128,9 +140,21 @@
                 "conditional": "formula != \"~ ..\" and formula != \"~ .. + home\"",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "covariate",
+                "acceptedScales": [
+                  "continuous",
+                  "ordinal",
+                  "binary",
+                  "nominal"
+                ],
+                "notes": [
+                  "Semantic evidence: Player covariates: one row per player, in the order of `levels`."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -351,7 +375,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown link \"identity\""
+        "observedMessage": "unknown link \"identity\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the reference player is not among the players of the contests",
@@ -391,7 +420,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "refcat \"z\" is not a player"
+        "observedMessage": "refcat \"z\" is not a player",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The reference player must be checked for membership in the dynamically assembled set of players appearing in the contest records; the DSL has no set-membership or record-iteration predicate.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a player in the contests is missing from the given levels",
@@ -434,7 +468,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "a player is not among the levels"
+        "observedMessage": "a player is not among the levels",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "Player identifiers are read from two dynamically named contest columns and then compared with a separately supplied levels list. The DSL cannot dereference a column using a name stored in another option or compute the union of both columns.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the formula names a contest-level variable but no contestCovariates are given",
@@ -474,7 +513,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "btm: the contest variable \"home\" needs contestCovariates"
+        "observedMessage": "btm: the contest variable \"home\" needs contestCovariates",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The condition requires parsing the formula to identify whether it names a contest-level variable, then checking whether contestCovariates was supplied. The DSL has no formula parser or AST predicate.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the formula has a player covariate but no predictors are given",
@@ -514,7 +558,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "btm: the covariate \"x\" needs 'predictors'"
+        "observedMessage": "btm: the covariate \"x\" needs 'predictors'",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "btm condition 4 (the formula has a player covariate but no predictors are given): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the formula has random player effects but no player covariates",
@@ -554,7 +603,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Predictor variables are not of the correct length --they probably need indexing in 'formula'."
+        "observedMessage": "Predictor variables are not of the correct length --they probably need indexing in 'formula'.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "btm condition 5 (the formula has random player effects but no player covariates): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the predictors do not have one row per player of levels",
@@ -600,7 +654,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Predictor variables are not of the correct length --they probably need indexing in 'formula'."
+        "observedMessage": "Predictor variables are not of the correct length --they probably need indexing in 'formula'.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The predictor object has dynamically named columns and must have one row per player in levels. The DSL cannot enumerate predictor columns or obtain a data-frame row count.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

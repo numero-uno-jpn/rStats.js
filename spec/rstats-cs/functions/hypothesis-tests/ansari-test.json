@@ -24,8 +24,17 @@
             "description": "First numeric sample; `NaN` values are omitted.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: First numeric sample; `NaN` values are omitted."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -43,8 +52,17 @@
             "description": "Second numeric sample; `NaN` values are omitted.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Second numeric sample; `NaN` values are omitted."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -426,7 +444,9 @@
                       "count": 2,
                       "meaning": "reference-first"
                     },
-                    "description": "The first level is the sample x (the difference x - y); a value not listed is missing."
+                    "description": "The first level is the sample x (the difference x - y); a value not listed is missing.",
+                    "role": "group",
+                    "provenance": "llm"
                   }
                 ],
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -452,6 +472,32 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: AnsariTestOptions): HTest",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "group",
+            "acceptedScales": [
+              "nominal",
+              "ordinal",
+              "binary"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -523,7 +569,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "not enough 'x' observations"
+        "observedMessage": "not enough 'x' observations",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The ansariTest condition is based on the retained set after x, no, non, NaN are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"not enough 'x' observations\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "y has no non-NaN values",
@@ -545,7 +596,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "not enough 'y' observations"
+        "observedMessage": "not enough 'y' observations",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The ansariTest condition is based on the retained set after y, no, non, NaN are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"not enough 'y' observations\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x consists only of NaN values, so no observations remain",
@@ -571,7 +627,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "not enough 'x' observations"
+        "observedMessage": "not enough 'x' observations",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The ansariTest condition is based on the retained set after x, consists, NaN, values are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"not enough 'x' observations\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alternative is not one of the allowed values or their unambiguous abbreviations",
@@ -599,7 +660,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid alternative \"up\" (expected \"two.sided\", \"less\" or \"greater\")"
+        "observedMessage": "invalid alternative \"up\" (expected \"two.sided\", \"less\" or \"greater\")",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alternative is given as null",
@@ -627,7 +693,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "option 'alternative' of ansariTest is null (R's NA); leave it out for its default"
+        "observedMessage": "option 'alternative' of ansariTest is null (R's NA); leave it out for its default",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "alternative is given as null: this requires data-structure inspection or a computation outside the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a formula variable has a missing value and naAction is \"fail\"",
@@ -662,7 +733,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing values in object"
+        "observedMessage": "missing values in object",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For ansariTest, formula, variable, missing, value must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"missing values in object\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

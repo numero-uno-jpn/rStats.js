@@ -24,8 +24,17 @@
             "description": "First numeric time series.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: First numeric time series."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -43,8 +52,17 @@
             "description": "Second numeric time series, paired by observation index with `xInput`.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Second numeric time series, paired by observation index with `xInput`."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -270,7 +288,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'type' must be 'correlation' or 'covariance'"
+        "observedMessage": "'type' must be 'correlation' or 'covariance'",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "ccf condition 0 (type is neither \"correlation\" nor \"covariance\"): a numerical result or data-derived quantity must first be computed.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "xInput and yInput have different lengths",
@@ -298,7 +321,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "time series must have the same length"
+        "observedMessage": "time series must have the same length",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not sameLength(xInput, yInput)",
+          "requires": [
+            "xInput",
+            "yInput"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "ci is not strictly between 0 and 1",
@@ -332,7 +368,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'ci' must be between 0 and 1"
+        "observedMessage": "'ci' must be between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.ci <= 0 or options.ci >= 1",
+          "requires": [
+            "options.ci"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "naAction is neither \"fail\" nor \"pass\"",
@@ -366,7 +414,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'naAction' must be 'fail' or 'pass'"
+        "observedMessage": "'naAction' must be 'fail' or 'pass'",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The `naAction` option accepts only \"fail\" or \"pass\"; validate this finite choice with the ordinary form control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "naAction is \"fail\" and xInput contains a missing value",
@@ -399,7 +452,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing values in object"
+        "observedMessage": "missing values in object",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.naAction == \"fail\" and anyMissing(xInput)",
+          "requires": [
+            "options.naAction",
+            "xInput"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

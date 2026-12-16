@@ -24,8 +24,17 @@
             "description": "Numeric time series to model.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric time series to model."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -773,7 +782,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Not enough data to proceed"
+        "observedMessage": "Not enough data to proceed",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(y) < 2",
+          "requires": [
+            "y"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "D is negative",
@@ -805,7 +826,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'D' must not be negative"
+        "observedMessage": "'D' must not be negative",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.D < 0",
+          "requires": [
+            "options.D"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "nmodels is negative",
@@ -837,7 +870,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid 'nrow' value (< 0)"
+        "observedMessage": "invalid 'nrow' value (< 0)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.nmodels < 0",
+          "requires": [
+            "options.nmodels"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "no observation of the series or the regressors is finite",
@@ -870,7 +915,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "autoArima condition 3 (no observation of the series or the regressors is finite): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

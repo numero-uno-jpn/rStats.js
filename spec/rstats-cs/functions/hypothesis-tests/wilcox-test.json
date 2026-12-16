@@ -338,7 +338,9 @@
                       "count": 2,
                       "meaning": "reference-first"
                     },
-                    "description": "The first level is the sample x (the difference x - y); a value not listed is missing."
+                    "description": "The first level is the sample x (the difference x - y); a value not listed is missing.",
+                    "role": "group",
+                    "provenance": "llm"
                   }
                 ],
                 "provenance": {
@@ -353,6 +355,32 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: WilcoxTestOptions): WilcoxTestResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "group",
+            "acceptedScales": [
+              "nominal",
+              "ordinal",
+              "binary"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "tsSignature": "typescript"
         }
@@ -477,47 +505,92 @@
       {
         "when": "paired is true but y is omitted",
         "message": "A RangeError is raised.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "wilcoxTest condition 0 (paired is true but y is omitted): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "paired samples have different lengths",
         "message": "A length-mismatch error is raised.",
-        "kind": "Error"
+        "kind": "Error",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The recorded error trigger for wilcoxTest#1 evaluates false under `not sameLength(x, y)`, so the expression misses the observed condition \"paired samples have different lengths\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "paired is specified in formula form",
         "message": "A RangeError is raised; use Pair(a,b) ~ 1 instead.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The formula-data-frame overload does not accept a paired option; hide or reject paired for that overload in the form/schema validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "correct is a number other than 0, 1, 2, or 3",
         "message": "A RangeError is raised.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "For wilcoxTest, correct is a number other than 0, 1, 2, or 3; reject this unsupported literal or option choice in the form validator before calling the library.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "confLevel is outside [0, 1] or non-finite",
         "message": "A RangeError is raised.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The recorded error trigger for wilcoxTest#4 evaluates false under `not isFinite(options.confLevel) or options.confLevel < 0 or options.confLevel > 1`, so the expression misses the observed condition \"confLevel is outside [0, 1] or non-finite\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "tolRoot is not positive and finite",
         "message": "A RangeError is raised.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The recorded error trigger for wilcoxTest#5 evaluates false under `not (isFinite(options.tolRoot) and options.tolRoot > 0)`, so the expression misses the observed condition \"tolRoot is not positive and finite\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an exact computation exceeds its work limit",
         "message": "A RangeError is raised and recommends exact:false.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "wilcoxTest condition 6 (an exact computation exceeds its work limit): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "naAction is not omit or fail",
         "message": "A RangeError is raised.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "For wilcoxTest, naAction is not omit or fail; reject this unsupported literal or option choice in the form validator before calling the library.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains an unknown key",
         "message": "An unknown-option TypeError is raised.",
-        "kind": "TypeError"
+        "kind": "TypeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "For wilcoxTest, options contains an unknown key; reject this unsupported literal or option choice in the form validator before calling the library.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [

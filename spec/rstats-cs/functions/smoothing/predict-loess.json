@@ -187,7 +187,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "predictLoess: not a loess fit"
+        "observedMessage": "predictLoess: not a loess fit",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "predictLoess condition 0 (the fit argument is not a result of loess(), for example a linear model): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

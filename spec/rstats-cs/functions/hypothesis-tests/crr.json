@@ -24,8 +24,18 @@
             "description": "Follow-up times (finite; negative values are allowed).",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "time",
+            "acceptedScales": [
+              "survival-time",
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Follow-up times (finite; negative values are allowed)."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -43,8 +53,18 @@
             "description": "Event codes.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "event",
+            "acceptedScales": [
+              "binary",
+              "nominal"
+            ],
+            "notes": [
+              "Semantic evidence: Event codes."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -62,8 +82,17 @@
             "description": "Baseline covariate matrix (rows are observations); pass undefined when using only cov2.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "covariate",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Baseline covariate matrix (rows are observations); pass undefined when using only cov2."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -90,9 +119,18 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "covariate",
+                "acceptedScales": [
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: Time-dependent covariate matrix, one row per observation."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -339,9 +377,20 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "group",
+                "acceptedScales": [
+                  "binary",
+                  "nominal",
+                  "ordinal"
+                ],
+                "notes": [
+                  "Semantic evidence: Censoring groups, one label per observation (R's `cengroup`): the censoring distribution is estimated separately\nwithin each group, and a competing event's weight uses its own group's curve (0 after t…"
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -447,7 +496,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'time' and 'status' must have the same length"
+        "observedMessage": "'time' and 'status' must have the same length",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(time) != length(status)",
+          "requires": [
+            "time",
+            "status"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "cov2 is supplied without tf",
@@ -498,7 +560,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'tf' is required when 'cov2' is supplied"
+        "observedMessage": "'tf' is required when 'cov2' is supplied",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The crr condition concerns cov2, supplied, without, tf in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"'tf' is required when 'cov2' is supplied\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "failcode equals cencode",
@@ -540,7 +607,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'failcode' and 'cencode' must differ"
+        "observedMessage": "'failcode' and 'cencode' must differ",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The crr condition depends on the derived quantity failcode, equals, cencode after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'failcode' and 'cencode' must differ\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "gtol is not positive",
@@ -581,7 +653,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'gtol' must be finite and positive"
+        "observedMessage": "'gtol' must be finite and positive",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.gtol <= 0",
+          "requires": [
+            "options.gtol"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "maxiter is not an integer",
@@ -622,7 +706,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'maxiter' must be a non-negative integer"
+        "observedMessage": "'maxiter' must be a non-negative integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isInteger(options.maxiter)",
+          "requires": [
+            "options.maxiter"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "confLevel is not strictly between 0 and 1",
@@ -663,7 +759,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'confLevel' must be between 0 and 1"
+        "observedMessage": "'confLevel' must be between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.confLevel <= 0 or options.confLevel >= 1",
+          "requires": [
+            "options.confLevel"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "init does not have one value per coefficient",
@@ -707,7 +815,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'init' must have one value per coefficient"
+        "observedMessage": "'init' must have one value per coefficient",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The crr check requires init, does, one, value as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"'init' must have one value per coefficient\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a follow-up time is not finite",
@@ -747,7 +860,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'time' must contain only finite values"
+        "observedMessage": "'time' must contain only finite values",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(time)",
+          "requires": [
+            "time"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

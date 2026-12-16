@@ -211,7 +211,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for easter (known: startYear, startPeriod, n, frequency, easterMon)"
+        "observedMessage": "unknown option 'foo' for easter (known: startYear, startPeriod, n, frequency, easterMon)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

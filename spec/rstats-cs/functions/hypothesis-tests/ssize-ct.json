@@ -500,7 +500,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'power' must be strictly between 0 and 1"
+        "observedMessage": "'power' must be strictly between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "power <= 0 or power >= 1",
+          "requires": [
+            "power"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "k is zero or negative",
@@ -522,7 +535,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'k' must be positive and finite"
+        "observedMessage": "'k' must be positive and finite",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "k <= 0",
+          "requires": [
+            "k"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "pE is outside [0, 1]",
@@ -544,7 +570,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'pE' must be in [0, 1]"
+        "observedMessage": "'pE' must be in [0, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "pE < 0 or pE > 1",
+          "requires": [
+            "pE"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "pC is outside [0, 1]",
@@ -566,7 +604,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'pC' must be in [0, 1]"
+        "observedMessage": "'pC' must be in [0, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "pC < 0 or pC > 1",
+          "requires": [
+            "pC"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "RR is zero or negative",
@@ -588,7 +638,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'RR' must be positive and finite"
+        "observedMessage": "'RR' must be positive and finite",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "RR <= 0",
+          "requires": [
+            "RR"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.alpha is outside [0, 1]",
@@ -613,7 +676,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'alpha' must be a probability in [0, 1]"
+        "observedMessage": "'alpha' must be a probability in [0, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "options.alpha < 0 or options.alpha > 1",
+          "requires": [
+            "options.alpha"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "power is not a number",
@@ -635,7 +711,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'power' must be numeric"
+        "observedMessage": "'power' must be numeric",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(power)",
+          "requires": [
+            "power"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains a key that is not known to ssizeCT",
@@ -660,7 +748,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'beta' for ssizeCT (known: alpha)"
+        "observedMessage": "unknown option 'beta' for ssizeCT (known: alpha)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "ssizeCT rejects option names outside its declared option set; validate the supplied option keys against the function's published option schema.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

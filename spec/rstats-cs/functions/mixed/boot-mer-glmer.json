@@ -239,7 +239,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "fit must be a result returned by glmer"
+        "observedMessage": "fit must be a result returned by glmer",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The input must be a fitted glmer result; determining the fit class and required model components requires inspecting the fitted object.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

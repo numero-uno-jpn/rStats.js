@@ -21,7 +21,16 @@
             "required": true,
             "description": "Ordered numeric observations. NaN is treated as the missing-value marker.",
             "tsType": "Sample",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Ordered numeric observations. NaN is treated as the missing-value marker."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "tsType": "typescript"
             }
           },
@@ -77,7 +86,12 @@
       {
         "when": "options contains an unknown key",
         "message": "An unknown-option TypeError is raised for median.",
-        "kind": "TypeError"
+        "kind": "TypeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": []

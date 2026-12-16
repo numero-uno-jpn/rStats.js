@@ -23,7 +23,16 @@
             "tsType": "readonly (readonly (readonly number[])[])[]",
             "description": "The K strata, each an I x J table of counts as an array of rows (all of the same shape; I, J >= 2,\nK >= 2 for the asymptotic test).",
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "frequency",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: The K strata, each an I x J table of counts as an array of rows (all of the same shape; I, J >= 2,\nK >= 2 for the asymptotic test)."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -227,7 +236,17 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' must have at least one stratum"
+        "observedMessage": "'x' must have at least one stratum",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(strata) == 0",
+          "requires": [],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a table has fewer than two rows or columns",
@@ -256,7 +275,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "each dimension in table must be >= 2"
+        "observedMessage": "each dimension in table must be >= 2",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For mantelhaenTest, table, fewer, two, rows must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"each dimension in table must be >= 2\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the strata do not all have the same number of rows and columns",
@@ -297,7 +321,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "all strata must have the same dimensions"
+        "observedMessage": "all strata must have the same dimensions",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For mantelhaenTest, strata, do, all, same must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"all strata must have the same dimensions\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an entry is negative or not finite",
@@ -336,7 +365,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "all entries of 'x' must be nonnegative and finite"
+        "observedMessage": "all entries of 'x' must be nonnegative and finite",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The mantelhaenTest condition is based on the retained set after entry, negative, finite are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"all entries of 'x' must be nonnegative and finite\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a stratum has a total sample size below 2",
@@ -375,7 +409,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "sample size in each stratum must be > 1"
+        "observedMessage": "sample size in each stratum must be > 1",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The mantelhaenTest condition depends on the derived quantity stratum, total, sample, size after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"sample size in each stratum must be > 1\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the alternative is not one of the accepted names",
@@ -417,7 +456,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid alternative \"up\" (expected \"two.sided\", \"less\" or \"greater\")"
+        "observedMessage": "invalid alternative \"up\" (expected \"two.sided\", \"less\" or \"greater\")",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the confidence level is not strictly between 0 and 1",
@@ -459,7 +503,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'conf.level' must be a single number between 0 and 1"
+        "observedMessage": "'conf.level' must be a single number between 0 and 1",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For mantelhaenTest, confidence, level, strictly, between must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'conf.level' must be a single number between 0 and 1\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the exact test is requested with a non-integer count",
@@ -501,7 +550,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the exact test needs integer counts"
+        "observedMessage": "the exact test needs integer counts",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The mantelhaenTest check must distinguish the invalid type/value combination in exact, test, requested, non from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"the exact test needs integer counts\" remains a type-specific function check.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -24,8 +24,18 @@
             "description": "Observed counts or proportions used by the overdispersion test.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "frequency",
+            "acceptedScales": [
+              "count",
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: The argument description identifies x as observed counts or proportions."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",

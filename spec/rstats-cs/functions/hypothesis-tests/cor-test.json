@@ -18,7 +18,16 @@
             "required": true,
             "description": "First numeric sample.",
             "tsType": "Sample",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: First numeric sample."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "tsType": "typescript"
             }
           },
@@ -29,7 +38,16 @@
             "required": true,
             "description": "Second numeric sample; must have the same length as x.",
             "tsType": "Sample",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Second numeric sample; must have the same length as x."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "tsType": "typescript"
             }
           },
@@ -263,6 +281,30 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: CorTestOptions): CorTestResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "predictor",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "tsSignature": "typescript"
         }
@@ -388,42 +430,82 @@
       {
         "when": "x and y have different lengths",
         "message": "A length-mismatch error is raised.",
-        "kind": "Error"
+        "kind": "Error",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The recorded error trigger for corTest#0 evaluates false under `not sameLength(x, y)`, so the expression misses the observed condition \"x and y have different lengths\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the number of complete paired observations is below the method-specific minimum",
         "message": "An insufficient-observations error is raised.",
-        "kind": "Error"
+        "kind": "Error",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The corTest condition is based on the retained set after number, complete, paired, observations are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"An insufficient-observations error is raised.\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method is not a supported correlation method",
         "message": "A RangeError is raised.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "method is not a supported correlation method: this requires data-structure inspection or a computation outside the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alternative is not supported",
         "message": "A RangeError is raised.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "alternative is not supported: this requires data-structure inspection or a computation outside the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "confLevel is outside [0, 1] or is non-finite",
         "message": "A RangeError is raised.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The recorded error trigger for corTest#4 evaluates false under `not isFinite(options.confLevel) or options.confLevel < 0 or options.confLevel > 1`, so the expression misses the observed condition \"confLevel is outside [0, 1] or is non-finite\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "exact is requested for a rank method and the exact calculation exceeds its implementation limit",
         "message": "A RangeError is raised for unsupported exact computation.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The corTest condition depends on the derived quantity exact, requested, rank, method after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"A RangeError is raised for unsupported exact computation.\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "formula does not identify exactly two variables",
         "message": "A formula validation error is raised.",
-        "kind": "Error"
+        "kind": "Error",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For corTest, formula, does, identify, exactly must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"A formula validation error is raised.\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "naAction is not omit or fail",
         "message": "A RangeError is raised.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [

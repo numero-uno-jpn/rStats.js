@@ -55,6 +55,21 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame): ReplicationsResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "group",
+            "acceptedScales": [
+              "nominal",
+              "ordinal",
+              "binary"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",

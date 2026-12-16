@@ -239,7 +239,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "exactly one of w, N, power, and sig.level must be NULL"
+        "observedMessage": "exactly one of w, N, power, and sig.level must be NULL",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For pwrChisqTest, none, w, N, power must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"exactly one of w, N, power, and sig.level must be NULL\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "df is missing",
@@ -260,7 +265,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "argument \"df\" is missing, with no default"
+        "observedMessage": "argument \"df\" is missing, with no default",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The pwrChisqTest condition is based on the retained set after df, missing are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"argument \"df\" is missing, with no default\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "df is zero, negative, NaN or infinite",
@@ -282,7 +292,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'df' must be a positive finite number"
+        "observedMessage": "'df' must be a positive finite number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(options.df) or options.df <= 0",
+          "requires": [
+            "options.df"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "w is negative",
@@ -304,7 +326,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "w must be positive"
+        "observedMessage": "w must be positive",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.w < 0",
+          "requires": [
+            "options.w"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "N is less than 1",
@@ -326,7 +360,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "number of observations must be at least 1"
+        "observedMessage": "number of observations must be at least 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.N < 1",
+          "requires": [
+            "options.N"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

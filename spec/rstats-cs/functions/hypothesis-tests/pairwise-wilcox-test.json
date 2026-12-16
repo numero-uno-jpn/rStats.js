@@ -24,8 +24,17 @@
             "description": "Numeric response values.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric response values."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -393,7 +402,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "there must be at least two groups"
+        "observedMessage": "there must be at least two groups",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "countDistinct(g) < 2",
+          "requires": [
+            "g"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "correct is a number other than 0, 1, 2 or 3",
@@ -429,7 +450,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'correct' must be an integer between 0 and 3"
+        "observedMessage": "'correct' must be an integer between 0 and 3",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The `correct` option accepts only 0, 1, 2, or 3; validate this finite numeric choice with the ordinary form control.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

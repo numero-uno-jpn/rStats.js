@@ -128,9 +128,18 @@
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
+                "dataRole": "weight",
+                "acceptedScales": [
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: Weights of the observations, non-negative and finite, one per value of x."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -309,7 +318,20 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.naRm == false and anyMissing(x)",
+          "requires": [
+            "options.naRm",
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "bw is a rule other than nrd0 or nrd, such as the unsupported ucv, bcv or SJ",
@@ -336,7 +358,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "density: the bandwidth rule 'ucv' is not offered by rStats.js; give \"nrd0\", \"nrd\" or a number"
+        "observedMessage": "density: the bandwidth rule 'ucv' is not offered by rStats.js; give \"nrd0\", \"nrd\" or a number",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The `bw` option accepts numeric bandwidths or the supported rules \"nrd0\" and \"nrd\"; reject other rule strings with the ordinary choice validator.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

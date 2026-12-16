@@ -197,7 +197,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "mleConfint: not an mle fit"
+        "observedMessage": "mleConfint: not an mle fit",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "mleConfint condition 0 (the first argument is not a fit returned by mle): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

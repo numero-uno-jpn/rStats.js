@@ -167,9 +167,18 @@
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
+                "dataRole": "weight",
+                "acceptedScales": [
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: Case weights, one per row of `data` (non-negative), or the name of a column of `data`."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -258,6 +267,33 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: BetaregOptions): BetaregResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "predictor",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "nominal"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -337,7 +373,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid dependent variable, all observations must be in [0, 1]"
+        "observedMessage": "invalid dependent variable, all observations must be in [0, 1]",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The response column is selected by the left-hand side of a formula, so its name is dynamic. The DSL cannot parse the formula and then use the parsed response name as a data-frame path to check every value against [0, 1].",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a response value equals 0 or 1",
@@ -369,7 +410,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the responses must lie strictly between 0 and 1: rStats.js fits the beta distribution only (R's betareg switches to the extended-support beta distribution \"xbetax\" for 0 and 1)"
+        "observedMessage": "the responses must lie strictly between 0 and 1: rStats.js fits the beta distribution only (R's betareg switches to the extended-support beta distribution \"xbetax\" for 0 and 1)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The response column is selected through the model formula and must be scanned for exact boundary values 0 or 1. Formula-driven column resolution and value scanning are not fixed scalar paths.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "type is not one of \"ML\", \"BC\", \"BR\"",
@@ -404,7 +450,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “ML”, “BC”, “BR”"
+        "observedMessage": "'arg' should be one of “ML”, “BC”, “BR”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "maxit is not a finite number",
@@ -441,7 +492,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'maxit' must be a finite number"
+        "observedMessage": "'maxit' must be a finite number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(options.maxit)",
+          "requires": [
+            "options.maxit"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the formula has no response",
@@ -473,7 +536,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the formula must have a response"
+        "observedMessage": "the formula must have a response",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "betareg condition 4 (the formula has no response): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a case weight is negative",
@@ -512,7 +580,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
+          "requires": [
+            "options.weights"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the response is constant, so the precision has no finite estimate",
@@ -544,7 +624,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the response is constant: the precision has no finite estimate"
+        "observedMessage": "the response is constant: the precision has no finite estimate",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The constant-response check needs the distinct-value count of the formula's response column. That column name is determined by parsing the formula, and the DSL cannot resolve it to a fixed data-frame path.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the formula contains an offset() term",
@@ -576,7 +661,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "offset() terms are not supported by betareg"
+        "observedMessage": "offset() terms are not supported by betareg",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "betareg condition 7 (the formula contains an offset() term): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

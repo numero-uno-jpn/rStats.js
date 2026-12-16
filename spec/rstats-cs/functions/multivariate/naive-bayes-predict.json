@@ -409,7 +409,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "type must be \"class\" or \"raw\""
+        "observedMessage": "type must be \"class\" or \"raw\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains a key that is not a known option of naiveBayesPredict",
@@ -471,7 +476,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for naiveBayesPredict (known: type, threshold, eps)"
+        "observedMessage": "unknown option 'foo' for naiveBayesPredict (known: type, threshold, eps)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

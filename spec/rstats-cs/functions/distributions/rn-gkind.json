@@ -145,7 +145,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unsupported RNG kind \"Wichmann-Hill\""
+        "observedMessage": "unsupported RNG kind \"Wichmann-Hill\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The requested RNG kind is restricted to the supported generator names; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

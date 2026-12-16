@@ -396,9 +396,18 @@
                 "conditional": "measure == \"ZCOR\" or measure == \"PLO\"",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "frequency",
+                "acceptedScales": [
+                  "count"
+                ],
+                "notes": [
+                  "Semantic evidence: The sample sizes (ZCOR), or the group sizes of single groups (PLO; an alternative to `mi`)."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -582,9 +591,18 @@
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
+                "dataRole": "frequency",
+                "acceptedScales": [
+                  "count"
+                ],
+                "notes": [
+                  "Semantic evidence: Non-events of single groups (PLO; or give `ni`, the group sizes)."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -694,7 +712,16 @@
                 }
               }
             ],
+            "dataRole": "frequency",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: Study-level counts, means, standard deviations, sample sizes or correlations."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
@@ -766,7 +793,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "One or more correlations are > 1 or < -1."
+        "observedMessage": "One or more correlations are > 1 or < -1.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The escalc condition concerns correlation, greater, less in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"One or more correlations are > 1 or < -1.\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a required argument of the measure is missing",
@@ -788,7 +820,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The escalc condition is based on the retained set after required, argument, measure, missing are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"missing required arguments for measure RR\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the input vectors for the measure have different lengths",
@@ -831,7 +868,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "variable lengths differ"
+        "observedMessage": "variable lengths differ",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The escalc condition depends on the derived quantity input, vectors, measure, different after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"variable lengths differ\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a group size is not greater than 1, or a standard deviation is negative",
@@ -869,7 +911,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid means, standard deviations, or sample sizes"
+        "observedMessage": "invalid means, standard deviations, or sample sizes",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For escalc, group, size, greater, standard must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"invalid means, standard deviations, or sample sizes\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a person-time is zero or negative",
@@ -901,7 +948,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "One or more person-times are not positive."
+        "observedMessage": "One or more person-times are not positive.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The escalc condition depends on the derived quantity person, time, zero, negative after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"One or more person-times are not positive.\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the required single-group argument xi is missing for PLO",
@@ -924,7 +976,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing required arguments for measure PLO (xi)"
+        "observedMessage": "missing required arguments for measure PLO (xi)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For escalc, required, single, group, argument must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"missing required arguments for measure PLO (xi)\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not recognised",
@@ -945,7 +1002,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for escalc (known: ai, bi, ci, di, m1i, sd1i, n1i, m2i, sd2i, n2i, ri, ni, x1i, t1i, x2i, t2i, xi, mi, ti, add, to, drop00)"
+        "observedMessage": "unknown option 'foo' for escalc (known: ai, bi, ci, di, m1i, sd1i, n1i, m2i, sd2i, n2i, ri, ni, x1i, t1i, x2i, t2i, xi, mi, ti, add, to, drop00)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

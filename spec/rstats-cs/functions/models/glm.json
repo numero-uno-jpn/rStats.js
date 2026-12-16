@@ -26,10 +26,17 @@
               "cbind(successes, failures) ~ terms"
             ],
             "notes": [
-              "The formula parser and model-matrix grammar define the supported terms."
+              "The formula parser and model-matrix grammar define the supported terms.",
+              "Semantic evidence: Model formula. Examples include y ~ x1 * f and cbind(successes, failures) ~ dose."
             ],
             "tsType": "string",
+            "dataRole": "success-count",
+            "acceptedScales": [
+              "count"
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "tsType": "typescript"
             }
           },
@@ -435,7 +442,9 @@
                       },
                       "meaning": "reference-first"
                     },
-                    "description": "The first level is the failure, the others success."
+                    "description": "The first level is the failure, the others success.",
+                    "role": "response",
+                    "provenance": "llm"
                   },
                   {
                     "keysFrom": "data",
@@ -447,7 +456,9 @@
                       },
                       "meaning": "reference-first"
                     },
-                    "description": "The first level is the reference (the baseline of treatment contrasts)."
+                    "description": "The first level is the reference (the baseline of treatment contrasts).",
+                    "role": "predictor",
+                    "provenance": "llm"
                   }
                 ],
                 "provenance": {
@@ -463,6 +474,36 @@
         ],
         "resultType": "glm-formula-result",
         "tsSignature": "(formula: string, data: DataFrame, options?: GlmFormulaOptions): GlmFormulaResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "continuous",
+              "binary",
+              "count",
+              "nominal"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "predictor",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "nominal"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "tsSignature": "typescript"
         }
@@ -491,7 +532,16 @@
             "description": "Numeric response vector, or a two-column successes/failures matrix for binomial families; with `levels.y` (binomial and quasibinomial families), a vector of any two labels. NaN values mark rows handled by naAction.",
             "allowNaN": true,
             "tsType": "MatrixInput | Sample | readonly (boolean | null | number | string)[]",
+            "dataRole": "success-count",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric response vector, or a two-column successes/failures matrix for binomial families; with `levels.y` (binomial and quasibinomial families), a vector of any two labels. NaN values mark rows handled by naAction."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "tsType": "typescript"
             }
           },
@@ -1138,57 +1188,112 @@
       {
         "when": "An options object contains an unrecognized top-level or nested family/link key",
         "message": "An unknown-option TypeError is raised.",
-        "kind": "TypeError"
+        "kind": "TypeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "naAction is not omit, exclude, or fail",
         "message": "A RangeError lists the accepted naAction values.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "The selected family and link combination is unsupported",
         "message": "A RangeError reports the invalid link for the selected family.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The selected family/link pair is outside the supported combinations; validate the family and link together in the ordinary form-choice/schema validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "A formula is syntactically invalid or contains unsupported terms",
         "message": "A SyntaxError beginning with 'invalid formula' is raised.",
-        "kind": "SyntaxError"
+        "kind": "SyntaxError",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "glm condition 3 (A formula is syntactically invalid or contains unsupported terms): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "A row contains missing values and naAction is fail",
         "message": "A RangeError with the message 'missing values in object' is raised.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "glm condition 4 (A row contains missing values and naAction is fail): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "Prior weights contain negative values",
         "message": "A RangeError is raised.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The recorded error trigger for glm#5 evaluates false under `allFinite(options.weights) and not allNonNegativeFinite(options.weights)`, so the expression misses the observed condition \"Prior weights contain negative values\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "epsilon is non-positive or non-finite",
         "message": "A RangeError states that epsilon must be greater than zero and finite.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The recorded error trigger for glm#6 evaluates false under `not (isFinite(options.epsilon) and options.epsilon > 0)`, so the expression misses the observed condition \"epsilon is non-positive or non-finite\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "maxit is non-positive or non-finite",
         "message": "A RangeError states that the maximum number of iterations must be greater than zero.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The recorded error trigger for glm#7 evaluates false under `not (isFinite(options.maxit) and options.maxit > 0)`, so the expression misses the observed condition \"maxit is non-positive or non-finite\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "Prior weights contain a non-finite value",
         "message": "A RangeError states that non-finite weights are not allowed.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The recorded error trigger for glm#8 evaluates false under `not allFinite(options.weights)`, so the expression misses the observed condition \"Prior weights contain a non-finite value\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "An offset contains a non-finite value",
         "message": "A RangeError states that the offset must be finite.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The recorded error trigger for glm#9 evaluates false under `not allFinite(options.offset)`, so the expression misses the observed condition \"An offset contains a non-finite value\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "The number of weights or offsets differs from the number of response rows",
         "message": "A RangeError reports that variable lengths differ.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The recorded error trigger for glm#10 evaluates false under `(options.weights != null and not sameLength(options.weights, y)) or (options.offset != null and not sameLength(options.offset, y))`, so the expression misses the observed condition \"The number of weights or offsets differs from the number of response rows\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [

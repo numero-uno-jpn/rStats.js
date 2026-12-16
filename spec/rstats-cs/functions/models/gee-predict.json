@@ -208,7 +208,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "factor g has new level d"
+        "observedMessage": "factor g has new level d",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "geePredict condition 0 (newdata contains a factor level not seen in the fitted data): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "newoffset length differs from the number of retained rows",
@@ -272,7 +277,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "newoffset must have one value per retained row"
+        "observedMessage": "newoffset must have one value per retained row",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "newoffset must match the number of rows retained after newdata's missing-row handling. The DSL has no data-frame row-count or retained-row-count accessor, so length(newdata) would not represent the required count.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

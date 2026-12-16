@@ -986,3 +986,16 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   日本語の API 2 件、試験 (test/dataUsage146.test.ts: リストの鍵は 2 つ、グリッドに数)。
 - (b2) format の改善を 2 体目の ChatGPT に (ユーザーの提案 2026-12-17): chatgpt/levels-146-b2 (a29366b1a3a9ec0a16a022e6c6751cba94c4a5cd)、指示書 briefs/levels/chatgpt-b2.ja.md、依頼文 experiments/levels146-chatgpt-request-b2.ja.md。区切り 1 表の汎用・glmSummary の coefNames・forecast → 2 cuminc・metaSubgroup → 3 studlab・trimfill と backtransf → 4 仕上げ。
 - rstats-ui 0.2.0 の側の指示書と一時ブランチを用意 (rstats-ui の repo の chatgpt/ui-146 21786e9d、指示書 experiments/ui-146/chatgpt-brief.ja.md、依頼文 experiments/levels146-chatgpt-request-ui-146.ja.md)。ChatGPT の手が空いたら渡す。区切り 4 (評価器の移植) は仕様の側の評価器が確定してから。rstats-ui の metadata/・locales/ は 1.46.0 の公開の後に私が作り直す (build-metadata.mjs は公開済みのタグを要る)。
+
+## 2026-12-17 (セッション 86、メイン) — (c)・(d) の仕様の側 (ChatGPT) の完了と取り込み
+
+- ChatGPT (chatgpt/levels-146-spec) と check-1〜9 の往復 (検査は私: experiments/levels146/chatgpt-tools/run-checks.sh)。区切り A 仕組み・
+  B 役割と尺度・C 判定式。C は定型文の理由で逃げたので 3 回見直させた (式 256 → 587 → 950 → 906 (外れを未対応に戻した))。
+  私の小さな直し: anyGreater の引数の数 (check-9)。評価器はこの版で確定 (語彙 15 の述語と四則演算、Q2 の与えていない入力の規則)。
+- 結果: 役割と尺度 728 欄・columnRoles 94・mapKey role 38、エラーの条件 2597 件すべてに式 906 (verified 752) か判定できない理由
+  1691 (choice-validation 610 はフォームの検査が拾う)。正しい呼び出しのない overload の 151 件と外れ 3 件は verified にならず警告どまり
+  (私の決定、P5)。
+- 取り込み: merge 70f03e7be、apply-overlays → verify-preflight --write → apply-overlays で契約に verified を写した。spec:validate・
+  scaffold --check・spec:ui-metadata (schema) 通過。
+- Choices Q1〜Q4 (Q1 selector の範囲、Q2 与えていない入力、Q3 述語、Q4 四則演算) はユーザーの確認待ち (ChatGPT の報告
+  experiments/levels146/11-cd/chatgpt-report.md)。

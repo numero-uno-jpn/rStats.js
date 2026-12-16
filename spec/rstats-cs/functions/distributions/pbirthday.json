@@ -206,7 +206,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "pbirthday: 'classes' must be at least 1"
+        "observedMessage": "pbirthday: 'classes' must be at least 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.classes < 1",
+          "requires": [
+            "options.classes"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "classes is infinite",
@@ -229,7 +241,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "pbirthday: 'classes' must be at least 1"
+        "observedMessage": "pbirthday: 'classes' must be at least 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(options.classes)",
+          "requires": [
+            "options.classes"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "coincident is less than 1",
@@ -250,7 +274,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "pbirthday: 'coincident' must be a positive integer"
+        "observedMessage": "pbirthday: 'coincident' must be a positive integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.coincident < 1",
+          "requires": [
+            "options.coincident"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "coincident is not an integer",
@@ -271,7 +307,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "pbirthday: 'coincident' must be a positive integer"
+        "observedMessage": "pbirthday: 'coincident' must be a positive integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isInteger(options.coincident)",
+          "requires": [
+            "options.coincident"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

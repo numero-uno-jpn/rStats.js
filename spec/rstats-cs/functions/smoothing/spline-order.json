@@ -85,7 +85,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for splineOrder (known: kind, knots, coefficients, order, period)"
+        "observedMessage": "unknown option 'foo' for splineOrder (known: kind, knots, coefficients, order, period)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "splineOrder condition 0 (the spline argument object has a property that is not a known spline-order key): the check requires enumerating or validating dynamic object keys.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

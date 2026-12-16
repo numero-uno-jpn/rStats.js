@@ -253,7 +253,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for bootMerLmer (known: nsim, seed, useU, reForm)"
+        "observedMessage": "unknown option 'foo' for bootMerLmer (known: nsim, seed, useU, reForm)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "bootMerLmer accepts only its declared option keys; reject unknown keys in the ordinary schema validator.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

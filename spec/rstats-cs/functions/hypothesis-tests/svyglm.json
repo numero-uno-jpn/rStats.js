@@ -43,8 +43,17 @@
             "description": "Numeric response vector, parallel to the rows of `x` (with `levels.y`, binomial, any two labels).",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric response vector, parallel to the rows of `x` (with `levels.y`, binomial, any two labels)."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -303,7 +312,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the negative.binomial family is not available in svyglm"
+        "observedMessage": "the negative.binomial family is not available in svyglm",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The `family` value is a family object whose family/link metadata must be inspected; the fixed-path DSL cannot identify its class or family name safely.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the family is quasi",
@@ -341,7 +355,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the quasi family is not available in svyglm (its variance function is not known here)"
+        "observedMessage": "the quasi family is not available in svyglm (its variance function is not known here)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The `family` value is a family object whose family/link metadata must be inspected; the fixed-path DSL cannot identify its class or family name safely.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the weights option is not given",
@@ -371,7 +390,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'weights' must be given"
+        "observedMessage": "'weights' must be given",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "svyglm condition 2 (the weights option is not given): the check requires enumerating or validating dynamic object keys.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the weights vector length differs from the length of y",
@@ -407,7 +431,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'weights' must have the length of 'y'"
+        "observedMessage": "'weights' must have the length of 'y'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not sameLength(options.weights, y)",
+          "requires": [
+            "options.weights",
+            "y"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a weight is 0",
@@ -444,7 +481,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'weights' must be positive and finite"
+        "observedMessage": "'weights' must be positive and finite",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "allFinite(options.weights) and countNonZero(options.weights) < length(options.weights)",
+          "requires": [
+            "options.weights"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a weight is infinite",
@@ -483,7 +532,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'weights' must be positive and finite"
+        "observedMessage": "'weights' must be positive and finite",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "svyglm condition 5 (a weight is infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not a known svyglm option",
@@ -521,7 +575,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for svyglm (known: weights, family, link, epsilon, maxit)"
+        "observedMessage": "unknown option 'foo' for svyglm (known: weights, family, link, epsilon, maxit)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition is an option-choice or primitive field validation already handled by the form validator.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

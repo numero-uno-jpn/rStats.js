@@ -100,7 +100,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "backSpline condition 0 (the spline has fewer than 4 knots): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the spline is not strictly monotone (it has an interior turning point)",
@@ -134,7 +139,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "spline must be monotone"
+        "observedMessage": "spline must be monotone",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "Strict monotonicity is determined from the spline's derivative and interior turning points. This requires evaluating the fitted spline across its domain, not inspecting a fixed scalar argument.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

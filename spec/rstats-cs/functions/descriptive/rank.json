@@ -18,7 +18,16 @@
             "required": true,
             "description": "Numeric observations to rank; NaN values are handled according to naLast.",
             "tsType": "Sample",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric observations to rank; NaN values are handled according to naLast."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "tsType": "typescript"
             }
           },
@@ -107,12 +116,22 @@
       {
         "when": "tiesMethod is not a supported value or an unambiguous prefix",
         "message": "A RangeError describes the supported tie methods.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "tiesMethod is not a supported value or an unambiguous prefix: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains a key other than tiesMethod or naLast",
         "message": "An unknown-option TypeError is raised for rank.",
-        "kind": "TypeError"
+        "kind": "TypeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": []

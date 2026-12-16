@@ -219,7 +219,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "one-sided alternatives are only available for one coefficient"
+        "observedMessage": "one-sided alternatives are only available for one coefficient",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "a one-sided alternative is requested for a fit with several coefficients: this requires data-structure inspection or a computation outside the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a one-sided alternative is requested with the likelihood ratio test",
@@ -279,7 +284,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "cannot compute one-sided p-values in free1way (the likelihood ratio test is two-sided)"
+        "observedMessage": "cannot compute one-sided p-values in free1way (the likelihood ratio test is two-sided)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "a one-sided alternative is requested with the likelihood ratio test: this requires data-structure inspection or a computation outside the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

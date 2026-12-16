@@ -245,7 +245,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid coordinate type"
+        "observedMessage": "invalid coordinate type",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a dim entry is outside the range of retained dimensions",
@@ -289,7 +294,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "subscript out of bounds"
+        "observedMessage": "subscript out of bounds",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "caCoord condition 1 (a dim entry is outside the range of retained dimensions): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

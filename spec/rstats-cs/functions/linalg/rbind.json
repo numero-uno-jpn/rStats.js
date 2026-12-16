@@ -147,7 +147,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "names do not match previous names"
+        "observedMessage": "names do not match previous names",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "rbind condition 0 (a data frame after the first does not have the same column names as the first frame): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

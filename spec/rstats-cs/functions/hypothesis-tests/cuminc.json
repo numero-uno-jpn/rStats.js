@@ -36,8 +36,18 @@
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "time",
+            "acceptedScales": [
+              "survival-time",
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Follow-up times (finite and non-negative)."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "verified",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -55,8 +65,18 @@
             "description": "Event codes; every code other than `cencode` is a competing event cause.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "event",
+            "acceptedScales": [
+              "binary",
+              "nominal"
+            ],
+            "notes": [
+              "Semantic evidence: Event codes; every code other than `cencode` is a competing event cause."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -83,9 +103,20 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "group",
+                "acceptedScales": [
+                  "binary",
+                  "nominal",
+                  "ordinal"
+                ],
+                "notes": [
+                  "Semantic evidence: Group labels, one per observation. Omitted: one group."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -102,9 +133,20 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "group",
+                "acceptedScales": [
+                  "binary",
+                  "nominal",
+                  "ordinal"
+                ],
+                "notes": [
+                  "Semantic evidence: Stratification labels for Gray's test; curves remain group-specific."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -285,7 +327,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'time' must be non-negative"
+        "observedMessage": "'time' must be non-negative",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The cuminc condition depends on the derived quantity follow, up, time, negative after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'time' must be non-negative\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "time and status have different lengths",
@@ -311,7 +358,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'time' and 'status' must have the same length"
+        "observedMessage": "'time' and 'status' must have the same length",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(time) != length(status)",
+          "requires": [
+            "time",
+            "status"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.group has a different length from time",
@@ -344,7 +404,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'group' must have the same length as 'time'"
+        "observedMessage": "'group' must have the same length as 'time'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(options.group) != length(time)",
+          "requires": [
+            "options.group",
+            "time"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.strata has a different length from time",
@@ -377,7 +450,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'strata' must have the same length as 'time'"
+        "observedMessage": "'strata' must have the same length as 'time'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(options.strata) != length(time)",
+          "requires": [
+            "options.strata",
+            "time"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "no observation is complete",
@@ -402,7 +488,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "no complete observations"
+        "observedMessage": "no complete observations",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The cuminc condition is based on the retained set after no, observation, complete are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"no complete observations\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "rho is not finite and Gray's test is requested with two or more groups",
@@ -442,7 +533,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'rho' must be finite when Gray's test is requested"
+        "observedMessage": "'rho' must be finite when Gray's test is requested",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(options.rho)",
+          "requires": [
+            "options.rho"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "there are no events of any cause",
@@ -469,7 +572,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "there are no events of any cause"
+        "observedMessage": "there are no events of any cause",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The cuminc condition concerns there, no, events, any in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"there are no events of any cause\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

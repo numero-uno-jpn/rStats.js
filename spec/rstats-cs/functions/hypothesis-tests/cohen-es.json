@@ -236,7 +236,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The cohenES condition concerns size, given, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"'arg' must be NULL or a character vector\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "size is a string that is not one of small, medium or large",
@@ -255,7 +260,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “small”, “medium”, “large”"
+        "observedMessage": "'arg' should be one of “small”, “medium”, “large”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "test is a string that is not one of the listed test families",
@@ -273,7 +283,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “p”, “t”, “r”, “anov”, “chisq”, “f2”"
+        "observedMessage": "'arg' should be one of “p”, “t”, “r”, “anov”, “chisq”, “f2”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "test is an empty string",
@@ -291,7 +306,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “p”, “t”, “r”, “anov”, “chisq”, “f2”"
+        "observedMessage": "'arg' should be one of “p”, “t”, “r”, “anov”, “chisq”, “f2”",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The cohenES check must distinguish the invalid type/value combination in test, empty, string from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"'arg' should be one of “p”, “t”, “r”, “anov”, “chisq”, “f2”\" remains a type-specific function check.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

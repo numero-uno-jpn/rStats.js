@@ -277,7 +277,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "glmerAnova needs one fit, or an array of at least two fits to compare"
+        "observedMessage": "glmerAnova needs one fit, or an array of at least two fits to compare",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(fit) == 1",
+          "requires": [
+            "fit"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the array of fits contains only glm fits, none of glmer or lmer",
@@ -342,7 +354,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "glmerAnova needs at least one fit of glmer or lmer (glmAnova compares glm fits)"
+        "observedMessage": "glmerAnova needs at least one fit of glmer or lmer (glmAnova compares glm fits)",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The array elements must be inspected to determine whether at least one is a glmer or lmer fit; this is a fit-class check over a collection.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options is null",
@@ -407,7 +424,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "options must be an object"
+        "observedMessage": "options must be an object",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "options must be an object when supplied; reject null and non-object values in the ordinary container-type validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a single fit is given with an option, which is not accepted for one fit",
@@ -474,7 +496,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'refit' for glmerAnova (known: )"
+        "observedMessage": "unknown option 'refit' for glmerAnova (known: )",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The single-fit overload accepts no comparison options; reject refit and other comparison-only keys for sig-01 in the ordinary overload-specific option validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the option modelNames (or model.names) is given for several fits",
@@ -593,7 +620,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "glmerAnova: argument 'modelNames' is not supported"
+        "observedMessage": "glmerAnova: argument 'modelNames' is not supported",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "modelNames/model.names is not a supported option for glmerAnova's multi-fit overload; reject that key in the ordinary option-schema validator (the supported key is names).",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an unknown option name is given for several fits",
@@ -709,7 +741,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for glmerAnova (known: refit, names)"
+        "observedMessage": "unknown option 'foo' for glmerAnova (known: refit, names)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "glmerAnova accepts only the declared multi-fit keys refit and names; reject every other option key in the ordinary schema validator.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

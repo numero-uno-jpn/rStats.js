@@ -109,9 +109,18 @@
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
+                "dataRole": "weight",
+                "acceptedScales": [
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: Case weights: an array parallel to the rows of `data`, or the name of a column."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -155,7 +164,9 @@
                       "count": 2,
                       "meaning": "binary"
                     },
-                    "description": "[<censored value>, <event value>]; a value not listed is missing."
+                    "description": "[<censored value>, <event value>]; a value not listed is missing.",
+                    "role": "event",
+                    "provenance": "llm"
                   },
                   {
                     "keysFrom": "data",
@@ -167,7 +178,9 @@
                       },
                       "meaning": "reference-first"
                     },
-                    "description": "The first level is the reference."
+                    "description": "The first level is the reference.",
+                    "role": "predictor",
+                    "provenance": "llm"
                   }
                 ],
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -326,6 +339,61 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: CoxmeOptions): CoxmeResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-call-argument",
+              "call": "Surv",
+              "position": 1
+            },
+            "role": "time",
+            "acceptedScales": [
+              "survival-time",
+              "continuous"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-call-argument",
+              "call": "Surv",
+              "position": 2
+            },
+            "role": "event",
+            "acceptedScales": [
+              "binary",
+              "nominal"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "predictor",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "nominal"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-call-argument",
+              "call": "strata",
+              "position": 1
+            },
+            "role": "strata",
+            "acceptedScales": [
+              "nominal",
+              "ordinal"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -392,7 +460,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "data must be an object of columns"
+        "observedMessage": "data must be an object of columns",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "data must be a data-frame/object of columns; enforce the data argument's primitive/container type in the ordinary schema validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the left-hand side of the formula is not Surv(time, status) or Surv(start, stop, status)",
@@ -436,7 +509,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the response must be Surv(time, status) (or Surv(start, stop, status))"
+        "observedMessage": "the response must be Surv(time, status) (or Surv(start, stop, status))",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The left-hand side must parse as a Surv call with exactly two or three arguments; this requires inspecting the formula AST, call name, and argument count.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the formula has no random effects term",
@@ -480,7 +558,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "No random effects terms found"
+        "observedMessage": "No random effects terms found",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The formula must contain at least one random-effects term; the DSL has no formula parser or random-term AST counter.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "ties is neither 'efron' nor 'breslow'",
@@ -527,7 +610,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid 'ties': foo"
+        "observedMessage": "invalid 'ties': foo",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "ties is restricted to the documented tie-handling methods; validate it with the ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a case weight is zero, negative, or not finite",
@@ -579,7 +667,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Invalid weights, must be >0"
+        "observedMessage": "Invalid weights, must be >0",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(options.weights) or not allNonNegativeFinite(options.weights) or countNonZero(options.weights) < length(options.weights)",
+          "requires": [
+            "options.weights"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "vfixed does not have one entry per random term",
@@ -629,7 +729,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'vfixed' must have one entry per random term (1)"
+        "observedMessage": "'vfixed' must have one entry per random term (1)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The required vfixed length is the number of random-effects terms in the parsed formula; the DSL cannot parse the formula or count those terms.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "sparse is neither false nor a pair of non-negative numbers",
@@ -679,7 +784,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'sparse' must be [minLevels, maxShare] or false"
+        "observedMessage": "'sparse' must be [minLevels, maxShare] or false",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.sparse == null or (options.sparse != false and (isFinite(options.sparse) or not (length(options.sparse) == 2 and allFinite(options.sparse) and allNonNegativeFinite(options.sparse))))",
+          "requires": [
+            "options.sparse"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "control.iterMax is negative",
@@ -728,7 +845,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Invalid value for iterations"
+        "observedMessage": "Invalid value for iterations",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.control.iterMax < 0",
+          "requires": [
+            "options.control"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

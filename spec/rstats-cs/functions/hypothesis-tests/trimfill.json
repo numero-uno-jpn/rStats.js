@@ -363,7 +363,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "trimfill: minimal number of three studies for trim-and-fill method"
+        "observedMessage": "trimfill: minimal number of three studies for trim-and-fill method",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The study count is derived from a fitted meta-analysis object and its effective weights; the fit's retained-study state is not available as a fixed input field.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not recognised",
@@ -418,7 +423,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for trimfill (known: methodTau, methodRandomCi, methodTauCi, level, levelMa, levelPredict, levelHetstat, side, maxiter)"
+        "observedMessage": "unknown option 'foo' for trimfill (known: methodTau, methodRandomCi, methodTauCi, level, levelMa, levelPredict, levelHetstat, side, maxiter)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition is an option-choice or primitive field validation already handled by the form validator.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

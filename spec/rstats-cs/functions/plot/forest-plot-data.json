@@ -253,7 +253,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'labels' must have one label per study"
+        "observedMessage": "'labels' must have one label per study",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The label vector length must match the number of studies in the forest-plot input. The study count is derived from the supplied study records, not a separate fixed scalar field.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the fit is a meta-regression (rma with moderators), so there is no single pooled estimate",
@@ -296,7 +301,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "forestPlotData condition 1 (the fit is a meta-regression (rma with moderators), so there is no single pooled estimate): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the options object contains a name that is not a known option",
@@ -335,7 +345,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'lable' for forestPlotData (known: labels, level, transform, common, random, prediction)"
+        "observedMessage": "unknown option 'lable' for forestPlotData (known: labels, level, transform, common, random, prediction)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

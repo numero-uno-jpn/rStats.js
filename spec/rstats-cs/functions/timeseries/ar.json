@@ -24,8 +24,17 @@
             "description": "Univariate time-series observations used to fit the autoregressive process.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Univariate time-series observations used to fit the autoregressive process."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -251,7 +260,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "zero-variance series"
+        "observedMessage": "zero-variance series",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "ar condition 0 (the series is constant (zero variance) under yule-walker or burg): a numerical result or data-derived quantity must first be computed.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "orderMax is below 1 under yule-walker or burg",
@@ -282,7 +296,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'order.max' must be >= 1"
+        "observedMessage": "'order.max' must be >= 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.orderMax < 1",
+          "requires": [
+            "options.orderMax"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the truncated orderMax is not smaller than the number of values",
@@ -308,7 +334,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'order.max' must be < 'n.used'"
+        "observedMessage": "'order.max' must be < 'n.used'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.orderMax >= length(x)",
+          "requires": [
+            "options.orderMax",
+            "x"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -277,7 +277,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "options must be an object"
+        "observedMessage": "options must be an object",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "options must be a plain object; reject null, arrays, and other container types in the ordinary schema validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains a name that lmerPredict does not know",
@@ -327,7 +332,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for lmerPredict (known: newdata, reForm, allowNewLevels, randomOnly, type, seFit)"
+        "observedMessage": "unknown option 'foo' for lmerPredict (known: newdata, reForm, allowNewLevels, randomOnly, type, seFit)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "newdata has a factor level of the fixed part that the fit did not have",
@@ -395,7 +405,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "factor f has new level r"
+        "observedMessage": "factor f has new level r",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The allowed levels for each fixed-effect factor are stored in the fitted model's xlevels; comparing newdata against them requires fit metadata.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

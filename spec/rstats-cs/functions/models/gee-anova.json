@@ -160,7 +160,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "geeAnova condition 0 (the reduced model is not fitted to the same observations and clusters as the full model): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the reduced model's term labels are not a proper nested prefix of the full model's term labels",
@@ -230,7 +235,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "geeAnova condition 1 (the reduced model's term labels are not a proper nested prefix of the full model's term labels): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the test option is given as a value other than \"Wald\"",
@@ -270,7 +280,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "For geeAnova, the test option must be the literal value \"Wald\"; reject other values in the form validator before invocation.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -306,7 +306,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown method 'foo'"
+        "observedMessage": "unknown method 'foo'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.method != \"glm\" and options.method != \"cbps\" and options.method != \"ipt\" and options.method != \"ebal\"",
+          "requires": [
+            "options.method"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "estimand is not ATE, ATT, ATC or ATO",
@@ -340,7 +352,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown estimand 'ATEX'"
+        "observedMessage": "unknown estimand 'ATEX'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.estimand != \"ATE\" and options.estimand != \"ATT\" and options.estimand != \"ATC\" and options.estimand != \"ATO\"",
+          "requires": [
+            "options.estimand"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "estimand is ATO with method ipt or ebal",
@@ -375,7 +399,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "\"ATO\" is not an allowable estimand for inverse probability tilting with a binary treatment. Only \"ATE\", \"ATT\", and \"ATC\" are allowed."
+        "observedMessage": "\"ATO\" is not an allowable estimand for inverse probability tilting with a binary treatment. Only \"ATE\", \"ATT\", and \"ATC\" are allowed.",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.estimand == \"ATO\" and (options.method == \"ipt\" or options.method == \"ebal\")",
+          "requires": [
+            "options.estimand",
+            "options.method"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "stabilize is true with method glm and an estimand other than ATE",
@@ -410,7 +447,21 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "`stabilize` can only be supplied when `estimand = \"ATE\"`."
+        "observedMessage": "`stabilize` can only be supplied when `estimand = \"ATE\"`.",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.stabilize == true and options.method == \"glm\" and options.estimand != \"ATE\"",
+          "requires": [
+            "options.stabilize",
+            "options.method",
+            "options.estimand"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the treatment vector has only one unique value",
@@ -441,7 +492,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "The treatment must have at least two unique values."
+        "observedMessage": "The treatment must have at least two unique values.",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "countDistinct(tr) < 2",
+          "requires": [
+            "tr"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "covariates has no columns",
@@ -465,7 +528,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'covariates' must have at least one column"
+        "observedMessage": "'covariates' must have at least one column",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "Checking whether a covariate object has any own columns requires object-key inspection, which the DSL does not support.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

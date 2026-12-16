@@ -33,7 +33,7 @@
               "options.method",
               "options.f"
             ],
-            "status": "pending",
+            "status": "verified",
             "certainty": "deterministic"
           }
         },
@@ -48,7 +48,7 @@
             "requires": [
               "options.n"
             ],
-            "status": "pending",
+            "status": "verified",
             "certainty": "deterministic"
           }
         },
@@ -63,7 +63,7 @@
             "requires": [
               "options.n"
             ],
-            "status": "pending",
+            "status": "verified",
             "certainty": "deterministic"
           }
         },
@@ -101,7 +101,7 @@
               "xi",
               "yi"
             ],
-            "status": "pending",
+            "status": "verified",
             "certainty": "deterministic"
           }
         },
@@ -200,7 +200,7 @@
               "yi",
               "di"
             ],
-            "status": "pending",
+            "status": "verified",
             "certainty": "deterministic"
           }
         }
@@ -753,7 +753,7 @@
             "requires": [
               "z"
             ],
-            "status": "pending",
+            "status": "verified",
             "certainty": "deterministic"
           }
         },
@@ -782,7 +782,7 @@
             "requires": [
               "options.n"
             ],
-            "status": "pending",
+            "status": "verified",
             "certainty": "deterministic"
           }
         },
@@ -797,7 +797,7 @@
             "requires": [
               "options.n"
             ],
-            "status": "pending",
+            "status": "verified",
             "certainty": "deterministic"
           }
         },
@@ -821,7 +821,7 @@
               "options.ties",
               "x"
             ],
-            "status": "pending",
+            "status": "verified",
             "certainty": "deterministic"
           }
         },
@@ -852,7 +852,7 @@
               "y",
               "m"
             ],
-            "status": "pending",
+            "status": "verified",
             "certainty": "deterministic"
           }
         },
@@ -890,7 +890,7 @@
               "options.ties",
               "x"
             ],
-            "status": "pending",
+            "status": "verified",
             "certainty": "deterministic"
           }
         },

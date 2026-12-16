@@ -374,7 +374,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "metaSubgroup: one subgroup per study"
+        "observedMessage": "metaSubgroup: one subgroup per study",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For metaSubgroup, subgroup, vector, does, one must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"metaSubgroup: one subgroup per study\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

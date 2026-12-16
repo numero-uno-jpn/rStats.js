@@ -141,9 +141,18 @@
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
+                "dataRole": "weight",
+                "acceptedScales": [
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: Prior weights, one per observation (non-negative). Default: 1."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -227,7 +236,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "thetaMl: y and mu must have the same length"
+        "observedMessage": "thetaMl: y and mu must have the same length",
+        "preflight": {
+          "overloads": [
+            "sig-02"
+          ],
+          "expression": "not sameLength(y, mu)",
+          "requires": [
+            "y",
+            "mu"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "all counts in y are zero",
@@ -254,7 +276,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "thetaMl: all the responses are zero, so theta cannot be estimated"
+        "observedMessage": "thetaMl: all the responses are zero, so theta cannot be estimated",
+        "preflight": {
+          "overloads": [
+            "sig-02"
+          ],
+          "expression": "length(y) > 0 and countNonZero(y) == 0",
+          "requires": [
+            "y"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a count in y is negative",
@@ -280,7 +314,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-02"
+          ],
+          "expression": "allFinite(y) and not allNonNegativeFinite(y)",
+          "requires": [
+            "y"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a mean in mu is not positive",
@@ -307,7 +353,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "thetaMl: the means must be positive and finite"
+        "observedMessage": "thetaMl: the means must be positive and finite",
+        "preflight": {
+          "overloads": [
+            "sig-02"
+          ],
+          "expression": "allFinite(mu) and (not allNonNegativeFinite(mu) or countNonZero(mu) < length(mu))",
+          "requires": [
+            "mu"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a prior weight is negative",
@@ -341,7 +399,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "thetaMl: the weights must be non-negative and finite"
+        "observedMessage": "thetaMl: the weights must be non-negative and finite",
+        "preflight": {
+          "overloads": [
+            "sig-02"
+          ],
+          "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
+          "requires": [
+            "options.weights"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

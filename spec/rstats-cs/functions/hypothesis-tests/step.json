@@ -286,7 +286,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'stepz' for step (known: scope, direction, k, scale, steps)"
+        "observedMessage": "unknown option 'stepz' for step (known: scope, direction, k, scale, steps)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition is an option-choice or primitive field validation already handled by the form validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a key in the scope object is not a known scope key (lower or upper)",
@@ -342,7 +347,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'scope.lowr' for step (known: lower, upper)"
+        "observedMessage": "unknown option 'scope.lowr' for step (known: lower, upper)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The scope object accepts only the lower and upper model terms; reject any other scope key in the ordinary form/schema validator.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

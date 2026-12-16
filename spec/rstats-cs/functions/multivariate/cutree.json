@@ -182,7 +182,17 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "either 'k' or 'h' must be specified"
+        "observedMessage": "either 'k' or 'h' must be specified",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.k == null and options.h == null",
+          "requires": [],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "k is NaN",
@@ -227,7 +237,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "cutree condition 1 (k is NaN): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "k is 0, below the minimum of 1",
@@ -271,7 +286,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "elements of 'k' must be between 1 and 3"
+        "observedMessage": "elements of 'k' must be between 1 and 3",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.k == 0",
+          "requires": [
+            "options.k"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "cutting by height on a tree whose height vector is not non-decreasing",
@@ -297,7 +324,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "cutree condition 3 (cutting by height on a tree whose height vector is not non-decreasing): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

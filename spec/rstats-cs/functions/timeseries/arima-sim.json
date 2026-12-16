@@ -263,7 +263,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'n' must be a positive integer"
+        "observedMessage": "'n' must be a positive integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isInteger(n) and n > 0)",
+          "requires": [
+            "n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the AR part is not stationary",
@@ -286,7 +298,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'ar' part of model is not stationary"
+        "observedMessage": "'ar' part of model is not stationary",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "Stationarity depends on the roots of the AR characteristic polynomial lying outside the unit circle. This requires polynomial-root computation, not a fixed input comparison.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the model has an unknown field",
@@ -310,7 +327,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown model element 'foo' (ar, ma, order)"
+        "observedMessage": "unknown model element 'foo' (ar, ma, order)",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "arimaSim condition 2 (the model has an unknown field): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an AR coefficient is not finite",
@@ -335,7 +357,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid polynomial coefficient"
+        "observedMessage": "invalid polynomial coefficient",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "arimaSim condition 3 (an AR coefficient is not finite): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the burn-in length is shorter than p + q",
@@ -361,7 +388,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "burn-in 'n.start' must be as long as 'ar + ma'"
+        "observedMessage": "burn-in 'n.start' must be as long as 'ar + ma'",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "arimaSim condition 4 (the burn-in length is shorter than p + q): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "innov has fewer than n values",
@@ -390,7 +422,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'innov' is too short: need 3 values"
+        "observedMessage": "'innov' is too short: need 3 values",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(options.innov) < n",
+          "requires": [
+            "options.innov",
+            "n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "startInnov has fewer than nStart values",
@@ -420,7 +465,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'start.innov' is too short: need 5 points"
+        "observedMessage": "'start.innov' is too short: need 5 points",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(options.startInnov) < options.nStart",
+          "requires": [
+            "options.startInnov",
+            "options.nStart"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

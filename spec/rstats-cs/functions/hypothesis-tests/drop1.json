@@ -291,7 +291,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "k must be a number"
+        "observedMessage": "k must be a number",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The primitive type of k is an ordinary form-field validation; isFinite deliberately does not coerce strings.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "scale is negative",
@@ -357,7 +362,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "scale must be non-negative"
+        "observedMessage": "scale must be non-negative",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.scale < 0",
+          "requires": [
+            "options.scale"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "scale is NaN",
@@ -424,7 +441,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(options.scale)",
+          "requires": [
+            "options.scale"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "scope names a term that is not a term label of the model",
@@ -490,7 +519,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "scope is not a subset of term labels"
+        "observedMessage": "scope is not a subset of term labels",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "The drop1 check requires scope, names, term, that as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"scope is not a subset of term labels\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not known to drop1",
@@ -556,7 +590,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for drop1 (known: scale, scope, test, k)"
+        "observedMessage": "unknown option 'foo' for drop1 (known: scale, scope, test, k)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

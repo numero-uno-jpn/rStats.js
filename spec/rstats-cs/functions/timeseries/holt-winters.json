@@ -24,8 +24,17 @@
             "description": "Numeric time series to smooth.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric time series to smooth."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -350,7 +359,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'frequency' must be positive"
+        "observedMessage": "'frequency' must be positive",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.frequency <= 0",
+          "requires": [
+            "options.frequency"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "seasonal fit requested (gamma not false) with frequency 1 or less, using the default frequency",
@@ -377,7 +398,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "time series has no or less than 2 periods"
+        "observedMessage": "time series has no or less than 2 periods",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "holtWinters condition 1 (seasonal fit requested (gamma not false) with frequency 1 or less, using the default frequency): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "gamma is false and the series has too few observations for the chosen model",
@@ -401,7 +427,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'ts' object must have one or more observations"
+        "observedMessage": "'ts' object must have one or more observations",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "holtWinters condition 2 (gamma is false and the series has too few observations for the chosen model): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alpha is 0",
@@ -432,7 +463,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "cannot fit models without level ('alpha' must not be 0 or FALSE)"
+        "observedMessage": "cannot fit models without level ('alpha' must not be 0 or FALSE)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.alpha == 0",
+          "requires": [
+            "options.alpha"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alpha, beta or gamma is outside the unit interval",
@@ -463,7 +506,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'alpha', 'beta' and 'gamma' must be within the unit interval"
+        "observedMessage": "'alpha', 'beta' and 'gamma' must be within the unit interval",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isFinite(options.alpha) and options.alpha >= 0 and options.alpha <= 1) or (options.beta != null and options.beta != false and not (isFinite(options.beta) and options.beta >= 0 and options.beta <= 1)) or (options.gamma != null and options.gamma != false and not (isFinite(options.gamma) and options.gamma >= 0 and options.gamma <= 1))",
+          "requires": [
+            "options.alpha"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

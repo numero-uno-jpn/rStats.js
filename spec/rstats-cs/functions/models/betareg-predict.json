@@ -225,7 +225,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “response”, “link”, “precision”, “variance”, “parameters”, “density”, “probability”, “quantile”"
+        "observedMessage": "'arg' should be one of “response”, “link”, “precision”, “variance”, “parameters”, “density”, “probability”, “quantile”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "elementwise evaluation is requested and at has neither one value nor one value per row",
@@ -279,7 +284,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'at' must have one value per row for elementwise evaluation"
+        "observedMessage": "'at' must have one value per row for elementwise evaluation",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "betaregPredict condition 1 (elementwise evaluation is requested and at has neither one value nor one value per row): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "newdata contains a factor level not present in the fitted data",
@@ -331,7 +341,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "factor g has new level c"
+        "observedMessage": "factor g has new level c",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "betaregPredict condition 2 (newdata contains a factor level not present in the fitted data): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the number of rows of newdata cannot be determined",
@@ -379,7 +394,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "cannot determine the number of rows in newdata"
+        "observedMessage": "cannot determine the number of rows in newdata",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "betaregPredict condition 3 (the number of rows of newdata cannot be determined): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

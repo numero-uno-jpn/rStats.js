@@ -162,7 +162,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "labbePlotData: the fit must come from rmaMh or rmaPeto"
+        "observedMessage": "labbePlotData: the fit must come from rmaMh or rmaPeto",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "labbePlotData condition 0 (the fit does not come from rmaMh or rmaPeto): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not recognised",
@@ -210,7 +215,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for labbePlotData (known: flip, plim)"
+        "observedMessage": "unknown option 'foo' for labbePlotData (known: flip, plim)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -307,7 +307,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "twoSampleSurvivalEquivalence: 'alpha' must be strictly between 0 and 1"
+        "observedMessage": "twoSampleSurvivalEquivalence: 'alpha' must be strictly between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "alpha <= 0 or alpha >= 1",
+          "requires": [
+            "alpha"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "beta is not strictly between 0 and 1",
@@ -333,7 +345,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "twoSampleSurvivalEquivalence: 'beta' must be strictly between 0 and 1"
+        "observedMessage": "twoSampleSurvivalEquivalence: 'beta' must be strictly between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "beta <= 0 or beta >= 1",
+          "requires": [
+            "beta"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "taccrual exceeds ttotal",
@@ -359,7 +383,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "twoSampleSurvivalEquivalence: 'taccrual' must not exceed 'ttotal'"
+        "observedMessage": "twoSampleSurvivalEquivalence: 'taccrual' must not exceed 'ttotal'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "taccrual > ttotal",
+          "requires": [
+            "taccrual",
+            "ttotal"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "lam1 is zero or negative",
@@ -385,7 +422,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "twoSampleSurvivalEquivalence: 'lam1' must be positive and finite"
+        "observedMessage": "twoSampleSurvivalEquivalence: 'lam1' must be positive and finite",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "lam1 <= 0",
+          "requires": [
+            "lam1"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "k is zero or negative",
@@ -411,7 +460,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "twoSampleSurvivalEquivalence: 'k' must be positive and finite"
+        "observedMessage": "twoSampleSurvivalEquivalence: 'k' must be positive and finite",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "k <= 0",
+          "requires": [
+            "k"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "margin is NaN",
@@ -439,7 +500,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "twoSampleSurvivalEquivalence: 'margin' must be a finite number"
+        "observedMessage": "twoSampleSurvivalEquivalence: 'margin' must be a finite number",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The condition is NaN-specific for margin. isFinite rejects both NaN and Infinity, and the DSL has no NaN-only predicate; using not isFinite would conflate this condition with a distinct non-finite case.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "gamma is infinite",
@@ -467,7 +533,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "twoSampleSurvivalEquivalence: 'gamma' must be a finite number"
+        "observedMessage": "twoSampleSurvivalEquivalence: 'gamma' must be a finite number",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The condition is Infinity-specific for gamma. isFinite rejects both Infinity and NaN, and the DSL has no positive/negative-Infinity-only predicate; using not isFinite would also report NaN as this separate condition.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

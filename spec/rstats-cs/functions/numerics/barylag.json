@@ -136,7 +136,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'xi' and 'yi' must have the same length"
+        "observedMessage": "'xi' and 'yi' must have the same length",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not sameLength(xi, yi)",
+          "requires": [
+            "xi",
+            "yi"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an evaluation point lies outside the range of the nodes",
@@ -166,7 +179,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Some interpolation points outside the nodes."
+        "observedMessage": "Some interpolation points outside the nodes.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "Each evaluation point must be compared with the minimum and maximum of the node vector. The DSL has no min/max reduction over an input vector.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -306,7 +306,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "options must be an object"
+        "observedMessage": "options must be an object",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "options must be a plain object when supplied; reject null, arrays, strings, and other non-object values in the ordinary container-type validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "newoffset is given without newdata, or when the fit's offset was given as a column name",
@@ -369,7 +374,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "newoffset needs newdata (without it the fit's offset is used)"
+        "observedMessage": "newoffset needs newdata (without it the fit's offset is used)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The condition combines presence of newoffset without newdata with fit-call metadata about an offset supplied as a column name. The DSL has no object-key-presence predicate and cannot inspect the fitted call metadata.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

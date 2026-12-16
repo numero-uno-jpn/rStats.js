@@ -16,7 +16,7 @@
             "requires": [
               "options.digits"
             ],
-            "status": "pending",
+            "status": "verified",
             "certainty": "deterministic"
           }
         },
@@ -31,7 +31,7 @@
             "requires": [
               "options.digits"
             ],
-            "status": "pending",
+            "status": "verified",
             "certainty": "deterministic"
           }
         },
@@ -46,7 +46,7 @@
             "requires": [
               "options.digits"
             ],
-            "status": "pending",
+            "status": "verified",
             "certainty": "deterministic"
           }
         },

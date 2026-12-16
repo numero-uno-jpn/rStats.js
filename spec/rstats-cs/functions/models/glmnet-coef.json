@@ -220,7 +220,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "s must contain positive finite lambda values"
+        "observedMessage": "s must contain positive finite lambda values",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "(isFinite(s) and s <= 0) or (allFinite(s) and (not allNonNegativeFinite(s) or countNonZero(s) < length(s)))",
+          "requires": [
+            "s"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "s contains NaN",
@@ -269,7 +282,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "s must contain positive finite lambda values"
+        "observedMessage": "s must contain positive finite lambda values",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "anyMissing(s)",
+          "requires": [
+            "s"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "s contains positive infinity",
@@ -318,7 +344,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "s must contain positive finite lambda values"
+        "observedMessage": "s must contain positive finite lambda values",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "s may be either a scalar or a vector, and the condition is positive-Infinity-specific. allFinite/isFinite also reject NaN and negative Infinity; the DSL has no positive-Infinity-only aggregate for this scalar-or-vector union.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -327,7 +327,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "options must be a plain options object or an array of fit objects; reject other container types in the ordinary schema validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an unknown option name is given",
@@ -378,7 +383,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "lmerAnova accepts only its declared option keys; reject unknown keys in the ordinary schema validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the unsupported option ddf is given",
@@ -429,7 +439,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "ddf is not accepted by lmerAnova; reject it as an unsupported option key rather than offering a denominator-df choice.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the unsupported option modelNames (or model.names) is given",
@@ -482,7 +497,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "modelNames/model.names is not accepted by lmerAnova; reject it as an unsupported option key rather than offering a model-name choice.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "refit is null when an array of fits is compared",
@@ -567,7 +587,20 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-02"
+          ],
+          "expression": "length(fits) > 1 and options.refit == null",
+          "requires": [
+            "fits",
+            "options.refit"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

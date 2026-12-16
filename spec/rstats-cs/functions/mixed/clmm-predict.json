@@ -238,7 +238,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'type' should be one of \"prob\", \"class\", \"cum.prob\", \"linear.predictor\""
+        "observedMessage": "'type' should be one of \"prob\", \"class\", \"cum.prob\", \"linear.predictor\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "type must be one of the documented clmm prediction types; validate the finite prediction-type set with the ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "newdata is a data frame from which the number of rows cannot be determined",
@@ -305,7 +310,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "cannot determine the number of rows in newdata"
+        "observedMessage": "cannot determine the number of rows in newdata",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "newdata is a DataFrame represented as an object of columns; the DSL has no row-count accessor for that representation, and object length is not the number of rows.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains a key that clmmPredict does not know",
@@ -372,7 +382,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for clmmPredict (known: newdata, type, conditional)"
+        "observedMessage": "unknown option 'foo' for clmmPredict (known: newdata, type, conditional)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "clmmPredict accepts only its declared option keys; reject unknown keys in the ordinary schema validator.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

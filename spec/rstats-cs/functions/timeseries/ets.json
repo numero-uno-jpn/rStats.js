@@ -24,8 +24,17 @@
             "description": "Numeric time series; missing observations are represented by `NaN`.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric time series; missing observations are represented by `NaN`."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -464,7 +473,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "ets: invalid model 'XAN'"
+        "observedMessage": "ets: invalid model 'XAN'",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "ets condition 0 (model string does not match the three-letter pattern of A, M, N and Z): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "ic is not aic, aicc or bic",
@@ -494,7 +508,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of \"aicc\", \"aic\", \"bic\""
+        "observedMessage": "'arg' should be one of \"aicc\", \"aic\", \"bic\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "frequency is not positive",
@@ -524,7 +543,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'frequency' must be positive"
+        "observedMessage": "'frequency' must be positive",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.frequency <= 0",
+          "requires": [
+            "options.frequency"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "nmse is outside the range 1 to 30",
@@ -554,7 +585,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "nmse out of range"
+        "observedMessage": "nmse out of range",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.nmse < 1 or options.nmse > 30",
+          "requires": [
+            "options.nmse"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "damped is true for a model without trend (N trend letter)",
@@ -585,7 +628,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Forbidden model combination"
+        "observedMessage": "Forbidden model combination",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "ets condition 4 (damped is true for a model without trend (N trend letter)): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a seasonal component is requested with frequency 1 or less",
@@ -615,7 +663,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Nonseasonal data"
+        "observedMessage": "Nonseasonal data",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "Whether the model requests a seasonal component is encoded in the ETS model specification, while frequency is a separate scalar. The model-code semantics must be decoded before this guard can be evaluated.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a multiplicative trend or season is requested for data that are not all positive",
@@ -644,7 +697,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "ets condition 6 (a multiplicative trend or season is requested for data that are not all positive): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a seasonal model is requested on fewer than two full seasonal periods of values",
@@ -674,7 +732,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "ets: AAA on 7 values needs at least 8 (two seasonal periods)"
+        "observedMessage": "ets: AAA on 7 values needs at least 8 (two seasonal periods)",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "ets condition 7 (a seasonal model is requested on fewer than two full seasonal periods of values): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

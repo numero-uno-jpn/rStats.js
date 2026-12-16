@@ -53,9 +53,19 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "time",
+                "acceptedScales": [
+                  "survival-time",
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: Transform of the merged stop times. Default `\"km\"`; a function receives all used rows in input order."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -251,7 +261,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the proportional-hazards test requires events"
+        "observedMessage": "the proportional-hazards test requires events",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The coxZph check requires fitted, model, no, events as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"the proportional-hazards test requires events\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the fit argument is not a CoxphResult with retained rows",
@@ -269,7 +284,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "coxZph requires a CoxphResult returned by coxph"
+        "observedMessage": "coxZph requires a CoxphResult returned by coxph",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The coxZph check requires fit, argument, CoxphResult, retained as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"coxZph requires a CoxphResult returned by coxph\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "global is not a boolean",
@@ -320,7 +340,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'global' must be a boolean"
+        "observedMessage": "'global' must be a boolean",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "collapseTerms is not a boolean",
@@ -371,7 +396,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'collapseTerms' must be a boolean"
+        "observedMessage": "'collapseTerms' must be a boolean",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "terms is neither an array nor false",
@@ -422,7 +452,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'terms' must be an array of column groups or false"
+        "observedMessage": "'terms' must be an array of column groups or false",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a terms group is empty",
@@ -475,7 +510,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "each terms group must be a non-empty array"
+        "observedMessage": "each terms group must be a non-empty array",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For coxZph, terms, group, empty must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"each terms group must be a non-empty array\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a terms column index is outside the fitted coefficients",
@@ -530,7 +570,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "terms column indices must be zero-based and within x"
+        "observedMessage": "terms column indices must be zero-based and within x",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The coxZph check requires terms, column, index, outside as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"terms column indices must be zero-based and within x\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

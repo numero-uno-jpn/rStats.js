@@ -545,7 +545,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "must not specify both 'spar' and 'lambda'"
+        "observedMessage": "must not specify both 'spar' and 'lambda'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.spar != null and options.lambda != null",
+          "requires": [
+            "options.spar",
+            "options.lambda"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x has fewer than four unique values",
@@ -572,7 +585,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "need at least four unique 'x' values"
+        "observedMessage": "need at least four unique 'x' values",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "countDistinct(x) < 4",
+          "requires": [
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an x or y value is infinite or missing",
@@ -603,7 +628,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing or infinite values in inputs are not allowed"
+        "observedMessage": "missing or infinite values in inputs are not allowed",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(x) or not allFinite(y)",
+          "requires": [
+            "x",
+            "y"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x and y have different lengths",
@@ -631,7 +669,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' and 'y' lengths differ"
+        "observedMessage": "'x' and 'y' lengths differ",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not sameLength(x, y)",
+          "requires": [
+            "x",
+            "y"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a weight is negative",
@@ -668,7 +719,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "all weights should be non-negative"
+        "observedMessage": "all weights should be non-negative",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "allFinite(options.w) and not allNonNegativeFinite(options.w)",
+          "requires": [
+            "options.w"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "all weights are zero",
@@ -705,7 +768,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "some weights should be positive"
+        "observedMessage": "some weights should be positive",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(options.w) > 0 and countNonZero(options.w) == 0 and allFinite(options.w)",
+          "requires": [
+            "options.w"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "controlSpar.maxit is not positive",
@@ -739,7 +814,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid 'control.spar'"
+        "observedMessage": "invalid 'control.spar'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.controlSpar.maxit <= 0",
+          "requires": [
+            "options.controlSpar.maxit"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "lambda is not below 1e10",
@@ -771,7 +858,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "smoothing parameter value too extreme"
+        "observedMessage": "smoothing parameter value too extreme",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.lambda >= 10000000000",
+          "requires": [
+            "options.lambda"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

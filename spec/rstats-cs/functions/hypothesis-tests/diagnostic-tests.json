@@ -23,7 +23,16 @@
             "tsType": "readonly (readonly number[])[]",
             "description": "The 2 × 2 table of counts (an array of two rows).",
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "frequency",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: The 2 × 2 table of counts (an array of two rows)."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -230,7 +239,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'table' must be a 2 x 2 table (an array of two rows of two counts)"
+        "observedMessage": "'table' must be a 2 x 2 table (an array of two rows of two counts)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The diagnosticTests condition compares table, does, two, rows across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"'table' must be a 2 x 2 table (an array of two rows of two counts)\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a count is not a number",
@@ -257,7 +271,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the counts must be numbers"
+        "observedMessage": "the counts must be numbers",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The diagnosticTests check must distinguish the invalid type/value combination in count, number from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"the counts must be numbers\" remains a type-specific function check.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a count is negative or not an integer",
@@ -284,7 +303,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the counts must be nonnegative integers"
+        "observedMessage": "the counts must be nonnegative integers",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The diagnosticTests condition depends on the derived quantity count, negative, integer after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"the counts must be nonnegative integers\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a row or column total of the table is zero",
@@ -311,7 +335,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "every row and column total of the table must be positive"
+        "observedMessage": "every row and column total of the table must be positive",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For diagnosticTests, row, column, total, table must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"every row and column total of the table must be positive\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method is not one of the listed interval names or an unambiguous abbreviation of one",
@@ -341,7 +370,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “exact”, “wilson”, “jeffreys”"
+        "observedMessage": "'arg' should be one of “exact”, “wilson”, “jeffreys”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "confLevel is not in the open interval (0, 1)",
@@ -371,7 +405,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'conf.level' must be a single number between 0 and 1"
+        "observedMessage": "'conf.level' must be a single number between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.confLevel <= 0 or options.confLevel >= 1",
+          "requires": [
+            "options.confLevel"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "prevalence is given but is not in the open interval (0, 1)",
@@ -401,7 +447,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'prevalence' must be a number in (0, 1)"
+        "observedMessage": "'prevalence' must be a number in (0, 1)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.prevalence <= 0 or options.prevalence >= 1",
+          "requires": [
+            "options.prevalence"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

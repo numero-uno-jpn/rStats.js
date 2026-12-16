@@ -353,7 +353,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'level' must be a number"
+        "observedMessage": "'level' must be a number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(options.level)",
+          "requires": [
+            "options.level"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method is not one of \"profile\", \"Wald\", \"boot\"",
@@ -450,7 +462,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid 'method': bogus"
+        "observedMessage": "invalid 'method': bogus",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "method is restricted to the documented confidence-interval methods; validate it with the ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method is \"profile\" (the default) and the fit was made with nAGQ = 0",
@@ -548,7 +565,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "profile intervals for glmer require nAGQ >= 1 (not available for nAGQ = 0)"
+        "observedMessage": "profile intervals for glmer require nAGQ >= 1 (not available for nAGQ = 0)",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The default profile method is incompatible with a fit created using nAGQ=0; nAGQ is stored in the fitted glmer object's call and requires fit metadata.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains a name that is not a known option",
@@ -645,7 +667,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for confintGlmer (known: level, method, parm, signames, nsim, bootType, seed)"
+        "observedMessage": "unknown option 'foo' for confintGlmer (known: level, method, parm, signames, nsim, bootType, seed)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "confintGlmer accepts only its declared option keys; reject unrecognised keys rather than treating them as a bootstrap-type choice.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -196,7 +196,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "options must be an object"
+        "observedMessage": "options must be an object",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "options must be a plain object; reject a string value in the ordinary container-type validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options is given as null",
@@ -291,7 +296,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "options must be an object"
+        "observedMessage": "options must be an object",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "options must be a plain object; reject null in the ordinary container-type validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains the name correlation",
@@ -388,7 +398,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "glmerSummary: argument 'correlation' is not supported"
+        "observedMessage": "glmerSummary: argument 'correlation' is not supported",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "correlation is not a supported glmerSummary option; reject this key in the ordinary option-schema validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains an unrecognised option name",
@@ -485,7 +500,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for glmerSummary (known: )"
+        "observedMessage": "unknown option 'foo' for glmerSummary (known: )",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

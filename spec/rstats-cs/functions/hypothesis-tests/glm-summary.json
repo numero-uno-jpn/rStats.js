@@ -161,7 +161,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for glmSummary (known: dispersion)"
+        "observedMessage": "unknown option 'foo' for glmSummary (known: dispersion)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "an option name other than those known for glmSummary is given: this requires data-structure inspection or a computation outside the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

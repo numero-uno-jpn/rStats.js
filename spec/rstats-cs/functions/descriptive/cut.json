@@ -173,7 +173,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid number of intervals"
+        "observedMessage": "invalid number of intervals",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "breaks < 2",
+          "requires": [
+            "breaks"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "fewer than 2 break points remain after NaN values are dropped",
@@ -200,7 +212,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid number of intervals"
+        "observedMessage": "invalid number of intervals",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "fewer than 2 break points remain after NaN values are dropped: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "break points contain a duplicate value",
@@ -227,7 +244,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'breaks' are not unique"
+        "observedMessage": "'breaks' are not unique",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "anyDuplicated(breaks)",
+          "requires": [
+            "breaks"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the range of x is not finite when breaks is a number of intervals",
@@ -252,7 +281,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'to' must be a finite number"
+        "observedMessage": "'to' must be a finite number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(x)",
+          "requires": [
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

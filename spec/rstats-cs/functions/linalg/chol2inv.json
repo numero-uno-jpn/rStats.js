@@ -160,7 +160,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "size must be a positive integer (got 0)"
+        "observedMessage": "size must be a positive integer (got 0)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isInteger(options.size) and options.size > 0)",
+          "requires": [
+            "options.size"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "size exceeds the number of columns of x",
@@ -190,7 +202,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "size cannot exceed the number of columns (2)"
+        "observedMessage": "size cannot exceed the number of columns (2)",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "chol2inv condition 1 (size exceeds the number of columns of x): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "size exceeds the number of rows of x while not exceeding its columns",
@@ -216,7 +233,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "size cannot exceed the number of rows (1)"
+        "observedMessage": "size cannot exceed the number of rows (1)",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "chol2inv condition 2 (size exceeds the number of rows of x while not exceeding its columns): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

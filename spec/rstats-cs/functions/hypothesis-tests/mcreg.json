@@ -589,7 +589,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' and 'y' must have the same length"
+        "observedMessage": "'x' and 'y' must have the same length",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(x) != length(y)",
+          "requires": [
+            "x",
+            "y"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x or y contains a missing value and naRm is not set",
@@ -620,7 +633,21 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' or 'y' has missing values (use naRm: true to drop the incomplete pairs)"
+        "observedMessage": "'x' or 'y' has missing values (use naRm: true to drop the incomplete pairs)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.naRm == false and (not allFinite(x) or not allFinite(y))",
+          "requires": [
+            "x",
+            "y",
+            "options.naRm"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x or y contains an infinite value",
@@ -651,7 +678,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' and 'y' must not contain infinite values"
+        "observedMessage": "'x' and 'y' must not contain infinite values",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(x) or not allFinite(y)",
+          "requires": [
+            "x",
+            "y"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "fewer than 3 complete pairs",
@@ -676,7 +716,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "mcreg needs at least 3 complete pairs"
+        "observedMessage": "mcreg needs at least 3 complete pairs",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The mcreg condition is based on the retained set after fewer, complete, pairs are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"mcreg needs at least 3 complete pairs\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x or y is constant",
@@ -705,7 +750,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' and 'y' must not be constant"
+        "observedMessage": "'x' and 'y' must not be constant",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The mcreg condition concerns x, y, constant in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"'x' and 'y' must not be constant\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "Passing-Bablok (default method) with a negative value",
@@ -734,7 +784,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Passing-Bablok regression needs nonnegative values"
+        "observedMessage": "Passing-Bablok regression needs nonnegative values",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The mcreg condition depends on the derived quantity Passing, Bablok, default, method after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"Passing-Bablok regression needs nonnegative values\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "Deming regression whose x-y covariance is 0",
@@ -766,7 +821,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the covariance of x and y is 0: the Deming slope is not defined"
+        "observedMessage": "the covariance of x and y is 0: the Deming slope is not defined",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The mcreg condition depends on the derived quantity Deming, regression, whose, x after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"the covariance of x and y is 0: the Deming slope is not defined\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "weighted Deming requested with an analytical interval",
@@ -799,7 +859,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "there is no analytical interval for weighted Deming regression (use methodCi \"jackknife\" or a bootstrap)"
+        "observedMessage": "there is no analytical interval for weighted Deming regression (use methodCi \"jackknife\" or a bootstrap)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The mcreg condition concerns weighted, Deming, requested, analytical in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"there is no analytical interval for weighted Deming regression (use methodCi \"jackknife\" or a bootstrap)\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
