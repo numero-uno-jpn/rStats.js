@@ -484,9 +484,9 @@ const medpolish: Family = {
 
 const glmSummary: Family = {
   name: "glmSummary",
-  test: (x) => isStrArray(x.coefNames) && isNumArray(x.estimate) && isNumArray(x.stdError) &&
-    isNumArray(x.statistic) && isNumArray(x.pValue) &&
-    [x.estimate, x.stdError, x.statistic, x.pValue].every((v) => (v as ArrayLike<number>).length === (x.coefNames as string[]).length),
+  test: (x) => Array.isArray(x.coefNames) && x.coefNames.every((v) => typeof v === "string") &&
+    isNumArray(x.estimate) && isNumArray(x.stdError) && isNumArray(x.statistic) && isNumArray(x.pValue) &&
+    [x.estimate, x.stdError, x.statistic, x.pValue].every((v) => (v as ArrayLike<number>).length === x.coefNames.length),
   layout(x, ctx) {
     const names = x.coefNames as string[];
     const estimate = x.estimate as ArrayLike<number>;
@@ -525,9 +525,9 @@ const forecast: Family = {
     const lower = x.lower as ArrayLike<number>[];
     const upper = x.upper as ArrayLike<number>[];
     const levels = Array.from(x.level as ArrayLike<number>);
-    const index = isNumArray(x.time) && x.time.length === mean.length ? Array.from(x.time, String) :
-      isNumArray(x.index) && x.index.length === mean.length ? Array.from(x.index, String) :
-      Array.from({ length: mean.length }, (_, i) => String(i + 1));
+    const timeNames = (v: unknown): string[] | undefined =>
+      (isNumArray(v) || isStrArray(v)) && v.length === mean.length ? Array.from(v, String) : undefined;
+    const index = timeNames(x.time) ?? timeNames(x.index) ?? Array.from({ length: mean.length }, (_, i) => String(i + 1));
     const columns: Text[] = [{ msg: "forecastPoint" }];
     for (const level of levels) {
       const label = String(level);
