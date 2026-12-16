@@ -134,6 +134,36 @@
               "evidence": "Numeric response for each observation."
             }
           }
+        },
+        {
+          "overload": "sig-02",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Formula with the numeric response on the left and predictors on the right."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "predictor",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "Formula with the numeric response on the left and predictors on the right."
+            }
+          ]
         }
       ]
     },
