@@ -31,10 +31,11 @@ function setSemantic(target, source, context) {
   // Match scaffold.finish(): semantic fields precede a sorted provenance object, which is always last.
   if (target.provenance) {
     const { provenance, ...rest } = target;
-    target.provenance = Object.fromEntries(Object.entries(provenance).filter(([key]) => Object.hasOwn(rest, key)).sort(([a], [b]) => a.localeCompare(b)));
-    for (const key of Object.keys(target)) if (key !== "provenance") delete target[key];
-    Object.assign(target, rest);
-    target.provenance = Object.fromEntries(Object.entries(provenance).filter(([key]) => Object.hasOwn(rest, key)).sort(([a], [b]) => a.localeCompare(b)));
+    const sortedProvenance = Object.fromEntries(
+      Object.entries(provenance).filter(([key]) => Object.hasOwn(rest, key)).sort(),
+    );
+    for (const key of Object.keys(target)) delete target[key];
+    Object.assign(target, rest, { provenance: sortedProvenance });
   }
 }
 async function walk(dir) {
