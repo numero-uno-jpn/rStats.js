@@ -644,7 +644,7 @@ function metaSummary(x: Obj, ctx: Ctx): Block[] {
       cells:[
         [ctx.num(x.tau2 as number),`[${ctx.num(x["lower.tau2"] as number)}; ${ctx.num(x["upper.tau2"] as number)}]`],
         [ctx.num(x.tau as number),`[${ctx.num(x["lower.tau"] as number)}; ${ctx.num(x["upper.tau"] as number)}]`],
-        [`${ctx.num(100*(x.I2 as number))}%`,`[${ctx.num(100*(x.lower.I2 as number))}%; ${ctx.num(100*(x.upper.I2 as number))}%]`],
+        [`${ctx.num(100*(x.I2 as number))}%`,`[${ctx.num(100*(x["lower.I2"] as number))}%; ${ctx.num(100*(x["upper.I2"] as number))}%]`],
         [ctx.num(x.H as number),`[${ctx.num(x["lower.H"] as number)}; ${ctx.num(x["upper.H"] as number)}]`],
       ]});
   }
