@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { kappa2 } from "../src/index.js";
+import "./helpers/ignoreDataUsage.js";
 
 // #309: with one complete rating pair the variance of kappa is 0, so z was 0 / 0 and the p-value NaN (irr's kappa2
 // gives the same NaN). At least two complete pairs are now required, as kappamFleiss and icc require two subjects.

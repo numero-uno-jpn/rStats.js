@@ -3656,7 +3656,7 @@
    ],
    "naiveBayes": [
     108,
-    "44098bfc2eb5"
+    "7f5ece633609"
    ],
    "naiveBayesPredict": [
     15,
@@ -19406,9 +19406,9 @@
    "direct": 118,
    "via": 98,
    "keys": {
+    "naAction": 18,
     "laplace": 60,
-    "levels": 94,
-    "naAction": 18
+    "levels": 94
    },
    "values": {
     "naAction=exclude": 6,

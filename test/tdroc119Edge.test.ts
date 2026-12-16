@@ -111,11 +111,13 @@ describe("scales of the marker and the times", () => {
     const k1 = timeROCCompare(x, y, { adjusted: true });
     const k2 = timeROCCompare(xs, ys, { adjusted: true });
     expect(rel([k1.auc!.pValues, k1.auc!.adjusted, k1.auc!.cor], [k2.auc!.pValues, k2.auc!.adjusted, k2.auc!.cor])).toBe(0);
-    expect(rel(Object.values(timeROCAucDiff(x, y)).slice(1), Object.values(timeROCAucDiff(xs, ys)).slice(1))).toBe(0);
+    // (the values without the counts of dataUsage, 1.46.0)
+    const values = (r: object): unknown[] => Object.entries(r).filter(([k]) => k !== "dataUsage").map(([, v]) => v);
+    expect(rel(values(timeROCAucDiff(x, y)).slice(1), values(timeROCAucDiff(xs, ys)).slice(1))).toBe(0);
     setSeed(4);
     const a1 = timeROCAucCurve(x, { nSim: 100 });
     setSeed(4);
-    expect(rel(Object.values(a1).slice(1), Object.values(timeROCAucCurve(xs, { nSim: 100 })).slice(1))).toBe(0);
+    expect(rel(values(a1).slice(1), values(timeROCAucCurve(xs, { nSim: 100 })).slice(1))).toBe(0);
   });
 });
 

@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { anova, aov, aovSummary, lm, type ContrastName, type LmFormulaOptions, type LmFormulaResult } from "../src/index.js";
 import { num } from "./helpers/fixture.js";
 import { collectWarnings, Comparison, dataFrameOf, loadAnovaFixture, type FixtureTable, type KnownDifference } from "./helpers/anova.js";
+import "./helpers/ignoreDataUsage.js";
 
 const PERFECT = "ANOVA F-tests on an essentially perfect fit are unreliable";
 

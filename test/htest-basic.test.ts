@@ -22,6 +22,7 @@ import { flignerTest, friedmanTest, kruskalTest, moodTest, quadeTest } from "../
 import type { Alternative } from "../src/htest/types.js";
 import { num, relativeError } from "./helpers/fixture.js";
 import { arg, defined, htestSuite, type HTestArg } from "./helpers/htest.js";
+import "./helpers/ignoreDataUsage.js";
 
 type Args = Record<string, unknown>;
 interface RefCase {

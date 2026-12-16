@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import { polychor, polyserial, type PolycorOptions } from "../src/index.js";
 import { num, relativeError } from "./helpers/fixture.js";
 import { loadAnovaFixture } from "./helpers/anova.js";
+import "./helpers/ignoreDataUsage.js";
 
 const vec = (v: unknown): number[] => (v as string[]).map(num);
 const flat = (v: unknown): number[] => ([] as unknown[]).concat(v).flat(2).map((s) => num(s as string));

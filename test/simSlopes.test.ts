@@ -5,6 +5,7 @@ import { simSlopes, johnsonNeyman } from "../src/causal/moderation.js";
 import { lm } from "../src/models/lm.js";
 import { glm } from "../src/models/glm.js";
 import type { DataFrame } from "../src/models/modelFrame.js";
+import "./helpers/ignoreDataUsage.js";
 
 const F = JSON.parse(readFileSync(new URL("./fixtures/mediation.json", import.meta.url), "utf8")) as any;
 const data = F.data.s as DataFrame;

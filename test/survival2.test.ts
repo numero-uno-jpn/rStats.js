@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { rmst2, survfit } from "../src/index.js";
+import "./helpers/ignoreDataUsage.js";
 
 function close(actual: number, expected: number, tolerance = 1e-13, message = "numeric comparison"): void {
   if (Number.isNaN(expected)) expect(Number.isNaN(actual), message).toBe(true);

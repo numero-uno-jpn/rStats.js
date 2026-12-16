@@ -62,7 +62,8 @@ htestSuite({
     const back = (v: number | number[]): string | string[] => (typeof v === "number" ? String(v / f) : v.map((w) => String(w / f)));
     return {
       expected: {
-        ...r,
+        // (without the counts of dataUsage, 1.46.0: not a value of R's)
+        ...(({ dataUsage: _, ...o }) => o)(r),
         statistic: String(r.statistic),
         parameter: String(r.parameter),
         pValue: String(r.pValue),

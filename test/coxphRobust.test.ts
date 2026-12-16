@@ -15,6 +15,7 @@ import { coxph, type CoxphOptions } from "../src/index.js";
 import { fitCoxph } from "../src/models/coxph.js";
 import { Comparison, loadAnovaFixture } from "./helpers/anova.js";
 import { num } from "./helpers/fixture.js";
+import "./helpers/ignoreDataUsage.js";
 
 const fixture = loadAnovaFixture("coxphRobust");
 const TOL = 1e-12;
