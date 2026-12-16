@@ -1051,8 +1051,10 @@ function factorLevels(data: DataFrame, name: string, fitLevels?: readonly string
   // (the levels present, in the fit's order, e.g. its `levels` option: experiments/debug144-log.md E1)
   if (v.kind === "factor" && fitLevels !== undefined) return [...fitLevels.filter((l) => v.levels.includes(l)), ...v.levels.filter((l) => !fitLevels.includes(l))];
   if (v.kind === "factor") return v.levels;
-  // a numeric variable kept as a factor (cov.keep, factor()): its distinct values, increasing
-  return [...new Set(Array.from(data[name]!, (x) => x as number).filter((x) => x !== null && !Number.isNaN(x)))].sort((a, b) => a - b).map(String);
+  // a numeric variable kept as a factor (cov.keep, factor()): its distinct values, increasing, or in the order of the
+  // fit's levels option (1.46.0), as R's factor(x, levels = ...)
+  const present = [...new Set(Array.from(data[name]!, (x) => x as number).filter((x) => x !== null && !Number.isNaN(x)))].sort((a, b) => a - b).map(String);
+  return fitLevels === undefined ? present : [...fitLevels.filter((l) => present.includes(l)), ...present.filter((l) => !fitLevels.includes(l))];
 }
 
 const isNumericColumn = (col: DataFrame[string]): boolean => {
@@ -1146,7 +1148,9 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
   for (const v of vars) {
     const col = data[v.name];
     if (col === undefined) throw new RangeError(`${fn}: variable '${v.name}' not found in the fit's data`);
-    const numeric = isNumericColumn(col) && !v.factorCall;
+    // a numeric column is a factor when the formula says factor() or the fit's levels option made it one (its xlevels;
+    // 1.46.0: it had been reduced to its mean, then "new level" in the prediction, while R's factor column works)
+    const numeric = isNumericColumn(col) && !v.factorCall && model.xlevels?.[v.name] === undefined;
     if (!numeric) {
       const levels = factorLevels(data, v.name, model.xlevels?.[v.name]);
       const lv: GridValue[] = Object.hasOwn(at, v.name) ? at[v.name]!.map((x) => String(x)) : isNumericColumn(col) ? levels.map(Number) : levels;

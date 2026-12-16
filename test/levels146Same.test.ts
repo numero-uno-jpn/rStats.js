@@ -10,6 +10,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { anova, coxZph, drop1, predict, step, survregPredict } from "../src/entries/tests.js";
+import { emmeans, emmSummary } from "../src/entries/emmeans.js";
 import {
   aggregate, aov, ansariTest, chisqTest, clogit, cochranQTest, coxph, cuminc, dscfAllPairsTest, dunnettTest, dunnTest,
   frdAllPairsConoverTest, frdManyOneNemenyiTest, free1way, gamesHowellTest, glhtDunnett, glm, jonckheereTest, kappa2,
@@ -337,18 +338,20 @@ function widened<T>(fn: string, what: string, call: (levels: Readonly<Record<str
     more?.(a, b);
   });
 }
-widened("lm", "numbers and booleans; predict, drop1, step and anova of the fit", (levels) => lm("y ~ x + dose + flag", data, { levels }), (a, b) => {
+widened("lm", "numbers and booleans; predict, drop1, step, anova and emmeans of the fit", (levels) => lm("y ~ x + dose + flag", data, { levels }), (a, b) => {
   same(predict(a, data), predict(b, data));
   same(drop1(a, data), drop1(b, data));
   same(anova(a), anova(b));
+  same(emmSummary(emmeans(a, "dose")), emmSummary(emmeans(b, "dose")));
   const sa = step(a, data);
   const sb = step(b, data);
   same(sa.anova, sb.anova);
   same(sa.fit, sb.fit, undefined, OPTS);
 });
 widened("aov", "numbers and booleans", (levels) => aov("y ~ dose + flag", data, { levels }));
-widened("glm", "formula, numbers; drop1 of the fit", (levels) => glm("yb ~ x + dose", data, { family: "binomial", levels }), (a, b) => {
+widened("glm", "formula, numbers; drop1 and emmeans of the fit", (levels) => glm("yb ~ x + dose", data, { family: "binomial", levels }), (a, b) => {
   same(drop1(a, data), drop1(b, data));
+  same(emmSummary(emmeans(a, "dose")), emmSummary(emmeans(b, "dose")));
 });
 widened("glmNb", "numbers", (levels) => glmNb("yc ~ x + dose", data, { levels }));
 widened("rq", "numbers", (levels) => rq("y ~ x + dose", data, { levels }));

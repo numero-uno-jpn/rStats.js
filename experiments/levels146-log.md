@@ -197,3 +197,10 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   (未照合の鍵 296 → 236)。試験: levels146 の 5 本・fuzzCoverage・conover の関係する 6 本・checkOptions、typecheck 通過。
 - **ユーザーの決定 (2026-12-16、1 件ずつ)**: emmeans の誤りは 1.46.0 で直す。本体で npm ci (ajv・@typescript/typescript6 が
   入っていなかった)。Choices C1〜C7・B1・B2・A1・E1 はすべて推奨どおり。
+- **emmeans の誤り (EM1) を直した**: 参照グリッド (src/models/emmGrid.ts) が数の列を、式の factor() のときだけ因子として扱い、
+  levels で因子になった列 (fit の xlevels にある) は共変量として平均にまとめていた。xlevels にある列も因子にし、水準は fit の
+  levels の順 (データにある値だけ) に。R: experiments/levels146/05-emmeans-levels (列を factor(wd, levels = c(10, 1, 5)) に
+  した lm・glm の emmeans)。test/emmeansLevels146.test.ts で lm 1e-12・glm 1e-9 一致。levels146Same にも emmeans を戻した。
+  1.23.0 (emmeans) からの誤りなので reliability/bugs.json に EM1。
+- 本体で npm ci (ユーザーの許可)。esbuild の postinstall は allowScripts で走らないが動く。spec:validate を流すと、
+  levels の選択肢と型の変更に仕様の契約が追いついておらず 176 件の食い違い (CI でも流れる)。6 節 (仕様と UI) の作業で直す。
