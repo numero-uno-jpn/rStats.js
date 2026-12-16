@@ -580,8 +580,8 @@ const metaSubgroup: Family = {
     num0(x["Q.b.common"]) && num0(x["Q.b.random"]),
   layout(x, ctx) {
     const levels=x.levels as string[];
-    const measure=typeof x.sm==="string"?x.sm:"TE";
-    const ratio=ctx.o.backtransf && ["OR","RR","HR","IRR","ROM"].includes(measure);
+    const measure=measureLabel(x,ctx);
+    const ratio=backtransforms(x,ctx);
     const trans=(v:number)=>ratio?Math.exp(v):v;
     const ci=(lo:number,hi:number)=>`[${ctx.num(trans(lo))}; ${ctx.num(trans(hi))}]`;
     const common:Block={type:"table",title:msg("subgroupCommon"),
@@ -614,6 +614,15 @@ const metaSubgroup: Family = {
     ],tail:warningBlocks(x),used:new Set(Object.keys(x))};
   },
 };
+
+const RATIO_MEASURES = new Set(["OR","RR","HR","IRR","ROM"]);
+function measureLabel(x: Obj, ctx: Ctx): string {
+  const sm=typeof x.sm==="string"?x.sm:"TE";
+  return !ctx.o.backtransf && RATIO_MEASURES.has(sm)?`ln${sm}`:sm;
+}
+function backtransforms(x: Obj, ctx: Ctx): boolean {
+  return ctx.o.backtransf && typeof x.sm==="string" && RATIO_MEASURES.has(x.sm);
+}
 
 function warningBlocks(x: Obj): Block[] {
   const warnings=Array.isArray(x.warnings)?x.warnings.filter((w):w is string=>typeof w==="string" && w!==""):[];
@@ -656,7 +665,7 @@ const meta: Family = {
 
 const metaInfluence: Family = {
   name: "metaInfluence",
-  test: (x) => (x.action === "omit" || x.action === "add") && isStrArray(x.studlab) && ["TE","seTE","lower","upper","pval"].every((k) =>
+  test: (x) => (x.action === "omit" || x.action === "add") && isStrArray(x.studlab) && ["TE","seTE","lower","upper","pval","tau2","I2"].every((k) =>
     isNumArray(x[k]) && (x[k] as ArrayLike<number>).length === x.studlab.length),
   layout(x, ctx) {
     const names=x.studlab as string[];
