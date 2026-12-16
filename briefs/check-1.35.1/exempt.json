@@ -207,6 +207,11 @@
       "reason": "compared with R outside the covering arrays: test/naaction143.test.ts (oracle/naaction143.R) checks the formula form's statistic under \"omit\" and R's error under \"fail\" (1.43.0, the user's decision to compare it before the release)"
     },
     {
+      "fn": "pageTest",
+      "key": "naAction",
+      "reason": "PMCMRplus's pageTest has no formula form (experiments/levels146/09-fixes/01-pagetest.txt), so the covering arrays have nothing to compare; the formula form's naAction (1.46.0) is friedmanTest's and quadeTest's: test/pageTest.test.ts checks \"omit\" against R's statistic of the complete blocks left and \"fail\" against the error of R's friedman.test with na.fail"
+    },
+    {
       "fn": "match",
       "key": "levels",
       "reason": "1.46.0's levels only recodes the input before the computation already compared with R, so it is not compared in the covering arrays (the user's decision 2026-12-16): test/levels146Same.test.ts checks that the call with labels and levels gives the whole result of the call on the data recoded by hand, and experiments/levels146 with test/levels146Binary.test.ts and levels146Order.test.ts compare the recoding with R's factor(x, levels = ...)"

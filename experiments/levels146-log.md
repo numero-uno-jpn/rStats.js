@@ -829,3 +829,24 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
 - 仕様: metamean.json の errors に平均の条件を手で足し (trigger は NaN の平均)、details の 1 行を直した。scaffold は
   summary を TSDoc から更新しただけ。spec:validate 通過。日本語の API は metamean#summary の 1 件を訳して stale 0。
 - 範囲外 (直していない): sm "MLN" で平均 0 は log(0) = -Inf の TE で、pool が除く (dataUsage には nonFinite で残る)。
+
+### 2. pageTest の式の形に naAction
+- R の probe (09-fixes/01-pagetest): PMCMRplus の `pageTest` に式の形は無い (`pageTest(y ~ g | b, data)` は
+  "argument "groups" is missing")。→ ほかの式の検定 (friedmanTest・quadeTest) に合わせた: `testFormulaData` を通し、
+  "omit" (既定) は欠測の行を除いてから完全なブロックの検査、"fail" は "missing values in object" (R の friedman.test の
+  na.fail と同じ。probe でも確かめた)。dataUsage は前から式の形で除いた行を数えていた (行と、内側のブロックの parts) ので、
+  その記録の仕組みを testFormulaData に置き換えただけ。
+- `PageTestOptions extends TestNaActionOptions` (moodTest と同じく、行列・長い形では使わない)。option-keys を --write で
+  更新。TSDoc は式の形の説明と @param options。
+- 試験 (test/pageTest.test.ts に 2 件): ブロック B2 の 3 行の y が欠測のとき、統計量が R の残りのブロックの値
+  2.65165042944955 (probe の "vector form without block B2") と一致し、dataUsage は y の 3 行・ブロック 4、1 行だけ欠測は
+  "not an unreplicated complete block design"、"fail" はどちらもエラー、完全なデータの "fail" は R の 3.00416377715996、
+  不正な値は拒む。
+- fuzzCoverage.test.ts が新しい選択肢 pageTest naAction で落ちた → exempt.json の options に理由つきで足した (corTest の
+  naAction と同じ形: R に式の形が無いので網羅の配列で比べるものが無く、試験で R の値と friedman.test のエラーと比べる)。
+  `fuzz-coverage.mjs --write-todo` で todo.json の pageTest の組の数だけが変わった (24 → 77、新しい因子 naAction の組)。
+- 仕様: scaffold が 3 つの overload の options に naAction を足した (moodTest と同じ形)。validate 通過。日本語の API 2 件。
+- 範囲外 (直していない): R の長い形 `pageTest(y, groups, blocks)` は y の NA があっても値を返し (2.68793601114312)、
+  そのブロックを除いた値 (2.65165042944955) とも違う。rStats.js の長い形はエラーで、D0678・D1325 に記録済み。
+- 範囲外 (直していない): scaffold は `@param options` の「`"omit"` (default)」を options 引数そのものの defaultExpression
+  "omit" と読む (kruskal・friedman・quade・fligner・bartlett の式の形も同じ)。

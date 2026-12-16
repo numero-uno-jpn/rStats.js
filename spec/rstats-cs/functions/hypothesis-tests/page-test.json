@@ -90,6 +90,31 @@
                   "required": "typescript",
                   "tsType": "typescript"
                 }
+              },
+              {
+                "id": "naAction",
+                "type": "t-test-na-action",
+                "required": false,
+                "tsType": "\"fail\" | \"omit\"",
+                "default": "omit",
+                "description": "With a formula: the rows with a missing value in a variable of the formula are left out (`\"omit\"`, default) or\nmake the test throw \"missing values in object\" (`\"fail\"`). R's `na.action = na.omit` and `na.fail`. Not used\nwith vectors.",
+                "acceptedValues": [
+                  "omit",
+                  "fail"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               }
             ],
             "provenance": {
@@ -242,6 +267,31 @@
                   "required": "typescript",
                   "tsType": "typescript"
                 }
+              },
+              {
+                "id": "naAction",
+                "type": "t-test-na-action",
+                "required": false,
+                "tsType": "\"fail\" | \"omit\"",
+                "default": "omit",
+                "description": "With a formula: the rows with a missing value in a variable of the formula are left out (`\"omit\"`, default) or\nmake the test throw \"missing values in object\" (`\"fail\"`). R's `na.action = na.omit` and `na.fail`. Not used\nwith vectors.",
+                "acceptedValues": [
+                  "omit",
+                  "fail"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               }
             ],
             "provenance": {
@@ -312,7 +362,7 @@
             "type": "typescript-type",
             "required": false,
             "tsType": "PageTestOptions | undefined",
-            "description": "Alternative hypothesis.",
+            "description": "Alternative hypothesis, and `naAction`: `\"omit\"` (default) or `\"fail\"` (R's `na.action`; 1.46.0).",
             "options": [
               {
                 "id": "alternative",
@@ -362,9 +412,36 @@
                   "required": "typescript",
                   "tsType": "typescript"
                 }
+              },
+              {
+                "id": "naAction",
+                "type": "t-test-na-action",
+                "required": false,
+                "tsType": "\"fail\" | \"omit\"",
+                "default": "omit",
+                "description": "With a formula: the rows with a missing value in a variable of the formula are left out (`\"omit\"`, default) or\nmake the test throw \"missing values in object\" (`\"fail\"`). R's `na.action = na.omit` and `na.fail`. Not used\nwith vectors.",
+                "acceptedValues": [
+                  "omit",
+                  "fail"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               }
             ],
+            "defaultExpression": "omit",
             "provenance": {
+              "defaultExpression": "tsdoc",
               "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
@@ -388,7 +465,7 @@
     ]
   },
   "semantics": {
-    "summary": "Page's ordered aligned rank-sum test. Equivalent to R's `PMCMRplus::pageTest()`.\nPage's test from long-form observations. Treatment and block labels follow R's factor() level order.\nPage's test from a formula and data frame: `\"y ~ treatment | block\"`.",
+    "summary": "Page's ordered aligned rank-sum test. Equivalent to R's `PMCMRplus::pageTest()`.\nPage's test from long-form observations. Treatment and block labels follow R's factor() level order.\nPage's test from a formula and data frame: `\"y ~ treatment | block\"`. As the formula forms of `friedmanTest` and\n`quadeTest` (PMCMRplus's `pageTest` has no formula form): the rows where `y`, the treatment or the block is missing\nare dropped first (`naAction: \"fail\"` makes them an error); then every combination of treatment and block must occur\nexactly once.",
     "details": [
       "The matrix form y has one row per block and one column per treatment, with columns in the hypothesised treatment order.",
       "The long form (x, groups, blocks) and the formula form read treatment and block labels in factor() level order.",
