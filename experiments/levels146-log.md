@@ -796,3 +796,12 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
 - rocTest の 2 つの曲線 (別々に与えた controls・cases) の比較の dataUsage は、上の段の dropped が最初の曲線の標本ごとの番号で、
   その説明になる parts (controls・cases) が当てはめごとの parts に置き換わる (U7 の形。数は正しいが番号の意味が読み取りにくい)。
 - 段階 (a) の levels の CHANGELOG の項はまだ無い。
+
+## 2026-12-16 (セッション 86、メイン) — 範囲外の所見 3 件の決定 (ユーザー)
+
+- 3 件とも 1.46.0 で直す (ユーザーの決定)。
+- **metagen の所見は逆だった**: コミット済みの src を esbuild で束ねて確かめると、metagen・metacont・metaprop・metabin・metarate・
+  metacor・metainc は研究の値の欠測でエラー (D1425・D1335 の design-choice どおり)。例外は metamean で、NaN の平均の研究だけを
+  黙って除く (sd・n の NaN はエラー)。→ ユーザーの決定 (推奨): **metamean の NaN の平均もエラーにそろえる** (D1425・D1335 を保つ)。
+- pageTest の式の形に naAction を足す。coxph の式の形に id を足す (R で id が分散を変えるかを probe で確かめ R に合わせる)。
+- 段階 (b) の 2 体目 (803633b59) の後、独立レビューの前に直す。
