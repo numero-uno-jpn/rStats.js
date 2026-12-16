@@ -119,17 +119,18 @@
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The values of a binomial response in order, `{ y: [<failure value>, <success value>] }`, as {@link glm}'s\n(R's `svyglm(factor(y, levels = ...) ~ x, family = quasibinomial())`); `y` may then hold strings or booleans.",
+                "conditional": "family == \"binomial\" or family == \"quasibinomial\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "link",
@@ -650,6 +651,28 @@
           "ja": {
             "label": "最大反復回数",
             "help": "反復の最大回数です。{@link glm} と同じです (既定は `25`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 8,
+        "label": "Response levels",
+        "help": "The values of a binomial response in order, `{ y: [<failure value>, <success value>] }`, as {@link glm}'s\n(R's `svyglm(factor(y, levels = ...) ~ x, family = quasibinomial())`); `y` may then hold strings or booleans.",
+        "localized": {
+          "ja": {
+            "label": "応答の水準",
+            "help": "二項の応答の値を順に並べたもので、`{ y: [<failure value>, <success value>] }` です。{@link glm} のものと同じです\n(R の `svyglm(factor(y, levels = ...) ~ x, family = quasibinomial())`)。このとき `y` は文字列や真偽値でもかまいません。"
           }
         },
         "provenance": {

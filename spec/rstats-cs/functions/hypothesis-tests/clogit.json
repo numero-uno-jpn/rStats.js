@@ -113,17 +113,18 @@
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The values of `y` in order, `{ y: [<control value>, <case value>] }`, as R's `factor(x, levels = ...)` (values\nmatched by their text, so `1` and `\"1\"` are one value; the empty string is missing): R's `clogit(y == <case value>\n~ ...)`. Any value not listed and not missing is then an error. Without it, Surv()'s codings apply.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "confLevel",
@@ -609,6 +610,28 @@
           "ja": {
             "label": "収束の制御",
             "help": "収束: 対数尤度の相対変化 (既定は 1e-9) と反復の最大回数 (既定は 20) です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 7,
+        "label": "Response levels",
+        "help": "The values of `y` in order, `{ y: [<control value>, <case value>] }`, as R's `factor(x, levels = ...)` (values\nmatched by their text, so `1` and `\"1\"` are one value; the empty string is missing): R's `clogit(y == <case value>\n~ ...)`. Any value not listed and not missing is then an error. Without it, Surv()'s codings apply.",
+        "localized": {
+          "ja": {
+            "label": "応答の水準",
+            "help": "`y` の値を順に並べたもので、`{ y: [<control value>, <case value>] }` です。R の `factor(x, levels = ...)` と同じです (値は\n文字で照合するので、`1` と `\"1\"` は同じ値です。空文字は欠測です): R の `clogit(y == <case value>\n~ ...)` と同じです。このとき並べていない欠測でない値はエラーです。与えないときは、Surv() の符号化で読みます。"
           }
         },
         "provenance": {

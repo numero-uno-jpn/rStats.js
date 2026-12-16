@@ -189,17 +189,17 @@
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "Formula form: the order of the grouping column's levels, `{ g: [<x level>, <y level>] }` keyed by the column's\nname, as R's `y ~ factor(g, levels = ...)` (values matched by their text, so `1` and `\"1\"` are one value; the\nempty string is missing): the first level is the sample x (the difference x - y). A value not listed is missing,\nits row dropped, as in R. Not with the array form.",
+                "conditional": "formula != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -400,17 +400,17 @@
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "Formula form: the order of the grouping column's levels, `{ g: [<x level>, <y level>] }` keyed by the column's\nname, as R's `y ~ factor(g, levels = ...)` (values matched by their text, so `1` and `\"1\"` are one value; the\nempty string is missing): the first level is the sample x (the difference x - y). A value not listed is missing,\nits row dropped, as in R. Not with the array form.",
+                "conditional": "formula != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -956,6 +956,28 @@
           "ja": {
             "label": "データフレーム",
             "help": "データフレーム: 列のオブジェクトです (欠測値は `null` または `NaN`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 9,
+        "label": "Grouping level order",
+        "help": "Formula form: the order of the grouping column's levels, `{ g: [<x level>, <y level>] }` keyed by the column's\nname, as R's `y ~ factor(g, levels = ...)` (values matched by their text, so `1` and `\"1\"` are one value; the\nempty string is missing): the first level is the sample x (the difference x - y). A value not listed is missing,\nits row dropped, as in R. Not with the array form.",
+        "localized": {
+          "ja": {
+            "label": "水準の順序",
+            "help": "式の形: グループ化の列の水準の順序で、列の名前を鍵にした `{ g: [<x level>, <y level>] }` です。\nR の `y ~ factor(g, levels = ...)` と同じです (値は文字で照合するので、`1` と `\"1\"` は同じ値です。\n空文字は欠測です): 1 番目の水準が標本 x です (差は x - y)。並べていない値は欠測で、\nその行を除きます。R と同じです。配列の形では使えません。"
           }
         },
         "provenance": {

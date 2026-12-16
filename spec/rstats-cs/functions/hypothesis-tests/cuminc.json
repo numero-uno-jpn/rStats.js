@@ -160,17 +160,18 @@
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The order of the groups and of the causes, as R's `factor(x, levels = ...)` (values matched by their text, so `1`\nand `\"1\"` are one value; the empty string is missing): `group: [...]` the order of the groups, `status: [...]` the\norder of the status values (the censoring code `cencode` may be among them), which sets the order of the causes.\nEvery value must be listed (any other is an error). Without it, both are sorted.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -566,6 +567,28 @@
           "ja": {
             "label": "打ち切りコード",
             "help": "打ち切りコードです。既定は 0 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 7,
+        "label": "Group and cause order",
+        "help": "The order of the groups and of the causes, as R's `factor(x, levels = ...)` (values matched by their text, so `1`\nand `\"1\"` are one value; the empty string is missing): `group: [...]` the order of the groups, `status: [...]` the\norder of the status values (the censoring code `cencode` may be among them), which sets the order of the causes.\nEvery value must be listed (any other is an error). Without it, both are sorted.",
+        "localized": {
+          "ja": {
+            "label": "群と原因の順序",
+            "help": "群と原因の順序で、R の `factor(x, levels = ...)` と同じです (値は文字で照合するので、`1`\nと `\"1\"` は同じ値です。空文字は欠測です): `group: [...]` は群の順序、`status: [...]` は\n状態の値の順序で (打ち切りの符号 `cencode` を含めてもかまいません)、原因の順序を決めます。\nすべての値を並べる必要があります (ほかの値はエラー)。与えないときは、どちらも並べ替えます。"
           }
         },
         "provenance": {

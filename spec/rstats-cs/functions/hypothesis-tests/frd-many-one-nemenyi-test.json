@@ -78,17 +78,18 @@
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The long form (y, groups, blocks): the order of the groups, `{ groups: [...] }`, as R's `factor(groups, levels =\n...)` (values matched by their text; the empty string is missing): the first is the control group (otherwise the\nfirst sorted label). Every label must be listed.",
+                "conditional": "groups != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -216,17 +217,18 @@
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The long form (y, groups, blocks): the order of the groups, `{ groups: [...] }`, as R's `factor(groups, levels =\n...)` (values matched by their text; the empty string is missing): the first is the control group (otherwise the\nfirst sorted label). Every label must be listed.",
+                "conditional": "groups != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -522,6 +524,28 @@
         "localized": {
           "ja": {
             "label": "ブロックラベル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 5,
+        "label": "Group order",
+        "help": "The long form (y, groups, blocks): the order of the groups, `{ groups: [...] }`, as R's `factor(groups, levels =\n...)` (values matched by their text; the empty string is missing): the first is the control group (otherwise the\nfirst sorted label). Every label must be listed.",
+        "localized": {
+          "ja": {
+            "label": "群の順序",
+            "help": "長い形 (y, groups, blocks): 群の順序で、`{ groups: [...] }` です。R の `factor(groups, levels =\n...)` と同じです (値は文字で照合し、空文字は欠測です): 1 番目が対照群です (与えないときは並べ替えて\n最初のラベル)。すべてのラベルを並べる必要があります。"
           }
         },
         "provenance": {

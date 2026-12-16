@@ -224,8 +224,8 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
     「手書きの一覧にないので足さない」。選択肢が消えたものはない (--accept-drift は使っていない)。
   - 新しい保留の欄: levels の欄の conditional と constraints が 76 欄ずつ、説明のない新しい options 引数 3 (aggregate の
     2 overload と tapply、TSDoc に @param options がない)。
-  - levels と関係のない 75 関数以外の 10 ファイルは、検証の参照 (新しい試験 levels146Same・emmeansLevels146・guide16 など) が
-    増えただけ。loglm の既存の差もこの書き直しに入った。
+  - 89 ファイルのうち 79 は食い違いの出た関数、残る 10 (emmeans・anova・predict・step など) は検証の参照 (新しい試験
+    levels146Same・emmeansLevels146・guide16 など) が増えただけか、下の間接の変化。loglm の既存の差もこの書き直しに入った。
   - **間接の変化 (Choice S1)**: 型の学習 (手書きの契約の引数の型を tsType ごとに、全員一致のものだけ) で、glm の y の tsType が
     変わったため `MatrixInput | Sample` が glm の x だけの全員一致になり、6 引数 (lm・svyglm・glmNb の x、mahalanobis の x、
     princompPredict・predictionBandData) の型が numeric-vector-or-rows (preset) から numeric-matrix-or-vector に。どちらも
@@ -249,3 +249,30 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   そのまま。
 - 後: spec:validate 通過、scaffold.mjs --check は差なし (tTest の paired の既存の警告 1 件だけ)、spec:ui-metadata の schema
   通過 (契約と対応しない overload は scaffold 前の 8 → 0)。
+
+### ① llm-fill (claude-haiku-5.5、上限 $0.5)
+
+- llm-fill.mjs の 2 つの追加 (仕様の中身ではなく道具):
+  - LLM が書いた interface.controls の一覧に、その後に足された選択肢の入力欄がないとき、その欄だけ表示名を頼み、次の order で
+    末尾に足す (missingControls)。今までは一覧全体が保留のときしか表示名を頼めず、保留に戻すと全欄の表示名が書き直される。
+    手書きの一覧 (由来 llm でない) は足さない。
+  - `--controls a,b`: 指定した欄だけを頼み、書く (保留の applies・constraint と、足りない表示名)。details・errors と保留の一覧は
+    頼まない。levels の関数の多くに levels と関係のない保留 (結果の fields、errors.warnings、確かめで否定され保留に戻った制約
+    など) があり、それを LLM に埋め直させないため (否定された主張が戻る)。
+- 対象: options.levels の欄が保留か表示名がない 57 関数 (`--controls options.levels`)。57 関数すべて ok、費用 US$0.0495
+  (57 呼び出し、ledger spec/rstats-cs/generated/llm-fill/ledger-levels146.jsonl、git の外)、90 秒。範囲の外の答え (6 関数で
+  ほかの欄の表示名など) は捨てた。
+- 結果: 表示名 57 (「Group order / 群の順序」が 20 関数、ほか「Treatment value order / 処置値の順序」など)、出す条件 (applies)
+  57 欄: ほとんど always、式の形だけの検定は `formula != null` (ansariTest・moodTest)、長い形は `groups != null`
+  (frd*・pageTest)、pilot の形は `pilot != null`、glm 系は `family == "binomial" or family == "multinomial"` など。
+- 手で直した (外れ):
+  - 値の制約 3 件は levels の値 (record) を鍵や長さと取り違えていた: kappa2 `value == "ratings"`、mcnemarTest
+    `value == "x" or value == "y"`、survreg `value >= 2 and value <= 2` → 空 (手書き)。鍵と数は ② の level-list で書く。
+  - varTest の applies `overload == "formula"` は overload の ID (sig-01・sig-02) と比べられない語 (ui-metadata は真と扱う) →
+    ansariTest・moodTest と同じ `formula != null` (手書き)。
+  - データか選択肢を受ける引数 (mcnemarTest の y、TukeyHSD の g) の下の同じ levels は llm-fill が展開しない (A3 の修正) ので、
+    options.levels の値を写した (由来 llm のまま)。
+- 残る保留 (この作業では埋めない): 説明のない options 引数 3 (aggregate の 2 overload・tapply; TSDoc に @param options がない。
+  src の変更になるので範囲の外)。
+- 後: spec:validate 通過、scaffold --check 差なし、ui-metadata の levels の欄は表示名が契約から (labelSource explicit)、
+  widget は record-input のまま。

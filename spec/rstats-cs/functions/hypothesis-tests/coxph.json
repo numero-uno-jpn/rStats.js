@@ -104,17 +104,18 @@
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The values of the inputs in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value; the empty string is missing). Arrays: `status: [<censored value>, <event value>]` codes the status\n(R's `Surv(time, status == <event value>)`; any value not listed and not missing is an error). Formula: the keys\nare columns; the event column of `Surv()` takes `[<censored value>, <event value>]` (exactly two; a value not\nlisted is missing, its row dropped, as in R), a factor or `strata()` column the order of its levels (the first\nthe reference). Without it, the status is read by Surv()'s codings and factor levels are sorted.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "id",
@@ -689,17 +690,18 @@
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The values of the inputs in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value; the empty string is missing). Arrays: `status: [<censored value>, <event value>]` codes the status\n(R's `Surv(time, status == <event value>)`; any value not listed and not missing is an error). Formula: the keys\nare columns; the event column of `Surv()` takes `[<censored value>, <event value>]` (exactly two; a value not\nlisted is missing, its row dropped, as in R), a factor or `strata()` column the order of its levels (the first\nthe reference). Without it, the status is read by Surv()'s codings and factor levels are sorted.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "ties",
@@ -1982,6 +1984,28 @@
         "provenance": {
           "argument": "scaffold",
           "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 25,
+        "label": "Level order",
+        "help": "The values of the inputs in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value; the empty string is missing). Arrays: `status: [<censored value>, <event value>]` codes the status\n(R's `Surv(time, status == <event value>)`; any value not listed and not missing is an error). Formula: the keys\nare columns; the event column of `Surv()` takes `[<censored value>, <event value>]` (exactly two; a value not\nlisted is missing, its row dropped, as in R), a factor or `strata()` column the order of its levels (the first\nthe reference). Without it, the status is read by Surv()'s codings and factor levels are sorted.",
+        "localized": {
+          "ja": {
+            "label": "水準の順序",
+            "help": "入力の値を順に並べたもので、R の `factor(x, levels = ...)` と同じです (値は文字で照合するので、`1` と `\"1\"`\nは同じ値です。空文字は欠測です)。配列: `status: [<censored value>, <event value>]` で状態を符号化します\n(R の `Surv(time, status == <event value>)`。並べていない欠測でない値はエラーです)。式: 鍵は\n列です。`Surv()` のイベントの列は `[<censored value>, <event value>]` を取り (ちょうど 2 つ。並べて\nいない値は欠測で、その行を除きます。R と同じ)、因子や `strata()` の列は水準の順序を取ります (1 番目が\n基準)。与えないときは、状態は Surv() の符号化で読み、因子の水準は並べ替えます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
           "localized": "llm",

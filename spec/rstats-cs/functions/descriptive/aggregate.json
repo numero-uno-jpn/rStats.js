@@ -88,17 +88,18 @@
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The levels of grouping columns in order, keyed by their names, as R's `factor(g, levels = ...)` (values matched by\ntheir text, so `1` and `\"1\"` are one value; the empty string is missing): the groups in this order (groups\nwithout rows left out, as R's aggregate). With `by`, every label must be listed (any other is an error); with a\nformula, a label not listed is missing, its row left out, as in R.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -200,17 +201,18 @@
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The levels of grouping columns in order, keyed by their names, as R's `factor(g, levels = ...)` (values matched by\ntheir text, so `1` and `\"1\"` are one value; the empty string is missing): the groups in this order (groups\nwithout rows left out, as R's aggregate). With `by`, every label must be listed (any other is an error); with a\nformula, a label not listed is missing, its row left out, as in R.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -558,6 +560,28 @@
         "localized": {
           "ja": {
             "label": "グループ化列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 6,
+        "label": "Group level order",
+        "help": "The levels of grouping columns in order, keyed by their names, as R's `factor(g, levels = ...)` (values matched by\ntheir text, so `1` and `\"1\"` are one value; the empty string is missing): the groups in this order (groups\nwithout rows left out, as R's aggregate). With `by`, every label must be listed (any other is an error); with a\nformula, a label not listed is missing, its row left out, as in R.",
+        "localized": {
+          "ja": {
+            "label": "グループの水準順",
+            "help": "グループ化の列の水準を順に並べたもので、列の名前を鍵にします。R の `factor(g, levels = ...)` と同じです (値は\n文字で照合するので、`1` と `\"1\"` は同じ値です。空文字は欠測です)。群はこの順序に並びます (行のない群は\n除きます。R の aggregate と同じです)。`by` では、すべてのラベルを並べる必要があります (ほかの値はエラー)。\n式では、並べていないラベルは欠測で、その行を除きます。R と同じです。"
           }
         },
         "provenance": {

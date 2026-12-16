@@ -3,7 +3,7 @@
  * rStats-CS A3: fill the pending judgement fields of function contracts with an LLM (OpenRouter).
  *
  *   node scripts/rstats-cs/llm-fill.mjs --model <id> (--functions a,b | --sample <file>) [--out-dir <dir>]
- *        [--dry-run [--print]] [--reapply] [--concurrency 4] [--budget 2] [--ledger <file>]
+ *        [--dry-run [--print]] [--reapply] [--concurrency 4] [--budget 2] [--ledger <file>] [--controls a,b]
  *
  * One prompt per function. The material is only this repository's own text: the TSDoc (summary, argument and option
  * descriptions, @throws, @example), the TypeScript types, the Japanese translations of docs/ja/api, and the lines of
@@ -14,11 +14,15 @@
  * - interface.controls, one per argument and option field (the `options` container itself excluded): `label` (en) and
  *   `localized.ja.label`, the descriptions of choice values (`choices[].help`, `choices[].localized.ja.help`). The
  *   control's `help` (TSDoc) and `localized.ja.help` (docs/ja/api, matched by the English text) and the `widget`
- *   (generated/ui-api-metadata.json, else from the type) are mechanical.
+ *   (generated/ui-api-metadata.json, else from the type) are mechanical. A list the model wrote before gains only the
+ *   controls it lacks (an option added since), appended with the next `order`; its other entries are left as they are.
  * - option `conditional`: "always" or an applicability expression (lib/expressions.mjs validateApplicability).
  * - argument / option `constraints`: from a value constraint {min, minInclusive, max, maxInclusive, integer, allowed}
  *   (an empty list means "no constraint stated").
  * - semantics.details, errors.conditions (each with a trigger call, `trigger.arguments`).
+ * With --controls (control paths such as options.levels), only those controls are asked for and written (their
+ * pending applicability and constraints, and their labels where a model-written list lacks them); details, errors and a
+ * pending list are left for a run without it.
  * Every value it writes gets provenance `llm` and the object gets `llmModel`. The raw answers, with their usage, go to
  * <out-dir>/answers/<name>.json; with --out-dir the contracts are written into <out-dir>/functions/... (copies), else
  * into spec/rstats-cs/functions.
@@ -162,6 +166,18 @@ export function controlsOf(spec) {
 
 const pendingOf = (node, field) => (node.pending ?? []).includes(field);
 
+/**
+ * The paths of controls without an entry in an interface.controls list that the model wrote (an option added to the
+ * function since, such as 1.46.0's levels): they are labelled like a pending list's controls and appended, the entries
+ * already there left as they are. A pending list is written whole instead; a hand-written list is never extended.
+ */
+export function missingControls(spec, controls) {
+  const list = spec.interface?.controls;
+  if (!spec.interface || pendingOf(spec.interface, "controls") || !Array.isArray(list) || spec.interface.provenance?.controls !== "llm") return new Set();
+  const have = new Set(list.map((c) => c.argument));
+  return new Set(controls.filter((c) => !have.has(c.path)).map((c) => c.path));
+}
+
 let producerMap;
 /**
  * Public functions that return a named type (the last `): Type` of an overload signature), for the hint of how to
@@ -201,11 +217,13 @@ function producerHints(spec, controls) {
   return out.slice(0, 30);
 }
 
-export function buildPrompt(spec) {
+export function buildPrompt(spec, scope) {
   const name = spec.function.name;
   const impl = spec.implementations.typescript;
   const controls = controlsOf(spec);
-  const wantControls = pendingOf(spec.interface, "controls");
+  const wantControls = !scope && pendingOf(spec.interface, "controls");
+  const missing = missingControls(spec, controls);
+  const inScope = (c) => !scope || scope.has(c.path);
   const tasks = [];
   const lines = [`Function: ${name} (area ${spec.function.area})`, `Summary: ${norm(spec.semantics.summary)}`];
   const jaSummary = ja(spec.semantics.summary);
@@ -217,18 +235,19 @@ export function buildPrompt(spec) {
   for (const c of controls) {
     const n = c.node;
     const marks = [];
-    if (wantControls) marks.push("label");
-    if (c.kind === "option" && c.nodes.some((x) => pendingOf(x, "conditional"))) marks.push("applies");
-    if (c.nodes.some((x) => pendingOf(x, "constraints"))) marks.push("constraint");
+    const label = inScope(c) && (wantControls || missing.has(c.path));
+    if (label) marks.push("label");
+    if (inScope(c) && c.kind === "option" && c.nodes.some((x) => pendingOf(x, "conditional"))) marks.push("applies");
+    if (inScope(c) && c.nodes.some((x) => pendingOf(x, "constraints"))) marks.push("constraint");
     const choices = choicesOf(n);
-    if (wantControls && choices) marks.push(`choices: ${choices.map((v) => JSON.stringify(v)).join(", ")}`);
+    if (label && choices) marks.push(`choices: ${choices.map((v) => JSON.stringify(v)).join(", ")}`);
     if (marks.length > 0) marked += 1;
     const def = n.default !== undefined ? JSON.stringify(n.default) : n.defaultExpression ? norm(n.defaultExpression) : "-";
     lines.push(`- ${c.path} | ${n.tsType ?? n.type} | ${n.required ? "required" : "optional"} | ${def} | [${marks.join("] [")}] | ${norm(n.description) || "-"} | ${norm(ja(n.description)) || "-"}`);
   }
   if (marked > 0) tasks.push("controls: one entry per control with marks, filling exactly the marked items");
-  if (pendingOf(spec.semantics, "details")) tasks.push("details");
-  if (pendingOf(spec.errors, "conditions")) tasks.push("errors");
+  if (!scope && pendingOf(spec.semantics, "details")) tasks.push("details");
+  if (!scope && pendingOf(spec.errors, "conditions")) tasks.push("errors");
   const tsdoc = spec.documentation?.tsdoc ?? {};
   if (tsdoc.throws?.length) lines.push("", "@throws:", ...tsdoc.throws.map((t) => `  ${norm(t)}`));
   if (tsdoc.returns?.length) lines.push("", `@returns: ${norm(tsdoc.returns.join(" "))}`);
@@ -285,7 +304,7 @@ const settle = (node, field, model) => {
 };
 
 /** Write a validated answer into a spec (in place). Returns { written, rejected }. */
-export function applyAnswer(spec, answer, model) {
+export function applyAnswer(spec, answer, model, scope) {
   const rejected = [];
   const written = { labels: 0, applies: 0, constraints: 0, choices: 0, details: 0, errors: 0 };
   const controls = controlsOf(spec);
@@ -295,14 +314,20 @@ export function applyAnswer(spec, answer, model) {
   const answered = new Map();
   for (const item of Array.isArray(answer.controls) ? answer.controls : []) {
     if (!item || typeof item.path !== "string" || !byPath.has(item.path)) { rejected.push({ item: item?.path, why: "unknown path" }); continue; }
+    if (scope && !scope.has(item.path)) { rejected.push({ item: item.path, why: "outside --controls" }); continue; }
     answered.set(item.path, item);
   }
-  // interface.controls: all controls (help mechanical), labels and choice descriptions from the answer
-  if (pendingOf(spec.interface, "controls")) {
-    const list = [];
-    controls.forEach((c, i) => {
+  // interface.controls: all controls (help mechanical), labels and choice descriptions from the answer; of a list the
+  // model wrote before, only the controls it lacks (appended after the others)
+  const missing = new Set([...missingControls(spec, controls)].filter((p) => !scope || scope.has(p)));
+  const whole = !scope && pendingOf(spec.interface, "controls");
+  if (whole || missing.size > 0) {
+    const list = whole ? [] : spec.interface.controls;
+    let next = whole ? 0 : Math.max(0, ...list.map((c) => c.order ?? 0));
+    controls.forEach((c) => {
+      if (!whole && !missing.has(c.path)) return;
       const a = answered.get(c.path);
-      const ctl = { argument: c.path, widget: widgetOf(spec.function.name, c.path, c.node), order: i + 1 };
+      const ctl = { argument: c.path, widget: widgetOf(spec.function.name, c.path, c.node), order: ++next };
       const prov = { argument: "scaffold", order: "scaffold", widget: "scaffold" };
       const loc = {};
       if (a?.label && typeof a.label.en === "string" && a.label.en.trim() && typeof a.label.ja === "string" && a.label.ja.trim()) {
@@ -329,8 +354,10 @@ export function applyAnswer(spec, answer, model) {
       if (prov.label === "llm" || prov.choices === "llm") ctl.llmModel = model;
       list.push(ctl);
     });
-    spec.interface.controls = list;
-    settle(spec.interface, "controls", model);
+    if (whole) {
+      spec.interface.controls = list;
+      settle(spec.interface, "controls", model);
+    }
   }
   for (const c of controls) {
     const a = answered.get(c.path);
@@ -354,11 +381,11 @@ export function applyAnswer(spec, answer, model) {
       } else rejected.push({ item: c.path, why: "constraint not an object or null" });
     }
   }
-  if (pendingOf(spec.semantics, "details") && Array.isArray(answer.details)) {
+  if (!scope && pendingOf(spec.semantics, "details") && Array.isArray(answer.details)) {
     const d = answer.details.filter((s) => typeof s === "string" && s.trim()).map((s) => s.trim());
     if (d.length) { spec.semantics.details = d; settle(spec.semantics, "details", model); written.details = d.length; }
   }
-  if (pendingOf(spec.errors, "conditions") && Array.isArray(answer.errors)) {
+  if (!scope && pendingOf(spec.errors, "conditions") && Array.isArray(answer.errors)) {
     const list = [];
     for (const e of answer.errors) {
       if (!e || typeof e.when !== "string" || typeof e.message !== "string" || !Array.isArray(e.call) || !decodeCheck(e.call)) {
@@ -394,6 +421,7 @@ async function main() {
   const entries = names.map((n) => catalog.find((e) => e.name === n) ?? (() => { throw new Error(`unknown function ${n}`); })());
   const outDir = flag("out-dir") ? resolve(flag("out-dir")) : undefined;
   const dry = has("dry-run");
+  const scope = flag("controls") ? new Set(flag("controls").split(",").map((s) => s.trim()).filter(Boolean)) : undefined;
   if (has("reapply")) {
     // write the saved answers (<out-dir>/answers) again into fresh copies of the contracts, without calls
     if (!outDir) throw new Error("--reapply needs --out-dir");
@@ -403,7 +431,7 @@ async function main() {
       const rec = JSON.parse(readFileSync(recPath, "utf8"));
       if (!rec.ok) continue;
       const spec = JSON.parse(readFileSync(join(SPEC, e.spec), "utf8"));
-      Object.assign(rec, applyAnswer(spec, rec.answer, rec.model));
+      Object.assign(rec, applyAnswer(spec, rec.answer, rec.model, scope));
       writeFileSync(join(outDir, e.spec), `${JSON.stringify(spec, null, 2)}\n`);
       writeFileSync(recPath, `${JSON.stringify(rec, null, 1)}\n`);
       console.log(`${e.name}: reapplied`);
@@ -414,7 +442,7 @@ async function main() {
     let total = 0;
     for (const e of entries) {
       const spec = JSON.parse(readFileSync(join(SPEC, e.spec), "utf8"));
-      const { user, tasks } = buildPrompt(spec);
+      const { user, tasks } = buildPrompt(spec, scope);
       total += user.length;
       console.log(`${e.name}: ${user.length} chars (~${Math.round(user.length / 3.5)} tokens), tasks: ${tasks.length}`);
       if (has("print")) console.log(user);
@@ -437,12 +465,12 @@ async function main() {
     for (let e = queue.shift(); e; e = queue.shift()) {
       const srcPath = join(outDir && existsSync(join(outDir, e.spec)) ? outDir : SPEC, e.spec);
       const spec = JSON.parse(readFileSync(srcPath, "utf8"));
-      const { user } = buildPrompt(spec);
+      const { user } = buildPrompt(spec, scope);
       const t0 = Date.now();
       const rec = { name: e.name, spec: e.spec, model, promptChars: user.length };
       try {
         const r = await chatJson({ model, system: SYSTEM, user, ledger, budget, tag: `${model} ${e.name}`, log });
-        const applied = applyAnswer(spec, r.json, model);
+        const applied = applyAnswer(spec, r.json, model, scope);
         Object.assign(rec, { ok: true, finish: r.finish, attempts: r.attempts, usage: r.usage, cost: r.cost, ms: Date.now() - t0, ...applied, answer: r.json });
         const dest = join(outDir ?? SPEC, e.spec);
         mkdirSync(dirname(dest), { recursive: true });

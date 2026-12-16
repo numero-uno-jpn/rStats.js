@@ -107,17 +107,18 @@
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The values of the inputs in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value): `status: [<censored value>, <event value>]` codes the status (R's `Surv(time, status == <event\nvalue>)`; then any value not listed and not missing is an error), `group: [...]` gives the order of the groups\n(that of `n`, `obs` and `groups`; every group listed). The empty string is missing. Without it, the status is read\nby Surv()'s codings and the groups are sorted.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -377,6 +378,28 @@
           "ja": {
             "label": "重みの指数",
             "help": "重み S(t-)^rho の指数 (各イベント時刻の直前の併合 Kaplan-Meier 推定値)。既定は 0。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 5,
+        "label": "Value levels",
+        "help": "The values of the inputs in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value): `status: [<censored value>, <event value>]` codes the status (R's `Surv(time, status == <event\nvalue>)`; then any value not listed and not missing is an error), `group: [...]` gives the order of the groups\n(that of `n`, `obs` and `groups`; every group listed). The empty string is missing. Without it, the status is read\nby Surv()'s codings and the groups are sorted.",
+        "localized": {
+          "ja": {
+            "label": "値の水準",
+            "help": "入力の値を順に並べたもので、R の `factor(x, levels = ...)` と同じです (値は文字で照合するので、`1` と `\"1\"`\nは同じ値です): `status: [<censored value>, <event value>]` で状態を符号化し (R の `Surv(time, status == <event\nvalue>)`。このとき並べていない欠測でない値はエラーです)、`group: [...]` で群の順序を与えます\n(`n`、`obs`、`groups` の順序。すべての群を並べます)。空文字は欠測です。与えないときは、状態は\nSurv() の符号化で読み、群は並べ替えます。"
           }
         },
         "provenance": {

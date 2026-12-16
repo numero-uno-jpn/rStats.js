@@ -124,17 +124,18 @@
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The values of columns in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value; the empty string is missing; a value not listed is missing, its row dropped, as in R): the\nresponse of a binomial model `{ y: [<0 value>, <1 value>] }` (exactly two, R's `geeglm(factor(y, levels = ...) ~\n...)`), a factor of the mean model the order of its levels (the first the reference).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "link",
@@ -1284,6 +1285,28 @@
         "provenance": {
           "argument": "scaffold",
           "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 17,
+        "label": "Level order",
+        "help": "The values of columns in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value; the empty string is missing; a value not listed is missing, its row dropped, as in R): the\nresponse of a binomial model `{ y: [<0 value>, <1 value>] }` (exactly two, R's `geeglm(factor(y, levels = ...) ~\n...)`), a factor of the mean model the order of its levels (the first the reference).",
+        "localized": {
+          "ja": {
+            "label": "水準の順序",
+            "help": "列の値を順に並べたもので、R の `factor(x, levels = ...)` と同じです (値は文字で照合するので、`1` と `\"1\"`\nは同じ値です。空文字は欠測です。並べていない値は欠測で、その行を除きます。R と同じ): 二項モデルの\n応答は `{ y: [<0 value>, <1 value>] }` (ちょうど 2 つ。R の `geeglm(factor(y, levels = ...) ~\n...)`)、平均モデルの因子は水準の順序です (1 番目が基準)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
           "help": "tsdoc",
           "label": "llm",
           "localized": "llm",

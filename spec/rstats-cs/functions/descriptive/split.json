@@ -89,17 +89,18 @@
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The levels of the grouping factor in order, `{ f: [...] }` (with several factors `\"f[0]\"`, `\"f[1]\"`, ...), as R's\n`split(x, factor(f, levels = ...))` (values matched by their text; the empty string is missing): the groups in\nthis order, a listed level without rows an empty group (unless `drop`), as in R. Every label must be listed (any\nother is an error).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "sep",
@@ -223,17 +224,18 @@
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The levels of the grouping factor in order, `{ f: [...] }` (with several factors `\"f[0]\"`, `\"f[1]\"`, ...), as R's\n`split(x, factor(f, levels = ...))` (values matched by their text; the empty string is missing): the groups in\nthis order, a listed level without rows an empty group (unless `drop`), as in R. Every label must be listed (any\nother is an error).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "sep",
@@ -357,17 +359,18 @@
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The levels of the grouping factor in order, `{ f: [...] }` (with several factors `\"f[0]\"`, `\"f[1]\"`, ...), as R's\n`split(x, factor(f, levels = ...))` (values matched by their text; the empty string is missing): the groups in\nthis order, a listed level without rows an empty group (unless `drop`), as in R. Every label must be listed (any\nother is an error).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "sep",
@@ -583,6 +586,28 @@
           "ja": {
             "label": "水準の区切り文字",
             "help": "組み合わせの名前で水準をつなぐ区切り文字です。既定は `\".\"`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 5,
+        "label": "Factor levels",
+        "help": "The levels of the grouping factor in order, `{ f: [...] }` (with several factors `\"f[0]\"`, `\"f[1]\"`, ...), as R's\n`split(x, factor(f, levels = ...))` (values matched by their text; the empty string is missing): the groups in\nthis order, a listed level without rows an empty group (unless `drop`), as in R. Every label must be listed (any\nother is an error).",
+        "localized": {
+          "ja": {
+            "label": "因子の水準",
+            "help": "グループ化の因子の水準を順に並べたもので、`{ f: [...] }` です (因子が複数なら `\"f[0]\"`、`\"f[1]\"`、...)。R の\n`split(x, factor(f, levels = ...))` と同じです (値は文字で照合し、空文字は欠測です): 群はこの\n順序で、並べたが行のない水準は空の群です (`drop` でないとき)。R と同じです。すべての\nラベルを並べる必要があります (ほかの値はエラー)。"
           }
         },
         "provenance": {

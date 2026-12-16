@@ -180,17 +180,18 @@
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The values of `y` in order, as R's `glmnet(x, factor(y, levels = ...))` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing, an error as any missing `y`): binomial `{ y: [<0 value>, <1\nvalue>] }` (exactly two), multinomial `{ y: [...] }` the order of the classes (that of `classes`, the\ncoefficients and the predictions). Any value not listed is an error. Without it, the classes are sorted (numbers\nin numeric order).",
+                "conditional": "family == \"binomial\" or family == \"multinomial\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "typeMultinomial",
@@ -779,17 +780,18 @@
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The values of `y` in order, as R's `glmnet(x, factor(y, levels = ...))` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing, an error as any missing `y`): binomial `{ y: [<0 value>, <1\nvalue>] }` (exactly two), multinomial `{ y: [...] }` the order of the classes (that of `classes`, the\ncoefficients and the predictions). Any value not listed is an error. Without it, the classes are sorted (numbers\nin numeric order).",
+                "conditional": "family == \"binomial\" or family == \"multinomial\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "typeMultinomial",
@@ -2207,6 +2209,28 @@
           "ja": {
             "label": "収束許容誤差",
             "help": "ペナルティ付き最適化の収束許容誤差です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 26,
+        "label": "Class order",
+        "help": "The values of `y` in order, as R's `glmnet(x, factor(y, levels = ...))` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing, an error as any missing `y`): binomial `{ y: [<0 value>, <1\nvalue>] }` (exactly two), multinomial `{ y: [...] }` the order of the classes (that of `classes`, the\ncoefficients and the predictions). Any value not listed is an error. Without it, the classes are sorted (numbers\nin numeric order).",
+        "localized": {
+          "ja": {
+            "label": "クラスの順序",
+            "help": "`y` の値を順に並べたもので、R の `glmnet(x, factor(y, levels = ...))` と同じです (値は文字で照合するので、`1` と\n`\"1\"` は同じ値です。空文字は欠測で、ほかの欠測の `y` と同じくエラーです): binomial は `{ y: [<0 value>, <1\nvalue>] }` (ちょうど 2 つ)、multinomial は `{ y: [...] }` でクラスの順序です (`classes`、\n係数、予測の順序)。並べていない値はエラーです。与えないときは、クラスを並べ替えます (数値は\n数値の順)。"
           }
         },
         "provenance": {

@@ -119,17 +119,18 @@
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The values of `treat` in order, `{ treat: [<control value>, <treated value>] }`, as weightit's `levels.tr`.",
+                "conditional": "treat != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -262,17 +263,18 @@
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The values of `treat` in order, `{ treat: [<control value>, <treated value>] }`, as weightit's `levels.tr`.",
+                "conditional": "treat != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -556,6 +558,28 @@
           "ja": {
             "label": "処置指標",
             "help": "重みのベクトルだけを渡すときの処置で、weightit の `tr` と同じく 0/1 または真偽値です (意味を持つのは焦点となる\n群があるときだけで、ベクトルにはそれがありません)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 5,
+        "label": "Treatment level values",
+        "help": "The values of `treat` in order, `{ treat: [<control value>, <treated value>] }`, as weightit's `levels.tr`.",
+        "localized": {
+          "ja": {
+            "label": "処置の水準の値",
+            "help": "`treat` の値を順に並べたもので、`{ treat: [<control value>, <treated value>] }` です。weightit の `levels.tr` と同じです。"
           }
         },
         "provenance": {

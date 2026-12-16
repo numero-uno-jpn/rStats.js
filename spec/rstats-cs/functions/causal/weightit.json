@@ -108,17 +108,18 @@
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The values of the treatment in order, `{ tr: [<control value>, <treated value>] }`, as R's `factor(tr, levels =\n...)` (values matched by their text, so `1` and `\"1\"` are one value; the empty string is missing): `tr` may then\nhold any two labels (strings, numbers, booleans), coded 0/1 by them. Any value not listed is an error.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "link",
@@ -751,6 +752,28 @@
           "ja": {
             "label": "重みの安定化",
             "help": "重みに、標本の中で単位の群が占める割合を掛けます (glm の ATE だけです。R と同じく、ほかの手法では警告を出して無視し、ほかの推定対象ではエラーです)。既定は false です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 7,
+        "label": "Treatment level order",
+        "help": "The values of the treatment in order, `{ tr: [<control value>, <treated value>] }`, as R's `factor(tr, levels =\n...)` (values matched by their text, so `1` and `\"1\"` are one value; the empty string is missing): `tr` may then\nhold any two labels (strings, numbers, booleans), coded 0/1 by them. Any value not listed is an error.",
+        "localized": {
+          "ja": {
+            "label": "処置の水準の順序",
+            "help": "処置の値を順に並べたものです。`{ tr: [<control value>, <treated value>] }` で、R の `factor(tr, levels =\n...)` と同じです (値は文字で照合するので、`1` と `\"1\"` は同じ値です。空文字は欠測です)。このとき `tr` は\n任意の 2 つのラベル (文字列、数値、真偽値) でよく、それぞれ 0/1 に符号化します。並べていない値はエラーです。"
           }
         },
         "provenance": {
