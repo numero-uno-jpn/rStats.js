@@ -148,3 +148,10 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   `LevelsOption` だけ型として export)。エラーは RangeError で `name === "LevelsError"` と `messageId`・`params` で見分ける
   (TSDoc に書いた)。推奨: このまま (値の export にするなら試験の一覧と demo を合わせて足す)。
 - fuzzCoverage: 上の todo の更新と factors の 2 件で通過。
+- 2 回目の Node 24 の全体: 13125 通過、1 件 (differences.test: D1489 の本文の `LevelsError` を関数名として拾い、export
+  にないと指摘) → 本文と functions から外して render、再実行で通過。手引き 16 章の表も「名前が LevelsError の
+  RangeError」に。
+- Node 22 の全体: 13122 通過、失敗は既知の test/precleanroomBits.test.ts の 4 件だけ。
+- typecheck・option-keys (--dry-run で 0 changed)・api-ja-extract (未訳 0・stale 0)・differences check (1492 項目)・
+  rstats-cs の validate.mjs・test-bootstrap.mjs・validate-expressions.mjs は通過。ajv と @typescript/typescript6 が本体の
+  node_modules に無く、spec:validate の残り・check-exports.mjs・scaffold.mjs は流せなかった。
