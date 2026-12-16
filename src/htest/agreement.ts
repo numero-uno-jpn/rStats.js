@@ -224,7 +224,7 @@ export function kappamFleiss(ratings: readonly (readonly number[])[], options: K
     pe -= sum(spread) / (m - 1);
   }
   const value = (po - pe) / (1 - pe);
-  if (exact) return { value, warnings: [] };
+  if (exact) return attachUsage({ value, warnings: [] }, ratings.length);
   const pq = sum(p.map((pj) => pj * (1 - pj)));
   const skew = sum(p.map((pj) => pj * (1 - pj) * (1 - pj - pj)));
   const variance0 = (2 / (pq * pq * n * m * (m - 1))) * (pq * pq - skew);
@@ -338,7 +338,7 @@ export function icc(ratings: readonly (readonly number[])[], options: IccOptions
       unit === "single"
         ? [(msr - ms) / (msr + (k - 1) * ms), (ratio * (1 - r0)) / (1 + (k - 1) * r0), (f: number) => (f - 1) / (f + k - 1)]
         : [(msr - ms) / msr, ratio * (1 - r0), (f: number) => 1 - 1 / f];
-    return { value, Fvalue, fValue: Fvalue, df1, df2, pValue: upper(Fvalue, df1, df2), lbound: bound(FL), ubound: bound(FU), warnings: [] };
+    return attachUsage({ value, Fvalue, fValue: Fvalue, df1, df2, pValue: upper(Fvalue, df1, df2), lbound: bound(FL), ubound: bound(FU), warnings: [] }, ratings.length);
   }
   // two-way agreement: Satterthwaite's degrees of freedom v for the combination a MSc + b MSe
   const scale = unit === "single" ? k : 1;

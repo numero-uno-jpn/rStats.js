@@ -242,7 +242,7 @@ export function kendallW(ratings: readonly (readonly number[])[], options: Kenda
   if (ratings.some((r) => r.length !== m)) throw new RangeError("the rows of 'ratings' must have the same length");
   // (dataUsage, 1.46.0: the subjects with a missing rating are left out)
   const usage = new Usage("row", ratings.length);
-  ratings.forEach((r, i) => { if (r.some((v) => Number.isNaN(v))) usage.drop(i, "missing"); });
+  ratings.forEach((r, i) => r.forEach((v, j) => { if (Number.isNaN(v)) usage.drop(i, "missing", `rater ${j + 1}`); }));
   const rows = ratings.filter((r) => r.every((v) => !Number.isNaN(v)));
   const n = rows.length;
   if (n < 2) throw new RangeError("at least two subjects with complete ratings are needed");
