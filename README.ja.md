@@ -16,7 +16,7 @@ JavaScript とブラウザで使える、R と互換の統計関数のライブ�
 - **どこでも動きます。** ESM のみで、依存パッケージはなく、Node 専用の API も使っていません。
   tree-shaking が効きます (`pnorm` だけなら gzip で 1.6 KB)。
 
-状態: **1.45.1。** R の stats パッケージの数値計算の中心
+状態: **1.46.0。** R の stats パッケージの数値計算の中心
 (分布・記述統計・検定・線形モデル・特殊関数・数値計算・線形代数の基本) を、R と同じ結果でカバーすることを目指しています。その先の、医学・心理学の研究の分析 (回帰モデル・生存時間解析・
 メタ分析・多変量解析・時系列・因果推論・描画用のデータ) も扱います。済んだことと対象外のことは
 [ROADMAP.ja.md](ROADMAP.ja.md)、変更履歴は [CHANGELOG.md](CHANGELOG.md) (英語) にあります。
@@ -327,23 +327,23 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 | `pnorm` | 4.3 KB |
 | `setSeed`, `rnorm` | 4.6 KB |
 | `solve` / `svd` / `eigen` | 4.8 / 4.8 / 7.6 KB |
-| `wilcoxTest` / `fisherTest` / `tTest` | 30.1 / 31.1 / 43.5 KB |
+| `wilcoxTest` / `fisherTest` / `tTest` | 32.1 / 32.1 / 45.4 KB |
 | `qbeta` / `pt` と `qt` | 46.9 / 43.5 KB |
-| `glm` と `glmSummary` / `glm` とそのすべての関数 | 53.3 / 71.2 KB |
-| `lmer` (`/mixed` から) / `lmerSummary`・`lmerContest`・`lmerAnova` も | 30.8 / 81.3 KB |
-| `glmer` (`/mixed` から) / `glmerSummary`・`glmerAnova`・`glmerPredict` も | 60.0 / 80.0 KB |
-| `polr` / `rlm` / `nls` (`/regression` から) | 61.2 / 25.8 / 12.0 KB |
-| `clm` (`/regression` から) / すべての関数つき、`clmm` とすべての関数 (`/mixed` から) | 32.9 / 70.4、77.6 KB |
-| `coxme` とすべての関数 (`/mixed` から) | 60.1 KB |
-| `rmaMh` と `rmaPeto` / `rmaMv` とその関数 / `rmaGlmm` (`/tests` から) | 35.7 / 79.6 / 113.3 KB |
-| Conover と Nemenyi の検定 / `varRoc`・`covRoc`・`powerRocTest` (`/tests` から) | 55.2 / 20.6 KB |
-| lm と glm の影響診断 (`/tests` から) | 51.9 KB |
-| `loess` とその関数 / `smoothSpline` とその予測 (`/smoothing` から) | 47.0 / 6.9 KB |
-| `nlm`・`nlminb`・`constrOptim` (`/numerics` から) / `mle` とその関数 (`/regression` から) | 19.9 / 28.6 KB |
-| `fft` と `specPgram` / `structTS` と `tsSmooth` (`/timeseries` から) | 6.8 / 17.9 KB |
-| `bs`・`ns`・`interpSpline` (`/smoothing` から) / `free1way` とその要約・区間・検出力 (`/tests` から) | 6.6 / 61.5 KB |
-| メインの入口のすべて (`dist/rstats.js`) | 524.7 KB |
-| `/emmeans` のすべて | 127.2 KB |
+| `glm` と `glmSummary` / `glm` とそのすべての関数 | 56.4 / 74.4 KB |
+| `lmer` (`/mixed` から) / `lmerSummary`・`lmerContest`・`lmerAnova` も | 33.4 / 83.6 KB |
+| `glmer` (`/mixed` から) / `glmerSummary`・`glmerAnova`・`glmerPredict` も | 62.3 / 81.8 KB |
+| `polr` / `rlm` / `nls` (`/regression` から) | 65.1 / 28.0 / 16.3 KB |
+| `clm` (`/regression` から) / すべての関数つき、`clmm` とすべての関数 (`/mixed` から) | 35.0 / 72.8、79.9 KB |
+| `coxme` とすべての関数 (`/mixed` から) | 63.0 KB |
+| `rmaMh` と `rmaPeto` / `rmaMv` とその関数 / `rmaGlmm` (`/tests` から) | 36.7 / 81.1 / 117.3 KB |
+| Conover と Nemenyi の検定 / `varRoc`・`covRoc`・`powerRocTest` (`/tests` から) | 57.9 / 21.6 KB |
+| lm と glm の影響診断 (`/tests` から) | 52.1 KB |
+| `loess` とその関数 / `smoothSpline` とその予測 (`/smoothing` から) | 52.1 / 7.1 KB |
+| `nlm`・`nlminb`・`constrOptim` (`/numerics` から) / `mle` とその関数 (`/regression` から) | 20.1 / 28.8 KB |
+| `fft` と `specPgram` / `structTS` と `tsSmooth` (`/timeseries` から) | 6.8 / 18.1 KB |
+| `bs`・`ns`・`interpSpline` (`/smoothing` から) / `free1way` とその要約・区間・検出力 (`/tests` から) | 6.8 / 64.3 KB |
+| メインの入口のすべて (`dist/rstats.js`) | 536.8 KB |
+| `/emmeans` のすべて | 129.9 KB |
 
 (`npm run size` で測れます。)
 
@@ -361,7 +361,7 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 
 ```html
 <script type="module">
-  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.45.1/dist/rstats.js";
+  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.46.0/dist/rstats.js";
   console.log(pnorm(1.96)); // ≈ 0.9750021049
 </script>
 ```
