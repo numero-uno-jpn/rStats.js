@@ -156,3 +156,11 @@
 - 未判定: その他の欄。確率・分位点・検定統計量・標本サイズなど、データ列とは異なる引数は対象外。
 - 検査: apply / schema validate / scaffold check は未実行。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、入力一覧と当該 repo の契約・TSDoc の説明のみを根拠にした。関数本体・ソース抜粋は参照していない。
+
+## 区切り B — plot-1 / 対象外入力群の確認 (2026-12-16)
+
+- `inputs/plot-1.json`: densityPlotData の観測重み **1 欄**を weight / continuous として追加。
+- `distributions-2` は乱数生成数・生成分布のパラメータ、`emmeans-1` は推定周辺平均の method / contrast / adjustment、`format-1` と `locales-1` は表示・言語、`io-1` は読み込み・列構成、`numerics-1` は数値計算の制御、`special-1` は特殊関数の入力であり、確認した記述からデータ列の役割を一意に付けられる欄は見つからなかった。推測で role を付けず未判定扱いとする。
+- `linalg-1` は汎用の行列・ベクトル演算入力で、応答・予測子等の分析上の役割が契約説明から特定できないため付与しない。
+- 検査: apply / schema validate / scaffold check は未実行。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、入力一覧と当該 repo の契約・TSDoc の説明のみを根拠にした。関数本体・ソース抜粋は参照していない。
