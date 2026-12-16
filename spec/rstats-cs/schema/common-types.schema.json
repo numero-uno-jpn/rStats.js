@@ -84,7 +84,8 @@
             "minLength": 1
           },
           "minItems": 1,
-          "uniqueItems": true
+          "uniqueItems": true,
+          "description": "Finite accepted values; data-role and data-scale enumerate the shared semantic vocabularies."
         },
         "length": {
           "type": "integer",
