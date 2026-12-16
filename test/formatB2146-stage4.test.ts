@@ -8,7 +8,7 @@ import { localeDe } from "../src/format/de.js";
 import { localeFr } from "../src/format/fr.js";
 import { localePt } from "../src/format/pt.js";
 import { metagen } from "../src/meta/metagen.js";
-import { metainf, trimfill } from "../src/meta/metaextra.js";
+import { metaSubgroup, metainf, trimfill } from "../src/meta/metaextra.js";
 
 describe("format 1.46.0 b2, stage 4", () => {
   it("has translated meta headings and side labels in every shipped locale", () => {
@@ -32,6 +32,26 @@ describe("format 1.46.0 b2, stage 4", () => {
       expect(s).not.toContain("trimfillNote");
       expect(s).not.toContain("studyEstimates");
       expect(s).not.toContain("pooledEstimates");
+    }
+  });
+
+  it("localizes pooled model, subgroup test, and leave-one-out row names", () => {
+    const te=[-0.3,-0.2,-0.1,0.1,0.2], se=[0.1,0.12,0.11,0.1,0.13];
+    const m=metagen(te,se,{studlab:["A","B","C","D","E"]});
+    const sg=metaSubgroup(m,["x","x","y","y","y"],rows=>metagen(rows.map(i=>te[i]!),rows.map(i=>se[i]!)));
+    const cases:Array<[FormatLocale,string,string,string]> = [
+      [localeJa(),"共通効果モデル","群間 (共通効果)","除外: A"],
+      [localeZh(),"共同效应模型","组间（共同效应）","排除：A"],
+      [localeKo(),"공통 효과 모형","그룹 간 (공통 효과)","제외: A"],
+      [localeEs(),"Modelo de efecto común","Entre grupos (efecto común)","Se omite A"],
+      [localeDe(),"Common-Effect-Modell","Zwischen Gruppen (gemeinsamer Effekt)","Ohne Studie A"],
+      [localeFr(),"Modèle à effet commun","Entre les groupes (effet commun)","Sans l’étude A"],
+      [localePt(),"Modelo de efeito comum","Entre grupos (efeito comum)","Excluindo A"],
+    ];
+    for(const [locale,pooled,between,omit] of cases){
+      expect(format(m,{locale})).toContain(pooled);
+      expect(format(sg,{locale})).toContain(between);
+      expect(format(metainf(m),{locale})).toContain(omit);
     }
   });
 
