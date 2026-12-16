@@ -1628,7 +1628,7 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "options.parm < 0 or not isInteger(options.parm)",
+            "expression": "not allInteger(options.parm) or not allNonNegativeFinite(options.parm)",
             "requires": [
               "options.parm"
             ],
@@ -1639,16 +1639,9 @@
         {
           "index": 3,
           "when": "a parm index is at or beyond the number of coefficients",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "options.parm < 0",
-            "requires": [
-              "options.parm"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "Whether a parameter index is at or beyond the coefficient count requires inspecting the fitted model's coefficient vector."
           }
         }
       ]
@@ -1841,17 +1834,9 @@
         {
           "index": 0,
           "when": "x and y have different lengths",
-          "preflight": {
-            "overloads": [
-              "two-samples"
-            ],
-            "expression": "length(x) != length(y)",
-            "requires": [
-              "x",
-              "y"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition input has no verified trigger call, so a failing invocation is unavailable to ground this expression."
           }
         },
         {
@@ -1881,17 +1866,9 @@
         {
           "index": 4,
           "when": "confLevel is outside [0, 1] or is non-finite",
-          "preflight": {
-            "overloads": [
-              "two-samples",
-              "formula-data-frame"
-            ],
-            "expression": "not isFinite(options.confLevel) or options.confLevel < 0 or options.confLevel > 1",
-            "requires": [
-              "options.confLevel"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition input has no verified trigger call, so a failing invocation is unavailable to ground this expression."
           }
         },
         {
@@ -2794,16 +2771,9 @@
         {
           "index": 0,
           "when": "k is not a number (for example a string)",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "not isFinite(options.k)",
-            "requires": [
-              "options.k"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The primitive type of k is an ordinary form-field validation; isFinite deliberately does not coerce strings."
           }
         },
         {

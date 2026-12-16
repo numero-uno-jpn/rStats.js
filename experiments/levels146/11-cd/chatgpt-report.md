@@ -219,3 +219,14 @@
 - 検証: 式は pending のまま。実際の trigger / baseline 対照を行う verifier、schema、apply は未実行。
 - 区切り C 累計: **809 / 2597 条件**を処理 (式 210、未対応 599)。未対応理由の累計は choice-validation 130、requires-fit 39、requires-computation 99、unsupported-structure 323、data-unavailable 8。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、条件・入力 JSON、設計書、既存 DSL 実装と公開契約の記述のみを根拠にした。trigger は実行せず、関数本体・ソース抜粋も参照していない。
+
+## 区切り C — check-5 対応・述語 Q3 (2026-12-16)
+
+- 回答した check: **check-5**。spec:validate の formula overload 判定 2 件、verifier の外れ 30 件を確認。
+- validate.mjs: 説明文に formula の語がなくても、同じ overload に id=formula と type=data-frame があれば式 overload と認める。emmipData の columnRoles は削除。式は参照グリッド因子を指定し、データ列を指定しないため対象外。
+- 評価器: null の等値比較、optional の未指定値、scalar の length、nested numeric matrix の allFinite を扱う。自己試験を追加。
+- Choice Q3: 純粋な述語を 5 個追加 — sameLength(a, b)、allLess(a, b)、countDistinct(x)、allMissing(x)、anyDuplicated(x)。任意コード実行・動的 property access は追加していない。
+- check-5 の 30 件: no-baseline-call 4 件は指示どおり式を保持。baseline-undetermined 4 件は null 比較、未指定値、scalar length、matrix の再帰走査を修正。trigger/baseline mismatch 22 件は 8 件を式修正、14 件を unsupported に変更 (trigger のない条件、fit 依存、NaN と Infinity の区別不能、型検査等)。
+- Q3 で式にできた既存条件: この段階で確認した既存 5 overlay では、5 述語を新たに適用できると根拠をもって確認できた条件はまだない (0 件)。次の shard で条件・trigger を照合しながら適用する。
+- 検査: この接続から Node/npm を実行できないため、自己試験・spec:validate・verifier の再実行は未確認。ユーザー側の再検査を前提にする。
+- クリーンルーム確認: R / R パッケージ / GPL ソースは参照せず、条件・入力 JSON、契約・TSDoc、設計書と check-5 の検査出力だけを根拠にした。関数本体・ソース抜粋は参照していない。

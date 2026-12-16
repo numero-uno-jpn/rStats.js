@@ -595,17 +595,9 @@
         {
           "index": 0,
           "when": "lag or differences is not an integer greater than or equal to 1",
-          "preflight": {
-            "overloads": [
-              "vector"
-            ],
-            "expression": "options.lag < 1 or not isInteger(options.lag) or options.differences < 1 or not isInteger(options.differences)",
-            "requires": [
-              "options.lag",
-              "options.differences"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition input has no verified trigger call, so the proposed expression cannot be grounded against a known failing invocation."
           }
         },
         {
@@ -851,7 +843,7 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "not allFinite(options.breaks)",
+            "expression": "options.breaks != null and not allFinite(options.breaks)",
             "requires": [
               "options.breaks"
             ],
@@ -899,32 +891,17 @@
         {
           "index": 0,
           "when": "type is not an integer in 1..9",
-          "preflight": {
-            "overloads": [
-              "vector"
-            ],
-            "expression": "options.type < 1 or options.type > 9 or not isInteger(options.type)",
-            "requires": [
-              "options.type"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The type option is a bounded method selector and is handled by the form's choice and range validation."
           }
         },
         {
           "index": 1,
           "when": "x contains NaN and naRm is false",
-          "preflight": {
-            "overloads": [
-              "vector"
-            ],
-            "expression": "not allFinite(x) and options.naRm == false",
-            "requires": [
-              "x",
-              "options.naRm"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition distinguishes NaN from other non-finite values, but the current expression vocabulary only tests finiteness as a whole."
           }
         },
         {
@@ -1132,16 +1109,9 @@
         {
           "index": 0,
           "when": "trim is NaN or is not a number",
-          "preflight": {
-            "overloads": [
-              "vector"
-            ],
-            "expression": "not isFinite(options.trim)",
-            "requires": [
-              "options.trim"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The trim input's primitive numeric type and scalar shape are covered by ordinary form validation; no verified trigger is available for a separate expression."
           }
         },
         {
@@ -1835,17 +1805,9 @@
         {
           "index": 0,
           "when": "type is not an integer in 1..9",
-          "preflight": {
-            "overloads": [
-              "single-probability",
-              "probability-vector"
-            ],
-            "expression": "options.type < 1 or options.type > 9 or not isInteger(options.type)",
-            "requires": [
-              "options.type"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The type option is a bounded method selector and is handled by the form's choice and range validation."
           }
         },
         {
@@ -1859,18 +1821,9 @@
         {
           "index": 2,
           "when": "x contains NaN and naRm is false",
-          "preflight": {
-            "overloads": [
-              "single-probability",
-              "probability-vector"
-            ],
-            "expression": "not allFinite(x) and options.naRm == false",
-            "requires": [
-              "x",
-              "options.naRm"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition distinguishes NaN from other non-finite values, but the current expression vocabulary only tests finiteness as a whole."
           }
         },
         {

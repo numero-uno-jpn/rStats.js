@@ -155,48 +155,25 @@
         {
           "index": 3,
           "when": "n is infinite",
-          "preflight": {
-            "overloads": [
-              "vectorized"
-            ],
-            "expression": "not isFinite(options.n)",
-            "requires": [
-              "options.n"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition input has no verified trigger call, so a failing invocation is unavailable to ground this expression."
           }
         },
         {
           "index": 4,
           "when": "method is Hommel and n is not an integer",
-          "preflight": {
-            "overloads": [
-              "vectorized"
-            ],
-            "expression": "options.method == \"Hommel\" and not isInteger(options.n)",
-            "requires": [
-              "options.method",
-              "options.n"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition input has no verified trigger call, so a failing invocation is unavailable to ground this expression."
           }
         },
         {
           "index": 5,
           "when": "method is Hommel and n exceeds 65536",
-          "preflight": {
-            "overloads": [
-              "vectorized"
-            ],
-            "expression": "options.method == \"Hommel\" and options.n > 65536",
-            "requires": [
-              "options.method",
-              "options.n"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition input has no verified trigger call, so a failing invocation is unavailable to ground this expression."
           }
         }
       ]
@@ -453,16 +430,9 @@
         {
           "index": 0,
           "when": "x contains a missing value (NaN)",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "not allFinite(x)",
-            "requires": [
-              "x"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition is specifically about NaN; allFinite also rejects Infinity, so it would over-report on otherwise valid inputs."
           }
         },
         {
@@ -476,16 +446,9 @@
         {
           "index": 2,
           "when": "i is not an integer index within 0 to p - 1",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "not isInteger(i) or i < 0",
-            "requires": [
-              "i"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The upper bound for i depends on the number of columns in the input matrix, which is not exposed by the current DSL."
           }
         },
         {
@@ -1273,16 +1236,9 @@
         {
           "index": 0,
           "when": "pb is not a number",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "pb < 0 or pb > 1",
-            "requires": [
-              "pb"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a primitive numeric type check for pb; string rejection belongs to ordinary form validation."
           }
         },
         {
