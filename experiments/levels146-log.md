@@ -204,3 +204,6 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   1.23.0 (emmeans) からの誤りなので reliability/bugs.json に EM1。
 - 本体で npm ci (ユーザーの許可)。esbuild の postinstall は allowScripts で走らないが動く。spec:validate を流すと、
   levels の選択肢と型の変更に仕様の契約が追いついておらず 176 件の食い違い (CI でも流れる)。6 節 (仕様と UI) の作業で直す。
+- **ユーザーの決定 (6 節の範囲)**: ① 仕様の契約を levels に追いつかせる (CI の spec:validate) と ② 共通の型 level-list は今。
+  ③ rstats-ui の部品 (level-pair-picker・level-order-picker・8 言語の入力エラー) は段階 (c) の「役割と尺度」の後に
+  (式の列の候補の取り方が決まってから 1 回で作る。rstats-ui 0.2.0 はどのみち 1.46.0 と一緒)。
