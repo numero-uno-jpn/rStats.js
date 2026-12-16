@@ -764,6 +764,11 @@
     "en": "Options for {@link kappa2}.",
     "ja": "{@link kappa2} のオプションです。"
   },
+  "Kappa2Options.levels#summary": {
+    "hash": "6de1e08b8a6e",
+    "en": "The order of the rating categories, `{ ratings: [...] }` (values matched by their text, so `1` and `\"1\"` are one\nvalue; the empty string is missing): the order and the number of the categories of the weights, every listed\ncategory counted even without ratings; the ratings may then be labels (strings). Any value not listed is an error.\nWithout it, the categories are the ratings present sorted as text, as irr's (which ignores the levels of a factor:\na difference, differences/).",
+    "ja": "評価のカテゴリの順序です。`{ ratings: [...] }` で与えます (値は文字で照合するので、`1` と `\"1\"` は同じ値です。\n空文字は欠測です)。重みに使うカテゴリの順序と数を決め、並べたカテゴリは評価がなくても数えます。このとき評価は\nラベル (文字列) でもかまいません。並べていない値はエラーです。\n与えないときは、現れた評価を文字として並べ替えたものがカテゴリです。irr と同じです (irr は因子の水準を無視します:\nR との違い、differences/)。"
+  },
   "Kappa2Options.weight#summary": {
     "hash": "e3f0c0d05af0",
     "en": "`\"unweighted\"` (default): only identical ratings agree. `\"equal\"`: weights `1 − d/(c − 1)` for levels `d` apart\n(of `c` levels); `\"squared\"`: `1 − d²/(c − 1)²`. Unambiguous abbreviations are accepted.",

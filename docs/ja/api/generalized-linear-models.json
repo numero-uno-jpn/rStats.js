@@ -110,9 +110,9 @@
     "ja": "因子ごとの対比です。{@link modelMatrix} と同じです。"
   },
   "GlmFormulaOptions.levels#summary": {
-    "hash": "566dbed7abfe",
-    "en": "Levels per factor, as in {@link modelMatrix}.",
-    "ja": "因子ごとの水準です。{@link modelMatrix} と同じです。"
+    "hash": "9c5a9c1aa74a",
+    "en": "Levels per factor, as in {@link modelMatrix}: the keys are columns, the values in order (numbers and booleans may\nbe given; values not listed are missing, their rows dropped, as in R). On a binomial response the first level is\nthe failure (R's `factor(y, levels = ...)`).",
+    "ja": "因子ごとの水準です。{@link modelMatrix} と同じです: 鍵は列で、値を順に並べます (数値や真偽値も\n与えられます。並べていない値は欠測で、その行を除きます。R と同じです)。二項の応答では 1 番目の水準が\n失敗です (R の `factor(y, levels = ...)`)。"
   },
   "GlmFormulaOptions.offset#summary": {
     "hash": "6f205ac998e7",
@@ -349,11 +349,6 @@
     "en": "A starting value of theta (R's `init.theta`). Default: {@link thetaMl} at the Poisson fit.",
     "ja": "theta の初期値です (R の `init.theta`)。既定: Poisson の当てはめでの {@link thetaMl}。"
   },
-  "GlmNbFormulaOptions.levels#summary": {
-    "hash": "566dbed7abfe",
-    "en": "Levels per factor, as in {@link modelMatrix}.",
-    "ja": "因子ごとの水準です。{@link modelMatrix} と同じです。"
-  },
   "GlmNbFormulaOptions.maxit#summary": {
     "hash": "0af60f3cd94b",
     "en": "The maximum number of alternations between the coefficients and theta, and of iterations of each fit. Default `100`.",
@@ -413,6 +408,11 @@
     "hash": "cc460b4791bd",
     "en": "Include an intercept (a column of ones before the columns of `x`). Default `true`.",
     "ja": "切片を含めます (`x` の列の前に 1 の列を加えます)。既定は `true`。"
+  },
+  "GlmOptions.levels#summary": {
+    "hash": "6f873495e2eb",
+    "en": "Matrix form: the values of a binomial response in order, `{ y: [<failure value>, <success value>] }`, as R's\n`glm(factor(y, levels = ...) ~ x, family = binomial)` (values matched by their text, so `1` and `\"1\"` are one\nvalue; the empty string is missing); `y` may then hold strings or booleans. Any value not listed and not missing\nis an error. The binomial and quasibinomial families only. Formula form: see {@link GlmFormulaOptions}.",
+    "ja": "行列の形: 二項の応答の値を順に並べたもので、`{ y: [<failure value>, <success value>] }` です。R の\n`glm(factor(y, levels = ...) ~ x, family = binomial)` と同じです (値は文字で照合するので、`1` と `\"1\"` は同じ\n値です。空文字は欠測です)。このとき `y` は文字列や真偽値でもかまいません。並べていない欠測でない値は\nエラーです。binomial と quasibinomial の族だけです。式の形: {@link GlmFormulaOptions} を見てください。"
   },
   "GlmOptions.link#summary": {
     "hash": "bf044450cca9",
@@ -694,6 +694,11 @@
     "en": "The family, as {@link glm} (default `\"gaussian\"`).",
     "ja": "分布族です。{@link glm} と同じです (既定は `\"gaussian\"`)。"
   },
+  "SvyglmOptions.levels#summary": {
+    "hash": "2c376c8599e2",
+    "en": "The values of a binomial response in order, `{ y: [<failure value>, <success value>] }`, as {@link glm}'s\n(R's `svyglm(factor(y, levels = ...) ~ x, family = quasibinomial())`); `y` may then hold strings or booleans.",
+    "ja": "二項の応答の値を順に並べたもので、`{ y: [<failure value>, <success value>] }` です。{@link glm} のものと同じです\n(R の `svyglm(factor(y, levels = ...) ~ x, family = quasibinomial())`)。このとき `y` は文字列や真偽値でもかまいません。"
+  },
   "SvyglmOptions.link#summary": {
     "hash": "bd36a3395714",
     "en": "The link, as {@link glm}.",
@@ -870,9 +875,9 @@
     "ja": "説明変数です: 行列 (行の配列で、説明変数ごとに 1 列。長さ 0 の行は、切片だけの\n  モデルの場合) またはベクトル (説明変数 1 つ)。"
   },
   "glm(1)#@param y": {
-    "hash": "48cfd547aa1d",
-    "en": "Response: a vector, or for the binomial families rows of (successes, failures).",
-    "ja": "応答変数です: ベクトル、または二項分布族の場合は (成功数, 失敗数) の行です。"
+    "hash": "312a1bda8a17",
+    "en": "Response: a vector, or for the binomial families rows of (successes, failures); with `levels.y` (binomial),\n  a vector of any two labels.",
+    "ja": "応答変数です: ベクトル、または二項分布族の場合は (成功数, 失敗数) の行です。`levels.y` を与えれば (二項)、\n  任意の 2 つのラベルのベクトルです。"
   },
   "glm(1)#summary": {
     "hash": "3d93c8cc64b7",
@@ -1290,9 +1295,9 @@
     "ja": "説明変数のベクトル、または数値の計画行列です。観測値ごとに 1 行です。"
   },
   "svyglm#@param y": {
-    "hash": "4a5cb30f6c55",
-    "en": "Numeric response vector, parallel to the rows of `x`.",
-    "ja": "数値の応答ベクトルです。`x` の行に対応します。"
+    "hash": "62310aac34d4",
+    "en": "Numeric response vector, parallel to the rows of `x` (with `levels.y`, binomial, any two labels).",
+    "ja": "数値の応答ベクトルです。`x` の行に対応します (`levels.y` を与えれば、二項で任意の 2 つのラベル)。"
   },
   "svyglm#summary": {
     "hash": "fc273091b583",

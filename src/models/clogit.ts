@@ -168,7 +168,8 @@ function test(statistic: number, df: number): CoxphTest {
  * with equal times, `ties: "breslow"` and these strata. Rows with a missing response, covariate (NaN) or set (`null`
  * or NaN) are dropped, as R's. The tests' degrees of freedom are the number of coefficients not aliased.
  * @param y The case indicator, coded as R's `Surv()` reads clogit's response: 0/1 (1 a case), 1/2 (2 a case; the coding
- *   when the largest value is 2) or true/false (true a case). Any other value is an error.
+ *   when the largest value is 2) or true/false (true a case); any other value is an error. With `levels.y`, any two
+ *   values (such as `"control"` and `"case"`).
  * @param x Numeric covariate matrix, one row per observation.
  * @param strata Matched-set label for each observation.
  * @param options See {@link ClogitOptions}; selects exact or approximate conditional likelihood.

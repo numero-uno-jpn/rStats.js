@@ -415,6 +415,7 @@ export function manyOneUTest(x: Sample, g: readonly GroupLabel[], options: ManyO
  *
  * @param x Numeric response values.
  * @param g Group label for each response value.
+ * @param options See {@link GroupLevelsOptions} (the order of the groups).
  * @category Multiple comparisons
  */
 export function dscfAllPairsTest(x: Sample, g: readonly GroupLabel[], options: GroupLevelsOptions = {}): PMCMRResult {
@@ -522,6 +523,7 @@ export function tamhaneT2Test(
  *
  * @param x Numeric response values.
  * @param g Group label for each response value.
+ * @param options See {@link GroupLevelsOptions} (the order of the groups).
  * @category Multiple comparisons
  */
 export function gamesHowellTest(x: Sample, g: readonly GroupLabel[], options: GroupLevelsOptions = {}): PMCMRResult {
@@ -552,6 +554,7 @@ export function gamesHowellTest(x: Sample, g: readonly GroupLabel[], options: Gr
  *
  * @param x Numeric response values.
  * @param g Group label for each response value.
+ * @param options See {@link GroupLevelsOptions} (the order of the groups).
  * @category Multiple comparisons
  */
 export function tukeyTest(x: Sample, g: readonly GroupLabel[], options: GroupLevelsOptions = {}): PMCMRResult {

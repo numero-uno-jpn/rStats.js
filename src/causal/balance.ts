@@ -143,7 +143,7 @@ function moments(v: readonly number[], w: readonly number[] | null, g: readonly 
  * As cobalt, an SD below sqrt(eps) ≈ 1.5e-8 (in the covariate's units) is replaced by that of the whole sample.
  * Variance ratios are treated / control. A string covariate is a factor: one binary row per level.
  *
- * @param tr - the binary treatment assignment, one value per unit.
+ * @param tr - the binary treatment assignment, one value per unit (0/1 or booleans; with `levels.tr`, any two values).
  * @param covariates - named numeric or categorical covariate columns to assess.
  * @param options - an optional matching or weighting result and balance-display settings.
  * @category Causal inference

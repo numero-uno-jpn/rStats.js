@@ -107,3 +107,25 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   のはそのまま。推奨: このまま、記録だけ)。
 - 試験 test/levels146Widen.test.ts (4 件): lm・glm・modelMatrix・multinom・polr・clm・glmer・clmm・lda (式)・xtabs・loglm・
   jonckheereTest・multiclassRoc・balTab・btm で、数・論理値の並びが文字の並びと同一の結果。
+
+### 区切り 5: 選択肢の型と鍵・null と NaN・TSDoc・日本語の API・差異の DB・手引き
+
+- option-keys.mjs --write (区切りごとに流した)。null・NaN: `levels` の型は null を含まないので、checkOptions が
+  `levels: null`・`levels: NaN` を R の NA としてエラーにする (生成の仕組みのまま、briefs/debug の json の追加は不要)。
+  中の `levels.status: null` や配列でない値は `LevelsError` ("levels.notArray")、並びの中の null・NaN・"" は
+  "levels.missingLevel"。
+- TSDoc (英語): 選択肢ごとの `levels` の説明、`@param status` などに「`levels.status` を与えれば任意の 2 つの値」、選択肢を
+  足した関数に `@param options`。`LevelsErrorId` に @category がなく api-ja の other.json ができたので足した。
+- 日本語の API: 未訳 48・stale 27 を訳した (tokens・改行の数を検査するスクリプトで確かめて書き込み)。api-ja-extract で
+  未訳 0・stale 0。
+- 差異の DB: D1488 (levels のときの "" は欠測、design-choice)、D1489 (配列の形で並びにない値はエラー、design-choice)、
+  D1490 (geeglm の factor の応答で R が止まる、r-fails)、D1491 (対照群にデータがないと PMCMRplus は次の水準を対照に
+  する、rStats.js はエラー、design-choice)、D1492 (irr の kappa2 は水準の並びを無視、rStats.js は並びで重み、
+  design-choice)。render・check は ok (1492 項目)。
+- 手引き 16 章 (英日、docs/guide/16-levels.md、試験 test/guide16.test.ts): 生存時間のイベントのラベル、多対一の対照群、
+  規則の表、前からある選択肢 (roc の levels・multiclassRoc・jonckheereTest・lda の groupLevels・btm・mediate の
+  treatValue/controlValue・crr の failcode/cencode・cuminc の cencode・timeROC の cause・btm の refcat・netmeta の
+  referenceGroup・contrast の ref) との対応表。README (英日) に 16 章。
+- **外れ**: spec:validate の ajv の部分と check-exports.mjs は、本体の node_modules に ajv と @typescript/typescript6 が
+  無く流せなかった (worktree の node_modules は本体への symlink。本体に install はしていない)。validate.mjs・
+  test-bootstrap.mjs・validate-expressions.mjs は通過。

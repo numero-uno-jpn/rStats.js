@@ -89,6 +89,11 @@
     "en": "Alternative hypothesis of each group against the control. Default `\"two.sided\"`.",
     "ja": "各群を対照と比べる際の対立仮説です。既定は `\"two.sided\"`。"
   },
+  "FrdManyOneNemenyiTestOptions.levels#summary": {
+    "hash": "c2f0749d55a4",
+    "en": "The long form (y, groups, blocks): the order of the groups, `{ groups: [...] }`, as R's `factor(groups, levels =\n...)` (values matched by their text; the empty string is missing): the first is the control group (otherwise the\nfirst sorted label). Every label must be listed.",
+    "ja": "長い形 (y, groups, blocks): 群の順序で、`{ groups: [...] }` です。R の `factor(groups, levels =\n...)` と同じです (値は文字で照合し、空文字は欠測です): 1 番目が対照群です (与えないときは並べ替えて\n最初のラベル)。すべてのラベルを並べる必要があります。"
+  },
   "GlhtDunnettOptions#summary": {
     "hash": "c250a66d17bb",
     "en": "Options of {@link glhtDunnett}.",
@@ -609,6 +614,11 @@
     "en": "Group label for each response value.",
     "ja": "各応答値の群ラベルです。"
   },
+  "dscfAllPairsTest#@param options": {
+    "hash": "487cf7ce4835",
+    "en": "See {@link GroupLevelsOptions} (the order of the groups).",
+    "ja": "{@link GroupLevelsOptions} を参照してください (群の順序)。"
+  },
   "dscfAllPairsTest#@param x": {
     "hash": "70b1d499541d",
     "en": "Numeric response values.",
@@ -788,6 +798,11 @@
     "hash": "ea97a09508e0",
     "en": "Group label for each response value.",
     "ja": "各応答値の群ラベルです。"
+  },
+  "gamesHowellTest#@param options": {
+    "hash": "487cf7ce4835",
+    "en": "See {@link GroupLevelsOptions} (the order of the groups).",
+    "ja": "{@link GroupLevelsOptions} を参照してください (群の順序)。"
   },
   "gamesHowellTest#@param x": {
     "hash": "70b1d499541d",
@@ -1085,9 +1100,14 @@
     "ja": "⟦code1⟧"
   },
   "scheffeTest#@param g": {
-    "hash": "ec5aad7ecb0b",
-    "en": "Group labels, parallel to `x` (groups in the order of the sorted labels).",
-    "ja": "群のラベルです。`x` と対応します (群は並べ替えたラベルの順序です)。"
+    "hash": "347e3f58d12a",
+    "en": "Group labels, parallel to `x` (groups in the order of the sorted labels, or of `levels.g`).",
+    "ja": "群のラベルです。`x` と対応します (群は並べ替えたラベルの順序、または `levels.g` の順序です)。"
+  },
+  "scheffeTest#@param options": {
+    "hash": "6f309af0959a",
+    "en": "See {@link GroupLevelsOptions}.",
+    "ja": "{@link GroupLevelsOptions} を参照してください。"
   },
   "scheffeTest#@param x": {
     "hash": "ecd17a6ae131",
@@ -1153,6 +1173,11 @@
     "hash": "ea97a09508e0",
     "en": "Group label for each response value.",
     "ja": "各応答値の群ラベルです。"
+  },
+  "tukeyTest#@param options": {
+    "hash": "487cf7ce4835",
+    "en": "See {@link GroupLevelsOptions} (the order of the groups).",
+    "ja": "{@link GroupLevelsOptions} を参照してください (群の順序)。"
   },
   "tukeyTest#@param x": {
     "hash": "70b1d499541d",

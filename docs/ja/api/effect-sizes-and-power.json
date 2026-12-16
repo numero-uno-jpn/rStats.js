@@ -60,14 +60,14 @@
     "ja": "{@link powerCT} と {@link ssizeCT} のための臨床試験のパイロットデータです。時間、イベントの指標、群です。"
   },
   "CTPilot.group#summary": {
-    "hash": "fc23dc64affa",
-    "en": "`\"C\"` (control) or `\"E\"` (experimental) per subject, as R's factor levels.",
-    "ja": "対象者ごとの `\"C\"` (対照) または `\"E\"` (実験) です (R の因子の水準と同じ)。"
+    "hash": "bc580d6ae267",
+    "en": "`\"C\"` (control) or `\"E\"` (experimental) per subject, as R's factor levels (other labels with `levels[\"pilot.group\"]`).",
+    "ja": "対象者ごとの `\"C\"` (対照) または `\"E\"` (実験) です (R の因子の水準と同じ。ほかのラベルは `levels[\"pilot.group\"]` で)。"
   },
   "CTPilot.status#summary": {
-    "hash": "7e3f2a3afe5c",
-    "en": "1 event, 0 censored.",
-    "ja": "1 はイベント、0 は打ち切りです。"
+    "hash": "cfd6ead70499",
+    "en": "1 event, 0 censored (other labels with `levels[\"pilot.status\"]`).",
+    "ja": "1 はイベント、0 は打ち切りです (ほかのラベルは `levels[\"pilot.status\"]` で)。"
   },
   "CTPilot.time#summary": {
     "hash": "0e9c77be7ec6",
@@ -390,14 +390,14 @@
     "ja": "{@link powerEpi}、{@link ssizeEpi}、{@link numDEpi} のためのパイロットデータです。関心のある二値共変量、\nもう 1 つの共変量、(numDEpi 以外では) 失敗の指標です。"
   },
   "EpiPilot.failureFlag#summary": {
-    "hash": "3a4e16548f1f",
-    "en": "1 failure, 0 alive (not used by numDEpi).",
-    "ja": "1 は失敗、0 は生存です (numDEpi では使いません)。"
+    "hash": "52945f078d09",
+    "en": "1 failure, 0 alive (not used by numDEpi; other labels with `levels[\"pilot.failureFlag\"]`).",
+    "ja": "1 は失敗、0 は生存です (numDEpi では使いません。ほかのラベルは `levels[\"pilot.failureFlag\"]` で)。"
   },
   "EpiPilot.x1#summary": {
-    "hash": "50a0a0a7e373",
-    "en": "The covariate of interest, 0 or 1 per subject.",
-    "ja": "関心のある共変量で、対象者ごとに 0 または 1 です。"
+    "hash": "3a52d21df445",
+    "en": "The covariate of interest, 0 or 1 per subject (other labels with `levels[\"pilot.x1\"]`).",
+    "ja": "関心のある共変量で、対象者ごとに 0 または 1 です (ほかのラベルは `levels[\"pilot.x1\"]` で)。"
   },
   "EpiPilot.x2#summary": {
     "hash": "184200369fef",
@@ -2173,6 +2173,16 @@
     "hash": "cde76e8bfd7d",
     "en": "The significance level (two-sided). Default `0.05`.",
     "ja": "有意水準です (両側)。既定は `0.05` です。"
+  },
+  "SurvivalPilotOptions#summary": {
+    "hash": "5cc82761c87a",
+    "en": "Options of the forms of {@link ssizeCT}, {@link powerCT}, {@link ssizeEpi}, {@link powerEpi} and {@link numDEpi}\nwith a pilot data set.",
+    "ja": "パイロットデータを使う {@link ssizeCT}、{@link powerCT}、{@link ssizeEpi}、{@link powerEpi}、{@link numDEpi} の形の\nオプションです。"
+  },
+  "SurvivalPilotOptions.levels#summary": {
+    "hash": "d3e0d1e45af8",
+    "en": "The values of the pilot data's columns in order, as R's `factor(x, levels = ...)` (values matched by their text,\nso `1` and `\"1\"` are one value; the empty string is missing): `\"pilot.status\": [<censored value>, <event value>]`\nand `\"pilot.group\": [<control value>, <experimental value>]` (ssizeCT, powerCT), `\"pilot.x1\": [<0 value>, <1\nvalue>]` and `\"pilot.failureFlag\": [<alive value>, <failure value>]` (ssizeEpi, powerEpi, numDEpi). The columns\nmay then hold any two labels; any value not listed and not missing is an error.",
+    "ja": "パイロットデータの列の値を順に並べたもので、R の `factor(x, levels = ...)` と同じです (値は文字で照合するので、\n`1` と `\"1\"` は同じ値です。空文字は欠測です): `\"pilot.status\": [<censored value>, <event value>]`\nと `\"pilot.group\": [<control value>, <experimental value>]` (ssizeCT、powerCT)、`\"pilot.x1\": [<0 value>, <1\nvalue>]` と `\"pilot.failureFlag\": [<alive value>, <failure value>]` (ssizeEpi、powerEpi、numDEpi)。このとき列は\n任意の 2 つのラベルでよく、並べていない欠測でない値はエラーです。"
   },
   "WpCorrelationOptions#summary": {
     "hash": "1898fb518680",

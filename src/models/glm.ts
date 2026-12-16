@@ -721,7 +721,8 @@ export function glm(formula: string, data: DataFrame, options?: GlmFormulaOption
  *
  * @param x Predictors: a matrix (array of rows, one column per predictor; rows of length 0 for a model with the
  *   intercept only) or a vector (one predictor).
- * @param y Response: a vector, or for the binomial families rows of (successes, failures).
+ * @param y Response: a vector, or for the binomial families rows of (successes, failures); with `levels.y` (binomial),
+ *   a vector of any two labels.
  *
  * @param options See {@link GlmOptions}.
  *

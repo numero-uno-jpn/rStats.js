@@ -98,7 +98,7 @@ export interface SvyglmResult {
  * rows to compare.
  * A weight of 0 is an error (an infinite inverse probability; survey drops the row but counts it in n).
  * @param x Predictor vector or numeric design matrix, with one row per observation.
- * @param y Numeric response vector, parallel to the rows of `x`.
+ * @param y Numeric response vector, parallel to the rows of `x` (with `levels.y`, binomial, any two labels).
  * @param options See {@link SvyglmOptions}; includes positive observation weights and the GLM family / link.
  * @category Generalized linear models
  * @example

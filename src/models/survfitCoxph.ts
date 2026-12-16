@@ -117,7 +117,8 @@ export interface SurvfitCoxphAt {
  * uses it, as R; with non-integer weights coxph uses it by default). Strata and counting-process data are not supported.
  * @param time Follow-up times for the Cox model.
  * @param status The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when
- *   the largest value is 2) or true/false (true an event). Any other value is an error.
+ *   the largest value is 2) or true/false (true an event); any other value is an error. With `levels.status`, any two
+ *   values.
  * @param x Numeric covariate matrix, one row per observation.
  * @param options See {@link SurvfitCoxphOptions}; `newdata` supplies covariate profiles for the predicted curves.
  * @category Survival analysis

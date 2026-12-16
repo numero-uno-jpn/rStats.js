@@ -858,8 +858,8 @@ function fitCore(
  *
  * @param time Observed time or lower interval endpoint.
  * @param event The event indicator. Right and left censoring: coded as R's `Surv()` reads it, 0/1 (1 an event), 1/2 (2 an
- *   event; the coding when the largest value is 2) or true/false (true an event), any other value an error. Interval
- *   data: 0 = right, 1 = exact, 2 = left, 3 = interval censored.
+ *   event; the coding when the largest value is 2) or true/false (true an event), any other value an error; with
+ *   `levels.event`, any two values. Interval data: 0 = right, 1 = exact, 2 = left, 3 = interval censored.
  * @param x Predictor matrix (one row per observation); the intercept is added by default.
  * @param options Distribution, censoring, weights, strata, scale, starting values and iteration controls.
  * @returns The fitted coefficients, covariance, likelihoods, score, summary table and data needed for predictions/residuals.

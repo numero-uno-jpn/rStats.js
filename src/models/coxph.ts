@@ -798,7 +798,8 @@ function zeroEventResult(rows: readonly (readonly number[])[], p: number, warnin
  *
  * @param time Follow-up/stop times; with `start`, these are the stop times.
  * @param status The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when
- *   the largest value is 2) or true/false (true an event), with or without `start`. Any other value is an error.
+ *   the largest value is 2) or true/false (true an event), with or without `start`; any other value is an error. With
+ *   `levels.status`, any two values (such as `"alive"` and `"dead"`).
  * @param x The covariate matrix, one row per observation (at least one column).
  * @param options See {@link CoxphOptions}.
  * @throws TypeError if `robust` or `control.timefix` is not a boolean. RangeError for invalid arguments, among them

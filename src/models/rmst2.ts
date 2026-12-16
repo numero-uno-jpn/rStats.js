@@ -339,8 +339,8 @@ function adjustedFit(
  * @param status The event indicator, coded as R's `Surv()` reads it within each arm: 0/1 (1 an event), 1/2 (2 an event;
  *   the coding when the arm's largest value is 2) or true/false (true an event). Values no coding defines are omitted
  *   with a warning (as survRM2). The default tau reads the events with the same coding (survRM2 counts a 1 as an event
- *   there, also in a 1/2-coded arm).
- * @param arm Treatment indicator (0 or 1; booleans are also accepted).
+ *   there, also in a 1/2-coded arm). With `levels.status`, any two values.
+ * @param arm Treatment indicator (0 or 1; booleans are also accepted; with `levels.arm`, any two values).
  * @param options Restriction time, covariates, optional matrix column names and confidence level.
  * @returns Per-arm RMST/RMTL estimates and between-arm contrasts; adjusted contrasts and coefficient tables are added
  * when covariates are supplied.

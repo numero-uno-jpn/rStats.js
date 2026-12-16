@@ -77,7 +77,11 @@ export type LevelValue = string | number | boolean;
  */
 export type LevelsOption = Readonly<Record<string, readonly LevelValue[]>>;
 
-/** The identifiers of the messages of a LevelsError, for a translation of its text (as the input errors of rstats-ui) */
+/**
+ * The identifiers of the messages of a LevelsError, for a translation of its text (as the input errors of rstats-ui)
+ *
+ * @category Data frames
+ */
 export type LevelsErrorId =
   | "levels.unlisted"
   | "levels.duplicated"

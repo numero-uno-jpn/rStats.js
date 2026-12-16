@@ -21,9 +21,9 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 計算した場合は真の値、rStats.js の値を書きます。
 
 - [R の誤り](#r-bug) (120)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (393)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (394)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (223)
-- [意図的な違い](#design-choice) (633)
+- [意図的な違い](#design-choice) (637)
 - [R に合わせた挙動](#matched) (51)
 - [対応していないもの](#unsupported) (34)
 - [補足](#note) (33)
@@ -640,6 +640,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1302 | 1.35.1 | 極端な単位の x または 1e8 + x での betareg | (`betareg`, 1.35.1): R の開始値の optim は失敗する ("non-finite value supplied by optim"、"missing value where TRUE/FALSE needed") か、その共分散が正定値になりません ("the leading minor of order 2 is not positive")。rStats.js は x の単位にもシフトにも依存しません。 | R: betareg |
 | D1435 | 1.35.1 | 欠測の共変量で止まる geepack | (`geeglm`、1.43.0): 共変量・因子・クラスタの変数に NA があると、geeglm は既定のna.omit でも止まります ("nrow(zsca) and length(y) not match"。応答の NA は除く)。rStats.js は欠けた行を除きます。experiments/fuzz1351-na-model.R (1.43.0)。 | R: geepack |
 | D1471 | 1.44.4 | nd が階数より小さい ca の要約 | (`caSummary`, 1.44.4): 階数 3 の表で R の `summary(ca(x, nd = 2))` は止まります ("non-conformable arguments")。`summary(ca(x))` は 2 軸を示し、qlt と cor は各点の慣性全体に対する割合です (experiments/hold1444/probe2.R の 1 行目で qlt 832)。rStats.js はどちらも同じ表を返します。1.44.4 より前は保持した軸だけで割っていたので、nd が階数より小さいと能動の点の qlt と cor はすべて 1000 でした。補助の点は R と同じく解の軸で測ります (nd が階数より小さいときは nd 本の軸)。 | 多変量解析; R: R 本体, ca, stats4 |
+| D1490 | 1.46.0 | factor の応答の geeglm | (応答に `levels` を与えた `geeglm`、1.46.0): rStats.js は、2 つの水準を与えた応答を 0/1 に符号化し (1 番目の水準が 0。glm の二項の factor の応答と同じ)、二項モデルを当てはめます。結果は、応答を 0/1 に直した R の geeglm と同じです。R の `geeglm(factor(y, levels = ...) ~ x, family = binomial)` は止まります (警告 "using type = \"numeric\" with a factor response will be ignored" と "'-' not meaningful for factors" の後に "NA/NaN/Inf in 'y'") (experiments/levels146/02-binary.txt)。 | R: R 本体 |
 
 <a id="r-fails-mixed-models"></a>
 
@@ -1459,6 +1460,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0889 | 1.28.0 | Williams の臨界値 | は PMCMRplus の値です (Williams の表を出力から読み取ったもの: 自由度 5〜120 と ∞、用量 2〜10、n₀/nᵢ の β による補正、自由度での線形補間)。自由度 1e6 を超えると無限大の自由度の値を使います (R は NA)。Friedman 型の検定の行列の形は、群を "1"、"2"、… と呼びます (R は列の名前)。 | R: PMCMRplus |
 | D0991 | 1.34.0 | すべて同順位の `manyOneUTest` | U 統計量は NaN です。R の single-step の調整 (pmvnorm) は NaN の限界で失敗し ("'lower' not specified or contains NA")、rStats.js はほかの順位の比較と同じく NaN を返します。 | R: PMCMRplus |
 | D1329 | 1.35.1 | 等しい p 値に対する dunnTest の段階的減少と段階的増加の調整 | (`dunnTest`, 1.35.1, 文書化済み): dunn.test は等しい p 値を比較の順に順位づけするので、調整後の値が異なります (hochberg で 0.3663 が 2 つのとき 0.7327 と 1)。rStats.js は等しい p 値の並びに最初の順位を与えます (数 ulp 以内で等しい p 値は、その ulp によって順位づけします)。 | R: dunn.test |
+| D1491 | 1.46.0 | 観測のない対照群 | (`levels` を与えた `dunnettTest`・`kwManyOneDunnTest`・`manyOneUTest`・`kwManyOneConoverTest`・`glhtDunnett`・`frdManyOneNemenyiTest`・`williamsTest`・`shirleyWilliamsTest`、1.46.0): 与えた 1 番目の水準が対照群です。それに観測がないとき、rStats.js はエラーにします ("the control group ... has no observations")。PMCMRplus は `factor(g, levels = c("zz", ...))` で空の水準を落とし、次の水準を対照にするので、比較がメッセージなしに変わります (experiments/levels146/03-order.txt)。ほかの位置の空の水準は R と同じく落とします。 | R: PMCMRplus |
 
 <a id="design-choice-effect-sizes-and-power"></a>
 
@@ -1496,6 +1498,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1446 |  | 欠測のある評定の cronbachAlpha | (`cronbachAlpha`、1.43.0): psych の `alpha` は組ごとに完全な共分散を使い、alpha を返します。rStats.js は止まります ("'x' contains missing values")。icc と同じです (D1323)。experiments/fuzz1351-na-matrix.R (1.43.0)。 | R: psych |
 | D1070 | 1.35.0 | `blandAltmanRegression`、`blandAltmanRepeated` | : 参照の R パッケージに実装がありません (SimplyAgree・MethComp・blandr は使いません)。Bland と Altman (1999、2007) に従い、R の lm と aov で同じ式を計算した値と照合しています。反復測定の分散は論文の一元配置分散分析 (REML ではない) で、負の被験者間分散は警告とともに 0 にし。限界の区間は Zou (2013) の MOVER の区間で (`"constant"` と、Zou の推定 `method: "zou"` の `"varying"`)、R の qchisq で論文の式を計算した値と照合し、論文の例を小数 2 桁で再現します (論文についての外部の読み手の説明、experiments/papers135-chatgpt-answer.md)。 | R: R 本体 |
 | D1469 | 1.44.3 | 2 項目から 1 項目を除いたときの alpha | (`cronbachAlpha`、1.44.3): 項目が 2 つのとき (定数の項目を除いて 2 つ残るときも)、`alphaDrop` は `[NaN, NaN]` です。残る 1 項目の alpha は 0/0 (k = 1 で k/(k − 1)) です。psych の `alpha.drop$raw_alpha` はここで数を返しますが、それは alpha ではなく、確かめた例では 2 項目の共分散を残った項目の分散で割った値でした(`cbind(c(1, 2, 3, 4, 2), c(2, 3, 3, 5, 2))` で 0.8333 と 0.9615)。psych の文書にも説明はありません。experiments/review1443-tests6-fix1.R (1.44.3)。 | R: psych |
+| D1492 | 1.46.0 | kappa2 のカテゴリの順序 | (`levels.ratings` を与えた `kappa2`、1.46.0): 重みつきカッパの重みは与えたカテゴリの順序に従い、並べたカテゴリはすべて、評価がなくても重みの尺度に数えます。このとき評価はラベルでもかまいません。irr の `kappa2` は因子の水準を無視し、評価のラベルを文字として並べ替えます (`factor(r, levels = c("c", "a", "b"))` でもラベルそのままと同じ値)。rStats.js の値は、評価を与えた順序の数に直した irr の値と同じです (c、a、b で 0.558011049723757。experiments/levels146/03-order.txt・04-kappa2-order.txt)。`levels` を与えないときは irr と同じです。 | R: irr |
 
 <a id="design-choice-linear-models-and-anova"></a>
 
@@ -1763,6 +1766,8 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1465 | 1.44.3 | マーカーの欠測の行が違う 2 つの当てはめの `timeROCCompare` と `timeROCAucDiff` | は "the two fits dropped different subjects with missing values: fit both on the subjects with both markers" で止まります (1.44.3。それより前は残した時間とイベントの指標だけを比べていたので、時間と状態が等しい行なら通っていました)。timeROC の `compare` は iid 表現をそのまま対象ごとに引くので、違う対象どうしを黙って対にします: 共通の行での当てはめでは 0.1107 と 0.5673 のところ、p 値は0.1948 と 0.7002 です。当てはめは確かめのために行の添字 (`timeRocData.kept`) を持ちます。experiments/review1443-tests4-fix1.R (1.44.3)。 | R: timeROC |
 | D1481 | 1.45.1 | 配列の形で、どの符号化にも当たらないイベントの値 | (`survfit`・`survdiff`・`coxph`・`survfitCoxph`・`clogit`・`survivalROC`・`survreg`、1.45.1): status (clogit では `y`) は R の `Surv()` と同じく、0/1、1/2 (最大の値が 2 のときの符号化)、true/false として読みます。どの符号化にも当たらない値 (2 と並んだ 0、3、0.5、-1、Infinity) は、見つかった値を示すエラーです。R の `Surv()` はそれを警告 "Invalid status value, converted to NA" とともに NA にし、当てはめはその行を落とします。文字の status (R: "Invalid status value, must be logical or numeric") や、数と論理値が混ざった status もエラーです。式 (survfit・coxph・survreg・coxme・survSplit の `Surv()`) は R と同じく、警告とともに NA にします (experiments/levels/01-surv-codes.txt・02-surv-rule.txt)。 | R: survivalROC |
 | D1483 | 1.45.1 | 1/2 で符号化した status での survivalROC | (`survivalROC`、1.45.1): rStats.js は status を R の `Surv()` と同じく読みます (0/1、2 をイベントとする 1/2、または true/false)。R の `survivalROC` は 0/1 の status を受け、符号化によらず 1 をイベントとして読むので、1/2 のデータでの結果は status を反転したものの結果になります (同じデータの 0/1 と論理値の符号化で AUC 0.2073 のところ 0.8787。experiments/levels/03-functions.txt・04-more.txt)。 | R: survivalROC |
+| D1488 | 1.46.0 | `levels` を与えたときの空文字 | (`levels` オプションを持つすべての関数、1.46.0): 入力や列に `levels` を与えたとき、空文字 `""` は null・undefined・NaN と同じく欠測で、水準として並べることもできません。R の `factor(x, levels = ...)` は `""` をふつうの値として扱います (並べれば水準、並べなければ NA)。ユーザーの決定 (a)-1 (2026-12-16。rStats Studio はデータファイルの空のセルを `""` として読むため) です。`levels` を与えないときは何も変わりません: 文字の列の `""` は R と同じく、それだけで 1 つの水準です。 | R: R 本体 |
+| D1489 | 1.46.0 | 配列の形で、並びにない値 | (`survfit`・`survdiff`・`coxph`・`survfitCoxph`・`survreg`・`rmst2`・`survivalROC`・`clogit`・`glm`・`svyglm`・`glmnet`・`cvGlmnet`・`btm`・`match`・`weightit`・`balTab`・`trimWeights`・`cochranQTest`・`ssizeCT`・`powerCT`・`ssizeEpi`・`powerEpi`・`numDEpi`・`cuminc`・`dunnettTest` などの群の検定・`chisqTest`・`mcnemarTest`・`kappa2`・`naiveBayes`・`lda`・`tableOneSmd`・`tapply`・`split`・`aggregate`、1.46.0): 引数に `levels` を与えたとき、欠測でも並びにもない値は、見つかった値とその行の数を示すエラーです (`LevelsError`。翻訳のためのメッセージの識別子つき)。R の `factor(x, levels = ...)` はそのような値を NA にし、関数はその行を落とします (`Surv(time, status == "dead")` のようにすれば、もう一方の値として数えます)。式は R の規則のまま (その行は欠測) です。配列では、書き漏らしたラベルが黙ってデータを変えないように、rStats.js の規則にしました (briefs/levels/design-a-levels.ja.md)。 | 一致度・信頼性・因子分析, 因果推論, データフレーム, 効果量・検出力・標本サイズ, 一般化線形モデル, 検定, 多重比較, 多変量解析, 回帰; R: glmnet, survivalROC |
 
 <a id="design-choice-meta-analysis"></a>
 

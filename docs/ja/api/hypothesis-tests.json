@@ -699,6 +699,11 @@
     "en": "Apply Yates' continuity correction (2 x 2 tables only). Default `true`.",
     "ja": "Yates の連続性補正を適用します (2 x 2 表のみ)。既定は `true`。"
   },
+  "ChisqTestOptions.levels#summary": {
+    "hash": "414e84c7319a",
+    "en": "The factor form (x, y): the order of the rows and columns, `{ x: [...], y: [...] }`, as R's\n`table(factor(x, levels = ...), factor(y, levels = ...))` (values matched by their text; the empty string is\nmissing). Every value must be listed (any other is an error); a listed level without data is a row or column of\nzeros, as in R. Without it, the levels are sorted.",
+    "ja": "因子の形 (x, y): 行と列の順序で、`{ x: [...], y: [...] }` です。R の\n`table(factor(x, levels = ...), factor(y, levels = ...))` と同じです (値は文字で照合し、空文字は\n欠測です)。すべての値を並べる必要があります (ほかの値はエラー)。並べたがデータのない水準は 0 の行または列です。\nR と同じです。与えないときは、水準を並べ替えます。"
+  },
   "ChisqTestOptions.nMinus1#summary": {
     "hash": "b0f8eba340fb",
     "en": "The 'N - 1' chi-squared test (Campbell 2007; not in R): Pearson's statistic times `(N - 1) / N`, without continuity\ncorrection, for a contingency table (2 x 2 or larger). Default `false`. An error for goodness of fit (a vector or\na matrix with one row or column), with `simulatePValue`, and with `correct: true` given explicitly (the default\ncorrection is not applied).",
@@ -918,6 +923,16 @@
     "hash": "ac51adf92ec1",
     "en": "A coordinate of {@link ciCoords}: a column of {@link coords}' result.",
     "ja": "{@link ciCoords} の座標です。{@link coords} の結果の列です。"
+  },
+  "CochranQTestOptions#summary": {
+    "hash": "9befe667982b",
+    "en": "Options of {@link cochranQTest}.",
+    "ja": "{@link cochranQTest} のオプションです。"
+  },
+  "CochranQTestOptions.levels#summary": {
+    "hash": "b5500c2f8328",
+    "en": "The values of the responses in order, `{ y: [<0 value>, <1 value>] }`, as R's `factor(x, levels = ...)` (values\nmatched by their text, so `1` and `\"1\"` are one value; the empty string is missing): the test of the responses\nrecoded to 0/1 (any two labels). Any value not listed and not missing is an error.",
+    "ja": "応答の値を順に並べたもので、`{ y: [<0 value>, <1 value>] }` です。R の `factor(x, levels = ...)` と同じです (値は\n文字で照合するので、`1` と `\"1\"` は同じ値です。空文字は欠測です): 応答を 0/1 に直した検定です (任意の\n2 つのラベル)。並べていない欠測でない値はエラーです。"
   },
   "CoordsOptions#summary": {
     "hash": "80ad8b7d8c23",
@@ -1269,6 +1284,16 @@
     "en": "Result of {@link fisherTest}. Has no `statistic` or `statisticName`, because R's\n`fisher.test()` does not return a statistic. For 2 x 2 tables, `estimate` is the\nconditional maximum likelihood estimate of the odds ratio and `confInt` its interval;\nfor larger tables only `method`, `alternative` and `pValue` are set.",
     "ja": "{@link fisherTest} の結果。`statistic` と `statisticName` はありません。R の\n`fisher.test()` は統計量を返さないためです。2 x 2 表では、`estimate` はオッズ比の\n条件付き最尤推定値で、`confInt` はその区間です。\nより大きい表では、`method`、`alternative`、`pValue` だけが設定されます。"
   },
+  "FormulaGroupLevelsOptions#summary": {
+    "hash": "14512434b419",
+    "en": "The `levels` option of the two-sample tests with a formula `y ~ g`.",
+    "ja": "式 `y ~ g` の 2 標本検定の `levels` オプションです。"
+  },
+  "FormulaGroupLevelsOptions.levels#summary": {
+    "hash": "ada06aa413a6",
+    "en": "Formula form: the order of the grouping column's levels, `{ g: [<x level>, <y level>] }` keyed by the column's\nname, as R's `y ~ factor(g, levels = ...)` (values matched by their text, so `1` and `\"1\"` are one value; the\nempty string is missing): the first level is the sample x (the difference x - y). A value not listed is missing,\nits row dropped, as in R. Not with the array form.",
+    "ja": "式の形: グループ化の列の水準の順序で、列の名前を鍵にした `{ g: [<x level>, <y level>] }` です。\nR の `y ~ factor(g, levels = ...)` と同じです (値は文字で照合するので、`1` と `\"1\"` は同じ値です。\n空文字は欠測です): 1 番目の水準が標本 x です (差は x - y)。並べていない値は欠測で、\nその行を除きます。R と同じです。配列の形では使えません。"
+  },
   "Free1wayConfintOptions#summary": {
     "hash": "41e4446453cb",
     "en": "Options for {@link free1wayConfint}.",
@@ -1358,6 +1383,11 @@
     "hash": "19c3aa8b853c",
     "en": "The exact permutation distribution (two groups, one block, no censoring). Default `false`.",
     "ja": "正確な並べ替え分布です (2 群、1 ブロック、打ち切りなし)。既定は `false` です。"
+  },
+  "Free1wayOptions.levels#summary": {
+    "hash": "f6daf86b7486",
+    "en": "The order of the groups, `{ groups: [...] }`, as R's `factor(groups, levels = ...)` (values matched by their text,\nso `1` and `\"1\"` are one value; the empty string is missing): the first is the reference (control) group of the\neffects. Every label must be listed. Without it, the groups are sorted (numbers in numeric order).",
+    "ja": "群の順序で、`{ groups: [...] }` です。R の `factor(groups, levels = ...)` と同じです (値は文字で照合するので、\n`1` と `\"1\"` は同じ値です。空文字は欠測です): 1 番目が効果の基準 (対照) 群です。すべてのラベルを\n並べる必要があります。与えないときは、群を並べ替えます (数値は数値の順)。"
   },
   "Free1wayOptions.link#summary": {
     "hash": "4a0641528323",
@@ -1624,6 +1654,16 @@
     "en": "Group label: a number or a string. A missing label (NaN, or from JavaScript `null` or `undefined`) drops its\nobservation, as R's `NA` in a factor.",
     "ja": "群のラベル: 数値または文字列です。欠測のラベル (NaN、または JavaScript の `null` や `undefined`) は、R の因子の `NA` と同じく、その観測を除きます。"
   },
+  "GroupLevelsOptions#summary": {
+    "hash": "118a1cf4858b",
+    "en": "The `levels` option of the tests on groups given as a sample and labels (x, g).",
+    "ja": "標本とラベル (x, g) で与える群の検定の `levels` オプションです。"
+  },
+  "GroupLevelsOptions.levels#summary": {
+    "hash": "f21069c96dc6",
+    "en": "The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing): the first is the control group of the many-to-one tests\n(otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every\nlabel must be listed (any other is an error); a listed label without observations has no group.",
+    "ja": "群の順序で、`{ g: [...] }` です。R の `factor(g, levels = ...)` と同じです (値は文字で照合するので、`1` と\n`\"1\"` は同じ値です。空文字は欠測です): 1 番目が多対一の検定の対照群です (与えないときは並べ替えて\n最初のラベル)。順序はペアの向きと結果の順序を決めます。すべての\nラベルを並べる必要があります (ほかの値はエラー)。並べたが観測のないラベルは群になりません。"
+  },
   "GrubbsTestOptions#summary": {
     "hash": "c0e1eac8b729",
     "en": "Options for {@link grubbsTest}.",
@@ -1775,9 +1815,9 @@
     "ja": "正確な p 値です (`\"DescTools\"` のみ)。既定: 同順位がなく、観測数が 100 以下のときに正確法。同順位がある場合は、いずれにせよ正規近似を用い、警告を出します。\n正確な分布は Mann-Whitney 分布の畳み込みです。\n値の数が 2^24 を超える場合、または 2^32 回を超える乗算と加算が必要な場合\n(216 個ずつの等しい大きさの 3 群、約 8 秒) は、`exact: true` は RangeError になります (R はどれだけ時間がかかっても計算します)。"
   },
   "JonckheereTestOptions.levels#summary": {
-    "hash": "399b400be1e3",
-    "en": "The order of the groups. Default: the labels sorted (numbers as numbers, strings by code point).",
-    "ja": "群の順序です。既定: ラベルを並べ替えたもの (数値は数値として、文字列はコードポイント順)。"
+    "hash": "fcba90a78992",
+    "en": "The order of the groups. Default: the labels sorted (numbers as numbers, strings by code point). Matched by their\ntext, as R's `factor(g, levels = ...)` (a boolean as \"TRUE\" / \"FALSE\").",
+    "ja": "群の順序です。既定: ラベルを並べ替えたもの (数値は数値として、文字列はコードポイント順)。文字で\n照合します。R の `factor(g, levels = ...)` と同じです (真偽値は \"TRUE\" / \"FALSE\")。"
   },
   "JonckheereTestOptions.variant#summary": {
     "hash": "68b217b63996",
@@ -2069,6 +2109,11 @@
     "en": "Apply the continuity correction (2 x 2 tables only). Default `true`.",
     "ja": "連続性補正を適用します (2 x 2 表のみ)。既定は `true`。"
   },
+  "McnemarTestOptions.levels#summary": {
+    "hash": "7f5897f9c093",
+    "en": "The form of two samples: the order of the categories, `{ x: [...], y: [...] }` (Bowker's test matches the rows\nand columns by position, so give both the same order), as R's `mcnemar.test(factor(x, levels = ...),\nfactor(y, levels = ...))` (values matched by their text; the empty string is missing). Every value must be listed\n(any other is an error); a listed level without data is a row or column of zeros, as in R.",
+    "ja": "2 つの標本の形: カテゴリの順序で、`{ x: [...], y: [...] }` です (Bowker の検定は行と列を位置で\n対応させるので、両方に同じ順序を与えてください)。R の `mcnemar.test(factor(x, levels = ...),\nfactor(y, levels = ...))` と同じです (値は文字で照合し、空文字は欠測です)。すべての値を並べる必要があります\n(ほかの値はエラー)。並べたがデータのない水準は 0 の行または列です。R と同じです。"
+  },
   "McnemarTestResult#summary": {
     "hash": "5aa35fd14888",
     "en": "Result of {@link mcnemarTest}. Has no `alternative`, as R's `mcnemar.test()` returns none.",
@@ -2263,6 +2308,11 @@
     "hash": "b2598e251cbf",
     "en": "Alternative hypothesis. Abbreviations are accepted. Default \"two.sided\".",
     "ja": "対立仮説です。省略形も使用できます。既定: \"two.sided\"。"
+  },
+  "PageTestOptions.levels#summary": {
+    "hash": "388eff723404",
+    "en": "The long form (x, groups, blocks): the hypothesised order of the treatments, `{ groups: [...] }`, as R's\n`factor(groups, levels = ...)` (values matched by their text; the empty string is missing). Every label must be\nlisted. Without it, the treatments are in sorted order.",
+    "ja": "長い形 (x, groups, blocks): 仮説の処理の順序で、`{ groups: [...] }` です。R の\n`factor(groups, levels = ...)` と同じです (値は文字で照合し、空文字は欠測です)。すべてのラベルを\n並べる必要があります。与えないときは、処理は並べ替えた順序です。"
   },
   "PearsonTestOptions#summary": {
     "hash": "b77dddc8f92b",
@@ -4184,10 +4234,15 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "cochranQTest#@param options": {
+    "hash": "dc8208651069",
+    "en": "See {@link CochranQTestOptions}.",
+    "ja": "{@link CochranQTestOptions} を参照してください。"
+  },
   "cochranQTest#@param y": {
-    "hash": "0ccb0e976852",
-    "en": "Blocks as rows, treatments as columns, values 0 or 1. Rows with a missing value are dropped.",
-    "ja": "ブロックを行、処理を列とし、値は 0 または 1 です。欠測値を含む行は除かれます。"
+    "hash": "380112c41c43",
+    "en": "Blocks as rows, treatments as columns, values 0 or 1 (any two labels with `levels.y`). Rows with a missing\n  value are dropped.",
+    "ja": "ブロックを行、処理を列とし、値は 0 または 1 です (`levels.y` を与えれば任意の 2 つのラベル)。欠測値を含む\n  行は除かれます。"
   },
   "cochranQTest#summary": {
     "hash": "e67e69450929",

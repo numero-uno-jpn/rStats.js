@@ -1629,8 +1629,8 @@ function nneSurvivals(time: readonly number[], status: readonly number[], marker
  *
  * @param time observed times
  * @param status The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when
- *   the largest value is 2) or true/false (true an event). Any other value is an error. (R's survivalROC reads 1 as
- *   the event whatever the coding, so its 1/2 results differ.)
+ *   the largest value is 2) or true/false (true an event); any other value is an error. With `levels.status`, any two
+ *   values. (R's survivalROC reads 1 as the event whatever the coding, so its 1/2 results differ.)
  * @param marker the marker
  * @param options `predictTime` (required), `cutValues`, `method`, `span`, `lambda` and `window`
  * @category Survival analysis

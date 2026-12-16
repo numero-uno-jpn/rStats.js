@@ -875,9 +875,9 @@
     "ja": "因子ごとの対比です (既定は `\"contr.treatment\"`)。真偽値の変数もこれを受け取ります。式の変数でない名前は、\n警告 `variable 'B' is absent, its contrast will be ignored` を出します。\n数値の変数 (応答変数を含む) はエラーです。"
   },
   "ModelMatrixOptions.levels#summary": {
-    "hash": "e4863b3798a1",
-    "en": "The order of the levels of a factor (`{ A: [\"c\", \"a\", \"b\"] }`), as `factor(x, levels = ...)` in R.",
-    "ja": "因子の水準の順序です (`{ A: [\"c\", \"a\", \"b\"] }`)。R の `factor(x, levels = ...)` と同じ指定です。"
+    "hash": "397c56043e48",
+    "en": "The order of the levels of a factor (`{ A: [\"c\", \"a\", \"b\"] }`), as `factor(x, levels = ...)` in R: values not\namong them are missing (their rows dropped). Values are matched by their text as R's `as.character` writes them,\nso numbers and booleans may be given (`{ dose: [10, 1, 5] }`, `{ smoker: [true, false] }`); the empty string is\nmissing and cannot be a level.",
+    "ja": "因子の水準の順序です (`{ A: [\"c\", \"a\", \"b\"] }`)。R の `factor(x, levels = ...)` と同じ指定です: ここにない\n値は欠測です (その行を除きます)。値は R の `as.character` が書く文字で照合するので、\n数値や真偽値も与えられます (`{ dose: [10, 1, 5] }`、`{ smoker: [true, false] }`)。空文字は\n欠測で、水準にはできません。"
   },
   "ModelMatrixResult#summary": {
     "hash": "f16202ea4d8c",

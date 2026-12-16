@@ -1,4 +1,14 @@
 {
+  "AggregateOptions#summary": {
+    "hash": "5ac8fd252e84",
+    "en": "Options of {@link aggregate}.",
+    "ja": "{@link aggregate} のオプションです。"
+  },
+  "AggregateOptions.levels#summary": {
+    "hash": "51940008db0e",
+    "en": "The levels of grouping columns in order, keyed by their names, as R's `factor(g, levels = ...)` (values matched by\ntheir text, so `1` and `\"1\"` are one value; the empty string is missing): the groups in this order (groups\nwithout rows left out, as R's aggregate). With `by`, every label must be listed (any other is an error); with a\nformula, a label not listed is missing, its row left out, as in R.",
+    "ja": "グループ化の列の水準を順に並べたもので、列の名前を鍵にします。R の `factor(g, levels = ...)` と同じです (値は\n文字で照合するので、`1` と `\"1\"` は同じ値です。空文字は欠測です)。群はこの順序に並びます (行のない群は\n除きます。R の aggregate と同じです)。`by` では、すべてのラベルを並べる必要があります (ほかの値はエラー)。\n式では、並べていないラベルは欠測で、その行を除きます。R と同じです。"
+  },
   "AggregateValue#summary": {
     "hash": "af041155f7a3",
     "en": "What the function of {@link aggregate} returns for a group: a number, an array of numbers, or named numbers.",
@@ -38,6 +48,36 @@
     "hash": "9b71b9652ac0",
     "en": "A level of a grouping factor (a label that is not missing).",
     "ja": "群を表す因子の水準 1 つです (欠測でないラベル)。"
+  },
+  "LevelValue#summary": {
+    "hash": "86985784a022",
+    "en": "A value of a level in the `levels` option: matched by its text as R's `as.character` writes it, so `true` and\n`\"TRUE\"` are the same value, as are `1` and `\"1\"`.",
+    "ja": "`levels` オプションの水準の値です。R の `as.character` が書く文字で照合するので、`true` と\n`\"TRUE\"` は同じ値で、`1` と `\"1\"` も同じ値です。"
+  },
+  "LevelsError#summary": {
+    "hash": "b945948f9dfe",
+    "en": "An error of the `levels` option or of the values it codes: a RangeError (a TypeError's cases, a list that is not an\narray or values of mixed types, are RangeErrors too, so that one class catches them) with the identifier of its\nmessage and the parameters of the text, for a translation (the input errors of rstats-ui).",
+    "ja": "`levels` オプション、またはそれが符号化する値のエラーです。RangeError で (TypeError に当たる場合、つまり\n配列でない並びや種類の混ざった値も RangeError にし、1 つのクラスで捕まえられるようにします)、メッセージの\n識別子と文の引数を持ちます。翻訳のためです (rstats-ui の入力エラーと同じ)。"
+  },
+  "LevelsError.messageId#summary": {
+    "hash": "f9ed300d0b50",
+    "en": "The identifier of the message, such as `\"levels.unlisted\"`",
+    "ja": "メッセージの識別子です。`\"levels.unlisted\"` などです。"
+  },
+  "LevelsError.params#summary": {
+    "hash": "d2e3586fa1ee",
+    "en": "The parameters of the message: `fn`, `name`, `levels`, `found` and others by message",
+    "ja": "メッセージの引数です: `fn`、`name`、`levels`、`found` と、メッセージごとのほかのもの"
+  },
+  "LevelsErrorId#summary": {
+    "hash": "1632592c40c2",
+    "en": "The identifiers of the messages of a LevelsError, for a translation of its text (as the input errors of rstats-ui)",
+    "ja": "LevelsError のメッセージの識別子です。その文の翻訳のためです (rstats-ui の入力エラーと同じ)"
+  },
+  "LevelsOption#summary": {
+    "hash": "d096d6d38ecb",
+    "en": "The `levels` option: for each input, its values in order (R's `factor(x, levels = ...)`). In the array forms the\nkeys are the names of the arguments (`status`, `g`; a nested argument as `\"pilot.status\"`), in the formulas the\nnames of the columns. For a binary input the list is `[the value for 0, the value for 1]`; for a categorical input\nthe first value is the reference (the control group or base category) and the order is that of the result.",
+    "ja": "`levels` オプションです: 入力ごとに、その値を順に並べたもの (R の `factor(x, levels = ...)`)。配列の形では\n鍵は引数の名前 (`status`、`g`。入れ子の引数は `\"pilot.status\"`)、式では\n列の名前です。2 値の入力では並びは `[the value for 0, the value for 1]` です。多値の入力では\n1 番目の値が基準 (対照群や基準カテゴリ) で、順序は結果の順序です。"
   },
   "MergeOptions#summary": {
     "hash": "99430c21a760",
@@ -209,6 +249,11 @@
     "en": "With several factors, leave out the combinations without a row. Default `false`.",
     "ja": "複数の因子があるとき、行がない組み合わせを除きます。既定は `false`。"
   },
+  "SplitOptions.levels#summary": {
+    "hash": "7277b349015e",
+    "en": "The levels of the grouping factor in order, `{ f: [...] }` (with several factors `\"f[0]\"`, `\"f[1]\"`, ...), as R's\n`split(x, factor(f, levels = ...))` (values matched by their text; the empty string is missing): the groups in\nthis order, a listed level without rows an empty group (unless `drop`), as in R. Every label must be listed (any\nother is an error).",
+    "ja": "グループ化の因子の水準を順に並べたもので、`{ f: [...] }` です (因子が複数なら `\"f[0]\"`、`\"f[1]\"`、...)。R の\n`split(x, factor(f, levels = ...))` と同じです (値は文字で照合し、空文字は欠測です): 群はこの\n順序で、並べたが行のない水準は空の群です (`drop` でないとき)。R と同じです。すべての\nラベルを並べる必要があります (ほかの値はエラー)。"
+  },
   "SplitOptions.sep#summary": {
     "hash": "326f0f53d829",
     "en": "The separator of the levels in the names of combinations. Default `\".\"`.",
@@ -223,6 +268,16 @@
     "hash": "4f5890da81e3",
     "en": "The columns to keep, in this order. Default: all, in their order.",
     "ja": "残す列を、この順で指定します。既定: すべての列を、元の順で残します。"
+  },
+  "TapplyOptions#summary": {
+    "hash": "bd2c568258a0",
+    "en": "Options of {@link tapply}.",
+    "ja": "{@link tapply} のオプションです。"
+  },
+  "TapplyOptions.levels#summary": {
+    "hash": "dea25b208292",
+    "en": "The levels of the grouping factor in order, `{ index: [...] }` (with several factors `\"index[0]\"`, `\"index[1]\"`,\n...), as R's `factor(g, levels = ...)` (values matched by their text, so `1` and `\"1\"` are one value; the empty\nstring is missing): every level is a cell (a level without rows gets no value, as R's NA), in this order. Every\nlabel must be listed (any other is an error).",
+    "ja": "グループ化の因子の水準を順に並べたもので、`{ index: [...] }` です (因子が複数なら `\"index[0]\"`、`\"index[1]\"`、\n...)。R の `factor(g, levels = ...)` と同じです (値は文字で照合するので、`1` と `\"1\"` は同じ値です。空文字は\n欠測です): どの水準もセルになり (行のない水準は値を持ちません。R の NA と同じ)、この順序に並びます。すべての\nラベルを並べる必要があります (ほかの値はエラー)。"
   },
   "TapplyResult#summary": {
     "hash": "39e56cf30773",

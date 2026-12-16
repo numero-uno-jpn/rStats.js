@@ -1090,14 +1090,14 @@
     "ja": "当てはめ済みモデルの代わりに、一つ抜き交差検証による予測結果を返します。既定: false。"
   },
   "LdaOptions.groupLevels#summary": {
-    "hash": "ed81e57b46fc",
-    "en": "Declared class levels, in their order; unused levels remain in `lev` and produce warnings. An observation whose\nclass is not among them is missing (its row is dropped, or an error with `naAction: \"fail\"`), as R's\n`factor(g, levels =)` makes it NA.",
-    "ja": "宣言するクラス水準で、この順に並べます。未使用の水準も `lev` に残り、警告が発生します。クラスがこれらにない観測は\n欠測とし (その行を落とします。`naAction: \"fail\"` ではエラー)、R の\n`factor(g, levels =)` が NA にするのと同じです。"
+    "hash": "9538a8965374",
+    "en": "Declared class levels, in their order; unused levels remain in `lev` and produce warnings. An observation whose\nclass is not among them is missing (its row is dropped, or an error with `naAction: \"fail\"`), as R's\n`factor(g, levels =)` makes it NA. Kept as another name of `levels` for the classes (1.46.0; not with them):\nprefer `levels`.",
+    "ja": "宣言するクラス水準で、この順に並べます。未使用の水準も `lev` に残り、警告が発生します。クラスがこれらにない観測は\n欠測とし (その行を落とします。`naAction: \"fail\"` ではエラー)、R の\n`factor(g, levels =)` が NA にするのと同じです。クラスの `levels` の別名として残します (1.46.0。両方は与えられません):\n`levels` を使ってください。"
   },
   "LdaOptions.levels#summary": {
-    "hash": "273f281ae9d8",
-    "en": "Explicit factor levels for formula variables.",
-    "ja": "式の変数に対する明示的な因子水準。"
+    "hash": "5e2a38b4235e",
+    "en": "The values in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"` are one\nvalue; the empty string is missing). Matrix form: `{ grouping: [...] }`, the order of the classes (that of `lev`,\nthe means and the posterior probabilities); every class must be listed (any other is an error), an unused one\nremains in `lev` with a warning. Formula form: keyed by columns, the response's the order of the classes (a value\nnot listed is missing, its row dropped, as in R) and the factors' the order of their levels.",
+    "ja": "値を順に並べたもので、R の `factor(x, levels = ...)` と同じです (値は文字で照合するので、`1` と `\"1\"` は同じ\n値です。空文字は欠測です)。行列の形: `{ grouping: [...] }` で、クラスの順序です (`lev`、\n平均、事後確率の順序)。すべてのクラスを並べる必要があり (ほかの値はエラー)、使われないクラスは警告とともに\n`lev` に残ります。式の形: 列を鍵にし、応答のものはクラスの順序 (並べていない値は欠測で、その行を除きます。R と同じ)、\n因子のものは水準の順序です。"
   },
   "LdaOptions.method#summary": {
     "hash": "4b7bf5f3ba55",
@@ -1660,9 +1660,9 @@
     "ja": "カテゴリの予測変数のラプラス平滑化です (e1071 の `laplace`)。すべての度数に足します。既定は 0 です"
   },
   "NaiveBayesOptions.levels#summary": {
-    "hash": "8667e51c8ce3",
-    "en": "The levels of categorical columns (and of the class), in order; otherwise their sorted distinct values",
-    "ja": "カテゴリの列 (と級) の水準を順に与えます。与えないときは、異なる値を並べ替えたものです"
+    "hash": "b1d2152d72de",
+    "en": "The levels of categorical columns (and of the class), in order; otherwise their sorted distinct values. Values\nare matched by their text (numbers and booleans may be given). The class of the form (x, y) is `y`\n(`{ y: [...] }`, the order of `levels` and the posterior probabilities): every class must then be listed (any\nother value is an error, 1.46.0; the empty string is missing).",
+    "ja": "カテゴリの列 (とクラス) の水準を順に与えます。与えないときは、異なる値を並べ替えたものです。値は\n文字で照合します (数値や真偽値も与えられます)。(x, y) の形のクラスは `y` です\n(`{ y: [...] }`。`levels` と事後確率の順序): このときはすべてのクラスを並べる必要があります (ほかの\n値はエラー、1.46.0。空文字は欠測です)。"
   },
   "NaiveBayesPredictOptions#summary": {
     "hash": "7e2c5099ceb7",

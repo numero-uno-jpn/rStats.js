@@ -427,7 +427,8 @@ export function curveMedian(time: readonly number[], curve: readonly number[]): 
  *
  * @param time Follow-up times, or stop times when `options.start` is supplied.
  * @param status The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when
- *   the largest value is 2) or true/false (true an event). Any other value is an error.
+ *   the largest value is 2) or true/false (true an event); any other value is an error. With `levels.status`, any two
+ *   values (such as `"alive"` and `"dead"`).
  * @param options See {@link SurvfitOptions}.
  * @returns Time-row estimates, pointwise limits, per-stratum medians and restricted-mean summaries.
  *

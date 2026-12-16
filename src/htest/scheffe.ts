@@ -34,7 +34,8 @@ const KENDALL_W_KEYS = ["correct"] as const;
  * (R's result is NA there).
  *
  * @param x Response values (missing values are dropped).
- * @param g Group labels, parallel to `x` (groups in the order of the sorted labels).
+ * @param g Group labels, parallel to `x` (groups in the order of the sorted labels, or of `levels.g`).
+ * @param options See {@link GroupLevelsOptions}.
  *
  * @example
  * ```ts
