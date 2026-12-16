@@ -673,7 +673,7 @@ function metaSummary(x: Obj, ctx: Ctx): Block[] {
       pValue: "",
     });
     head.push({ type: "table", title: msg("pooledEstimates"),
-      columns: [{ term: measure }, { label: "stdError" }, { label: "confInt" }, { label: "statistic" }, { label: "pValue" }],
+      columns: [{ term: measure }, { label: "SE" }, { label: "confInt" }, { label: "statistic" }, { label: "pValue" }],
       rowNames: pooledRows.map((r) => r.name),
       cells: pooledRows.map((r) => [r.effect, r.se, r.interval, r.statistic, r.pValue]) });
   }
@@ -682,7 +682,7 @@ function metaSummary(x: Obj, ctx: Ctx): Block[] {
     const labels = isStrArray(studyLabels) && studyLabels.length === effects.length ? studyLabels : Array.from(effects, (_, i) => String(i + 1));
     const wc = isNumArray(x["w.common"]) && x["w.common"].length === effects.length ? x["w.common"] : undefined;
     const wr = isNumArray(x["w.random"]) && x["w.random"].length === effects.length ? x["w.random"] : undefined;
-    const columns: Text[] = [{ term: measure }, { label: "stdError" }, ...(wc ? [{ label: "w.common" }] : []), ...(wr ? [{ label: "w.random" }] : [])];
+    const columns: Text[] = [{ term: measure }, { label: "SE" }, ...(wc ? [{ label: "w.common" }] : []), ...(wr ? [{ label: "w.random" }] : [])];
     head.push({ type: "table", title: msg("studyEstimates"),
       columns,
       rowNames: [...labels],
