@@ -1583,9 +1583,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "power < 0 or power > 1",
+            "expression": "options.power < 0 or options.power > 1",
             "requires": [
-              "power"
+              "options.power"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1598,9 +1598,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "not (isFinite(sd) and sd > 0)",
+            "expression": "not (isFinite(options.sd) and options.sd > 0)",
             "requires": [
-              "sd"
+              "options.sd"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1613,9 +1613,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "n < 2",
+            "expression": "options.n < 2",
             "requires": [
-              "n"
+              "options.n"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1636,9 +1636,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "not (isFinite(tol) and tol > 0)",
+            "expression": "not (isFinite(options.tol) and options.tol > 0)",
             "requires": [
-              "tol"
+              "options.tol"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1925,9 +1925,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "f < 0",
+            "expression": "options.f < 0",
             "requires": [
-              "f"
+              "options.f"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1940,9 +1940,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "k < 2",
+            "expression": "options.k < 2",
             "requires": [
-              "k"
+              "options.k"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1955,9 +1955,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "n < 2",
+            "expression": "options.n < 2",
             "requires": [
-              "n"
+              "options.n"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1992,9 +1992,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "not isFinite(df) or df <= 0",
+            "expression": "not isFinite(options.df) or options.df <= 0",
             "requires": [
-              "df"
+              "options.df"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2007,9 +2007,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "w < 0",
+            "expression": "options.w < 0",
             "requires": [
-              "w"
+              "options.w"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2022,9 +2022,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "N < 1",
+            "expression": "options.N < 1",
             "requires": [
-              "N"
+              "options.N"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2051,9 +2051,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "f2 < 0",
+            "expression": "options.f2 < 0",
             "requires": [
-              "f2"
+              "options.f2"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2066,9 +2066,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "u < 1",
+            "expression": "options.u < 1",
             "requires": [
-              "u"
+              "options.u"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2081,9 +2081,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "v < 1",
+            "expression": "options.v < 1",
             "requires": [
-              "v"
+              "options.v"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2146,9 +2146,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "r > 1 or r < -1",
+            "expression": "options.r > 1 or options.r < -1",
             "requires": [
-              "r"
+              "options.r"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2593,9 +2593,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "level <= 0 or level >= 100",
+            "expression": "options.level <= 0 or options.level >= 100",
             "requires": [
-              "level"
+              "options.level"
             ],
             "status": "pending",
             "certainty": "deterministic"
