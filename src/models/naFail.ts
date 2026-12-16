@@ -90,9 +90,9 @@ export function testFormulaData<T>(formula: string, data: object, naAction: unkn
 
 /**
  * Records in `sink` (or a new sink for the rows of the data) the reasons of the rows left out by a fit whose model
- * frame does not record them (its own frame): a missing value in a column of the data that the formula uses, and a
- * missing weight in the column `weights` names. Rows already recorded keep their reasons. A formula the parser does not
- * take records nothing.
+ * frame does not record them (its own frame): a missing value in a column of the data that the formula uses, a
+ * missing weight (`weights`: a column's name or one value per row) and a weight of 0 (the row is kept but not counted
+ * as used). Rows already recorded keep their reasons. A formula the parser does not take records nothing.
  */
 export function formulaMissing(formula: string, data: object, sink?: Usage, weights?: unknown): Usage {
   const n = frameRows(data) ?? 0;
@@ -107,10 +107,15 @@ export function formulaMissing(formula: string, data: object, sink?: Usage, weig
   }
   const miss = (v: unknown): boolean => v === null || v === undefined || (typeof v === "number" && Number.isNaN(v));
   const cols = data as Record<string, ArrayLike<unknown>>;
+  const w: ArrayLike<unknown> | undefined =
+    typeof weights === "string" ? (Object.hasOwn(cols, weights) ? cols[weights] : undefined)
+    : Array.isArray(weights) || ArrayBuffer.isView(weights) ? (weights as ArrayLike<unknown>) : undefined;
   for (let i = 0; i < n; i++) {
     if (u.has(i)) continue;
     for (const k of named) if (miss(cols[k]![i])) u.drop(i, "missing", k);
-    if (!u.has(i) && typeof weights === "string" && Object.hasOwn(cols, weights) && miss(cols[weights]![i])) u.drop(i, "missingWeight", "(weights)");
+    if (u.has(i) || w === undefined || w.length !== n) continue;
+    if (miss(w[i])) u.drop(i, "missingWeight", "(weights)");
+    else if (w[i] === 0) u.drop(i, "zeroWeight", "(weights)");
   }
   return u;
 }
