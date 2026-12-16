@@ -312,6 +312,75 @@ export function columnsUsage(n: number, columns: Readonly<Record<string, ArrayLi
   return u;
 }
 
+/** Whether a value is missing: null, undefined or NaN, or an array (a row) holding one */
+function isMissingValue(v: unknown): boolean {
+  if (v === null || v === undefined || (typeof v === "number" && Number.isNaN(v))) return true;
+  return (Array.isArray(v) || ArrayBuffer.isView(v)) && Array.from(v as ArrayLike<unknown>).some(isMissingValue);
+}
+
+/**
+ * The counts of a fit of parallel arrays whose rows used are known (`kept`, 0-based): each row left out gets the
+ * variables of `variables` missing there (with the reason given, default "missing"; a row without one: "missing"
+ * without a variable). With `id` (the subject of each row, counting process data), the part `subject` counts the
+ * subjects: those with no row used are left out (their indices in the order of first appearance). A row used with a
+ * weight of 0 (`weights`) is recorded as such.
+ */
+export function keptUsage(
+  n: number,
+  kept: Iterable<number>,
+  variables: readonly { name: string; values: ArrayLike<unknown> | undefined; reason?: DataDropReason }[],
+  id?: ArrayLike<unknown>,
+  weights?: ArrayLike<unknown>,
+): DataUsage {
+  const used = new Set(kept);
+  const u = new Usage("row", n);
+  for (let i = 0; i < n; i++) {
+    if (used.has(i)) {
+      // a row of weight 0 is kept but not counted as used
+      if (weights?.[i] === 0) u.drop(i, "zeroWeight", "(weights)");
+      continue;
+    }
+    for (const v of variables) if (v.values !== undefined && isMissingValue(v.values[i])) u.drop(i, v.reason ?? "missing", v.name);
+    if (!u.has(i)) u.drop(i, "missing");
+  }
+  if (id !== undefined) u.parts.set("subject", subjectUsage(id, used));
+  return u.build();
+}
+
+/**
+ * The counts of the subjects of counting process data: the subjects (distinct ids, not missing, in the order of first
+ * appearance) with a row among `usedRows` are used, the others left out (their indices in that order); a row without
+ * an id belongs to no subject
+ */
+export function subjectUsage(id: ArrayLike<unknown>, usedRows: ReadonlySet<number> | Iterable<number>): DataUsage {
+  const used = usedRows instanceof Set ? (usedRows as ReadonlySet<number>) : new Set(usedRows);
+  const order = new Map<string, number>();
+  const hasUsed = new Set<number>();
+  for (let i = 0; i < id.length; i++) {
+    const v = id[i];
+    if (isMissingValue(v)) continue;
+    const key = `${typeof v}:${String(v)}`;
+    let k = order.get(key);
+    if (k === undefined) order.set(key, (k = order.size));
+    if (used.has(i)) hasUsed.add(k);
+  }
+  const u = new Usage("subject", order.size);
+  for (let k = 0; k < order.size; k++) if (!hasUsed.has(k)) u.drop(k, "missing");
+  return u.build();
+}
+
+/**
+ * Adds to a fit's counts (unit "row") the part `subject` of the subjects given by `id` (one per input row), from the
+ * rows the counts say were used; the fit is returned
+ */
+export function withSubjects<T extends object>(fit: T, id: ArrayLike<unknown> | undefined): T {
+  const u = usageOf(fit);
+  if (id === undefined || u === undefined || u.unit !== "row" || id.length !== u.nInput) return fit;
+  const out = new Set(u.dropped.filter((d) => d.reason !== "zeroWeight").flatMap((d) => d.rows));
+  const used = Array.from({ length: u.nInput }, (_, i) => i).filter((i) => !out.has(i));
+  return attachUsage(fit, { ...u, parts: { ...u.parts, subject: subjectUsage(id, used) } });
+}
+
 /** The counts of an input of `n` units of which none was left out */
 export function fullUsage(n: number, unit: DataUsageUnit = "row"): DataUsage {
   return { unit, nInput: n, nUsed: n, dropped: [] };
