@@ -28,6 +28,14 @@ function setSemantic(target, source, context) {
     summary.roleFields++;
   }
   if (source.evidence) target.notes = [...new Set([...(target.notes ?? []), "Semantic evidence: " + source.evidence])];
+  // Match scaffold.finish(): semantic fields precede a sorted provenance object, which is always last.
+  if (target.provenance) {
+    const { provenance, ...rest } = target;
+    target.provenance = Object.fromEntries(Object.entries(provenance).filter(([key]) => Object.hasOwn(rest, key)).sort(([a], [b]) => a.localeCompare(b)));
+    for (const key of Object.keys(target)) if (key !== "provenance") delete target[key];
+    Object.assign(target, rest);
+    target.provenance = Object.fromEntries(Object.entries(provenance).filter(([key]) => Object.hasOwn(rest, key)).sort(([a], [b]) => a.localeCompare(b)));
+  }
 }
 async function walk(dir) {
   try { return (await readdir(dir, { withFileTypes: true })).sort((a,b)=>a.name.localeCompare(b.name)).flatMap((entry) => entry.isDirectory() ? [] : entry.name.endsWith(".json") ? [resolve(dir,entry.name)] : []); }

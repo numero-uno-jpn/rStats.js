@@ -102,7 +102,17 @@ function evaluateNode(node, context) {
   }
   return undefined;
 }
-export function evaluatePreflightExpression(expression, context = {}) {
+function hasPath(context, path) {
+  let value = context;
+  for (const segment of path.split(".")) {
+    if (!value || typeof value !== "object" || !Object.hasOwn(value, segment)) return false;
+    value = value[segment];
+  }
+  return true;
+}
+export function evaluatePreflightExpression(expression, context = {}, options = {}) {
   const ast = typeof expression === "string" ? parsePreflightExpression(expression) : expression;
+  // An omitted optional input means its condition cannot apply; an explicitly present but unreadable value stays unknown.
+  if ((options.requires ?? []).some((path) => !hasPath(context, path))) return false;
   return evaluateNode(ast, context);
 }

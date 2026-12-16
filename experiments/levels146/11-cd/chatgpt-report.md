@@ -22,3 +22,15 @@
 - 件数 (今回の代表例): 直接 role 3 欄、columnRoles 既存 7、mapKey role 既存 5。preflight 式 2、unsupported 1。未判定の全体数は区切り A の対象外。
 - 検査: JSON 形式と変更内容の組み立てを確認。Node 実行、`spec:validate`、`spec:ui-metadata`、`scaffold --check` はこの環境から実行していないため、check-1 の再検査結果は未確認。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、入口指示書、設計書、当該 repo の契約・TSDoc・入力一覧のみを根拠にした。関数本体・ソース抜粋は参照していない。
+
+## 区切り A — check-2 対応 (2026-12-16)
+
+- 回答した check: **check-2**。残る 2 点と追加要望 1 点を反映。
+- scaffold の鍵順: `apply-overlays.mjs` の semantic 欄は、値を維持したまま scaffold と同様に provenance を最後へ移し、内部鍵も整列する。
+- Choice Q2: **採用** — 未指定の optional 入力は既定値があれば適用し、既定値もない入力が `requires` にあれば条件を false とする。入力が明示されているのに adapter 等で値を読めない場合だけ unknown とする。他案は未指定も unknown とする方式だが、未指定 option に由来する誤警告を生むため採らない。
+- 評価器と verifier: `evaluatePreflightExpression` に `requires` の存在判定を追加。verifier は contract の option default を補い、明示的な undefined と未指定を区別する。coxph の confLevel は 0.95、weights 未指定は条件 false となる。
+- baseline の不足: overload に適合する base call が 0 件の場合は `noBaselineCalls` として独立集計し、failures JSON に `no-baseline-call-for-overload` を記録。評価値 null/unknown と混同しない。
+- 自己試験: optional input 未指定、既定値、明示的に読めない値の 3 状態を追加。
+- 件数: check-2 時点の代表条件は式 2、unsupported 1。check-2 で報告された 2 件は、trigger 真かつ baseline 偽になる設計。再実行結果は未取得のため verified 件数は未確定。baseline call 不足は新しい独立カウンタ。
+- 検査: この実行環境では Node/npm を起動できず、`scaffold --check`・`spec:validate`・自己試験・verifier の再実行は未確認。check-2 の通過報告を受けて修正したが、再検査を通過したとは主張しない。
+- クリーンルーム確認: R・R パッケージ・GPL ソースを参照せず、入口指示書、設計書、契約・TSDoc、check-2 の検査結果のみを根拠にした。関数本体・ソース抜粋は参照していない。

@@ -17,7 +17,7 @@ let files = [];
 try { files = (await readdir(overlayDir)).filter((name) => name.endsWith(".json")).sort(); }
 catch (error) { if (error.code !== "ENOENT") throw error; }
 const failures = [];
-const summary = { conditions: 0, expressions: 0, unsupported: 0, triggerTrue: 0, baselineFalse: 0, verified: 0 };
+const summary = { conditions: 0, expressions: 0, unsupported: 0, triggerTrue: 0, baselineFalse: 0, noBaselineCalls: 0, baselineUnknown: 0, verified: 0 };
 function decode(value) {
   if (Array.isArray(value)) return value.map(decode);
   if (!value || typeof value !== "object") return value;
@@ -30,7 +30,18 @@ function decode(value) {
 }
 function namedValues(overload, args) {
   const values = {};
-  (overload.arguments ?? []).forEach((arg, index) => { if (index < args.length) values[arg.id] = decode(args[index]); });
+  (overload.arguments ?? []).forEach((arg, index) => {
+    if (index < args.length) values[arg.id] = decode(args[index]);
+    else if (arg.default !== undefined) values[arg.id] = decode(arg.default);
+  });
+  const optionsArg = (overload.arguments ?? []).find((arg) => arg.id === "options");
+  if (optionsArg) {
+    const options = values.options && typeof values.options === "object" ? { ...values.options } : {};
+    for (const option of optionsArg.options ?? []) {
+      if (!Object.hasOwn(options, option.id) && option.default !== undefined) options[option.id] = decode(option.default);
+    }
+    if (args.length <= optionsArg.position - 1 || values.options !== undefined) values.options = options;
+  }
   return values;
 }
 for (const name of files) {
@@ -60,7 +71,7 @@ for (const name of files) {
         const candidates = sourceEntry.overloads.includes(overloadId) && Array.isArray(triggerArgs)
           ? [triggerArgs] : [];
         for (const args of candidates) {
-          const value = evaluatePreflightExpression(item.preflight.expression, namedValues(overload, args));
+          const value = evaluatePreflightExpression(item.preflight.expression, namedValues(overload, args), { requires: item.preflight.requires });
           if (value === true) triggerPass = true;
         }
         for (const call of baseEntry?.calls ?? []) {
@@ -68,16 +79,18 @@ for (const name of files) {
           const required = overload.arguments.filter((arg) => arg.required).length;
           const maximum = overload.arguments.some((arg) => arg.rest) ? Infinity : overload.arguments.length;
           if (args.length < required || args.length > maximum) continue;
-          testedBaseline.push(evaluatePreflightExpression(item.preflight.expression, namedValues(overload, args)));
+          testedBaseline.push(evaluatePreflightExpression(item.preflight.expression, namedValues(overload, args), { requires: item.preflight.requires }));
         }
       }
       if (triggerPass) summary.triggerTrue++;
       const baselinePass = testedBaseline.length > 0 && testedBaseline.every((value) => value === false);
+      if (testedBaseline.length === 0) summary.noBaselineCalls++;
+      else if (testedBaseline.some((value) => value === undefined)) summary.baselineUnknown++;
       if (baselinePass) summary.baselineFalse++;
       if (triggerPass && baselinePass) {
         summary.verified++;
         if (process.argv.includes("--write")) item.preflight.status = "verified";
-      } else failures.push({ file: name, function: entry.function, index: item.index, triggerTrue: triggerPass, baselineResults: testedBaseline });
+      } else failures.push({ file: name, function: entry.function, index: item.index, triggerTrue: triggerPass, baselineResults: testedBaseline, reason: testedBaseline.length === 0 ? "no-baseline-call-for-overload" : testedBaseline.some((value) => value === undefined) ? "baseline-undetermined" : "trigger-or-baseline-mismatch" });
     }
   }
   if (process.argv.includes("--write")) await writeFile(resolve(overlayDir, name), JSON.stringify(overlay, null, 2) + "\n");
