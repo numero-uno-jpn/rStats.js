@@ -16,17 +16,31 @@
         {
           "index": 1,
           "when": "n is below 2",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.n < 2",
+            "requires": [
+              "options.n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 2,
           "when": "n is not an integer",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isInteger(options.n)",
+            "requires": [
+              "options.n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -78,49 +92,97 @@
         {
           "index": 0,
           "when": "power is not strictly between 0 and 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "power <= 0 or power >= 1",
+            "requires": [
+              "power"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "k is zero or negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "k <= 0",
+            "requires": [
+              "k"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 2,
           "when": "pE is outside [0, 1]",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "pE < 0 or pE > 1",
+            "requires": [
+              "pE"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 3,
           "when": "pC is outside [0, 1]",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "pC < 0 or pC > 1",
+            "requires": [
+              "pC"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 4,
           "when": "RR is zero or negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "RR <= 0",
+            "requires": [
+              "RR"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 5,
           "when": "options.alpha is outside [0, 1]",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "alpha < 0 or alpha > 1",
+            "requires": [
+              "alpha"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -148,9 +210,16 @@
         {
           "index": 0,
           "when": "power is not strictly between 0 and 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "power <= 0 or power >= 1",
+            "requires": [
+              "power"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -164,9 +233,16 @@
         {
           "index": 2,
           "when": "theta is not positive",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "theta <= 0",
+            "requires": [
+              "theta"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -194,17 +270,33 @@
         {
           "index": 0,
           "when": "power is outside [0, 1]",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "power < 0 or power > 1",
+            "requires": [
+              "power"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "theta is zero or negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "theta <= 0",
+            "requires": [
+              "theta"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -218,9 +310,17 @@
         {
           "index": 3,
           "when": "alpha is outside [0, 1]",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "options.alpha < 0 or options.alpha > 1",
+            "requires": [
+              "options.alpha"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -248,9 +348,16 @@
         {
           "index": 1,
           "when": "nmax is not a positive integer",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isInteger(options.nmax) and options.nmax > 0)",
+            "requires": [
+              "options.nmax"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -278,9 +385,16 @@
         {
           "index": 0,
           "when": "power is not strictly between 0 and 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "power <= 0 or power >= 1",
+            "requires": [
+              "power"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -450,9 +564,17 @@
         {
           "index": 1,
           "when": "confInt is not strictly between 0 and 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "confInt <= 0 or confInt >= 1",
+            "requires": [
+              "confInt"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -514,9 +636,18 @@
         {
           "index": 3,
           "when": "confInt is not strictly between 0 and 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02",
+              "sig-03"
+            ],
+            "expression": "confInt <= 0 or confInt >= 1",
+            "requires": [
+              "confInt"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -576,9 +707,16 @@
         {
           "index": 2,
           "when": "span is negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "span < 0",
+            "requires": [
+              "span"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -992,17 +1130,31 @@
         {
           "index": 1,
           "when": "level is not strictly between 0 and 1",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "level <= 0 or level >= 1",
+            "requires": [
+              "level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 2,
           "when": "nSim is not a positive integer",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isInteger(nSim) and nSim > 0)",
+            "requires": [
+              "nSim"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -1022,9 +1174,16 @@
         {
           "index": 1,
           "when": "level is not strictly between 0 and 1",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "level <= 0 or level >= 1",
+            "requires": [
+              "level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -1090,9 +1249,16 @@
         {
           "index": 3,
           "when": "nSim is not an integer",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isInteger(nSim)",
+            "requires": [
+              "nSim"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -1360,25 +1526,46 @@
         {
           "index": 0,
           "when": "alpha is not strictly between 0 and 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "alpha <= 0 or alpha >= 1",
+            "requires": [
+              "alpha"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "beta is not strictly between 0 and 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "beta <= 0 or beta >= 1",
+            "requires": [
+              "beta"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 2,
           "when": "sigma is not positive and finite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(sigma) and sigma > 0)",
+            "requires": [
+              "sigma"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1502,17 +1689,31 @@
         {
           "index": 0,
           "when": "alpha is not strictly between 0 and 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "alpha <= 0 or alpha >= 1",
+            "requires": [
+              "alpha"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "beta is not strictly between 0 and 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "beta <= 0 or beta >= 1",
+            "requires": [
+              "beta"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1556,33 +1757,61 @@
         {
           "index": 0,
           "when": "alpha is not strictly between 0 and 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "alpha <= 0 or alpha >= 1",
+            "requires": [
+              "alpha"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "beta is not strictly between 0 and 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "beta <= 0 or beta >= 1",
+            "requires": [
+              "beta"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 2,
           "when": "p1 is outside [0, 1]",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "p1 < 0 or p1 > 1",
+            "requires": [
+              "p1"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 3,
           "when": "p2 is outside [0, 1]",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "p2 < 0 or p2 > 1",
+            "requires": [
+              "p2"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1602,41 +1831,76 @@
         {
           "index": 0,
           "when": "alpha is not strictly between 0 and 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "alpha <= 0 or alpha >= 1",
+            "requires": [
+              "alpha"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "beta is not strictly between 0 and 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "beta <= 0 or beta >= 1",
+            "requires": [
+              "beta"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 2,
           "when": "p1 is outside [0, 1]",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "p1 < 0 or p1 > 1",
+            "requires": [
+              "p1"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 3,
           "when": "p2 is outside [0, 1]",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "p2 < 0 or p2 > 1",
+            "requires": [
+              "p2"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 4,
           "when": "k is not positive",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "k <= 0",
+            "requires": [
+              "k"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1664,41 +1928,76 @@
         {
           "index": 0,
           "when": "alpha is not strictly between 0 and 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "alpha <= 0 or alpha >= 1",
+            "requires": [
+              "alpha"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "beta is not strictly between 0 and 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "beta <= 0 or beta >= 1",
+            "requires": [
+              "beta"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 2,
           "when": "p1 is outside [0, 1]",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "p1 < 0 or p1 > 1",
+            "requires": [
+              "p1"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 3,
           "when": "p2 is outside [0, 1]",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "p2 < 0 or p2 > 1",
+            "requires": [
+              "p2"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 4,
           "when": "k is not positive and finite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(k) and k > 0)",
+            "requires": [
+              "k"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1726,17 +2025,31 @@
         {
           "index": 0,
           "when": "alpha is not strictly between 0 and 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "alpha <= 0 or alpha >= 1",
+            "requires": [
+              "alpha"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "beta is not strictly between 0 and 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "beta <= 0 or beta >= 1",
+            "requires": [
+              "beta"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1780,17 +2093,31 @@
         {
           "index": 0,
           "when": "alpha is not strictly between 0 and 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "alpha <= 0 or alpha >= 1",
+            "requires": [
+              "alpha"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "beta is not strictly between 0 and 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "beta <= 0 or beta >= 1",
+            "requires": [
+              "beta"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1804,17 +2131,31 @@
         {
           "index": 3,
           "when": "lam1 is zero or negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "lam1 <= 0",
+            "requires": [
+              "lam1"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 4,
           "when": "k is zero or negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "k <= 0",
+            "requires": [
+              "k"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1842,25 +2183,46 @@
         {
           "index": 0,
           "when": "alpha is not strictly between 0 and 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "alpha <= 0 or alpha >= 1",
+            "requires": [
+              "alpha"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "beta is not strictly between 0 and 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "beta <= 0 or beta >= 1",
+            "requires": [
+              "beta"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 2,
           "when": "lam1 is not positive",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "lam1 <= 0",
+            "requires": [
+              "lam1"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2246,9 +2608,17 @@
         {
           "index": 5,
           "when": "tolRoot is not positive and finite",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          "preflight": {
+            "overloads": [
+              "sample",
+              "formula-data-frame"
+            ],
+            "expression": "not (isFinite(tolRoot) and tolRoot > 0)",
+            "requires": [
+              "tolRoot"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2292,9 +2662,16 @@
         {
           "index": 1,
           "when": "mu is not finite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(mu)",
+            "requires": [
+              "mu"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
