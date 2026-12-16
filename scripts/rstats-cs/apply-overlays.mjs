@@ -64,7 +64,19 @@ for (const path of await walk(resolve(overlayRoot, "roles"))) {
       if (!target) { summary.missing.push({ path: relative(root,path), reason: "option not found", overload: item.overload, key }); continue; }
       setSemantic(target, descriptor, key);
     }
-    if (item.columnRoles) { const provenance = overload.provenance; delete overload.provenance; overload.columnRoles = item.columnRoles.map(({ evidence, ...role }) => ({ ...role, provenance: "llm" })); if (provenance !== undefined) overload.provenance = provenance; summary.columnRoles += item.columnRoles.length; }
+    if (item.columnRoles) {
+      const { provenance, pending, columnRoles: previousColumnRoles, ...rest } = overload;
+      const next = {
+        ...rest,
+        columnRoles: item.columnRoles.map(({ evidence, ...role }) => ({ ...role, provenance: "llm" })),
+      };
+      if (provenance !== undefined) next.provenance = provenance;
+      const orderedPending = [...new Set(pending ?? [])].sort();
+      if (orderedPending.length > 0) next.pending = orderedPending;
+      for (const key of Object.keys(overload)) delete overload[key];
+      Object.assign(overload, next);
+      summary.columnRoles += item.columnRoles.length;
+    }
     for (const [key, role] of Object.entries(item.keys ?? {})) {
       const target = findDescriptor(overload, key);
       if (!target) { summary.missing.push({ path: relative(root,path), reason: "map owner not found", overload: item.overload, key }); continue; }
