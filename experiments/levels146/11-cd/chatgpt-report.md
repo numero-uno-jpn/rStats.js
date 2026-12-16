@@ -276,3 +276,11 @@
 - 未対応: 268 件。未検証 trigger は data-unavailable、option validator で扱える条件は choice-validation、fit 依存は requires-fit、計算依存は requires-computation、その他の構造依存は unsupported-structure とした。
 - 検証: index / when を入力 shard と照合して保持。Node/npm / baseline verifier の再実行は未確認。
 - クリーンルーム確認: R / R パッケージ / GPL ソースは参照せず、条件・入力 JSON、公開契約・TSDoc の記述のみを根拠にした。関数本体・ソース抜粋は参照していない。
+
+## 区切り C — linalg-1 (2026-12-16)
+
+- 対象: 33 関数・85 条件。全条件に式または preflightUnsupported を付与。
+- 式: 0 件を pending として記録。sameLength / countDistinct などの Q3 述語は、固定された入力配列の関係を確認できる条件に限定した。
+- 未対応: 85 件。fit 依存・数値計算・入力検証・データ列 / 構造依存を理由別に記録。
+- 検証: index / when を保持。Node/npm / baseline verifier の再実行は未確認。
+- クリーンルーム確認: R / R パッケージ / GPL ソースは参照せず、条件・入力 JSON と公開契約・TSDoc の記述のみを根拠にした。関数本体・ソース抜粋は参照していない。

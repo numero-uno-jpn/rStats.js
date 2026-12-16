@@ -1,0 +1,883 @@
+{
+  "formatVersion": "0.1.0",
+  "functions": [
+    {
+      "function": "backsolve",
+      "file": "functions/linalg/backsolve.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a diagonal element of the used triangle is exactly zero",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "cbind",
+      "file": "functions/linalg/cbind.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "data frames given to cbind have differing numbers of rows",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+          }
+        }
+      ]
+    },
+    {
+      "function": "chol",
+      "file": "functions/linalg/chol.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x is not square",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "x has zero dimension",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "options.tol is NaN",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        },
+        {
+          "index": 3,
+          "when": "x is not positive definite and pivot is not requested (a leading minor is not positive)",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The condition depends on a numerical calculation or data-derived result rather than a direct scalar input predicate."
+          }
+        }
+      ]
+    },
+    {
+      "function": "chol2inv",
+      "file": "functions/linalg/chol2inv.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "size is zero, negative, or not an integer",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "size exceeds the number of columns of x",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+          }
+        },
+        {
+          "index": 2,
+          "when": "size exceeds the number of rows of x while not exceeding its columns",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+          }
+        }
+      ]
+    },
+    {
+      "function": "crossprod",
+      "file": "functions/linalg/crossprod.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x and y do not have the same number of rows",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "det",
+      "file": "functions/linalg/det.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the matrix is not square (rows and columns differ)",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+          }
+        }
+      ]
+    },
+    {
+      "function": "determinant",
+      "file": "functions/linalg/determinant.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the input matrix is not square (number of rows differs from number of columns)",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+          }
+        }
+      ]
+    },
+    {
+      "function": "diag",
+      "file": "functions/linalg/diag.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x is a matrix and options.nrow or options.ncol is given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options.nrow is negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "x is an empty vector and options.nrow is positive",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "x is a matrix whose rows have different lengths",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "eigen",
+      "file": "functions/linalg/eigen.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x is not square (rows and columns differ)",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+          }
+        },
+        {
+          "index": 1,
+          "when": "x has zero dimension (an empty matrix)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "x contains a NaN entry",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "x contains an infinite entry",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "expm",
+      "file": "functions/linalg/expm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "method is not one of the six listed method names",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "order is used by the method but is not a positive integer up to 2147483647",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "x is not a square matrix",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "order is used and order * (n^3 + 64) exceeds 2^31 for an n x n matrix",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "x contains a NaN or infinite element",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "forwardsolve",
+      "file": "functions/linalg/forwardsolve.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a diagonal element of the used triangle is exactly zero",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "ginv",
+      "file": "functions/linalg/ginv.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key that ginv does not recognise",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "kappa",
+      "file": "functions/linalg/kappa.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "method is \"direct\" without triangular on a square matrix and norm is neither \"1\", \"O\" nor \"I\" (in either case)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options contains a field name that kappa does not know",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "lu",
+      "file": "functions/linalg/lu.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a row of the matrix has a different length from the first row",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "an element of the matrix is NaN or infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "matMul",
+      "file": "functions/linalg/mat-mul.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the inner dimensions of x and y do not agree",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the two vectors have different lengths, so no product is defined",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a matrix operand has rows of different lengths",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "matrix",
+      "file": "functions/linalg/matrix.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "nrow is 0, data is non-empty, and ncol is left out",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "ncol is 0, data is non-empty, and nrow is left out",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "norm",
+      "file": "functions/linalg/norm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "type is a string whose length is not exactly one character",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "type is a single character that is not one of the accepted norm letters",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "type is \"2\" and the matrix contains an infinite element",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "outer",
+      "file": "functions/linalg/outer.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fun is a name that does not resolve to an operation or function",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "prcomp",
+      "file": "functions/linalg/prcomp.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "rank is not finite (for example Infinity)",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The condition depends on a numerical calculation or data-derived result rather than a direct scalar input predicate."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the truncated rank is not positive",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The condition depends on a numerical calculation or data-derived result rather than a direct scalar input predicate."
+          }
+        },
+        {
+          "index": 2,
+          "when": "x has no rows or no columns",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+          }
+        },
+        {
+          "index": 3,
+          "when": "center is an array whose length differs from the number of columns of x",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+          }
+        },
+        {
+          "index": 4,
+          "when": "x contains a NaN or infinite value",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "scale is true and a column is constant (zero variance after centring)",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qrFitted",
+      "file": "functions/linalg/qr-fitted.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the QR decomposition was computed with lapack: true",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qrQ",
+      "file": "functions/linalg/qr-q.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "dvec has a length different from the number of returned columns",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options contains a key that is not a known option of qrQ",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qrR",
+      "file": "functions/linalg/qr-r.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the options object contains a key that is not a known option of qrR",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qrSolve",
+      "file": "functions/linalg/qr-solve.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the matrix is rank deficient (rank is less than min(nrow, ncol))",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The condition depends on a numerical calculation or data-derived result rather than a direct scalar input predicate."
+          }
+        },
+        {
+          "index": 1,
+          "when": "b is omitted and a is not square",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a is a LAPACK QR decomposition with some |R[k][k]| not greater than tol * |R[0][0]|",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qrX",
+      "file": "functions/linalg/qr-x.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "ncol is not an integer or is negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "ncol is larger than max(nrow, ncol of x)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qr",
+      "file": "functions/linalg/qr.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the default method (lapack not true) is given a matrix containing NaN or infinite values",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "tol is negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "tol is infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rbind",
+      "file": "functions/linalg/rbind.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a data frame after the first does not have the same column names as the first frame",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rcond",
+      "file": "functions/linalg/rcond.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "norm is not one of \"O\", \"I\" or \"1\"",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "uplo is not \"U\" or \"L\"",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "options contains a name that rcond does not know",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "schur",
+      "file": "functions/linalg/schur.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the matrix is not square",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the matrix has zero dimension (empty array)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "an entry is NaN",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "an entry is infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "seq",
+      "file": "functions/linalg/seq.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "from is null",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        },
+        {
+          "index": 1,
+          "when": "to is null",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        },
+        {
+          "index": 2,
+          "when": "from is omitted and to is infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "from is infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "to is infinite when by is given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "by has the wrong sign for the direction from from to to",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 6,
+          "when": "lengthOut is negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 7,
+          "when": "the number of steps implied by by exceeds 2^31",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "solve",
+      "file": "functions/linalg/solve.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "b is null (R's NA)",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a is not square",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "b has a row count different from the order of a",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a is exactly singular",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The condition depends on a numerical calculation or data-derived result rather than a direct scalar input predicate."
+          }
+        },
+        {
+          "index": 4,
+          "when": "tol is NaN",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "svd",
+      "file": "functions/linalg/svd.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a matrix element is NaN",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a matrix element is infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "an option name is not recognised",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "t",
+      "file": "functions/linalg/t.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the input is a matrix whose rows have different lengths",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires collection, matrix-shape, row-wise, or dynamic grouping inspection not covered by the fixed-path DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "tcrossprod",
+      "file": "functions/linalg/tcrossprod.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x and y have a different number of columns",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition requires inspecting file contents or dynamically named data columns not available through fixed scalar paths."
+          }
+        }
+      ]
+    }
+  ]
+}
