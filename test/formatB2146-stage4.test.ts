@@ -8,7 +8,7 @@ import { localeDe } from "../src/format/de.js";
 import { localeFr } from "../src/format/fr.js";
 import { localePt } from "../src/format/pt.js";
 import { metagen } from "../src/meta/metagen.js";
-import { metaSubgroup, metainf, trimfill } from "../src/meta/metaextra.js";
+import { metaSubgroup, metacum, metainf, trimfill } from "../src/meta/metaextra.js";
 
 describe("format 1.46.0 b2, stage 4", () => {
   it("has translated meta headings and side labels in every shipped locale", () => {
@@ -39,19 +39,21 @@ describe("format 1.46.0 b2, stage 4", () => {
     const te=[-0.3,-0.2,-0.1,0.1,0.2], se=[0.1,0.12,0.11,0.1,0.13];
     const m=metagen(te,se,{studlab:["A","B","C","D","E"]});
     const sg=metaSubgroup(m,["x","x","y","y","y"],rows=>metagen(rows.map(i=>te[i]!),rows.map(i=>se[i]!)));
-    const cases:Array<[FormatLocale,string,string,string]> = [
-      [localeJa(),"共通効果モデル","群間 (共通効果)","除外: A"],
-      [localeZh(),"共同效应模型","组间（共同效应）","排除：A"],
-      [localeKo(),"공통 효과 모형","그룹 간 (공통 효과)","제외: A"],
-      [localeEs(),"Modelo de efecto común","Entre grupos (efecto común)","Se omite A"],
-      [localeDe(),"Common-Effect-Modell","Zwischen Gruppen (gemeinsamer Effekt)","Ohne Studie A"],
-      [localeFr(),"Modèle à effet commun","Entre les groupes (effet commun)","Sans l’étude A"],
-      [localePt(),"Modelo de efeito comum","Entre grupos (efeito comum)","Excluindo A"],
+    const cases:Array<[FormatLocale,string,string,string,string,string]> = [
+      [localeJa(),"共通効果モデル","変量効果モデル","群間 (共通効果)","除外: A","追加: A (k=1)"],
+      [localeZh(),"共同效应模型","随机效应模型","组间（共同效应）","排除：A","加入：A（k=1）"],
+      [localeKo(),"공통 효과 모형","무작위 효과 모형","그룹 간 (공통 효과)","제외: A","추가: A (k=1)"],
+      [localeEs(),"Modelo de efecto común","Modelo de efectos aleatorios","Entre grupos (efecto común)","Se omite A","Se añade A (k=1)"],
+      [localeDe(),"Common-Effect-Modell","Random-Effects-Modell","Zwischen Gruppen (gemeinsamer Effekt)","Ohne Studie A","Studie A hinzugefügt (k=1)"],
+      [localeFr(),"Modèle à effet commun","Modèle à effets aléatoires","Entre les groupes (effet commun)","Sans l’étude A","Ajout de A (k=1)"],
+      [localePt(),"Modelo de efeito comum","Modelo de efeitos aleatórios","Entre grupos (efeito comum)","Excluindo A","Adicionando A (k=1)"],
     ];
-    for(const [locale,pooled,between,omit] of cases){
+    for(const [locale,pooled,random,between,omit,add] of cases){
       expect(format(m,{locale})).toContain(pooled);
+      expect(format(m,{locale})).toContain(random);
       expect(format(sg,{locale})).toContain(between);
       expect(format(metainf(m),{locale})).toContain(omit);
+      expect(format(metacum(m),{locale})).toContain(add);
     }
   });
 
