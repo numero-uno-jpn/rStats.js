@@ -115,3 +115,11 @@
 - 未判定: その他の関数・欄。モデル object、予測 horizon、季節周期、係数・フィルタ設定などは対象外。
 - 検査: apply / schema validate / scaffold check は未実行。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、入力一覧と当該 repo の契約・TSDoc の説明のみを根拠にした。関数本体・ソース抜粋は参照していない。
+
+## 区切り B — timeseries-2 (2026-12-16)
+
+- 対象: `inputs/timeseries-2.json` (7 関数)。時系列観測として明示された入力のみ付与。
+- 付与: **5 欄 / 5 関数**。すべて continuous response。
+- 未判定: 残りの関数・欄。fit object、filter coefficient、診断設定などは除外。
+- 検査: apply / schema validate / scaffold check は未実行。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照せず、入力一覧と当該 repo の契約・TSDoc の説明のみを根拠にした。関数本体・ソース抜粋は参照していない。
