@@ -113,6 +113,19 @@
                 "nominal"
               ],
               "evidence": "A formula such as `\"Surv(time, status) ~ x + (1 | g)\"`."
+            },
+            {
+              "selector": {
+                "kind": "formula-call-argument",
+                "call": "strata",
+                "position": 1
+              },
+              "role": "strata",
+              "acceptedScales": [
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "The formula description states that the fixed part follows coxph and includes strata()."
             }
           ],
           "keys": {
