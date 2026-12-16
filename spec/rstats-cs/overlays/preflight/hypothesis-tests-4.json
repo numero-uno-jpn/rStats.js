@@ -1010,9 +1010,17 @@
         {
           "index": 7,
           "when": "a fixed scale is given together with more than one stratum",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "survreg condition 7 (a fixed scale is given together with more than one stratum): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.scale != null and countDistinct(options.strata) > 1",
+            "requires": [
+              "options.scale",
+              "options.strata"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -1780,9 +1788,17 @@
         {
           "index": 0,
           "when": "the residual degrees of freedom (number of values minus number of groups) are less than 2",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "tukeyTest condition 0 (the residual degrees of freedom (number of values minus number of groups) are less than 2): the needed value is not available through a stable, named input path in this overload."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) - countDistinct(g) < 2",
+            "requires": [
+              "x",
+              "g"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
