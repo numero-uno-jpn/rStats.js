@@ -1,0 +1,801 @@
+[
+{
+"function": "approx",
+"file": "functions/numerics/approx.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "method is linear and fewer than two non-NA pairs remain",
+"message": "need at least two non-NA values to interpolate",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1],[2]]}",
+"observedMessage": "need at least two non-NA values to interpolate",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "method is constant and no non-NA points remain",
+"message": "zero non-NA points",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[{\"$num\":\"NaN\"}],[1],{\"method\":\"constant\"}]}",
+"observedMessage": "zero non-NA points",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "method is constant and f lies outside [0, 1]",
+"message": "approx(): invalid f value",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2,3],{\"method\":\"constant\",\"f\":2}]}",
+"observedMessage": "approx(): invalid f value",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "n is infinite",
+"message": "'length.out' must be a finite number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[1,2],{\"n\":{\"$num\":\"Infinity\"}}]}",
+"observedMessage": "'length.out' must be a finite number",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "n is not greater than zero",
+"message": "'approx' requires n >= 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[1,2],{\"n\":0}]}",
+"observedMessage": "'approx' requires n >= 1",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "method is neither a unique prefix of constant nor of linear",
+"message": "invalid interpolation method",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[1,2],{\"method\":\"spline\"}]}",
+"observedMessage": "invalid interpolation method",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "rule is a value other than 1 or 2, or the pair has more or fewer than two elements",
+"message": "'rule' must be 1 or 2, or a pair of them",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[1,2],{\"rule\":3}]}",
+"observedMessage": "'rule' must be 1 or 2, or a pair of them",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "barylag",
+"file": "functions/numerics/barylag.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "xi and yi have different lengths",
+"message": "'xi' and 'yi' must have the same length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0,1,2],[1,3],[0.5]]}",
+"observedMessage": "'xi' and 'yi' must have the same length",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "an evaluation point lies outside the range of the nodes",
+"message": "Some interpolation points outside the nodes.",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0,1,2],[1,3,7],[3]]}",
+"observedMessage": "Some interpolation points outside the nodes.",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "constrOptim",
+"file": "functions/numerics/constr-optim.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the starting value is not strictly inside the feasible region",
+"message": "initial value is not in the interior of the feasible region",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0,0],{\"$fn\":\"(x) => 100 * (x[1] - x[0] * x[0]) ** 2 + (1 - x[0]) ** 2\"},[[-1,0],[1,-1]],[-0.9,0.1]]}",
+"observedMessage": "initial value is not in the interior of the feasible region",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a row of ui has a different length from theta",
+"message": "non-conformable arguments",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5,0],{\"$fn\":\"(x) => 100 * (x[1] - x[0] * x[0]) ** 2 + (1 - x[0]) ** 2\"},[[-1,0],[1]],[-0.9,0.1]]}",
+"observedMessage": "non-conformable arguments",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "ci does not have one value per row of ui",
+"message": "'ci' must have one value per row of 'ui'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5,0],{\"$fn\":\"(x) => 100 * (x[1] - x[0] * x[0]) ** 2 + (1 - x[0]) ** 2\"},[[-1,0],[1,-1]],[-0.9]]}",
+"observedMessage": "'ci' must have one value per row of 'ui'",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "method is BFGS or CG and no grad is given",
+"message": "a gradient ('grad') is needed for method",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5,0],{\"$fn\":\"(x) => 100 * (x[1] - x[0] * x[0]) ** 2 + (1 - x[0]) ** 2\"},[[-1,0],[1,-1]],[-0.9,0.1],{\"method\":\"BFGS\"}]}",
+"observedMessage": "a gradient ('grad') is needed for method \"BFGS\"",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "outerIterations is less than 1",
+"message": "'outerIterations' must be at least 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5,0],{\"$fn\":\"(x) => 100 * (x[1] - x[0] * x[0]) ** 2 + (1 - x[0]) ** 2\"},[[-1,0],[1,-1]],[-0.9,0.1],{\"outerIterations\":0}]}",
+"observedMessage": "'outerIterations' must be at least 1",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "the objective is not finite at the starting value",
+"message": "function cannot be evaluated at initial parameters",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5,0],{\"$fn\":\"(x) => Math.log(x[0] - 1)\"},[[-1,0],[1,-1]],[-0.9,0.1]]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "hermiteInterp",
+"file": "functions/numerics/hermite-interp.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the lengths of xi, yi and di differ (yi or di does not have length n = length of xi)",
+"message": "'xi', 'yi' and 'di' must have the same length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0,1],[0,1,2],[0,0],[0.25,0.5]]}",
+"observedMessage": "'xi', 'yi' and 'di' must have the same length",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "hessian",
+"file": "functions/numerics/hessian.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options.method is null",
+"message": "'arg' should be one of \"Richardson\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"(x) => x[0] ** 2 * x[1] ** 2\",[1,2],{\"method\":null}]}",
+"observedMessage": "'arg' should be one of \"Richardson\"",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "options.method is given as a value other than \"Richardson\", such as \"simple\"",
+"message": "hessian supports only method \"Richardson\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"(x) => x[0] ** 2 * x[1] ** 2\",[1,2],{\"method\":\"simple\"}]}",
+"observedMessage": "hessian supports only method \"Richardson\"",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "integrate",
+"file": "functions/numerics/integrate.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "lower is NaN",
+"message": "a limit is NA or NaN",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"(x) => x\",{\"$num\":\"NaN\"},1]}",
+"observedMessage": "a limit is NA or NaN",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "upper is NaN",
+"message": "a limit is NA or NaN",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"(x) => x\",0,{\"$num\":\"NaN\"}]}",
+"observedMessage": "a limit is NA or NaN",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "subdivisions is less than 1",
+"message": "invalid parameter values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"(x) => x\",0,1,{\"subdivisions\":0}]}",
+"observedMessage": "invalid parameter values",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "relTol is negative",
+"message": "invalid parameter values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"(x) => x\",0,1,{\"relTol\":-1}]}",
+"observedMessage": "invalid parameter values",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "absTol is zero and relTol is below the minimum attainable tolerance",
+"message": "invalid parameter values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"(x) => x\",0,1,{\"absTol\":0,\"relTol\":1e-30}]}",
+"observedMessage": "invalid parameter values",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "absTol is negative",
+"message": "invalid parameter values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"(x) => x\",0,1,{\"absTol\":-1}]}",
+"observedMessage": "invalid parameter values",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "jacobian",
+"file": "functions/numerics/jacobian.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options.r is greater than 512",
+"message": "512",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"(x) => [x[0]]\",[1],{\"r\":513}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 1,
+"when": "Richardson method with a coordinate whose step d |x| + eps is 0",
+"message": "step",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"(x) => [x[0]]\",[1],{\"method\":\"Richardson\",\"d\":0,\"eps\":0}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "nlm",
+"file": "functions/numerics/nlm.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the parameter vector p is empty",
+"message": "invalid parameter length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$fn\":\"(x) => (x[0] - 1) ** 2\"},[]]}",
+"observedMessage": "invalid parameter length",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a starting value in p is NaN",
+"message": "missing value in parameter",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$fn\":\"(x) => (x[0] - 1) ** 2 + (x[1] - 2) ** 2\"},[{\"$num\":\"NaN\"},1]]}",
+"observedMessage": "missing value in parameter",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the function value at the starting point is not finite",
+"message": "function value is not finite at the starting point",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$fn\":\"(x) => Infinity\"},[1,1]]}",
+"triggerStatus": "llm"
+},
+{
+"index": 3,
+"when": "iterlim is less than 1",
+"message": "invalid iteration limit in nlm",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$fn\":\"(x) => (x[0] - 1) ** 2 + (x[1] - 2) ** 2\"},[10,10],{\"iterlim\":0}]}",
+"observedMessage": "invalid iteration limit in nlm",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "gradtol is negative",
+"message": "invalid gradient tolerance in nlm",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$fn\":\"(x) => (x[0] - 1) ** 2 + (x[1] - 2) ** 2\"},[10,10],{\"gradtol\":-1}]}",
+"observedMessage": "invalid gradient tolerance in nlm",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "nlminb",
+"file": "functions/numerics/nlminb.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "start is empty",
+"message": "'d' must be a nonempty numeric (double) vector",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[],\"(x) => x[0] ** 2\"]}",
+"observedMessage": "'d' must be a nonempty numeric (double) vector",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "scale is zero, negative, or not finite",
+"message": "'scale' must be positive and finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],\"(x) => x[0] ** 2 + x[1] ** 2\",{\"scale\":0}]}",
+"observedMessage": "'scale' must be positive and finite",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a start value is NaN (missing)",
+"message": "missing value in 'start'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[{\"$num\":\"NaN\"},1],\"(x) => x[0] ** 2 + x[1] ** 2\"]}",
+"observedMessage": "missing value in 'start'",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "a lower bound is greater than the matching upper bound",
+"message": "'lower' must not be greater than 'upper'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,1],\"(x) => x[0] ** 2 + x[1] ** 2\",{\"lower\":[2,0],\"upper\":[1,1]}]}",
+"observedMessage": "'lower' must not be greater than 'upper'",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "the objective is not finite at the start",
+"message": "the objective is not finite at the start",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0],\"(x) => Infinity\"]}",
+"triggerStatus": "llm"
+},
+{
+"index": 5,
+"when": "the hessian returns a NaN entry",
+"message": "NA/NaN Hessian evaluation",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,1],\"(x) => x[0] ** 2 + x[1] ** 2\",{\"hessian\":\"(x) => [[NaN, 0], [0, 1]]\"}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 6,
+"when": "the gradient has the wrong length or contains missing values",
+"message": "gradient",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,1],\"(x) => x[0] ** 2 + x[1] ** 2\",{\"gradient\":\"(x) => [2 * x[0]]\"}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "ode",
+"file": "functions/numerics/ode.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options.method is null (R's NA)",
+"message": "'arg' should be one of \"euler\", \"rk2\", \"rk4\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1],[0,0.5,1],\"(t, y, p) => [-p[0] * y[0]]\",[0.7],{\"method\":null}]}",
+"observedMessage": "'arg' should be one of \"euler\", \"rk2\", \"rk4\"",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "options.method is a string that is not one of the allowed methods",
+"message": "unknown method 'heun'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1],[0,0.5,1],\"(t, y, p) => [-p[0] * y[0]]\",[0.7],{\"method\":\"heun\"}]}",
+"observedMessage": "unknown method 'heun'",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "times contains a non-finite value",
+"message": "'times' must be finite values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1],[0,{\"$num\":\"Infinity\"}],\"(t, y, p) => [-p[0] * y[0]]\",[0.7]]}",
+"observedMessage": "'times' must be finite values",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "options contains a key that is not a known ODE option",
+"message": "unknown option 'step' for ode",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1],[0,0.5,1],\"(t, y, p) => [-p[0] * y[0]]\",[0.7],{\"step\":0.1}]}",
+"observedMessage": "unknown option 'step' for ode (known: method)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "optim",
+"file": "functions/numerics/optim.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "method is not one of the supported methods",
+"message": "unknown method",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1],\"(p) => p[0] ** 2\",{\"method\":\"Foo\"}]}",
+"observedMessage": "unknown method 'Foo'",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "maxit is infinite or beyond the integer range",
+"message": "'maxit' is not an integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1],\"(p) => p[0] ** 2\",{\"control\":{\"maxit\":{\"$num\":\"Infinity\"}}}]}",
+"observedMessage": "'maxit' is not an integer",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "reltol is negative",
+"message": "'reltol' must be a non-negative finite number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1],\"(p) => p[0] ** 2\",{\"control\":{\"reltol\":-1}}]}",
+"observedMessage": "'reltol' must be a non-negative finite number",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "tmax is less than 1 for SANN",
+"message": "'tmax' is not a positive integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1],\"(p) => p[0] ** 2\",{\"method\":\"SANN\",\"control\":{\"tmax\":0}}]}",
+"observedMessage": "'tmax' is not a positive integer",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "temp is not positive for SANN",
+"message": "'temp' must be a positive finite number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1],\"(p) => p[0] ** 2\",{\"method\":\"SANN\",\"control\":{\"temp\":0}}]}",
+"observedMessage": "'temp' must be a positive finite number",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "method Brent is used with more than one parameter",
+"message": "method = \"Brent\" is only available for one-dimensional optimization",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],\"(p) => p[0] ** 2 + p[1] ** 2\",{\"method\":\"Brent\",\"lower\":-5,\"upper\":5}]}",
+"observedMessage": "method = \"Brent\" is only available for one-dimensional optimization",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "method Brent is used with an infinite lower or upper bound",
+"message": "'lower' and 'upper' must be finite values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1],\"(p) => p[0] ** 2\",{\"method\":\"Brent\"}]}",
+"observedMessage": "'lower' and 'upper' must be finite values",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "method L-BFGS-B evaluates fn to a non-finite value",
+"message": "L-BFGS-B needs finite values of 'fn'",
+"kind": "Error",
+"trigger": "{\"arguments\":[[1],\"(p) => Infinity\",{\"method\":\"L-BFGS-B\"}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "optimize",
+"file": "functions/numerics/optimize.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "lower is not finite (including NaN)",
+"message": "invalid 'xmin' value",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"(x) => x*x\",{\"$num\":\"-Infinity\"},1]}",
+"observedMessage": "invalid 'xmin' value",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "upper is not finite (including NaN)",
+"message": "invalid 'xmax' value",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"(x) => x*x\",0,{\"$num\":\"Infinity\"}]}",
+"observedMessage": "invalid 'xmax' value",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "lower is not less than upper",
+"message": "'xmin' not less than 'xmax'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"(x) => x*x\",1,0]}",
+"observedMessage": "'xmin' not less than 'xmax'",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "options.tol is not a positive finite number",
+"message": "'tol' must be a positive finite number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"(x) => x*x\",0,1,{\"tol\":0}]}",
+"observedMessage": "'tol' must be a positive finite number",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "lower is NaN",
+"message": "invalid 'xmin' value",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"(x) => x*x\",{\"$num\":\"NaN\"},1]}",
+"observedMessage": "invalid 'xmin' value",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "polyroot",
+"file": "functions/numerics/polyroot.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "a coefficient is missing (null)",
+"message": "invalid polynomial coefficient",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,null,1]]}",
+"observedMessage": "invalid polynomial coefficient",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a coefficient is infinite",
+"message": "invalid polynomial coefficient",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,{\"$num\":\"Infinity\"}]]}",
+"observedMessage": "invalid polynomial coefficient",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "spline",
+"file": "functions/numerics/spline.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "n is zero or negative",
+"message": "'spline' requires n >= 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,4,9],{\"n\":0}]}",
+"observedMessage": "'spline' requires n >= 1",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "n is not finite (for example Infinity)",
+"message": "'length.out' must be a finite number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,4,9],{\"n\":{\"$num\":\"Infinity\"}}]}",
+"observedMessage": "'length.out' must be a finite number",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "method is not one of the listed spline methods",
+"message": "invalid spline method",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,4,9],{\"method\":\"cubic\"}]}",
+"observedMessage": "invalid spline method 'cubic'",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "ties is \"ordered\" and x contains a repeated value",
+"message": "tied 'x' values kept by ties = \"ordered\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,2,3],[1,4,5,9],{\"ties\":\"ordered\"}]}",
+"observedMessage": "tied 'x' values kept by ties = \"ordered\": the spline is not defined at a repeated knot",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "no pair of x and y is free of NA",
+"message": "zero non-NA points",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[null],[null]]}",
+"observedMessage": "zero non-NA points",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "splinefunH",
+"file": "functions/numerics/splinefun-h.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "y or m has a different length from x",
+"message": "must have the same length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0,2],[0],[1,1]]}",
+"observedMessage": "'x', 'y' and 'm' must have the same length",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "x is not strictly increasing (a repeated or decreasing value, or a difference that is not greater than zero)",
+"message": "must be *strictly* increasing",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0,0],[0,0],[1,1]]}",
+"observedMessage": "'x' must be *strictly* increasing (non - NA)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "splinefun",
+"file": "functions/numerics/splinefun.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "no non-NA points remain after removing NA values from x and y",
+"message": "zero non-NA points",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[],[]]}",
+"observedMessage": "zero non-NA points",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "ties is \"ordered\" and x contains a repeated value",
+"message": "tied 'x' values kept by ties",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,1,2],[1,2,3],{\"ties\":\"ordered\"}]}",
+"observedMessage": "tied 'x' values kept by ties = \"ordered\": the spline is not defined at a repeated knot",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "an option name is not one of the known splinefun options",
+"message": "unknown option 'foo' for splinefun",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,4,9],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for splinefun (known: method, ties)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "uniroot",
+"file": "functions/numerics/uniroot.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "tol is zero, negative, NaN or infinite",
+"message": "'tol' must be a positive finite number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"x => x * x - 2\",0,2,{\"tol\":0}]}",
+"observedMessage": "'tol' must be a positive finite number",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "lower is not less than upper",
+"message": "lower < upper is not fulfilled",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"x => x * x - 2\",2,0]}",
+"observedMessage": "lower < upper  is not fulfilled",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "f(lower) and f(upper) have the same sign and the interval is not extended",
+"message": "f() values at end points not of opposite sign",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"x => x * x + 1\",0,2]}",
+"triggerStatus": "llm"
+},
+{
+"index": 3,
+"when": "f(lower) evaluates to NaN",
+"message": "f.lower = f(lower) is NA",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"x => (x < 1 ? NaN : x * x - 2)\",0,2]}",
+"triggerStatus": "llm"
+},
+{
+"index": 4,
+"when": "maxiter is less than 1",
+"message": "'maxiter' must be a positive integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"x => x * x - 2\",0,2,{\"maxiter\":0}]}",
+"observedMessage": "'maxiter' must be a positive integer",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "lower is infinite",
+"message": "invalid 'xmin' value",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"x => x * x - 2\",{\"$num\":\"-Infinity\"},2,{\"fLower\":-1}]}",
+"triggerStatus": "llm"
+}
+]
+}
+]

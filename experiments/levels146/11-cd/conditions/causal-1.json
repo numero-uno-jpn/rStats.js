@@ -1,0 +1,532 @@
+[
+{
+"function": "balTab",
+"file": "functions/causal/bal-tab.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "tr contains only one of the two groups",
+"message": "'tr' must contain both groups",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,1,1,1],{\"age\":[52,40,61,58]}]}",
+"observedMessage": "'tr' must contain both groups",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "both options.match and options.weightit are given",
+"message": "give 'match' or 'weightit', not both",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,0,1,0,0,1,0,0],{\"age\":[52,40,61,58,33,47,50,45]},{\"match\":{\"$call\":\"match\",\"args\":[[1,0,1,0,0,1,0,0],[0.4,-0.9,1.2,1,-1.5,0.1,0.3,-0.2]]},\"weightit\":{\"$call\":\"weightit\",\"args\":[[1,0,1,0,0,1,0,0],{\"age\":[52,40,61,58,33,47,50,45]}]}}]}",
+"observedMessage": "give 'match' or 'weightit', not both",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "options.weights does not have the length of tr",
+"message": "'weights' must have the length of 'tr'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,0,1,0,0,1,0,0],{\"age\":[52,40,61,58,33,47,50,45]},{\"weights\":[1,1]}]}",
+"observedMessage": "'weights' must have the length of 'tr'",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "options.estimand is 'ATO' and no weights are available",
+"message": "estimand 'ATO' needs the weights",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,0,1,0,0,1,0,0],{\"age\":[52,40,61,58,33,47,50,45]},{\"estimand\":\"ATO\"}]}",
+"observedMessage": "estimand 'ATO' needs the weights",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "a covariate column does not have the length of tr",
+"message": "must have the length of 'tr'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,0,1,0,0,1,0,0],{\"age\":[52,40,61]}]}",
+"observedMessage": "covariate 'age' must have the length of 'tr'",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "a covariate mixes numbers and strings",
+"message": "must be all numbers or all strings",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[1,0,1,0,0,1,0,0],{\"x\":[1,\"a\",2,3,4,5,6,7]}]}",
+"observedMessage": "covariate 'x' must be all numbers or all strings",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "a string covariate has a value not among the declared levels of options.levels",
+"message": "has values not among its levels",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,0,1,0,0,1,0,0],{\"g\":[\"a\",\"b\",\"a\",\"b\",\"a\",\"b\",\"a\",\"b\"]},{\"levels\":{\"g\":[\"a\"]}}]}",
+"observedMessage": "covariate 'g' has values not among its levels",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "a numeric covariate contains NaN or an infinite value",
+"message": "has missing or infinite values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,0,1,0,0,1,0,0],{\"age\":[52,{\"$num\":\"NaN\"},61,58,33,47,50,45]}]}",
+"observedMessage": "covariate 'age' has missing or infinite values",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "johnsonNeyman",
+"file": "functions/causal/johnson-neyman.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "An option name is not one of the known johnsonNeyman options",
+"message": "unknown option 'foo' for johnsonNeyman",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"Y ~ X * W\",{\"X\":[0,1,0,1,0,1],\"Y\":[1,2,3,4,2,5],\"W\":[1,2,3,5,4,6]}]},{\"X\":[0,1,0,1,0,1],\"Y\":[1,2,3,4,2,5],\"W\":[1,2,3,5,4,6]},{\"pred\":\"X\",\"modx\":\"W\",\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for johnsonNeyman (known: pred, modx, alpha, robust)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "The moderator is not numeric in the data",
+"message": "numeric",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"Y ~ X * W\",{\"X\":[0,1,0,1],\"Y\":[1,2,3,4],\"W\":[1,2,3,5]}]},{\"X\":[0,1,0,1],\"Y\":[1,2,3,4],\"W\":[\"a\",\"b\",\"a\",\"b\"]},{\"pred\":\"X\",\"modx\":\"W\"}]}",
+"observedMessage": "'W' must be numeric",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "match",
+"file": "functions/causal/match.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "tr and x have different lengths",
+"message": "length(Tr) != nrow(X)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,0,1],[0.1,0.2]]}",
+"observedMessage": "length(Tr) != nrow(X)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "options.estimand is not ATT, ATE or ATC",
+"message": "invalid 'estimand'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,0],[0.1,0.2],{\"estimand\":\"ATX\"}]}",
+"observedMessage": "invalid 'estimand': ATX",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "options.M is not a positive integer",
+"message": "'M' must be a positive integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,0],[0.1,0.2],{\"M\":0}]}",
+"observedMessage": "'M' must be a positive integer",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "options.caliper is not a positive finite number",
+"message": "'caliper' must be a positive number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,0],[0.1,0.2],{\"caliper\":0}]}",
+"observedMessage": "'caliper' must be a positive number",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "tr contains NaN",
+"message": "input includes NAs",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,{\"$num\":\"NaN\"}],[0.1,0.2]]}",
+"observedMessage": "Match(): input includes NAs",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "x contains a non-finite value",
+"message": "input includes NAs",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,0],[0.1,{\"$num\":\"NaN\"}]]}",
+"observedMessage": "Match(): input includes NAs",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "tr contains only treated or only control observations",
+"message": "must contain both treatment and control observations",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,1],[0.1,0.2]]}",
+"observedMessage": "Treatment indicator ('Tr') must contain both treatment and control observations",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "mediate",
+"file": "functions/causal/mediate.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "treatValue is not finite",
+"message": "treatValue and controlValue must be finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"M ~ X\",{\"X\":[0,0,1,1,0,1],\"M\":[1.1,0.4,1.9,1.3,0.2,2.6],\"Y\":[2,1.1,3.1,2.2,0.8,3.9]}]},{\"$call\":\"lm\",\"args\":[\"Y ~ X + M\",{\"X\":[0,0,1,1,0,1],\"M\":[1.1,0.4,1.9,1.3,0.2,2.6],\"Y\":[2,1.1,3.1,2.2,0.8,3.9]}]},{\"X\":[0,0,1,1,0,1],\"M\":[1.1,0.4,1.9,1.3,0.2,2.6],\"Y\":[2,1.1,3.1,2.2,0.8,3.9]},{\"treat\":\"X\",\"mediator\":\"M\",\"treatValue\":{\"$num\":\"Infinity\"}}]}",
+"observedMessage": "treatValue and controlValue must be finite",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "sims is below 2",
+"message": "sims must be at least 2",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"M ~ X\",{\"X\":[0,0,1,1,0,1],\"M\":[1.1,0.4,1.9,1.3,0.2,2.6],\"Y\":[2,1.1,3.1,2.2,0.8,3.9]}]},{\"$call\":\"lm\",\"args\":[\"Y ~ X + M\",{\"X\":[0,0,1,1,0,1],\"M\":[1.1,0.4,1.9,1.3,0.2,2.6],\"Y\":[2,1.1,3.1,2.2,0.8,3.9]}]},{\"X\":[0,0,1,1,0,1],\"M\":[1.1,0.4,1.9,1.3,0.2,2.6],\"Y\":[2,1.1,3.1,2.2,0.8,3.9]},{\"treat\":\"X\",\"mediator\":\"M\",\"sims\":1}]}",
+"observedMessage": "sims must be at least 2",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "confLevel is not in (0, 1)",
+"message": "confLevel must be in (0, 1)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"M ~ X\",{\"X\":[0,0,1,1,0,1],\"M\":[1.1,0.4,1.9,1.3,0.2,2.6],\"Y\":[2,1.1,3.1,2.2,0.8,3.9]}]},{\"$call\":\"lm\",\"args\":[\"Y ~ X + M\",{\"X\":[0,0,1,1,0,1],\"M\":[1.1,0.4,1.9,1.3,0.2,2.6],\"Y\":[2,1.1,3.1,2.2,0.8,3.9]}]},{\"X\":[0,0,1,1,0,1],\"M\":[1.1,0.4,1.9,1.3,0.2,2.6],\"Y\":[2,1.1,3.1,2.2,0.8,3.9]},{\"treat\":\"X\",\"mediator\":\"M\",\"confLevel\":1}]}",
+"observedMessage": "confLevel must be in (0, 1)",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "bootCiType is neither perc nor bca",
+"message": "bootCiType must be \"perc\" or \"bca\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"M ~ X\",{\"X\":[0,0,1,1,0,1],\"M\":[1.1,0.4,1.9,1.3,0.2,2.6],\"Y\":[2,1.1,3.1,2.2,0.8,3.9]}]},{\"$call\":\"lm\",\"args\":[\"Y ~ X + M\",{\"X\":[0,0,1,1,0,1],\"M\":[1.1,0.4,1.9,1.3,0.2,2.6],\"Y\":[2,1.1,3.1,2.2,0.8,3.9]}]},{\"X\":[0,0,1,1,0,1],\"M\":[1.1,0.4,1.9,1.3,0.2,2.6],\"Y\":[2,1.1,3.1,2.2,0.8,3.9]},{\"treat\":\"X\",\"mediator\":\"M\",\"boot\":true,\"bootCiType\":\"norm\"}]}",
+"observedMessage": "bootCiType must be \"perc\" or \"bca\"",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "treat or mediator is missing",
+"message": "'treat' and 'mediator' are required",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"M ~ X\",{\"X\":[0,0,1,1,0,1],\"M\":[1.1,0.4,1.9,1.3,0.2,2.6],\"Y\":[2,1.1,3.1,2.2,0.8,3.9]}]},{\"$call\":\"lm\",\"args\":[\"Y ~ X + M\",{\"X\":[0,0,1,1,0,1],\"M\":[1.1,0.4,1.9,1.3,0.2,2.6],\"Y\":[2,1.1,3.1,2.2,0.8,3.9]}]},{\"X\":[0,0,1,1,0,1],\"M\":[1.1,0.4,1.9,1.3,0.2,2.6],\"Y\":[2,1.1,3.1,2.2,0.8,3.9]},{\"mediator\":\"M\"}]}",
+"observedMessage": "'treat' and 'mediator' are required",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "the mediator model's response is not the mediator option",
+"message": "the mediator model's response must be",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"M ~ X\",{\"X\":[0,0,1,1,0,1],\"M\":[1.1,0.4,1.9,1.3,0.2,2.6],\"Y\":[2,1.1,3.1,2.2,0.8,3.9]}]},{\"$call\":\"lm\",\"args\":[\"Y ~ X + M\",{\"X\":[0,0,1,1,0,1],\"M\":[1.1,0.4,1.9,1.3,0.2,2.6],\"Y\":[2,1.1,3.1,2.2,0.8,3.9]}]},{\"X\":[0,0,1,1,0,1],\"M\":[1.1,0.4,1.9,1.3,0.2,2.6],\"Y\":[2,1.1,3.1,2.2,0.8,3.9]},{\"treat\":\"X\",\"mediator\":\"Y\"}]}",
+"observedMessage": "the mediator model's response must be 'Y'",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "a covariate is not a variable of either model",
+"message": "covariates must be variables of the models",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"M ~ X\",{\"X\":[0,0,1,1,0,1],\"M\":[1.1,0.4,1.9,1.3,0.2,2.6],\"Y\":[2,1.1,3.1,2.2,0.8,3.9]}]},{\"$call\":\"lm\",\"args\":[\"Y ~ X + M\",{\"X\":[0,0,1,1,0,1],\"M\":[1.1,0.4,1.9,1.3,0.2,2.6],\"Y\":[2,1.1,3.1,2.2,0.8,3.9]}]},{\"X\":[0,0,1,1,0,1],\"M\":[1.1,0.4,1.9,1.3,0.2,2.6],\"Y\":[2,1.1,3.1,2.2,0.8,3.9]},{\"treat\":\"X\",\"mediator\":\"M\",\"covariates\":{\"Z\":0}}]}",
+"observedMessage": "covariates must be variables of the models",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "mediationMonteCarlo",
+"file": "functions/causal/mediation-monte-carlo.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "confLevel is not strictly between 0 and 1",
+"message": "confLevel must be in (0, 1)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"M ~ X\",{\"X\":[0,0,1,1,0,1],\"M\":[1,2,2,3,1.5,3.2],\"Y\":[2,3,3.5,4.5,2.5,4.8]}]},{\"$call\":\"lm\",\"args\":[\"Y ~ X + M\",{\"X\":[0,0,1,1,0,1],\"M\":[1,2,2,3,1.5,3.2],\"Y\":[2,3,3.5,4.5,2.5,4.8]}]},{\"treat\":\"X\",\"mediator\":\"M\",\"confLevel\":1.5}]}",
+"observedMessage": "confLevel must be in (0, 1)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "nmc is less than 2",
+"message": "nmc must be at least 2",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"M ~ X\",{\"X\":[0,0,1,1,0,1],\"M\":[1,2,2,3,1.5,3.2],\"Y\":[2,3,3.5,4.5,2.5,4.8]}]},{\"$call\":\"lm\",\"args\":[\"Y ~ X + M\",{\"X\":[0,0,1,1,0,1],\"M\":[1,2,2,3,1.5,3.2],\"Y\":[2,3,3.5,4.5,2.5,4.8]}]},{\"treat\":\"X\",\"mediator\":\"M\",\"nmc\":1}]}",
+"observedMessage": "nmc must be at least 2",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "moderatedMediation",
+"file": "functions/causal/moderated-mediation.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "treat, mediator or moderator is not a string",
+"message": "'treat', 'mediator' and 'moderator' are required",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"M ~ X * W\",{\"X\":[0,0,1,1,0,1],\"W\":[3.1,2.2,4,2.8,3.5,2.9],\"M\":[1.1,0.4,0.9,1.6,0.2,1.9],\"Y\":[2,1.1,1.5,2.4,0.8,3.1]}]},{\"$call\":\"lm\",\"args\":[\"Y ~ X * W + M * W\",{\"X\":[0,0,1,1,0,1],\"W\":[3.1,2.2,4,2.8,3.5,2.9],\"M\":[1.1,0.4,0.9,1.6,0.2,1.9],\"Y\":[2,1.1,1.5,2.4,0.8,3.1]}]},{\"X\":[0,0,1,1,0,1],\"W\":[3.1,2.2,4,2.8,3.5,2.9],\"M\":[1.1,0.4,0.9,1.6,0.2,1.9],\"Y\":[2,1.1,1.5,2.4,0.8,3.1]},{\"treat\":1,\"mediator\":\"M\",\"moderator\":\"W\"}]}",
+"observedMessage": "'treat', 'mediator' and 'moderator' are required",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "confLevel is not strictly between 0 and 1",
+"message": "confLevel must be in (0, 1)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"M ~ X * W\",{\"X\":[0,0,1,1,0,1],\"W\":[3.1,2.2,4,2.8,3.5,2.9],\"M\":[1.1,0.4,0.9,1.6,0.2,1.9],\"Y\":[2,1.1,1.5,2.4,0.8,3.1]}]},{\"$call\":\"lm\",\"args\":[\"Y ~ X * W + M * W\",{\"X\":[0,0,1,1,0,1],\"W\":[3.1,2.2,4,2.8,3.5,2.9],\"M\":[1.1,0.4,0.9,1.6,0.2,1.9],\"Y\":[2,1.1,1.5,2.4,0.8,3.1]}]},{\"X\":[0,0,1,1,0,1],\"W\":[3.1,2.2,4,2.8,3.5,2.9],\"M\":[1.1,0.4,0.9,1.6,0.2,1.9],\"Y\":[2,1.1,1.5,2.4,0.8,3.1]},{\"treat\":\"X\",\"mediator\":\"M\",\"moderator\":\"W\",\"confLevel\":1.5}]}",
+"observedMessage": "confLevel must be in (0, 1)",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "method is neither \"monteCarlo\" nor \"mediate\"",
+"message": "method must be \"monteCarlo\" or \"mediate\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"M ~ X * W\",{\"X\":[0,0,1,1,0,1],\"W\":[3.1,2.2,4,2.8,3.5,2.9],\"M\":[1.1,0.4,0.9,1.6,0.2,1.9],\"Y\":[2,1.1,1.5,2.4,0.8,3.1]}]},{\"$call\":\"lm\",\"args\":[\"Y ~ X * W + M * W\",{\"X\":[0,0,1,1,0,1],\"W\":[3.1,2.2,4,2.8,3.5,2.9],\"M\":[1.1,0.4,0.9,1.6,0.2,1.9],\"Y\":[2,1.1,1.5,2.4,0.8,3.1]}]},{\"X\":[0,0,1,1,0,1],\"W\":[3.1,2.2,4,2.8,3.5,2.9],\"M\":[1.1,0.4,0.9,1.6,0.2,1.9],\"Y\":[2,1.1,1.5,2.4,0.8,3.1]},{\"treat\":\"X\",\"mediator\":\"M\",\"moderator\":\"W\",\"method\":\"bogus\"}]}",
+"observedMessage": "method must be \"monteCarlo\" or \"mediate\"",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "nmc is less than 2 (or NaN)",
+"message": "nmc must be at least 2",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"M ~ X * W\",{\"X\":[0,0,1,1,0,1],\"W\":[3.1,2.2,4,2.8,3.5,2.9],\"M\":[1.1,0.4,0.9,1.6,0.2,1.9],\"Y\":[2,1.1,1.5,2.4,0.8,3.1]}]},{\"$call\":\"lm\",\"args\":[\"Y ~ X * W + M * W\",{\"X\":[0,0,1,1,0,1],\"W\":[3.1,2.2,4,2.8,3.5,2.9],\"M\":[1.1,0.4,0.9,1.6,0.2,1.9],\"Y\":[2,1.1,1.5,2.4,0.8,3.1]}]},{\"X\":[0,0,1,1,0,1],\"W\":[3.1,2.2,4,2.8,3.5,2.9],\"M\":[1.1,0.4,0.9,1.6,0.2,1.9],\"Y\":[2,1.1,1.5,2.4,0.8,3.1]},{\"treat\":\"X\",\"mediator\":\"M\",\"moderator\":\"W\",\"method\":\"monteCarlo\",\"nmc\":1}]}",
+"observedMessage": "nmc must be at least 2",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "simSlopes",
+"file": "functions/causal/sim-slopes.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "ciWidth is not strictly between 0 and 1",
+"message": "ciWidth must be in (0, 1)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"Y ~ X * W\",{\"X\":[0,1,0,1,0,1],\"W\":[1,2,3,4,5,6],\"Y\":[1,3,2,5,4,6]}]},{\"X\":[0,1,0,1,0,1],\"W\":[1,2,3,4,5,6],\"Y\":[1,3,2,5,4,6]},{\"pred\":\"X\",\"modx\":\"W\",\"ciWidth\":1.5}]}",
+"observedMessage": "ciWidth must be in (0, 1)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "sobelTest",
+"file": "functions/causal/sobel-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "a model does not contain the required coefficient (the treatment is absent from the mediator model)",
+"message": "coefficient",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"M ~ X\",{\"X\":[0,1,0,1,1],\"M\":[1,2,2,3,4],\"Y\":[2,3,3,5,6]}]},{\"$call\":\"lm\",\"args\":[\"Y ~ X + M\",{\"X\":[0,1,0,1,1],\"M\":[1,2,2,3,4],\"Y\":[2,3,3,5,6]}]},{\"treat\":\"W\",\"mediator\":\"M\"}]}",
+"observedMessage": "the mediator model has no coefficient 'W'",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a model's coefficient covariance is not finite or falls outside the double range (for example, the predictor is scaled so large that its sum of squares overflows)",
+"message": "coefficient covariance is out of the double range",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"M ~ X\",{\"X\":[1e+160,2e+160,3e+160,4e+160,5e+160],\"M\":[1,2,3,4,5]}]},{\"$call\":\"lm\",\"args\":[\"Y ~ X + M\",{\"X\":[1e+160,2e+160,3e+160,4e+160,5e+160],\"M\":[1,2,3,4,5],\"Y\":[2,3,5,4,6]}]},{\"treat\":\"X\",\"mediator\":\"M\"}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "tableOneSmd",
+"file": "functions/causal/table-one-smd.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x and group have different lengths",
+"message": "'x' and 'group' must have the same length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[0,1]]}",
+"observedMessage": "'x' and 'group' must have the same length",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "group does not have exactly two distinct levels",
+"message": "'group' must have exactly two levels",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[0,0,0]]}",
+"observedMessage": "'group' must have exactly two levels",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "x contains non-numeric values while factor is not true",
+"message": "'x' must be numeric unless factor: true",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[\"a\",\"b\"],[0,1]]}",
+"observedMessage": "'x' must be numeric unless factor: true",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "options contains a key that is not known to tableOneSmd",
+"message": "unknown option 'foo' for tableOneSmd",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[0,1],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for tableOneSmd (known: factor)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "trimWeights",
+"file": "functions/causal/trim-weights.json",
+"overloads": [
+"sig-01",
+"sig-02"
+],
+"conditions": [
+{
+"index": 0,
+"when": "at is zero or negative",
+"message": "'at' must be a positive number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5,1.5,2,0.8],{\"at\":0}]}",
+"observedMessage": "'at' must be a positive number",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "at is infinite",
+"message": "'at' must be a positive number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5,1.5,2,0.8],{\"at\":{\"$num\":\"Infinity\"}}]}",
+"observedMessage": "'at' must be a positive number",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "at is NaN",
+"message": "'at' must be a positive number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5,1.5,2,0.8],{\"at\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 3,
+"when": "treat is given with a length different from the weights vector",
+"message": "'treat' must have the length of 'w'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5,1.5,2,0.8],{\"at\":0.99,\"treat\":[true,false]}]}",
+"observedMessage": "'treat' must have the length of 'w'",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "options contains a name that is not a known option",
+"message": "unknown option 'foo' for trimWeights",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5,1.5,2,0.8],{\"at\":0.99,\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for trimWeights (known: at, lower, treat)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "weightit",
+"file": "functions/causal/weightit.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "method is not one of glm, cbps, ipt or ebal",
+"message": "unknown method",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,0,1,0],{\"age\":[1,2,3,4]},{\"method\":\"foo\"}]}",
+"observedMessage": "unknown method 'foo'",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "estimand is not ATE, ATT, ATC or ATO",
+"message": "unknown estimand",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,0,1,0],{\"age\":[1,2,3,4]},{\"estimand\":\"ATEX\"}]}",
+"observedMessage": "unknown estimand 'ATEX'",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "estimand is ATO with method ipt or ebal",
+"message": "is not an allowable estimand",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,0,1,0],{\"age\":[1,2,3,4]},{\"method\":\"ipt\",\"estimand\":\"ATO\"}]}",
+"observedMessage": "\"ATO\" is not an allowable estimand for inverse probability tilting with a binary treatment. Only \"ATE\", \"ATT\", and \"ATC\" are allowed.",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "stabilize is true with method glm and an estimand other than ATE",
+"message": "`stabilize` can only be supplied when `estimand = \"ATE\"`.",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,0,1,0],{\"age\":[1,2,3,4]},{\"estimand\":\"ATT\",\"stabilize\":true}]}",
+"observedMessage": "`stabilize` can only be supplied when `estimand = \"ATE\"`.",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "the treatment vector has only one unique value",
+"message": "The treatment must have at least two unique values.",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,1,1,1],{\"age\":[1,2,3,4]}]}",
+"observedMessage": "The treatment must have at least two unique values.",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "covariates has no columns",
+"message": "'covariates' must have at least one column",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,0,1,0],{}]}",
+"observedMessage": "'covariates' must have at least one column",
+"triggerStatus": "verified"
+}
+]
+}
+]

@@ -1,0 +1,2046 @@
+[
+{
+"function": "addmargins",
+"file": "functions/descriptive/addmargins.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an unknown key is present in the table argument",
+"message": "unknown option",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"counts\":[1],\"dim\":[1],\"names\":[\"a\"],\"levels\":[[\"x\"]],\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for addmargins (known: counts, dim, names, levels)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "an unknown option name is given in options",
+"message": "unknown option 'bogus' for addmargins",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"counts\":[3,4,5,4,1,0],\"dim\":[3,2],\"names\":[\"a\",\"b\"],\"levels\":[[\"x\",\"y\",\"z\"],[\"p\",\"q\"]]},{\"bogus\":1}]}",
+"observedMessage": "unknown option 'bogus' for addmargins (known: margin, fun, name)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "aggregate",
+"file": "functions/descriptive/aggregate.json",
+"overloads": [
+"sig-01",
+"sig-02"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the formula argument is not a string",
+"message": "the formula must be a string",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[5,{\"y\":[1,2],\"g\":[\"a\",\"b\"]},\"mean\"]}",
+"triggerStatus": "llm"
+},
+{
+"index": 1,
+"when": "the formula has no '~'",
+"message": "invalid formula: missing '~'",
+"kind": "SyntaxError",
+"trigger": "{\"arguments\":[\"y g\",{\"y\":[1,2],\"g\":[\"a\",\"b\"]},\"mean\"]}",
+"observedMessage": "invalid formula: missing '~'",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the left-hand side of the formula is not a variable, cbind(...) of variables, or '.'",
+"message": "invalid formula: the left-hand side must be a variable",
+"kind": "SyntaxError",
+"trigger": "{\"arguments\":[\"f(y) ~ g\",{\"y\":[1,2],\"g\":[\"a\",\"b\"]},\"mean\"]}",
+"observedMessage": "invalid formula: the left-hand side must be a variable, cbind(...) of variables or '.'",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "the data argument of the formula form is not an object of columns",
+"message": "the data must be an object of columns",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[\"y ~ g\",\"x\",\"mean\"]}",
+"observedMessage": "the data must be an object of columns",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "the data-frame form is given an x that is not an object",
+"message": "x must be a data frame",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[5,{\"g\":[\"a\",\"b\"]},\"mean\"]}",
+"observedMessage": "x must be a data frame",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "the by argument names no grouping column",
+"message": "'by' must name at least one grouping column",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"y\":[1,2]},{},\"mean\"]}",
+"observedMessage": "'by' must name at least one grouping column",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "the variables of the formula have different lengths",
+"message": "variable lengths differ",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ g\",{\"y\":[1,2,3],\"g\":[\"a\",\"b\"]},\"mean\"]}",
+"observedMessage": "variable lengths differ (found for 'y')",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "boxplotStats",
+"file": "functions/descriptive/boxplot-stats.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "coef is negative",
+"message": "'coef' must not be negative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,40],{\"coef\":-1}]}",
+"observedMessage": "'coef' must not be negative",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "coef is NaN (the check fails for NaN as well)",
+"message": "'coef' must not be negative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,40],{\"coef\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "bwNrd",
+"file": "functions/descriptive/bw-nrd.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the sample has fewer than 2 values",
+"message": "fewer than 2 values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1]]}",
+"triggerStatus": "llm"
+},
+{
+"index": 1,
+"when": "the sample contains a missing value",
+"message": "missing",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,{\"$num\":\"NaN\"},3]]}",
+"observedMessage": "missing values and NaN's not allowed if 'na.rm' is FALSE",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the sample contains an infinite value",
+"message": "infinite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,{\"$num\":\"Infinity\"},3]]}",
+"observedMessage": "bwNrd: infinite values are not allowed",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "bwNrd0",
+"file": "functions/descriptive/bw-nrd0.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x has fewer than 2 values",
+"message": "2",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1]]}",
+"observedMessage": "need at least 2 data points",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "x contains a missing value",
+"message": "missing",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,null,3]]}",
+"observedMessage": "missing values and NaN's not allowed if 'na.rm' is FALSE",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "x contains an infinite value",
+"message": "infinite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,{\"$num\":\"Infinity\"},3]]}",
+"observedMessage": "bwNrd0: infinite values are not allowed",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "completeCases",
+"file": "functions/descriptive/complete-cases.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "no argument is given, so the number of cases cannot be determined",
+"message": "no input has determined the number of cases",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[]}",
+"observedMessage": "no input has determined the number of cases",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "two arguments have different numbers of rows",
+"message": "not all arguments have the same length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2]]}",
+"observedMessage": "not all arguments have the same length",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "cor",
+"file": "functions/descriptive/cor.json",
+"overloads": [
+"two-vectors",
+"matrix-or-mixed"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x and y have incompatible numbers of observations",
+"message": "A RangeError reports incompatible dimensions.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 1,
+"when": "a matrix-like input has rows with different lengths",
+"message": "A TypeError reports that all matrix rows must have the same length.",
+"kind": "TypeError",
+"triggerStatus": null
+},
+{
+"index": 2,
+"when": "method or use is invalid or an ambiguous abbreviation",
+"message": "A RangeError reports an invalid method or use argument.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 3,
+"when": "use is all.obs and any input contains NaN",
+"message": "A RangeError reports missing observations.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 4,
+"when": "use is complete.obs and no complete observations remain",
+"message": "A RangeError reports that no complete element pairs remain.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 5,
+"when": "options contains a key other than method or use",
+"message": "An unknown-option TypeError is raised.",
+"kind": "TypeError",
+"triggerStatus": null
+},
+{
+"index": 6,
+"when": "x is a vector and y is omitted",
+"message": "A TypeError requires both x and y, or a matrix-like x.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "cov",
+"file": "functions/descriptive/cov.json",
+"overloads": [
+"two-vectors",
+"matrix-or-mixed"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x and y have incompatible numbers of observations",
+"message": "A RangeError reports incompatible dimensions.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 1,
+"when": "a matrix-like input has rows with different lengths",
+"message": "A TypeError reports that all matrix rows must have the same length.",
+"kind": "TypeError",
+"triggerStatus": null
+},
+{
+"index": 2,
+"when": "method or use is invalid or an ambiguous abbreviation",
+"message": "A RangeError reports an invalid method or use argument.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 3,
+"when": "use is all.obs and any input contains NaN",
+"message": "A RangeError reports missing observations.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 4,
+"when": "use is complete.obs and no complete observations remain",
+"message": "A RangeError reports that no complete element pairs remain.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 5,
+"when": "options contains a key other than method or use",
+"message": "An unknown-option TypeError is raised.",
+"kind": "TypeError",
+"triggerStatus": null
+},
+{
+"index": 6,
+"when": "x is a vector and y is omitted",
+"message": "A TypeError requires both x and y, or a matrix-like x.",
+"kind": "TypeError",
+"triggerStatus": null
+},
+{
+"index": 7,
+"when": "use is pairwise.complete.obs and method is not pearson",
+"message": "A RangeError states that pairwise.complete.obs is unsupported for this covariance method.",
+"kind": "RangeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "cusum",
+"file": "functions/descriptive/cusum.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "headStart is negative",
+"message": "head.start must be non-negative and less than decision.interval",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[9.8,10.2,10.1],[10,9.9,10.3]],{\"headStart\":-1}]}",
+"observedMessage": "head.start must be non-negative and less than decision.interval",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "headStart is not less than decisionInterval (default 5)",
+"message": "head.start must be non-negative and less than decision.interval",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[9.8,10.2,10.1],[10,9.9,10.3]],{\"headStart\":5}]}",
+"observedMessage": "head.start must be non-negative and less than decision.interval",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "an unrecognised option name is given",
+"message": "unknown option 'foo' for cusum",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[9.8,10.2,10.1],[10,9.9,10.3]],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for cusum (known: sizes, center, stdDev, headStart, decisionInterval, seShift, newdata, newsizes)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "cut",
+"file": "functions/descriptive/cut.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "breaks is a number of intervals less than 2",
+"message": "invalid number of intervals",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],1]}",
+"observedMessage": "invalid number of intervals",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "fewer than 2 break points remain after NaN values are dropped",
+"message": "invalid number of intervals",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[{\"$num\":\"NaN\"}]]}",
+"observedMessage": "invalid number of intervals",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "break points contain a duplicate value",
+"message": "'breaks' are not unique",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,1,2]]}",
+"observedMessage": "'breaks' are not unique",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "the range of x is not finite when breaks is a number of intervals",
+"message": "must be a finite number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,{\"$num\":\"Infinity\"}],3]}",
+"observedMessage": "'to' must be a finite number",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "cv",
+"file": "functions/descriptive/cv.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not recognised by cv",
+"message": "unknown option 'bogus' for cv",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[2,4,4,4,5,5,7,9],{\"bogus\":true}]}",
+"observedMessage": "unknown option 'bogus' for cv (known: unbiased, naRm)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "density",
+"file": "functions/descriptive/density.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x contains a missing value and naRm is false",
+"message": "'x' contains missing values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,{\"$num\":\"NaN\"},3]]}",
+"observedMessage": "'x' contains missing values",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "fewer than 2 values are given and the bandwidth is automatic",
+"message": "need at least 2 points to select a bandwidth automatically",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[5]]}",
+"observedMessage": "need at least 2 points to select a bandwidth automatically",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "bw is a number that is not positive",
+"message": "'bw' is not positive.",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],{\"bw\":0}]}",
+"observedMessage": "'bw' is not positive.",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "bw names an unsupported rule such as ucv",
+"message": "is not offered by rStats.js",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],{\"bw\":\"ucv\"}]}",
+"observedMessage": "density: the bandwidth rule 'ucv' is not offered by rStats.js; give \"nrd0\", \"nrd\" or a number",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "kernel is not a known kernel name or unique prefix",
+"message": "'arg' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],{\"kernel\":\"foo\"}]}",
+"observedMessage": "'arg' should be one of \"gaussian\", \"epanechnikov\", \"rectangular\", \"triangular\", \"biweight\", \"cosine\", \"optcosine\"",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "a weight is negative",
+"message": "'weights' must not be negative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],{\"weights\":[0.5,-0.2,0.7]}]}",
+"observedMessage": "'weights' must not be negative",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "weights and x have different lengths",
+"message": "'x' and 'weights' have unequal length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],{\"weights\":[0.5,0.5]}]}",
+"observedMessage": "'x' and 'weights' have unequal length",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "from is not finite",
+"message": "non-finite 'from'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],{\"from\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "diff",
+"file": "functions/descriptive/diff.json",
+"overloads": [
+"vector"
+],
+"conditions": [
+{
+"index": 0,
+"when": "lag or differences is not an integer greater than or equal to 1",
+"message": "A RangeError states that lag and differences must be integers >= 1.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 1,
+"when": "options contains a key other than lag or differences",
+"message": "An unknown-option TypeError is raised for diff.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "ecdf",
+"file": "functions/descriptive/ecdf.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x has no non-missing values after NaN values are dropped (for example, an empty array)",
+"message": "'x' must have 1 or more non-missing values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[]]}",
+"observedMessage": "'x' must have 1 or more non-missing values",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "ewmaSmooth",
+"file": "functions/descriptive/ewma-smooth.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x and y have different lengths",
+"message": "x and y must have the same length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2]]}",
+"observedMessage": "x and y must have the same length",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "lambda is greater than 1",
+"message": "lambda parameter must be between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2,3],{\"lambda\":1.5}]}",
+"observedMessage": "lambda parameter must be between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "lambda is less than 0",
+"message": "lambda parameter must be between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2,3],{\"lambda\":-0.1}]}",
+"observedMessage": "lambda parameter must be between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "lambda is NaN",
+"message": "lambda parameter must be between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2,3],{\"lambda\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "ewma",
+"file": "functions/descriptive/ewma.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "lambda is greater than 1",
+"message": "lambda must be in [0, 1]",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[10.1,9.8,10.3,10],{\"lambda\":1.5}]}",
+"observedMessage": "lambda must be in [0, 1]",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "lambda is less than 0",
+"message": "lambda must be in [0, 1]",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[10.1,9.8,10.3,10],{\"lambda\":-0.1}]}",
+"observedMessage": "lambda must be in [0, 1]",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "options contains a name that is not an ewma option",
+"message": "unknown option",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[10.1,9.8,10.3,10],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for ewma (known: sizes, center, stdDev, lambda, nsigmas, newdata, newsizes)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "findInterval",
+"file": "functions/descriptive/find-interval.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "vec is not sorted in non-decreasing order",
+"message": "'vec' must be sorted non-decreasingly and not contain NAs",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[3,1]]}",
+"observedMessage": "'vec' must be sorted non-decreasingly and not contain NAs",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "vec contains a NaN element",
+"message": "'vec' must be sorted non-decreasingly and not contain NAs",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[1,{\"$num\":\"NaN\"}]]}",
+"observedMessage": "'vec' must be sorted non-decreasingly and not contain NAs",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "an unknown option name is given",
+"message": "unknown option 'foo' for findInterval",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[1,2],{\"foo\":true}]}",
+"observedMessage": "unknown option 'foo' for findInterval (known: rightmostClosed, allInside, leftOpen)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "fromRows",
+"file": "functions/descriptive/from-rows.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not recognised",
+"message": "unknown option 'foo' for fromRows",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[{\"a\":1}],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for fromRows (known: columns)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a row value is an object, array or other non-scalar value",
+"message": "values must be numbers, strings, booleans or null",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[{\"a\":{\"b\":1}}]]}",
+"observedMessage": "row 0, column 'a': values must be numbers, strings, booleans or null",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "one column mixes numbers and strings",
+"message": "column 'x' mixes number and string values",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[{\"x\":1},{\"x\":\"a\"}]]}",
+"observedMessage": "column 'x' mixes number and string values",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "ftable",
+"file": "functions/descriptive/ftable.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "a dimension appears in both rowVars and colVars",
+"message": "a dimension is both a row and a column variable",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"counts\":[1,2,3,4],\"dim\":[2,2],\"names\":[\"a\",\"b\"]},{\"rowVars\":[\"a\"],\"colVars\":[\"a\"]}]}",
+"observedMessage": "ftable: a dimension is both a row and a column variable",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "options contains a key that ftable does not recognise",
+"message": "unknown option 'bogus' for ftable",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"counts\":[1,2,3,4],\"dim\":[2,2],\"names\":[\"a\",\"b\"]},{\"bogus\":1}]}",
+"observedMessage": "unknown option 'bogus' for ftable (known: rowVars, colVars)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "hist",
+"file": "functions/descriptive/hist.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "breaks is an array with fewer than two break points",
+"message": "invalid number of 'breaks'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],{\"breaks\":[1]}]}",
+"observedMessage": "invalid number of 'breaks'",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a numeric break point is NaN or infinite",
+"message": "'breaks' are not finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],{\"breaks\":[1,{\"$num\":\"NaN\"},3]}]}",
+"observedMessage": "'breaks' are not finite",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "breaks is a string that is not one of the supported rules",
+"message": "should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],{\"breaks\":\"Bogus\"}]}",
+"observedMessage": "'arg' should be one of “sturges”, “fd”, “freedman-diaconis”, “scott”",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "the number of cells is less than 1",
+"message": "invalid number of 'breaks'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],{\"breaks\":0}]}",
+"observedMessage": "invalid number of 'breaks'",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "some finite values of x fall outside the given break points",
+"message": "some 'x' not counted; maybe 'breaks' do not span range of 'x'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,5],{\"breaks\":[2,3]}]}",
+"observedMessage": "some 'x' not counted; maybe 'breaks' do not span range of 'x'",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "IQR",
+"file": "functions/descriptive/iqr.json",
+"overloads": [
+"vector"
+],
+"conditions": [
+{
+"index": 0,
+"when": "type is not an integer in 1..9",
+"message": "A RangeError states that type must be an integer in 1..9.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 1,
+"when": "x contains NaN and naRm is false",
+"message": "A RangeError states that missing values are not allowed when naRm is false.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 2,
+"when": "options contains a key other than type or naRm",
+"message": "An unknown-option TypeError is raised for IQR.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "kurtosis",
+"file": "functions/descriptive/kurtosis.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options.type is not 1, 2 or 3",
+"message": "Invalid 'type' argument.",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],{\"type\":4}]}",
+"observedMessage": "Invalid 'type' argument.",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "options.type is 2 and fewer than 4 complete observations remain",
+"message": "Need at least 4 complete observations.",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],{\"type\":2}]}",
+"observedMessage": "Need at least 4 complete observations.",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "lowess",
+"file": "functions/descriptive/lowess.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x and y have different lengths",
+"message": "'x' and 'y' lengths differ",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2]]}",
+"observedMessage": "'x' and 'y' lengths differ",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the input has no points",
+"message": "invalid input",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[],[]]}",
+"observedMessage": "invalid input",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the span f is not positive",
+"message": "'f' must be finite and > 0",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2,3],{\"f\":0}]}",
+"observedMessage": "'f' must be finite and > 0",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "iter is negative",
+"message": "'iter' must be finite and >= 0",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2,3],{\"iter\":-1}]}",
+"observedMessage": "'iter' must be finite and >= 0",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "delta is negative",
+"message": "'delta' must be finite and > 0",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2,3],{\"delta\":-1}]}",
+"observedMessage": "'delta' must be finite and > 0",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "a value of y is missing (NaN)",
+"message": "'y' contains missing values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,{\"$num\":\"NaN\"},3]]}",
+"observedMessage": "'y' contains missing values",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "a value of x is infinite",
+"message": "'x' must be finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,{\"$num\":\"Infinity\"},3],[1,2,3]]}",
+"observedMessage": "'x' must be finite (no missing or infinite values)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "mad",
+"file": "functions/descriptive/mad.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "both low and high are set to true",
+"message": "'low' and 'high' cannot be both TRUE",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],{\"low\":true,\"high\":true}]}",
+"observedMessage": "'low' and 'high' cannot be both TRUE",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "low is set for an even count and fewer than k non-missing deviations exist, here the x has a missing value with naRm not set so no deviations are non-missing",
+"message": "'partial' index 2 outside bounds",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,{\"$num\":\"NaN\"},3,4],{\"low\":true}]}",
+"observedMessage": "'partial' index 2 outside bounds",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "low is set for an empty sample so that k = 0",
+"message": "'partial' index 0 outside bounds",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[],{\"low\":true}]}",
+"observedMessage": "'partial' index 0 outside bounds",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "mean",
+"file": "functions/descriptive/mean.json",
+"overloads": [
+"vector"
+],
+"conditions": [
+{
+"index": 0,
+"when": "trim is NaN or is not a number",
+"message": "A RangeError states that trim must be numeric of length one.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 1,
+"when": "options contains a key other than trim or naRm",
+"message": "An unknown-option TypeError is raised for mean.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "medianChart",
+"file": "functions/descriptive/median-chart.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "values and groups have different lengths",
+"message": "values and groups must have the same length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],[\"a\",\"a\",\"b\"]]}",
+"observedMessage": "values and groups must have the same length",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "subgroups have unequal sizes",
+"message": "the groups must all have the same size",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5],[\"a\",\"a\",\"b\",\"b\",\"b\"]]}",
+"observedMessage": "the groups must all have the same size",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the subgroup size is 1 (below 2)",
+"message": "the group size must be between 2 and 10",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[\"a\",\"b\",\"c\"]]}",
+"observedMessage": "the group size must be between 2 and 10",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "the subgroup size is 11 (above 10)",
+"message": "the group size must be between 2 and 10",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8,9,10,11],[\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\"]]}",
+"observedMessage": "the group size must be between 2 and 10",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "median",
+"file": "functions/descriptive/median.json",
+"overloads": [
+"vector"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for median.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "medpolish",
+"file": "functions/descriptive/medpolish.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the rows of x do not all have the same length",
+"message": "the rows of 'x' must have the same length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3]]]}",
+"observedMessage": "the rows of 'x' must have the same length",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "maxiter is negative",
+"message": "'maxiter' must be a non-negative integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4]],{\"maxiter\":-1}]}",
+"observedMessage": "'maxiter' must be a non-negative integer",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "x contains a missing value and naRm is false",
+"message": "missing or infinite values in 'x' (use naRm: true)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,{\"$num\":\"NaN\"}],[3,4]]]}",
+"observedMessage": "missing or infinite values in 'x' (use naRm: true)",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "x contains an infinite value and naRm is false",
+"message": "missing or infinite values in 'x' (use naRm: true)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,{\"$num\":\"Infinity\"}],[3,4]]]}",
+"observedMessage": "missing or infinite values in 'x' (use naRm: true)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "merge",
+"file": "functions/descriptive/merge.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "byX and byY have different lengths",
+"message": "'by.x' and 'by.y' specify different numbers of columns",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"id\":[1,2],\"v\":[10,20]},{\"id\":[1,2],\"w\":[0.5,1.5]},{\"byX\":[\"id\"],\"byY\":[\"id\",\"w\"]}]}",
+"observedMessage": "'by.x' and 'by.y' specify different numbers of columns",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "mqcc",
+"file": "functions/descriptive/mqcc.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the data is an empty list",
+"message": "no data",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[]]}",
+"observedMessage": "no data",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the first subgroup or matrix in the data has no elements",
+"message": "no data",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[]]]}",
+"observedMessage": "no data",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "type is \"T2\" but the data is not a list with one matrix per variable",
+"message": "a \"T2\" chart needs one matrix (groups x observations) per variable",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[[1,2,3],[4,5,6]],{\"type\":\"T2\"}]}",
+"observedMessage": "a \"T2\" chart needs one matrix (groups x observations) per variable",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "the confidence level is not in the open interval (0, 1)",
+"message": "confidence.level must be a numeric value in the range (0,1)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[[1,2],[3,4]],[[2,1],[4,3]]],{\"confidenceLevel\":1}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "ocCurves",
+"file": "functions/descriptive/oc-curves.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the chart is an individual-measurements chart (xbar.one) or a g chart",
+"message": "Operating characteristic curves not available for this type of chart.",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"qcc\",\"args\":[[10.1,9.8,10.3,10,10.2],{\"type\":\"xbar.one\"}]}]}",
+"observedMessage": "Operating characteristic curves not available for this type of chart.",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the chart's group sizes are not all equal",
+"message": "Operating characteristic curves available only for equal sample sizes!",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"qcc\",\"args\":[[[1,2,3],[1,2]],{\"type\":\"xbar\"}]}]}",
+"observedMessage": "Operating characteristic curves available only for equal sample sizes!",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the grid of points for the curve would exceed 1e6 points because the chart's center is too large",
+"message": "would need",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"qcc\",\"args\":[[2000000,2000000,2000000],{\"type\":\"c\"}]}]}",
+"observedMessage": "the OC curve of this c chart would need 2014144 points (more than 1e6): its center is too large",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "pivotLonger",
+"file": "functions/descriptive/pivot-longer.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "cols selects no column",
+"message": "must select at least one column",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"id\":[\"a\"],\"t1\":[1],\"t2\":[2]},{\"cols\":[],\"namesTo\":\"time\"}]}",
+"observedMessage": "`cols` must select at least one column.",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a selected column named in cols does not exist in data",
+"message": "doesn't exist",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"id\":[\"a\"],\"t1\":[1]},{\"cols\":[\"zz\"]}]}",
+"observedMessage": "Column `zz` doesn't exist.",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "namesTo contains \".value\" more than once",
+"message": "may contain \".value\" only once",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"id\":[\"a\"],\"t1\":[1],\"t2\":[2]},{\"cols\":[\"t1\",\"t2\"],\"namesTo\":[\".value\",\".value\"]}]}",
+"observedMessage": "`names_to` may contain \".value\" only once",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "two pivoted columns give the same value column for one key",
+"message": "twice for one key",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"id\":[\"a\"],\"t1\":[5],\"t2\":[6]},{\"cols\":[\"t1\",\"t2\"],\"namesTo\":[\".value\"],\"namesPattern\":\"(t)\\\\d\"}]}",
+"observedMessage": "the names give the value column 't' twice for one key",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "pivotWider",
+"file": "functions/descriptive/pivot-wider.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "a column named in data is missing from the data frame",
+"message": "doesn't exist",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"id\":[\"s1\",\"s2\"],\"time\":[\"t1\",\"t1\"],\"score\":[1,2]},{\"idCols\":[\"nope\"]}]}",
+"observedMessage": "Column `name` doesn't exist.",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "an idCols column is also a namesFrom column",
+"message": "can't select a column already selected by",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"id\":[\"s1\",\"s1\"],\"time\":[\"t1\",\"t2\"],\"score\":[1,2]},{\"namesFrom\":\"time\",\"valuesFrom\":\"score\",\"idCols\":[\"time\"]}]}",
+"observedMessage": "`id_cols` can't select a column already selected by `names_from`. Column `time` has already been selected.",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "several rows fill the same cell and no valuesFn is given for that value column",
+"message": "are not uniquely identified; use valuesFn to summarise them",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"id\":[\"s1\",\"s1\"],\"time\":[\"t1\",\"t1\"],\"score\":[1,2]},{\"namesFrom\":\"time\",\"valuesFrom\":\"score\"}]}",
+"observedMessage": "values from 'score' are not uniquely identified; use valuesFn to summarise them",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "valuesFill is a string but the value column is numeric",
+"message": "Can't combine",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"id\":[\"s1\",\"s2\"],\"time\":[\"t1\",\"t2\"],\"score\":[1,2]},{\"namesFrom\":\"time\",\"valuesFrom\":\"score\",\"valuesFill\":\"x\"}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "ppoints",
+"file": "functions/descriptive/ppoints.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the count is negative",
+"message": "'n' must be a non-negative number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[-1]}",
+"observedMessage": "'n' must be a non-negative number",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the count is not finite (NaN or infinite)",
+"message": "'n' must be a non-negative number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$num\":\"Infinity\"}]}",
+"observedMessage": "'n' must be a non-negative number",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "pretty",
+"file": "functions/descriptive/pretty.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options.n is NaN",
+"message": "invalid 'n' argument",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],{\"n\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 1,
+"when": "options.n is negative",
+"message": "invalid 'n' argument",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],{\"n\":-1}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 2,
+"when": "options.n is 2^31 or more in absolute value",
+"message": "invalid 'n' argument",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],{\"n\":2147483648}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 3,
+"when": "options.minN is greater than n (default 5)",
+"message": "invalid 'min.n' argument",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],{\"minN\":6}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 4,
+"when": "options.minN is NaN",
+"message": "invalid 'min.n' argument",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],{\"minN\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 5,
+"when": "options.shrinkSml is zero",
+"message": "invalid 'shrink.sml' argument",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],{\"shrinkSml\":0}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 6,
+"when": "options.highUBias is negative",
+"message": "invalid 'high.u.bias' argument",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],{\"highUBias\":-1}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 7,
+"when": "options.u5Bias is negative",
+"message": "invalid 'u5.bias' argument",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],{\"u5Bias\":-1}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "processCapability",
+"file": "functions/descriptive/process-capability.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the chart is not an xbar or xbar.one chart",
+"message": "Process Capability Analysis only available for charts type \"xbar\" and \"xbar.one\" charts",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"qcc\",\"args\":[[1,0,2,1,0,3],{\"type\":\"p\"}]},[9,11]]}",
+"triggerStatus": "llm"
+},
+{
+"index": 1,
+"when": "specLimits does not have exactly two elements",
+"message": "specLimits must be [LSL, USL]",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"qcc\",\"args\":[[[1,2,3],[2,3,4],[3,4,5]],{\"type\":\"xbar\"}]},[1,2,3]]}",
+"observedMessage": "specLimits must be [LSL, USL]",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "both specification limits are NaN",
+"message": "invalid specification limits",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"qcc\",\"args\":[[[1,2,3],[2,3,4],[3,4,5]],{\"type\":\"xbar\"}]},[{\"$num\":\"NaN\"},{\"$num\":\"NaN\"}]]}",
+"observedMessage": "invalid specification limits",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "confidenceLevel is not strictly between 0 and 1",
+"message": "the argument confidence.level must be a value between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"qcc\",\"args\":[[[1,2,3],[2,3,4],[3,4,5]],{\"type\":\"xbar\"}]},[9,11],{\"confidenceLevel\":1}]}",
+"observedMessage": "the argument confidence.level must be a value between 0 and 1",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "qccGroups",
+"file": "functions/descriptive/qcc-groups.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "data and sample have different lengths",
+"message": "data and sample must have the same length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],[\"a\",\"a\",\"b\"]]}",
+"observedMessage": "data and sample must have the same length",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "qcc",
+"file": "functions/descriptive/qcc.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the chart type is not one of the listed types",
+"message": "unknown chart type",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],{\"type\":\"foo\"}]}",
+"observedMessage": "unknown chart type \"foo\"",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "an xbar, R or S chart is given data that is not a matrix (one row per group)",
+"message": "needs one row per group",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[1,2,3],{\"type\":\"xbar\"}]}",
+"observedMessage": "a \"xbar\" chart needs one row per group",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "sizes are not given for a p chart",
+"message": "sample 'sizes' must be given for a p chart",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[0.1,0.2],{\"type\":\"p\"}]}",
+"observedMessage": "sample 'sizes' must be given for a p chart",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "a c chart is given group sizes that are not all equal",
+"message": "all sizes must be be equal for a c chart",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],{\"type\":\"c\",\"sizes\":[2,3,4]}]}",
+"observedMessage": "all sizes must be be equal for a c chart",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "newdata does not have the same form (matrix or vector) as data",
+"message": "newdata must have the form of data",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[1,2,3,4],{\"type\":\"xbar.one\",\"newdata\":[[1,2],[3,4]]}]}",
+"observedMessage": "newdata must have the form of data",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "newdata is given for a p chart without newsizes",
+"message": "'newsizes' must be given for newdata",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[0.1,0.2],{\"type\":\"p\",\"sizes\":[10,10],\"newdata\":[0.3]}]}",
+"observedMessage": "'newsizes' must be given for newdata",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "confidenceLevel is not in the open interval (0, 1)",
+"message": "confidenceLevel must be in (0, 1)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],{\"type\":\"xbar.one\",\"confidenceLevel\":1}]}",
+"observedMessage": "confidenceLevel must be in (0, 1)",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "nsigmas is not positive and neither confidenceLevel nor limits is given",
+"message": "nsigmas must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],{\"type\":\"xbar.one\",\"nsigmas\":0}]}",
+"observedMessage": "nsigmas must be positive",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "qqline",
+"file": "functions/descriptive/qqline.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "y contains no value that is not missing",
+"message": "y is empty or has only NAs",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[{\"$num\":\"NaN\"},{\"$num\":\"NaN\"}]]}",
+"observedMessage": "y is empty or has only NAs",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "probs has a length other than two",
+"message": "'probs' must be two probabilities in [0, 1]",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],{\"probs\":[0.5]}]}",
+"observedMessage": "'probs' must be two probabilities in [0, 1]",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a probability in probs lies outside [0, 1]",
+"message": "'probs' must be two probabilities in [0, 1]",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],{\"probs\":[0.1,1.5]}]}",
+"observedMessage": "'probs' must be two probabilities in [0, 1]",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "qqnorm",
+"file": "functions/descriptive/qqnorm.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "y contains no value that is not missing, for example when every element is NaN",
+"message": "y is empty or has only NAs",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[{\"$num\":\"NaN\"},{\"$num\":\"NaN\"}]]}",
+"observedMessage": "y is empty or has only NAs",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "y is an empty sample",
+"message": "y is empty or has only NAs",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[]]}",
+"observedMessage": "y is empty or has only NAs",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "quantile",
+"file": "functions/descriptive/quantile.json",
+"overloads": [
+"single-probability",
+"probability-vector"
+],
+"conditions": [
+{
+"index": 0,
+"when": "type is not an integer in 1..9",
+"message": "A RangeError states that type must be an integer in 1..9.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 1,
+"when": "a probability is outside [0, 1] by more than 100 machine epsilons",
+"message": "A RangeError states that probs is outside [0,1].",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 2,
+"when": "x contains NaN and naRm is false",
+"message": "A RangeError states that missing values and NaN values are not allowed when naRm is false.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 3,
+"when": "options contains a key other than type or naRm",
+"message": "An unknown-option TypeError is raised for quantile.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "range",
+"file": "functions/descriptive/range.json",
+"overloads": [
+"vector"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for range.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "rank",
+"file": "functions/descriptive/rank.json",
+"overloads": [
+"vector"
+],
+"conditions": [
+{
+"index": 0,
+"when": "tiesMethod is not a supported value or an unambiguous prefix",
+"message": "A RangeError describes the supported tie methods.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 1,
+"when": "options contains a key other than tiesMethod or naLast",
+"message": "An unknown-option TypeError is raised for rank.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "scale",
+"file": "functions/descriptive/scale.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the rows of the matrix do not all have the same length",
+"message": "all rows of the matrix must have the same length",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[[1,2],[3]]]}",
+"observedMessage": "all rows of the matrix must have the same length",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "options.center is an array whose length differs from the number of columns of x",
+"message": "length of 'center' must equal the number of columns of 'x'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4]],{\"center\":[1]}]}",
+"observedMessage": "length of 'center' must equal the number of columns of 'x'",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "options.scale is an array whose length differs from the number of columns of x",
+"message": "length of 'scale' must equal the number of columns of 'x'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4]],{\"scale\":[1,2,3]}]}",
+"observedMessage": "length of 'scale' must equal the number of columns of 'x'",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "sd",
+"file": "functions/descriptive/sd.json",
+"overloads": [
+"vector"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for sd.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "shewhartRules",
+"file": "functions/descriptive/shewhart-rules.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "runLength is not a positive integer (zero here)",
+"message": "runLength must be a positive integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],5,{\"lcl\":[0,0,0],\"ucl\":[10,10,10]},{\"runLength\":0}]}",
+"observedMessage": "runLength must be a positive integer",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "runLength is not an integer (fractional here)",
+"message": "runLength must be a positive integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],5,{\"lcl\":[0,0,0],\"ucl\":[10,10,10]},{\"runLength\":2.5}]}",
+"observedMessage": "runLength must be a positive integer",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "runLength is NaN",
+"message": "runLength must be a positive integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],5,{\"lcl\":[0,0,0],\"ucl\":[10,10,10]},{\"runLength\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 3,
+"when": "the limits argument contains an unknown key",
+"message": "unknown option 'foo' for shewhartRules",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],5,{\"lcl\":[0,0,0],\"ucl\":[10,10,10],\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for shewhartRules (known: lcl, ucl)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "skewness",
+"file": "functions/descriptive/skewness.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "type is not 1, 2 or 3",
+"message": "Invalid 'type' argument.",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,10],{\"type\":4}]}",
+"observedMessage": "Invalid 'type' argument.",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "type is 2 and fewer than 3 complete observations remain",
+"message": "Need at least 3 complete observations.",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],{\"type\":2}]}",
+"observedMessage": "Need at least 3 complete observations.",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "options contains a name that is not a known option",
+"message": "unknown option 'foo' for skewness",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for skewness (known: type)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "split",
+"file": "functions/descriptive/split.json",
+"overloads": [
+"sig-01",
+"sig-02",
+"sig-03"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x is neither an array nor a data frame (a non-object or null value)",
+"message": "x must be an array or a data frame",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[5,[\"a\",\"b\"]]}",
+"observedMessage": "x must be an array or a data frame",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "with several factors, two combinations of levels join to the same group name with the separator",
+"message": "the group names joined with '.' are not unique",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[[\"a\",\"a.b\"],[\"b.c\",\"c\"]]]}",
+"observedMessage": "the group names joined with '.' are not unique ('a.b.c'); use another sep",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "subset",
+"file": "functions/descriptive/subset.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "keep is a mask whose length differs from the number of rows in data",
+"message": "'keep' has 2 values for 4 rows",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"y\":[5,{\"$num\":\"NaN\"},7,2],\"g\":[\"a\",\"b\",\"a\",\"b\"]},[true,false]]}",
+"observedMessage": "'keep' has 2 values for 4 rows",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "options.select names a column that is not in data",
+"message": "undefined columns selected",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"y\":[1,2],\"g\":[\"a\",\"b\"]},[true,true],{\"select\":[\"z\"]}]}",
+"observedMessage": "undefined columns selected",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "sum",
+"file": "functions/descriptive/sum.json",
+"overloads": [
+"vector"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for sum.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "table",
+"file": "functions/descriptive/table.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "useNA is given as null",
+"message": "'arg' must be NULL or a character vector",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],{\"useNA\":null}]}",
+"observedMessage": "'arg' must be NULL or a character vector",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "useNA is a string other than \"no\", \"ifany\" or \"always\"",
+"message": "'arg' should be one of “no”, “ifany”, “always”",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],{\"useNA\":\"yes\"}]}",
+"observedMessage": "'arg' should be one of “no”, “ifany”, “always”",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "tabulate",
+"file": "functions/descriptive/tabulate.json",
+"overloads": [
+"sig-01",
+"sig-02"
+],
+"conditions": [
+{
+"index": 0,
+"when": "nbins is null",
+"message": "missing value where TRUE/FALSE needed",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],null]}",
+"triggerStatus": "llm"
+},
+{
+"index": 1,
+"when": "nbins is NaN",
+"message": "missing value where TRUE/FALSE needed",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],{\"$num\":\"NaN\"}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 2,
+"when": "nbins truncated towards 0 is negative",
+"message": "invalid 'nbin' argument",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],-1]}",
+"triggerStatus": "llm"
+},
+{
+"index": 3,
+"when": "nbins is 2^31 or larger",
+"message": "attempt to make a table with >= 2^31 elements",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],2147483648]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "variance",
+"file": "functions/descriptive/variance.json",
+"overloads": [
+"vector"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised for variance.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "weightedMean",
+"file": "functions/descriptive/weighted-mean.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x and w have different lengths",
+"message": "'x' and 'w' must have the same length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[1,2,3]]}",
+"observedMessage": "'x' and 'w' must have the same length",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "an option name is not recognised",
+"message": "unknown option 'foo' for weightedMean",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[1,1],{\"foo\":true}]}",
+"observedMessage": "unknown option 'foo' for weightedMean (known: naRm)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "xtabs",
+"file": "functions/descriptive/xtabs.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the formula has more than one '~' so it does not split into a left side and a right side",
+"message": "the formula must have the form",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ a ~ b\",{\"y\":[1,2],\"a\":[\"x\",\"y\"],\"b\":[\"p\",\"q\"]}]}",
+"observedMessage": "xtabs: the formula must have the form 'y ~ a + b' or '~ a + b'",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the right-hand side has an empty term, such as two '+' signs in a row",
+"message": "the right-hand side must be variables joined by '+'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"~ a + + b\",{\"a\":[\"x\",\"y\"],\"b\":[\"p\",\"q\"]}]}",
+"observedMessage": "xtabs: the right-hand side must be variables joined by '+'",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the weights are given both as the left-hand side and as the `weights` option",
+"message": "give the weights as the left-hand side or as 'weights', not both",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"n ~ a\",{\"a\":[\"x\",\"y\"],\"n\":[1,2]},{\"weights\":\"n\"}]}",
+"observedMessage": "xtabs: give the weights as the left-hand side or as 'weights', not both",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "a `weights` array does not have one value per row",
+"message": "the weights must have one value per row",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"~ a\",{\"a\":[\"x\",\"y\",\"x\"]},{\"weights\":[1,2]}]}",
+"observedMessage": "xtabs: the weights must have one value per row",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "a variable named in the formula is not a column of the data frame",
+"message": "xtabs",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ a + b\",{\"a\":[\"x\",\"y\"],\"b\":[\"p\",\"q\"]}]}",
+"observedMessage": "xtabs: object 'y' not found",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "the variables named in the formula have different lengths",
+"message": "the variables must have the same length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"~ a + b\",{\"a\":[\"x\",\"y\"],\"b\":[\"p\"]}]}",
+"observedMessage": "xtabs: the variables must have the same length",
+"triggerStatus": "verified"
+}
+]
+}
+]
