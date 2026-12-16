@@ -15,7 +15,34 @@
               ],
               "evidence": "Non-negative observation weights, or a column name."
             }
-          }
+          },
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "A formula such as `\"y ~ x1 + x2\"`."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "predictor",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "A formula such as `\"y ~ x1 + x2\"`."
+            }
+          ]
         }
       ]
     },
@@ -32,6 +59,59 @@
                 "continuous"
               ],
               "evidence": "Nonnegative prior observation weights."
+            }
+          },
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "A formula such as `y ~ x`."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "predictor",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "A formula such as `y ~ x`."
+            }
+          ],
+          "keys": {
+            "options.levels": [
+              {
+                "appliesTo": "a factor on the right-hand side",
+                "role": "predictor"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "function": "SSasymp",
+      "file": "functions/models/s-sasymp.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "input": {
+              "dataRole": "predictor",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Predictor values."
             }
           }
         }
@@ -68,24 +148,6 @@
                 "continuous"
               ],
               "evidence": "Predictor values at which the original asymptotic curve is evaluated."
-            }
-          }
-        }
-      ]
-    },
-    {
-      "function": "SSasymp",
-      "file": "functions/models/s-sasymp.json",
-      "overloads": [
-        {
-          "overload": "sig-01",
-          "arguments": {
-            "input": {
-              "dataRole": "predictor",
-              "acceptedScales": [
-                "continuous"
-              ],
-              "evidence": "Predictor values."
             }
           }
         }
