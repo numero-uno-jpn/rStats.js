@@ -45,7 +45,7 @@ export function parsePreflightExpression(source) {
       if (!FUNCTIONS.has(token.value)) throw new SyntaxError("Unsupported predicate: " + token.value);
       const args = [];
       if (!accept("right")) { args.push(disjunction()); while (accept("comma")) args.push(disjunction()); expect("right"); }
-      const expected = token.value === "sameLength" ? 2 : 1;
+      const expected = token.value === "sameLength" || token.value === "anyGreater" ? 2 : 1;
       if (args.length !== expected) throw new SyntaxError(token.value + " expects " + expected + " argument(s)");
       return { kind: "call", name: token.value, arguments: args };
     }
