@@ -268,3 +268,11 @@
 - 未対応: 181 件。未検証 trigger は data-unavailable、option validator で扱える条件は choice-validation、fit 依存は requires-fit、計算依存は requires-computation、その他の構造依存は unsupported-structure とした。
 - 検証: index / when を入力 shard と照合して保持。Node/npm / baseline verifier の再実行は未確認。
 - クリーンルーム確認: R / R パッケージ / GPL ソースは参照せず、条件・入力 JSON、公開契約・TSDoc の記述のみを根拠にした。関数本体・ソース抜粋は参照していない。
+
+## 区切り C — hypothesis-tests-4 (2026-12-16)
+
+- 対象: 53 関数・273 条件。全条件に式または preflightUnsupported を付与。
+- 式: 5 件を pending として追加。うち Choice Q3 の述語を含むものは 5 件中、sameLength / countDistinct / allMissing / anyDuplicated を適用した。
+- 未対応: 268 件。未検証 trigger は data-unavailable、option validator で扱える条件は choice-validation、fit 依存は requires-fit、計算依存は requires-computation、その他の構造依存は unsupported-structure とした。
+- 検証: index / when を入力 shard と照合して保持。Node/npm / baseline verifier の再実行は未確認。
+- クリーンルーム確認: R / R パッケージ / GPL ソースは参照せず、条件・入力 JSON、公開契約・TSDoc の記述のみを根拠にした。関数本体・ソース抜粋は参照していない。
