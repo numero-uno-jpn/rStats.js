@@ -46,7 +46,7 @@ describe("format 1.46.0 b2, stage 1", () => {
     expect(format(ar,{locale:localeJa()})).toContain("予測値");
   });
 
-  it("formats all six named-table result families using the reference inputs", () => {
+  it("formats the named-table result families using the reference inputs", () => {
     const dm={
       y1:[2.1,2.5,3.0,3.3,4.1,4.4,5.0,5.2,2.8,3.9,4.6,3.1],
       y2:[1.0,1.4,1.1,2.0,2.2,2.6,2.5,3.1,1.7,2.3,2.9,1.2],
