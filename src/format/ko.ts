@@ -791,6 +791,10 @@ const messages: Record<string, string> = {
   subgroupCommon: "하위 그룹 (공통 효과):",
   subgroupRandom: "하위 그룹 (랜덤 효과):",
   subgroupTests: "하위 그룹 차이 검정:",
+  studyEstimates: "연구별 추정값:",
+  pooledEstimates: "통합 추정값:",
+  numberStudies: "연구 수: k = {k}",
+  trimfillNote: "트림 앤 필: {side} 쪽에 연구 {k0}개를 추가했습니다.",
 };
 
 /** The method names and names of estimates of the tests (the English strings the results carry) */

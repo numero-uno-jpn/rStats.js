@@ -791,6 +791,10 @@ const messages: Record<string, string> = {
   subgroupCommon: "Sous-groupes (effet commun) :",
   subgroupRandom: "Sous-groupes (effets aléatoires) :",
   subgroupTests: "Test des différences entre sous-groupes :",
+  studyEstimates: "Estimations par étude :",
+  pooledEstimates: "Estimations combinées :",
+  numberStudies: "Nombre d’études : k = {k}",
+  trimfillNote: "Trim-and-fill : {k0} études ajoutées du côté {side}.",
 };
 
 /** The method names and names of estimates of the tests (the English strings the results carry) */
