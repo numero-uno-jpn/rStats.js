@@ -798,6 +798,13 @@ const messages: Record<string, string> = {
   pooledEstimates: "Pooled estimates:",
   numberStudies: "Number of studies: k = {k}",
   trimfillNote: "Trim-and-fill: {k0} studies added on the {side}.",
+  commonEffectModel: "Common effect model",
+  randomEffectsModel: "Random effects model",
+  subgroupBetweenCommon: "Between groups (common effect)",
+  subgroupWithinCommon: "Within groups (common effect)",
+  subgroupBetweenRandom: "Between groups (random effects)",
+  omittingStudy: "Omitting {study}",
+  addingStudy: "Adding {study} (k={k})",
 };
 
 /** English: the default locale, and the fallback of the others */

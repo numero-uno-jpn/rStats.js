@@ -795,6 +795,13 @@ const messages: Record<string, string> = {
   pooledEstimates: "통합 추정값:",
   numberStudies: "연구 수: k = {k}",
   trimfillNote: "트림 앤 필: {side} 쪽에 연구 {k0}개를 추가했습니다.",
+  commonEffectModel: "공통 효과 모형",
+  randomEffectsModel: "무작위 효과 모형",
+  subgroupBetweenCommon: "그룹 간 (공통 효과)",
+  subgroupWithinCommon: "그룹 내 (공통 효과)",
+  subgroupBetweenRandom: "그룹 간 (무작위 효과)",
+  omittingStudy: "제외: {study}",
+  addingStudy: "추가: {study} (k={k})",
 };
 
 /** The method names and names of estimates of the tests (the English strings the results carry) */

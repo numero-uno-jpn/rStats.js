@@ -795,6 +795,13 @@ const messages: Record<string, string> = {
   pooledEstimates: "合并估计值：",
   numberStudies: "研究数：k = {k}",
   trimfillNote: "剪补法：在{side}侧添加了 {k0} 项研究。",
+  commonEffectModel: "共同效应模型",
+  randomEffectsModel: "随机效应模型",
+  subgroupBetweenCommon: "组间（共同效应）",
+  subgroupWithinCommon: "组内（共同效应）",
+  subgroupBetweenRandom: "组间（随机效应）",
+  omittingStudy: "排除：{study}",
+  addingStudy: "加入：{study}（k={k}）",
 };
 
 /** The method names and names of estimates of the tests (the English strings the results carry) */
