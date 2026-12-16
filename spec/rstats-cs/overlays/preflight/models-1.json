@@ -2570,17 +2570,32 @@
         {
           "index": 0,
           "when": "the lengths of y and mu differ",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-02"
+            ],
+            "expression": "not sameLength(y, mu)",
+            "requires": [
+              "y",
+              "mu"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "a prior weight is negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-02"
+            ],
+            "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2617,33 +2632,61 @@
         {
           "index": 1,
           "when": "all counts in y are zero",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-02"
+            ],
+            "expression": "length(y) > 0 and allFinite(y) and allNonNegativeFinite(y) and countNonZero(y) == 0",
+            "requires": [
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 2,
           "when": "a count in y is negative",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          "preflight": {
+            "overloads": [
+              "sig-02"
+            ],
+            "expression": "allFinite(y) and not allNonNegativeFinite(y)",
+            "requires": [
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 3,
           "when": "a mean in mu is not positive",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-02"
+            ],
+            "expression": "length(mu) > 0 and not (allFinite(mu) and allNonNegativeFinite(mu) and countNonZero(mu) == length(mu))",
+            "requires": [
+              "mu"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 4,
           "when": "a prior weight is negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-02"
+            ],
+            "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
