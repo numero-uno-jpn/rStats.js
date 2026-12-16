@@ -12,13 +12,14 @@ import type { LmFormulaResult } from "./lm.js";
 import { nestedColumns } from "./estimable.js";
 import { scaledTableOf, type ScaledTable } from "./scaledTables.js";
 import { reported } from "../internal/warnings.js";
+import type { DataUsageResult } from "../internal/dataUsage.js";
 
 /**
  * An analysis of variance table, in the form of R's printed table.
  *
  * @category Linear models and ANOVA
  */
-export interface AnovaTable {
+export interface AnovaTable extends DataUsageResult {
   /** R's column names, such as `"Df"`, `"Sum Sq"`, `"Mean Sq"`, `"F value"`, `"Pr(>F)"`. */
   colNames: string[];
   /** Row names (term labels and `"Residuals"`, or `"1"`, `"2"`, ... for a comparison). */
@@ -309,7 +310,7 @@ export function anova(fit: LmFormulaResult, ...fits: LmFormulaResult[]): AnovaTa
  *
  * @category Linear models and ANOVA
  */
-export interface AovStrataSummary {
+export interface AovStrataSummary extends DataUsageResult {
   /** The table of each stratum, in order, without the intercept stratum. */
   strata: AovStratum[];
   /** The fit's warnings (such as "Error() model is singular"), each once; R gives them when fitting. */

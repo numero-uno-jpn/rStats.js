@@ -25,6 +25,7 @@ import { add, columnScale, crossMul, identity, mul, scale, symInverse, trace, tr
 import { reported, unreported } from "../internal/warnings.js";
 import { attachState, stateOf } from "../internal/fitState.js";
 import { inheritUsage } from "../internal/dataUsage.js";
+import type { DataUsageResult } from "../internal/dataUsage.js";
 
 /** A variance parameter's G = U S U' (U undefined: the identity, the residual variance) */
 interface Param {
@@ -39,7 +40,7 @@ interface Param {
  *
  * @category Estimated marginal means
  */
-export interface KenwardRoger {
+export interface KenwardRoger extends DataUsageResult {
   /** The adjusted covariance of the fixed effects (R's vcovAdj), one row per fixed effect */
   vcovAdj: number[][];
   /** The unadjusted covariance Φ (equal to the fit's vcov) */

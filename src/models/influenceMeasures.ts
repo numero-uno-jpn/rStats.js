@@ -34,6 +34,7 @@ import {
 } from "./glm.js";
 import { padOut } from "./naAction.js";
 import { inheritUsage } from "../internal/dataUsage.js";
+import type { DataUsageResult } from "../internal/dataUsage.js";
 
 const EPS = 2 ** -52;
 
@@ -218,7 +219,7 @@ function covratioOf(b: InfluenceBase): number[] {
  *
  * @category Linear models and ANOVA
  */
-export interface LmInfluence {
+export interface LmInfluence extends DataUsageResult {
   /** The leverages (R's `hat`). */
   hat: number[];
   /**
@@ -375,7 +376,7 @@ export function lmCovratioRows(fit: LmResult): number[] {
  *
  * @category Linear models and ANOVA
  */
-export interface InfluenceMeasures {
+export interface InfluenceMeasures extends DataUsageResult {
   /** dfbetas, one column per coefficient that is not aliased (R's `dfb.*` columns). */
   dfbetas: number[][];
   /** The names of the coefficients, in the order of the columns of `dfbetas`. */

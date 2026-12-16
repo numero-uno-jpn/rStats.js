@@ -510,7 +510,7 @@ export interface AucOptions {
  *
  * @category Hypothesis tests
  */
-export interface AucResult {
+export interface AucResult extends DataUsageResult {
   /** The area (the full AUC, or the partial one, standardised with `correct`). */
   auc: number;
   /** The limits `[high, low]` of the partial area (pROC's order), or `null` for the full AUC. */
@@ -807,7 +807,7 @@ export interface CoordsOptions {
  *
  * @category Hypothesis tests
  */
-export interface CoordsResult {
+export interface CoordsResult extends DataUsageResult {
   /** The threshold of each point. */
   threshold: number[];
   /** Sensitivity tp/(tp + fn). */

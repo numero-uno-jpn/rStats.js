@@ -13,6 +13,7 @@ import type { GlmResult } from "./glm.js";
 import { glmerInternals, isGlmerFit, type GlmerResult } from "./glmer.js";
 import { checkLmerOptions, logicalOption, type LmerResult } from "./lmer.js";
 import { comparedLmer, compareModels, type ComparedModel, type LmerCompareOptions, type LmerCompareTable } from "./lmerAnova.js";
+import type { DataUsageResult } from "../internal/dataUsage.js";
 
 /**
  * Options of {@link glmerAnova} for one fit: there is none (R's `anova()` of one fit has none); any key is a
@@ -28,7 +29,7 @@ export interface GlmerAnovaOptions {}
  *
  * @category Mixed models
  */
-export interface GlmerAnovaTable {
+export interface GlmerAnovaTable extends DataUsageResult {
   /** The terms (R's row names), in the order of the columns of the fixed-effects matrix, without `(Intercept)`. */
   terms: string[];
   /** R's `npar`: the term's number of columns (aliased columns dropped). */
