@@ -10,7 +10,7 @@ describe("format 1.46.0 b2, stage 2", () => {
   const grp=["A","B","A","B","A","B","A","B","A","B","A","B","A","B"];
 
   it("prints Gray tests and uses the union of curve time points", () => {
-    const fit=cuminc(ftime,fstatus,grp);
+    const fit=cuminc(ftime,fstatus,{group:grp});
     const tables=toBlocks(fit).filter(b=>b.type==="table");
     const expectedTimes=Array.from(new Set(fit.curves.flatMap(c=>c.time.filter(t=>t>0)))).sort((a,b)=>a-b).map(String);
     expect(tables).toHaveLength(3);
@@ -32,7 +32,7 @@ describe("format 1.46.0 b2, stage 2", () => {
     const TE=[-0.3,-0.1,-0.5,0.1,-0.4];
     const seTE=[0.2,0.15,0.25,0.3,0.18];
     const studlab=["Smith 2001","Jones 2003","Smith 2001","Lee 2005","Garcia 2007"];
-    const m=metagen(TE,seTE,{sm:"OR",studlab});
+    const m={...metagen(TE,seTE,{studlab}),sm:"OR"};
     const result=metaSubgroup(m,["x","x","y","y","y"],rows=>metagen(rows.map(i=>TE[i]!),rows.map(i=>seTE[i]!)));
     const tables=toBlocks(result).filter(b=>b.type==="table");
     expect(tables).toHaveLength(3);
