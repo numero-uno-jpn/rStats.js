@@ -65,9 +65,16 @@
         {
           "index": 1,
           "when": "level is NaN",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "coefPlotData condition 1 (level is NaN): the needed value is not available through a stable, named input path in this overload."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(options.level)",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -115,9 +122,17 @@
         {
           "index": 0,
           "when": "a missing value (NaN) is present in x while naRm is false",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "densityPlotData condition 0 (a missing value (NaN) is present in x while naRm is false): the needed value is not available through a stable, named input path in this overload."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.naRm == false and anyMissing(x)",
+            "requires": [
+              "options.naRm",
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -174,9 +189,16 @@
         {
           "index": 0,
           "when": "The level is not strictly between 0 and 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "emmipData condition 0 (The level is not strictly between 0 and 1): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(options.level) and options.level > 0 and options.level < 1)",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -204,9 +226,16 @@
         {
           "index": 0,
           "when": "frequency is not a positive number",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "forecastPlotData condition 0 (frequency is not a positive number): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(options.frequency) and options.frequency > 0)",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -248,17 +277,31 @@
         {
           "index": 0,
           "when": "n is not an integer, or is less than 2",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "funnelPlotData condition 0 (n is not an integer, or is less than 2): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isInteger(options.n) and options.n >= 2)",
+            "requires": [
+              "options.n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "n is a non-integer number",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "funnelPlotData condition 1 (n is a non-integer number): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isInteger(options.n)",
+            "requires": [
+              "options.n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -345,9 +388,16 @@
         {
           "index": 3,
           "when": "n is not an integer of 2 or more",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "ordinalProbData condition 3 (n is not an integer of 2 or more): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isInteger(options.n) and options.n >= 2)",
+            "requires": [
+              "options.n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -361,9 +411,17 @@
         {
           "index": 5,
           "when": "from or to is not finite, or from is not less than to",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "ordinalProbData condition 5 (from or to is not finite, or from is not less than to): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(options.from) and isFinite(options.to) and options.from < options.to)",
+            "requires": [
+              "options.from",
+              "options.to"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -375,25 +433,46 @@
         {
           "index": 0,
           "when": "level is 0, which is not strictly greater than 0",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "predictionBandData condition 0 (level is 0, which is not strictly greater than 0): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.level == 0",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "level is 1, which is not strictly less than 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "predictionBandData condition 1 (level is 1, which is not strictly less than 1): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.level == 1",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 2,
           "when": "level is 1.5, which lies outside the open interval (0, 1)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "predictionBandData condition 2 (level is 1.5, which lies outside the open interval (0, 1)): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.level <= 0 or options.level >= 1",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -427,9 +506,16 @@
         {
           "index": 0,
           "when": "options.times contains a non-finite value such as NaN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "survTableData condition 0 (options.times contains a non-finite value such as NaN): the check requires enumerating or validating dynamic object keys."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(options.times)",
+            "requires": [
+              "options.times"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {

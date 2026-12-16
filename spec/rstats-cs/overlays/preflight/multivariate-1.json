@@ -858,9 +858,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "tol < 0",
+            "expression": "options.tol < 0",
             "requires": [
-              "tol"
+              "options.tol"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -869,17 +869,31 @@
         {
           "index": 1,
           "when": "options.tol is NaN",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "manovaSummary condition 1 (options.tol is NaN): the needed value is not available through a stable, named input path in this overload."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(options.tol)",
+            "requires": [
+              "options.tol"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 2,
           "when": "options.tol is infinite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "manovaSummary condition 2 (options.tol is infinite): the check requires enumerating or validating dynamic object keys."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyInfinite(options.tol)",
+            "requires": [
+              "options.tol"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -903,9 +917,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "tol < 0 or not isFinite(tol)",
+            "expression": "options.tol < 0",
             "requires": [
-              "tol"
+              "options.tol"
             ],
             "status": "pending",
             "certainty": "deterministic"

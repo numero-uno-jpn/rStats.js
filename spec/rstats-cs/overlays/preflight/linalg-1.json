@@ -165,9 +165,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "nrow < 0",
+            "expression": "options.nrow < 0",
             "requires": [
-              "nrow"
+              "options.nrow"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -466,9 +466,17 @@
         {
           "index": 2,
           "when": "type is \"2\" and the matrix contains an infinite element",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "norm condition 2 (type is \"2\" and the matrix contains an infinite element): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.type == \"2\" and anyInfinite(x)",
+            "requires": [
+              "options.type",
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -701,9 +709,16 @@
         {
           "index": 2,
           "when": "tol is infinite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "qr condition 2 (tol is infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyInfinite(options.tol)",
+            "requires": [
+              "options.tol"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -738,8 +753,8 @@
           "index": 1,
           "when": "uplo is not \"U\" or \"L\"",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "rcond condition 1 (uplo is not \"U\" or \"L\"): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "The `uplo` field accepts only \"U\" or \"L\"; reject any other value with the ordinary form choice validator."
           }
         },
         {

@@ -44,9 +44,16 @@
         {
           "index": 0,
           "when": "the degree is below 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "bs condition 0 (the degree is below 1): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.degree < 1",
+            "requires": [
+              "options.degree"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -103,25 +110,46 @@
         {
           "index": 1,
           "when": "x contains a missing value (NaN)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "isoreg condition 1 (x contains a missing value (NaN)): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 2,
           "when": "y contains a missing value (NaN)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "isoreg condition 2 (y contains a missing value (NaN)): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(y)",
+            "requires": [
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 3,
           "when": "the sum of y is infinite because y contains an infinite value",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "isoreg condition 3 (the sum of y is infinite because y contains an infinite value): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyInfinite(y)",
+            "requires": [
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -198,9 +226,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "evaluation < 0",
+            "expression": "options.evaluation < 0",
             "requires": [
-              "evaluation"
+              "options.evaluation"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -279,9 +307,17 @@
         {
           "index": 5,
           "when": "span is zero",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "loess condition 5 (span is zero): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "options.span == 0",
+            "requires": [
+              "options.span"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -346,9 +382,16 @@
         {
           "index": 0,
           "when": "the order ord is below 2",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "periodicSpline condition 0 (the order ord is below 2): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.ord < 2",
+            "requires": [
+              "options.ord"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -370,9 +413,16 @@
         {
           "index": 3,
           "when": "the period is not strictly positive",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "periodicSpline condition 3 (the period is not strictly positive): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.period <= 0",
+            "requires": [
+              "options.period"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -384,9 +434,17 @@
         {
           "index": 0,
           "when": "nterms is zero",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "ppr condition 0 (nterms is zero): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "options.nterms == 0",
+            "requires": [
+              "options.nterms"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -542,9 +600,16 @@
         {
           "index": 1,
           "when": "x contains a missing value (NaN)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "predictSpline condition 1 (x contains a missing value (NaN)): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -642,9 +707,10 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "countDistinct(x) < 4",
+            "expression": "options.spar != null and options.lambda != null",
             "requires": [
-              "x"
+              "options.spar",
+              "options.lambda"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -653,9 +719,16 @@
         {
           "index": 1,
           "when": "x has fewer than four unique values",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "smoothSpline condition 1 (x has fewer than four unique values): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "countDistinct(x) < 4",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {

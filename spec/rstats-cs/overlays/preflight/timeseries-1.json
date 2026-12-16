@@ -8,17 +8,31 @@
         {
           "index": 0,
           "when": "frequency is below 1 (rounding is not applied before this check), including NaN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "accuracy condition 0 (frequency is below 1 (rounding is not applied before this check), including NaN): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.frequency < 1 or anyMissing(options.frequency)",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "frequency is NaN",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "accuracy condition 1 (frequency is NaN): the needed value is not available through a stable, named input path in this overload."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(options.frequency)",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -124,9 +138,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "not isInteger(k) or k < 0",
+            "expression": "not isInteger(options.k) or options.k < 0",
             "requires": [
-              "k"
+              "options.k"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -169,9 +183,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "orderMax < 1",
+            "expression": "options.orderMax < 1",
             "requires": [
-              "orderMax"
+              "options.orderMax"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -291,9 +305,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "frequency <= 0",
+            "expression": "options.frequency <= 0",
             "requires": [
-              "frequency"
+              "options.frequency"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -392,17 +406,33 @@
         {
           "index": 0,
           "when": "both ar and ma are empty",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "armaAcf condition 0 (both ar and ma are empty): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(ar) == 0 and length(ma) == 0",
+            "requires": [
+              "ar",
+              "ma"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "a coefficient is NaN or infinite",
-          "preflightUnsupported": {
-            "code": "requires-fit",
-            "description": "armaAcf condition 1 (a coefficient is NaN or infinite): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(ar) or not allFinite(ma)",
+            "requires": [
+              "ar",
+              "ma"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -458,9 +488,16 @@
         {
           "index": 0,
           "when": "the series has fewer than two observations",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "autoArima condition 0 (the series has fewer than two observations): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(y) < 2",
+            "requires": [
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -470,9 +507,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "D < 0",
+            "expression": "options.D < 0",
             "requires": [
-              "D"
+              "options.D"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -542,9 +579,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "frequency <= 0",
+            "expression": "options.frequency <= 0",
             "requires": [
-              "frequency"
+              "options.frequency"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -557,10 +594,10 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "lower > upper",
+            "expression": "options.lower > options.upper",
             "requires": [
-              "lower",
-              "upper"
+              "options.lower",
+              "options.upper"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -579,9 +616,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "lag < 0",
+            "expression": "options.lag < 0",
             "requires": [
-              "lag"
+              "options.lag"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -594,7 +631,7 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "not isFinite(options.lag)",
+            "expression": "anyMissing(options.lag)",
             "requires": [
               "options.lag"
             ],
@@ -639,9 +676,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "ci <= 0 or ci >= 1",
+            "expression": "options.ci <= 0 or options.ci >= 1",
             "requires": [
-              "ci"
+              "options.ci"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -684,9 +721,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "frequency <= 0",
+            "expression": "options.frequency <= 0",
             "requires": [
-              "frequency"
+              "options.frequency"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -699,9 +736,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "df < 0",
+            "expression": "options.df < 0",
             "requires": [
-              "df"
+              "options.df"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -853,9 +890,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "alpha < 0 or alpha > 1",
+            "expression": "options.alpha < 0 or options.alpha > 1",
             "requires": [
-              "alpha"
+              "options.alpha"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -889,9 +926,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "frequency <= 1",
+            "expression": "options.frequency <= 1",
             "requires": [
-              "frequency"
+              "options.frequency"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -940,9 +977,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "lag < 1",
+            "expression": "options.lag < 1",
             "requires": [
-              "lag"
+              "options.lag"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -955,9 +992,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "differences < 1",
+            "expression": "options.differences < 1",
             "requires": [
-              "differences"
+              "options.differences"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -966,9 +1003,18 @@
         {
           "index": 2,
           "when": "xi has a length different from lag * differences",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "diffinv condition 2 (xi has a length different from lag * differences): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(xi) != options.lag * options.differences",
+            "requires": [
+              "xi",
+              "options.lag",
+              "options.differences"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -984,9 +1030,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "h < 1",
+            "expression": "options.h < 1",
             "requires": [
-              "h"
+              "options.h"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1091,9 +1137,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "frequency <= 0",
+            "expression": "options.frequency <= 0",
             "requires": [
-              "frequency"
+              "options.frequency"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1106,9 +1152,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "nmse < 1 or nmse > 30",
+            "expression": "options.nmse < 1 or options.nmse > 30",
             "requires": [
-              "nmse"
+              "options.nmse"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1187,9 +1233,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "h < 1",
+            "expression": "options.h < 1",
             "requires": [
-              "h"
+              "options.h"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1216,9 +1262,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "h < 1",
+            "expression": "options.h < 1",
             "requires": [
-              "h"
+              "options.h"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1231,7 +1277,7 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "not isFinite(options.h)",
+            "expression": "anyMissing(options.h)",
             "requires": [
               "options.h"
             ],
@@ -1274,9 +1320,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "h < 1",
+            "expression": "options.h < 1",
             "requires": [
-              "h"
+              "options.h"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1289,9 +1335,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "h < 1",
+            "expression": "options.h < 1",
             "requires": [
-              "h"
+              "options.h"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1318,9 +1364,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "frequency <= 0",
+            "expression": "options.frequency <= 0",
             "requires": [
-              "frequency"
+              "options.frequency"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1333,9 +1379,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "K < 1",
+            "expression": "options.K < 1",
             "requires": [
-              "K"
+              "options.K"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1348,9 +1394,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "n < 1",
+            "expression": "options.n < 1",
             "requires": [
-              "n"
+              "options.n"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1363,9 +1409,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "h < 1",
+            "expression": "options.h < 1",
             "requires": [
-              "h"
+              "options.h"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1408,9 +1454,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "frequency <= 0",
+            "expression": "options.frequency <= 0",
             "requires": [
-              "frequency"
+              "options.frequency"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1457,17 +1503,31 @@
         {
           "index": 0,
           "when": "fewer than two observations are supplied",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "holt condition 0 (fewer than two observations are supplied): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) < 2",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "the series is empty",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "holt condition 1 (the series is empty): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) == 0",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -1704,9 +1764,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "not isInteger(m)",
+            "expression": "not isInteger(options.m)",
             "requires": [
-              "m"
+              "options.m"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1735,9 +1795,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "r < 1",
+            "expression": "options.r < 1",
             "requires": [
-              "r"
+              "options.r"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1756,7 +1816,7 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "not isFinite(lag)",
+            "expression": "anyMissing(lag)",
             "requires": [
               "lag"
             ],
@@ -1807,7 +1867,7 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "not isFinite(order)",
+            "expression": "anyMissing(order)",
             "requires": [
               "order"
             ],
@@ -1926,9 +1986,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "frequency <= 0",
+            "expression": "options.frequency <= 0",
             "requires": [
-              "frequency"
+              "options.frequency"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -1977,9 +2037,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "frequency <= 0",
+            "expression": "options.frequency <= 0",
             "requires": [
-              "frequency"
+              "options.frequency"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2038,9 +2098,16 @@
         {
           "index": 0,
           "when": "n is negative or not an integer (including NaN, Infinity, or null)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "nextn condition 0 (n is negative or not an integer (including NaN, Infinity, or null)): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "n == null or not isInteger(n) or n < 0",
+            "requires": [
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2061,9 +2128,16 @@
         {
           "index": 2,
           "when": "factors is an empty array",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "nextn condition 2 (factors is an empty array): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(factors) == 0",
+            "requires": [
+              "factors"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2123,9 +2197,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "frequency <= 1",
+            "expression": "options.frequency <= 1",
             "requires": [
-              "frequency"
+              "options.frequency"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2202,7 +2276,7 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "not isFinite(nAhead)",
+            "expression": "anyMissing(nAhead)",
             "requires": [
               "nAhead"
             ],
@@ -2238,7 +2312,7 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "not isFinite(nAhead)",
+            "expression": "anyMissing(nAhead)",
             "requires": [
               "nAhead"
             ],
@@ -2267,9 +2341,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "nAhead < 1",
+            "expression": "options.nAhead < 1",
             "requires": [
-              "nAhead"
+              "options.nAhead"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2282,7 +2356,7 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "not isFinite(options.nAhead)",
+            "expression": "anyMissing(options.nAhead)",
             "requires": [
               "options.nAhead"
             ],
@@ -2322,9 +2396,16 @@
         {
           "index": 1,
           "when": "x contains a NaN number",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "runsTest condition 1 (x contains a NaN number): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2363,9 +2444,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "lag < 1",
+            "expression": "options.lag < 1",
             "requires": [
-              "lag"
+              "options.lag"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2374,9 +2455,17 @@
         {
           "index": 1,
           "when": "the series has fewer than lag + 1 values",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "rwf condition 1 (the series has fewer than lag + 1 values): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(y) < options.lag + 1",
+            "requires": [
+              "y",
+              "options.lag"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2415,9 +2504,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "n < 1",
+            "expression": "options.n < 1",
             "requires": [
-              "n"
+              "options.n"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2430,9 +2519,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "h < 1",
+            "expression": "options.h < 1",
             "requires": [
-              "h"
+              "options.h"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2465,9 +2554,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "nFreq < 1",
+            "expression": "options.nFreq < 1",
             "requires": [
-              "nFreq"
+              "options.nFreq"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2480,9 +2569,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "order < 0",
+            "expression": "options.order < 0",
             "requires": [
-              "order"
+              "options.order"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2503,9 +2592,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "frequency <= 0",
+            "expression": "options.frequency <= 0",
             "requires": [
-              "frequency"
+              "options.frequency"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2520,9 +2609,16 @@
         {
           "index": 0,
           "when": "the series has fewer than 2 values",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "specPgram condition 0 (the series has fewer than 2 values): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) < 2",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2536,9 +2632,16 @@
         {
           "index": 2,
           "when": "the series is empty",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "specPgram condition 2 (the series is empty): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) == 0",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2548,9 +2651,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "taper < 0 or taper > 0.5",
+            "expression": "options.taper < 0 or options.taper > 0.5",
             "requires": [
-              "taper"
+              "options.taper"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2563,9 +2666,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "frequency <= 0",
+            "expression": "options.frequency <= 0",
             "requires": [
-              "frequency"
+              "options.frequency"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2622,7 +2725,7 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "not isFinite(p)",
+            "expression": "anyMissing(p)",
             "requires": [
               "p"
             ],
@@ -2661,9 +2764,17 @@
         {
           "index": 0,
           "when": "the frequency is below 2 or the series length is not greater than 2 * frequency",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "stl condition 0 (the frequency is below 2 or the series length is not greater than 2 * frequency): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.frequency < 2 or length(x) <= 2 * options.frequency",
+            "requires": [
+              "options.frequency",
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2687,9 +2798,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "frequency <= 1",
+            "expression": "options.frequency <= 1",
             "requires": [
-              "frequency"
+              "options.frequency"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2698,9 +2809,17 @@
         {
           "index": 1,
           "when": "the series has two periods or fewer (length not greater than twice the frequency)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "stlf condition 1 (the series has two periods or fewer (length not greater than twice the frequency)): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(y) <= 2 * options.frequency",
+            "requires": [
+              "y",
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -2716,9 +2835,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "frequency <= 1",
+            "expression": "options.frequency <= 1",
             "requires": [
-              "frequency"
+              "options.frequency"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2727,9 +2846,17 @@
         {
           "index": 1,
           "when": "the series has two periods or fewer (length not greater than 2 * frequency)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "stlm condition 1 (the series has two periods or fewer (length not greater than 2 * frequency)): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(y) <= 2 * options.frequency",
+            "requires": [
+              "y",
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2753,9 +2880,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "frequency <= 0",
+            "expression": "options.frequency <= 0",
             "requires": [
-              "frequency"
+              "options.frequency"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2776,10 +2903,10 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "type == \"BSM\" and not (isInteger(frequency) and frequency >= 2)",
+            "expression": "options.type == \"BSM\" and not (isInteger(options.frequency) and options.frequency >= 2)",
             "requires": [
-              "type",
-              "frequency"
+              "options.type",
+              "options.frequency"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2796,9 +2923,16 @@
         {
           "index": 4,
           "when": "the series contains an infinite value",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "structTS condition 4 (the series contains an infinite value): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyInfinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2849,17 +2983,32 @@
         {
           "index": 1,
           "when": "span is a number greater than 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "supsmu condition 1 (span is a number greater than 1): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "isFinite(options.span) and options.span > 1",
+            "requires": [
+              "options.span"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 2,
           "when": "the weights vector length differs from the number of observations",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "supsmu condition 2 (the weights vector length differs from the number of observations): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not sameLength(options.wt, x)",
+            "requires": [
+              "options.wt",
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2891,9 +3040,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "lag < 1",
+            "expression": "options.lag < 1",
             "requires": [
-              "lag"
+              "options.lag"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2920,9 +3069,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "frequency == 0",
+            "expression": "options.frequency == 0",
             "requires": [
-              "frequency"
+              "options.frequency"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -2931,9 +3080,16 @@
         {
           "index": 1,
           "when": "fewer than two observations are given",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "thetaf condition 1 (fewer than two observations are given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) < 2",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -3014,9 +3170,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "gofLag == 0",
+            "expression": "options.gofLag == 0",
             "requires": [
-              "gofLag"
+              "options.gofLag"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -3029,9 +3185,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "gofLag < 0",
+            "expression": "options.gofLag < 0",
             "requires": [
-              "gofLag"
+              "options.gofLag"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -3040,9 +3196,16 @@
         {
           "index": 2,
           "when": "gofLag is NaN",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "tsdiag condition 2 (gofLag is NaN): the needed value is not available through a stable, named input path in this overload."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(options.gofLag)",
+            "requires": [
+              "options.gofLag"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -3058,9 +3221,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "frequency <= 0",
+            "expression": "options.frequency <= 0",
             "requires": [
-              "frequency"
+              "options.frequency"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -3073,10 +3236,10 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "season == true and frequency <= 1",
+            "expression": "options.season == true and options.frequency <= 1",
             "requires": [
-              "season",
-              "frequency"
+              "options.season",
+              "options.frequency"
             ],
             "status": "pending",
             "certainty": "deterministic"

@@ -302,9 +302,16 @@
         {
           "index": 2,
           "when": "level is NaN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "level is a scalar NaN-only case. isFinite rejects both NaN and Infinity, and the DSL has no NaN-only predicate; the ordinary interval guard handles finite values outside (0, 1), but cannot distinguish NaN from Infinity here."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(options.level)",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1075,9 +1082,17 @@
         {
           "index": 1,
           "when": "s contains NaN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "s may be either a scalar or a vector, and the condition is NaN-specific. isFinite rejects NaN and Infinity alike, while anyMissing only scans flat arrays and does not identify scalar NaN."
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "anyMissing(s)",
+            "requires": [
+              "s"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1497,9 +1512,16 @@
         {
           "index": 2,
           "when": "zmax is NaN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "zmax is NaN specifically. isFinite rejects both NaN and Infinity, and the DSL has no NaN-only predicate; using not isFinite would conflate this case with a distinct non-finite value."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(options.zmax)",
+            "requires": [
+              "options.zmax"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1645,9 +1667,16 @@
         {
           "index": 1,
           "when": "options.level is NaN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "options.level is NaN specifically. isFinite rejects both NaN and Infinity, and the DSL has no NaN-only predicate; using not isFinite would conflate this case with the separate out-of-range level condition."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(options.level)",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1795,9 +1824,16 @@
         {
           "index": 1,
           "when": "theta is NaN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "theta is NaN specifically. isFinite rejects both NaN and Infinity, and the DSL has no NaN-only predicate; using not isFinite would conflate this case with a distinct non-finite value."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(theta)",
+            "requires": [
+              "theta"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -1869,9 +1905,16 @@
         {
           "index": 1,
           "when": "level is NaN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "level is NaN specifically. isFinite rejects both NaN and Infinity, and the DSL has no NaN-only predicate; using not isFinite would conflate this case with the separate out-of-range level condition."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(options.level)",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2072,9 +2115,16 @@
         {
           "index": 2,
           "when": "level is NaN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "level is NaN specifically. isFinite rejects both NaN and Infinity, and the DSL has no NaN-only predicate; using not isFinite would conflate this case with the separate out-of-range level condition."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(options.level)",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2238,9 +2288,16 @@
         {
           "index": 6,
           "when": "an offset value is infinite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The offset is a vector and this condition is Infinity-specific. allFinite rejects NaN as well as Infinity, and the DSL has no elementwise Infinity-only predicate."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyInfinite(options.offset)",
+            "requires": [
+              "options.offset"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2380,9 +2437,16 @@
         {
           "index": 2,
           "when": "the tuning constant k is NaN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition is NaN-specific for options.k. isFinite rejects both NaN and Infinity, and the DSL has no NaN-only predicate; using not isFinite would conflate this condition with the separate Infinity case."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(options.k)",
+            "requires": [
+              "options.k"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {

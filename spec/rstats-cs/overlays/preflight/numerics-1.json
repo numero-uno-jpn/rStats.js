@@ -183,9 +183,18 @@
         {
           "index": 0,
           "when": "the lengths of xi, yi and di differ (yi or di does not have length n = length of xi)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "hermiteInterp condition 0 (the lengths of xi, yi and di differ (yi or di does not have length n = length of xi)): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not sameLength(xi, yi) or not sameLength(xi, di)",
+            "requires": [
+              "xi",
+              "yi",
+              "di"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -312,9 +321,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "r > 512",
+            "expression": "options.r > 512",
             "requires": [
-              "r"
+              "options.r"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -566,9 +575,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "reltol < 0",
+            "expression": "options.control.reltol < 0",
             "requires": [
-              "reltol"
+              "options.control.reltol"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -631,7 +640,9 @@
             ],
             "expression": "options.method == \"Brent\" and (anyInfinite(options.lower) or anyInfinite(options.upper))",
             "requires": [
-              "options.method"
+              "options.method",
+              "options.lower",
+              "options.upper"
             ],
             "status": "pending",
             "certainty": "deterministic"
