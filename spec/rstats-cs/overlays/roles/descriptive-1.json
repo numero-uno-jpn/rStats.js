@@ -449,7 +449,19 @@
       "file": "functions/descriptive/quantile.json",
       "overloads": [
         {
-          "overload": "sig-01",
+          "overload": "single-probability",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Ordered numeric observations."
+            }
+          }
+        },
+        {
+          "overload": "probability-vector",
           "arguments": {
             "x": {
               "dataRole": "response",
