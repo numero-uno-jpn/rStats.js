@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { format, localeJa, toBlocks, type FormatLocale } from "../src/entries/format.js";
+import { rma } from "../src/models/metaAnalysis.js";
 import { localeZh } from "../src/format/zh.js";
 import { localeKo } from "../src/format/ko.js";
 import { localeEs } from "../src/format/es.js";
@@ -36,6 +37,10 @@ describe("format 1.46.0 b2, stage 4", () => {
       expect(mText).toContain(studyTitle);
       expect(mText).toContain(pooledTitle);
       expect(mText).toContain(hetTitle);
+      expect(mText).toContain(locale.messages.metaMethods);
+      expect(mText).toContain(locale.labels["w.common"]);
+      expect(mText).toContain(locale.labels["w.random"]);
+      expect(mText).toContain(locale.messages.metaHeterogeneityTest);
       expect(mText).toContain(common);
       expect(mText).toContain(random);
       expect(sgText).toContain(between);
@@ -48,6 +53,20 @@ describe("format 1.46.0 b2, stage 4", () => {
       expect(tfText).not.toContain("studyEstimates");
       expect(tfText).not.toContain("pooledEstimates");
     }
+  });
+
+  it("keeps meta and metafor heterogeneity messages separate", () => {
+    const m = metagen(TE, seTE);
+    const metafor = rma(TE, seTE.map(v => v * v));
+    expect(JSON.stringify(toBlocks(m))).toContain('"msg":"metaHeterogeneityTest"');
+    expect(JSON.stringify(toBlocks(metafor))).toContain('"msg":"heterogeneityTest"');
+    const locales = [localeJa(), localeZh(), localeKo(), localeEs(), localeDe(), localeFr(), localePt()];
+    for (const locale of locales) {
+      expect(format(m, { locale })).not.toContain("metaHeterogeneityTest");
+      expect(format(metafor, { locale })).not.toContain("heterogeneityTest");
+    }
+    expect(format(m)).toContain("Test of heterogeneity");
+    expect(format(metafor)).toContain("Test for heterogeneity");
   });
 
   it("keeps the original trim-fill study labels and appends two filled labels", () => {
