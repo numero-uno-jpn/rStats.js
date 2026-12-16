@@ -2156,7 +2156,7 @@
               "sig-01",
               "sig-02"
             ],
-            "expression": "nbins < 0",
+            "expression": "nbins <= -1",
             "requires": [
               "nbins"
             ],
