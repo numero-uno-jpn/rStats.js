@@ -10,7 +10,7 @@
           "when": "x is between nu and about 90.9 nu so that the continued fraction needs more than 2^25 terms",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "besselJ condition 0 (x is between nu and about 90.9 nu so that the continued fraction needs more than 2^25 terms): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
           }
         },
         {
@@ -18,7 +18,7 @@
           "when": "x is just below nu so that the recurrence needs more than 2^31 steps",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+            "description": "besselJ condition 1 (x is just below nu so that the recurrence needs more than 2^31 steps): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         }
       ]
