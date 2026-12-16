@@ -3455,9 +3455,9 @@
     "ja": "研究ごとの標準偏差で、`n` に対応します。"
   },
   "metamean#summary": {
-    "hash": "c9c02460ade8",
-    "en": "Meta-analysis of single means (meta's `metamean()`): sm \"MRAW\" (default; variance sd^2/n) or \"MLN\" (log mean,\nvariance sd^2 / (n mean^2)). A study with a standard deviation of 0 gets no weight, as in meta: its seTE is NaN\n(R's NA; before 1.34.0 it was 0), it is left out of the pooled values and of k, and R's note \"Studies with\nnon-positive standard deviation get no weight in meta-analysis.\" is returned in `warnings`.\nEquivalent to `meta::metamean()` in R.",
-    "ja": "単一平均のメタ分析です (meta の `metamean()`): sm は \"MRAW\" (既定。分散 sd^2/n) または \"MLN\" (対数平均。分散 sd^2 / (n mean^2)) です。標準偏差が 0 の研究には、meta と同じく重みが付きません: seTE は NaN (R の NA。1.34.0 より前は 0 でした) になり、統合値と k から除かれ、R の注記 \"Studies with non-positive standard deviation get no weight in meta-analysis.\" が `warnings` に返ります。\nR の `meta::metamean()` と同等です。"
+    "hash": "f099352a523b",
+    "en": "Meta-analysis of single means (meta's `metamean()`): sm \"MRAW\" (default; variance sd^2/n) or \"MLN\" (log mean,\nvariance sd^2 / (n mean^2)). A study with a standard deviation of 0 gets no weight, as in meta: its seTE is NaN\n(R's NA; before 1.34.0 it was 0), it is left out of the pooled values and of k, and R's note \"Studies with\nnon-positive standard deviation get no weight in meta-analysis.\" is returned in `warnings`. A missing or infinite\nmean is an error, as a missing value of a study is in the other meta functions (meta leaves the study out; before\n1.46.0 a study with a NaN mean was left out without a word).\nEquivalent to `meta::metamean()` in R.",
+    "ja": "単一平均のメタ分析です (meta の `metamean()`): sm は \"MRAW\" (既定。分散 sd^2/n) または \"MLN\" (対数平均。分散 sd^2 / (n mean^2)) です。標準偏差が 0 の研究には、meta と同じく重みが付きません: seTE は NaN (R の NA。1.34.0 より前は 0 でした) になり、統合値と k から除かれ、R の注記 \"Studies with non-positive standard deviation get no weight in meta-analysis.\" が `warnings` に返ります。平均が欠測または無限大のときはエラーです。ほかの meta の関数で研究の値が欠測のときと同じです (meta はその研究を除きます。1.46.0 より前は、平均が NaN の研究を何も知らせずに除いていました)。\nR の `meta::metamean()` と同等です。"
   },
   "metaprop#@param event": {
     "hash": "6b4321dc9521",

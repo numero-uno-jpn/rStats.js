@@ -812,3 +812,20 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
 - qccGroups の群の id の欠測 (NaN は 1 群に数え、null は除く) は 1.46.0 で直す (推奨): R の qcc の挙動を probe で確かめ、NaN も
   null と同じく欠測として除く。範囲外の 3 件 (metamean・pageTest・coxph) と一緒に 3 体目のエージェントが直す。
 - CHANGELOG の 1.46.0 に段階 (a) の levels の項がない → 同じエージェントが足す。
+
+## 2026-12-16 (セッション 86、3 体目のエージェント) — 範囲外の 3 件・qccGroups の修正と CHANGELOG
+
+開始時の HEAD 12f9473ee (dev/levels-1.46、worktree levels146) を確かめた。R の probe は experiments/levels146/09-fixes/。
+
+### 1. metamean の NaN の平均
+- 確かめた: `mean` だけ有限の検査が無く、NaN の平均の研究は TE が NaN になり、pool が黙って除いていた (sd・n の NaN は
+  エラー)。metacont の "means must be finite" と同じ検査を足した (`metamean: means must be finite`、Infinity もエラー。
+  metacont と同じ)。TSDoc に 1 文 (1.46.0 より前の挙動も)。
+- 試験: dataUsage146 の meta の項は NaN の平均で研究を除く例だったので、sd 0 (seTE NaN、meta の「重みなし」) の例に替え、
+  NaN・Infinity・null の平均がエラーの確認を足した。fuzz1351-na-vec の既知の説明 (D1425 の /finite/) がそのまま当てはまり、
+  fuzz1351-na-vec・fuzz135-meta・meta の試験 6 ファイルが通る。
+- D1425 の本文は「metamean も止まる」と書いていて、1.46.0 より前は metamean の平均について誤りだった → 1 文を足した
+  (`metamean` は 1.46.0 より前は黙って除いた、以後 "means must be finite")。render・check 済み。
+- 仕様: metamean.json の errors に平均の条件を手で足し (trigger は NaN の平均)、details の 1 行を直した。scaffold は
+  summary を TSDoc から更新しただけ。spec:validate 通過。日本語の API は metamean#summary の 1 件を訳して stale 0。
+- 範囲外 (直していない): sm "MLN" で平均 0 は log(0) = -Inf の TE で、pool が除く (dataUsage には nonFinite で残る)。

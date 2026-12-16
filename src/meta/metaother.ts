@@ -229,7 +229,9 @@ export function metacor(cor: readonly number[], n: readonly number[], options: M
  * Meta-analysis of single means (meta's `metamean()`): sm "MRAW" (default; variance sd^2/n) or "MLN" (log mean,
  * variance sd^2 / (n mean^2)). A study with a standard deviation of 0 gets no weight, as in meta: its seTE is NaN
  * (R's NA; before 1.34.0 it was 0), it is left out of the pooled values and of k, and R's note "Studies with
- * non-positive standard deviation get no weight in meta-analysis." is returned in `warnings`.
+ * non-positive standard deviation get no weight in meta-analysis." is returned in `warnings`. A missing or infinite
+ * mean is an error, as a missing value of a study is in the other meta functions (meta leaves the study out; before
+ * 1.46.0 a study with a NaN mean was left out without a word).
  * Equivalent to `meta::metamean()` in R.
  *
  * @param n Study sample sizes.
@@ -245,6 +247,9 @@ export function metamean(n: readonly number[], mean: readonly number[], sd: read
   sd = naNumbers(sd); // generated: na-normalize.mjs
   sameLength("metamean", n, mean, sd); const sm = options.sm ?? "MRAW";
   finitePos(n, "metamean", "n"); check(sd.every((x) => Number.isFinite(x) && x >= 0), "metamean: sd must be finite and non-negative");
+  // a missing mean is an error, as a study's missing value in metacont and the others (D1425, D1335: meta leaves the
+  // study out). Before 1.46.0 its TE was NaN and the pooling left the study out silently
+  check(mean.every(Number.isFinite), "metamean: means must be finite");
   // R's warnings (experiments/check134-C-log.md, 2): the log of a negative mean, and the studies with an sd of 0 left
   // out of the pooling (their seTE NaN, R's NA: experiments/check134-meta2-log.md, c); with MLN a negative mean's TE and
   // seTE are both NaN (R's NA; s / (sqrt(n) mean) would be a negative standard error)

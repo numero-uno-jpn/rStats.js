@@ -152,11 +152,16 @@ describe("dataUsage: the counts R decides (06-datausage/01-counts)", () => {
     expect(usage(chisqTest(cx, cy))).toMatchObject({ nInput: 10, nUsed: 7 });
   });
 
-  it("meta-analysis: the studies with weight (R's k 4 of 6; rma's NA is an error, D1335)", () => {
-    const m = metamean([20, 30, 25, 40, 22, 35], [0.1, 0.3, NaN, NaN, 0.5, 0.4], [0.5, 0.7, 0.8, 0.9, 0.6, 1.2]);
+  it("meta-analysis: the studies with weight (R's k 4 of 6; a missing value is an error, D1425, D1335)", () => {
+    // an sd of 0 gives the study no weight (seTE NaN, R's NA), as meta
+    const m = metamean([20, 30, 25, 40, 22, 35], [0.1, 0.3, 0.2, 0.6, 0.5, 0.4], [0.5, 0.7, 0, 0, 0.6, 1.2]);
     const u = usage(m);
     expect(u).toMatchObject({ unit: "study", nInput: 6, nUsed: 4 });
-    expect(u.dropped).toEqual([{ reason: "missing", variable: "TE", count: 2, rows: [2, 3] }]);
+    expect(u.dropped).toEqual([{ reason: "missing", variable: "seTE", count: 2, rows: [2, 3] }]);
+    // a missing mean: an error, as the other meta functions' missing values (1.46.0; it was left out silently)
+    expect(() => metamean([20, 30, 25], [0.1, NaN, 0.2], [0.5, 0.7, 0.8])).toThrow("metamean: means must be finite");
+    expect(() => metamean([20, 30, 25], [0.1, Infinity, 0.2], [0.5, 0.7, 0.8])).toThrow("metamean: means must be finite");
+    expect(() => metamean([20, 30, 25], [0.1, null as unknown as number, 0.2], [0.5, 0.7, 0.8])).toThrow("metamean: means must be finite");
   });
 
   const cp = {

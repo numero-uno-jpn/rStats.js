@@ -329,12 +329,12 @@
     ]
   },
   "semantics": {
-    "summary": "Meta-analysis of single means (meta's `metamean()`): sm \"MRAW\" (default; variance sd^2/n) or \"MLN\" (log mean,\nvariance sd^2 / (n mean^2)). A study with a standard deviation of 0 gets no weight, as in meta: its seTE is NaN\n(R's NA; before 1.34.0 it was 0), it is left out of the pooled values and of k, and R's note \"Studies with\nnon-positive standard deviation get no weight in meta-analysis.\" is returned in `warnings`.\nEquivalent to `meta::metamean()` in R.",
+    "summary": "Meta-analysis of single means (meta's `metamean()`): sm \"MRAW\" (default; variance sd^2/n) or \"MLN\" (log mean,\nvariance sd^2 / (n mean^2)). A study with a standard deviation of 0 gets no weight, as in meta: its seTE is NaN\n(R's NA; before 1.34.0 it was 0), it is left out of the pooled values and of k, and R's note \"Studies with\nnon-positive standard deviation get no weight in meta-analysis.\" is returned in `warnings`. A missing or infinite\nmean is an error, as a missing value of a study is in the other meta functions (meta leaves the study out; before\n1.46.0 a study with a NaN mean was left out without a word).\nEquivalent to `meta::metamean()` in R.",
     "details": [
       "A study with a standard deviation of 0 gets no weight: its seTE is NaN, it is excluded from the pooled values and from k, and the note 'Studies with non-positive standard deviation get no weight in meta-analysis.' is returned in warnings.",
       "The default nullEffect of NaN means no test is performed, so statistic.common, pval.common, statistic.random and pval.random are NaN; a finite nullEffect is given on the data scale and transformed as the studies are.",
       "The level option affects only the study-level intervals; levelMa, levelPredict and levelHetstat keep their own defaults of 0.95 whatever level is.",
-      "The sd values must be finite and non-negative; n and mean are converted with naNumbers before the check."
+      "The sd values must be finite and non-negative, and the means finite (a missing mean is an error, 1.46.0); n and mean are converted with naNumbers before the check."
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
@@ -458,6 +458,30 @@
         },
         "llmModel": "anthropic/claude-haiku-5.5",
         "observedMessage": "metamean: sd must be finite and non-negative"
+      },
+      {
+        "when": "a mean is missing (NaN, null) or infinite (1.46.0; meta leaves the study out, D1425)",
+        "message": "metamean: means must be finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              10,
+              20
+            ],
+            [
+              1,
+              {
+                "$num": "NaN"
+              }
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "observedMessage": "metamean: means must be finite"
       }
     ],
     "warnings": [],
