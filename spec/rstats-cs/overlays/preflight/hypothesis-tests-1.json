@@ -660,17 +660,31 @@
         {
           "index": 1,
           "when": "the margin is not in (0, 1)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "the margin is not in (0, 1): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "margin <= 0 or margin >= 1",
+            "requires": [
+              "margin"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 2,
           "when": "alpha is not in (0, 0.5)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "alpha is not in (0, 0.5): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "alpha <= 0 or alpha >= 0.5",
+            "requires": [
+              "alpha"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -3237,17 +3251,31 @@
         {
           "index": 0,
           "when": "p1 is outside [0, 1]",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "p1 is outside [0, 1]: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "p1 < 0 or p1 > 1",
+            "requires": [
+              "p1"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "p2 is outside [0, 1]",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "p2 is outside [0, 1]: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "p2 < 0 or p2 > 1",
+            "requires": [
+              "p2"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -3325,33 +3353,61 @@
         {
           "index": 0,
           "when": "k is not a number (including NaN)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "k is not a number (including NaN): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(k)",
+            "requires": [
+              "k"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "k is infinite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "k is infinite: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(k)",
+            "requires": [
+              "k"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 2,
           "when": "scale is not a number (including NaN)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "scale is not a number (including NaN): this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(scale)",
+            "requires": [
+              "scale"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 3,
           "when": "scale is negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "scale is negative: this requires data-structure inspection or a computation outside the restricted preflight DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "scale < 0",
+            "requires": [
+              "scale"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
