@@ -147,8 +147,7 @@
           "when": "pE is outside [0, 1]",
           "preflight": {
             "overloads": [
-              "sig-01",
-              "sig-02"
+              "sig-01"
             ],
             "expression": "pE < 0 or pE > 1",
             "requires": [
@@ -163,8 +162,7 @@
           "when": "pC is outside [0, 1]",
           "preflight": {
             "overloads": [
-              "sig-01",
-              "sig-02"
+              "sig-01"
             ],
             "expression": "pC < 0 or pC > 1",
             "requires": [
@@ -1578,7 +1576,7 @@
             ],
             "expression": "stats.r12 <= -1 or stats.r12 >= 1",
             "requires": [
-              "stats.r12"
+              "stats"
             ],
             "status": "pending",
             "certainty": "deterministic"
