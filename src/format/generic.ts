@@ -380,7 +380,7 @@ export function objectTable(v: Obj, ctx: Ctx, title?: string): TableBlock | unde
       ...(t !== undefined && { title: t }),
       columns: columns.map((c): Text => ({ label: c })),
       rowNames: [...rowNames],
-      cells: values.map((row) => row.map((y, j) => (y === null || y === undefined ? "" : cell(y, ctx, isPName(columns[j]!) && probabilities([y])))),
+      cells: values.map((row) => row.map((y, j) => (y === null || y === undefined ? "" : cell(y, ctx, isPName(columns[j]!) && probabilities([y]))))),
     };
   }
   const m = namedMatrix(v);
