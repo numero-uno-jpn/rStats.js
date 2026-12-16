@@ -155,3 +155,5 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
 - typecheck・option-keys (--dry-run で 0 changed)・api-ja-extract (未訳 0・stale 0)・differences check (1492 項目)・
   rstats-cs の validate.mjs・test-bootstrap.mjs・validate-expressions.mjs は通過。ajv と @typescript/typescript6 が本体の
   node_modules に無く、spec:validate の残り・check-exports.mjs・scaffold.mjs は流せなかった。
+- Linux x86_64 (Node 24、sh scripts/linux-test.sh): levels146Core・Binary・Order・Widen・guide16・levels1451・levelsOrder1451・
+  mcompPMCMR・grouping・chisq の 10 ファイル 75 件すべて通過。
