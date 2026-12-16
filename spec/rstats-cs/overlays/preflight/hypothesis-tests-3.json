@@ -23,14 +23,9 @@
         {
           "index": 1,
           "when": "x is null and no covmat is supplied",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "x == null",
-            "requires": [],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition is conjunctive: x is null and no options.covmat is supplied. `x == null` alone also flags calls that provide covmat, so it does not represent the documented alternative input form."
           }
         },
         {
@@ -486,14 +481,9 @@
         {
           "index": 1,
           "when": "x contains an infinite value",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "not allFinite(x) and not anyMissing(x)",
-            "requires": [],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The infinity guard must distinguish Infinity from NaN across the vector. `not allFinite(x) and not anyMissing(x)` misses mixed vectors containing both Infinity and a missing value; without an any-infinite predicate, the exact condition cannot be isolated."
           }
         },
         {
@@ -1311,14 +1301,9 @@
         {
           "index": 4,
           "when": "n is null and power is missing (or delta is missing)",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "n == null",
-            "requires": [],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition combines n being null with a missing power or delta value. Checking only `n == null` warns on valid calls where the other solving parameter is supplied; the union of solver inputs requires a multi-field presence rule that is not safely established here."
           }
         },
         {
