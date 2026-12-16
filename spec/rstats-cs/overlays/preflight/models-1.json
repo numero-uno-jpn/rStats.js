@@ -2353,7 +2353,6 @@
           "when": "y and mu have different lengths",
           "preflight": {
             "overloads": [
-              "sig-01",
               "sig-02"
             ],
             "expression": "not sameLength(y, mu)",
