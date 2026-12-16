@@ -157,3 +157,18 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   node_modules に無く、spec:validate の残り・check-exports.mjs・scaffold.mjs は流せなかった。
 - Linux x86_64 (Node 24、sh scripts/linux-test.sh): levels146Core・Binary・Order・Widen・guide16・levels1451・levelsOrder1451・
   mcompPMCMR・grouping・chisq の 10 ファイル 75 件すべて通過。
+
+### Choices のまとめ (推奨で進めた。ユーザーの確認待ち)
+
+- C1 多値の並びは 1 つ以上 (設計書の「2 以上」ではなく、群の数の検査は関数に任せる。tapply などの 1 群のため)。
+- C3 並べた空の水準: 群の検定・生存曲線・cuminc は落とす (R と同じ)、chisq・mcnemar・kappa2・tapply・split は残す
+  (R の table・factor と同じ)。
+- 並びの中の null・NaN・"" と、式の `levels` に "" を並べるのはエラー。値の種類の混在 (数と文字など)・すべて欠測は
+  配列の形でエラー。cuminc の打ち切りの符号は並べなくてよい。
+- A1 survfitCoxph も `levels.status`。B1 btm は配列 (選手) か `{ players, outcome }`。B2 balTab の鍵 `tr` は処置 (同名の
+  共変量はエラー)。B3 ssize などの数の形にも鍵が通る (無視)。C2 frdManyOneNemenyiTest・pageTest・free1way の鍵は
+  `groups`。C4 対照群にデータがないとエラー (D1491)。C5 kappa2 は並べた水準をすべて重みの尺度に (D1492)。C6 naiveBayes
+  の行列の `y` は配列の規則でエラー。C7 lda の groupLevels は意味を保つ (並びにない群は欠測)、両方はエラー。D1 loglm は
+  String で照合のまま。E1 LevelsError は export しない。
+- 未対応: 式の naAction "fail" と並びにない値 (testNaFail・failBeforeFit は levels を見ないので、欠測にして落とす。
+  R の na.fail はエラー) は段階 (b) の dataUsage と一緒に。
