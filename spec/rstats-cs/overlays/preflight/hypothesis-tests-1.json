@@ -664,9 +664,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "margin <= 0 or margin >= 1",
+            "expression": "options.margin <= 0 or options.margin >= 1",
             "requires": [
-              "margin"
+              "options.margin"
             ],
             "status": "pending",
             "certainty": "deterministic"
@@ -679,9 +679,9 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "alpha <= 0 or alpha >= 0.5",
+            "expression": "options.alpha <= 0 or options.alpha >= 0.5",
             "requires": [
-              "alpha"
+              "options.alpha"
             ],
             "status": "pending",
             "certainty": "deterministic"
