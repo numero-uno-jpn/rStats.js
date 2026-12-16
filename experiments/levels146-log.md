@@ -394,3 +394,26 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   ブロック、メタ分析の研究、生存時間の counting process の対象者など)。数えるだけの所は R なしの試験で足りる。
 - 既存の試験: 欄を足した後に全体の試験を流し、落ちたファイルだけを機械で書き換える (113 ファイルを先に一括では直さない)。
 - 実装は独立エージェント 1 体 (この worktree で、区切りごとにコミット)。
+
+## 2026-12-16 (セッション 86、実装のエージェント) — 区切り 0: R の probe (06-datausage/01-counts)
+
+開始時の HEAD 4b300def4 を確認。probe は `experiments/levels146/06-datausage/01-counts.R` (検査器を通過)、出力は同 `.txt`。
+1 回目は Friedman の NA のブロック名で `$` がエラーになり途中で止まった (外れ、スクリプトを直して 2 回目で全部出た)。
+
+- lm・glm (重み 0 が 2 行、NA が 3 行、10 行): `nobs` = 5、`naprint` は「3 observations deleted」(NA だけ)、残差は 7 個
+  (重み 0 の行を含む)。→ `nUsed` = nInput − NA の行 − 重み 0 の行 = R の nobs。重み 0 は naAction の omitted に入らない。
+- nls (重み 0 が 1 行): `nobs` = 7 (8 − 1)、残差は 8 個。nls も重み 0 を nobs から外す (D1447 の残差の扱いとは別)。
+- 対の t (7 対、欠けた対 3): df = 3 → 使った対 4。2 標本 (var.equal) df = 9 → x 6 + y 5 (NA は標本ごとに除く)。
+- cor.test: df = 2 → 完全な対 4。
+- Friedman: 行列の NA のブロックを除く (完全な行と同じ統計量)。長い形でブロック名・群名の NA は R ではエラー
+  ("NAs are not allowed in 'groups' or 'blocks'") → missingLabel ではなくエラーのまま (rStats.js の今の挙動を確かめる)。
+- Quade: R は NA のブロックを除くのに b に数える (既知の差異 D0280、報告 R032)。rStats.js は完全な行と同じ 0.1667 で正しい
+  → dataUsage は incompleteBlock で 1 ブロックを除く。
+- 式の検定 (kruskal): complete.cases と同じ。**並びにない値 + na.fail**: t.test の式・lm・kruskal.test の式のすべてで
+  "missing values in object" のエラー (R では factor() が NA にするため)。→ 持ち越しの TODO を直す根拠。
+- chisq.test(x, y): 合計 7 = 完全な行 (10 − 3)。
+- rma: k = 4 / k.all = 6 (yi の NA・vi の NA)、mods の NA を足すと k = 3。警告 "2 studies with NAs omitted from model fitting."
+- coxph の counting process (9 行・6 人、x の NA 2 行): `n` = 7 (行)、`n.id` = 5 (対象者: 唯一の行が除かれた 1 人が消える)、
+  `nobs` = 2 (イベント数、R の慣習)。survfit (NA なし): n = 9、n.id = 6。→ unit row、parts.subject に対象者の数。
+- lmer: nobs 9 (12 − 3)、ngrps 4 (応答がすべて NA の群 z が消える)。
+- Wilcoxon の符号順位の差 0 は R が順位から外す (V = 17.5)。dataUsage では除外に数えない (Choice U で扱う)。
