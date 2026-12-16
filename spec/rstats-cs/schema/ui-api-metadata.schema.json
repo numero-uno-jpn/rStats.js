@@ -440,6 +440,61 @@
             },
             "additionalProperties": false
           }
+        },
+        "columnRoles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/columnRole"
+          },
+          "minItems": 1
+        },
+        "preflightConditions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "when",
+              "overloads"
+            ],
+            "properties": {
+              "when": {
+                "type": "string"
+              },
+              "overloads": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1
+              },
+              "expression": {
+                "type": "string"
+              },
+              "requires": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "status": {
+                "enum": [
+                  "pending",
+                  "reviewed",
+                  "verified"
+                ]
+              },
+              "certainty": {
+                "enum": [
+                  "deterministic",
+                  "estimated"
+                ]
+              },
+              "unsupported": {
+                "type": "object"
+              }
+            }
+          }
         }
       }
     },
@@ -923,8 +978,177 @@
             "human",
             "contract"
           ]
+        },
+        "semanticRole": {
+          "type": "string",
+          "enum": [
+            "response",
+            "predictor",
+            "covariate",
+            "group",
+            "time",
+            "event",
+            "strata",
+            "subject",
+            "cluster",
+            "weight",
+            "offset",
+            "exposure",
+            "frequency",
+            "success-count",
+            "failure-count"
+          ]
+        },
+        "acceptedScales": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "count",
+              "nominal",
+              "survival-time"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
         }
       }
+    },
+    "columnRole": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "selector",
+        "role",
+        "acceptedScales"
+      ],
+      "properties": {
+        "selector": {
+          "$ref": "#/$defs/columnRoleSelector"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "response",
+            "predictor",
+            "covariate",
+            "group",
+            "time",
+            "event",
+            "strata",
+            "subject",
+            "cluster",
+            "weight",
+            "offset",
+            "exposure",
+            "frequency",
+            "success-count",
+            "failure-count"
+          ]
+        },
+        "acceptedScales": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "count",
+              "nominal",
+              "survival-time"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "provenance": {
+          "type": "string",
+          "enum": [
+            "llm",
+            "human",
+            "verified"
+          ]
+        }
+      }
+    },
+    "columnRoleSelector": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "side"
+          ],
+          "properties": {
+            "kind": {
+              "const": "formula-side"
+            },
+            "side": {
+              "enum": [
+                "left",
+                "right"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "side"
+          ],
+          "properties": {
+            "kind": {
+              "const": "formula-term-column"
+            },
+            "side": {
+              "const": "right"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "call",
+            "position"
+          ],
+          "properties": {
+            "kind": {
+              "const": "formula-call-argument"
+            },
+            "call": {
+              "enum": [
+                "Surv",
+                "strata",
+                "cluster",
+                "offset",
+                "I",
+                "log",
+                "sqrt",
+                "factor",
+                "poly",
+                "ns",
+                "bs"
+              ]
+            },
+            "position": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      ]
     }
   }
 }

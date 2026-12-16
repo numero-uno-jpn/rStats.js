@@ -1,0 +1,2767 @@
+[
+{
+"function": "betaregConfint",
+"file": "functions/models/betareg-confint.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the confidence level is not strictly between 0 and 1 (here equal to 1)",
+"message": "'level' must be between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"betareg\",\"args\":[\"y ~ x\",{\"y\":[0.21,0.35,0.3,0.52,0.48,0.66,0.6,0.81],\"x\":[1,2,3,4,5,6,7,8]}]},{\"level\":1}]}",
+"observedMessage": "'level' must be between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the confidence level is not strictly between 0 and 1 (here equal to 0)",
+"message": "'level' must be between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"betareg\",\"args\":[\"y ~ x\",{\"y\":[0.21,0.35,0.3,0.52,0.48,0.66,0.6,0.81],\"x\":[1,2,3,4,5,6,7,8]}]},{\"level\":0}]}",
+"observedMessage": "'level' must be between 0 and 1",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "betaregPredict",
+"file": "functions/models/betareg-predict.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "type is not one of the listed prediction types",
+"message": "'arg' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"betareg\",\"args\":[\"y ~ x\",{\"y\":[0.21,0.35,0.3,0.52,0.48,0.66,0.6,0.81],\"x\":[1,2,3,4,5,6,7,8]}]},{\"type\":\"median\"}]}",
+"observedMessage": "'arg' should be one of “response”, “link”, “precision”, “variance”, “parameters”, “density”, “probability”, “quantile”",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "elementwise evaluation is requested and at has neither one value nor one value per row",
+"message": "'at' must have one value per row for elementwise evaluation",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"betareg\",\"args\":[\"y ~ x\",{\"y\":[0.21,0.35,0.3,0.52,0.48,0.66,0.6,0.81],\"x\":[1,2,3,4,5,6,7,8]}]},{\"type\":\"quantile\",\"at\":[0.1,0.2,0.3],\"elementwise\":true}]}",
+"observedMessage": "'at' must have one value per row for elementwise evaluation",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "newdata contains a factor level not present in the fitted data",
+"message": "factor g has new level c",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"betareg\",\"args\":[\"y ~ g\",{\"y\":[0.21,0.35,0.3,0.52,0.48,0.66,0.6,0.81],\"g\":[\"a\",\"a\",\"b\",\"b\",\"a\",\"a\",\"b\",\"b\"]}]},{\"newdata\":{\"g\":[\"c\"]}}]}",
+"observedMessage": "factor g has new level c",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "the number of rows of newdata cannot be determined",
+"message": "cannot determine the number of rows in newdata",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"$call\":\"betareg\",\"args\":[\"y ~ x\",{\"y\":[0.21,0.35,0.3,0.52,0.48,0.66,0.6,0.81],\"x\":[1,2,3,4,5,6,7,8]}]},{\"newdata\":{}}]}",
+"observedMessage": "cannot determine the number of rows in newdata",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "betaregResiduals",
+"file": "functions/models/betareg-residuals.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the type option is not one of the listed residual types",
+"message": "'arg' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"betareg\",\"args\":[\"y ~ x\",{\"y\":[0.21,0.35,0.3,0.52,0.48,0.66,0.6,0.81],\"x\":[1,2,3,4,5,6,7,8]}]},{\"type\":\"unknown\"}]}",
+"observedMessage": "'arg' should be one of “quantile”, “deviance”, “pearson”, “response”, “weighted”, “sweighted”, “sweighted2”",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "betareg",
+"file": "functions/models/betareg.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "a response value lies outside the closed interval [0, 1]",
+"message": "invalid dependent variable, all observations must be in [0, 1]",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[0.2,1.5,0.4,0.5],\"x\":[1,2,3,4]}]}",
+"observedMessage": "invalid dependent variable, all observations must be in [0, 1]",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a response value equals 0 or 1",
+"message": "the responses must lie strictly between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[0,0.3,0.5,0.7],\"x\":[1,2,3,4]}]}",
+"observedMessage": "the responses must lie strictly between 0 and 1: rStats.js fits the beta distribution only (R's betareg switches to the extended-support beta distribution \"xbetax\" for 0 and 1)",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "type is not one of \"ML\", \"BC\", \"BR\"",
+"message": "'arg' should be one of “ML”, “BC”, “BR”",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[0.2,0.4,0.5,0.7],\"x\":[1,2,3,4]},{\"type\":\"XX\"}]}",
+"observedMessage": "'arg' should be one of “ML”, “BC”, “BR”",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "maxit is not a finite number",
+"message": "'maxit' must be a finite number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[0.2,0.4,0.5,0.7],\"x\":[1,2,3,4]},{\"maxit\":{\"$num\":\"Infinity\"}}]}",
+"observedMessage": "'maxit' must be a finite number",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "the formula has no response",
+"message": "the formula must have a response",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[\"~ x\",{\"y\":[0.2,0.4,0.5,0.7],\"x\":[1,2,3,4]}]}",
+"observedMessage": "the formula must have a response",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "a case weight is negative",
+"message": "weights must be finite and non-negative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[0.2,0.4,0.5,0.7],\"x\":[1,2,3,4]},{\"weights\":[1,-1,1,1]}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 6,
+"when": "the response is constant, so the precision has no finite estimate",
+"message": "the response is constant: the precision has no finite estimate",
+"kind": "Error",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[0.5,0.5,0.5,0.5],\"x\":[1,2,3,4]}]}",
+"observedMessage": "the response is constant: the precision has no finite estimate",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "the formula contains an offset() term",
+"message": "offset() terms are not supported by betareg",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x + offset(x)\",{\"y\":[0.2,0.4,0.5,0.7],\"x\":[1,2,3,4]}]}",
+"observedMessage": "offset() terms are not supported by betareg",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "btm",
+"file": "functions/models/btm.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the link name is not one of the allowed links",
+"message": "unknown link",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"p1\":[\"a\",\"b\",\"a\"],\"p2\":[\"b\",\"c\",\"c\"],\"win\":[1,0,1]},{\"outcome\":\"win\",\"player1\":\"p1\",\"player2\":\"p2\",\"link\":\"identity\"}]}",
+"observedMessage": "unknown link \"identity\"",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the reference player is not among the players of the contests",
+"message": "is not a player",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"p1\":[\"a\",\"b\",\"a\"],\"p2\":[\"b\",\"c\",\"c\"],\"win\":[1,0,1]},{\"outcome\":\"win\",\"player1\":\"p1\",\"player2\":\"p2\",\"refcat\":\"z\"}]}",
+"observedMessage": "refcat \"z\" is not a player",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a player in the contests is missing from the given levels",
+"message": "a player is not among the levels",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"p1\":[\"a\",\"b\",\"a\"],\"p2\":[\"b\",\"c\",\"c\"],\"win\":[1,0,1]},{\"outcome\":\"win\",\"player1\":\"p1\",\"player2\":\"p2\",\"levels\":[\"a\",\"b\"]}]}",
+"observedMessage": "a player is not among the levels",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "the formula names a contest-level variable but no contestCovariates are given",
+"message": "needs contestCovariates",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"p1\":[\"a\",\"b\",\"a\"],\"p2\":[\"b\",\"c\",\"c\"],\"win\":[1,0,1]},{\"outcome\":\"win\",\"player1\":\"p1\",\"player2\":\"p2\",\"formula\":\"~ .. + home\"}]}",
+"observedMessage": "btm: the contest variable \"home\" needs contestCovariates",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "the formula has a player covariate but no predictors are given",
+"message": "needs 'predictors'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"p1\":[\"a\",\"b\",\"a\"],\"p2\":[\"b\",\"c\",\"c\"],\"win\":[1,0,1]},{\"outcome\":\"win\",\"player1\":\"p1\",\"player2\":\"p2\",\"formula\":\"~ x[..] + (1 | ..)\"}]}",
+"observedMessage": "btm: the covariate \"x\" needs 'predictors'",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "the formula has random player effects but no player covariates",
+"message": "Predictor variables are not of the correct length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"p1\":[\"a\",\"b\",\"a\"],\"p2\":[\"b\",\"c\",\"c\"],\"win\":[1,0,1]},{\"outcome\":\"win\",\"player1\":\"p1\",\"player2\":\"p2\",\"formula\":\"~ (1 | ..)\"}]}",
+"observedMessage": "Predictor variables are not of the correct length --they probably need indexing in 'formula'.",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "the predictors do not have one row per player of levels",
+"message": "Predictor variables are not of the correct length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"p1\":[\"a\",\"b\",\"a\"],\"p2\":[\"b\",\"c\",\"c\"],\"win\":[1,0,1]},{\"outcome\":\"win\",\"player1\":\"p1\",\"player2\":\"p2\",\"formula\":\"~ x[..] + (1 | ..)\",\"predictors\":{\"x\":[1,2]}}]}",
+"observedMessage": "Predictor variables are not of the correct length --they probably need indexing in 'formula'.",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "clmAnova",
+"file": "functions/models/clm-anova.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "more than one options object is given",
+"message": "at most one options object",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"$call\":\"clm\",\"args\":[\"y ~ x\",{\"y\":[\"lo\",\"mid\",\"hi\",\"lo\",\"mid\",\"hi\",\"hi\",\"mid\"],\"x\":[1,2,3,4,5,6,7,8]},{\"levels\":{\"y\":[\"lo\",\"mid\",\"hi\"]}}]},{\"type\":\"II\"},{\"type\":\"I\"}]}",
+"observedMessage": "clmAnova: at most one options object",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "an options object with type is given together with several fits",
+"message": "'type' applies to one fit only",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"$call\":\"clm\",\"args\":[\"y ~ x\",{\"y\":[\"lo\",\"mid\",\"hi\",\"lo\",\"mid\",\"hi\",\"hi\",\"mid\"],\"x\":[1,2,3,4,5,6,7,8]},{\"levels\":{\"y\":[\"lo\",\"mid\",\"hi\"]}}]},{\"$call\":\"clm\",\"args\":[\"y ~ 1\",{\"y\":[\"lo\",\"mid\",\"hi\",\"lo\",\"mid\",\"hi\",\"hi\",\"mid\"],\"x\":[1,2,3,4,5,6,7,8]},{\"levels\":{\"y\":[\"lo\",\"mid\",\"hi\"]}}]},{\"type\":\"II\"}]}",
+"observedMessage": "clmAnova: 'type' applies to one fit only",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the options object contains a name other than type",
+"message": "unknown option 'foo' for clmAnova",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"clm\",\"args\":[\"y ~ x\",{\"y\":[\"lo\",\"mid\",\"hi\",\"lo\",\"mid\",\"hi\",\"hi\",\"mid\"],\"x\":[1,2,3,4,5,6,7,8]},{\"levels\":{\"y\":[\"lo\",\"mid\",\"hi\"]}}]},{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for clmAnova (known: type)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "clmConfint",
+"file": "functions/models/clm-confint.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "method is neither \"profile\" nor \"wald\"",
+"message": "'method' should be \"profile\" or \"wald\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"clm\",\"args\":[\"y ~ x + g\",{\"y\":[\"lo\",\"lo\",\"mid\",\"lo\",\"mid\",\"mid\",\"lo\",\"mid\",\"hi\",\"mid\",\"hi\",\"hi\",\"lo\",\"mid\",\"lo\",\"mid\",\"mid\",\"hi\",\"mid\",\"hi\",\"mid\",\"hi\",\"hi\",\"hi\"],\"x\":[0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11],\"g\":[\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\"]},{\"levels\":{\"y\":[\"lo\",\"mid\",\"hi\"]}}]},{\"method\":\"bootstrap\"}]}",
+"observedMessage": "'method' should be \"profile\" or \"wald\"",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "level is not strictly between 0 and 1",
+"message": "'level' must be in (0, 1)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"clm\",\"args\":[\"y ~ x + g\",{\"y\":[\"lo\",\"lo\",\"mid\",\"lo\",\"mid\",\"mid\",\"lo\",\"mid\",\"hi\",\"mid\",\"hi\",\"hi\",\"lo\",\"mid\",\"lo\",\"mid\",\"mid\",\"hi\",\"mid\",\"hi\",\"mid\",\"hi\",\"hi\",\"hi\"],\"x\":[0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11],\"g\":[\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\"]},{\"levels\":{\"y\":[\"lo\",\"mid\",\"hi\"]}}]},{\"level\":1}]}",
+"observedMessage": "'level' must be in (0, 1)",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "level is NaN",
+"message": "'level' must be in (0, 1)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"clm\",\"args\":[\"y ~ x + g\",{\"y\":[\"lo\",\"lo\",\"mid\",\"lo\",\"mid\",\"mid\",\"lo\",\"mid\",\"hi\",\"mid\",\"hi\",\"hi\",\"lo\",\"mid\",\"lo\",\"mid\",\"mid\",\"hi\",\"mid\",\"hi\",\"mid\",\"hi\",\"hi\",\"hi\"],\"x\":[0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11],\"g\":[\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\"]},{\"levels\":{\"y\":[\"lo\",\"mid\",\"hi\"]}}]},{\"level\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 3,
+"when": "parm names or positions a coefficient that is not among those of the chosen method",
+"message": "is not a coefficient of the profile intervals",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"clm\",\"args\":[\"y ~ x + g\",{\"y\":[\"lo\",\"lo\",\"mid\",\"lo\",\"mid\",\"mid\",\"lo\",\"mid\",\"hi\",\"mid\",\"hi\",\"hi\",\"lo\",\"mid\",\"lo\",\"mid\",\"mid\",\"hi\",\"mid\",\"hi\",\"mid\",\"hi\",\"hi\",\"hi\"],\"x\":[0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11],\"g\":[\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\"]},{\"levels\":{\"y\":[\"lo\",\"mid\",\"hi\"]}}]},{\"parm\":\"zz\"}]}",
+"observedMessage": "'parm' zz is not a coefficient of the profile intervals",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "clmNominalTest",
+"file": "functions/models/clm-nominal-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not one of the known clmNominalTest options",
+"message": "unknown option 'scopes' for clmNominalTest",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"clm\",\"args\":[\"y ~ x + g\",{\"y\":[\"lo\",\"lo\",\"mid\",\"lo\",\"mid\",\"mid\",\"lo\",\"mid\",\"hi\",\"mid\",\"hi\",\"hi\",\"lo\",\"mid\",\"lo\",\"mid\",\"mid\",\"hi\",\"mid\",\"hi\",\"mid\",\"hi\",\"hi\",\"hi\"],\"x\":[0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11],\"g\":[\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\"]},{\"levels\":{\"y\":[\"lo\",\"mid\",\"hi\"]}}]},{\"scopes\":[\"x\"]}]}",
+"observedMessage": "unknown option 'scopes' for clmNominalTest (known: scope)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "clmPredict",
+"file": "functions/models/clm-predict.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "type is not one of the four listed prediction types",
+"message": "'type' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"clm\",\"args\":[\"y ~ x + g\",{\"y\":[\"lo\",\"mid\",\"hi\",\"lo\",\"mid\",\"hi\"],\"x\":[1,2,3,4,5,6],\"g\":[\"a\",\"a\",\"a\",\"b\",\"b\",\"b\"]},{\"levels\":{\"y\":[\"lo\",\"mid\",\"hi\"]}}]},{\"type\":\"median\"}]}",
+"observedMessage": "'type' should be one of \"prob\", \"class\", \"cum.prob\", \"linear.predictor\"",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "level is 1",
+"message": "'level' must be in (0, 1)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"clm\",\"args\":[\"y ~ x + g\",{\"y\":[\"lo\",\"mid\",\"hi\",\"lo\",\"mid\",\"hi\"],\"x\":[1,2,3,4,5,6],\"g\":[\"a\",\"a\",\"a\",\"b\",\"b\",\"b\"]},{\"levels\":{\"y\":[\"lo\",\"mid\",\"hi\"]}}]},{\"level\":1}]}",
+"observedMessage": "'level' must be in (0, 1)",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "level is 0",
+"message": "'level' must be in (0, 1)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"clm\",\"args\":[\"y ~ x + g\",{\"y\":[\"lo\",\"mid\",\"hi\",\"lo\",\"mid\",\"hi\"],\"x\":[1,2,3,4,5,6],\"g\":[\"a\",\"a\",\"a\",\"b\",\"b\",\"b\"]},{\"levels\":{\"y\":[\"lo\",\"mid\",\"hi\"]}}]},{\"level\":0}]}",
+"observedMessage": "'level' must be in (0, 1)",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "the response in newdata has a level that is not a category of the fit",
+"message": "is not a category of the fit",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"clm\",\"args\":[\"y ~ x + g\",{\"y\":[\"lo\",\"mid\",\"hi\",\"lo\",\"mid\",\"hi\"],\"x\":[1,2,3,4,5,6],\"g\":[\"a\",\"a\",\"a\",\"b\",\"b\",\"b\"]},{\"levels\":{\"y\":[\"lo\",\"mid\",\"hi\"]}}]},{\"newdata\":{\"y\":[\"zz\"],\"x\":[2],\"g\":[\"a\"]}}]}",
+"observedMessage": "the response in newdata has the level 'zz', which is not a category of the fit",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "the number of rows in newdata cannot be determined because it has no columns",
+"message": "cannot determine the number of rows in newdata",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"$call\":\"clm\",\"args\":[\"y ~ x + g\",{\"y\":[\"lo\",\"mid\",\"hi\",\"lo\",\"mid\",\"hi\"],\"x\":[1,2,3,4,5,6],\"g\":[\"a\",\"a\",\"a\",\"b\",\"b\",\"b\"]},{\"levels\":{\"y\":[\"lo\",\"mid\",\"hi\"]}}]},{\"newdata\":{}}]}",
+"observedMessage": "cannot determine the number of rows in newdata",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "clmScaleTest",
+"file": "functions/models/clm-scale-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not one of the known keys of clmScaleTest",
+"message": "unknown option",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"clm\",\"args\":[\"y ~ x + g\",{\"y\":[\"lo\",\"mid\",\"hi\",\"lo\",\"mid\",\"hi\"],\"x\":[0,1,2,3,4,5],\"g\":[\"a\",\"a\",\"a\",\"b\",\"b\",\"b\"]}]},{\"bogus\":1}]}",
+"observedMessage": "unknown option 'bogus' for clmScaleTest (known: scope)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "clm",
+"file": "functions/models/clm.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the link is not one of the supported links",
+"message": "'link' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[\"lo\",\"mid\",\"hi\",\"lo\",\"mid\",\"hi\"],\"x\":[1,2,3,4,5,6]},{\"link\":\"foo\"}]}",
+"observedMessage": "'link' should be one of \"logit\", \"probit\", \"cloglog\", \"loglog\", \"cauchit\"",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the threshold structure is not one of the supported structures",
+"message": "'threshold' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[\"lo\",\"mid\",\"hi\",\"lo\",\"mid\",\"hi\"],\"x\":[1,2,3,4,5,6]},{\"threshold\":\"foo\"}]}",
+"observedMessage": "'threshold' should be one of \"flexible\", \"symmetric\", \"symmetric2\", \"equidistant\"",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "maxIter is negative",
+"message": "'maxIter' must be a non-negative integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[\"lo\",\"mid\",\"hi\",\"lo\",\"mid\",\"hi\"],\"x\":[1,2,3,4,5,6]},{\"maxIter\":-1}]}",
+"observedMessage": "'maxIter' must be a non-negative integer",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "data is null",
+"message": "data must be an object of columns",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[\"y ~ x\",null]}",
+"observedMessage": "data must be an object of columns",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "the response in the formula is numeric rather than a factor",
+"message": "response in 'formula' needs to be a factor",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[1,2,3,1,2,3],\"x\":[1,2,3,4,5,6]}]}",
+"observedMessage": "response in 'formula' needs to be a factor",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "a case weight is negative",
+"message": "negative weights or weights of NA, NaN or Inf are not allowed",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[\"lo\",\"mid\",\"hi\",\"lo\",\"mid\",\"hi\"],\"x\":[1,2,3,4,5,6]},{\"weights\":[1,-1,1,1,1,1]}]}",
+"observedMessage": "missing or negative weights not allowed",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "the length of start differs from the number of parameters (here 2 thresholds plus 1 coefficient)",
+"message": "length of start is",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[\"lo\",\"mid\",\"hi\",\"lo\",\"mid\",\"hi\"],\"x\":[1,2,3,4,5,6]},{\"start\":[0.5]}]}",
+"observedMessage": "length of start is 1 should equal 3",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "a variable has a missing value and naAction is \"fail\"",
+"message": "missing values in object",
+"kind": "Error",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[\"lo\",\"mid\",\"hi\",\"lo\",\"mid\",\"hi\"],\"x\":[1,null,3,4,5,6]},{\"naAction\":\"fail\"}]}",
+"observedMessage": "missing values in object",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "countsToBinomial",
+"file": "functions/models/counts-to-binomial.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the table has a row count different from the number of levels",
+"message": "the table must be square with one row per level",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0,1],[2,0],[1,1]],[\"a\",\"b\"]]}",
+"observedMessage": "the table must be square with one row per level",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a row of the table has a length different from the number of levels",
+"message": "the table must be square with one row per level",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0,1],[2]],[\"a\",\"b\"]]}",
+"observedMessage": "the table must be square with one row per level",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "cvGlmnet",
+"file": "functions/models/cv-glmnet.json",
+"overloads": [
+"sig-01",
+"sig-02"
+],
+"conditions": [
+{
+"index": 0,
+"when": "y is non-numeric and family is not binomial or multinomial",
+"message": "non-numeric y is supported only for binomial or multinomial families",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[[1],[2],[3],[4],[5],[6]],[\"a\",\"b\",\"a\",\"b\",\"a\",\"b\"],{\"family\":\"gaussian\",\"foldid\":[1,2,3,1,2,3]}]}",
+"observedMessage": "non-numeric y is supported only for binomial or multinomial families",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "family is binomial and the factor y has three classes",
+"message": "binomial factor y must have exactly two classes",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1],[2],[3],[4],[5],[6]],[\"a\",\"b\",\"c\",\"a\",\"b\",\"c\"],{\"family\":\"binomial\",\"foldid\":[1,2,3,1,2,3]}]}",
+"observedMessage": "binomial factor y must have exactly two classes",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "foldid is omitted for a numeric response",
+"message": "foldid is required and must match y",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1],[2],[3],[4],[5],[6]],[1,2,3,4,5,6],{\"family\":\"gaussian\"}]}",
+"observedMessage": "foldid is required and must match y",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "foldid length differs from the length of a multinomial response",
+"message": "foldid is required and must match y",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1],[2],[3],[4],[5],[6]],[\"a\",\"b\",\"c\",\"a\",\"b\",\"c\"],{\"family\":\"multinomial\",\"foldid\":[1,2,3]}]}",
+"observedMessage": "foldid is required and must match y",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "foldid defines fewer than three folds",
+"message": "at least three folds are required",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1],[2],[3],[4],[5],[6]],[1,2,3,4,5,6],{\"family\":\"gaussian\",\"foldid\":[1,1,2,2,1,2]}]}",
+"observedMessage": "at least three folds are required",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "dummyCoef",
+"file": "functions/models/dummy-coef.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option key is not one of the known dummyCoef options",
+"message": "unknown option 'foo' for dummyCoef",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ g\",{\"y\":[1,2,3,4],\"g\":[\"a\",\"a\",\"b\",\"b\"]}]},{\"y\":[1,2,3,4],\"g\":[\"a\",\"a\",\"b\",\"b\"]},{\"foo\":true}]}",
+"observedMessage": "unknown option 'foo' for dummyCoef (known: useNa, contrasts)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "geeAnova",
+"file": "functions/models/gee-anova.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the reduced model is not fitted to the same observations and clusters as the full model",
+"message": "models",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"geeglm\",\"args\":[\"y ~ x\",{\"y\":[1,2,3,4],\"x\":[1,3,2,5]},{}]},{\"$call\":\"geeglm\",\"args\":[\"y ~ x\",{\"y\":[1,2,3],\"x\":[1,3,2]},{}]}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 1,
+"when": "the reduced model's term labels are not a proper nested prefix of the full model's term labels",
+"message": "the second model must be a nested prefix of the first model",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"geeglm\",\"args\":[\"y ~ x + z\",{\"y\":[1,2,3,4],\"x\":[1,3,2,5],\"z\":[2,1,4,3]},{}]},{\"$call\":\"geeglm\",\"args\":[\"y ~ z\",{\"y\":[1,2,3,4],\"x\":[1,3,2,5],\"z\":[2,1,4,3]},{}]}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 2,
+"when": "the test option is given as a value other than \"Wald\"",
+"message": "only Wald tests are available",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"geeglm\",\"args\":[\"y ~ x\",{\"y\":[1,2,3,4],\"x\":[1,3,2,5]},{}]},{\"test\":\"Chisq\"}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "geePredict",
+"file": "functions/models/gee-predict.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "newdata contains a factor level not seen in the fitted data",
+"message": "has new level",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"geeglm\",\"args\":[\"y ~ g\",{\"y\":[1,2,3,4,5,6],\"g\":[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"]},{\"id\":[1,1,2,2,3,3]}]},{\"newdata\":{\"g\":[\"d\",\"d\"]}}]}",
+"observedMessage": "factor g has new level d",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "newoffset length differs from the number of retained rows",
+"message": "newoffset must have one value per retained row",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"geeglm\",\"args\":[\"y ~ x\",{\"y\":[1,2,3,4,5,6],\"x\":[1,3,2,5,4,6]},{\"id\":[1,1,2,2,3,3],\"offset\":[0.1,0.2,0.1,0.2,0.1,0.2]}]},{\"newoffset\":[0.1]}]}",
+"observedMessage": "newoffset must have one value per retained row",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "geeSummary",
+"file": "functions/models/gee-summary.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains a key that geeSummary does not accept",
+"message": "unknown option 'foo' for geeSummary",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"geeglm\",\"args\":[\"y ~ x\",{\"y\":[1,2,3,4,5,6],\"x\":[1,2,3,4,5,6]},{}]},{\"foo\":1}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "geeVcov",
+"file": "functions/models/gee-vcov.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not a known geeVcov option",
+"message": "unknown option 'bogus' for geeVcov",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"geeglm\",\"args\":[\"y ~ x\",{\"y\":[1,2,3,4],\"x\":[1,3,2,5],\"id\":[1,1,2,2]},{}]},{\"bogus\":true}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "geeglm",
+"file": "functions/models/geeglm.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options.id is not given",
+"message": "id is required",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[1,2,3,4],\"x\":[1,3,2,5]},{}]}",
+"observedMessage": "id is required",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the family is negative.binomial",
+"message": "the negative.binomial family is not available in geeglm",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[1,2,3,4],\"x\":[1,3,2,5]},{\"id\":[1,1,2,2],\"family\":\"negative.binomial\"}]}",
+"observedMessage": "the negative.binomial family is not available in geeglm",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "epsilon is not a positive finite number",
+"message": "invalid convergence controls",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[1,2,3,4],\"x\":[1,3,2,5]},{\"id\":[1,1,2,2],\"epsilon\":0}]}",
+"observedMessage": "invalid convergence controls",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "corstr is userdefined and zcor is not given",
+"message": "zcor is required for userdefined and fixed working correlations",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[1,2,3,4],\"x\":[1,3,2,5]},{\"id\":[1,1,2,2],\"corstr\":\"userdefined\"}]}",
+"observedMessage": "zcor is required for userdefined and fixed working correlations",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "a weight is negative",
+"message": "weights must be nonnegative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[1,2,3,4],\"x\":[1,3,2,5],\"w\":[1,-1,1,1]},{\"id\":[1,1,2,2],\"weights\":\"w\"}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 5,
+"when": "scale.fix is true and scale.value is not positive",
+"message": "scale.value must be positive and finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[1,2,3,4],\"x\":[1,3,2,5]},{\"id\":[1,1,2,2],\"scale\":{\"fix\":true,\"value\":0}}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 6,
+"when": "corstr is not one of the supported working correlations",
+"message": "unknown working correlation",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[1,2,3,4],\"x\":[1,3,2,5]},{\"id\":[1,1,2,2],\"corstr\":\"toeplitz\"}]}",
+"observedMessage": "unknown working correlation",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "std.err is given as a value other than \"san.se\"",
+"message": "is not supported; use \"san.se\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[1,2,3,4],\"x\":[1,3,2,5]},{\"id\":[1,1,2,2],\"std.err\":\"model\"}]}",
+"observedMessage": "std.err = \"model\" is not supported; use \"san.se\"",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "getInitial",
+"file": "functions/models/get-initial.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the formula does not contain a self-starting model (an SS... call)",
+"message": "the formula needs a self-starting model",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"x\":[1,2,3,4],\"y\":[1,3,2,5]}]}",
+"observedMessage": "getInitial: the formula needs a self-starting model (SSlogis, SSmicmen, ...)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the response y is constant over more than one row",
+"message": "the response is constant",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ SSlogis(x, Asym, xmid, scal)\",{\"x\":[1,2,3,4,5],\"y\":[2,2,2,2,2]}]}",
+"observedMessage": "getInitial: the response is constant: the parameters of the curve are not identified",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "glmNbAnova",
+"file": "functions/models/glm-nb-anova.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "fewer than two fits are given",
+"message": "needs two or more fits",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"$call\":\"glmNb\",\"args\":[\"y ~ 1\",{\"y\":[0,3,1,9,4,20,2,0,7,31],\"x\":[1,2,3,4,5,6,7,8,9,10]}]}]}",
+"observedMessage": "glmNbAnova needs two or more fits (for one fit use glmAnova)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "one of the arguments is not a fit of glmNb",
+"message": "every argument must be a fit of glmNb",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"$call\":\"glmNb\",\"args\":[\"y ~ 1\",{\"y\":[0,3,1,9,4,20,2,0,7,31],\"x\":[1,2,3,4,5,6,7,8,9,10]}]},5]}",
+"observedMessage": "glmNbAnova: every argument must be a fit of glmNb",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the fits do not have the same number of observations",
+"message": "the fits must have the same number of observations",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"glmNb\",\"args\":[\"y ~ 1\",{\"y\":[0,3,1,9,4,20,2,0,7,31],\"x\":[1,2,3,4,5,6,7,8,9,10]}]},{\"$call\":\"glmNb\",\"args\":[\"y ~ x\",{\"y\":[0,3,1,9,4,20,2,0,7],\"x\":[1,2,3,4,5,6,7,8,9]}]}]}",
+"observedMessage": "glmNbAnova: the fits must have the same number of observations",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "glmNb",
+"file": "functions/models/glm-nb.json",
+"overloads": [
+"sig-01",
+"sig-02"
+],
+"conditions": [
+{
+"index": 0,
+"when": "maxit is zero or negative",
+"message": "maximum number of iterations must be > 0",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5],[0,3,1,9,4],{\"maxit\":0}]}",
+"observedMessage": "maximum number of iterations must be > 0",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "initTheta is zero, negative or infinite",
+"message": "'initTheta' must be positive and finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5],[0,3,1,9,4],{\"initTheta\":-1}]}",
+"observedMessage": "'initTheta' must be positive and finite",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "all responses are zero",
+"message": "all the responses are zero",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[0,0,0]]}",
+"observedMessage": "glmNb: all the responses are zero, so theta cannot be estimated",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "a response is negative",
+"message": "negative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[-1,2,3]]}",
+"observedMessage": "negative values not allowed for the 'Poisson' family",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "a variable of the model has a missing value and naAction is \"fail\"",
+"message": "missing values in object",
+"kind": "Error",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[1,null,3],\"x\":[1,2,3]},{\"naAction\":\"fail\"}]}",
+"observedMessage": "missing values in object",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "glm",
+"file": "functions/models/glm.json",
+"overloads": [
+"formula",
+"matrix"
+],
+"conditions": [
+{
+"index": 0,
+"when": "An options object contains an unrecognized top-level or nested family/link key",
+"message": "An unknown-option TypeError is raised.",
+"kind": "TypeError",
+"triggerStatus": null
+},
+{
+"index": 1,
+"when": "naAction is not omit, exclude, or fail",
+"message": "A RangeError lists the accepted naAction values.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 2,
+"when": "The selected family and link combination is unsupported",
+"message": "A RangeError reports the invalid link for the selected family.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 3,
+"when": "A formula is syntactically invalid or contains unsupported terms",
+"message": "A SyntaxError beginning with 'invalid formula' is raised.",
+"kind": "SyntaxError",
+"triggerStatus": null
+},
+{
+"index": 4,
+"when": "A row contains missing values and naAction is fail",
+"message": "A RangeError with the message 'missing values in object' is raised.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 5,
+"when": "Prior weights contain negative values",
+"message": "A RangeError is raised.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 6,
+"when": "epsilon is non-positive or non-finite",
+"message": "A RangeError states that epsilon must be greater than zero and finite.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 7,
+"when": "maxit is non-positive or non-finite",
+"message": "A RangeError states that the maximum number of iterations must be greater than zero.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 8,
+"when": "Prior weights contain a non-finite value",
+"message": "A RangeError states that non-finite weights are not allowed.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 9,
+"when": "An offset contains a non-finite value",
+"message": "A RangeError states that the offset must be finite.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 10,
+"when": "The number of weights or offsets differs from the number of response rows",
+"message": "A RangeError reports that variable lengths differ.",
+"kind": "RangeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "glmnetCoef",
+"file": "functions/models/glmnet-coef.json",
+"overloads": [
+"sig-01",
+"sig-02"
+],
+"conditions": [
+{
+"index": 0,
+"when": "s contains a zero or negative value",
+"message": "s must contain positive finite lambda values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"glmnet\",\"args\":[[[1,2],[2,1],[3,4],[4,3]],[1,2,3,4]]},0]}",
+"observedMessage": "s must contain positive finite lambda values",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "s contains NaN",
+"message": "s must contain positive finite lambda values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"glmnet\",\"args\":[[[1,2],[2,1],[3,4],[4,3]],[1,2,3,4]]},{\"$num\":\"NaN\"}]}",
+"observedMessage": "s must contain positive finite lambda values",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "s contains positive infinity",
+"message": "s must contain positive finite lambda values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"glmnet\",\"args\":[[[1,2],[2,1],[3,4],[4,3]],[1,2,3,4]]},{\"$num\":\"Infinity\"}]}",
+"observedMessage": "s must contain positive finite lambda values",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "glmnetPredict",
+"file": "functions/models/glmnet-predict.json",
+"overloads": [
+"sig-01",
+"sig-02",
+"sig-03"
+],
+"conditions": [
+{
+"index": 0,
+"when": "a row of newx has a different number of columns than the fitted model",
+"message": "newx must be finite and have the fitted number of columns",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"glmnet\",\"args\":[[[1,2],[2,1],[3,5],[4,3],[5,6],[6,4]],[1,2,3,4,5,6],{\"family\":\"gaussian\"}]},[[1,2,3]]]}",
+"observedMessage": "newx must be finite and have the fitted number of columns",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a penalty value s is zero",
+"message": "s must contain positive finite lambda values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"glmnet\",\"args\":[[[1,2],[2,1],[3,5],[4,3],[5,6],[6,4]],[1,2,3,4,5,6],{\"family\":\"gaussian\"}]},[[1,2]],{\"s\":0}]}",
+"observedMessage": "s must contain positive finite lambda values",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "type is \"class\" for a gaussian fit",
+"message": "type=class is available only for binomial and multinomial models",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"glmnet\",\"args\":[[[1,2],[2,1],[3,5],[4,3],[5,6],[6,4]],[1,2,3,4,5,6],{\"family\":\"gaussian\"}]},[[1,2]],{\"type\":\"class\"}]}",
+"observedMessage": "type=class is available only for binomial and multinomial models",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "the offset length differs from the number of rows of newx",
+"message": "offset length must match newx",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"glmnet\",\"args\":[[[1,2],[2,1],[3,5],[4,3],[5,6],[6,4]],[1,2,3,4,5,6],{\"family\":\"gaussian\"}]},[[1,2],[3,4]],{\"offset\":[0.1]}]}",
+"observedMessage": "offset length must match newx",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "a multinomial fit is given a nonzero offset",
+"message": "multinomial offsets must be class-specific",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"glmnet\",\"args\":[[[1,2],[2,1],[3,5],[4,3],[5,6],[6,4]],[1,2,1,2,1,2],{\"family\":\"multinomial\"}]},[[1,2]],{\"offset\":[0.1]}]}",
+"observedMessage": "multinomial offsets must be class-specific",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "glmnet",
+"file": "functions/models/glmnet.json",
+"overloads": [
+"sig-01",
+"sig-02",
+"sig-03"
+],
+"conditions": [
+{
+"index": 0,
+"when": "alpha lies outside the closed interval from 0 to 1",
+"message": "alpha must be in [0, 1]",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4],[5,7],[6,1]],[1,2,3,4.5],{\"alpha\":2}]}",
+"observedMessage": "alpha must be in [0, 1]",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the predictor matrix has fewer than two rows or columns, or its rows have unequal length",
+"message": "x must be a rectangular matrix with at least two columns and two rows",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3]],[0,1]]}",
+"observedMessage": "x must be a rectangular matrix with at least two columns and two rows",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a predictor or numeric response value is not finite",
+"message": "x and y must contain only finite values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4],[5,7]],[0,{\"$num\":\"NaN\"},1]]}",
+"observedMessage": "x and y must contain only finite values",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "a binomial response value lies outside [0, 1]",
+"message": "binomial y must be in [0, 1]",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4],[5,7],[6,1]],[0,2,1,0],{\"family\":\"binomial\"}]}",
+"observedMessage": "binomial y must be in [0, 1]",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "a labelled response is given with the gaussian family",
+"message": "non-numeric y is supported only for binomial or multinomial families",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4],[5,7],[6,1]],[\"a\",\"b\",\"a\",\"b\"],{\"family\":\"gaussian\"}]}",
+"observedMessage": "non-numeric y is supported only for binomial or multinomial families",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "a lower coefficient limit is positive",
+"message": "Lower limits should be non-positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3,4],[5,7],[6,1]],[1,2,3,4.5],{\"lowerLimits\":0.5}]}",
+"observedMessage": "Lower limits should be non-positive",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "a poisson response is all zero, so the intercept has no finite estimate",
+"message": "poisson y is all 0",
+"kind": "Error",
+"trigger": "{\"arguments\":[[[1,2],[3,4],[5,7],[6,1]],[0,0,0,0],{\"family\":\"poisson\"}]}",
+"observedMessage": "poisson y is all 0: the intercept has no finite estimate",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "line",
+"file": "functions/models/line.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "fewer than two usable pairs remain",
+"message": "insufficient observations",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1]]}",
+"observedMessage": "insufficient observations",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "x and y have different lengths",
+"message": "'x' and 'y' lengths differ",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2]]}",
+"observedMessage": "'x' and 'y' lengths differ",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "iter is not a positive integer",
+"message": "'iter' must be a positive integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2,3],{\"iter\":0}]}",
+"observedMessage": "'iter' must be a positive integer",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "loglin",
+"file": "functions/models/loglin.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "a count in the table is negative",
+"message": "the counts must be non-negative numbers",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"counts\":[-1,2,3,4],\"dim\":[2,2],\"names\":[\"A\",\"B\"]},[[\"A\"],[\"B\"]]]}",
+"observedMessage": "the counts must be non-negative numbers",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the starting table has a different length from the table counts",
+"message": "'start' and 'table' must be same length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"counts\":[10,20,30,40],\"dim\":[2,2],\"names\":[\"A\",\"B\"]},[[\"A\"],[\"B\"]],{\"start\":[1,1,1]}]}",
+"observedMessage": "'start' and 'table' must be same length",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "eps is zero or negative",
+"message": "'eps' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"counts\":[10,20,30,40],\"dim\":[2,2],\"names\":[\"A\",\"B\"]},[[\"A\"],[\"B\"]],{\"eps\":0}]}",
+"observedMessage": "'eps' must be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "iter is not a positive integer",
+"message": "'iter' must be a positive integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"counts\":[10,20,30,40],\"dim\":[2,2],\"names\":[\"A\",\"B\"]},[[\"A\"],[\"B\"]],{\"iter\":0}]}",
+"observedMessage": "'iter' must be a positive integer",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "loglmAnova",
+"file": "functions/models/loglm-anova.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "no fits are given",
+"message": "give at least one fit",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[]}",
+"observedMessage": "give at least one fit",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "loglmResiduals",
+"file": "functions/models/loglm-residuals.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options.type is not one of \"deviance\", \"pearson\", \"response\"",
+"message": "'arg' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"loglm\",\"args\":[\"~ A + B\",{\"counts\":[10,20,30,40],\"dim\":[2,2],\"names\":[\"A\",\"B\"]}]},{\"type\":\"chisq\"}]}",
+"observedMessage": "'arg' should be one of “deviance”, “pearson”, “response”",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "loglm",
+"file": "functions/models/loglm.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "a starting table is given whose length differs from the number of table cells",
+"message": "'start' and 'table' must be same length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"~ A*B + C\",{\"counts\":[10,20,30,40,12,18,25,35],\"dim\":[2,2,2],\"names\":[\"A\",\"B\",\"C\"]},{\"start\":[1,1,1]}]}",
+"observedMessage": "'start' and 'table' must be same length",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a data frame is given and the formula has no left-hand side holding the frequencies",
+"message": "a data frame needs the frequencies on the left of the formula",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[\"~ g\",{\"y\":[1,2,3,4],\"g\":[\"a\",\"b\",\"a\",\"b\"]}]}",
+"observedMessage": "a data frame needs the frequencies on the left of the formula",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the frequency variable named on the left of the formula is not in the data frame",
+"message": "object 'z' not found",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"z ~ g\",{\"y\":[1,2],\"g\":[\"a\",\"b\"]}]}",
+"observedMessage": "object 'z' not found",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "a variable named in the formula is not in the data frame",
+"message": "object 'h' not found",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ h\",{\"y\":[1,2],\"g\":[\"a\",\"b\"]}]}",
+"observedMessage": "object 'h' not found",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "a frequency in the data frame is negative",
+"message": "the counts must be non-negative numbers",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ g\",{\"y\":[1,-2],\"g\":[\"a\",\"b\"]}]}",
+"observedMessage": "the counts must be non-negative numbers",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "a factor value is not among the levels given in options.levels",
+"message": "level of g not in 'levels'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ g\",{\"y\":[1,2],\"g\":[\"a\",\"b\"]},{\"levels\":{\"g\":[\"a\"]}}]}",
+"observedMessage": "level of g not in 'levels'",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "an option name is not recognised by loglm",
+"message": "unknown option",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"~ A*B + C\",{\"counts\":[10,20,30,40,12,18,25,35],\"dim\":[2,2,2],\"names\":[\"A\",\"B\",\"C\"]},{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for loglm (known: start, eps, iter, levels)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "mleConfint",
+"file": "functions/models/mle-confint.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the first argument is not a fit returned by mle",
+"message": "mleConfint: not an mle fit",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{}]}",
+"observedMessage": "mleConfint: not an mle fit",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "mleProfile",
+"file": "functions/models/mle-profile.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "fit is not the result of mle",
+"message": "not an mle fit",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ x\",{\"y\":[1,2,3,4],\"x\":[1,3,2,5]}]}]}",
+"observedMessage": "mleProfile: not an mle fit",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "which contains an index outside the free parameters",
+"message": "'which' must name free parameters",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"mle\",\"args\":[\"nll\",{\"start\":{\"lambda\":5},\"nobs\":11}]},{\"which\":[5]}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 2,
+"when": "zmax is NaN",
+"message": "alpha must be in [0, 1) when zmax is not given",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"mle\",\"args\":[\"nll\",{\"start\":{\"lambda\":5},\"nobs\":11}]},{\"zmax\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 3,
+"when": "alpha equals 1, so zmax = qnorm(0) is -Infinity",
+"message": "alpha must be in [0, 1) when zmax is not given",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"mle\",\"args\":[\"nll\",{\"start\":{\"lambda\":5},\"nobs\":11}]},{\"alpha\":1}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "mle",
+"file": "functions/models/mle.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "a name in `fixed` is not a parameter named in `start`",
+"message": "some named values are not arguments to the supplied log-likelihood",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"<minuslogl function>\",{\"start\":{\"lambda\":5},\"fixed\":{\"mu\":1}}]}",
+"observedMessage": "some named values are not arguments to the supplied log-likelihood",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a name in `lower` or `upper` is not a parameter named in `start`",
+"message": "some named values are not arguments to the supplied log-likelihood",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"<minuslogl function>\",{\"start\":{\"lambda\":5},\"lower\":{\"mu\":0}}]}",
+"observedMessage": "some named values are not arguments to the supplied log-likelihood",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the likelihood is flat in some direction at the optimum, so the Hessian is singular",
+"message": "the hessian is singular: the likelihood is flat in some direction",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"<minuslogl function returning a constant in lambda>\",{\"start\":{\"lambda\":5}}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 3,
+"when": "`nobs` is not a whole number",
+"message": "invalid object for slot \"nobs\" in class \"mle\"",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[\"<minuslogl function>\",{\"start\":{\"lambda\":5},\"nobs\":11.5}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "modelTables",
+"file": "functions/models/model-tables.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the fit is a weighted fit",
+"message": "weighted aov is not supported",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ g\",{\"y\":[1,2,3,4,5,6],\"g\":[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"]},{\"weights\":[1,2,1,2,1,2]}]},{\"y\":[1,2,3,4,5,6],\"g\":[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"]}]}",
+"observedMessage": "weighted aov is not supported",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a name in cterms is not a term of the model",
+"message": "'cterms' argument must match terms in model object",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"aov\",\"args\":[\"y ~ g\",{\"y\":[1,2,3,4,5,6],\"g\":[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"]}]},{\"y\":[1,2,3,4,5,6],\"g\":[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"]},{\"cterms\":[\"h\"]}]}",
+"observedMessage": "'cterms' argument must match terms in model object",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "type is neither 'effects' nor 'means'",
+"message": "'type' must be \"effects\" or \"means\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"aov\",\"args\":[\"y ~ g\",{\"y\":[1,2,3,4,5,6],\"g\":[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"]}]},{\"y\":[1,2,3,4,5,6],\"g\":[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"]},{\"type\":\"median\"}]}",
+"observedMessage": "'type' must be \"effects\" or \"means\"",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "multinomAnova",
+"file": "functions/models/multinom-anova.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "fewer than two fits are given",
+"message": "give at least two fits",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"multinom\",\"args\":[\"y ~ x\",{\"y\":[\"a\",\"b\",\"c\",\"b\",\"a\",\"c\",\"c\",\"a\",\"b\",\"a\"],\"x\":[1,2,3,1.5,2.2,2.8,1.9,1.2,3.1,2.5]}]}]}",
+"observedMessage": "give at least two fits",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a fit was made from a different number of observations or has a different number of response levels",
+"message": "the models must be fitted to the same data",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"multinom\",\"args\":[\"y ~ x\",{\"y\":[\"a\",\"b\",\"c\",\"b\",\"a\",\"c\",\"c\",\"a\",\"b\",\"a\"],\"x\":[1,2,3,1.5,2.2,2.8,1.9,1.2,3.1,2.5]}]},{\"$call\":\"multinom\",\"args\":[\"y ~ x\",{\"y\":[\"a\",\"b\",\"c\",\"b\",\"a\",\"c\",\"c\",\"a\"],\"x\":[1,2,3,1.5,2.2,2.8,1.9,1.2]}]}]}",
+"observedMessage": "the models must be fitted to the same data",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "multinomConfint",
+"file": "functions/models/multinom-confint.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options.level is not strictly between 0 and 1",
+"message": "'level' must be between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"multinom\",\"args\":[\"y ~ x\",{\"y\":[\"a\",\"b\",\"c\",\"b\",\"a\",\"c\",\"c\",\"a\",\"b\",\"a\"],\"x\":[1,2,3,1.5,2.2,2.8,1.9,1.2,3.1,2.5]}]},{\"level\":1.5}]}",
+"observedMessage": "'level' must be between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "options.level is NaN",
+"message": "'level' must be between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"multinom\",\"args\":[\"y ~ x\",{\"y\":[\"a\",\"b\",\"c\",\"b\",\"a\",\"c\",\"c\",\"a\",\"b\",\"a\"],\"x\":[1,2,3,1.5,2.2,2.8,1.9,1.2,3.1,2.5]}]},{\"level\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 2,
+"when": "options contains a key that is not a known option of multinomConfint",
+"message": "unknown option 'lvl' for multinomConfint",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"multinom\",\"args\":[\"y ~ x\",{\"y\":[\"a\",\"b\",\"c\",\"b\",\"a\",\"c\",\"c\",\"a\",\"b\",\"a\"],\"x\":[1,2,3,1.5,2.2,2.8,1.9,1.2,3.1,2.5]}]},{\"lvl\":0.9}]}",
+"observedMessage": "unknown option 'lvl' for multinomConfint (known: level)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "multinomPredict",
+"file": "functions/models/multinom-predict.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "type is neither \"class\" nor \"probs\"",
+"message": "unknown prediction type 'response'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"multinom\",\"args\":[\"y ~ x\",{\"y\":[\"a\",\"b\",\"c\",\"b\",\"a\",\"c\",\"c\",\"a\",\"b\",\"a\"],\"x\":[1,2,3,1.5,2.2,2.8,1.9,1.2,3.1,2.5]}]},{\"type\":\"response\"}]}",
+"observedMessage": "unknown prediction type 'response'",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "newdata is not a data frame whose number of rows can be determined",
+"message": "cannot determine the number of rows in newdata",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"$call\":\"multinom\",\"args\":[\"y ~ x\",{\"y\":[\"a\",\"b\",\"c\",\"b\",\"a\",\"c\",\"c\",\"a\",\"b\",\"a\"],\"x\":[1,2,3,1.5,2.2,2.8,1.9,1.2,3.1,2.5]}]},{\"newdata\":5}]}",
+"observedMessage": "cannot determine the number of rows in newdata",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "newdata lacks a predictor variable of the fitted model",
+"message": "object 'x' not found",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"multinom\",\"args\":[\"y ~ x\",{\"y\":[\"a\",\"b\",\"c\",\"b\",\"a\",\"c\",\"c\",\"a\",\"b\",\"a\"],\"x\":[1,2,3,1.5,2.2,2.8,1.9,1.2,3.1,2.5]}]},{\"newdata\":{\"z\":[1,2]}}]}",
+"observedMessage": "object 'x' not found",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "multinom",
+"file": "functions/models/multinom.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "decay is negative",
+"message": "'decay' must be a non-negative number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[\"a\",\"b\",\"c\",\"b\"],\"x\":[1,2,3,1.5]},{\"decay\":-1}]}",
+"observedMessage": "'decay' must be a non-negative number",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "maxit is not a positive integer",
+"message": "'maxit' must be a positive integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[\"a\",\"b\",\"c\",\"b\"],\"x\":[1,2,3,1.5]},{\"maxit\":0}]}",
+"observedMessage": "'maxit' must be a positive integer",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the formula has no response",
+"message": "the formula must have a response",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[\"~ x\",{\"y\":[\"a\",\"b\",\"c\",\"b\"],\"x\":[1,2,3,1.5]}]}",
+"observedMessage": "the formula must have a response",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "a weight is negative",
+"message": "weights must be finite and non-negative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[\"a\",\"b\",\"c\",\"b\"],\"x\":[1,2,3,1.5]},{\"weights\":[1,-1,1,1]}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 4,
+"when": "naAction is \"fail\" and a model variable has a missing value",
+"message": "missing values in object",
+"kind": "Error",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[\"a\",\"b\",\"c\",\"b\"],\"x\":[1,{\"$num\":\"NaN\"},3,1.5]},{\"naAction\":\"fail\"}]}",
+"observedMessage": "missing values in object",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "the response has fewer than two classes",
+"message": "need two or more classes to fit a multinom model",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[\"a\",\"a\",\"a\",\"a\"],\"x\":[1,2,3,4]}]}",
+"observedMessage": "need two or more classes to fit a multinom model",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "the formula contains an offset() term",
+"message": "offset() terms are not supported by multinom",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x + offset(z)\",{\"y\":[\"a\",\"b\",\"c\",\"b\"],\"x\":[1,2,3,1.5],\"z\":[0,0,0,0]}]}",
+"observedMessage": "offset() terms are not supported by multinom",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "negativeBinomial",
+"file": "functions/models/negative-binomial.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "theta is not positive",
+"message": "'theta' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0]}",
+"observedMessage": "'theta' must be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "theta is NaN",
+"message": "'theta' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$num\":\"NaN\"}]}",
+"observedMessage": "'theta' must be positive",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "nlsAnova",
+"file": "functions/models/nls-anova.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "fewer than two fitted models are passed",
+"message": "nlsAnova requires at least two fitted models",
+"kind": "Error",
+"trigger": "{\"arguments\":[{\"$call\":\"nls\",\"args\":[\"y ~ a * x\",{\"x\":[1,2,3,4,5],\"y\":[2,3,5,7,8]},{\"start\":{\"a\":1}}]}]}",
+"observedMessage": "nlsAnova requires at least two fitted models",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "fits have different responses, rows or weights",
+"message": "models were not all fi",
+"kind": "Error",
+"trigger": "{\"arguments\":[{\"$call\":\"nls\",\"args\":[\"y ~ a * x\",{\"x\":[1,2,3,4,5],\"y\":[2,3,5,7,8]},{\"start\":{\"a\":1}}]},{\"$call\":\"nls\",\"args\":[\"z ~ a * x + b\",{\"x\":[1,2,3,4,5],\"y\":[2,3,5,7,8],\"z\":[1,2,4,6,7]},{\"start\":{\"a\":1,\"b\":0}}]}]}",
+"observedMessage": "models were not all fitted to the same observations and weights",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a parameter of the first fit is missing from the second fit",
+"message": "models are not nested",
+"kind": "Error",
+"trigger": "{\"arguments\":[{\"$call\":\"nls\",\"args\":[\"y ~ a * x\",{\"x\":[1,2,3,4,5],\"y\":[2,3,5,7,8]},{\"start\":{\"a\":1}}]},{\"$call\":\"nls\",\"args\":[\"y ~ b * x\",{\"x\":[1,2,3,4,5],\"y\":[2,3,5,7,8]},{\"start\":{\"b\":1}}]}]}",
+"observedMessage": "models are not nested",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "the second fit has no more parameters than the first",
+"message": "models are not nested in increasing parameter dimension",
+"kind": "Error",
+"trigger": "{\"arguments\":[{\"$call\":\"nls\",\"args\":[\"y ~ a * x\",{\"x\":[1,2,3,4,5],\"y\":[2,3,5,7,8]},{\"start\":{\"a\":1}}]},{\"$call\":\"nls\",\"args\":[\"y ~ a * x\",{\"x\":[1,2,3,4,5],\"y\":[2,3,5,7,8]},{\"start\":{\"a\":2}}]}]}",
+"observedMessage": "models are not nested in increasing parameter dimension",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "nlsConfint",
+"file": "functions/models/nls-confint.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "level is not strictly between 0 and 1",
+"message": "level must be between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"nls\",\"args\":[\"rate ~ Vm * conc / (K + conc)\",{\"conc\":[0.02,0.06,0.11,0.22,0.56,1.1],\"rate\":[76,97,123,159,191,207]},{\"start\":{\"Vm\":200,\"K\":0.05}}]},{\"level\":1.5}]}",
+"observedMessage": "level must be between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "level is NaN",
+"message": "level must be between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"nls\",\"args\":[\"rate ~ Vm * conc / (K + conc)\",{\"conc\":[0.02,0.06,0.11,0.22,0.56,1.1],\"rate\":[76,97,123,159,191,207]},{\"start\":{\"Vm\":200,\"K\":0.05}}]},{\"level\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 2,
+"when": "method is neither 'profile' nor 'wald'",
+"message": "method must be 'profile' or 'wald'",
+"kind": "Error",
+"trigger": "{\"arguments\":[{\"$call\":\"nls\",\"args\":[\"rate ~ Vm * conc / (K + conc)\",{\"conc\":[0.02,0.06,0.11,0.22,0.56,1.1],\"rate\":[76,97,123,159,191,207]},{\"start\":{\"Vm\":200,\"K\":0.05}}]},{\"method\":\"bootstrap\"}]}",
+"observedMessage": "method must be 'profile' or 'wald'",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "a name in parm is not a parameter of the fitted model",
+"message": "unknown parameter: Q",
+"kind": "Error",
+"trigger": "{\"arguments\":[{\"$call\":\"nls\",\"args\":[\"rate ~ Vm * conc / (K + conc)\",{\"conc\":[0.02,0.06,0.11,0.22,0.56,1.1],\"rate\":[76,97,123,159,191,207]},{\"start\":{\"Vm\":200,\"K\":0.05}}]},{\"parm\":[\"Q\"]}]}",
+"observedMessage": "unknown parameter: Q",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "nlsPredict",
+"file": "functions/models/nls-predict.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the columns of newdata do not all have the same length",
+"message": "newdata columns must have equal lengths",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"nls\",\"args\":[\"rate ~ Vm * conc / (K + conc)\",{\"conc\":[0.02,0.06,0.11,0.22,0.56,1.1],\"rate\":[76,97,123,159,191,207]},{\"start\":{\"Vm\":200,\"K\":0.05}}]},{\"newdata\":{\"conc\":[0.1,0.5],\"other\":[1]}}]}",
+"observedMessage": "newdata columns must have equal lengths",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a variable used in the fitted expression is missing from newdata",
+"message": "not found in newdata",
+"kind": "Error",
+"trigger": "{\"arguments\":[{\"$call\":\"nls\",\"args\":[\"rate ~ Vm * conc / (K + conc)\",{\"conc\":[0.02,0.06,0.11,0.22,0.56,1.1],\"rate\":[76,97,123,159,191,207]},{\"start\":{\"Vm\":200,\"K\":0.05}}]},{\"newdata\":{\"other\":[0.1,0.5]}}]}",
+"observedMessage": "nlsPredict: object 'conc' not found in newdata",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "nls",
+"file": "functions/models/nls.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the formula is not a string",
+"message": "formula must be a string",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[42,{\"conc\":[1,2,3,4],\"rate\":[2,4,6,8]}]}",
+"observedMessage": "formula must be a string",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the formula contains more than one '~'",
+"message": "formula must contain exactly one '~'",
+"kind": "SyntaxError",
+"trigger": "{\"arguments\":[\"rate ~ a ~ conc\",{\"conc\":[1,2,3,4],\"rate\":[2,4,6,8]},{\"start\":{\"a\":1}}]}",
+"observedMessage": "formula must contain exactly one '~'",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "no start is given and the formula has no self-starting SS model",
+"message": "start must be supplied for a formula without a self-starting model",
+"kind": "Error",
+"trigger": "{\"arguments\":[\"rate ~ a * conc\",{\"conc\":[1,2,3,4],\"rate\":[2,4,6,8]}]}",
+"observedMessage": "start must be supplied for a formula without a self-starting model",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "a starting value is infinite",
+"message": "starting values must be finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"rate ~ a * conc\",{\"conc\":[1,2,3,4],\"rate\":[2,4,6,8]},{\"start\":{\"a\":{\"$num\":\"Infinity\"}}}]}",
+"observedMessage": "starting values must be finite",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "a response or predictor value is infinite",
+"message": "NA/NaN/Inf in the response or the predictors",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"rate ~ a * conc\",{\"conc\":[1,{\"$num\":\"Infinity\"},3,4],\"rate\":[2,4,6,8]},{\"start\":{\"a\":1}}]}",
+"observedMessage": "NA/NaN/Inf in the response or the predictors: row 2 has an infinite value",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "lower or upper bounds are given with the default algorithm",
+"message": "lower and upper bounds are supported only by algorithm 'port'",
+"kind": "Error",
+"trigger": "{\"arguments\":[\"rate ~ a * conc\",{\"conc\":[1,2,3,4],\"rate\":[2,4,6,8]},{\"start\":{\"a\":1},\"lower\":{\"a\":0}}]}",
+"observedMessage": "lower and upper bounds are supported only by algorithm 'port'",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "control.maxiter is not a positive integer",
+"message": "maxiter must be a positive integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"rate ~ a * conc\",{\"conc\":[1,2,3,4],\"rate\":[2,4,6,8]},{\"start\":{\"a\":1},\"control\":{\"maxiter\":0}}]}",
+"observedMessage": "maxiter must be a positive integer",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "the response does not contain a single formula side with a nonempty right-hand side",
+"message": "formula has an empty right-hand side",
+"kind": "SyntaxError",
+"trigger": "{\"arguments\":[\"rate ~ \",{\"conc\":[1,2,3,4],\"rate\":[2,4,6,8]},{\"start\":{\"a\":1}}]}",
+"observedMessage": "formula has an empty right-hand side",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "polrAnova",
+"file": "functions/models/polr-anova.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "a single polr fit is passed",
+"message": "anova is not implemented for a single \"polr\" object",
+"kind": "Error",
+"trigger": "{\"arguments\":[{\"$call\":\"polr\",\"args\":[\"rating ~ dose\",{\"rating\":[\"low\",\"medium\",\"high\",\"low\",\"medium\",\"high\"],\"dose\":[0,1,2,0,1,2]}]}]}",
+"observedMessage": "anova is not implemented for a single \"polr\" object",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "no fits are passed",
+"message": "polrAnova requires at least two fits",
+"kind": "Error",
+"trigger": "{\"arguments\":[]}",
+"observedMessage": "polrAnova requires at least two fits",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the smaller model contains a term that the larger model does not contain",
+"message": "models are not nested",
+"kind": "Error",
+"trigger": "{\"arguments\":[{\"$call\":\"polr\",\"args\":[\"rating ~ dose\",{\"rating\":[\"low\",\"medium\",\"high\",\"low\",\"medium\",\"high\"],\"dose\":[0,1,2,0,1,2],\"treatment\":[\"A\",\"A\",\"A\",\"B\",\"B\",\"B\"]}]},{\"$call\":\"polr\",\"args\":[\"rating ~ treatment\",{\"rating\":[\"low\",\"medium\",\"high\",\"low\",\"medium\",\"high\"],\"dose\":[0,1,2,0,1,2],\"treatment\":[\"A\",\"A\",\"A\",\"B\",\"B\",\"B\"]}]}]}",
+"observedMessage": "models are not nested",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "polrConfint",
+"file": "functions/models/polr-confint.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "method is neither \"profile\" nor \"wald\"",
+"message": "unknown confidence-interval method",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"polr\",\"args\":[\"rating ~ dose\",{\"rating\":[\"low\",\"medium\",\"high\",\"low\",\"medium\",\"high\"],\"dose\":[0,1,2,0,1,2]}]},{\"method\":\"bootstrap\"}]}",
+"observedMessage": "unknown confidence-interval method 'bootstrap'",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "level is 1, which is not strictly between 0 and 1",
+"message": "'level' must be between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"polr\",\"args\":[\"rating ~ dose\",{\"rating\":[\"low\",\"medium\",\"high\",\"low\",\"medium\",\"high\"],\"dose\":[0,1,2,0,1,2]}]},{\"level\":1}]}",
+"observedMessage": "'level' must be between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "level is NaN",
+"message": "'level' must be between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"polr\",\"args\":[\"rating ~ dose\",{\"rating\":[\"low\",\"medium\",\"high\",\"low\",\"medium\",\"high\"],\"dose\":[0,1,2,0,1,2]}]},{\"level\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 3,
+"when": "fit is an object that was not created by polr and has no covariance matrix",
+"message": "fit was not created by polr",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "polrPredict",
+"file": "functions/models/polr-predict.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "type is neither \"class\" nor \"probs\"",
+"message": "unknown prediction type",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"polr\",\"args\":[\"rating ~ dose\",{\"rating\":[\"low\",\"medium\",\"high\",\"low\",\"medium\",\"high\"],\"dose\":[0,1,2,0,1,2]}]},{\"newdata\":{\"dose\":[0,1,2]},\"type\":\"median\"}]}",
+"observedMessage": "unknown prediction type 'median'",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a factor predictor in newdata has a level not seen when fitting",
+"message": "has new level",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"polr\",\"args\":[\"rating ~ grp\",{\"rating\":[\"low\",\"medium\",\"high\",\"low\",\"medium\",\"high\"],\"grp\":[\"a\",\"b\",\"a\",\"b\",\"a\",\"b\"]}]},{\"newdata\":{\"grp\":[\"c\"]}}]}",
+"observedMessage": "factor grp has new level c",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a variable used in the formula is missing from newdata",
+"message": "object 'dose' not found",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"polr\",\"args\":[\"rating ~ dose\",{\"rating\":[\"low\",\"medium\",\"high\",\"low\",\"medium\",\"high\"],\"dose\":[0,1,2,0,1,2]}]},{\"newdata\":{\"x\":[0,1]}}]}",
+"observedMessage": "object 'dose' not found",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "rowNames length differs from the number of rows in newdata",
+"message": "rowNames must have the same length as newdata",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"polr\",\"args\":[\"rating ~ dose\",{\"rating\":[\"low\",\"medium\",\"high\",\"low\",\"medium\",\"high\"],\"dose\":[0,1,2,0,1,2]}]},{\"newdata\":{\"dose\":[0,1,2]},\"rowNames\":[\"a\",\"b\"]}]}",
+"observedMessage": "rowNames must have the same length as newdata",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "newdata has no columns, so the number of rows cannot be determined",
+"message": "cannot determine the number of rows in newdata",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"$call\":\"polr\",\"args\":[\"rating ~ dose\",{\"rating\":[\"low\",\"medium\",\"high\",\"low\",\"medium\",\"high\"],\"dose\":[0,1,2,0,1,2]}]},{\"newdata\":{}}]}",
+"observedMessage": "cannot determine the number of rows in newdata",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "rowNames is given without newdata and its length differs from the number of fitted observations",
+"message": "rowNames must have the same length as the fitted observations",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"polr\",\"args\":[\"rating ~ dose\",{\"rating\":[\"low\",\"medium\",\"high\",\"low\",\"medium\",\"high\"],\"dose\":[0,1,2,0,1,2]}]},{\"rowNames\":[\"a\"]}]}",
+"observedMessage": "rowNames must have the same length as the fitted observations",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "polrSummary",
+"file": "functions/models/polr-summary.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "fit was not created by polr, so it carries no covariance information (here, an lm result is passed)",
+"message": "fit was not created by polr",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ x\",{\"y\":[1,2,3,4],\"x\":[1,3,2,5]}]}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "polrVcov",
+"file": "functions/models/polr-vcov.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the fit argument was not created by polr (it has no stored covariance)",
+"message": "fit was not created by polr",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ x\",{\"y\":[1,2,3,4],\"x\":[1,3,2,5]}]}]}",
+"observedMessage": "fit was not created by polr",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "polr",
+"file": "functions/models/polr.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options.maxit is not a positive integer",
+"message": "'maxit' must be a positive integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"rating ~ dose\",{\"rating\":[\"low\",\"medium\",\"high\",\"low\",\"medium\",\"high\"],\"dose\":[0,1,2,0,1,2]},{\"maxit\":0}]}",
+"observedMessage": "'maxit' must be a positive integer",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "options.method is not one of the five supported links",
+"message": "unknown method 'gumbel'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"rating ~ dose\",{\"rating\":[\"low\",\"medium\",\"high\",\"low\",\"medium\",\"high\"],\"dose\":[0,1,2,0,1,2]},{\"method\":\"gumbel\"}]}",
+"observedMessage": "unknown method 'gumbel'",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the formula has an offset() term and options.offset is also given",
+"message": "specify the offset in the formula or options, not both",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"rating ~ dose + offset(dose)\",{\"rating\":[\"low\",\"medium\",\"high\",\"low\",\"medium\",\"high\"],\"dose\":[0,1,2,0,1,2]},{\"offset\":[0,0,0,0,0,0]}]}",
+"observedMessage": "specify the offset in the formula or options, not both",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "the response column is numeric rather than a factor",
+"message": "response must be a factor",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[\"dose ~ rating\",{\"rating\":[\"low\",\"medium\",\"high\",\"low\",\"medium\",\"high\"],\"dose\":[0,1,2,0,1,2]}]}",
+"observedMessage": "response must be a factor",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "the response factor has fewer than three levels",
+"message": "response must have 3 or more levels",
+"kind": "Error",
+"trigger": "{\"arguments\":[\"rating ~ dose\",{\"rating\":[\"low\",\"high\",\"low\",\"high\"],\"dose\":[0,1,2,3]}]}",
+"observedMessage": "response must have 3 or more levels",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "a prior weight is negative",
+"message": "weights must be finite and non-negative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"rating ~ dose\",{\"rating\":[\"low\",\"medium\",\"high\",\"low\",\"medium\",\"high\"],\"dose\":[0,1,2,0,1,2]},{\"weights\":[1,-1,1,1,1,1]}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 6,
+"when": "an offset value is infinite",
+"message": "offset must contain finite values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"rating ~ dose\",{\"rating\":[\"low\",\"medium\",\"high\",\"low\",\"medium\",\"high\"],\"dose\":[0,1,2,0,1,2]},{\"offset\":[{\"$num\":\"Infinity\"},0,0,0,0,0]}]}",
+"observedMessage": "offset must contain finite values",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "options.start is given for a design with aliased (duplicate) columns",
+"message": "start cannot be given for a rank-deficient design; remove the aliased columns",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"rating ~ dose + dose2\",{\"rating\":[\"low\",\"medium\",\"high\",\"low\",\"medium\",\"high\"],\"dose\":[0,1,2,0,1,2],\"dose2\":[0,1,2,0,1,2]},{\"start\":[0,0,-1,1]}]}",
+"observedMessage": "start cannot be given for a rank-deficient design; remove the aliased columns",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "proj",
+"file": "functions/models/proj.json",
+"overloads": [
+"sig-01",
+"sig-02"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not a known proj option",
+"message": "unknown option 'foo' for proj",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ g\",{\"y\":[5.1,4.8,5.5,6.2,6.8,6.1,4.1,3.9,4.4],\"g\":[\"a\",\"a\",\"a\",\"b\",\"b\",\"b\",\"c\",\"c\",\"c\"]}]},{\"foo\":true}]}",
+"observedMessage": "unknown option 'foo' for proj (known: onedf, unweightedScale)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "psiBisquare",
+"file": "functions/models/psi-bisquare.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the tuning constant c is zero or negative",
+"message": "c must be positive and finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[1,{\"c\":0}]}",
+"observedMessage": "c must be positive and finite",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the tuning constant c is infinite",
+"message": "c must be positive and finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[1,{\"c\":{\"$num\":\"Infinity\"}}]}",
+"observedMessage": "c must be positive and finite",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "psiHampel",
+"file": "functions/models/psi-hampel.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the corners do not satisfy 0 < a < b < c",
+"message": "psiHampel requires 0 < a < b < c",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],{\"a\":0}]}",
+"observedMessage": "psiHampel requires 0 < a < b < c",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a corner is not finite (for example c is Infinity)",
+"message": "psiHampel requires 0 < a < b < c",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],{\"c\":{\"$num\":\"Infinity\"}}]}",
+"observedMessage": "psiHampel requires 0 < a < b < c",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "psiHuber",
+"file": "functions/models/psi-huber.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the tuning constant k is zero",
+"message": "k must be positive and finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,-1],{\"k\":0}]}",
+"observedMessage": "k must be positive and finite",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the tuning constant k is negative",
+"message": "k must be positive and finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,-1],{\"k\":-1}]}",
+"observedMessage": "k must be positive and finite",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the tuning constant k is NaN",
+"message": "k must be positive and finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,-1],{\"k\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 3,
+"when": "the tuning constant k is infinite",
+"message": "k must be positive and finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,-1],{\"k\":{\"$num\":\"Infinity\"}}]}",
+"observedMessage": "k must be positive and finite",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "qvcalc",
+"file": "functions/models/qvcalc.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the object has fewer than 3 levels",
+"message": "qvcalc needs at least 3 levels",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"estimate\":[1,2],\"vcov\":[[1,0],[0,1]]}]}",
+"observedMessage": "qvcalc needs at least 3 levels",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the covariance matrix contains a non-finite value",
+"message": "qvcalc: the covariance matrix has missing values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"estimate\":[1,2,3],\"vcov\":[[1,0,0],[0,{\"$num\":\"NaN\"},0],[0,0,1]]}]}",
+"observedMessage": "qvcalc: the covariance matrix has missing values",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "rlmSummary",
+"file": "functions/models/rlm-summary.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an options key that is not recognised by rlmSummary is supplied",
+"message": "unknown option 'tol' for rlmSummary",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"rlm\",\"args\":[\"y ~ x\",{\"y\":[1,2,2.9,4.2,5],\"x\":[1,2,3,4,5]}]},{\"tol\":1}]}",
+"observedMessage": "unknown option 'tol' for rlmSummary (known: )",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "rlmVcov",
+"file": "functions/models/rlm-vcov.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains a key that rlmVcov does not accept",
+"message": "unknown option 'foo' for rlmVcov",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"rlm\",\"args\":[\"y ~ x\",{\"y\":[1,2,2.9,4.2,5],\"x\":[1,2,3,4,5]}]},{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for rlmVcov (known: )",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "rlm",
+"file": "functions/models/rlm.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "method is neither \"M\" nor \"MM\"",
+"message": "method must be 'M' or 'MM'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[1,2,2.9,4.2,5],\"x\":[1,2,3,4,5]},{\"method\":\"X\"}]}",
+"observedMessage": "method must be 'M' or 'MM'",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "maxit is not a positive integer",
+"message": "maxit must be a positive integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[1,2,2.9,4.2,5],\"x\":[1,2,3,4,5]},{\"maxit\":0}]}",
+"observedMessage": "maxit must be a positive integer",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "an observation weight is negative",
+"message": "weights must be finite and non-negative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[1,2,2.9,4.2,5],\"x\":[1,2,3,4,5]},{\"weights\":[1,-1,1,1,1]}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 3,
+"when": "the formula has no response",
+"message": "formula must have a response",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[\"x\",{\"y\":[1,2,2.9,4.2,5],\"x\":[1,2,3,4,5]}]}",
+"observedMessage": "invalid formula: the response must be a variable name followed by '~'",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "naAction is \"fail\" and a model variable contains a missing value",
+"message": "missing values in object",
+"kind": "Error",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[1,2,{\"$num\":\"NaN\"},4.2,5],\"x\":[1,2,3,4,5]},{\"naAction\":\"fail\"}]}",
+"observedMessage": "missing values in object",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "init is a string other than \"ls\" or \"lts\"",
+"message": "init must be 'ls', 'lts' or a numeric coefficient vector",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[1,2,2.9,4.2,5],\"x\":[1,2,3,4,5]},{\"init\":\"foo\"}]}",
+"observedMessage": "init must be 'ls', 'lts' or a numeric coefficient vector",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "psi is \"hampel\" and the corners are not ordered 0 < a < b < c",
+"message": "Hampel psi requires 0 < a < b < c",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"y\":[1,2,2.9,4.2,5],\"x\":[1,2,3,4,5]},{\"psi\":\"hampel\",\"a\":3,\"b\":2}]}",
+"observedMessage": "Hampel psi requires 0 < a < b < c",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "rqAnova",
+"file": "functions/models/rq-anova.json",
+"overloads": [
+"sig-01",
+"sig-02",
+"sig-03",
+"sig-04",
+"sig-05"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the two fits do not both have exactly one tau, or their taus differ",
+"message": "nested Wald comparison requires two fits at the same single tau",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"rq\",\"args\":[\"y ~ x\",{\"x\":[1,2,3,4],\"y\":[2,1,4,3]},{\"tau\":0.5}]},{\"$call\":\"rq\",\"args\":[\"y ~ x\",{\"x\":[1,2,3,4],\"y\":[2,1,4,3]},{\"tau\":0.25}]}]}",
+"observedMessage": "nested Wald comparison requires two fits at the same single tau",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the reduced fit has a different number of observations than fit",
+"message": "nested Wald comparison requires the same observations and weights",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"rq\",\"args\":[\"y ~ x\",{\"x\":[1,2,3,4],\"y\":[2,1,4,3]},{\"tau\":0.5}]},{\"$call\":\"rq\",\"args\":[\"y ~ x\",{\"x\":[1,2,3],\"y\":[2,1,4]},{\"tau\":0.5}]}]}",
+"observedMessage": "nested Wald comparison requires the same observations and weights",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the reduced model has a column that is not in fit, so it is not a strict submodel",
+"message": "the second model must be a strict nested submodel of the first",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"rq\",\"args\":[\"y ~ x\",{\"x\":[1,2,3,4],\"y\":[2,1,4,3],\"z\":[1,0,1,0]},{\"tau\":0.5}]},{\"$call\":\"rq\",\"args\":[\"y ~ x + z\",{\"x\":[1,2,3,4],\"y\":[2,1,4,3],\"z\":[1,0,1,0]},{\"tau\":0.5}]}]}",
+"observedMessage": "the second model must be a strict nested submodel of the first",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "rqPredictInterval",
+"file": "functions/models/rq-predict-interval.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "level is not strictly between 0 and 1",
+"message": "level must be between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"rq\",\"args\":[\"y ~ x\",{\"x\":[1,2,3,4],\"y\":[2,1,4,3]},{\"tau\":0.5}]},{\"x\":[2.5]},{\"level\":1.5}]}",
+"observedMessage": "level must be between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "type is \"percentile\"",
+"message": "percentile prediction intervals require bootstrap inference",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"rq\",\"args\":[\"y ~ x\",{\"x\":[1,2,3,4],\"y\":[2,1,4,3]},{\"tau\":0.5}]},{\"x\":[2.5]},{\"interval\":\"confidence\",\"type\":\"percentile\"}]}",
+"observedMessage": "percentile prediction intervals require bootstrap inference",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the direct bandwidth h places tau minus h or tau plus h outside the unit interval",
+"message": "direct interval bandwidth leaves the unit interval",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"rq\",\"args\":[\"y ~ x\",{\"x\":[1,2,3,4],\"y\":[2,1,4,3]},{\"tau\":0.01}]},{\"x\":[2.5]},{\"interval\":\"confidence\",\"type\":\"direct\"}]}",
+"observedMessage": "direct interval bandwidth leaves the unit interval",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "rqSummary",
+"file": "functions/models/rq-summary.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "se is neither \"rank\" nor \"nid\"",
+"message": "is not supported; use \"rank\" or \"nid\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"rq\",\"args\":[\"y ~ x\",{\"x\":[1,2,3,4],\"y\":[2,1,4,3]},{\"tau\":0.5}]},{\"se\":\"fast\"}]}",
+"observedMessage": "se = \"fast\" is not supported; use \"rank\" or \"nid\"",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "iid is given as a value that is not true or false",
+"message": "iid must be true or false",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"$call\":\"rq\",\"args\":[\"y ~ x\",{\"x\":[1,2,3,4],\"y\":[2,1,4,3]},{\"tau\":0.5}]},{\"iid\":\"yes\"}]}",
+"observedMessage": "iid must be true or false",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "se is \"rank\" and iid is false",
+"message": "se = \"rank\", iid = false is not supported",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"rq\",\"args\":[\"y ~ x\",{\"x\":[1,2,3,4],\"y\":[2,1,4,3]},{\"tau\":0.5}]},{\"se\":\"rank\",\"iid\":false}]}",
+"observedMessage": "se = \"rank\", iid = false is not supported; omit iid or use se = \"nid\"",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "level is not strictly between 0 and 1",
+"message": "level must be between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"rq\",\"args\":[\"y ~ x\",{\"x\":[1,2,3,4],\"y\":[2,1,4,3]},{\"tau\":0.5}]},{\"se\":\"rank\",\"level\":1}]}",
+"observedMessage": "level must be between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "level is NaN",
+"message": "level must be between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"rq\",\"args\":[\"y ~ x\",{\"x\":[1,2,3,4],\"y\":[2,1,4,3]},{\"tau\":0.5}]},{\"se\":\"rank\",\"level\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "rq",
+"file": "functions/models/rq.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "tau contains a value that is not strictly between 0 and 1",
+"message": "tau must contain values strictly between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"x\":[1,2,3,4],\"y\":[2,1,4,3]},{\"tau\":1}]}",
+"observedMessage": "tau must contain values strictly between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "method is neither 'br' nor 'fn'",
+"message": "method must be 'br' or 'fn'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"x\":[1,2,3,4],\"y\":[2,1,4,3]},{\"method\":\"xx\"}]}",
+"observedMessage": "method must be 'br' or 'fn'",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "maxit is not a positive integer",
+"message": "maxit must be a positive integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"x\":[1,2,3,4],\"y\":[2,1,4,3]},{\"maxit\":0}]}",
+"observedMessage": "maxit must be a positive integer",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "eps is not positive and finite",
+"message": "eps must be positive and finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"x\":[1,2,3,4],\"y\":[2,1,4,3]},{\"eps\":0}]}",
+"observedMessage": "eps must be positive and finite",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "the formula contains an offset() term",
+"message": "offset() terms are not supported by rq",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x + offset(z)\",{\"x\":[1,2,3,4],\"y\":[2,1,4,3],\"z\":[1,1,1,1]}]}",
+"observedMessage": "offset() terms are not supported by rq",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "the formula has no response (no left-hand side)",
+"message": "the formula must have a numeric response",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[\"~ x\",{\"x\":[1,2,3,4]}]}",
+"observedMessage": "the formula must have a numeric response",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "a weight is negative",
+"message": "weights must be non-negative and finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"x\":[1,2,3,4],\"y\":[2,1,4,3]},{\"weights\":[1,-1,1,1]}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 7,
+"when": "the design matrix is singular, for example a constant predictor with an intercept",
+"message": "singular design matrix",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ x\",{\"x\":[1,1,1,1],\"y\":[2,1,4,3]}]}",
+"observedMessage": "singular design matrix",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "seContrast",
+"file": "functions/models/se-contrast.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "contrast is an empty list",
+"message": "'contrast' must not be empty",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ g\",{\"y\":[2.1,3.9,6.2,7.8,10.1,11.8],\"g\":[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"]}]},[]]}",
+"observedMessage": "'contrast' must not be empty",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "options.coef has a different number of values from the number of groups",
+"message": "'coef' must have one value per group",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ g\",{\"y\":[2.1,3.9,6.2,7.8,10.1,11.8],\"g\":[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"]}]},[[true,false,true,false,true,false],[false,true,false,true,false,true]],{\"coef\":[-1,1,0]}]}",
+"observedMessage": "'coef' must have one value per group",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "options.coef does not sum to 0",
+"message": "'coef' must define a contrast, i.e., sum to 0",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ g\",{\"y\":[2.1,3.9,6.2,7.8,10.1,11.8],\"g\":[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"]}]},[[true,false,true,false,true,false],[false,true,false,true,false,true]],{\"coef\":[1,1]}]}",
+"observedMessage": "'coef' must define a contrast, i.e., sum to 0",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "a group is shorter than the number of rows of the data",
+"message": "each group must have one value per row of the data",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ g\",{\"y\":[2.1,3.9,6.2,7.8,10.1,11.8],\"g\":[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"]}]},[[true,false,true,false,true],[false,true,false,true,false]]]}",
+"observedMessage": "each group must have one value per row of the data",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "a column of numeric weights does not sum to zero",
+"message": "columns of 'contrast.obj' must define a contrast (sum to zero)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ g\",{\"y\":[2.1,3.9,6.2,7.8,10.1,11.8],\"g\":[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"]}]},[[1,2,3,4,5,6]]]}",
+"triggerStatus": "llm"
+},
+{
+"index": 5,
+"when": "the fitted model has no residual degrees of freedom",
+"message": "no degrees of freedom for residuals",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ g\",{\"y\":[1,2,3],\"g\":[\"a\",\"b\",\"c\"]}]},[[true,false,false],[false,true,false]]]}",
+"observedMessage": "no degrees of freedom for residuals",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "thetaMd",
+"file": "functions/models/theta-md.json",
+"overloads": [
+"sig-01",
+"sig-02"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the lengths of y and mu differ",
+"message": "length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0,3,1,9],[1,2,3],5]}",
+"observedMessage": "thetaMd: y and mu must have the same length",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a prior weight is negative",
+"message": "weights",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0,3,1,9],[1,2,3,4],5,{\"weights\":[1,-1,1,1]}]}",
+"observedMessage": "thetaMd: the weights must be non-negative and finite",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "an option name is not recognised",
+"message": "unknown option 'foo' for thetaMd",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0,3,1,9],[1,2,3,4],5,{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for thetaMd (known: weights)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "thetaMl",
+"file": "functions/models/theta-ml.json",
+"overloads": [
+"sig-01",
+"sig-02"
+],
+"conditions": [
+{
+"index": 0,
+"when": "y and mu have different lengths",
+"message": "length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2]]}",
+"observedMessage": "thetaMl: y and mu must have the same length",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "all counts in y are zero",
+"message": "zero",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0,0,0],[1,2,3]]}",
+"observedMessage": "thetaMl: all the responses are zero, so theta cannot be estimated",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a count in y is negative",
+"message": "count",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0,-1,2],[1,2,3]]}",
+"triggerStatus": "llm"
+},
+{
+"index": 3,
+"when": "a mean in mu is not positive",
+"message": "mu",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,0,3]]}",
+"observedMessage": "thetaMl: the means must be positive and finite",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "a prior weight is negative",
+"message": "weights",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2,3],{\"weights\":[1,-1,1]}]}",
+"observedMessage": "thetaMl: the weights must be non-negative and finite",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "thetaMm",
+"file": "functions/models/theta-mm.json",
+"overloads": [
+"sig-01",
+"sig-02"
+],
+"conditions": [
+{
+"index": 0,
+"when": "y and mu have different lengths",
+"message": "length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0,3,1],[1,2],2]}",
+"observedMessage": "thetaMm: y and mu must have the same length",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "an option name is not recognised",
+"message": "unknown option 'foo' for thetaMm",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0,3,1],[1,2,3],2,{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for thetaMm (known: weights)",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a prior weight is negative",
+"message": "out of range",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0,3,1],[1,2,3],2,{\"weights\":[1,-1,1]}]}",
+"triggerStatus": "llm"
+}
+]
+}
+]

@@ -1,0 +1,208 @@
+{
+  "formatVersion": "0.1.0",
+  "functions": [
+    {
+      "function": "format",
+      "file": "functions/format/format.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "digits is not a whole number from 1 to 22 (here 0)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.digits < 1",
+            "requires": [
+              "options.digits"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "digits is not a whole number from 1 to 22 (here a fraction)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isInteger(options.digits)",
+            "requires": [
+              "options.digits"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "digits is above 22",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.digits > 22",
+            "requires": [
+              "options.digits"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "locale is given as a string instead of a locale object",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The locale input must be an instance of the FormatLocale object shape, not merely a string. The restricted DSL has no type/instance predicate for distinguishing a locale object from a string, so this cannot be expressed as a safe scalar guard."
+          }
+        },
+        {
+          "index": 4,
+          "when": "an option name is not known to format",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "print",
+      "file": "functions/format/print.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "digits is not a whole number from 1 to 22",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isInteger(options.digits) and options.digits >= 1 and options.digits <= 22)",
+            "requires": [
+              "options.digits"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "digits is NaN",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "This condition singles out NaN specifically. The available numeric predicate isFinite returns false for both NaN and positive/negative Infinity, and the DSL has no NaN-only predicate; using it would conflate distinct error conditions."
+          }
+        },
+        {
+          "index": 2,
+          "when": "locale is null",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation."
+          }
+        },
+        {
+          "index": 3,
+          "when": "an option name is not one of the known print options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        },
+        {
+          "index": 4,
+          "when": "a field of the locale object is not a known locale key",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The invalid field is a dynamically enumerated key inside options.locale. The DSL can read named paths but cannot enumerate an object's own keys to compare them with the locale schema."
+          }
+        }
+      ]
+    },
+    {
+      "function": "resolveText",
+      "file": "functions/format/resolve-text.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "locale is null",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation."
+          }
+        },
+        {
+          "index": 1,
+          "when": "locale is a value that is not an object, such as a number",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation."
+          }
+        },
+        {
+          "index": 2,
+          "when": "text is an object with a key that resolveText does not know",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "resolveText condition 2 (text is an object with a key that resolveText does not know): the check requires enumerating or validating dynamic object keys."
+          }
+        }
+      ]
+    },
+    {
+      "function": "toBlocks",
+      "file": "functions/format/to-blocks.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "digits is a non-integer or outside 1 to 22",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isInteger(options.digits) and options.digits >= 1 and options.digits <= 22)",
+            "requires": [
+              "options.digits"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "digits is NaN",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "This condition singles out NaN specifically. The available numeric predicate isFinite returns false for both NaN and positive/negative Infinity, and the DSL has no NaN-only predicate; using it would conflate distinct error conditions."
+          }
+        },
+        {
+          "index": 2,
+          "when": "digits is null",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation."
+          }
+        },
+        {
+          "index": 3,
+          "when": "locale is a string rather than a locale object",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The locale input must be an instance of the FormatLocale object shape, not merely a string. The restricted DSL has no type/instance predicate for distinguishing a locale object from a string, so this cannot be expressed as a safe scalar guard."
+          }
+        },
+        {
+          "index": 4,
+          "when": "locale is null",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation."
+          }
+        }
+      ]
+    }
+  ]
+}

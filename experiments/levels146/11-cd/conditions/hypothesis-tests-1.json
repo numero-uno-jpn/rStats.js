@@ -1,0 +1,3182 @@
+[
+{
+"function": "adTest",
+"file": "functions/hypothesis-tests/ad-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the sample has fewer than 8 observations",
+"message": "sample size must be greater than 7",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7]]}",
+"observedMessage": "sample size must be greater than 7",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "fewer than 8 non-NaN observations remain after NaN values are dropped",
+"message": "sample size must be greater than 7",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,{\"$num\":\"NaN\"}]]}",
+"observedMessage": "sample size must be greater than 7",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "add1",
+"file": "functions/hypothesis-tests/add1.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options.scope is not given",
+"message": "no terms in scope for adding to object",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ 1\",{\"y\":[1.2,2.3,2.9,4.1]}]},{\"y\":[1.2,2.3,2.9,4.1],\"x\":[1,2,3,4]},{}]}",
+"observedMessage": "no terms in scope for adding to object",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "options.k is NaN",
+"message": "k must be a number",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ 1\",{\"y\":[1.2,2.3,2.9,4.1]}]},{\"y\":[1.2,2.3,2.9,4.1],\"x\":[1,2,3,4]},{\"scope\":\"~ x\",\"k\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 2,
+"when": "options.k is infinite",
+"message": "k must be finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ 1\",{\"y\":[1.2,2.3,2.9,4.1]}]},{\"y\":[1.2,2.3,2.9,4.1],\"x\":[1,2,3,4]},{\"scope\":\"~ x\",\"k\":{\"$num\":\"Infinity\"}}]}",
+"observedMessage": "k must be finite",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "options.scale is negative",
+"message": "scale must be non-negative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ 1\",{\"y\":[1.2,2.3,2.9,4.1]}]},{\"y\":[1.2,2.3,2.9,4.1],\"x\":[1,2,3,4]},{\"scope\":\"~ x\",\"scale\":-1}]}",
+"observedMessage": "scale must be non-negative",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "options.scale is NaN",
+"message": "scale must be a number",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ 1\",{\"y\":[1.2,2.3,2.9,4.1]}]},{\"y\":[1.2,2.3,2.9,4.1],\"x\":[1,2,3,4]},{\"scope\":\"~ x\",\"scale\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "Anova",
+"file": "functions/hypothesis-tests/anova-upper.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "fit is not an object with an effects array, for example not produced by lm() with a formula",
+"message": "Anova() needs a fit from lm() with a formula",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{}]}",
+"observedMessage": "Anova() needs a fit from lm() with a formula",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the type option is a value other than 2, 3, \"II\" or \"III\"",
+"message": "invalid type",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ x\",{\"y\":[1,2,3,4],\"x\":[1,3,2,5]}]},{\"type\":1}]}",
+"observedMessage": "invalid type (1): use 2 or 3",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the residual degrees of freedom of the fit are 0",
+"message": "residual df = 0",
+"kind": "Error",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ x\",{\"y\":[1,2],\"x\":[1,2]}]}]}",
+"observedMessage": "residual df = 0",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "the residual sum of squares is 0 or within rounding error of 0",
+"message": "residual sum of squares is 0 (within rounding error)",
+"kind": "Error",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ x\",{\"y\":[1,2,3,4],\"x\":[1,2,3,4]}]}]}",
+"observedMessage": "residual sum of squares is 0 (within rounding error)",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "type is 3 and the model has aliased (linearly dependent) coefficients",
+"message": "there are aliased coefficients in the model",
+"kind": "Error",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ x1 + x2\",{\"y\":[1,3,2,5,4,6],\"x1\":[1,2,3,4,5,6],\"x2\":[2,4,6,8,10,12]}]},{\"type\":3}]}",
+"observedMessage": "there are aliased coefficients in the model",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "anova",
+"file": "functions/hypothesis-tests/anova.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the first argument is not an object carrying an effects array, for example a plain number",
+"message": "anova() needs fits from lm() or aov() with a formula",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[5]}",
+"observedMessage": "anova() needs fits from lm() or aov() with a formula",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "two fits were made on datasets of different sizes",
+"message": "models were not all fitted to the same size of dataset",
+"kind": "Error",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ x\",{\"y\":[1,2,3,4],\"x\":[1,3,2,5]}]},{\"$call\":\"lm\",\"args\":[\"y ~ x\",{\"y\":[1,2,3],\"x\":[1,3,2]}]}]}",
+"observedMessage": "models were not all fitted to the same size of dataset",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "two fits of the same size were made on different rows of the data, because missing values fell on different rows",
+"message": "models were not all fitted to the same rows of the data",
+"kind": "Error",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ x\",{\"y\":[null,2,3,4],\"x\":[1,3,2,5]}]},{\"$call\":\"lm\",\"args\":[\"y ~ z\",{\"y\":[1,2,3,4],\"z\":[1,3,2,null]}]}]}",
+"observedMessage": "models were not all fitted to the same rows of the data",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "ansariTest",
+"file": "functions/hypothesis-tests/ansari-test.json",
+"overloads": [
+"sig-01",
+"sig-02"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x has no non-NaN values",
+"message": "not enough 'x' observations",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[],[1,2]]}",
+"observedMessage": "not enough 'x' observations",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "y has no non-NaN values",
+"message": "not enough 'y' observations",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[]]}",
+"observedMessage": "not enough 'y' observations",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "x consists only of NaN values, so no observations remain",
+"message": "not enough 'x' observations",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[{\"$num\":\"NaN\"}],[1,2]]}",
+"observedMessage": "not enough 'x' observations",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "alternative is not one of the allowed values or their unambiguous abbreviations",
+"message": "invalid alternative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[3,4],{\"alternative\":\"up\"}]}",
+"observedMessage": "invalid alternative \"up\" (expected \"two.sided\", \"less\" or \"greater\")",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "alternative is given as null",
+"message": "'alternative' is null",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[3,4],{\"alternative\":null}]}",
+"observedMessage": "option 'alternative' of ansariTest is null (R's NA); leave it out for its default",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "a formula variable has a missing value and naAction is \"fail\"",
+"message": "missing values in object",
+"kind": "Error",
+"trigger": "{\"arguments\":[\"y ~ g\",{\"y\":[1,null,3,4],\"g\":[\"a\",\"a\",\"b\",\"b\"]},{\"naAction\":\"fail\"}]}",
+"observedMessage": "missing values in object",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "aovEz",
+"file": "functions/hypothesis-tests/aov-ez.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "neither between nor within is given",
+"message": "Either between or within need to be non-NULL!",
+"kind": "Error",
+"trigger": "{\"arguments\":[{\"id\":[\"s1\",\"s1\",\"s2\",\"s2\"],\"W\":[\"a\",\"b\",\"a\",\"b\"],\"y\":[4.1,5,3.8,4.9]},{\"id\":\"id\",\"dv\":\"y\"}]}",
+"observedMessage": "Either between or within need to be non-NULL!",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a factor name is repeated within the same factor list",
+"message": "duplicated factor names in",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"id\":[\"s1\",\"s1\",\"s2\",\"s2\"],\"W\":[\"a\",\"b\",\"a\",\"b\"],\"y\":[4.1,5,3.8,4.9]},{\"id\":\"id\",\"dv\":\"y\",\"within\":[\"W\",\"W\"]}]}",
+"observedMessage": "duplicated factor names in 'within': W",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the same factor appears in both between and within",
+"message": "factors in both 'between' and 'within'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"id\":[\"s1\",\"s1\",\"s2\",\"s2\"],\"W\":[\"a\",\"b\",\"a\",\"b\"],\"y\":[4.1,5,3.8,4.9]},{\"id\":\"id\",\"dv\":\"y\",\"between\":\"W\",\"within\":\"W\"}]}",
+"observedMessage": "factors in both 'between' and 'within': W",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "type is neither 2 nor 3",
+"message": "invalid type (4): use 2 or 3",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"id\":[\"s1\",\"s1\",\"s2\",\"s2\"],\"W\":[\"a\",\"b\",\"a\",\"b\"],\"y\":[4.1,5,3.8,4.9]},{\"id\":\"id\",\"dv\":\"y\",\"within\":\"W\",\"type\":4}]}",
+"observedMessage": "invalid type (4): use 2 or 3",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "correction is not GG, HF or none",
+"message": "invalid 'correction'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"id\":[\"s1\",\"s1\",\"s2\",\"s2\"],\"W\":[\"a\",\"b\",\"a\",\"b\"],\"y\":[4.1,5,3.8,4.9]},{\"id\":\"id\",\"dv\":\"y\",\"within\":\"W\",\"correction\":\"Foo\"}]}",
+"observedMessage": "invalid 'correction': Foo",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "the response column is not numeric",
+"message": "must be numeric",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"id\":[\"s1\",\"s1\"],\"W\":[\"a\",\"b\"],\"y\":[\"x\",\"y\"]},{\"id\":\"id\",\"dv\":\"y\",\"within\":\"W\"}]}",
+"observedMessage": "the response 'y' must be numeric",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "the response contains a non-finite value",
+"message": "must be finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"id\":[\"s1\",\"s2\"],\"W\":[\"a\",\"a\"],\"y\":[1,{\"$num\":\"NaN\"}]},{\"id\":\"id\",\"dv\":\"y\",\"within\":\"W\"}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 7,
+"when": "a within-subjects or between-subjects factor has only one level",
+"message": "consists of one level only",
+"kind": "Error",
+"trigger": "{\"arguments\":[{\"id\":[\"s1\",\"s1\",\"s2\",\"s2\"],\"W\":[\"a\",\"a\",\"a\",\"a\"],\"y\":[4.1,5,3.8,4.9]},{\"id\":\"id\",\"dv\":\"y\",\"within\":\"W\"}]}",
+"observedMessage": "Factor \"W\" consists of one level only. Remove factor from model?",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "aovSummary",
+"file": "functions/hypothesis-tests/aov-summary.json",
+"overloads": [
+"sig-01",
+"sig-02",
+"sig-03"
+],
+"conditions": [
+{
+"index": 0,
+"when": "fit is null",
+"message": "aovSummary() needs a fit from aov() with a formula",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[null]}",
+"observedMessage": "aovSummary() needs a fit from aov() with a formula",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "fit is an object without an effects array, such as a plain object that is not a fit from aov() with a formula",
+"message": "aovSummary() needs a fit from aov() with a formula",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{}]}",
+"observedMessage": "aovSummary() needs a fit from aov() with a formula",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "aov",
+"file": "functions/hypothesis-tests/aov.json",
+"overloads": [
+"sig-01",
+"sig-02"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the formula has more than one Error() term",
+"message": "Error terms: only 1 is allowed",
+"kind": "Error",
+"trigger": "{\"arguments\":[\"y ~ W + Error(id/W) + Error(id)\",{\"y\":[1,2,3,4],\"W\":[\"a\",\"b\",\"a\",\"b\"],\"id\":[1,1,2,2]}]}",
+"observedMessage": "there are 2 Error terms: only 1 is allowed",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "weights are given for a formula with an Error() term",
+"message": "weights are not supported in a multistratum aov() fit",
+"kind": "Error",
+"trigger": "{\"arguments\":[\"y ~ W + Error(id/W)\",{\"y\":[1,2,3,4],\"W\":[\"a\",\"b\",\"a\",\"b\"],\"id\":[1,1,2,2],\"w\":[1,2,1,2]},{\"weights\":\"w\"}]}",
+"observedMessage": "weights are not supported in a multistratum aov() fit",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "naAction is \"fail\" and a model variable has a missing value",
+"message": "missing values in object",
+"kind": "Error",
+"trigger": "{\"arguments\":[\"y ~ g\",{\"y\":[1,{\"$num\":\"NaN\"},3,4],\"g\":[\"a\",\"a\",\"b\",\"b\"]},{\"naAction\":\"fail\"}]}",
+"observedMessage": "missing values in object",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "the response of an Error() formula is infinite",
+"message": "NA/NaN/Inf in 'y'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ W + Error(id/W)\",{\"y\":[1,{\"$num\":\"Infinity\"},3,4],\"W\":[\"a\",\"b\",\"a\",\"b\"],\"id\":[1,1,2,2]}]}",
+"observedMessage": "NA/NaN/Inf in 'y'",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "the formula with an Error() term has no response",
+"message": "the formula has no response",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[\"~ W + Error(id/W)\",{\"W\":[\"a\",\"b\",\"a\",\"b\"],\"id\":[1,1,2,2]}]}",
+"observedMessage": "the formula has no response",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "a factor for which contrasts apply has fewer than 2 levels",
+"message": "contrasts can be applied only to factors with 2 or more levels",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ g\",{\"y\":[1,2,3],\"g\":[\"a\",\"a\",\"a\"]}]}",
+"observedMessage": "contrasts can be applied only to factors with 2 or more levels",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "auc",
+"file": "functions/hypothesis-tests/auc.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "partialAuc is not an array of exactly two numbers",
+"message": "partialAuc must be a numeric vector of length 2",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"$call\":\"roc\",\"args\":[[0,0,0,1,1,1],[1,2,4,3,5,6]]},{\"partialAuc\":[0.5]}]}",
+"observedMessage": "partialAuc must be a numeric vector of length 2",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a limit of partialAuc lies outside [0, 1]",
+"message": "the limits of partialAuc must be within [0, 1]",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"roc\",\"args\":[[0,0,0,1,1,1],[1,2,4,3,5,6]]},{\"partialAuc\":[0.5,1.2]}]}",
+"observedMessage": "the limits of partialAuc must be within [0, 1]",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the two limits of partialAuc are equal",
+"message": "the limits of partialAuc must differ",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"roc\",\"args\":[[0,0,0,1,1,1],[1,2,4,3,5,6]]},{\"partialAuc\":[0.5,0.5]}]}",
+"observedMessage": "the limits of partialAuc must differ",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "focus is not an unambiguous abbreviation of \"specificity\" or \"sensitivity\"",
+"message": "should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"roc\",\"args\":[[0,0,0,1,1,1],[1,2,4,3,5,6]]},{\"partialAuc\":[1,0.8],\"focus\":\"x\"}]}",
+"observedMessage": "'arg' should be one of “specificity”, “sensitivity”",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "focus is given as null",
+"message": "'arg' must be NULL or a character vector",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"roc\",\"args\":[[0,0,0,1,1,1],[1,2,4,3,5,6]]},{\"partialAuc\":[1,0.8],\"focus\":null}]}",
+"observedMessage": "'arg' must be NULL or a character vector: 'focus' is null",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "bartlettTest",
+"file": "functions/hypothesis-tests/bartlett-test.json",
+"overloads": [
+"sig-01",
+"sig-02"
+],
+"conditions": [
+{
+"index": 0,
+"when": "fewer than two samples are given",
+"message": "'x' must be a list with at least 2 elements",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2,3]]]}",
+"observedMessage": "'x' must be a list with at least 2 elements",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a sample has fewer than two observations",
+"message": "there must be at least 2 observations in each group",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[3]]]}",
+"observedMessage": "there must be at least 2 observations in each group",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a formula is used with naAction \"fail\" and a formula variable has a missing value",
+"message": "missing values in object",
+"kind": "Error",
+"trigger": "{\"arguments\":[\"y ~ g\",{\"y\":[1,null,3,4],\"g\":[\"a\",\"a\",\"b\",\"b\"]},{\"naAction\":\"fail\"}]}",
+"observedMessage": "missing values in object",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "an unknown option name is given with a formula",
+"message": "unknown option 'foo' for bartlettTest",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"y ~ g\",{\"y\":[1,2,3,4],\"g\":[\"a\",\"a\",\"b\",\"b\"]},{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for bartlettTest (known: naAction)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "binomCI",
+"file": "functions/hypothesis-tests/binom-ci.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "n is zero",
+"message": "must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0,0]}",
+"observedMessage": "'n' must be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "x is greater than n",
+"message": "must not be greater than",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[5,3]}",
+"observedMessage": "'x' must not be greater than 'n'",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "x is not an integer",
+"message": "must be a nonnegative integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[1.5,10]}",
+"observedMessage": "'x' must be a nonnegative integer",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "x is not a number",
+"message": "must be a number",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[\"1\",10]}",
+"observedMessage": "'x' must be a number",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "n is greater than 2^53",
+"message": "must be at most 2^53",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[1,9007199254740994]}",
+"observedMessage": "'n' must be at most 2^53",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "method is not one of the listed methods",
+"message": "should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[1,10,{\"method\":\"foo\"}]}",
+"observedMessage": "'arg' should be one of “wilson”, “wald”, “wilsoncc”, “agresti-coull”, “jeffreys”, “clopper-pearson”, “midp”",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "confLevel is outside (0, 1)",
+"message": "confLevel",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[1,10,{\"confLevel\":1.5}]}",
+"observedMessage": "'confLevel' must be a single number in (0, 1)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "binomDiffCI",
+"file": "functions/hypothesis-tests/binom-diff-ci.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x1 is not an integer or is negative",
+"message": "'x1' must be a nonnegative integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[1.5,10,2,10]}",
+"observedMessage": "'x1' must be a nonnegative integer",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "x1 is greater than n1",
+"message": "'x1' must not be greater than 'n1'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[11,10,2,10]}",
+"observedMessage": "'x1' must not be greater than 'n1'",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "n1 is zero",
+"message": "'n1' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0,0,2,10]}",
+"observedMessage": "'n1' must be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "x1 is not a number (for example a string)",
+"message": "'x1' must be a number",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[\"5\",10,2,10]}",
+"observedMessage": "'x1' must be a number",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "method is not one of the listed methods or an unambiguous abbreviation of them",
+"message": "'arg' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[56,70,48,80,{\"method\":\"foo\"}]}",
+"observedMessage": "'arg' should be one of “ac”, “wald”, “score”, “mn”, “mee”",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "sides is not one of the listed values or an unambiguous abbreviation of them",
+"message": "'arg' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[56,70,48,80,{\"sides\":\"up\"}]}",
+"observedMessage": "'arg' should be one of “two.sided”, “left”, “right”",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "binomDiffEquivalenceTest",
+"file": "functions/hypothesis-tests/binom-diff-equivalence-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the option margin is omitted",
+"message": "'margin' is required",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[80,100,78,100,{}]}",
+"observedMessage": "'margin' is required",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the margin is not in (0, 1)",
+"message": "'margin' must be a single number in (0, 1)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[80,100,78,100,{\"margin\":1}]}",
+"observedMessage": "'margin' must be a single number in (0, 1)",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "alpha is not in (0, 0.5)",
+"message": "'alpha' must be a single number in (0, 0.5)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[80,100,78,100,{\"margin\":0.15,\"alpha\":0.5}]}",
+"observedMessage": "'alpha' must be a single number in (0, 0.5)",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "the method is not one of the listed statistics or an unambiguous abbreviation of one",
+"message": "'arg' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[80,100,78,100,{\"margin\":0.15,\"method\":\"score\"}]}",
+"observedMessage": "'arg' should be one of “mn”, “mee”, “wald”",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "a count is not an integer or is negative",
+"message": "'x1' must be a nonnegative integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[80.5,100,78,100,{\"margin\":0.15}]}",
+"observedMessage": "'x1' must be a nonnegative integer",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "a count is not a number",
+"message": "'x1' must be a number",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[\"80\",100,78,100,{\"margin\":0.15}]}",
+"observedMessage": "'x1' must be a number",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "the number of successes in a group exceeds its number of trials",
+"message": "'x1' must not be greater than 'n1'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[101,100,78,100,{\"margin\":0.15}]}",
+"observedMessage": "'x1' must not be greater than 'n1'",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "a number of trials is zero",
+"message": "'n1' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0,0,78,100,{\"margin\":0.15}]}",
+"observedMessage": "'n1' must be positive",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "binomRatioCI",
+"file": "functions/hypothesis-tests/binom-ratio-ci.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x1 is negative or not an integer",
+"message": "'x1' must be a nonnegative integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[-1,70,48,80]}",
+"observedMessage": "'x1' must be a nonnegative integer",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "n1 is zero",
+"message": "'n1' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0,0,48,80]}",
+"observedMessage": "'n1' must be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "x1 is greater than n1",
+"message": "'x1' must not be greater than 'n1'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[71,70,48,80]}",
+"observedMessage": "'x1' must not be greater than 'n1'",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "x1 is not a number",
+"message": "'x1' must be a number",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[\"56\",70,48,80]}",
+"observedMessage": "'x1' must be a number",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "method is not one of the listed methods (or an unambiguous abbreviation of one)",
+"message": "'arg' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[56,70,48,80,{\"method\":\"wald\"}]}",
+"observedMessage": "'arg' should be one of “katz.log”, “koopman”",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "sides is not one of the listed sides (or an unambiguous abbreviation of one)",
+"message": "'arg' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[56,70,48,80,{\"sides\":\"both\"}]}",
+"observedMessage": "'arg' should be one of “two.sided”, “left”, “right”",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "binomTest",
+"file": "functions/hypothesis-tests/binom-test.json",
+"overloads": [
+"counts"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x is a string or contains string-valued counts",
+"message": "A TypeError reports a non-numeric argument.",
+"kind": "TypeError",
+"triggerStatus": null
+},
+{
+"index": 1,
+"when": "x is a two-element pair whose length is not 2",
+"message": "A RangeError states that x has an incorrect length.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 2,
+"when": "x or either count in the pair is negative or non-integer",
+"message": "A RangeError states that x must be nonnegative and integer.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 3,
+"when": "x is scalar and n is absent or is not numeric",
+"message": "A TypeError states that n is required when x is a single number.",
+"kind": "TypeError",
+"triggerStatus": null
+},
+{
+"index": 4,
+"when": "n is not a positive integer at least as large as the success count, or the pair total is zero or overflows",
+"message": "A RangeError states that n must be a positive integer at least as large as x.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 5,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised.",
+"kind": "TypeError",
+"triggerStatus": null
+},
+{
+"index": 6,
+"when": "p is outside the closed interval [0, 1]",
+"message": "A RangeError states that p must be between 0 and 1.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 7,
+"when": "alternative is empty, invalid, or ambiguously abbreviated",
+"message": "A RangeError describing the invalid alternative is raised.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 8,
+"when": "confLevel is not finite or is outside the open interval (0, 1)",
+"message": "A RangeError states that confLevel must be strictly between 0 and 1.",
+"kind": "RangeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "blandAltmanRegression",
+"file": "functions/hypothesis-tests/bland-altman-regression.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x and y have different lengths",
+"message": "'x' and 'y' must have the same length",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[10,12,15],[10,12]]}",
+"observedMessage": "'x' and 'y' must have the same length",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "fewer than 3 complete pairs remain after dropping missing values",
+"message": "at least 3 complete pairs are needed",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[1,2]]}",
+"observedMessage": "at least 3 complete pairs are needed",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "all pair means are equal, so the bias has no slope",
+"message": "the means of the pairs are all equal",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[3,2,1]]}",
+"observedMessage": "the means of the pairs are all equal: the bias has no slope",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "a value of x or y is infinite",
+"message": "infinite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,{\"$num\":\"Infinity\"},3],[1,2,3]]}",
+"observedMessage": "'x' must not contain infinite values",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "blandAltmanRepeated",
+"file": "functions/hypothesis-tests/bland-altman-repeated.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "subject does not have the length of x",
+"message": "'subject' must have the length of 'x'",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[5.2,5.6,5.1],[5,5.9,5.4],[1,1]]}",
+"observedMessage": "'subject' must have the length of 'x'",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "x and y (as pairs) have different lengths",
+"message": "'x' and 'y' must have the same length (pairs)",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[5.2,5.6,5.1],[5,5.9],[1,1,2]]}",
+"observedMessage": "'x' and 'y' must have the same length (pairs)",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "options.ySubject is given with the default trueValue \"varying\"",
+"message": "'ySubject' is for trueValue",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[5.2,5.6,7.9,8.4],[5,5.9,7.2,7.8],[1,1,2,2],{\"ySubject\":[1,1,2,2]}]}",
+"observedMessage": "'ySubject' is for trueValue \"constant\" only",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "fewer than 2 subjects are given",
+"message": "at least 2 subjects are needed",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[5.2,5.6],[5,5.9],[1,1]]}",
+"observedMessage": "at least 2 subjects are needed",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "no subject has replicates with trueValue \"varying\", so the within-subject variance is not defined",
+"message": "no subject has replicates",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[5.2,5.6],[5,5.9],[1,2]]}",
+"observedMessage": "no subject has replicates: the within-subject variance is not defined",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "options.confLevel is not strictly between 0 and 1",
+"message": "'confLevel' must be a number between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[5.2,5.6,7.9,8.4],[5,5.9,7.2,7.8],[1,1,2,2],{\"confLevel\":1}]}",
+"observedMessage": "'confLevel' must be a number between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "options.trueValue is not one of \"varying\" or \"constant\"",
+"message": "'arg' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[5.2,5.6,7.9,8.4],[5,5.9,7.2,7.8],[1,1,2,2],{\"trueValue\":\"other\"}]}",
+"observedMessage": "'arg' should be one of “varying”, “constant”",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "options.method is not \"anova\" or \"zou\"",
+"message": "'arg' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[5.2,5.6,7.9,8.4],[5,5.9,7.2,7.8],[1,1,2,2],{\"method\":\"other\"}]}",
+"observedMessage": "'arg' should be one of “anova”, “zou”",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "blandAltman",
+"file": "functions/hypothesis-tests/bland-altman.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x and y have different lengths",
+"message": "'x' and 'y' must have the same length",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2]]}",
+"observedMessage": "'x' and 'y' must have the same length",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "two is zero (not positive)",
+"message": "'two' must be a positive number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2,4],{\"two\":0}]}",
+"observedMessage": "'two' must be a positive number",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "mode is neither 1 nor 2",
+"message": "'mode' must be 1 or 2",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2,4],{\"mode\":3}]}",
+"observedMessage": "'mode' must be 1 or 2",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "confLevel is outside [0, 1]",
+"message": "confLevel must be a number between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2,4],{\"confLevel\":1.5}]}",
+"observedMessage": "confLevel must be a number between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "ciMethod is not one of the known methods",
+"message": "'arg' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2,4],{\"ciMethod\":\"foo\"}]}",
+"observedMessage": "'arg' should be one of “package”, “exact”",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "x contains an infinite value",
+"message": "'x' and 'y' must not contain infinite values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,{\"$num\":\"Infinity\"},3],[1,2,4]]}",
+"observedMessage": "'x' and 'y' must not contain infinite values",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "fewer than 2 complete pairs remain after dropping NaN pairs",
+"message": "fewer than 2 complete pairs",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,{\"$num\":\"NaN\"}],[2,3]]}",
+"observedMessage": "fewer than 2 complete pairs",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "bootTTOST",
+"file": "functions/hypothesis-tests/boot-ttost.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "R is 1, below the minimum of 2",
+"message": "'R' must be an integer from 2 to 2^24",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[5.1,4.9,5.6,5.8],[5.3,5,5.5,5.7],{\"eqb\":0.5,\"R\":1}]}",
+"observedMessage": "'R' must be an integer from 2 to 2^24",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "R is not an integer",
+"message": "'R' must be an integer from 2 to 2^24",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[5.1,4.9,5.6,5.8],[5.3,5,5.5,5.7],{\"eqb\":0.5,\"R\":1.5}]}",
+"observedMessage": "'R' must be an integer from 2 to 2^24",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "R exceeds 2^24",
+"message": "'R' must be an integer from 2 to 2^24",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[5.1,4.9,5.6,5.8],[5.3,5,5.5,5.7],{\"eqb\":0.5,\"R\":16777217}]}",
+"observedMessage": "'R' must be an integer from 2 to 2^24",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "bootCi is not one of \"stud\", \"basic\", \"perc\"",
+"message": "'arg' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[5.1,4.9,5.6,5.8],[5.3,5,5.5,5.7],{\"eqb\":0.5,\"bootCi\":\"bca\"}]}",
+"observedMessage": "'arg' should be one of “stud”, “basic”, “perc”",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "bootCi is null",
+"message": "'arg' must be NULL or a character vector",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[5.1,4.9,5.6,5.8],[5.3,5,5.5,5.7],{\"eqb\":0.5,\"bootCi\":null}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "boschlooTest",
+"file": "functions/hypothesis-tests/boschloo-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "table does not have two rows each of length two",
+"message": "'table' must be a 2 x 2 table",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[[1,2,3],[4,5]]]}",
+"observedMessage": "'table' must be a 2 x 2 table",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a count is negative",
+"message": "must be a nonnegative integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[-1,2],[3,4]]]}",
+"observedMessage": "'table[0][0]' must be a nonnegative integer",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a count is not a number",
+"message": "must be a number",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[[\"a\",2],[3,4]]]}",
+"observedMessage": "'table[0][0]' must be a number",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "a row has zero total observations",
+"message": "each row (group) of 'table' must have at least one observation",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0,0],[3,4]]]}",
+"observedMessage": "each row (group) of 'table' must have at least one observation",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "the table has more than 2^24 possible outcomes, (n1 + 1)(n2 + 1) > 2^24",
+"message": "more than 2^24",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,4095],[1,4094]]]}",
+"observedMessage": "Boschloo's test of these group sizes has 16781312 possible tables, more than 2^24",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "alternative is not one of the allowed values or an unambiguous abbreviation",
+"message": "invalid alternative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[3,7],[8,2]],{\"alternative\":\"x\"}]}",
+"observedMessage": "invalid alternative \"x\" (expected \"two.sided\", \"less\" or \"greater\")",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "alternative is given as null",
+"message": "'alternative' is null",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[3,7],[8,2]],{\"alternative\":null}]}",
+"observedMessage": "option 'alternative' of boschlooTest is null (R's NA); leave it out for its default",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "tsmethod is not \"square\" or \"central\"",
+"message": "'arg' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[3,7],[8,2]],{\"tsmethod\":\"x\"}]}",
+"observedMessage": "'arg' should be one of “square”, “central”",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "brunnerMunzelTest",
+"file": "functions/hypothesis-tests/brunner-munzel-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "after NaN removal, the first sample has fewer than two observations",
+"message": "not enough 'x' observations",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1],[2,3,4]]}",
+"observedMessage": "not enough 'x' observations",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "after NaN removal, the second sample has fewer than two observations",
+"message": "not enough 'y' observations",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[5]]}",
+"observedMessage": "not enough 'y' observations",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "options.alternative is null",
+"message": "'alternative' is null",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[4,5,6],{\"alternative\":null}]}",
+"observedMessage": "option 'alternative' of brunnerMunzelTest is null (R's NA); leave it out for its default",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "options.alternative is not one of the allowed names or unambiguous abbreviations",
+"message": "invalid alternative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[4,5,6],{\"alternative\":\"both\"}]}",
+"observedMessage": "invalid alternative \"both\" (expected \"two.sided\", \"less\" or \"greater\")",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "options.confLevel is outside the interval from 0 to 1",
+"message": "confLevel must be a number between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[4,5,6],{\"confLevel\":1.5}]}",
+"observedMessage": "confLevel must be a number between 0 and 1",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "chisqTest",
+"file": "functions/hypothesis-tests/chisq-test.json",
+"overloads": [
+"counts",
+"factors"
+],
+"conditions": [
+{
+"index": 0,
+"when": "a count is negative or non-finite",
+"message": "A RangeError is raised.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 1,
+"when": "a matrix is not rectangular or has invalid dimensions",
+"message": "A TypeError or RangeError is raised.",
+"kind": "Error",
+"triggerStatus": null
+},
+{
+"index": 2,
+"when": "x and y factor vectors have different lengths",
+"message": "A length-mismatch error is raised.",
+"kind": "Error",
+"triggerStatus": null
+},
+{
+"index": 3,
+"when": "p has an invalid length, negative/non-finite values, or does not sum to one while rescaleP is false",
+"message": "A RangeError is raised.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 4,
+"when": "B is not a positive integer when simulatePValue is true",
+"message": "A RangeError is raised.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 5,
+"when": "nMinus1 is used for goodness-of-fit, with simulatePValue, or with correct explicitly true",
+"message": "A RangeError is raised.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 6,
+"when": "options contains an unknown key",
+"message": "An unknown-option TypeError is raised.",
+"kind": "TypeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "ciAuc",
+"file": "functions/hypothesis-tests/ci-auc.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "DeLong's interval is requested and the curve has fewer than 2 controls or fewer than 2 cases",
+"message": "needs at least 2 controls and 2 cases",
+"kind": "Error",
+"trigger": "{\"arguments\":[{\"$call\":\"roc\",\"args\":[{\"controls\":[1],\"cases\":[2,3]}]}]}",
+"observedMessage": "DeLong's interval needs at least 2 controls and 2 cases",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a partial AUC is requested with method \"delong\"",
+"message": "DeLong method is not supported for partial AUC",
+"kind": "Error",
+"trigger": "{\"arguments\":[{\"$call\":\"roc\",\"args\":[{\"controls\":[1,2,3],\"cases\":[2,4,5]}]},{\"partialAuc\":[0.8,1],\"method\":\"delong\"}]}",
+"observedMessage": "DeLong method is not supported for partial AUC. Use method=\"bootstrap\" instead.",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "confLevel is outside [0, 1]",
+"message": "confLevel must be a number between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"roc\",\"args\":[{\"controls\":[1,2,3],\"cases\":[2,4,5]}]},{\"confLevel\":1.5}]}",
+"observedMessage": "confLevel must be a number between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "bootN is not an integer from 1 to 2^24",
+"message": "bootN must be an integer from 1 to 2^24",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"roc\",\"args\":[{\"controls\":[1,2,3],\"cases\":[2,4,5]}]},{\"method\":\"bootstrap\",\"bootN\":0}]}",
+"observedMessage": "bootN must be an integer from 1 to 2^24",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "method is not one of the choices, or an unambiguous abbreviation of them",
+"message": "'arg' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"roc\",\"args\":[{\"controls\":[1,2,3],\"cases\":[2,4,5]}]},{\"method\":\"jackknife\"}]}",
+"observedMessage": "'arg' should be one of “delong”, “bootstrap”",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "the bootstrap is stratified and the curve has fewer than 2 controls or fewer than 2 cases",
+"message": "needs at least 2 controls and 2 cases",
+"kind": "Error",
+"trigger": "{\"arguments\":[{\"$call\":\"roc\",\"args\":[{\"controls\":[1],\"cases\":[2,3]}]},{\"method\":\"bootstrap\"}]}",
+"observedMessage": "a stratified bootstrap needs at least 2 controls and 2 cases",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "ciCoords",
+"file": "functions/hypothesis-tests/ci-coords.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "a coordinate name in ret is not a known coordinate",
+"message": "unknown coordinate in 'ret'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"roc\",\"args\":[[0,0,0,1,1,1],[1,2,4,3,5,6]]},[3.5],{\"ret\":[\"foo\"]}]}",
+"observedMessage": "unknown coordinate in 'ret': foo",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "ret is an empty array",
+"message": "'ret' must name at least one coordinate",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"roc\",\"args\":[[0,0,0,1,1,1],[1,2,4,3,5,6]]},[3.5],{\"ret\":[]}]}",
+"observedMessage": "'ret' must name at least one coordinate",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "x is a string other than \"best\"",
+"message": "'x' must be thresholds or \"best\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"roc\",\"args\":[[0,0,0,1,1,1],[1,2,4,3,5,6]]},\"median\"]}",
+"observedMessage": "'x' must be thresholds or \"best\"",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "bestPolicy is not one of stop, omit or random",
+"message": "'arg' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"roc\",\"args\":[[0,0,0,1,1,1],[1,2,4,3,5,6]]},\"best\",{\"bestPolicy\":\"maybe\"}]}",
+"observedMessage": "'arg' should be one of “stop”, “omit”, “random”",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "confLevel is outside [0, 1]",
+"message": "confLevel must be a number between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"roc\",\"args\":[[0,0,0,1,1,1],[1,2,4,3,5,6]]},[3.5],{\"confLevel\":1.5}]}",
+"observedMessage": "confLevel must be a number between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "bootN is not a positive integer",
+"message": "bootN must be an integer from 1 to 2^24",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"roc\",\"args\":[[0,0,0,1,1,1],[1,2,4,3,5,6]]},[3.5],{\"bootN\":0}]}",
+"observedMessage": "bootN must be an integer from 1 to 2^24",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "bootStratified is not true or false",
+"message": "'bootStratified' must be true or false",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"$call\":\"roc\",\"args\":[[0,0,0,1,1,1],[1,2,4,3,5,6]]},[3.5],{\"bootStratified\":\"yes\"}]}",
+"observedMessage": "'bootStratified' must be true or false",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "a stratified bootstrap is requested but the curve has fewer than two controls or fewer than two cases",
+"message": "needs at least 2 controls and 2 cases",
+"kind": "Error",
+"trigger": "{\"arguments\":[{\"$call\":\"roc\",\"args\":[[0,0,0,1],[1,2,3,4]]},[3.5]]}",
+"observedMessage": "a stratified bootstrap needs at least 2 controls and 2 cases",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "clogit",
+"file": "functions/hypothesis-tests/clogit.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "a value fits none of Surv()'s codings: 0/1, 1/2 (2 the case, the coding when the largest value is 2) or true/false",
+"message": "'y' must be coded 0/1 (1 = case), 1/2 (2 = case) or true/false (true = case)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,0,2,0],[[1],[0],[1],[0]],[1,1,2,2]]}",
+"observedMessage": "'y' must be coded 0/1 (1 = case), 1/2 (2 = case) or true/false (true = case); found 0, 1, 2",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "y, x and strata do not have the same length",
+"message": "'y', 'x' and 'strata' must have the same length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,0,1],[[1],[0],[1],[0]],[1,1,2,2]]}",
+"observedMessage": "'y', 'x' and 'strata' must have the same length",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the method option is not exact, approximate or breslow",
+"message": "invalid 'method'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,0,1,0],[[1],[0],[1],[0]],[1,1,2,2],{\"method\":\"foo\"}]}",
+"observedMessage": "invalid 'method': foo",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "control.iterMax is negative",
+"message": "'iterMax' must be a non-negative integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,0,1,0],[[1],[0],[1],[0]],[1,1,2,2],{\"control\":{\"iterMax\":-1}}]}",
+"observedMessage": "'iterMax' must be a non-negative integer",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "the covariate rows do not all have the same positive number of finite values",
+"message": "'x' must have the same positive number of finite covariates in every row",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,0,1,0],[[1],[0,1],[1],[0]],[1,1,2,2]]}",
+"observedMessage": "'x' must have the same positive number of finite covariates in every row",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "cochranQTest",
+"file": "functions/hypothesis-tests/cochran-q-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an entry of y is neither 0, 1, nor NaN",
+"message": "the responses must be 0 or 1 (or NaN)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2],[0,1]]]}",
+"observedMessage": "the responses must be 0 or 1 (or NaN)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "coefci",
+"file": "functions/hypothesis-tests/coefci.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "level is not a number",
+"message": "'level' must be a number",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[[1,2,3,4,5,6],[1.1,2.3,2.8,4.5,4.9,6.4]]},{\"level\":\"0.9\"}]}",
+"observedMessage": "'level' must be a number",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "level is outside [0, 1]",
+"message": "'level' must be between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[[1,2,3,4,5,6],[1.1,2.3,2.8,4.5,4.9,6.4]]},{\"level\":1.5}]}",
+"observedMessage": "'level' must be between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a parm index is not an integer or is negative",
+"message": "'parm' must hold 0-based indices or names",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[[1,2,3,4,5,6],[1.1,2.3,2.8,4.5,4.9,6.4]]},{\"parm\":1.5}]}",
+"observedMessage": "'parm' must hold 0-based indices or names",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "a parm index is at or beyond the number of coefficients",
+"message": "subscript out of bounds",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[[1,2,3,4,5,6],[1.1,2.3,2.8,4.5,4.9,6.4]]},{\"parm\":[5]}]}",
+"observedMessage": "subscript out of bounds",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "cohenES",
+"file": "functions/hypothesis-tests/cohen-es.json",
+"overloads": [
+"sig-01",
+"sig-02"
+],
+"conditions": [
+{
+"index": 0,
+"when": "size is given as null",
+"message": "'arg' must be NULL or a character vector",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"anov\",null]}",
+"triggerStatus": "llm"
+},
+{
+"index": 1,
+"when": "size is a string that is not one of small, medium or large",
+"message": "'arg' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"anov\",\"huge\"]}",
+"observedMessage": "'arg' should be one of “small”, “medium”, “large”",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "test is a string that is not one of the listed test families",
+"message": "'arg' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"xyz\"]}",
+"observedMessage": "'arg' should be one of “p”, “t”, “r”, “anov”, “chisq”, “f2”",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "test is an empty string",
+"message": "'arg' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"\"]}",
+"observedMessage": "'arg' should be one of “p”, “t”, “r”, “anov”, “chisq”, “f2”",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "confintRma",
+"file": "functions/hypothesis-tests/confint-rma.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options.type is not one of 'QP', 'GENQ' or 'PL'",
+"message": "type must be 'QP', 'GENQ' or 'PL'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"rma\",\"args\":[[0.2,0.5,0.1,0.4],[0.04,0.05,0.03,0.06]]},{\"type\":\"FOO\"}]}",
+"observedMessage": "type must be 'QP', 'GENQ' or 'PL'",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "options.type is 'GENQ' but the model was not fitted with method 'GENQ' or 'GENQM'",
+"message": "Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option.",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"rma\",\"args\":[[0.2,0.5,0.1,0.4],[0.04,0.05,0.03,0.06]]},{\"type\":\"GENQ\"}]}",
+"observedMessage": "Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option.",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "confint",
+"file": "functions/hypothesis-tests/confint.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the level is not strictly between 0 and 1 (here it equals 1)",
+"message": "'level' must be between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[[1,2,3,4,5],[2.1,3.9,6.2,7.8,10.1]]},{\"level\":1}]}",
+"observedMessage": "'level' must be between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the level is not strictly between 0 and 1 (here it equals 0)",
+"message": "'level' must be between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[[1,2,3,4,5],[2.1,3.9,6.2,7.8,10.1]]},{\"level\":0}]}",
+"observedMessage": "'level' must be between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the level is NaN",
+"message": "'level' must be between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[[1,2,3,4,5],[2.1,3.9,6.2,7.8,10.1]]},{\"level\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 3,
+"when": "the options object contains a key that is not a known confint option",
+"message": "unknown option 'foo' for confint",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[[1,2,3,4,5],[2.1,3.9,6.2,7.8,10.1]]},{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for confint (known: level)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "coords",
+"file": "functions/hypothesis-tests/coords.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x is an empty array",
+"message": "Numeric 'x' has length 0",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"roc\",\"args\":[[0,0,1,1],[1,2,3,4]]},[]]}",
+"observedMessage": "Numeric 'x' has length 0",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a threshold in x is NaN",
+"message": "the thresholds must be numbers (not NaN)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"roc\",\"args\":[[0,0,1,1],[1,2,3,4]]},[{\"$num\":\"NaN\"}]]}",
+"observedMessage": "the thresholds must be numbers (not NaN)",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "bestWeights is not a numeric array of length 2",
+"message": "'best.weights' must be a numeric vector of length 2",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"$call\":\"roc\",\"args\":[[0,0,1,1],[1,2,3,4]]},\"best\",{\"bestWeights\":[1]}]}",
+"observedMessage": "'best.weights' must be a numeric vector of length 2",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "the prevalence bestWeights[1] is not in the open interval (0, 1)",
+"message": "must be in the interval ]0,1[",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"roc\",\"args\":[[0,0,1,1],[1,2,3,4]]},\"best\",{\"bestWeights\":[1,0]}]}",
+"observedMessage": "prevalence ('best.weights[2]') must be in the interval ]0,1[.",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "the cost bestWeights[0] is not a positive finite number",
+"message": "the cost ('bestWeights[0]') must be a positive finite number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"roc\",\"args\":[[0,0,1,1],[1,2,3,4]]},\"best\",{\"bestWeights\":[0,0.5]}]}",
+"observedMessage": "the cost ('bestWeights[0]') must be a positive finite number",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "bestMethod is not one of the listed criteria or an unambiguous abbreviation of them",
+"message": "'arg' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"roc\",\"args\":[[0,0,1,1],[1,2,3,4]]},\"best\",{\"bestMethod\":\"foo\"}]}",
+"observedMessage": "'arg' should be one of “youden”, “closest.topleft”, “topleft”",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "bestMethod is null",
+"message": "must be NULL or a character vector",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"roc\",\"args\":[[0,0,1,1],[1,2,3,4]]},\"best\",{\"bestMethod\":null}]}",
+"observedMessage": "'arg' must be NULL or a character vector: 'bestMethod' is null",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "corTest",
+"file": "functions/hypothesis-tests/cor-test.json",
+"overloads": [
+"two-samples",
+"formula-data-frame"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x and y have different lengths",
+"message": "A length-mismatch error is raised.",
+"kind": "Error",
+"triggerStatus": null
+},
+{
+"index": 1,
+"when": "the number of complete paired observations is below the method-specific minimum",
+"message": "An insufficient-observations error is raised.",
+"kind": "Error",
+"triggerStatus": null
+},
+{
+"index": 2,
+"when": "method is not a supported correlation method",
+"message": "A RangeError is raised.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 3,
+"when": "alternative is not supported",
+"message": "A RangeError is raised.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 4,
+"when": "confLevel is outside [0, 1] or is non-finite",
+"message": "A RangeError is raised.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 5,
+"when": "exact is requested for a rank method and the exact calculation exceeds its implementation limit",
+"message": "A RangeError is raised for unsupported exact computation.",
+"kind": "RangeError",
+"triggerStatus": null
+},
+{
+"index": 6,
+"when": "formula does not identify exactly two variables",
+"message": "A formula validation error is raised.",
+"kind": "Error",
+"triggerStatus": null
+},
+{
+"index": 7,
+"when": "naAction is not omit or fail",
+"message": "A RangeError is raised.",
+"kind": "RangeError",
+"triggerStatus": null
+}
+]
+},
+{
+"function": "covRoc",
+"file": "functions/hypothesis-tests/cov-roc.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "roc1 or roc2 is not a curve returned by roc()",
+"message": "roc1 and roc2 must be curves from roc()",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[1,{\"$call\":\"roc\",\"args\":[[0,0,1,1],[1,2,3,4]]}]}",
+"observedMessage": "roc1 and roc2 must be curves from roc()",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "bootN is not an integer from 1 to 2^24 for the bootstrap method",
+"message": "bootN must be an integer from 1 to 2^24",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"roc\",\"args\":[[0,0,1,1],[1,2,3,4]]},{\"$call\":\"roc\",\"args\":[[0,0,1,1],[2,1,4,3]]},{\"method\":\"bootstrap\",\"bootN\":0}]}",
+"observedMessage": "bootN must be an integer from 1 to 2^24",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "coxEquality",
+"file": "functions/hypothesis-tests/cox-equality.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "alpha is not strictly between 0 and 1",
+"message": "'alpha' must be strictly between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0,0.2,0.6931471805599453,0.5,0.8]}",
+"observedMessage": "coxEquality: 'alpha' must be strictly between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "beta is not strictly between 0 and 1",
+"message": "'beta' must be strictly between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.05,1,0.6931471805599453,0.5,0.8]}",
+"observedMessage": "coxEquality: 'beta' must be strictly between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "loghr is not a finite number (NaN or infinite)",
+"message": "'loghr' must be a finite number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.05,0.2,{\"$num\":\"NaN\"},0.5,0.8]}",
+"observedMessage": "coxEquality: 'loghr' must be a finite number",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "p1 is not strictly between 0 and 1",
+"message": "'p1' must be strictly between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.05,0.2,0.6931471805599453,1,0.8]}",
+"observedMessage": "coxEquality: 'p1' must be strictly between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "d is 0 (not a probability in (0, 1])",
+"message": "'d' must be a probability in (0, 1]",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.05,0.2,0.6931471805599453,0.5,0]}",
+"observedMessage": "coxEquality: 'd' must be a probability in (0, 1]",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "d is greater than 1",
+"message": "'d' must be a probability in (0, 1]",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.05,0.2,0.6931471805599453,0.5,1.5]}",
+"observedMessage": "coxEquality: 'd' must be a probability in (0, 1]",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "coxEquivalence",
+"file": "functions/hypothesis-tests/cox-equivalence.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "alpha is not strictly between 0 and 1",
+"message": "'alpha' must be strictly between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0,0.2,0.1,0.5,0.8,0.5]}",
+"observedMessage": "coxEquivalence: 'alpha' must be strictly between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "beta is not strictly between 0 and 1",
+"message": "'beta' must be strictly between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.05,1,0.1,0.5,0.8,0.5]}",
+"observedMessage": "coxEquivalence: 'beta' must be strictly between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "loghr is not a finite number",
+"message": "'loghr' must be a finite number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.05,0.2,{\"$num\":\"NaN\"},0.5,0.8,0.5]}",
+"observedMessage": "coxEquivalence: 'loghr' must be a finite number",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "p1 is not strictly between 0 and 1",
+"message": "'p1' must be strictly between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.05,0.2,0.1,0,0.8,0.5]}",
+"observedMessage": "coxEquivalence: 'p1' must be strictly between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "d is not a probability in (0, 1]",
+"message": "'d' must be a probability in (0, 1]",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.05,0.2,0.1,0.5,0,0.5]}",
+"observedMessage": "coxEquivalence: 'd' must be a probability in (0, 1]",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "delta is not a finite number",
+"message": "'delta' must be a finite number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.05,0.2,0.1,0.5,0.8,{\"$num\":\"Infinity\"}]}",
+"observedMessage": "coxEquivalence: 'delta' must be a finite number",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "coxNis",
+"file": "functions/hypothesis-tests/cox-nis.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "alpha is not strictly between 0 and 1",
+"message": "'alpha' must be strictly between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0,0.2,0.6931471805599453,0.5,0.8,0.5]}",
+"observedMessage": "coxNis: 'alpha' must be strictly between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "beta is not strictly between 0 and 1",
+"message": "'beta' must be strictly between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.05,1,0.6931471805599453,0.5,0.8,0.5]}",
+"observedMessage": "coxNis: 'beta' must be strictly between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "loghr is NaN",
+"message": "'loghr' must be a finite number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.05,0.2,{\"$num\":\"NaN\"},0.5,0.8,0.5]}",
+"observedMessage": "coxNis: 'loghr' must be a finite number",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "p1 is not strictly between 0 and 1",
+"message": "'p1' must be strictly between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.05,0.2,0.6931471805599453,1,0.8,0.5]}",
+"observedMessage": "coxNis: 'p1' must be strictly between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "d is not a probability in (0, 1]",
+"message": "'d' must be a probability in (0, 1]",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.05,0.2,0.6931471805599453,0.5,0,0.5]}",
+"observedMessage": "coxNis: 'd' must be a probability in (0, 1]",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "delta is infinite",
+"message": "'delta' must be a finite number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.05,0.2,0.6931471805599453,0.5,0.8,{\"$num\":\"Infinity\"}]}",
+"observedMessage": "coxNis: 'delta' must be a finite number",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "coxZph",
+"file": "functions/hypothesis-tests/cox-zph.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the fitted model has no events",
+"message": "the proportional-hazards test requires events",
+"kind": "Error",
+"trigger": "{\"arguments\":[{\"$call\":\"coxph\",\"args\":[[5,3,8],[0,0,0],[[1],[2],[3]]]}]}",
+"observedMessage": "the proportional-hazards test requires events",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the fit argument is not a CoxphResult with retained rows",
+"message": "coxZph requires a CoxphResult returned by coxph",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{}]}",
+"observedMessage": "coxZph requires a CoxphResult returned by coxph",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "global is not a boolean",
+"message": "'global' must be a boolean",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"$call\":\"coxph\",\"args\":[[5,3,8,1],[1,1,0,1],[[1.2],[0.3],[-0.5],[2]]]},{\"global\":\"yes\"}]}",
+"observedMessage": "'global' must be a boolean",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "collapseTerms is not a boolean",
+"message": "'collapseTerms' must be a boolean",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"$call\":\"coxph\",\"args\":[[5,3,8,1],[1,1,0,1],[[1.2],[0.3],[-0.5],[2]]]},{\"collapseTerms\":\"yes\"}]}",
+"observedMessage": "'collapseTerms' must be a boolean",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "terms is neither an array nor false",
+"message": "'terms' must be an array of column groups or false",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"$call\":\"coxph\",\"args\":[[5,3,8,1],[1,1,0,1],[[1.2],[0.3],[-0.5],[2]]]},{\"terms\":\"x\"}]}",
+"observedMessage": "'terms' must be an array of column groups or false",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "a terms group is empty",
+"message": "each terms group must be a non-empty array",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"coxph\",\"args\":[[5,3,8,1],[1,1,0,1],[[1.2],[0.3],[-0.5],[2]]]},{\"terms\":[[]]}]}",
+"observedMessage": "each terms group must be a non-empty array",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "a terms column index is outside the fitted coefficients",
+"message": "terms column indices must be zero-based and within x",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"coxph\",\"args\":[[5,3,8,1],[1,1,0,1],[[1.2],[0.3],[-0.5],[2]]]},{\"terms\":[[5]]}]}",
+"observedMessage": "terms column indices must be zero-based and within x",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "coxphResiduals",
+"file": "functions/hypothesis-tests/coxph-residuals.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "type is not \"score\", \"dfbeta\" or \"dfbetas\"",
+"message": "'type' must be \"score\", \"dfbeta\" or \"dfbetas\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"coxph\",\"args\":[[5,3,8,1,9,4],[1,1,0,1,0,1],[[1.2],[0.3],[-0.5],[2],[0.7],[0.1]]]},{\"type\":\"foo\"}]}",
+"observedMessage": "'type' must be \"score\", \"dfbeta\" or \"dfbetas\"",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "weighted is not true or false",
+"message": "'weighted' must be true or false",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"$call\":\"coxph\",\"args\":[[5,3,8,1,9,4],[1,1,0,1,0,1],[[1.2],[0.3],[-0.5],[2],[0.7],[0.1]]]},{\"type\":\"dfbeta\",\"weighted\":\"yes\"}]}",
+"observedMessage": "'weighted' must be true or false",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "fit is null or not an object returned by coxph",
+"message": "'fit' must be a fit returned by coxph",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[null,{\"type\":\"score\"}]}",
+"observedMessage": "'fit' must be a fit returned by coxph",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "collapse is true but the fit has no cluster or id",
+"message": "'collapse' is true but the fit has no cluster or id",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"coxph\",\"args\":[[5,3,8,1,9,4],[1,1,0,1,0,1],[[1.2],[0.3],[-0.5],[2],[0.7],[0.1]]]},{\"type\":\"score\",\"collapse\":true}]}",
+"observedMessage": "'collapse' is true but the fit has no cluster or id",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "collapse is a string, which is neither true, false nor an array",
+"message": "'collapse' must be true, false or an array of labels",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"$call\":\"coxph\",\"args\":[[5,3,8,1,9,4],[1,1,0,1,0,1],[[1.2],[0.3],[-0.5],[2],[0.7],[0.1]]]},{\"type\":\"score\",\"collapse\":\"a\"}]}",
+"observedMessage": "'collapse' must be true, false or an array of labels",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "collapse array contains a null or NaN label (length 5, not equal to the 6 data rows)",
+"message": "'collapse' contains missing labels",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"coxph\",\"args\":[[5,3,8,1,9,4],[1,1,0,1,0,1],[[1.2],[0.3],[-0.5],[2],[0.7],[0.1]]]},{\"type\":\"score\",\"collapse\":[1,null,2,1,2]}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "coxph",
+"file": "functions/hypothesis-tests/coxph.json",
+"overloads": [
+"sig-01",
+"sig-02"
+],
+"conditions": [
+{
+"index": 0,
+"when": "robust is not a boolean",
+"message": "'robust' must be true or false",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[5,3,8],[1,1,0],[[1.2],[0.3],[-0.5]],{\"robust\":\"yes\"}]}",
+"observedMessage": "'robust' must be true or false",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "control.timefix is not a boolean",
+"message": "'timefix' must be a boolean",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[5,3,8],[1,1,0],[[1.2],[0.3],[-0.5]],{\"control\":{\"timefix\":\"yes\"}}]}",
+"observedMessage": "'timefix' must be a boolean",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "ties is neither efron nor breslow",
+"message": "invalid 'ties'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[5,3,8],[1,1,0],[[1.2],[0.3],[-0.5]],{\"ties\":\"exact\"}]}",
+"observedMessage": "invalid 'ties': exact",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "a counting-process interval has start not less than stop",
+"message": "stop time must be > start time",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[5,3,8],[1,1,0],[[1.2],[0.3],[-0.5]],{\"start\":[0,3,1]}]}",
+"observedMessage": "stop time must be > start time",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "a case weight is infinite",
+"message": "'weights' must be finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[5,3,8],[1,1,0],[[1.2],[0.3],[-0.5]],{\"weights\":[1,{\"$num\":\"Infinity\"},1]}]}",
+"observedMessage": "'weights' must be finite",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "counting-process data use the robust variance without cluster or id",
+"message": "one of cluster or id is needed",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[5,3,8],[1,1,0],[[1.2],[0.3],[-0.5]],{\"start\":[0,1,2],\"robust\":true}]}",
+"observedMessage": "one of cluster or id is needed",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "the robust variance is requested with fewer than two clusters",
+"message": "at least two clusters are needed for the robust variance",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[5,3,8],[1,1,0],[[1.2],[0.3],[-0.5]],{\"robust\":true,\"cluster\":[\"a\",\"a\",\"a\"]}]}",
+"observedMessage": "at least two clusters are needed for the robust variance",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "confLevel is not strictly between 0 and 1",
+"message": "'confLevel' must be between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[5,3,8],[1,1,0],[[1.2],[0.3],[-0.5]],{\"confLevel\":1}]}",
+"observedMessage": "'confLevel' must be between 0 and 1",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "cronbachAlpha",
+"file": "functions/hypothesis-tests/cronbach-alpha.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x has fewer than two items (columns)",
+"message": "needs at least two items",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1],[2],[3]]]}",
+"observedMessage": "'x' needs at least two items",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "x has fewer than two subjects (rows)",
+"message": "needs at least two subjects",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2]]]}",
+"observedMessage": "'x' needs at least two subjects",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "fewer than two items remain after constant items are removed",
+"message": "needs at least two items that are not constant",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,5],[2,5],[3,5]]]}",
+"observedMessage": "'x' needs at least two items that are not constant",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "x contains a missing value (NaN)",
+"message": "contains missing values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,{\"$num\":\"NaN\"}],[2,3],[3,4]]]}",
+"observedMessage": "'x' contains missing values",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "x contains an infinite value",
+"message": "contains infinite values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,{\"$num\":\"Infinity\"}],[2,3],[3,4]]]}",
+"observedMessage": "'x' contains infinite values",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "crr",
+"file": "functions/hypothesis-tests/crr.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "time and status have different lengths",
+"message": "'time' and 'status' must have the same length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,0],[[0],[1],[2]]]}",
+"observedMessage": "'time' and 'status' must have the same length",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "cov2 is supplied without tf",
+"message": "'tf' is required when 'cov2' is supplied",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,0,1],[[0],[1],[2]],{\"cov2\":[[0],[1],[2]]}]}",
+"observedMessage": "'tf' is required when 'cov2' is supplied",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "failcode equals cencode",
+"message": "'failcode' and 'cencode' must differ",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,0,1],[[0],[1],[2]],{\"failcode\":1,\"cencode\":1}]}",
+"observedMessage": "'failcode' and 'cencode' must differ",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "gtol is not positive",
+"message": "'gtol' must be finite and positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,0,1],[[0],[1],[2]],{\"gtol\":0}]}",
+"observedMessage": "'gtol' must be finite and positive",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "maxiter is not an integer",
+"message": "'maxiter' must be a non-negative integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,0,1],[[0],[1],[2]],{\"maxiter\":1.5}]}",
+"observedMessage": "'maxiter' must be a non-negative integer",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "confLevel is not strictly between 0 and 1",
+"message": "'confLevel' must be between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,0,1],[[0],[1],[2]],{\"confLevel\":1}]}",
+"observedMessage": "'confLevel' must be between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "init does not have one value per coefficient",
+"message": "'init' must have one value per coefficient",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,0,1],[[0],[1],[2]],{\"init\":[0,0]}]}",
+"observedMessage": "'init' must have one value per coefficient",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "a follow-up time is not finite",
+"message": "'time' must contain only finite values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,{\"$num\":\"Infinity\"},3],[1,0,1],[[0],[1],[2]]]}",
+"observedMessage": "'time' must contain only finite values",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "cuminc",
+"file": "functions/hypothesis-tests/cuminc.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "a follow-up time is negative",
+"message": "'time' must be non-negative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,-1,3],[1,0,2]]}",
+"observedMessage": "'time' must be non-negative",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "time and status have different lengths",
+"message": "'time' and 'status' must have the same length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,0]]}",
+"observedMessage": "'time' and 'status' must have the same length",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "options.group has a different length from time",
+"message": "'group' must have the same length as 'time'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,0,2],{\"group\":[1,2]}]}",
+"observedMessage": "'group' must have the same length as 'time'",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "options.strata has a different length from time",
+"message": "'strata' must have the same length as 'time'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,0,2],{\"strata\":[1,2]}]}",
+"observedMessage": "'strata' must have the same length as 'time'",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "no observation is complete",
+"message": "no complete observations",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[null,null]]}",
+"observedMessage": "no complete observations",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "rho is not finite and Gray's test is requested with two or more groups",
+"message": "'rho' must be finite when Gray's test is requested",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],[1,0,2,1],{\"group\":[1,1,2,2],\"rho\":{\"$num\":\"Infinity\"}}]}",
+"observedMessage": "'rho' must be finite when Gray's test is requested",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "there are no events of any cause",
+"message": "there are no events of any cause",
+"kind": "Error",
+"trigger": "{\"arguments\":[[1,2,3],[0,0,0]]}",
+"observedMessage": "there are no events of any cause",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "cvmTest",
+"file": "functions/hypothesis-tests/cvm-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "fewer than 8 values remain after NaN values are removed",
+"message": "sample size must be greater than 7",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7]]}",
+"observedMessage": "sample size must be greater than 7",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a NaN value is present so that only 7 values remain after it is dropped",
+"message": "sample size must be greater than 7",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,{\"$num\":\"NaN\"}]]}",
+"observedMessage": "sample size must be greater than 7",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "diagnosticTests",
+"file": "functions/hypothesis-tests/diagnostic-tests.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the table does not have two rows of two cells each",
+"message": "'table' must be a 2 x 2 table",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[[1,2,3],[4,5]]]}",
+"observedMessage": "'table' must be a 2 x 2 table (an array of two rows of two counts)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a count is not a number",
+"message": "the counts must be numbers",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[[[1,\"2\"],[3,4]]]}",
+"observedMessage": "the counts must be numbers",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a count is negative or not an integer",
+"message": "the counts must be nonnegative integers",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1.5,2],[3,4]]]}",
+"observedMessage": "the counts must be nonnegative integers",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "a row or column total of the table is zero",
+"message": "every row and column total of the table must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0,0],[3,4]]]}",
+"observedMessage": "every row and column total of the table must be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "method is not one of the listed interval names or an unambiguous abbreviation of one",
+"message": "'arg' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[670,202],[74,640]],{\"method\":\"normal\"}]}",
+"observedMessage": "'arg' should be one of “exact”, “wilson”, “jeffreys”",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "confLevel is not in the open interval (0, 1)",
+"message": "'conf.level' must be a single number between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[670,202],[74,640]],{\"confLevel\":1}]}",
+"observedMessage": "'conf.level' must be a single number between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "prevalence is given but is not in the open interval (0, 1)",
+"message": "'prevalence' must be a number in (0, 1)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[670,202],[74,640]],{\"prevalence\":1}]}",
+"observedMessage": "'prevalence' must be a number in (0, 1)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "discomb",
+"file": "functions/hypothesis-tests/discomb.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "no direct comparisons are supplied, so TE is empty",
+"message": "comparisons",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[],[],[],[],[]]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "drop1",
+"file": "functions/hypothesis-tests/drop1.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "k is not a number (for example a string)",
+"message": "k must be a number",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ x + z\",{\"y\":[1.2,2.3,2.9,4.1],\"x\":[1,2,3,4],\"z\":[5,3,8,1]}]},{\"y\":[1.2,2.3,2.9,4.1],\"x\":[1,2,3,4],\"z\":[5,3,8,1]},{\"k\":\"2\"}]}",
+"observedMessage": "k must be a number",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "scale is negative",
+"message": "scale must be non-negative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ x + z\",{\"y\":[1.2,2.3,2.9,4.1],\"x\":[1,2,3,4],\"z\":[5,3,8,1]}]},{\"y\":[1.2,2.3,2.9,4.1],\"x\":[1,2,3,4],\"z\":[5,3,8,1]},{\"scale\":-1}]}",
+"observedMessage": "scale must be non-negative",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "scale is NaN",
+"message": "scale must be a number",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ x + z\",{\"y\":[1.2,2.3,2.9,4.1],\"x\":[1,2,3,4],\"z\":[5,3,8,1]}]},{\"y\":[1.2,2.3,2.9,4.1],\"x\":[1,2,3,4],\"z\":[5,3,8,1]},{\"scale\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 3,
+"when": "scope names a term that is not a term label of the model",
+"message": "scope is not a subset of term labels",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ x + z\",{\"y\":[1.2,2.3,2.9,4.1],\"x\":[1,2,3,4],\"z\":[5,3,8,1]}]},{\"y\":[1.2,2.3,2.9,4.1],\"x\":[1,2,3,4],\"z\":[5,3,8,1]},{\"scope\":\"~ w\"}]}",
+"observedMessage": "scope is not a subset of term labels",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "an option name is not known to drop1",
+"message": "unknown option 'foo' for drop1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ x + z\",{\"y\":[1.2,2.3,2.9,4.1],\"x\":[1,2,3,4],\"z\":[5,3,8,1]}]},{\"y\":[1.2,2.3,2.9,4.1],\"x\":[1,2,3,4],\"z\":[5,3,8,1]},{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for drop1 (known: scale, scope, test, k)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "dunnTest",
+"file": "functions/hypothesis-tests/dunn-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains a key that is not one of the known option names",
+"message": "unknown option 'foo'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.2,2.3,1.8],[\"a\",\"a\",\"b\"],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for dunnTest (known: method, altp)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "dunnettTest",
+"file": "functions/hypothesis-tests/dunnett-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options.alternative is null",
+"message": "'alternative' is null",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.2,2.3,1.8,2.9,3.1,3.6],[\"a\",\"a\",\"a\",\"b\",\"b\",\"b\"],{\"alternative\":null}]}",
+"observedMessage": "option 'alternative' of dunnettTest is null (R's NA); leave it out for its default",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "options.alternative is not a valid or unique alternative name",
+"message": "invalid alternative \"both\" (expected \"two.sided\", \"less\" or \"greater\")",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.2,2.3,1.8,2.9,3.1,3.6],[\"a\",\"a\",\"a\",\"b\",\"b\",\"b\"],{\"alternative\":\"both\"}]}",
+"observedMessage": "invalid alternative \"both\" (expected \"two.sided\", \"less\" or \"greater\")",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "epiSsequb",
+"file": "functions/hypothesis-tests/epi-ssequb.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not among the known options of epiSsequb",
+"message": "unknown option",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.5,0.45,0.1,{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for epiSsequb (known: n, power, r, type, nfractional, alpha, sidedTest)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "epiSsequc",
+"file": "functions/hypothesis-tests/epi-ssequc.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options.sidedTest is given a value other than 1 or 2 (it is validated even though equivalence does not use it)",
+"message": "sidedTest",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[20,21,10,5,{\"sidedTest\":3}]}",
+"observedMessage": "'sidedTest' must be 1 or 2",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "epiSsninfb",
+"file": "functions/hypothesis-tests/epi-ssninfb.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options.sidedTest is given a value other than 1 or 2",
+"message": "sidedTest",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.85,0.65,0.1,{\"n\":120,\"sidedTest\":3}]}",
+"observedMessage": "'sidedTest' must be 1 or 2",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "options contains a key that is not a known option of epiSsninfb",
+"message": "unknown option 'foo' for epiSsninfb",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.85,0.65,0.1,{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for epiSsninfb (known: n, power, r, type, nfractional, alpha, sidedTest)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "epiSsninfc",
+"file": "functions/hypothesis-tests/epi-ssninfc.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options.sidedTest is given a value other than 1 or 2",
+"message": "sidedTest",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.22,0.2,0.1,0.05,{\"sidedTest\":3}]}",
+"observedMessage": "'sidedTest' must be 1 or 2",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "epiSssimpleestb",
+"file": "functions/hypothesis-tests/epi-sssimpleestb.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "Py is not a probability (outside [0, 1])",
+"message": "'Py' must be a probability",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[1.5,0.2]}",
+"observedMessage": "epiSssimpleestb: 'Py' must be a probability",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "error is relative and Py is zero",
+"message": "a relative error needs a positive 'Py'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0,0.2]}",
+"observedMessage": "epiSssimpleestb: a relative error needs a positive 'Py'",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "epsilon is zero or negative",
+"message": "'epsilon' must be positive and finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.15,0]}",
+"observedMessage": "epiSssimpleestb: 'epsilon' must be positive and finite",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "error is neither \"relative\" nor \"absolute\"",
+"message": "'error' must be \"relative\" or \"absolute\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.15,0.2,{\"error\":\"foo\"}]}",
+"observedMessage": "epiSssimpleestb: 'error' must be \"relative\" or \"absolute\"",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "se + sp is not greater than 1",
+"message": "'se' and 'sp' must be probabilities with se + sp > 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.15,0.2,{\"se\":0.5,\"sp\":0.5}]}",
+"observedMessage": "epiSssimpleestb: 'se' and 'sp' must be probabilities with se + sp > 1",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "confLevel is not strictly between 0 and 1",
+"message": "'confLevel' must be strictly between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.15,0.2,{\"confLevel\":1}]}",
+"observedMessage": "epiSssimpleestb: 'confLevel' must be strictly between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "N is zero or negative",
+"message": "'N' must be positive and finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.15,0.2,{\"N\":0}]}",
+"observedMessage": "epiSssimpleestb: 'N' must be positive and finite",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "epiSssimpleestc",
+"file": "functions/hypothesis-tests/epi-sssimpleestc.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "xbar is NaN or infinite",
+"message": "'xbar' must be finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$num\":\"NaN\"},30,10]}",
+"observedMessage": "epiSssimpleestc: 'xbar' must be finite",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "sigma is zero or negative",
+"message": "'sigma' must be positive and finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[200,0,10]}",
+"observedMessage": "epiSssimpleestc: 'sigma' must be positive and finite",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "epsilon is zero or negative",
+"message": "'epsilon' must be positive and finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[200,30,-1]}",
+"observedMessage": "epiSssimpleestc: 'epsilon' must be positive and finite",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "error is neither 'relative' nor 'absolute'",
+"message": "'error' must be \"relative\" or \"absolute\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[200,30,10,{\"error\":\"both\"}]}",
+"observedMessage": "epiSssimpleestc: 'error' must be \"relative\" or \"absolute\"",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "error is relative and xbar is zero",
+"message": "a relative error needs a non-zero 'xbar'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0,30,10]}",
+"observedMessage": "epiSssimpleestc: a relative error needs a non-zero 'xbar'",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "confLevel is 1 or outside (0, 1)",
+"message": "'confLevel' must be strictly between 0 and 1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[200,30,10,{\"confLevel\":1}]}",
+"observedMessage": "epiSssimpleestc: 'confLevel' must be strictly between 0 and 1",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "N is zero or negative",
+"message": "'N' must be positive and finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[200,30,10,{\"N\":0}]}",
+"observedMessage": "epiSssimpleestc: 'N' must be positive and finite",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "epiSssupb",
+"file": "functions/hypothesis-tests/epi-sssupb.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not one of the known epiSssupb options",
+"message": "unknown option 'foo' for epiSssupb",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.5,0.3,0.05,{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for epiSssupb (known: n, power, r, type, nfractional, alpha, sidedTest)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "sidedTest is given a value other than 1 or 2",
+"message": "sidedTest",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.5,0.3,0.05,{\"sidedTest\":3}]}",
+"observedMessage": "'sidedTest' must be 1 or 2",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "epiSssupc",
+"file": "functions/hypothesis-tests/epi-sssupc.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not recognised by epiSssupc",
+"message": "unknown option",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[20,20,10,5,{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for epiSssupc (known: n, power, r, type, nfractional, alpha, sidedTest)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "epsilonSquared",
+"file": "functions/hypothesis-tests/epsilon-squared.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not one of the known epsilonSquared options",
+"message": "unknown option 'foo' for epsilonSquared",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"anova\",\"args\":[{\"$call\":\"lm\",\"args\":[\"y ~ g\",{\"y\":[2.1,3.9,6.2,7.8,10.1,11.8],\"g\":[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"]}]}]},{\"foo\":true}]}",
+"observedMessage": "unknown option 'foo' for epsilonSquared (known: partial, ci, alternative)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "esH",
+"file": "functions/hypothesis-tests/es-h.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "p1 is outside [0, 1]",
+"message": "p1 and p2 must be probabilities in [0, 1]",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[1.5,0.3]}",
+"observedMessage": "p1 and p2 must be probabilities in [0, 1]",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "p2 is outside [0, 1]",
+"message": "p1 and p2 must be probabilities in [0, 1]",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[0.5,-0.2]}",
+"observedMessage": "p1 and p2 must be probabilities in [0, 1]",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "esW1",
+"file": "functions/hypothesis-tests/es-w1.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "p0 and p1 have different lengths",
+"message": "'P0' and 'P1' must have the same length",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0.5,0.5],[0.2,0.3,0.5]]}",
+"observedMessage": "'P0' and 'P1' must have the same length",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "any element of p0 or p1 is outside [0, 1]",
+"message": "'P0' and 'P1' must be probabilities in [0, 1]",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1.5,-0.5],[0.5,0.5]]}",
+"observedMessage": "'P0' and 'P1' must be probabilities in [0, 1]",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "esW2",
+"file": "functions/hypothesis-tests/es-w2.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the matrix is empty, has an empty first row, or has rows of unequal length",
+"message": "'P' must be a non-empty matrix (rows of the same length)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[]]}",
+"observedMessage": "'P' must be a non-empty matrix (rows of the same length)",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a row of the matrix has a different length from the first row",
+"message": "'P' must be a non-empty matrix (rows of the same length)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0.3,0.2],[0.1]]]}",
+"observedMessage": "'P' must be a non-empty matrix (rows of the same length)",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a cell lies outside the interval [0, 1]",
+"message": "'P' must contain probabilities in [0, 1]",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1.5,0.2],[0.1,0.4]]]}",
+"observedMessage": "'P' must contain probabilities in [0, 1]",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "escalc",
+"file": "functions/hypothesis-tests/escalc.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "a correlation is greater than 1 or less than -1",
+"message": "One or more correlations are > 1 or < -1.",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"ZCOR\",{\"ri\":[1.5],\"ni\":[20]}]}",
+"observedMessage": "One or more correlations are > 1 or < -1.",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a required argument of the measure is missing",
+"message": "missing required arguments for measure RR",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[\"RR\",{\"ai\":[1]}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 2,
+"when": "the input vectors for the measure have different lengths",
+"message": "variable lengths differ",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"MD\",{\"m1i\":[1,2],\"sd1i\":[1,1],\"n1i\":[10,10],\"m2i\":[1],\"sd2i\":[1,1],\"n2i\":[10,10]}]}",
+"observedMessage": "variable lengths differ",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "a group size is not greater than 1, or a standard deviation is negative",
+"message": "invalid means, standard deviations, or sample sizes",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"MD\",{\"m1i\":[1],\"sd1i\":[1],\"n1i\":[1],\"m2i\":[2],\"sd2i\":[1],\"n2i\":[10]}]}",
+"observedMessage": "invalid means, standard deviations, or sample sizes",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "a person-time is zero or negative",
+"message": "One or more person-times are not positive.",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"IRR\",{\"x1i\":[1],\"t1i\":[0],\"x2i\":[2],\"t2i\":[3]}]}",
+"observedMessage": "One or more person-times are not positive.",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "the required single-group argument xi is missing for PLO",
+"message": "missing required arguments for measure PLO (xi)",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[\"PLO\",{\"mi\":[2]}]}",
+"observedMessage": "missing required arguments for measure PLO (xi)",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "an option name is not recognised",
+"message": "unknown option 'foo' for escalc",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[\"RR\",{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for escalc (known: ai, bi, ci, di, m1i, sd1i, n1i, m2i, sd2i, n2i, ri, ni, x1i, t1i, x2i, t2i, xi, mi, ti, add, to, drop00)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "etaSquared",
+"file": "functions/hypothesis-tests/eta-squared.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not one of the known etaSquared options",
+"message": "unknown option 'foo' for etaSquared",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ g\",{\"y\":[2.1,3.9,6.2,7.8,10.1,11.8],\"g\":[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"]}]},{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for etaSquared (known: generalized, partial, ci, alternative)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "extractAIC",
+"file": "functions/hypothesis-tests/extract-aic.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "k is not a number (including NaN)",
+"message": "k must be a number",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ x\",{\"y\":[1,2,3,4],\"x\":[1,3,2,5]}]},{\"k\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 1,
+"when": "k is infinite",
+"message": "k must be finite",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ x\",{\"y\":[1,2,3,4],\"x\":[1,3,2,5]}]},{\"k\":{\"$num\":\"Infinity\"}}]}",
+"observedMessage": "k must be finite",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "scale is not a number (including NaN)",
+"message": "scale must be a number",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ x\",{\"y\":[1,2,3,4],\"x\":[1,3,2,5]}]},{\"scale\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 3,
+"when": "scale is negative",
+"message": "scale must be non-negative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ x\",{\"y\":[1,2,3,4],\"x\":[1,3,2,5]}]},{\"scale\":-1}]}",
+"observedMessage": "scale must be non-negative",
+"triggerStatus": "verified"
+}
+]
+}
+]

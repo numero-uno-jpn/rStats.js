@@ -1,0 +1,23 @@
+{
+  "formatVersion": "0.1.0",
+  "functions": [
+    {
+      "function": "dmultinom",
+      "file": "functions/distributions/dmultinom.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "frequency",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "- Counts, a vector of K non-negative integers."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

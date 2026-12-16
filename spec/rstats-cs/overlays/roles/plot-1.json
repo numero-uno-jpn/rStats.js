@@ -1,0 +1,23 @@
+{
+  "formatVersion": "0.1.0",
+  "functions": [
+    {
+      "function": "densityPlotData",
+      "file": "functions/plot/density-plot-data.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.weights": {
+              "dataRole": "weight",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Weights of the observations, non-negative and finite, one per value of x."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

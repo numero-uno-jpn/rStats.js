@@ -1,0 +1,2930 @@
+{
+  "formatVersion": "0.1.0",
+  "functions": [
+    {
+      "function": "betaregConfint",
+      "file": "functions/models/betareg-confint.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the confidence level is not strictly between 0 and 1 (here equal to 1)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.level <= 0 or options.level >= 1",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "the confidence level is not strictly between 0 and 1 (here equal to 0)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.level <= 0 or options.level >= 1",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "betaregPredict",
+      "file": "functions/models/betareg-predict.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "type is not one of the listed prediction types",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "elementwise evaluation is requested and at has neither one value nor one value per row",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "betaregPredict condition 1 (elementwise evaluation is requested and at has neither one value nor one value per row): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 2,
+          "when": "newdata contains a factor level not present in the fitted data",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "betaregPredict condition 2 (newdata contains a factor level not present in the fitted data): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 3,
+          "when": "the number of rows of newdata cannot be determined",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "betaregPredict condition 3 (the number of rows of newdata cannot be determined): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        }
+      ]
+    },
+    {
+      "function": "betaregResiduals",
+      "file": "functions/models/betareg-residuals.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the type option is not one of the listed residual types",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "betareg",
+      "file": "functions/models/betareg.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a response value lies outside the closed interval [0, 1]",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The response column is selected by the left-hand side of a formula, so its name is dynamic. The DSL cannot parse the formula and then use the parsed response name as a data-frame path to check every value against [0, 1]."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a response value equals 0 or 1",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The response column is selected through the model formula and must be scanned for exact boundary values 0 or 1. Formula-driven column resolution and value scanning are not fixed scalar paths."
+          }
+        },
+        {
+          "index": 2,
+          "when": "type is not one of \"ML\", \"BC\", \"BR\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 3,
+          "when": "maxit is not a finite number",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.maxit)",
+            "requires": [
+              "options.maxit"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "the formula has no response",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "betareg condition 4 (the formula has no response): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          }
+        },
+        {
+          "index": 5,
+          "when": "a case weight is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "the response is constant, so the precision has no finite estimate",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The constant-response check needs the distinct-value count of the formula's response column. That column name is determined by parsing the formula, and the DSL cannot resolve it to a fixed data-frame path."
+          }
+        },
+        {
+          "index": 7,
+          "when": "the formula contains an offset() term",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "betareg condition 7 (the formula contains an offset() term): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          }
+        }
+      ]
+    },
+    {
+      "function": "btm",
+      "file": "functions/models/btm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the link name is not one of the allowed links",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the reference player is not among the players of the contests",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The reference player must be checked for membership in the dynamically assembled set of players appearing in the contest records; the DSL has no set-membership or record-iteration predicate."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a player in the contests is missing from the given levels",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "Player identifiers are read from two dynamically named contest columns and then compared with a separately supplied levels list. The DSL cannot dereference a column using a name stored in another option or compute the union of both columns."
+          }
+        },
+        {
+          "index": 3,
+          "when": "the formula names a contest-level variable but no contestCovariates are given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires parsing the formula to identify whether it names a contest-level variable, then checking whether contestCovariates was supplied. The DSL has no formula parser or AST predicate."
+          }
+        },
+        {
+          "index": 4,
+          "when": "the formula has a player covariate but no predictors are given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "btm condition 4 (the formula has a player covariate but no predictors are given): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          }
+        },
+        {
+          "index": 5,
+          "when": "the formula has random player effects but no player covariates",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "btm condition 5 (the formula has random player effects but no player covariates): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          }
+        },
+        {
+          "index": 6,
+          "when": "the predictors do not have one row per player of levels",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The predictor object has dynamically named columns and must have one row per player in levels. The DSL cannot enumerate predictor columns or obtain a data-frame row count."
+          }
+        }
+      ]
+    },
+    {
+      "function": "clmAnova",
+      "file": "functions/models/clm-anova.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "more than one options object is given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For clmAnova, the verifier could not establish that this guard stays false on valid input: the trigger-side result was false, but at least one baseline result was unknown. The expression `length(rest) > 1` has no demonstrated safe separation for \"more than one options object is given\", so it is withdrawn to avoid an uncertain preflight warning."
+          }
+        },
+        {
+          "index": 1,
+          "when": "an options object with type is given together with several fits",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "clmAnova condition 1 (an options object with type is given together with several fits): the check requires enumerating or validating dynamic object keys."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the options object contains a name other than type",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "clmConfint",
+      "file": "functions/models/clm-confint.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "method is neither \"profile\" nor \"wald\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "level is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.level <= 0 or options.level >= 1",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "level is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(options.level)",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "parm names or positions a coefficient that is not among those of the chosen method",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "clmConfint condition 3 (parm names or positions a coefficient that is not among those of the chosen method): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        }
+      ]
+    },
+    {
+      "function": "clmNominalTest",
+      "file": "functions/models/clm-nominal-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known clmNominalTest options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "clmPredict",
+      "file": "functions/models/clm-predict.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "type is not one of the four listed prediction types",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "level is 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.level == 1",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "level is 0",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.level == 0",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "the response in newdata has a level that is not a category of the fit",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "clmPredict condition 3 (the response in newdata has a level that is not a category of the fit): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          }
+        },
+        {
+          "index": 4,
+          "when": "the number of rows in newdata cannot be determined because it has no columns",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "clmPredict condition 4 (the number of rows in newdata cannot be determined because it has no columns): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "clmScaleTest",
+      "file": "functions/models/clm-scale-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known keys of clmScaleTest",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "clm",
+      "file": "functions/models/clm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the link is not one of the supported links",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the threshold structure is not one of the supported structures",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 2,
+          "when": "maxIter is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.maxIter < 0",
+            "requires": [
+              "options.maxIter"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "data is null",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        },
+        {
+          "index": 4,
+          "when": "the response in the formula is numeric rather than a factor",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "clm condition 4 (the response in the formula is numeric rather than a factor): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          }
+        },
+        {
+          "index": 5,
+          "when": "a case weight is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "the length of start differs from the number of parameters (here 2 thresholds plus 1 coefficient)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The required start-vector length depends on the formula's threshold count and the number of design-matrix coefficients after factor expansion. The DSL cannot parse formula terms or derive the expanded parameter count."
+          }
+        },
+        {
+          "index": 7,
+          "when": "a variable has a missing value and naAction is \"fail\"",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "clm condition 7 (a variable has a missing value and naAction is \"fail\"): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          }
+        }
+      ]
+    },
+    {
+      "function": "countsToBinomial",
+      "file": "functions/models/counts-to-binomial.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the table has a row count different from the number of levels",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not sameLength(table, levels)",
+            "requires": [
+              "table",
+              "levels"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "a row of the table has a length different from the number of levels",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires checking the length of every nested row against the number of levels. The DSL can inspect the outer table length but cannot iterate over rows or read each row's length."
+          }
+        }
+      ]
+    },
+    {
+      "function": "cvGlmnet",
+      "file": "functions/models/cv-glmnet.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "y is non-numeric and family is not binomial or multinomial",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "A non-numeric response is supported only with the binomial or multinomial family; validate response type and family compatibility before calling cvGlmnet."
+          }
+        },
+        {
+          "index": 1,
+          "when": "family is binomial and the factor y has three classes",
+          "preflight": {
+            "overloads": [
+              "sig-02"
+            ],
+            "expression": "options.family == \"binomial\" and not anyMissing(y) and countDistinct(y) > 2",
+            "requires": [
+              "options.family",
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "foldid is omitted for a numeric response",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "For a numeric response, foldid is required by this overload; enforce this conditional required-field rule in the ordinary form/schema validator."
+          }
+        },
+        {
+          "index": 3,
+          "when": "foldid length differs from the length of a multinomial response",
+          "preflight": {
+            "overloads": [
+              "sig-02"
+            ],
+            "expression": "options.family == \"multinomial\" and not sameLength(options.foldid, y)",
+            "requires": [
+              "options.family",
+              "options.foldid",
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "foldid defines fewer than three folds",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "not anyMissing(options.foldid) and countDistinct(options.foldid) < 3",
+            "requires": [
+              "options.foldid"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "dummyCoef",
+      "file": "functions/models/dummy-coef.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option key is not one of the known dummyCoef options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "geeAnova",
+      "file": "functions/models/gee-anova.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the reduced model is not fitted to the same observations and clusters as the full model",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "geeAnova condition 0 (the reduced model is not fitted to the same observations and clusters as the full model): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the reduced model's term labels are not a proper nested prefix of the full model's term labels",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "geeAnova condition 1 (the reduced model's term labels are not a proper nested prefix of the full model's term labels): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the test option is given as a value other than \"Wald\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "For geeAnova, the test option must be the literal value \"Wald\"; reject other values in the form validator before invocation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "geePredict",
+      "file": "functions/models/gee-predict.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "newdata contains a factor level not seen in the fitted data",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "geePredict condition 0 (newdata contains a factor level not seen in the fitted data): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 1,
+          "when": "newoffset length differs from the number of retained rows",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "newoffset must match the number of rows retained after newdata's missing-row handling. The DSL has no data-frame row-count or retained-row-count accessor, so length(newdata) would not represent the required count."
+          }
+        }
+      ]
+    },
+    {
+      "function": "geeSummary",
+      "file": "functions/models/gee-summary.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key that geeSummary does not accept",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "geeVcov",
+      "file": "functions/models/gee-vcov.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not a known geeVcov option",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "geeglm",
+      "file": "functions/models/geeglm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.id is not given",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The cluster identifier option id is required for geeglm; enforce required-field validation before calling the function."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the family is negative.binomial",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The selected family is the unsupported negative-binomial family for geeglm; constrain the family selector to the families this function supports."
+          }
+        },
+        {
+          "index": 2,
+          "when": "epsilon is not a positive finite number",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(options.epsilon) and options.epsilon > 0)",
+            "requires": [
+              "options.epsilon"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "corstr is userdefined and zcor is not given",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "When corstr is userdefined, zcor is conditionally required; enforce this dependent required-field rule in the ordinary form/schema validator."
+          }
+        },
+        {
+          "index": 4,
+          "when": "a weight is negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for geeglm#4 evaluates false under `allFinite(options.weights) and not allNonNegativeFinite(options.weights)`, so the expression misses the observed condition \"a weight is negative\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
+          }
+        },
+        {
+          "index": 5,
+          "when": "scale.fix is true and scale.value is not positive",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The options object declares `scale.fix` and `scale.value` as literal keys containing dots, not as a nested `scale` object. The preflight path grammar splits dots into object traversal, so `options.scale.value` cannot address the declared `scale.value` key safely. Keep the dependent scale.fix / scale.value check in the function validator rather than reading a nonexistent nested path."
+          }
+        },
+        {
+          "index": 6,
+          "when": "corstr is not one of the supported working correlations",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 7,
+          "when": "std.err is given as a value other than \"san.se\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "getInitial",
+      "file": "functions/models/get-initial.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the formula does not contain a self-starting model (an SS... call)",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "getInitial condition 0 (the formula does not contain a self-starting model (an SS... call)): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the response y is constant over more than one row",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "getInitial condition 1 (the response y is constant over more than one row): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        }
+      ]
+    },
+    {
+      "function": "glmNbAnova",
+      "file": "functions/models/glm-nb-anova.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fewer than two fits are given",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "For glmNbAnova, the verifier could not establish that this guard stays false on valid input: the trigger-side result was false, but at least one baseline result was unknown. The expression `length(fits) < 2` has no demonstrated safe separation for \"fewer than two fits are given\", so it is withdrawn to avoid an uncertain preflight warning."
+          }
+        },
+        {
+          "index": 1,
+          "when": "one of the arguments is not a fit of glmNb",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "glmNbAnova condition 1 (one of the arguments is not a fit of glmNb): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the fits do not have the same number of observations",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The observation counts belong to two fitted model objects. Comparing their effective sample sizes requires reading fit metadata that is not exposed as a fixed scalar argument."
+          }
+        }
+      ]
+    },
+    {
+      "function": "glmNb",
+      "file": "functions/models/glm-nb.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "maxit is zero or negative",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "options.maxit <= 0",
+            "requires": [
+              "options.maxit"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "initTheta is zero, negative or infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "not (isFinite(options.initTheta) and options.initTheta > 0)",
+            "requires": [
+              "options.initTheta"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "all responses are zero",
+          "preflight": {
+            "overloads": [
+              "sig-02"
+            ],
+            "expression": "length(y) > 0 and countNonZero(y) == 0",
+            "requires": [
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "a response is negative",
+          "preflight": {
+            "overloads": [
+              "sig-02"
+            ],
+            "expression": "allFinite(y) and not allNonNegativeFinite(y)",
+            "requires": [
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "a variable of the model has a missing value and naAction is \"fail\"",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "glmNb condition 4 (a variable of the model has a missing value and naAction is \"fail\"): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        }
+      ]
+    },
+    {
+      "function": "glm",
+      "file": "functions/models/glm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "An options object contains an unrecognized top-level or nested family/link key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "naAction is not omit, exclude, or fail",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 2,
+          "when": "The selected family and link combination is unsupported",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The selected family/link pair is outside the supported combinations; validate the family and link together in the ordinary form-choice/schema validator."
+          }
+        },
+        {
+          "index": 3,
+          "when": "A formula is syntactically invalid or contains unsupported terms",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "glm condition 3 (A formula is syntactically invalid or contains unsupported terms): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 4,
+          "when": "A row contains missing values and naAction is fail",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "glm condition 4 (A row contains missing values and naAction is fail): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 5,
+          "when": "Prior weights contain negative values",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for glm#5 evaluates false under `allFinite(options.weights) and not allNonNegativeFinite(options.weights)`, so the expression misses the observed condition \"Prior weights contain negative values\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
+          }
+        },
+        {
+          "index": 6,
+          "when": "epsilon is non-positive or non-finite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for glm#6 evaluates false under `not (isFinite(options.epsilon) and options.epsilon > 0)`, so the expression misses the observed condition \"epsilon is non-positive or non-finite\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
+          }
+        },
+        {
+          "index": 7,
+          "when": "maxit is non-positive or non-finite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for glm#7 evaluates false under `not (isFinite(options.maxit) and options.maxit > 0)`, so the expression misses the observed condition \"maxit is non-positive or non-finite\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
+          }
+        },
+        {
+          "index": 8,
+          "when": "Prior weights contain a non-finite value",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for glm#8 evaluates false under `not allFinite(options.weights)`, so the expression misses the observed condition \"Prior weights contain a non-finite value\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
+          }
+        },
+        {
+          "index": 9,
+          "when": "An offset contains a non-finite value",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for glm#9 evaluates false under `not allFinite(options.offset)`, so the expression misses the observed condition \"An offset contains a non-finite value\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
+          }
+        },
+        {
+          "index": 10,
+          "when": "The number of weights or offsets differs from the number of response rows",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for glm#10 evaluates false under `(options.weights != null and not sameLength(options.weights, y)) or (options.offset != null and not sameLength(options.offset, y))`, so the expression misses the observed condition \"The number of weights or offsets differs from the number of response rows\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
+          }
+        }
+      ]
+    },
+    {
+      "function": "glmnetCoef",
+      "file": "functions/models/glmnet-coef.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "s contains a zero or negative value",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "(isFinite(s) and s <= 0) or (allFinite(s) and (not allNonNegativeFinite(s) or countNonZero(s) < length(s)))",
+            "requires": [
+              "s"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "s contains NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "anyMissing(s)",
+            "requires": [
+              "s"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "s contains positive infinity",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "s may be either a scalar or a vector, and the condition is positive-Infinity-specific. allFinite/isFinite also reject NaN and negative Infinity; the DSL has no positive-Infinity-only aggregate for this scalar-or-vector union."
+          }
+        }
+      ]
+    },
+    {
+      "function": "glmnetPredict",
+      "file": "functions/models/glmnet-predict.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a row of newx has a different number of columns than the fitted model",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "glmnetPredict condition 0 (a row of newx has a different number of columns than the fitted model): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a penalty value s is zero",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02",
+              "sig-03"
+            ],
+            "expression": "(isFinite(options.s) and options.s == 0) or (allFinite(options.s) and countNonZero(options.s) < length(options.s))",
+            "requires": [
+              "options.s"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "type is \"class\" for a gaussian fit",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The class prediction type is not supported for a gaussian fit; restrict the type selector according to the fitted family."
+          }
+        },
+        {
+          "index": 3,
+          "when": "the offset length differs from the number of rows of newx",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02",
+              "sig-03"
+            ],
+            "expression": "not sameLength(options.offset, newx)",
+            "requires": [
+              "options.offset",
+              "newx"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "a multinomial fit is given a nonzero offset",
+          "preflight": {
+            "overloads": [
+              "sig-02",
+              "sig-03"
+            ],
+            "expression": "fit.family == \"multinomial\" and countNonZero(options.offset) > 0",
+            "requires": [
+              "fit",
+              "options.offset"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "glmnet",
+      "file": "functions/models/glmnet.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "alpha lies outside the closed interval from 0 to 1",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02",
+              "sig-03"
+            ],
+            "expression": "options.alpha < 0 or options.alpha > 1",
+            "requires": [
+              "options.alpha"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "the predictor matrix has fewer than two rows or columns, or its rows have unequal length",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition combines a minimum row count, a minimum column count, and equal lengths for every nested row. The DSL can read the outer length but cannot index rows or inspect all nested row lengths."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a predictor or numeric response value is not finite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x) or not allFinite(y)",
+            "requires": [
+              "x",
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "a binomial response value lies outside [0, 1]",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The binomial response is a numeric vector and must be elementwise within [0, 1]. allNonNegativeFinite can detect negative values but there is no aggregate upper-bound predicate to detect values greater than 1 across the vector."
+          }
+        },
+        {
+          "index": 4,
+          "when": "a labelled response is given with the gaussian family",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "A labelled response is incompatible with the gaussian family; validate the response representation and family together in the ordinary form/schema validator."
+          }
+        },
+        {
+          "index": 5,
+          "when": "a lower coefficient limit is positive",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "lowerLimits accepts either a scalar or a vector and the error is triggered by any positive element. The DSL has no any-greater-than aggregate for a mixed-sign vector; allNonNegativeFinite only helps when every element is nonnegative."
+          }
+        },
+        {
+          "index": 6,
+          "when": "a poisson response is all zero, so the intercept has no finite estimate",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.family == \"poisson\" and length(y) > 0 and countNonZero(y) == 0",
+            "requires": [
+              "options.family",
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "line",
+      "file": "functions/models/line.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fewer than two usable pairs remain",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The check counts rows where both x and y remain usable after pairwise missing-value removal. Independent vector lengths or missingness flags cannot determine the number of complete pairs."
+          }
+        },
+        {
+          "index": 1,
+          "when": "x and y have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not sameLength(x, y)",
+            "requires": [
+              "x",
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "iter is not a positive integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isInteger(options.iter) and options.iter > 0)",
+            "requires": [
+              "options.iter"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "loglin",
+      "file": "functions/models/loglin.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a count in the table is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "allFinite(table.counts) and not allNonNegativeFinite(table.counts)",
+            "requires": [
+              "table"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "the starting table has a different length from the table counts",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not sameLength(options.start, table.counts)",
+            "requires": [
+              "options.start",
+              "table"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "eps is zero or negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.eps <= 0",
+            "requires": [
+              "options.eps"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "iter is not a positive integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isInteger(options.iter) and options.iter > 0)",
+            "requires": [
+              "options.iter"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "loglmAnova",
+      "file": "functions/models/loglm-anova.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "no fits are given",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "For loglmAnova, the verifier could not establish that this guard stays false on valid input: the trigger-side result was false, but at least one baseline result was unknown. The expression `length(fits) == 0` has no demonstrated safe separation for \"no fits are given\", so it is withdrawn to avoid an uncertain preflight warning."
+          }
+        }
+      ]
+    },
+    {
+      "function": "loglmResiduals",
+      "file": "functions/models/loglm-residuals.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.type is not one of \"deviance\", \"pearson\", \"response\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "loglm",
+      "file": "functions/models/loglm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a starting table is given whose length differs from the number of table cells",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The expected number of table cells is the product of the entries in the table's dimension vector. The DSL has no vector reduction/product or indexed access to multiply all dimension entries."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a data frame is given and the formula has no left-hand side holding the frequencies",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "loglm condition 1 (a data frame is given and the formula has no left-hand side holding the frequencies): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the frequency variable named on the left of the formula is not in the data frame",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "loglm condition 2 (the frequency variable named on the left of the formula is not in the data frame): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a variable named in the formula is not in the data frame",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "loglm condition 3 (a variable named in the formula is not in the data frame): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 4,
+          "when": "a frequency in the data frame is negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The frequency column is named by the formula's response term, so the relevant values are not available under a fixed data-frame path. The DSL cannot parse the formula and dynamically select that column."
+          }
+        },
+        {
+          "index": 5,
+          "when": "a factor value is not among the levels given in options.levels",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The factor values in formula-selected data columns must be checked for membership in options.levels. The DSL has no dynamic formula-column lookup or elementwise membership predicate."
+          }
+        },
+        {
+          "index": 6,
+          "when": "an option name is not recognised by loglm",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "mleConfint",
+      "file": "functions/models/mle-confint.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the first argument is not a fit returned by mle",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "mleConfint condition 0 (the first argument is not a fit returned by mle): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        }
+      ]
+    },
+    {
+      "function": "mleProfile",
+      "file": "functions/models/mle-profile.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fit is not the result of mle",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "mleProfile condition 0 (fit is not the result of mle): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 1,
+          "when": "which contains an index outside the free parameters",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The valid index range is determined by the fitted model's free-parameter vector; it is not a fixed scalar input and requires inspecting the fit's parameterization."
+          }
+        },
+        {
+          "index": 2,
+          "when": "zmax is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(options.zmax)",
+            "requires": [
+              "options.zmax"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "alpha equals 1, so zmax = qnorm(0) is -Infinity",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.alpha == 1",
+            "requires": [
+              "options.alpha"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "mle",
+      "file": "functions/models/mle.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a name in `fixed` is not a parameter named in `start`",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "mle condition 0 (a name in `fixed` is not a parameter named in `start`): the check requires enumerating or validating dynamic object keys."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a name in `lower` or `upper` is not a parameter named in `start`",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "mle condition 1 (a name in `lower` or `upper` is not a parameter named in `start`): the check requires enumerating or validating dynamic object keys."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the likelihood is flat in some direction at the optimum, so the Hessian is singular",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "mle condition 2 (the likelihood is flat in some direction at the optimum, so the Hessian is singular): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 3,
+          "when": "`nobs` is not a whole number",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isInteger(options.nobs)",
+            "requires": [
+              "options.nobs"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "modelTables",
+      "file": "functions/models/model-tables.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the fit is a weighted fit",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "Whether the model was fitted with weights is stored in the fitted model frame/call and is not exposed as a stable scalar argument to modelTables."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a name in cterms is not a term of the model",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "modelTables condition 1 (a name in cterms is not a term of the model): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 2,
+          "when": "type is neither 'effects' nor 'means'",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "multinomAnova",
+      "file": "functions/models/multinom-anova.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fewer than two fits are given",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(fits) < 2",
+            "requires": [
+              "fits"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "a fit was made from a different number of observations or has a different number of response levels",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "Observation counts and response-level sets must be compared across fitted multinomial models. Those values are retained inside each fit and require inspecting the fitted objects."
+          }
+        }
+      ]
+    },
+    {
+      "function": "multinomConfint",
+      "file": "functions/models/multinom-confint.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.level is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.level <= 0 or options.level >= 1",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "options.level is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(options.level)",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "options contains a key that is not a known option of multinomConfint",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "multinomPredict",
+      "file": "functions/models/multinom-predict.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "type is neither \"class\" nor \"probs\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "newdata is not a data frame whose number of rows can be determined",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "multinomPredict condition 1 (newdata is not a data frame whose number of rows can be determined): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 2,
+          "when": "newdata lacks a predictor variable of the fitted model",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "multinomPredict condition 2 (newdata lacks a predictor variable of the fitted model): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        }
+      ]
+    },
+    {
+      "function": "multinom",
+      "file": "functions/models/multinom.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "decay is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.decay < 0",
+            "requires": [
+              "options.decay"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "maxit is not a positive integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isInteger(options.maxit) and options.maxit > 0)",
+            "requires": [
+              "options.maxit"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "the formula has no response",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "multinom condition 2 (the formula has no response): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a weight is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "naAction is \"fail\" and a model variable has a missing value",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "multinom condition 4 (naAction is \"fail\" and a model variable has a missing value): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 5,
+          "when": "the response has fewer than two classes",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The number of response classes is derived from the observed response values or factor levels after formula/data resolution; the DSL cannot enumerate those dynamic classes."
+          }
+        },
+        {
+          "index": 6,
+          "when": "the formula contains an offset() term",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "multinom condition 6 (the formula contains an offset() term): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          }
+        }
+      ]
+    },
+    {
+      "function": "negativeBinomial",
+      "file": "functions/models/negative-binomial.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "theta is not positive",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "theta <= 0",
+            "requires": [
+              "theta"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "theta is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(theta)",
+            "requires": [
+              "theta"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "nlsAnova",
+      "file": "functions/models/nls-anova.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fewer than two fitted models are passed",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "For nlsAnova, the verifier could not establish that this guard stays false on valid input: the trigger-side result was false, but at least one baseline result was unknown. The expression `length(fits) < 2` has no demonstrated safe separation for \"fewer than two fitted models are passed\", so it is withdrawn to avoid an uncertain preflight warning."
+          }
+        },
+        {
+          "index": 1,
+          "when": "fits have different responses, rows or weights",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "Response identity, retained rows, and weights must be compared across nonlinear-model fits; these are fit-frame properties, not fixed scalar arguments."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a parameter of the first fit is missing from the second fit",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "nlsAnova condition 2 (a parameter of the first fit is missing from the second fit): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 3,
+          "when": "the second fit has no more parameters than the first",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "nlsAnova condition 3 (the second fit has no more parameters than the first): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        }
+      ]
+    },
+    {
+      "function": "nlsConfint",
+      "file": "functions/models/nls-confint.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "level is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.level <= 0 or options.level >= 1",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "level is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(options.level)",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "method is neither 'profile' nor 'wald'",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a name in parm is not a parameter of the fitted model",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "nlsConfint condition 3 (a name in parm is not a parameter of the fitted model): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        }
+      ]
+    },
+    {
+      "function": "nlsPredict",
+      "file": "functions/models/nls-predict.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the columns of newdata do not all have the same length",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition compares the lengths of all columns in newdata. The DSL has no data-frame column enumeration or row-count accessor, so it cannot verify that every column has the same length."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a variable used in the fitted expression is missing from newdata",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "nlsPredict condition 1 (a variable used in the fitted expression is missing from newdata): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        }
+      ]
+    },
+    {
+      "function": "nls",
+      "file": "functions/models/nls.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the formula is not a string",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "formula must be a string; enforce the primitive argument-type check in the ordinary form/schema validator."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the formula contains more than one '~'",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "nls condition 1 (the formula contains more than one '~'): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          }
+        },
+        {
+          "index": 2,
+          "when": "no start is given and the formula has no self-starting SS model",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "nls condition 2 (no start is given and the formula has no self-starting SS model): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a starting value is infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The starting values are stored in a named object whose keys depend on the model parameters. allFinite could inspect the values but would also reject NaN, whereas this condition isolates Infinity; the DSL cannot safely enumerate the parameter values and distinguish the non-finite cases."
+          }
+        },
+        {
+          "index": 4,
+          "when": "a response or predictor value is infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The response and predictor columns are selected by names parsed from the formula and data frame. A recursive allFinite check on the whole data frame would also inspect nonnumeric factor/string columns and cannot isolate Infinity from NaN."
+          }
+        },
+        {
+          "index": 5,
+          "when": "lower or upper bounds are given with the default algorithm",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for nls#5 evaluates false under `options.algorithm == \"default\" and (options.lower != null or options.upper != null)`, so the expression misses the observed condition \"lower or upper bounds are given with the default algorithm\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
+          }
+        },
+        {
+          "index": 6,
+          "when": "control.maxiter is not a positive integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isInteger(options.control.maxiter) and options.control.maxiter > 0)",
+            "requires": [
+              "options.control"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 7,
+          "when": "the response does not contain a single formula side with a nonempty right-hand side",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "nls condition 7 (the response does not contain a single formula side with a nonempty right-hand side): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          }
+        }
+      ]
+    },
+    {
+      "function": "polrAnova",
+      "file": "functions/models/polr-anova.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a single polr fit is passed",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "For polrAnova, the verifier could not establish that this guard stays false on valid input: the trigger-side result was false, but at least one baseline result was unknown. The expression `length(fits) == 1` has no demonstrated safe separation for \"a single polr fit is passed\", so it is withdrawn to avoid an uncertain preflight warning."
+          }
+        },
+        {
+          "index": 1,
+          "when": "no fits are passed",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "For polrAnova, the verifier could not establish that this guard stays false on valid input: the trigger-side result was false, but at least one baseline result was unknown. The expression `length(fits) == 0` has no demonstrated safe separation for \"no fits are passed\", so it is withdrawn to avoid an uncertain preflight warning."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the smaller model contains a term that the larger model does not contain",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "polrAnova condition 2 (the smaller model contains a term that the larger model does not contain): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        }
+      ]
+    },
+    {
+      "function": "polrConfint",
+      "file": "functions/models/polr-confint.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "method is neither \"profile\" nor \"wald\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "level is 1, which is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.level == 1",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "level is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(options.level)",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "fit is an object that was not created by polr and has no covariance matrix",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "polrConfint condition 3 (fit is an object that was not created by polr and has no covariance matrix): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "polrPredict",
+      "file": "functions/models/polr-predict.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "type is neither \"class\" nor \"probs\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a factor predictor in newdata has a level not seen when fitting",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The allowed factor levels are stored in the fitted model's xlevels; comparing newdata values against them requires reading fit metadata and factor-level sets."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a variable used in the formula is missing from newdata",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "polrPredict condition 2 (a variable used in the formula is missing from newdata): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          }
+        },
+        {
+          "index": 3,
+          "when": "rowNames length differs from the number of rows in newdata",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "rowNames length must be compared with the number of rows in a data-frame object. The DSL cannot enumerate its columns or obtain its row count."
+          }
+        },
+        {
+          "index": 4,
+          "when": "newdata has no columns, so the number of rows cannot be determined",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "polrPredict condition 4 (newdata has no columns, so the number of rows cannot be determined): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 5,
+          "when": "rowNames is given without newdata and its length differs from the number of fitted observations",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "When newdata is absent, the expected rowNames length is the number of observations retained in the fitted model frame; that count is stored in fit metadata."
+          }
+        }
+      ]
+    },
+    {
+      "function": "polrSummary",
+      "file": "functions/models/polr-summary.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fit was not created by polr, so it carries no covariance information (here, an lm result is passed)",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "polrSummary condition 0 (fit was not created by polr, so it carries no covariance information (here, an lm result is passed)): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "polrVcov",
+      "file": "functions/models/polr-vcov.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the fit argument was not created by polr (it has no stored covariance)",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "polrVcov condition 0 (the fit argument was not created by polr (it has no stored covariance)): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        }
+      ]
+    },
+    {
+      "function": "polr",
+      "file": "functions/models/polr.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.maxit is not a positive integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isInteger(options.maxit) and options.maxit > 0)",
+            "requires": [
+              "options.maxit"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "options.method is not one of the five supported links",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the formula has an offset() term and options.offset is also given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "polr condition 2 (the formula has an offset() term and options.offset is also given): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          }
+        },
+        {
+          "index": 3,
+          "when": "the response column is numeric rather than a factor",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "polr condition 3 (the response column is numeric rather than a factor): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 4,
+          "when": "the response factor has fewer than three levels",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The response factor is selected by the formula's left-hand side and its levels are stored in the data/factor metadata. The DSL cannot parse the formula and resolve that response column."
+          }
+        },
+        {
+          "index": 5,
+          "when": "a prior weight is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allNonNegativeFinite(options.weights)",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "an offset value is infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "polr condition 6 concerns an infinite offset value. The available aggregate finite check also rejects NaN; the missing-value check cannot isolate Infinity when both occur in the offset vector, so a safe exact guard is unavailable."
+          }
+        },
+        {
+          "index": 7,
+          "when": "options.start is given for a design with aliased (duplicate) columns",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "polr condition 7 (options.start is given for a design with aliased (duplicate) columns): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "proj",
+      "file": "functions/models/proj.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not a known proj option",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "psiBisquare",
+      "file": "functions/models/psi-bisquare.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the tuning constant c is zero or negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.c <= 0",
+            "requires": [
+              "options.c"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "the tuning constant c is infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.c)",
+            "requires": [
+              "options.c"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "psiHampel",
+      "file": "functions/models/psi-hampel.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the corners do not satisfy 0 < a < b < c",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "isFinite(options.a) and isFinite(options.b) and isFinite(options.c) and not (options.a > 0 and options.b > options.a and options.c > options.b)",
+            "requires": [
+              "options.a",
+              "options.b",
+              "options.c"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "a corner is not finite (for example c is Infinity)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(options.a) and isFinite(options.b) and isFinite(options.c))",
+            "requires": [
+              "options.a",
+              "options.b",
+              "options.c"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "psiHuber",
+      "file": "functions/models/psi-huber.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the tuning constant k is zero",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.k == 0",
+            "requires": [
+              "options.k"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "the tuning constant k is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.k < 0",
+            "requires": [
+              "options.k"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "the tuning constant k is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(options.k)",
+            "requires": [
+              "options.k"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "the tuning constant k is infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition is Infinity-specific for options.k. isFinite rejects both Infinity and NaN, and the DSL has no Infinity-only predicate; using not isFinite would conflate this condition with the separate NaN case."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qvcalc",
+      "file": "functions/models/qvcalc.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the object has fewer than 3 levels",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "For qvcalc, the verifier could not establish that this guard stays false on valid input: the trigger-side result was true, but at least one baseline result was unknown. The expression `length(object.ability) < 3 or length(object.estimate) < 3` has no demonstrated safe separation for \"the object has fewer than 3 levels\", so it is withdrawn to avoid an uncertain preflight warning."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the covariance matrix contains a non-finite value",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(object.vcov)",
+            "requires": [
+              "object"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "rlmSummary",
+      "file": "functions/models/rlm-summary.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an options key that is not recognised by rlmSummary is supplied",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The `rlmSummary` options object contains an undeclared key; validate option names against the function's declared option set before invocation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rlmVcov",
+      "file": "functions/models/rlm-vcov.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key that rlmVcov does not accept",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rlm",
+      "file": "functions/models/rlm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "method is neither \"M\" nor \"MM\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "maxit is not a positive integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isInteger(options.maxit) and options.maxit > 0)",
+            "requires": [
+              "options.maxit"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "an observation weight is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "the formula has no response",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "rlm condition 3 (the formula has no response): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          }
+        },
+        {
+          "index": 4,
+          "when": "naAction is \"fail\" and a model variable contains a missing value",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "rlm condition 4 (naAction is \"fail\" and a model variable contains a missing value): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 5,
+          "when": "init is a string other than \"ls\" or \"lts\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "A string init value must be ls or lts; numeric starting vectors are a separate accepted form, so validate the string branch with the ordinary form-choice control."
+          }
+        },
+        {
+          "index": 6,
+          "when": "psi is \"hampel\" and the corners are not ordered 0 < a < b < c",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The rule depends on selecting the Hampel psi function and then checking the ordered tuning corners 0 < a < b < c. The psi input may be a function object, so its identity cannot be safely reduced to a fixed scalar path."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rqAnova",
+      "file": "functions/models/rq-anova.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the two fits do not both have exactly one tau, or their taus differ",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition compares the tau vectors retained by two quantile-regression fits, including their lengths and elementwise equality; the fit model objects are required."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the reduced fit has a different number of observations than fit",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "rqAnova condition 1 (the reduced fit has a different number of observations than fit): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the reduced model has a column that is not in fit, so it is not a strict submodel",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "rqAnova condition 2 (the reduced model has a column that is not in fit, so it is not a strict submodel): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rqPredictInterval",
+      "file": "functions/models/rq-predict-interval.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "level is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.level <= 0 or options.level >= 1",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "type is \"percentile\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "type is restricted to the supported interval methods; percentile is not a supported method for rqPredictInterval, so reject it with the ordinary form-choice validator."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the direct bandwidth h places tau minus h or tau plus h outside the unit interval",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The direct interval bandwidth is computed internally from the fit's retained response count, fitted tau, and requested level. It is not a supplied scalar option, and the DSL cannot call the bandwidth calculation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rqSummary",
+      "file": "functions/models/rq-summary.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "se is neither \"rank\" nor \"nid\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "iid is given as a value that is not true or false",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 2,
+          "when": "se is \"rank\" and iid is false",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.se == \"rank\" and options.iid == false",
+            "requires": [
+              "options.se",
+              "options.iid"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "level is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.level <= 0 or options.level >= 1",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "level is NaN",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "level is NaN specifically. isFinite rejects both NaN and Infinity, and the DSL has no NaN-only predicate; using not isFinite would conflate this case with the separate out-of-range level condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rq",
+      "file": "functions/models/rq.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "tau contains a value that is not strictly between 0 and 1",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "tau accepts either a scalar or a vector, and every value must be strictly inside (0, 1). The DSL has no aggregate predicate for checking both lower and upper bounds across a vector."
+          }
+        },
+        {
+          "index": 1,
+          "when": "method is neither 'br' nor 'fn'",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 2,
+          "when": "maxit is not a positive integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isInteger(options.maxit) and options.maxit > 0)",
+            "requires": [
+              "options.maxit"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "eps is not positive and finite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(options.eps) and options.eps > 0)",
+            "requires": [
+              "options.eps"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "the formula contains an offset() term",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "rq condition 4 (the formula contains an offset() term): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          }
+        },
+        {
+          "index": 5,
+          "when": "the formula has no response (no left-hand side)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "rq condition 5 (the formula has no response (no left-hand side)): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          }
+        },
+        {
+          "index": 6,
+          "when": "a weight is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 7,
+          "when": "the design matrix is singular, for example a constant predictor with an intercept",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "rq condition 7 (the design matrix is singular, for example a constant predictor with an intercept): a numerical result or data-derived quantity must first be computed."
+          }
+        }
+      ]
+    },
+    {
+      "function": "seContrast",
+      "file": "functions/models/se-contrast.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "contrast is an empty list",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(contrast) == 0",
+            "requires": [
+              "contrast"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "options.coef has a different number of values from the number of groups",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "seContrast condition 1 (options.coef has a different number of values from the number of groups): the check requires enumerating or validating dynamic object keys."
+          }
+        },
+        {
+          "index": 2,
+          "when": "options.coef does not sum to 0",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "seContrast condition 2 (options.coef does not sum to 0): the check requires enumerating or validating dynamic object keys."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a group is shorter than the number of rows of the data",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "seContrast condition 3 (a group is shorter than the number of rows of the data): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 4,
+          "when": "a column of numeric weights does not sum to zero",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "Each numeric contrast column must be summed and checked for a zero total. The DSL has no sum/reduction predicate for matrix columns."
+          }
+        },
+        {
+          "index": 5,
+          "when": "the fitted model has no residual degrees of freedom",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "Residual degrees of freedom are derived from the fitted model's residual state and design matrix; they are not available as a fixed scalar input to seContrast."
+          }
+        }
+      ]
+    },
+    {
+      "function": "thetaMd",
+      "file": "functions/models/theta-md.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the lengths of y and mu differ",
+          "preflight": {
+            "overloads": [
+              "sig-02"
+            ],
+            "expression": "not sameLength(y, mu)",
+            "requires": [
+              "y",
+              "mu"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "a prior weight is negative",
+          "preflight": {
+            "overloads": [
+              "sig-02"
+            ],
+            "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "an option name is not recognised",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "thetaMl",
+      "file": "functions/models/theta-ml.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "y and mu have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-02"
+            ],
+            "expression": "not sameLength(y, mu)",
+            "requires": [
+              "y",
+              "mu"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "all counts in y are zero",
+          "preflight": {
+            "overloads": [
+              "sig-02"
+            ],
+            "expression": "length(y) > 0 and countNonZero(y) == 0",
+            "requires": [
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "a count in y is negative",
+          "preflight": {
+            "overloads": [
+              "sig-02"
+            ],
+            "expression": "allFinite(y) and not allNonNegativeFinite(y)",
+            "requires": [
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "a mean in mu is not positive",
+          "preflight": {
+            "overloads": [
+              "sig-02"
+            ],
+            "expression": "allFinite(mu) and (not allNonNegativeFinite(mu) or countNonZero(mu) < length(mu))",
+            "requires": [
+              "mu"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "a prior weight is negative",
+          "preflight": {
+            "overloads": [
+              "sig-02"
+            ],
+            "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "thetaMm",
+      "file": "functions/models/theta-mm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "y and mu have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-02"
+            ],
+            "expression": "not sameLength(y, mu)",
+            "requires": [
+              "y",
+              "mu"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "an option name is not recognised",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a prior weight is negative",
+          "preflight": {
+            "overloads": [
+              "sig-02"
+            ],
+            "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    }
+  ]
+}

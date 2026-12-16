@@ -43,6 +43,7 @@ const contracts = await Promise.all(catalog.catalog.map(async (entry) => {
     symbol: implementation?.symbol ?? null,
     status: entry.status ?? "draft",
     overloads: spec.contract?.overloads ?? [],
+    errors: spec.errors ?? {},
     controls: spec.interface?.controls ?? [],
   };
 }));
@@ -692,6 +693,8 @@ function flattenControls(parameters, contractArguments, hints, context) {
       ...(requiresApplicationAdapter(widget) ? { requiresAdapter: true } : {}),
       source: hint ? "contract-ui-hint" : descriptor ? "contract+typescript" : shape?.preset ? "ui-preset+typescript" : "typescript",
       ...(shape?.preset?.commonType ? { semanticType: shape.preset.commonType } : {}),
+      ...(descriptor?.dataRole ? { semanticRole: descriptor.dataRole } : {}),
+      ...(Array.isArray(descriptor?.acceptedScales) ? { acceptedScales: descriptor.acceptedScales } : {}),
       label,
       labelSource,
       help,
@@ -919,6 +922,8 @@ const functions = [...unique.values()].sort((a, b) =>
       signature: signature.text,
       handAuthoredUiHints: hints,
       contractArguments: contractOverload?.arguments ?? [],
+      ...(contractOverload?.columnRoles ? { columnRoles: contractOverload.columnRoles } : {}),
+      ...(contractOverload ? { preflightConditions: (contract?.errors?.conditions ?? []).filter((condition) => condition.preflight?.overloads?.includes(contractOverload.id)).map((condition) => ({ when: condition.when, overloads: condition.preflight.overloads, expression: condition.preflight.expression, requires: condition.preflight.requires, status: condition.preflight.status, certainty: condition.preflight.certainty })) } : {}),
       controls,
       controlExclusions: excludedPaths,
       contractOverloadId: contractOverload?.id ?? null,

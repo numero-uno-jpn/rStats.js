@@ -1,0 +1,922 @@
+[
+{
+"function": "balTab",
+"file": "functions/causal/bal-tab.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(tr: readonly (boolean | null | number | string)[], covariates: Readonly<Record<string, readonly number[] | readonly string[]>>, options?: BalTabOptions): BalTabResult",
+"arguments": [
+{
+"id": "tr",
+"type": "typescript-type",
+"tsType": "readonly (boolean | null | number | string)[]",
+"required": true,
+"description": "- the binary treatment assignment, one value per unit (0/1 or booleans; with `levels.tr`, any two values)."
+},
+{
+"id": "covariates",
+"type": "typescript-type",
+"tsType": "Readonly<Record<string, readonly number[] | readonly string[]>>",
+"required": true,
+"description": "- named numeric or categorical covariate columns to assess."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "BalTabOptions",
+"required": false,
+"description": "- an optional matching or weighting result and balance-display settings.",
+"options": [
+{
+"id": "match",
+"type": "typescript-type",
+"tsType": "MatchResult",
+"description": "The result of {@link match}: gives the weights ({@link matchWeights}), the estimand and, with a caliper, the\ndiscarded units. Alternative to `weights` and `estimand`."
+},
+{
+"id": "weightit",
+"type": "typescript-type",
+"tsType": "WeightitResult",
+"description": "The result of {@link weightit}: gives the weights, the estimand and the propensity score (the first row,\n`\"prop.score\"`, when the method has one). Alternative to `match`, `weights` and `estimand`."
+},
+{
+"id": "weights",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "The weights after matching or weighting; without them only the unadjusted columns are filled."
+},
+{
+"id": "estimand",
+"type": "string",
+"tsType": "WeightitEstimand",
+"description": "The estimand, which chooses the SD of the denominator; `\"ATO\"` needs the weights. Default: that of `match` or\n`weightit`, else the pooled SD of the two groups (cobalt's `s.d.denom = \"pooled\"`, as for …"
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The order of the levels of string covariates (R's factor levels), keyed by the covariate's name; default\ncode-point order. The key `tr` (1.46.0) is the treatment instead, `{ tr: [<control value>, <tre…",
+"keys": [
+{
+"key": "tr",
+"type": "level-list",
+"typeParameters": {
+"count": 2,
+"meaning": "binary",
+"valuesFrom": "tr"
+},
+"description": "[<control value>, <treated value>]."
+},
+{
+"keysFrom": "covariates",
+"appliesTo": "a covariate of strings",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "ordered"
+},
+"description": "The order of its levels."
+}
+]
+},
+{
+"id": "binary",
+"type": "string",
+"tsType": "\"raw\" | \"std\"",
+"description": "Binary covariates: `\"raw\"` difference in proportions (default, as cobalt) or `\"std\"` standardised."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "johnsonNeyman",
+"file": "functions/causal/johnson-neyman.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: ModerationModel, data: DataFrame, options: JohnsonNeymanOptions): JohnsonNeymanResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "ModerationModel",
+"required": true,
+"description": "A formula fit of {@link lm } or {@link glm } with the interaction `pred:modx`."
+},
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "The data it was fitted on (for the moderator's observed range)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "JohnsonNeymanOptions",
+"required": true,
+"description": "See {@link JohnsonNeymanOptions}.",
+"options": [
+{
+"id": "pred",
+"type": "string",
+"tsType": "string",
+"description": "The predictor whose slope is examined."
+},
+{
+"id": "modx",
+"type": "string",
+"tsType": "string",
+"description": "The moderator."
+},
+{
+"id": "alpha",
+"type": "number",
+"tsType": "number",
+"description": "Significance level (default 0.05)."
+},
+{
+"id": "robust",
+"type": "typescript-type",
+"tsType": "\"HC3\" | false",
+"description": "`\"HC3\"` for heteroskedasticity-consistent standard errors, `false` (the default) for the model's."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "matchWeights",
+"file": "functions/causal/match-weights.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(m: MatchResult): number[]",
+"arguments": [
+{
+"id": "m",
+"type": "typescript-type",
+"tsType": "MatchResult",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "match",
+"file": "functions/causal/match.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(tr: readonly (boolean | null | number | string)[], x: readonly number[], options?: MatchOptions): MatchResult",
+"arguments": [
+{
+"id": "tr",
+"type": "typescript-type",
+"tsType": "readonly (boolean | null | number | string)[]",
+"required": true,
+"description": ""
+},
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "MatchOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "estimand",
+"type": "string",
+"tsType": "MatchEstimand",
+"description": "The estimand (default `\"ATT\"`): the treated units are matched (ATT), the controls (ATC), or both (ATE)."
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The values of the treatment in order, `{ tr: [<control value>, <treated value>] }`, as R's `factor(tr, levels =\n...)` (values matched by their text, so `1` and `\"1\"` are one value; the empty string is…",
+"keys": [
+{
+"key": "tr",
+"type": "level-list",
+"typeParameters": {
+"count": 2,
+"meaning": "binary",
+"valuesFrom": "tr"
+},
+"description": "[<control value>, <treated value>]."
+}
+]
+},
+{
+"id": "M",
+"type": "number",
+"tsType": "number",
+"description": "The number of matches for each matched unit (default 1), a positive integer; above the size of the group the units\nare matched from, that size (as R)."
+},
+{
+"id": "caliper",
+"type": "number",
+"tsType": "number",
+"description": "The caliper in standard deviations of `x` (the SD with divisor n over all units, as R's `ecaliper`): a match\nfarther than `caliper * sd` is not made, and a unit with fewer than `M` controls within it …"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "mediate",
+"file": "functions/causal/mediate.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(modelM: MediationModel, modelY: MediationModel, data: DataFrame, options: MediateOptions): MediateResult",
+"arguments": [
+{
+"id": "modelM",
+"type": "typescript-type",
+"tsType": "MediationModel",
+"required": true,
+"description": "The mediator model (its response is the mediator)."
+},
+{
+"id": "modelY",
+"type": "typescript-type",
+"tsType": "MediationModel",
+"required": true,
+"description": "The outcome model (it includes the treatment and the mediator)."
+},
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "The data both models were fitted on."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "MediateOptions",
+"required": true,
+"description": "See {@link MediateOptions}; `treat` and `mediator` are required.",
+"options": [
+{
+"id": "treat",
+"type": "string",
+"tsType": "string",
+"description": "The treatment: a numeric variable of both models."
+},
+{
+"id": "mediator",
+"type": "string",
+"tsType": "string",
+"description": "The mediator: the mediator model's response and a numeric variable of the outcome model."
+},
+{
+"id": "treatValue",
+"type": "number",
+"tsType": "number",
+"description": "The treatment's value for the treated condition (default 1)."
+},
+{
+"id": "controlValue",
+"type": "number",
+"tsType": "number",
+"description": "The treatment's value for the control condition (default 0)."
+},
+{
+"id": "covariates",
+"type": "typescript-type",
+"tsType": "Record<string, number>",
+"description": "Covariates held at the given values in every observation's prediction (R's `covariates`); numeric variables."
+},
+{
+"id": "sims",
+"type": "number",
+"tsType": "number",
+"description": "Number of simulations or bootstrap replicates (default 1000)."
+},
+{
+"id": "boot",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Nonparametric bootstrap instead of the quasi-Bayesian approximation (default `false`)."
+},
+{
+"id": "bootCiType",
+"type": "string",
+"tsType": "\"bca\" | \"perc\"",
+"description": "The bootstrap intervals: `\"perc\"` (percentile, the default) or `\"bca\"` (bias-corrected and accelerated)."
+},
+{
+"id": "confLevel",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level of the intervals (default 0.95)."
+},
+{
+"id": "robustSE",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Heteroskedasticity-consistent (HC3) covariances for the quasi-Bayesian draws (default `false`)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "mediationMonteCarlo",
+"file": "functions/causal/mediation-monte-carlo.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(modelM: MediationModel, modelY: MediationModel, options: MediationMonteCarloOptions): MediationMonteCarloResult",
+"arguments": [
+{
+"id": "modelM",
+"type": "typescript-type",
+"tsType": "MediationModel",
+"required": true,
+"description": "The mediator model."
+},
+{
+"id": "modelY",
+"type": "typescript-type",
+"tsType": "MediationModel",
+"required": true,
+"description": "The outcome model."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "MediationMonteCarloOptions",
+"required": true,
+"description": "See {@link MediationMonteCarloOptions}.",
+"options": [
+{
+"id": "nmc",
+"type": "number",
+"tsType": "number",
+"description": "Number of draws (default 20000, as ReactiveStat)."
+},
+{
+"id": "confLevel",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level (default 0.95)."
+},
+{
+"id": "treat",
+"type": "string",
+"tsType": "string",
+"description": "The treatment (a coefficient of both models)."
+},
+{
+"id": "mediator",
+"type": "string",
+"tsType": "string",
+"description": "The mediator (the mediator model's response, a coefficient of the outcome model)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "moderatedMediation",
+"file": "functions/causal/moderated-mediation.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(modelM: MediationModel, modelY: MediationModel, data: DataFrame, options: ModeratedMediationOptions): ModeratedMediationResult",
+"arguments": [
+{
+"id": "modelM",
+"type": "typescript-type",
+"tsType": "MediationModel",
+"required": true,
+"description": "The mediator model (with W, and the treatment × W interaction if any)."
+},
+{
+"id": "modelY",
+"type": "typescript-type",
+"tsType": "MediationModel",
+"required": true,
+"description": "The outcome model (with W, and the mediator × W and treatment × W interactions if any)."
+},
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "The data both models were fitted on."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ModeratedMediationOptions",
+"required": true,
+"description": "See {@link ModeratedMediationOptions}.",
+"options": [
+{
+"id": "moderator",
+"type": "string",
+"tsType": "string",
+"description": "The moderator W (a numeric variable of both models)."
+},
+{
+"id": "treatValue",
+"type": "number",
+"tsType": "number",
+"description": "The treated value (default: the larger value of a binary treatment, else its mean + SD)."
+},
+{
+"id": "controlValue",
+"type": "number",
+"tsType": "number",
+"description": "The control value (default: the smaller value of a binary treatment, else its mean − SD)."
+},
+{
+"id": "wLow",
+"type": "number",
+"tsType": "number",
+"description": "The moderator's low value (default: the smaller value of a binary moderator, else its mean − SD)."
+},
+{
+"id": "wHigh",
+"type": "number",
+"tsType": "number",
+"description": "The moderator's high value (default: the larger value of a binary moderator, else its mean + SD)."
+},
+{
+"id": "method",
+"type": "string",
+"tsType": "\"mediate\" | \"monteCarlo\"",
+"description": "`\"monteCarlo\"` (draws of all the coefficients of both models) or `\"mediate\"` ({@link mediate} at the two moderator\nvalues on the same random stream). Default: `\"monteCarlo\"` when both models are linea…"
+},
+{
+"id": "nmc",
+"type": "number",
+"tsType": "number",
+"description": "Number of Monte Carlo draws (default 20000)."
+},
+{
+"id": "sims",
+"type": "number",
+"tsType": "number",
+"description": "Number of simulations of {@link mediate} (default 1000)."
+},
+{
+"id": "confLevel",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level (default 0.95)."
+},
+{
+"id": "robustSE",
+"type": "boolean",
+"tsType": "boolean",
+"description": "HC3 covariances in {@link mediate} (default `false`)."
+},
+{
+"id": "treat",
+"type": "string",
+"tsType": "string",
+"description": "The treatment (a coefficient of both models)."
+},
+{
+"id": "mediator",
+"type": "string",
+"tsType": "string",
+"description": "The mediator (the mediator model's response, a coefficient of the outcome model)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "simSlopes",
+"file": "functions/causal/sim-slopes.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: ModerationModel, data: DataFrame, options: SimSlopesOptions): SimSlopesResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "ModerationModel",
+"required": true,
+"description": "A formula fit of {@link lm } or {@link glm } (binomial or gaussian) with the interaction `pred:modx`."
+},
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "The data it was fitted on."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "SimSlopesOptions",
+"required": true,
+"description": "See {@link SimSlopesOptions}.",
+"options": [
+{
+"id": "pred",
+"type": "string",
+"tsType": "string",
+"description": "The predictor whose slope is examined."
+},
+{
+"id": "modx",
+"type": "string",
+"tsType": "string",
+"description": "The moderator."
+},
+{
+"id": "modxValues",
+"type": "typescript-type",
+"tsType": "\"mean-plus-minus\" | readonly number[]",
+"description": "The moderator's values: `\"mean-plus-minus\"` (the default: mean − SD, mean, mean + SD) or numbers."
+},
+{
+"id": "johnsonNeyman",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Also compute the Johnson-Neyman interval (default `true`)."
+},
+{
+"id": "jnAlpha",
+"type": "number",
+"tsType": "number",
+"description": "The Johnson-Neyman significance level (default 0.05)."
+},
+{
+"id": "ciWidth",
+"type": "number",
+"tsType": "number",
+"description": "Width of the confidence intervals (default 0.95)."
+},
+{
+"id": "robust",
+"type": "typescript-type",
+"tsType": "\"HC3\" | false",
+"description": "`\"HC3\"` for heteroskedasticity-consistent standard errors, `false` (the default) for the model's."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "sobelTest",
+"file": "functions/causal/sobel-test.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(modelM: MediationModel, modelY: MediationModel, options: SobelTestOptions): SobelTestResult",
+"arguments": [
+{
+"id": "modelM",
+"type": "typescript-type",
+"tsType": "MediationModel",
+"required": true,
+"description": "The mediator model (a formula fit of {@link lm } or {@link glm })."
+},
+{
+"id": "modelY",
+"type": "typescript-type",
+"tsType": "MediationModel",
+"required": true,
+"description": "The outcome model."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "SobelTestOptions",
+"required": true,
+"description": "See {@link SobelTestOptions}.",
+"options": [
+{
+"id": "treat",
+"type": "string",
+"tsType": "string",
+"description": "The treatment (a coefficient of both models)."
+},
+{
+"id": "mediator",
+"type": "string",
+"tsType": "string",
+"description": "The mediator (the mediator model's response, a coefficient of the outcome model)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "tableOneSmd",
+"file": "functions/causal/table-one-smd.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly (null | number | string)[], group: readonly (boolean | number | string)[], options?: TableOneSmdOptions): number",
+"arguments": [
+{
+"id": "x",
+"type": "typescript-type",
+"tsType": "readonly (null | number | string)[]",
+"required": true,
+"description": "- the variable values for the two groups."
+},
+{
+"id": "group",
+"type": "typescript-type",
+"tsType": "readonly (boolean | number | string)[]",
+"required": true,
+"description": "- the two group labels, one per observation."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "TableOneSmdOptions",
+"required": false,
+"description": "- set `factor: true` when the variable is categorical.",
+"options": [
+{
+"id": "factor",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Treat `x` as categorical (tableone's `factorVars`): numbers or strings as levels. Default false."
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The two groups in order, `{ group: [<first>, <second>] }`, as R's `factor(group, levels = ...)` (values matched by\ntheir text; the empty string is missing): any other value is an error. (The SMD is th…",
+"keys": [
+{
+"key": "group",
+"type": "level-list",
+"typeParameters": {
+"count": 2,
+"meaning": "ordered",
+"valuesFrom": "group"
+},
+"description": "The two groups in the order of the output (the SMD is the same in either order)."
+}
+]
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "trimWeights",
+"file": "functions/causal/trim-weights.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(w: WeightitResult, options: TrimWeightsOptions): WeightitResult",
+"arguments": [
+{
+"id": "w",
+"type": "typescript-type",
+"tsType": "WeightitResult",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "TrimWeightsOptions",
+"required": true,
+"description": "",
+"options": [
+{
+"id": "at",
+"type": "number",
+"tsType": "number",
+"description": "Below 1: the quantile (type 3) of the weights at which they are capped (0.99 caps the top 1%; below 0.5 it is\nread as 1 − `at`, as R); 1 or more: the number of largest weights set to the next largest …"
+},
+{
+"id": "lower",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Also raise the weights below the quantile 1 − `at` (or the `at` smallest) to it. Default false."
+},
+{
+"id": "treat",
+"type": "typescript-type",
+"tsType": "readonly (boolean | null | number | string)[]",
+"description": "For a plain vector of weights: the treatment, 0/1 or booleans as weightit's `tr` (only informative with a focal\ngroup, which a vector has not)."
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The values of `treat` in order, `{ treat: [<control value>, <treated value>] }`, as weightit's `levels.tr`.",
+"keys": [
+{
+"key": "treat",
+"type": "level-list",
+"typeParameters": {
+"count": 2,
+"meaning": "binary",
+"valuesFrom": "options.treat"
+},
+"description": "[<control value>, <treated value>]."
+}
+]
+}
+]
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(w: readonly number[], options: TrimWeightsOptions): number[]",
+"arguments": [
+{
+"id": "w",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "TrimWeightsOptions",
+"required": true,
+"description": "",
+"options": [
+{
+"id": "at",
+"type": "number",
+"tsType": "number",
+"description": "Below 1: the quantile (type 3) of the weights at which they are capped (0.99 caps the top 1%; below 0.5 it is\nread as 1 − `at`, as R); 1 or more: the number of largest weights set to the next largest …"
+},
+{
+"id": "lower",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Also raise the weights below the quantile 1 − `at` (or the `at` smallest) to it. Default false."
+},
+{
+"id": "treat",
+"type": "typescript-type",
+"tsType": "readonly (boolean | null | number | string)[]",
+"description": "For a plain vector of weights: the treatment, 0/1 or booleans as weightit's `tr` (only informative with a focal\ngroup, which a vector has not)."
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The values of `treat` in order, `{ treat: [<control value>, <treated value>] }`, as weightit's `levels.tr`.",
+"keys": [
+{
+"key": "treat",
+"type": "level-list",
+"typeParameters": {
+"count": 2,
+"meaning": "binary",
+"valuesFrom": "options.treat"
+},
+"description": "[<control value>, <treated value>]."
+}
+]
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "weightSummary",
+"file": "functions/causal/weight-summary.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(w: WeightitResult): WeightSummaryResult",
+"arguments": [
+{
+"id": "w",
+"type": "typescript-type",
+"tsType": "WeightitResult",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "weightit",
+"file": "functions/causal/weightit.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(tr: readonly (boolean | null | number | string)[], covariates: Readonly<Record<string, CovariateColumn>>, options?: WeightitOptions): WeightitResult",
+"arguments": [
+{
+"id": "tr",
+"type": "typescript-type",
+"tsType": "readonly (boolean | null | number | string)[]",
+"required": true,
+"description": ""
+},
+{
+"id": "covariates",
+"type": "typescript-type",
+"tsType": "Readonly<Record<string, CovariateColumn>>",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "WeightitOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "WeightitMethod",
+"description": "How the weights are estimated (default `\"glm\"`): see {@link weightit}."
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The values of the treatment in order, `{ tr: [<control value>, <treated value>] }`, as R's `factor(tr, levels =\n...)` (values matched by their text, so `1` and `\"1\"` are one value; the empty string is…",
+"keys": [
+{
+"key": "tr",
+"type": "level-list",
+"typeParameters": {
+"count": 2,
+"meaning": "binary",
+"valuesFrom": "tr"
+},
+"description": "[<control value>, <treated value>]."
+}
+]
+},
+{
+"id": "link",
+"type": "string",
+"tsType": "\"cauchit\" | \"cloglog\" | \"logit\" | \"probit\"",
+"description": "The link of the propensity score model: `\"logit\"` (default), `\"probit\"`, `\"cauchit\"` or `\"cloglog\"` for glm,\n`\"logit\"` or `\"probit\"` for cbps, `\"logit\"` for ipt; ebal has none."
+},
+{
+"id": "estimand",
+"type": "string",
+"tsType": "WeightitEstimand",
+"description": "The estimand (default `\"ATE\"`). ipt and ebal do not allow `\"ATO\"`."
+},
+{
+"id": "stabilize",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Multiply the weights by the share of the unit's group in the sample (glm with ATE only; ignored with a warning\nby the other methods, an error with another estimand, as R). Default false."
+}
+]
+}
+]
+}
+]
+}
+]

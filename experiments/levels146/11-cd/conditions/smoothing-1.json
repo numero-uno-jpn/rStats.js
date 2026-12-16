@@ -1,0 +1,838 @@
+[
+{
+"function": "anovaLoess",
+"file": "functions/smoothing/anova-loess.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "fewer than two loess fits are passed",
+"message": "no models to compare",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"loess\",\"args\":[[1,2,3,4,5,6,7,8,9,10],[1,3,2,5,4,6,8,7,9,10]]}]}",
+"observedMessage": "no models to compare",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "backSpline",
+"file": "functions/smoothing/back-spline.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the spline has fewer than 4 knots",
+"message": "must have at least 4 knots",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"interpSpline\",\"args\":[[1,2,3],[1,2,3]]}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 1,
+"when": "the spline is not strictly monotone (it has an interior turning point)",
+"message": "spline must be monotone",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"interpSpline\",\"args\":[[1,2,3,4],[1,3,2,4]]}]}",
+"observedMessage": "spline must be monotone",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "bs",
+"file": "functions/smoothing/bs.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the degree is below 1",
+"message": "degree",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5],{\"degree\":0}]}",
+"observedMessage": "'degree' must be integer >= 1",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "x has no non-missing value",
+"message": "x",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[{\"$num\":\"NaN\"}]]}",
+"observedMessage": "no non-missing values of 'x'",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "interpSpline",
+"file": "functions/smoothing/interp-spline.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "fewer than 4 points are given in x and y",
+"message": "must have at least 'ord'=4 points",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2,3]]}",
+"observedMessage": "must have at least 'ord'=4 points",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "isoreg",
+"file": "functions/smoothing/isoreg.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x and y have different lengths",
+"message": "'x' and 'y' lengths differ",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2]]}",
+"observedMessage": "'x' and 'y' lengths differ",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "x contains a missing value (NaN)",
+"message": "missing values not allowed",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,{\"$num\":\"NaN\"},3],[1,2,3]]}",
+"observedMessage": "missing values not allowed",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "y contains a missing value (NaN)",
+"message": "missing values not allowed",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,{\"$num\":\"NaN\"},3]]}",
+"observedMessage": "missing values not allowed",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "the sum of y is infinite because y contains an infinite value",
+"message": "non-finite sum(y) == inf is not allowed",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[{\"$num\":\"Infinity\"},1]]}",
+"observedMessage": "non-finite sum(y) == inf is not allowed",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "ksmooth",
+"file": "functions/smoothing/ksmooth.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x and y have different lengths",
+"message": "'x' and 'y' lengths differ",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2]]}",
+"observedMessage": "'x' and 'y' lengths differ",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "rangeX is decreasing",
+"message": "'rangeX' must be increasing",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[3,4],{\"rangeX\":[5,1]}]}",
+"observedMessage": "'rangeX' must be increasing",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "nPoints is negative",
+"message": "'length.out' must be a non-negative number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[3,4],{\"nPoints\":-1}]}",
+"observedMessage": "'length.out' must be a non-negative number",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "kernel is neither \"box\" nor \"normal\"",
+"message": "'kernel' must be \"box\" or \"normal\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2],[3,4],{\"kernel\":\"triangle\"}]}",
+"observedMessage": "'kernel' must be \"box\" or \"normal\"",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "x is empty and neither rangeX nor xPoints is given, so there are no evaluation points",
+"message": "ksmooth: no data: give 'rangeX' or 'xPoints'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[],[],{}]}",
+"observedMessage": "ksmooth: no data: give 'rangeX' or 'xPoints'",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "loessSmooth",
+"file": "functions/smoothing/loess-smooth.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options.evaluation is negative",
+"message": "'length.out' must be a non-negative number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2,3],{\"evaluation\":-1}]}",
+"observedMessage": "'length.out' must be a non-negative number",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "options.evaluation is NaN",
+"message": "'length.out' must be a non-negative number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2,3],{\"evaluation\":{\"$num\":\"NaN\"}}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 2,
+"when": "fewer than two usable x values remain",
+"message": "span is too small",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1],[2]]}",
+"observedMessage": "span is too small",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "an option name is not recognised",
+"message": "unknown option 'foo' for loessSmooth",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2,3],{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for loessSmooth (known: span, degree, family, evaluation)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "loess",
+"file": "functions/smoothing/loess.json",
+"overloads": [
+"sig-01",
+"sig-02"
+],
+"conditions": [
+{
+"index": 0,
+"when": "only one observation is given",
+"message": "span is too small",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[5],[3]]}",
+"observedMessage": "span is too small",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "the lengths of x and y differ",
+"message": "'x' and 'y' lengths differ",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2]]}",
+"observedMessage": "loess: 'x' and 'y' lengths differ",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a predictor or the response is NaN or infinite",
+"message": "NA/NaN/Inf in foreign function call (arg 2)",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,{\"$num\":\"NaN\"}],[1,2,3]]}",
+"observedMessage": "NA/NaN/Inf in foreign function call (arg 2)",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "more than four predictors are given",
+"message": "only 1-4 predictors are allowed",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[1,2,3,4,5],[2,3,4,5,6],[3,4,5,6,7]],[1,2,3]]}",
+"observedMessage": "only 1-4 predictors are allowed",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "degree is not 0, 1 or 2",
+"message": "'degree' must be 0, 1 or 2",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],[1,2,3,4],{\"degree\":3}]}",
+"observedMessage": "'degree' must be 0, 1 or 2",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "span is zero",
+"message": "span is too small",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],[1,2,3,4],{\"span\":0}]}",
+"observedMessage": "span is too small",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "family is neither \"gaussian\" nor \"symmetric\"",
+"message": "'family' must be \"gaussian\" or \"symmetric\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],[1,2,3,4],{\"family\":\"robust\"}]}",
+"observedMessage": "'family' must be \"gaussian\" or \"symmetric\"",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "iterations is below 1",
+"message": "as.integer(iterations) > 0L is not TRUE",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],[1,2,3,4],{\"family\":\"symmetric\",\"iterations\":0}]}",
+"observedMessage": "as.integer(iterations) > 0L is not TRUE",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "ns",
+"file": "functions/smoothing/ns.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "x has no non-missing values",
+"message": "non-missing",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[{\"$num\":\"NaN\"},{\"$num\":\"NaN\"}]]}",
+"observedMessage": "no non-missing values of 'x'",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "an interior knot lies outside the boundary knots",
+"message": "outside",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5],{\"knots\":[7]}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "periodicSpline",
+"file": "functions/smoothing/periodic-spline.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the order ord is below 2",
+"message": "'ord' must be >= 2",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5],[1,2,3,4,5],{\"ord\":1}]}",
+"observedMessage": "'ord' must be >= 2",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "there are fewer points than the order ord",
+"message": "at least 4 points are needed",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0,1,2],[0,1,2],{\"ord\":4}]}",
+"observedMessage": "at least 4 points are needed",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the range of x is not below the period",
+"message": "the range of 'x' values exceeds one period",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0,1,2,3,4],[0,1,2,3,4],{\"period\":3}]}",
+"observedMessage": "the range of 'x' values exceeds one period",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "the period is not strictly positive",
+"message": "the range of 'x' values exceeds one period",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[0,1,2,3,4],[0,1,2,3,4],{\"period\":0}]}",
+"observedMessage": "the range of 'x' values exceeds one period",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "ppr",
+"file": "functions/smoothing/ppr.json",
+"overloads": [
+"sig-01",
+"sig-02"
+],
+"conditions": [
+{
+"index": 0,
+"when": "nterms is zero",
+"message": "'nterms' must be a positive integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0.1,0.4],[0.5,0.2],[0.9,0.8],[0.3,0.9]],[1,2,3,4],{\"nterms\":0}]}",
+"observedMessage": "ppr: 'nterms' must be a positive integer",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "maxTerms is smaller than nterms",
+"message": "'max.terms' must be at least 'nterms'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0.1,0.4],[0.5,0.2],[0.9,0.8],[0.3,0.9]],[1,2,3,4],{\"nterms\":2,\"maxTerms\":1}]}",
+"observedMessage": "ppr: 'max.terms' must be at least 'nterms'",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a predictor value is missing (NaN)",
+"message": "missing or infinite values in 'x' or 'y'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0.1,{\"$num\":\"NaN\"}],[0.5,0.2],[0.9,0.8],[0.3,0.9]],[1,2,3,4],{\"nterms\":1}]}",
+"observedMessage": "ppr: missing or infinite values in 'x' or 'y'",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "the number of rows of x differs from the length of y",
+"message": "'x' and 'y' must have the same number of rows",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0.1,0.4],[0.5,0.2],[0.9,0.8],[0.3,0.9]],[1,2,3],{\"nterms\":1}]}",
+"observedMessage": "ppr: 'x' and 'y' must have the same number of rows",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "weights have a different length from the number of cases",
+"message": "'weights' must have one value per case",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0.1,0.4],[0.5,0.2],[0.9,0.8],[0.3,0.9]],[1,2,3,4],{\"nterms\":1,\"weights\":[1,1]}]}",
+"observedMessage": "ppr: 'weights' must have one value per case",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "a weight is negative",
+"message": "'weights' must be non-negative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0.1,0.4],[0.5,0.2],[0.9,0.8],[0.3,0.9]],[1,2,3,4],{\"nterms\":1,\"weights\":[1,1,-1,1]}]}",
+"observedMessage": "ppr: 'weights' must be non-negative",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "all weights are zero",
+"message": "the weights must not all be 0",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0.1,0.4],[0.5,0.2],[0.9,0.8],[0.3,0.9]],[1,2,3,4],{\"nterms\":1,\"weights\":[0,0,0,0]}]}",
+"observedMessage": "ppr: the weights must not all be 0",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "smMethod is not one of the allowed smoothers",
+"message": "'sm.method' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[[0.1,0.4],[0.5,0.2],[0.9,0.8],[0.3,0.9]],[1,2,3,4],{\"nterms\":1,\"smMethod\":\"loess\"}]}",
+"observedMessage": "ppr: 'sm.method' should be one of \"supsmu\", \"spline\", \"gcvspline\"",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "predictLoess",
+"file": "functions/smoothing/predict-loess.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the fit argument is not a result of loess(), for example a linear model",
+"message": "not a loess fit",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ x\",{\"y\":[1,2,3,4],\"x\":[1,3,2,5]}]},[2.5,5.5]]}",
+"observedMessage": "predictLoess: not a loess fit",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "predictSmoothSpline",
+"file": "functions/smoothing/predict-smooth-spline.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "deriv is negative",
+"message": "'deriv' must be a non-negative integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"smoothSpline\",\"args\":[[1,2,3,4,5,6,7,8,9,10],[1.2,1.9,3.2,3.8,5.3,5.9,7.1,8.2,8.8,10.1],{\"df\":4}]},[0,4.5,9],{\"deriv\":-1}]}",
+"observedMessage": "'deriv' must be a non-negative integer",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "deriv is not an integer",
+"message": "'deriv' must be a non-negative integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"smoothSpline\",\"args\":[[1,2,3,4,5,6,7,8,9,10],[1.2,1.9,3.2,3.8,5.3,5.9,7.1,8.2,8.8,10.1],{\"df\":4}]},[0,4.5,9],{\"deriv\":1.5}]}",
+"observedMessage": "'deriv' must be a non-negative integer",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "predictSpline",
+"file": "functions/smoothing/predict-spline.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options.deriv is not an integer or lies outside 0..3",
+"message": "'deriv' must be between 0 and 3",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"interpSpline\",\"args\":[[1,2,4,5,7,8,10],[1,3,2,6,5,8,9]]},[0,1.5],{\"deriv\":4}]}",
+"observedMessage": "'deriv' must be between 0 and 3",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "x contains a missing value (NaN)",
+"message": "missing values in 'x'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"interpSpline\",\"args\":[[1,2,4,5,7,8,10],[1,3,2,6,5,8,9]]},[0,{\"$num\":\"NaN\"}]]}",
+"observedMessage": "missing values in 'x'",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "runmed",
+"file": "functions/smoothing/runmed.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "k is negative",
+"message": "'k' must be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],-1]}",
+"observedMessage": "'k' must be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a missing value is present and naAction is \"fail\"",
+"message": "have NAs starting at x[2]",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,{\"$num\":\"NaN\"},3],3,{\"naAction\":\"fail\"}]}",
+"observedMessage": "runmed(x, .., na.action=\"na.fail\"): have NAs starting at x[2]",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "k is NaN",
+"message": "'k' must be a number",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],{\"$num\":\"NaN\"}]}",
+"observedMessage": "'k' must be a number",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "endrule is not \"median\", \"keep\" or \"constant\"",
+"message": "'endrule' must be",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],3,{\"endrule\":\"zap\"}]}",
+"observedMessage": "'endrule' must be \"median\", \"keep\" or \"constant\"",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "naAction is not one of the four listed values",
+"message": "unknown 'naAction'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],3,{\"naAction\":\"zap\"}]}",
+"observedMessage": "unknown 'naAction' \"zap\"",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "smoothEnds",
+"file": "functions/smoothing/smooth-ends.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "k is even",
+"message": "bandwidth 'k' must be >= 1 and odd!",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,9,2,8,3,7,4],4]}",
+"observedMessage": "bandwidth 'k' must be >= 1 and odd!",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "k is less than 1",
+"message": "bandwidth 'k' must be >= 1 and odd!",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,9,2,8,3,7,4],0]}",
+"observedMessage": "bandwidth 'k' must be >= 1 and odd!",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "smoothSpline",
+"file": "functions/smoothing/smooth-spline.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "both spar and lambda are given",
+"message": "must not specify both 'spar' and 'lambda'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],[1,2,3,5],{\"spar\":0.5,\"lambda\":0.1}]}",
+"observedMessage": "must not specify both 'spar' and 'lambda'",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "x has fewer than four unique values",
+"message": "need at least four unique 'x' values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3],[1,2,4]]}",
+"observedMessage": "need at least four unique 'x' values",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "an x or y value is infinite or missing",
+"message": "missing or infinite values in inputs are not allowed",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,{\"$num\":\"Infinity\"}],[1,2,3,5]]}",
+"observedMessage": "missing or infinite values in inputs are not allowed",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "x and y have different lengths",
+"message": "'x' and 'y' lengths differ",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],[1,2,3]]}",
+"observedMessage": "'x' and 'y' lengths differ",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "a weight is negative",
+"message": "all weights should be non-negative",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],[1,2,3,5],{\"w\":[1,-1,1,1]}]}",
+"observedMessage": "all weights should be non-negative",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "all weights are zero",
+"message": "some weights should be positive",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],[1,2,3,5],{\"w\":[0,0,0,0]}]}",
+"observedMessage": "some weights should be positive",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "controlSpar.maxit is not positive",
+"message": "invalid 'control.spar'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],[1,2,3,5],{\"controlSpar\":{\"maxit\":0}}]}",
+"observedMessage": "invalid 'control.spar'",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "lambda is not below 1e10",
+"message": "smoothing parameter value too extreme",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4],[1,2,3,5],{\"lambda\":10000000000}]}",
+"observedMessage": "smoothing parameter value too extreme",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "splineDesign",
+"file": "functions/smoothing/spline-design.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "a knot or an x value is missing (NaN)",
+"message": "missing values in 'knots' or 'x'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[{\"$num\":\"NaN\"},2,3,4,5,6,7,8,9],[4,5]]}",
+"observedMessage": "missing values in 'knots' or 'x'",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "ord is not a positive integer",
+"message": "'ord' must be positive integer",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8,9],[4,5],{\"ord\":0}]}",
+"observedMessage": "'ord' must be positive integer, at most the number of knots",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "there are fewer than 2*ord - 1 knots",
+"message": "need at least 2*ord -1",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5],[3],{\"ord\":4}]}",
+"observedMessage": "need at least 2*ord -1 (=7) knots",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "all knots are equal, so no interval exists",
+"message": "the knots are all equal",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[2,2,2,2,2,2,2],[2]]}",
+"observedMessage": "the knots are all equal: there is no interval on which the B-splines are defined",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "a derivs value is not less than ord",
+"message": "derivs = 4 >= ord = 4",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8,9],[4,5],{\"ord\":4,\"derivs\":4}]}",
+"observedMessage": "derivs = 4 >= ord = 4, but should be in {0,..,ord-1}",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "a derivs value is negative",
+"message": "'derivs' must be non-negative integers",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8,9],[4,5],{\"derivs\":-1}]}",
+"observedMessage": "'derivs' must be non-negative integers",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "x lies outside the inner knots and outerOk is not true",
+"message": "the 'x' data must be in the range",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8,9],[100]]}",
+"observedMessage": "the 'x' data must be in the range 4 to 6 unless you set 'outer.ok = TRUE'",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "derivs is an empty array",
+"message": "length of 'derivs' is larger than length of 'x'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5,6,7,8,9],[4,5],{\"derivs\":[]}]}",
+"observedMessage": "length of 'derivs' is larger than length of 'x'",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "splineOrder",
+"file": "functions/smoothing/spline-order.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the spline argument object has a property that is not a known spline-order key",
+"message": "unknown option 'foo' for splineOrder",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for splineOrder (known: kind, knots, coefficients, order, period)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "tukeySmooth",
+"file": "functions/smoothing/tukey-smooth.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "kind is not one of the six listed smoothers",
+"message": "'kind' should be one of",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5],{\"kind\":\"X\"}]}",
+"observedMessage": "'kind' should be one of \"3RS3R\", \"3RSS\", \"3RSR\", \"3R\", \"3\", \"S\"",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "x contains a NaN value",
+"message": "attempt to smooth NA values",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,{\"$num\":\"NaN\"},3]]}",
+"observedMessage": "attempt to smooth NA values",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "endrule is neither \"Tukey\" nor \"copy\"",
+"message": "'endrule' must be",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[[1,2,3,4,5],{\"endrule\":\"mean\"}]}",
+"observedMessage": "'endrule' must be \"Tukey\" or \"copy\"",
+"triggerStatus": "verified"
+}
+]
+}
+]

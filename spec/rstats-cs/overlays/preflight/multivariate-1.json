@@ -1,0 +1,1434 @@
+{
+  "formatVersion": "0.1.0",
+  "functions": [
+    {
+      "function": "asDist",
+      "file": "functions/multivariate/as-dist.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the matrix is not square (a row length differs from the number of rows)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "asDist condition 0 (the matrix is not square (a row length differs from the number of rows)): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the matrix is empty",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "asDist condition 1 (the matrix is empty): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 2,
+          "when": "labels is given with a length different from the number of rows",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "asDist condition 2 (labels is given with a length different from the number of rows): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 3,
+          "when": "an option name is not recognised",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "caCoord",
+      "file": "functions/multivariate/ca-coord.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.type is not one of the listed coordinate types",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a dim entry is outside the range of retained dimensions",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "caCoord condition 1 (a dim entry is outside the range of retained dimensions): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        }
+      ]
+    },
+    {
+      "function": "ca",
+      "file": "functions/multivariate/ca.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "An option name is not one of the known ca options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "cancor",
+      "file": "functions/multivariate/cancor.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x and y have different numbers of rows",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "cancor condition 0 (x and y have different numbers of rows): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 1,
+          "when": "x has fewer than two rows",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "cancor condition 1 (x has fewer than two rows): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 2,
+          "when": "x contains NaN, NA or infinite values",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "tol is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.tol < 0",
+            "requires": [
+              "options.tol"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "every column of x is constant, so x has rank 0",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "cancor condition 4 (every column of x is constant, so x has rank 0): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "ckmeans",
+      "file": "functions/multivariate/ckmeans.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x is not an array",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "ckmeans condition 0 (x is not an array): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 1,
+          "when": "x is empty",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) == 0",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "x contains a non-finite value",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "method is not one of the allowed names",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 4,
+          "when": "estimateK is not one of the allowed names",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 5,
+          "when": "y has a number of weights different from the number of values and is not a single number",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(options.y) != 1 and not sameLength(options.y, x)",
+            "requires": [
+              "options.y",
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "a weight is negative or not finite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allNonNegativeFinite(options.y)",
+            "requires": [
+              "options.y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 7,
+          "when": "k is not a whole number",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For ckmeans, the verifier could not establish that this guard stays false on valid input: the trigger-side result was true, but at least one baseline result was unknown. The expression `not isInteger(k)` has no demonstrated safe separation for \"k is not a whole number\", so it is withdrawn to avoid an uncertain preflight warning."
+          }
+        }
+      ]
+    },
+    {
+      "function": "classIntervals",
+      "file": "functions/multivariate/class-intervals.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known classIntervals options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        },
+        {
+          "index": 1,
+          "when": "style is not one of the 14 listed styles",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 2,
+          "when": "intervalClosure is neither \"left\" nor \"right\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 3,
+          "when": "x has no finite values",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "classIntervals condition 3 (x has no finite values): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          }
+        },
+        {
+          "index": 4,
+          "when": "x has exactly one finite value",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "classIntervals condition 4 (x has exactly one finite value): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          }
+        },
+        {
+          "index": 5,
+          "when": "n is not a whole number of at least 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isInteger(n) and n >= 1)",
+            "requires": [
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "style is \"fixed\" and fixedBreaks has fewer than two values",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.style == \"fixed\" and (options.fixedBreaks == null or length(options.fixedBreaks) < 2)",
+            "requires": [
+              "options.style"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "cmdscale",
+      "file": "functions/multivariate/cmdscale.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "k is not an integer in the range 1 to n - 1 (here k equals n, the number of objects)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The upper bound for k is the number of objects represented by the distance object minus one. That object count is metadata, not the distance vector's ordinary length."
+          }
+        },
+        {
+          "index": 1,
+          "when": "k is a non-integer value",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isInteger(options.k)",
+            "requires": [
+              "options.k"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "k is NaN",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "cmdscale condition 2 (k is NaN): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 3,
+          "when": "the input has fewer than two objects",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The check needs the number of original objects represented by the distance object; the condensed distance-vector length does not directly provide a fixed object-count field."
+          }
+        },
+        {
+          "index": 4,
+          "when": "an option name is not known to cmdscale",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "covWt",
+      "file": "functions/multivariate/cov-wt.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a value of x is NaN or infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "a weight is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allNonNegativeFinite(options.wt)",
+            "requires": [
+              "options.wt"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "all weights are zero so their sum is not positive",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(options.wt) > 0 and countNonZero(options.wt) == 0 and allFinite(options.wt)",
+            "requires": [
+              "options.wt"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "the number of weights differs from the number of rows of x",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "covWt condition 3 (the number of weights differs from the number of rows of x): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 4,
+          "when": "method is neither \"unbiased\" nor \"ML\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 5,
+          "when": "the centre vector length differs from the number of columns of x",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "covWt condition 5 (the centre vector length differs from the number of columns of x): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "cov2cor",
+      "file": "functions/multivariate/cov2cor.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "V is not square, so some row length differs from the number of rows",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "cov2cor condition 0 (V is not square, so some row length differs from the number of rows): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        }
+      ]
+    },
+    {
+      "function": "cutree",
+      "file": "functions/multivariate/cutree.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "neither k nor h is given",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.k == null and options.h == null",
+            "requires": [],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "k is NaN",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "cutree condition 1 (k is NaN): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 2,
+          "when": "k is 0, below the minimum of 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.k == 0",
+            "requires": [
+              "options.k"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "cutting by height on a tree whose height vector is not non-decreasing",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "cutree condition 3 (cutting by height on a tree whose height vector is not non-decreasing): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dist",
+      "file": "functions/multivariate/dist.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "method is minkowski and p is not finite or not positive",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.method == \"minkowski\" and not (isFinite(options.p) and options.p > 0)",
+            "requires": [
+              "options.method",
+              "options.p"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "method is minkowski and p is NaN",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "dist condition 1 (method is minkowski and p is NaN): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 2,
+          "when": "labels is given with a length different from the number of rows",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "dist condition 2 (labels is given with a length different from the number of rows): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        }
+      ]
+    },
+    {
+      "function": "hclust",
+      "file": "functions/multivariate/hclust.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "d is not a dist object (for example a plain square matrix)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "hclust condition 0 (d is not a dist object (for example a plain square matrix)): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the dist object has fewer than 2 objects",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The minimum-size check uses the number of original objects represented by the distance object, which is stored as distance-object metadata rather than a fixed numeric argument."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the length of d.values does not equal n(n-1)/2",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "hclust condition 2 (the length of d.values does not equal n(n-1)/2): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a dissimilarity value is NaN or infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "hclust condition 3 (a dissimilarity value is NaN or infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          }
+        },
+        {
+          "index": 4,
+          "when": "options.members has a length different from n",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "hclust condition 4 (options.members has a length different from n): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 5,
+          "when": "an entry of options.members is zero or negative",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "hclust condition 5 (an entry of options.members is zero or negative): the check requires enumerating or validating dynamic object keys."
+          }
+        }
+      ]
+    },
+    {
+      "function": "isoMDS",
+      "file": "functions/multivariate/iso-mds.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "k is not an integer, is below 1, or is not less than the number of objects n",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The lower bound on k is scalar, but the upper bound depends on the number of objects represented by the distance object. That object count is not exposed as a stable scalar path."
+          }
+        },
+        {
+          "index": 1,
+          "when": "p is not finite or is not positive",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(options.p) and options.p > 0)",
+            "requires": [
+              "options.p"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "maxit is not an integer or is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isInteger(options.maxit) or options.maxit < 0",
+            "requires": [
+              "options.maxit"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "tol is not finite or is not positive",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(options.tol) and options.tol > 0)",
+            "requires": [
+              "options.tol"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "the dissimilarities contain NA or infinite values and no initial configuration options.y is given",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "isoMDS condition 4 (the dissimilarities contain NA or infinite values and no initial configuration options.y is given): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 5,
+          "when": "options.y does not have n rows each with k columns",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "isoMDS condition 5 (options.y does not have n rows each with k columns): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 6,
+          "when": "options.y contains a non-finite value",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(options.y)",
+            "requires": [
+              "options.y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "kmeans",
+      "file": "functions/multivariate/kmeans.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x contains a NaN or infinite value",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "centersInput is a count below 1 or above the number of rows of x",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "kmeans condition 1 (centersInput is a count below 1 or above the number of rows of x): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 2,
+          "when": "centersInput is NaN",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "kmeans condition 2 (centersInput is NaN): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          }
+        },
+        {
+          "index": 3,
+          "when": "algorithm does not match exactly one known algorithm name",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 4,
+          "when": "iterMax is below 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.iterMax < 1",
+            "requires": [
+              "options.iterMax"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "Hartigan-Wong is used with as many clusters as observations",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition compares the requested cluster count with the number of observations while also checking the Hartigan-Wong algorithm. The cluster count may be a scalar or an initial-centers matrix, so its meaning cannot be inferred from a single fixed path."
+          }
+        },
+        {
+          "index": 6,
+          "when": "two rows of the initial centers are identical",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "kmeans condition 6 (two rows of the initial centers are identical): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 7,
+          "when": "initial centers have a different number of columns than x",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "kmeans condition 7 (initial centers have a different number of columns than x): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "ldaPredict",
+      "file": "functions/multivariate/lda-predict.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "method is given as a value other than \"plug-in\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The `method` option accepts only \"plug-in\"; validate this finite method choice with the ordinary form control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a newdata row has a different number of columns from the fitted model",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "ldaPredict condition 1 (a newdata row has a different number of columns from the fitted model): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a newdata element is infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "ldaPredict condition 2 (a newdata element is infinite): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 3,
+          "when": "dimen is 0",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.dimen == 0",
+            "requires": [
+              "options.dimen"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "lda",
+      "file": "functions/multivariate/lda.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "method is given a value other than \"moment\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The `method` option accepts only \"moment\"; validate this finite method choice with the ordinary form control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "an option name is not recognised",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the predictor matrix contains an infinite value",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "lda condition 2 (the predictor matrix contains an infinite value): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 3,
+          "when": "the formula response does not name a column of data",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "lda condition 3 (the formula response does not name a column of data): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 4,
+          "when": "a grouping label is NaN",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "lda condition 4 (a grouping label is NaN): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          }
+        }
+      ]
+    },
+    {
+      "function": "mahalanobis",
+      "file": "functions/multivariate/mahalanobis.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the number of columns of x, the length of center, or the dimensions of cov do not agree",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "mahalanobis condition 0 (the number of columns of x, the length of center, or the dimensions of cov do not agree): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 1,
+          "when": "an option name is not recognised",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "manovaSummary",
+      "file": "functions/multivariate/manova-summary.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.tol is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.tol < 0",
+            "requires": [
+              "options.tol"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "options.tol is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(options.tol)",
+            "requires": [
+              "options.tol"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "options.tol is infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.tol) and not anyMissing(options.tol)",
+            "requires": [
+              "options.tol"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "options contains a key that is not a known option of manovaSummary",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "manova",
+      "file": "functions/multivariate/manova.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "tol is negative or not finite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.tol < 0",
+            "requires": [
+              "options.tol"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "the formula contains an offset() term",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "manova condition 1 (the formula contains an offset() term): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a response value is infinite (after missing-value handling)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "manova condition 2 (a response value is infinite (after missing-value handling)): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          }
+        },
+        {
+          "index": 3,
+          "when": "no complete cases remain after removing missing values",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "manova condition 3 (no complete cases remain after removing missing values): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 4,
+          "when": "the response has only one column",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "manova condition 4 (the response has only one column): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 5,
+          "when": "the residual matrix has rank lower than the number of responses (for example, collinear responses)",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "manova condition 5 (the residual matrix has rank lower than the number of responses (for example, collinear responses)): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 6,
+          "when": "naAction is \"fail\" and a model variable has a missing value",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "manova condition 6 (naAction is \"fail\" and a model variable has a missing value): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "mjca",
+      "file": "functions/multivariate/mjca.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "lambda is JCA",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The `lambda = JCA` mode selects a joint correspondence-analysis calculation based on the full indicator table. Whether this mode is supported depends on the data transformation and algorithm path, not a standalone scalar validity check."
+          }
+        },
+        {
+          "index": 1,
+          "when": "lambda is neither adjusted, indicator nor Burt",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 2,
+          "when": "nd is not a positive integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isInteger(options.nd) and options.nd > 0)",
+            "requires": [
+              "options.nd"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "the table has fewer than two categorical variables",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "mjca condition 3 (the table has fewer than two categorical variables): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "naiveBayesPredict",
+      "file": "functions/multivariate/naive-bayes-predict.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "type is neither \"class\" nor \"raw\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options contains a key that is not a known option of naiveBayesPredict",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "naiveBayes",
+      "file": "functions/multivariate/naive-bayes.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contain a key that is not known to naiveBayes",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the formula string does not match the supported form",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "naiveBayes condition 1 (the formula string does not match the supported form): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the response named in the formula is not a column of data",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "naiveBayes condition 2 (the response named in the formula is not a column of data): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a predictor named in the formula is not a column of data",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "naiveBayes condition 3 (a predictor named in the formula is not a column of data): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 4,
+          "when": "a column has a different number of values from the class column",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "naiveBayes condition 4 (a column has a different number of values from the class column): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 5,
+          "when": "laplace is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "options.laplace < 0",
+            "requires": [
+              "options.laplace"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "laplace is not a finite number",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "not isFinite(options.laplace)",
+            "requires": [
+              "options.laplace"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 7,
+          "when": "names does not give one name per predictor column of the matrix x",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "naiveBayes condition 7 (names does not give one name per predictor column of the matrix x): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "princompPredict",
+      "file": "functions/multivariate/princomp-predict.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the fit was made from a covariance matrix and has no centre",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "princompPredict condition 0 (the fit was made from a covariance matrix and has no centre): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        }
+      ]
+    },
+    {
+      "function": "princomp",
+      "file": "functions/multivariate/princomp.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x has fewer rows than columns",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "princomp condition 0 (x has fewer rows than columns): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 1,
+          "when": "covmat has a row whose length differs from the number of rows",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "princomp condition 1 (covmat has a row whose length differs from the number of rows): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 2,
+          "when": "neither x nor covmat is supplied",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for princomp#2 evaluates false under `x == null and options.covmat == null`, so the expression misses the observed condition \"neither x nor covmat is supplied\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
+          }
+        },
+        {
+          "index": 3,
+          "when": "cor is true and a variable is constant",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "princomp condition 3 (cor is true and a variable is constant): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          }
+        },
+        {
+          "index": 4,
+          "when": "the covariance matrix has a negative eigenvalue",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "princomp condition 4 (the covariance matrix has a negative eigenvalue): a numerical result or data-derived quantity must first be computed."
+          }
+        }
+      ]
+    },
+    {
+      "function": "promax",
+      "file": "functions/multivariate/promax.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the loadings matrix contains NaN or an infinite value",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The expression `not allFinite(x)` also evaluates true for a recorded valid promax call. It therefore violates the required false-on-valid-input property for \"the loadings matrix contains NaN or an infinite value\"; the available input context does not support a narrower safe guard, so this condition remains a function-level validation."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options.m is not greater than 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.m <= 1",
+            "requires": [
+              "options.m"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "sammon",
+      "file": "functions/multivariate/sammon.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "k is not an integer, is less than 1, or is not less than the number of objects n",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The upper bound for k is the number of objects in the distance representation minus one; that object count is not available as a fixed scalar field."
+          }
+        },
+        {
+          "index": 1,
+          "when": "niter is not an integer or is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isInteger(options.niter) or options.niter < 0",
+            "requires": [
+              "options.niter"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "magic is not finite or lies outside (0, 0.5]",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.magic) or options.magic <= 0 or options.magic > 0.5",
+            "requires": [
+              "options.magic"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "tol is not finite or is not positive",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(options.tol) and options.tol > 0)",
+            "requires": [
+              "options.tol"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "the initial configuration does not have n rows of k columns",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "sammon condition 4 (the initial configuration does not have n rows of k columns): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 5,
+          "when": "the initial configuration contains a non-finite value",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(options.y)",
+            "requires": [
+              "options.y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "two rows of the initial configuration are identical",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "sammon condition 6 (two rows of the initial configuration are identical): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        }
+      ]
+    },
+    {
+      "function": "silhouette",
+      "file": "functions/multivariate/silhouette.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "clusters is neither an array nor a typed array",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "d is not the result of dist() (not an object with a values array and a numeric size)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "silhouette condition 1 (d is not the result of dist() (not an object with a values array and a numeric size)): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the number of clusters entries differs from the number of observations in d",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The cluster-label vector must be compared with the number of original observations represented by distance object d. The condensed distance length is not the observation count, and the DSL has no distance-object metadata accessor."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a cluster code is missing (NaN)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "silhouette condition 3 (a cluster code is missing (NaN)): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          }
+        },
+        {
+          "index": 4,
+          "when": "a cluster code is not an integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "allFinite(clusters) and not allInteger(clusters)",
+            "requires": [
+              "clusters"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "varimax",
+      "file": "functions/multivariate/varimax.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a loading is NaN or infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "eps is zero, negative or NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.eps <= 0 or anyMissing(options.eps)",
+            "requires": [
+              "options.eps"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    }
+  ]
+}

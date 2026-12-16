@@ -1,0 +1,3327 @@
+[
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "add1",
+"index": 0,
+"when": "options.scope is not given",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "adTest",
+"index": 1,
+"when": "fewer than 8 non-NaN observations remain after NaN values are dropped",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "anova",
+"index": 0,
+"when": "the first argument is not an object carrying an effects array, for example a plain number",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "anova",
+"index": 1,
+"when": "two fits were made on datasets of different sizes",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "anova",
+"index": 2,
+"when": "two fits of the same size were made on different rows of the data, because missing values fell on different rows",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "Anova",
+"index": 0,
+"when": "fit is not an object with an effects array, for example not produced by lm() with a formula",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "Anova",
+"index": 2,
+"when": "the residual degrees of freedom of the fit are 0",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "Anova",
+"index": 3,
+"when": "the residual sum of squares is 0 or within rounding error of 0",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "Anova",
+"index": 4,
+"when": "type is 3 and the model has aliased (linearly dependent) coefficients",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "ansariTest",
+"index": 0,
+"when": "x has no non-NaN values",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "ansariTest",
+"index": 1,
+"when": "y has no non-NaN values",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "ansariTest",
+"index": 2,
+"when": "x consists only of NaN values, so no observations remain",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "ansariTest",
+"index": 5,
+"when": "a formula variable has a missing value and naAction is \"fail\"",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "aov",
+"index": 0,
+"when": "the formula has more than one Error() term",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "aov",
+"index": 1,
+"when": "weights are given for a formula with an Error() term",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "aov",
+"index": 2,
+"when": "naAction is \"fail\" and a model variable has a missing value",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "aov",
+"index": 3,
+"when": "the response of an Error() formula is infinite",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "aov",
+"index": 4,
+"when": "the formula with an Error() term has no response",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "aov",
+"index": 5,
+"when": "a factor for which contrasts apply has fewer than 2 levels",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "aovEz",
+"index": 0,
+"when": "neither between nor within is given",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "aovEz",
+"index": 2,
+"when": "the same factor appears in both between and within",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "aovEz",
+"index": 4,
+"when": "correction is not GG, HF or none",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "aovEz",
+"index": 5,
+"when": "the response column is not numeric",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "aovEz",
+"index": 6,
+"when": "the response contains a non-finite value",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "aovEz",
+"index": 7,
+"when": "a within-subjects or between-subjects factor has only one level",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "aovSummary",
+"index": 0,
+"when": "fit is null",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "aovSummary",
+"index": 1,
+"when": "fit is an object without an effects array, such as a plain object that is not a fit from aov() with a formula",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "auc",
+"index": 0,
+"when": "partialAuc is not an array of exactly two numbers",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "auc",
+"index": 1,
+"when": "a limit of partialAuc lies outside [0, 1]",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "auc",
+"index": 2,
+"when": "the two limits of partialAuc are equal",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "auc",
+"index": 4,
+"when": "focus is given as null",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "bartlettTest",
+"index": 0,
+"when": "fewer than two samples are given",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "bartlettTest",
+"index": 1,
+"when": "a sample has fewer than two observations",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "bartlettTest",
+"index": 2,
+"when": "a formula is used with naAction \"fail\" and a formula variable has a missing value",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "binomCI",
+"index": 3,
+"when": "x is not a number",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "binomDiffCI",
+"index": 3,
+"when": "x1 is not a number (for example a string)",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "binomDiffEquivalenceTest",
+"index": 0,
+"when": "the option margin is omitted",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "binomDiffEquivalenceTest",
+"index": 4,
+"when": "a count is not an integer or is negative",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "binomDiffEquivalenceTest",
+"index": 5,
+"when": "a count is not a number",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "binomDiffEquivalenceTest",
+"index": 6,
+"when": "the number of successes in a group exceeds its number of trials",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "binomDiffEquivalenceTest",
+"index": 7,
+"when": "a number of trials is zero",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "binomRatioCI",
+"index": 3,
+"when": "x1 is not a number",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "binomTest",
+"index": 0,
+"when": "x is a string or contains string-valued counts",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "binomTest",
+"index": 1,
+"when": "x is a two-element pair whose length is not 2",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "binomTest",
+"index": 2,
+"when": "x or either count in the pair is negative or non-integer",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "binomTest",
+"index": 3,
+"when": "x is scalar and n is absent or is not numeric",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "binomTest",
+"index": 4,
+"when": "n is not a positive integer at least as large as the success count, or the pair total is zero or overflows",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "binomTest",
+"index": 6,
+"when": "p is outside the closed interval [0, 1]",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "binomTest",
+"index": 8,
+"when": "confLevel is not finite or is outside the open interval (0, 1)",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "blandAltman",
+"index": 6,
+"when": "fewer than 2 complete pairs remain after dropping NaN pairs",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "blandAltmanRegression",
+"index": 1,
+"when": "fewer than 3 complete pairs remain after dropping missing values",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "blandAltmanRegression",
+"index": 2,
+"when": "all pair means are equal, so the bias has no slope",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "blandAltmanRepeated",
+"index": 2,
+"when": "options.ySubject is given with the default trueValue \"varying\"",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "blandAltmanRepeated",
+"index": 3,
+"when": "fewer than 2 subjects are given",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "blandAltmanRepeated",
+"index": 4,
+"when": "no subject has replicates with trueValue \"varying\", so the within-subject variance is not defined",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "bootTTOST",
+"index": 4,
+"when": "bootCi is null",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "boschlooTest",
+"index": 0,
+"when": "table does not have two rows each of length two",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "boschlooTest",
+"index": 1,
+"when": "a count is negative",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "boschlooTest",
+"index": 2,
+"when": "a count is not a number",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "boschlooTest",
+"index": 3,
+"when": "a row has zero total observations",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "boschlooTest",
+"index": 4,
+"when": "the table has more than 2^24 possible outcomes, (n1 + 1)(n2 + 1) > 2^24",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "brunnerMunzelTest",
+"index": 0,
+"when": "after NaN removal, the first sample has fewer than two observations",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "brunnerMunzelTest",
+"index": 1,
+"when": "after NaN removal, the second sample has fewer than two observations",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "chisqTest",
+"index": 0,
+"when": "a count is negative or non-finite",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "chisqTest",
+"index": 1,
+"when": "a matrix is not rectangular or has invalid dimensions",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "chisqTest",
+"index": 2,
+"when": "x and y factor vectors have different lengths",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "chisqTest",
+"index": 3,
+"when": "p has an invalid length, negative/non-finite values, or does not sum to one while rescaleP is false",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "chisqTest",
+"index": 4,
+"when": "B is not a positive integer when simulatePValue is true",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "chisqTest",
+"index": 5,
+"when": "nMinus1 is used for goodness-of-fit, with simulatePValue, or with correct explicitly true",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "ciAuc",
+"index": 0,
+"when": "DeLong's interval is requested and the curve has fewer than 2 controls or fewer than 2 cases",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "ciAuc",
+"index": 1,
+"when": "a partial AUC is requested with method \"delong\"",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "ciAuc",
+"index": 5,
+"when": "the bootstrap is stratified and the curve has fewer than 2 controls or fewer than 2 cases",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "ciCoords",
+"index": 7,
+"when": "a stratified bootstrap is requested but the curve has fewer than two controls or fewer than two cases",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "clogit",
+"index": 0,
+"when": "a value fits none of Surv()'s codings: 0/1, 1/2 (2 the case, the coding when the largest value is 2) or true/false",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "clogit",
+"index": 4,
+"when": "the covariate rows do not all have the same positive number of finite values",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "coefci",
+"index": 0,
+"when": "level is not a number",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "cohenES",
+"index": 0,
+"when": "size is given as null",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "cohenES",
+"index": 3,
+"when": "test is an empty string",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "confintRma",
+"index": 1,
+"when": "options.type is 'GENQ' but the model was not fitted with method 'GENQ' or 'GENQM'",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "coords",
+"index": 0,
+"when": "x is an empty array",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "coords",
+"index": 1,
+"when": "a threshold in x is NaN",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "coords",
+"index": 2,
+"when": "bestWeights is not a numeric array of length 2",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "coords",
+"index": 3,
+"when": "the prevalence bestWeights[1] is not in the open interval (0, 1)",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "coords",
+"index": 4,
+"when": "the cost bestWeights[0] is not a positive finite number",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "coords",
+"index": 6,
+"when": "bestMethod is null",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "corTest",
+"index": 1,
+"when": "the number of complete paired observations is below the method-specific minimum",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "corTest",
+"index": 5,
+"when": "exact is requested for a rank method and the exact calculation exceeds its implementation limit",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "corTest",
+"index": 6,
+"when": "formula does not identify exactly two variables",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "covRoc",
+"index": 0,
+"when": "roc1 or roc2 is not a curve returned by roc()",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "covRoc",
+"index": 1,
+"when": "bootN is not an integer from 1 to 2^24 for the bootstrap method",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "coxph",
+"index": 5,
+"when": "counting-process data use the robust variance without cluster or id",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "coxph",
+"index": 6,
+"when": "the robust variance is requested with fewer than two clusters",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "coxphResiduals",
+"index": 2,
+"when": "fit is null or not an object returned by coxph",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "coxphResiduals",
+"index": 3,
+"when": "collapse is true but the fit has no cluster or id",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "coxphResiduals",
+"index": 5,
+"when": "collapse array contains a null or NaN label (length 5, not equal to the 6 data rows)",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "coxZph",
+"index": 0,
+"when": "the fitted model has no events",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "coxZph",
+"index": 1,
+"when": "the fit argument is not a CoxphResult with retained rows",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "coxZph",
+"index": 5,
+"when": "a terms group is empty",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "coxZph",
+"index": 6,
+"when": "a terms column index is outside the fitted coefficients",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "cronbachAlpha",
+"index": 0,
+"when": "x has fewer than two items (columns)",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "cronbachAlpha",
+"index": 1,
+"when": "x has fewer than two subjects (rows)",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "cronbachAlpha",
+"index": 2,
+"when": "fewer than two items remain after constant items are removed",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "cronbachAlpha",
+"index": 3,
+"when": "x contains a missing value (NaN)",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "cronbachAlpha",
+"index": 4,
+"when": "x contains an infinite value",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "crr",
+"index": 1,
+"when": "cov2 is supplied without tf",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "crr",
+"index": 2,
+"when": "failcode equals cencode",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "crr",
+"index": 6,
+"when": "init does not have one value per coefficient",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "cuminc",
+"index": 0,
+"when": "a follow-up time is negative",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "cuminc",
+"index": 4,
+"when": "no observation is complete",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "cuminc",
+"index": 6,
+"when": "there are no events of any cause",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "cvmTest",
+"index": 0,
+"when": "fewer than 8 values remain after NaN values are removed",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "cvmTest",
+"index": 1,
+"when": "a NaN value is present so that only 7 values remain after it is dropped",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "diagnosticTests",
+"index": 0,
+"when": "the table does not have two rows of two cells each",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "diagnosticTests",
+"index": 1,
+"when": "a count is not a number",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "diagnosticTests",
+"index": 2,
+"when": "a count is negative or not an integer",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "diagnosticTests",
+"index": 3,
+"when": "a row or column total of the table is zero",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "discomb",
+"index": 0,
+"when": "no direct comparisons are supplied, so TE is empty",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "drop1",
+"index": 3,
+"when": "scope names a term that is not a term label of the model",
+"code": "data-unavailable"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "epiSssimpleestb",
+"index": 1,
+"when": "error is relative and Py is zero",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "epiSssimpleestb",
+"index": 4,
+"when": "se + sp is not greater than 1",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "epiSssimpleestc",
+"index": 4,
+"when": "error is relative and xbar is zero",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "escalc",
+"index": 0,
+"when": "a correlation is greater than 1 or less than -1",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "escalc",
+"index": 1,
+"when": "a required argument of the measure is missing",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "escalc",
+"index": 2,
+"when": "the input vectors for the measure have different lengths",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "escalc",
+"index": 3,
+"when": "a group size is not greater than 1, or a standard deviation is negative",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "escalc",
+"index": 4,
+"when": "a person-time is zero or negative",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "escalc",
+"index": 5,
+"when": "the required single-group argument xi is missing for PLO",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "esW1",
+"index": 0,
+"when": "p0 and p1 have different lengths",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "esW1",
+"index": 1,
+"when": "any element of p0 or p1 is outside [0, 1]",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "esW2",
+"index": 0,
+"when": "the matrix is empty, has an empty first row, or has rows of unequal length",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "esW2",
+"index": 1,
+"when": "a row of the matrix has a different length from the first row",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-1.json",
+"function": "esW2",
+"index": 2,
+"when": "a cell lies outside the interval [0, 1]",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "factanal",
+"index": 0,
+"when": "neither a data matrix nor options.covmat is supplied",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "factanal",
+"index": 1,
+"when": "the analysis has fewer than three variables",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "factanal",
+"index": 3,
+"when": "the requested number of factors leaves negative degrees of freedom",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "factanal",
+"index": 4,
+"when": "factor scores are requested together with covmat instead of x",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "factanal",
+"index": 5,
+"when": "options.covmat is not symmetric",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "factanal",
+"index": 6,
+"when": "a diagonal element of options.covmat is not positive",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "fisherTest",
+"index": 0,
+"when": "x is not rectangular or has fewer than two rows or columns",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "fisherTest",
+"index": 1,
+"when": "a count is negative, non-finite, non-numeric, or too large for the supported integer range",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "fisherTest",
+"index": 2,
+"when": "midp is true for a table larger than 2 x 2",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "fisherTest",
+"index": 4,
+"when": "the exact r x c network algorithm exceeds its work limit",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "flignerTest",
+"index": 0,
+"when": "a group contains an infinite median, so some deviations are undefined",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "flignerTest",
+"index": 1,
+"when": "only one group is given, so all observations lie in the same group",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "flignerTest",
+"index": 2,
+"when": "the formula form is used with naAction \"fail\" and a missing value is present in a formula variable",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "free1wayConfint",
+"index": 0,
+"when": "the permutation interval (default test) is requested for a fit with more than two groups",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "free1way",
+"index": 0,
+"when": "fewer than two groups are present",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "free1way",
+"index": 3,
+"when": "a case weight is negative",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "friedmanTest",
+"index": 0,
+"when": "the matrix has fewer than two complete rows or fewer than two columns",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "friedmanTest",
+"index": 1,
+"when": "a formula variable has a missing value and naAction is \"fail\"",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "friedmanTest",
+"index": 2,
+"when": "a group-block combination occurs more than once, so the design is not an unreplicated complete block design",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "gTest",
+"index": 0,
+"when": "a count is negative",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "gTest",
+"index": 1,
+"when": "all counts are 0",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "gTest",
+"index": 2,
+"when": "a count is infinite",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "gTest",
+"index": 4,
+"when": "an entry of a vector x is not a number",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "gTest",
+"index": 6,
+"when": "correct is given as null",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "glmAnova",
+"index": 0,
+"when": "fits is an empty array",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "glmAnova",
+"index": 2,
+"when": "several fits were made with different families",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "glmAnova",
+"index": 3,
+"when": "several fits are of class glmNb",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "glmAnova",
+"index": 4,
+"when": "several fits were made on datasets of different sizes",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "glmConfint",
+"index": 2,
+"when": "a parm index is not an integer or lies outside 0 to p-1, where p is the number of coefficients",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "glmPredict",
+"index": 0,
+"when": "newdata is a data frame but the fit was not made from a formula",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "glmPredict",
+"index": 1,
+"when": "newoffset has a different number of values than there are rows in newdata",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "glmPredict",
+"index": 3,
+"when": "a matrix newdata has a different number of columns than the fit has predictors",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "glmResiduals",
+"index": 1,
+"when": "the residual kind is given both as the second argument and as options.type",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "grubbsTest",
+"index": 2,
+"when": "after NaN observations are removed, fewer than two values remain",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "gsdesignBinomial",
+"index": 0,
+"when": "ifrac is not an array",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "gsdesignBinomial",
+"index": 1,
+"when": "pC and pE are equal",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "gsdesignBinomial",
+"index": 2,
+"when": "a probability is outside (0, 1)",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "gsdesignBinomial",
+"index": 3,
+"when": "the information fractions do not increase to 1",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "gsdesignBinomial",
+"index": 4,
+"when": "an option is given as null",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "gsdesignNormal",
+"index": 0,
+"when": "ifrac is not an array",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "gsdesignNormal",
+"index": 1,
+"when": "information fractions do not increase to 1",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "gsdesignSurvival",
+"index": 0,
+"when": "ifrac is not an array",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "gsdesignSurvival",
+"index": 4,
+"when": "the information fractions do not reach 1 at the last look",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "ICC",
+"index": 0,
+"when": "x is not a matrix (an empty array, or elements that are not arrays)",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "ICC",
+"index": 1,
+"when": "x contains a missing rating while lmer is false",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "ICC",
+"index": 2,
+"when": "x contains an infinite rating",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "ICC",
+"index": 3,
+"when": "x has a single subject",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "ICC",
+"index": 4,
+"when": "every rating is equal",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "ICC",
+"index": 5,
+"when": "every subject has identical ratings but the ratings are not all equal",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "icc",
+"index": 0,
+"when": "the ratings matrix contains a missing value (NaN)",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "icc",
+"index": 1,
+"when": "the ratings matrix contains an infinite value",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "icc",
+"index": 2,
+"when": "the ratings matrix has fewer than 2 subjects or fewer than 2 raters",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "icc",
+"index": 6,
+"when": "model is given as null",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "jonckheereTest",
+"index": 1,
+"when": "variant is \"clinfun\" and exact is given",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "jonckheereTest",
+"index": 2,
+"when": "all observations are in the same group (DescTools variant)",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "kappa2",
+"index": 0,
+"when": "a row of ratings does not have exactly two entries",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "kappa2",
+"index": 1,
+"when": "every row contains a missing value, so no complete rating pair remains",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "kappa2",
+"index": 2,
+"when": "only one complete rating pair remains after dropping missing rows",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "kappa2",
+"index": 3,
+"when": "the weight option is given as null",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "kappamFleiss",
+"index": 0,
+"when": "fewer than 2 subjects or fewer than 2 raters are given",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "kappamFleiss",
+"index": 1,
+"when": "ratings contain a missing value (NaN)",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "kappamFleiss",
+"index": 2,
+"when": "ratings contain an infinite value",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "kendallW",
+"index": 0,
+"when": "ratings has no subjects, or the subjects have no raters",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "kendallW",
+"index": 1,
+"when": "the rows of ratings do not all have the same number of raters",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "kendallW",
+"index": 2,
+"when": "fewer than two subjects remain after dropping subjects with missing ratings",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "kruskalTest",
+"index": 0,
+"when": "a formula is used with naAction \"fail\" and a variable of the formula has a missing value",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "kruskalTest",
+"index": 1,
+"when": "the samples form only one group, so there are fewer than two groups",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "ksTest",
+"index": 0,
+"when": "the supplied CDF returns values outside [0,1] or invalid non-monotone probabilities",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "ksTest",
+"index": 1,
+"when": "the one-sample exact algorithm exceeds its work limit",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "ksTest",
+"index": 2,
+"when": "formula does not identify exactly two groups",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "kwAllPairsDunnTest",
+"index": 1,
+"when": "options.pAdjustMethod is given as null",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "kwAllPairsNemenyiTest",
+"index": 0,
+"when": "options.dist is null",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "kwAllPairsNemenyiTest",
+"index": 1,
+"when": "options.dist is a string that matches neither \"Tukey\" nor \"Chisquare\"",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "kwAllPairsNemenyiTest",
+"index": 2,
+"when": "options.dist is the empty string",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "kwManyOneDunnTest",
+"index": 3,
+"when": "pAdjustMethod is given as null",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "lblTest",
+"index": 0,
+"when": "the total of the table is at most 1",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "lblTest",
+"index": 1,
+"when": "the column scores do not vary over the observations (all counts lie in one column, so the variance of the statistic is 0)",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "leveneTest",
+"index": 0,
+"when": "fewer than two distinct groups are given in g",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "lillieTest",
+"index": 0,
+"when": "fewer than 5 non-NaN observations remain in x",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "lm",
+"index": 0,
+"when": "the formula has no response (no left-hand side)",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "lm",
+"index": 1,
+"when": "the rows of the predictor matrix have different lengths",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "lm",
+"index": 2,
+"when": "the predictors and the response have different numbers of rows",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "lm",
+"index": 3,
+"when": "the weights array has a different length from the response",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "lm",
+"index": 4,
+"when": "a weight is negative",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "lm",
+"index": 5,
+"when": "naAction is \"fail\" and a model variable has a missing value",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "logTOST",
+"index": 0,
+"when": "y is missing",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "logTOST",
+"index": 1,
+"when": "a value of x is zero or negative",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "logTOST",
+"index": 2,
+"when": "an equivalence bound is zero or negative",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "logTOST",
+"index": 3,
+"when": "eqb is an array of other than 1 or 2 numbers",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "logTOST",
+"index": 5,
+"when": "alpha is outside (0, 0.5)",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "logTOST",
+"index": 7,
+"when": "the t test has too few observations",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "mantelhaenTest",
+"index": 0,
+"when": "the strata list is empty",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "mantelhaenTest",
+"index": 1,
+"when": "a table has fewer than two rows or columns",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "mantelhaenTest",
+"index": 2,
+"when": "the strata do not all have the same number of rows and columns",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "mantelhaenTest",
+"index": 3,
+"when": "an entry is negative or not finite",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "mantelhaenTest",
+"index": 4,
+"when": "a stratum has a total sample size below 2",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "mantelhaenTest",
+"index": 6,
+"when": "the confidence level is not strictly between 0 and 1",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "mantelhaenTest",
+"index": 7,
+"when": "the exact test is requested with a non-integer count",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "manyOneUTest",
+"index": 0,
+"when": "default 'single-step' adjustment is used with only two groups (fewer than three)",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "manyOneUTest",
+"index": 4,
+"when": "pAdjustMethod is null, which is not permitted",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "mauchlyTest",
+"index": 0,
+"when": "y has no columns",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "mauchlyTest",
+"index": 1,
+"when": "a row of y has a different length from the first row",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "mauchlyTest",
+"index": 2,
+"when": "group has a different number of labels from the rows of y",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "mauchlyTest",
+"index": 3,
+"when": "a kept row of y contains an infinite value",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "mauchlyTest",
+"index": 4,
+"when": "there are no residual degrees of freedom (one complete row and no groups)",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "mauchlyTest",
+"index": 5,
+"when": "the residual degrees of freedom are fewer than the tested dimensions",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "mauchlyTest",
+"index": 6,
+"when": "X spans the whole space tested by M, so no dimensions remain",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "mcnemarTest",
+"index": 0,
+"when": "x is not square or has fewer than two rows",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "mcnemarTest",
+"index": 2,
+"when": "a count in x is NaN",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "mcnemarTest",
+"index": 3,
+"when": "x is not a table and y is not supplied",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "mcnemarTest",
+"index": 4,
+"when": "the table has no off-diagonal (discordant) counts",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "mcreg",
+"index": 3,
+"when": "fewer than 3 complete pairs",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "mcreg",
+"index": 4,
+"when": "x or y is constant",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "mcreg",
+"index": 5,
+"when": "Passing-Bablok (default method) with a negative value",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "mcreg",
+"index": 6,
+"when": "Deming regression whose x-y covariance is 0",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "mcreg",
+"index": 7,
+"when": "weighted Deming requested with an analytical interval",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metaSubgroup",
+"index": 0,
+"when": "the subgroup vector does not have one entry per study in overall",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metabias",
+"index": 0,
+"when": "fewer than three studies in m",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metabias",
+"index": 1,
+"when": "Harbord or Peters requested without counts",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metabias",
+"index": 2,
+"when": "a counts vector has a different length from the number of studies in m",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metabin",
+"index": 0,
+"when": "The four count vectors do not all have the same length",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metabin",
+"index": 1,
+"when": "An event count exceeds its group total",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metabin",
+"index": 2,
+"when": "A group total is zero",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metacont",
+"index": 0,
+"when": "an sd1 or sd2 value is negative",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metacont",
+"index": 1,
+"when": "a mean m1 or m2 is not finite",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metacor",
+"index": 0,
+"when": "a correlation lies outside [-1, 1]",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metacor",
+"index": 1,
+"when": "a sample size is not above 3 with the default sm = \"ZCOR\"",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metacor",
+"index": 2,
+"when": "a sample size is NaN with sm = \"ZCOR\"",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metacor",
+"index": 3,
+"when": "a correlation of 1 is used with sm = \"ZCOR\"",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metacor",
+"index": 4,
+"when": "a sample size is not above 1 with sm = \"COR\"",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metacor",
+"index": 5,
+"when": "a correlation is NaN",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metagen",
+"index": 0,
+"when": "TE and seTE have different lengths",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metagen",
+"index": 1,
+"when": "TE is empty",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metagen",
+"index": 4,
+"when": "every seTE is 0, so no study has a usable standard error",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metainc",
+"index": 0,
+"when": "an event count in e1 or e2 is negative",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metainc",
+"index": 1,
+"when": "an event count in e1 or e2 is infinite or NaN",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metamean",
+"index": 0,
+"when": "a standard deviation is negative",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metamean",
+"index": 1,
+"when": "a standard deviation is infinite",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metamean",
+"index": 2,
+"when": "a standard deviation is NaN",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metamean",
+"index": 3,
+"when": "a mean is missing (NaN, null) or infinite (1.46.0; meta leaves the study out, D1425)",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metapropGlmm",
+"index": 0,
+"when": "fewer than two studies are supplied",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metapropGlmm",
+"index": 1,
+"when": "a level option is not a number strictly between 0 and 1 (shown here for levelMa)",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metarate",
+"index": 0,
+"when": "an event count is negative",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metarate",
+"index": 1,
+"when": "an event count is infinite",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metarate",
+"index": 2,
+"when": "an event count is NaN",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "metareg",
+"index": 0,
+"when": "the number of rows in `mods` differs from the number of studies in `m`",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "moodTest",
+"index": 2,
+"when": "fewer than three observations remain in total after NaN removal",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "moodTest",
+"index": 3,
+"when": "one sample is empty after NaN removal",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "moodTest",
+"index": 4,
+"when": "formula form with naAction \"fail\" and a missing value in a formula variable",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "multiclassRoc",
+"index": 0,
+"when": "the response has fewer than two classes (one predictor, default levels)",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "multiclassRoc",
+"index": 1,
+"when": "direction is \"auto\" with scores per class",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "multiclassRoc",
+"index": 3,
+"when": "levels repeats a class",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "multiclassRoc",
+"index": 4,
+"when": "levels is not an array",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "multiclassRoc",
+"index": 5,
+"when": "the response and a single predictor have different lengths",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "multiclassRoc",
+"index": 6,
+"when": "a score column does not have one value per observation",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "multiclassRoc",
+"index": 7,
+"when": "no column name of the scores matches a class of the response",
+"code": "data-unavailable"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "netleague",
+"index": 0,
+"when": "digits is negative",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "netleague",
+"index": 1,
+"when": "digits is NaN",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "netleague",
+"index": 2,
+"when": "digits is not a whole number",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "netmeta",
+"index": 0,
+"when": "a standard error is zero or negative",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "netmeta",
+"index": 1,
+"when": "a treatment effect is NaN or infinite",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "netmeta",
+"index": 2,
+"when": "the input arrays have different lengths",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "netmeta",
+"index": 3,
+"when": "treat1 and treat2 are identical in a comparison",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "netmeta",
+"index": 4,
+"when": "the network consists of more than one subnetwork",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "netmeta",
+"index": 5,
+"when": "referenceGroup does not match any treatment label",
+"code": "data-unavailable"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "netmeta",
+"index": 7,
+"when": "a confidence level is not strictly between 0 and 1",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "netposet",
+"index": 0,
+"when": "a non-missing element of P is smaller than 0 or larger than 1",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "numDEpi",
+"index": 1,
+"when": "power is not a number",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "oddsRatio",
+"index": 0,
+"when": "the table does not have two rows of two entries",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "oddsRatio",
+"index": 1,
+"when": "an entry of the table is negative",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "oddsRatio",
+"index": 2,
+"when": "an entry of the table is not an integer",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "oddsRatio",
+"index": 3,
+"when": "all entries of the table are zero",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "oddsRatio",
+"index": 5,
+"when": "the method is given as null",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "oddsRatio",
+"index": 6,
+"when": "the exact distribution of x11 given the margins has more than 2^23 values",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-2.json",
+"function": "oddsRatio",
+"index": 7,
+"when": "method is \"fisher\" and an entry is above 2^31 - 1",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "omega",
+"index": 1,
+"when": "x is null and no covmat is supplied",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "omega",
+"index": 2,
+"when": "fewer than 2 variables",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "omega",
+"index": 3,
+"when": "nfactors exceeds the number of variables",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "onewayTest",
+"index": 0,
+"when": "fewer than two groups are given",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "onewayTest",
+"index": 1,
+"when": "a group has fewer than two observations",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "onewayTest",
+"index": 2,
+"when": "all groups are constant, so the pooled within-group variance is 0",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "onewayTest",
+"index": 3,
+"when": "the Welch test is used and two or more groups are constant while the within-group variance is positive",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "onewayTest",
+"index": 4,
+"when": "a formula variable has a missing value and naAction is \"fail\"",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pAdjust",
+"index": 2,
+"when": "n is smaller than the number of non-NaN p-values",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pageTest",
+"index": 4,
+"when": "the matrix has fewer than two columns",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pairwisePropTest",
+"index": 1,
+"when": "fewer than two groups remain after dropping groups with NaN",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pairwise",
+"index": 2,
+"when": "data contains a field that pairwise does not know",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "partialR",
+"index": 1,
+"when": "x contains an infinite value",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pearsonTest",
+"index": 0,
+"when": "nClasses is not an integer, or the degrees of freedom nClasses - 1 - (adjust ? 2 : 0) are not positive",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pearsonTest",
+"index": 1,
+"when": "nClasses is so large that the table would have 2^31 or more elements",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pgrubbs",
+"index": 2,
+"when": "type is NaN, so the type check fails",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "ph2simon",
+"index": 1,
+"when": "nmax is 0, which is below the allowed minimum of 1",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "ph2simon",
+"index": 4,
+"when": "no design within nmax meets the error bounds",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "ph2single",
+"index": 3,
+"when": "pu is not numeric",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "ph2single",
+"index": 5,
+"when": "nmax is not an integer from 1 to 2^20",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "ph2single",
+"index": 6,
+"when": "no design has n at most nmax",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "poissonTest",
+"index": 1,
+"when": "a count in x is not a nonnegative integer",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "poissonTest",
+"index": 2,
+"when": "T has a different length from x",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "polychor",
+"index": 0,
+"when": "the rows of the table have different lengths",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "polychor",
+"index": 1,
+"when": "a count in the table is negative",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "polychor",
+"index": 2,
+"when": "a count in the table is infinite",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "polychor",
+"index": 3,
+"when": "the options of a table are given both as a third argument and as a second options object",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "polychor",
+"index": 4,
+"when": "x and y have different lengths",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "polyserial",
+"index": 2,
+"when": "x is constant (its standard deviation is zero)",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerAnovaTest",
+"index": 0,
+"when": "no argument is left unknown (all six are given)",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerAnovaTest",
+"index": 1,
+"when": "groups is given as less than 2",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerAnovaTest",
+"index": 2,
+"when": "n is given as less than 2",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerAnovaTest",
+"index": 4,
+"when": "withinVar is given as 0 (not positive)",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerAnovaTest",
+"index": 6,
+"when": "betweenVar is 0 and groups is the unknown to be solved for",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerCT",
+"index": 3,
+"when": "nE is not a number",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerCT",
+"index": 4,
+"when": "nE is NaN",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerEpi",
+"index": 6,
+"when": "n is not a number",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerFree1wayTest",
+"index": 1,
+"when": "n is NaN",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerFree1wayTest",
+"index": 3,
+"when": "n, delta and power are all given",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerFree1wayTest",
+"index": 4,
+"when": "n is null and power is missing (or delta is missing)",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerFree1wayTest",
+"index": 6,
+"when": "the target power cannot be reached (for example, a zero shift)",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerPaired2x2",
+"index": 2,
+"when": "pb + pc is greater than 1",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerPropTest",
+"index": 0,
+"when": "not exactly one of n, p1, p2, power and sigLevel is unknown (here none is)",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerPropTest",
+"index": 1,
+"when": "n is unknown and p1 equals p2",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerPropTest",
+"index": 2,
+"when": "p2 is 0 and p1 is the unknown",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerPropTest",
+"index": 3,
+"when": "power is given but is not a probability",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerPropTest",
+"index": 4,
+"when": "n is given but not positive",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerStratify",
+"index": 1,
+"when": "the sum of g P (1 - P) V is not positive, for example when timeUnit is below 1 so that the entry period is negative",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerTTest",
+"index": 0,
+"when": "not exactly one of n, delta, sd, power and sigLevel is unknown (all five are given)",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "powerTTest",
+"index": 4,
+"when": "n is to be solved for but delta is 0",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "predictCrr",
+"index": 0,
+"when": "the fit has baseline covariates but cov1 is undefined",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "predictCrr",
+"index": 1,
+"when": "a row of cov1 has a different number of columns from the fit's baseline covariates",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "predictRma",
+"index": 0,
+"when": "a row of newmods does not have as many columns as the model has coefficients",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "predict",
+"index": 0,
+"when": "newdata is a data frame but the fit was not made from a formula",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "predict",
+"index": 1,
+"when": "the formula fit has an offset term and newdata is not a data frame",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "predict",
+"index": 2,
+"when": "newdata has a different number of columns than the fit has predictors",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "predict",
+"index": 4,
+"when": "level is not strictly between 0 and 1",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "predict",
+"index": 5,
+"when": "newdata contains a factor level that was not in the fit",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "profileRmaMv",
+"index": 0,
+"when": "the requested component number does not exist in the fitted model",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "profileRmaMv",
+"index": 1,
+"when": "steps is a number smaller than 2",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "propTest",
+"index": 0,
+"when": "n is not given (undefined or an object that is not an array)",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "propTest",
+"index": 1,
+"when": "x and n have different lengths",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "propTest",
+"index": 2,
+"when": "an element of x is negative",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "propTest",
+"index": 3,
+"when": "an element of x is greater than the corresponding element of n",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "propTest",
+"index": 4,
+"when": "an element of p is not strictly between 0 and 1",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "propTest",
+"index": 5,
+"when": "the confidence level is not a single number strictly between 0 and 1",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "propTest",
+"index": 7,
+"when": "no p is given and all pooled proportions are 0 or all are 1",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "propTrendTest",
+"index": 0,
+"when": "the score vector has a different length from x and n",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "propTrendTest",
+"index": 1,
+"when": "an element of n is zero",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "propTrendTest",
+"index": 2,
+"when": "an element of x is larger than the matching element of n",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "propTrendTest",
+"index": 3,
+"when": "all proportions are 0",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "propTrendTest",
+"index": 4,
+"when": "all proportions are 1",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "propTrendTest",
+"index": 5,
+"when": "a non-missing score is infinite",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "propTrendTest",
+"index": 6,
+"when": "all non-missing scores are equal",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "propTrendTest",
+"index": 7,
+"when": "every score is NaN, so no group remains for the regression",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pwrAnovaTest",
+"index": 0,
+"when": "more than one or none of k, n, f, power and sigLevel is unset",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pwrChisqTest",
+"index": 0,
+"when": "none of w, N, power and sigLevel is null (or more than one is null)",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pwrChisqTest",
+"index": 1,
+"when": "df is missing",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pwrF2Test",
+"index": 0,
+"when": "no argument is left unspecified, so none of u, v, f2, power and sigLevel is solved for",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pwrRTest",
+"index": 0,
+"when": "none of n, r, power and sigLevel is unset, or more than one is unset",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pwrRTest",
+"index": 1,
+"when": "number of observations is below 4",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pwrTTest",
+"index": 0,
+"when": "more than one of n, d, power and sigLevel is unknown",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pwrTTest",
+"index": 1,
+"when": "number of observations is less than 2",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pwrTTest",
+"index": 4,
+"when": "type is given as null",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pwrT2nTest",
+"index": 0,
+"when": "more than one of n1, n2, d, power and sigLevel is null (unknown)",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pwrT2nTest",
+"index": 1,
+"when": "n1 is less than 2",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pwrT2nTest",
+"index": 2,
+"when": "n2 is less than 2",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pwr2p2nTest",
+"index": 0,
+"when": "no option or more than one option among h, n1, n2, power and sigLevel is null (unknown)",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pwr2p2nTest",
+"index": 1,
+"when": "the first group size is less than 2",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "pwr2p2nTest",
+"index": 2,
+"when": "the second group size is less than 2",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "qgrubbs",
+"index": 0,
+"when": "type is 11, which is not supported",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "qgrubbs",
+"index": 1,
+"when": "type is 20, which is not supported",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "quadeTest",
+"index": 0,
+"when": "the matrix has fewer than two complete rows or fewer than two columns",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "quadeTest",
+"index": 1,
+"when": "naAction is \"fail\" and a formula variable has a missing value",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "quadeTest",
+"index": 2,
+"when": "a group and block combination occurs more than once, so the design is not unreplicated and complete",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "ranktest",
+"index": 0,
+"when": "the number of estimates differs from the number of variances",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "ranktest",
+"index": 1,
+"when": "fewer than two estimates are supplied",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "regtest",
+"index": 0,
+"when": "fewer than two studies are supplied",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "regtest",
+"index": 1,
+"when": "a study effect estimate is NA, NaN or infinite",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "regtest",
+"index": 3,
+"when": "a sample-size predictor is used without ni",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "regtest",
+"index": 4,
+"when": "ni does not have one value per study",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rfree1way",
+"index": 0,
+"when": "n is not a positive integer",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rfree1way",
+"index": 1,
+"when": "a group size ratio (allocRatio) is negative",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rfree1way",
+"index": 2,
+"when": "an unknown link name is given",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rmaGlmm",
+"index": 2,
+"when": "a conditional model is requested for RR or RD",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rmaGlmm",
+"index": 5,
+"when": "the number of studies k is not larger than the number of coefficients p",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rmaGlmm",
+"index": 6,
+"when": "btt refers to a coefficient position that does not exist",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rmaMh",
+"index": 1,
+"when": "the number of studies k is zero, for example when all input arrays are empty",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rmaMv",
+"index": 2,
+"when": "yi and V are vectors of different lengths",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rmaMv",
+"index": 3,
+"when": "there is only one estimate",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rmaMv",
+"index": 4,
+"when": "a sampling variance is negative",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rmaMv",
+"index": 5,
+"when": "V is a matrix that is not symmetric",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rmaMv",
+"index": 6,
+"when": "the length of dfs differs from the number of model coefficients",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rmaPeto",
+"index": 0,
+"when": "no tables remain (k is zero), for example when all input arrays are empty",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rmaPeto",
+"index": 1,
+"when": "one of the two outcomes never occurred in any table, so the summed variance is zero",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rma",
+"index": 0,
+"when": "yi and vi are empty or have different lengths",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rma",
+"index": 1,
+"when": "an effect estimate is NA, NaN or infinite",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rma",
+"index": 2,
+"when": "a sampling variance is negative",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rma",
+"index": 3,
+"when": "a sampling variance is zero and the estimator is not EE or FE (REML is the default)",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rma",
+"index": 4,
+"when": "method is GENQ or GENQM and no weights are given",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rma",
+"index": 5,
+"when": "the weights vector length differs from the number of estimates",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rma",
+"index": 7,
+"when": "level is not strictly between 0 and 100",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rmst2",
+"index": 0,
+"when": "time, status and arm have different lengths",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rmst2",
+"index": 1,
+"when": "tau is zero or negative",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rmst2",
+"index": 2,
+"when": "tau exceeds the default upper bound",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rmst2",
+"index": 3,
+"when": "tau is below the first observed time",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rmst2",
+"index": 4,
+"when": "a follow-up time is negative",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rmst2",
+"index": 5,
+"when": "the arm indicator contains only one level",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rmst2",
+"index": 6,
+"when": "covariates have a different number of rows than observations",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rmst2",
+"index": 7,
+"when": "confLevel is not strictly between 0 and 1",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "robustRma",
+"index": 0,
+"when": "the length of cluster differs from the number of estimates in the fit",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "robustRma",
+"index": 1,
+"when": "the number of clusters n is not larger than the number of model coefficients p",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rocTest",
+"index": 0,
+"when": "roc2 is not a curve returned by roc()",
+"code": "requires-fit"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rocTest",
+"index": 1,
+"when": "levels or direction is given in the two-curve form",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rocTest",
+"index": 2,
+"when": "the response and a predictor have different lengths",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rocTest",
+"index": 3,
+"when": "a partial AUC is given with method \"venkatraman\"",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rocTest",
+"index": 4,
+"when": "a partial AUC is given with method \"delong\"",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rocTest",
+"index": 5,
+"when": "confLevel is outside [0, 1]",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "rocTest",
+"index": 6,
+"when": "a curve used by DeLong's test has fewer than 2 controls or fewer than 2 cases",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "roc",
+"index": 0,
+"when": "the response has fewer than two levels",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "roc",
+"index": 1,
+"when": "the predictor contains a non-numeric value",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "roc",
+"index": 2,
+"when": "the response and the predictor have different lengths",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "roc",
+"index": 3,
+"when": "a response or predictor value is missing and naRm is false",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "roc",
+"index": 4,
+"when": "a predictor value is infinite",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "roc",
+"index": 5,
+"when": "the case level given in levels does not occur in the response",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "roc",
+"index": 7,
+"when": "levels does not have exactly two elements",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "scheffePostHoc",
+"index": 2,
+"when": "the response contains an infinite value",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "scheffePostHoc",
+"index": 3,
+"when": "the contrasts matrix has a number of rows different from the number of groups (here 3 groups but 2 rows)",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "scheffePostHoc",
+"index": 4,
+"when": "the contrasts matrix has rows of different lengths",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "scheffeTest",
+"index": 0,
+"when": "a value in `x` is positive or negative infinity",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "seSpPPVNPV",
+"index": 0,
+"when": "cutpoint is NaN or not a number",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "seSpPPVNPV",
+"index": 1,
+"when": "iid is true while weighting is not marginal",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "selectionDesign",
+"index": 0,
+"when": "p is outside [0, 1), for example p = 1",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "selectionDesign",
+"index": 1,
+"when": "D is not positive",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "selectionDesign",
+"index": 2,
+"when": "p + D exceeds 1",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "selectionDesign",
+"index": 3,
+"when": "k is not an integer of at least 2",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "selectionDesign",
+"index": 4,
+"when": "both n and the target probability are given",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "selectionDesign",
+"index": 5,
+"when": "n is given but is not a positive integer below 2^24",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "selectionDesign",
+"index": 6,
+"when": "solving for n and the target probability is not reached with n up to nMax",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "sfTest",
+"index": 0,
+"when": "fewer than 5 non-NaN observations remain",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "sfTest",
+"index": 1,
+"when": "all values are identical",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "sfTest",
+"index": 2,
+"when": "the sample contains an infinite value",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "shapiroTest",
+"index": 0,
+"when": "The number of non-NaN observations is less than 3 or greater than 5000",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "shapiroTest",
+"index": 1,
+"when": "Any retained observation is infinite",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "shapiroTest",
+"index": 2,
+"when": "All retained observations are identical",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "shirleyWilliamsTest",
+"index": 0,
+"when": "nperm is not an integer in the range 1 to 2^24",
+"code": "unsupported-structure"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "shirleyWilliamsTest",
+"index": 4,
+"when": "there are more than 10 dose levels",
+"code": "requires-computation"
+},
+{
+"overlay": "hypothesis-tests-3.json",
+"function": "shirleyWilliamsTest",
+"index": 5,
+"when": "nperm exceeds 2^24",
+"code": "requires-computation"
+}
+]

@@ -4885,6 +4885,41 @@
           "description": "The counts of each sample, group, fit of a comparison, or of the subjects or a grouping factor's levels of a fit."
         }
       ]
+    },
+    {
+      "id": "data-role",
+      "kind": "semantic",
+      "description": "The primary analytical role of a data input or formula column.",
+      "acceptedValues": [
+        "response",
+        "predictor",
+        "covariate",
+        "group",
+        "time",
+        "event",
+        "strata",
+        "subject",
+        "cluster",
+        "weight",
+        "offset",
+        "exposure",
+        "frequency",
+        "success-count",
+        "failure-count"
+      ]
+    },
+    {
+      "id": "data-scale",
+      "kind": "semantic",
+      "description": "The measurement scale accepted for a data input or formula column.",
+      "acceptedValues": [
+        "continuous",
+        "ordinal",
+        "binary",
+        "count",
+        "nominal",
+        "survival-time"
+      ]
     }
   ]
 }

@@ -1,0 +1,95 @@
+{
+  "formatVersion": "0.1.0",
+  "functions": [
+    {
+      "function": "tsFilter",
+      "file": "functions/timeseries/ts-filter.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Input time-series observations."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "tsclean",
+      "file": "functions/timeseries/tsclean.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric time series to clean."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "tslm",
+      "file": "functions/timeseries/tslm.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric time-series observations; missing values are omitted from the regression fit."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "tsoutliers",
+      "file": "functions/timeseries/tsoutliers.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric time series to inspect for outliers."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "whiteTest",
+      "file": "functions/timeseries/white-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Time-series observations tested for neglected nonlinear structure."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

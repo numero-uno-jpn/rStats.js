@@ -1,0 +1,3294 @@
+{
+  "formatVersion": "0.1.0",
+  "functions": [
+    {
+      "function": "accuracy",
+      "file": "functions/timeseries/accuracy.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "frequency is below 1 (rounding is not applied before this check), including NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.frequency < 1 or anyMissing(options.frequency)",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "frequency is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(options.frequency)",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "the options object contains a name that is not a known option",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 3,
+          "when": "the test set object contains a name that is not a known field",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "acf",
+      "file": "functions/timeseries/acf.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key that is not one of the known acf options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "type is not 'correlation', 'covariance' or 'partial'",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "acf2Ar",
+      "file": "functions/timeseries/acf2-ar.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the sequence has fewer than two values",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(acf) < 2",
+            "requires": [
+              "acf"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "a value of the sequence is missing or infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(acf)",
+            "requires": [
+              "acf"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "acf[0] is not strictly positive",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition inspects the first element of the acf array (acf[0]); indexed paths are outside the fixed-path expression language, so this element cannot be addressed safely."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a partial autocorrelation has modulus 1 or more, so the sequence is not positive definite",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "acf2Ar condition 3 (a partial autocorrelation has modulus 1 or more, so the sequence is not positive definite): a numerical result or data-derived quantity must first be computed."
+          }
+        }
+      ]
+    },
+    {
+      "function": "adfTest",
+      "file": "functions/timeseries/adf-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "k is not an integer or is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isInteger(options.k) or options.k < 0",
+            "requires": [
+              "options.k"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "the number of observations minus k is less than 4",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) - options.k < 4",
+            "requires": [
+              "x",
+              "options.k"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "ar",
+      "file": "functions/timeseries/ar.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the series is constant (zero variance) under yule-walker or burg",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "ar condition 0 (the series is constant (zero variance) under yule-walker or burg): a numerical result or data-derived quantity must first be computed."
+          }
+        },
+        {
+          "index": 1,
+          "when": "orderMax is below 1 under yule-walker or burg",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.orderMax < 1",
+            "requires": [
+              "options.orderMax"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "the truncated orderMax is not smaller than the number of values",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.orderMax >= length(x)",
+            "requires": [
+              "options.orderMax",
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "arimaSim",
+      "file": "functions/timeseries/arima-sim.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "n is not a positive integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isInteger(n) and n > 0)",
+            "requires": [
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "the AR part is not stationary",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "Stationarity depends on the roots of the AR characteristic polynomial lying outside the unit circle. This requires polynomial-root computation, not a fixed input comparison."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the model has an unknown field",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "arimaSim condition 2 (the model has an unknown field): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 3,
+          "when": "an AR coefficient is not finite",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "arimaSim condition 3 (an AR coefficient is not finite): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 4,
+          "when": "the burn-in length is shorter than p + q",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "arimaSim condition 4 (the burn-in length is shorter than p + q): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 5,
+          "when": "innov has fewer than n values",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(options.innov) < n",
+            "requires": [
+              "options.innov",
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "startInnov has fewer than nStart values",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(options.startInnov) < options.nStart",
+            "requires": [
+              "options.startInnov",
+              "options.nStart"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "arima",
+      "file": "functions/timeseries/arima.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "frequency is zero or negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.frequency <= 0",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "too few non-missing observations remain after differencing",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "arima condition 1 (too few non-missing observations remain after differencing): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a regressor column length differs from the series length",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "arima condition 2 (a regressor column length differs from the series length): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 3,
+          "when": "the number of xregNames differs from the number of xreg columns",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "arima condition 3 (the number of xregNames differs from the number of xreg columns): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 4,
+          "when": "fixed has a length different from the number of coefficients",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "arima condition 4 (fixed has a length different from the number of coefficients): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 5,
+          "when": "method is not one of CSS-ML, ML or CSS",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "arima0",
+      "file": "functions/timeseries/arima0.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "frequency is zero or negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.frequency <= 0",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "frequency is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.frequency)",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "an option name is not recognised",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "armaAcf",
+      "file": "functions/timeseries/arma-acf.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "both ar and ma are empty",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(ar) == 0 and length(ma) == 0",
+            "requires": [
+              "ar",
+              "ma"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "a coefficient is NaN or infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(ar) or not allFinite(ma)",
+            "requires": [
+              "ar",
+              "ma"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "the AR part has a root inside or on the unit circle",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The check requires computing roots of the AR polynomial and determining whether any root lies inside or on the unit circle."
+          }
+        },
+        {
+          "index": 3,
+          "when": "options.lagMax is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.lagMax < 0",
+            "requires": [
+              "options.lagMax"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "armaToMa",
+      "file": "functions/timeseries/arma-to-ma.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "lagMax is below 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "lagMax < 1",
+            "requires": [
+              "lagMax"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "autoArima",
+      "file": "functions/timeseries/auto-arima.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the series has fewer than two observations",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(y) < 2",
+            "requires": [
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "D is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.D < 0",
+            "requires": [
+              "options.D"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "nmodels is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.nmodels < 0",
+            "requires": [
+              "options.nmodels"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "no observation of the series or the regressors is finite",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "autoArima condition 3 (no observation of the series or the regressors is finite): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "bandwidthKernel",
+      "file": "functions/timeseries/bandwidth-kernel.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the kernel object has a property name that is not a known bandwidth-kernel key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "bizdays",
+      "file": "functions/timeseries/bizdays.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "An option name is not one of the known options for bizdays",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "boxCoxLambda",
+      "file": "functions/timeseries/box-cox-lambda.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "frequency is zero or negative (or NaN, since it fails the positivity test)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.frequency <= 0",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "lower is greater than upper",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.lower > options.upper",
+            "requires": [
+              "options.lower",
+              "options.upper"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "boxTest",
+      "file": "functions/timeseries/box-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "lag is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.lag < 0",
+            "requires": [
+              "options.lag"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "lag is NaN, so the check that lag is at least 0 fails",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(options.lag)",
+            "requires": [
+              "options.lag"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "ccf",
+      "file": "functions/timeseries/ccf.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "type is neither \"correlation\" nor \"covariance\"",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "ccf condition 0 (type is neither \"correlation\" nor \"covariance\"): a numerical result or data-derived quantity must first be computed."
+          }
+        },
+        {
+          "index": 1,
+          "when": "xInput and yInput have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not sameLength(xInput, yInput)",
+            "requires": [
+              "xInput",
+              "yInput"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "ci is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.ci <= 0 or options.ci >= 1",
+            "requires": [
+              "options.ci"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "naAction is neither \"fail\" nor \"pass\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The `naAction` option accepts only \"fail\" or \"pass\"; validate this finite choice with the ordinary form control."
+          }
+        },
+        {
+          "index": 4,
+          "when": "naAction is \"fail\" and xInput contains a missing value",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.naAction == \"fail\" and anyMissing(xInput)",
+            "requires": [
+              "options.naAction",
+              "xInput"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "checkresiduals",
+      "file": "functions/timeseries/checkresiduals.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "frequency is zero or negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.frequency <= 0",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "df is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.df < 0",
+            "requires": [
+              "options.df"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "the residual series has no observations",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "checkresiduals condition 2 (the residual series has no observations): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        }
+      ]
+    },
+    {
+      "function": "convolve",
+      "file": "functions/timeseries/convolve.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "type is \"circular\" and x and y have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.type == \"circular\" and not sameLength(x, y)",
+            "requires": [
+              "options.type",
+              "x",
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "y is empty and type is \"open\"",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(y) == 0 and options.type == \"open\"",
+            "requires": [
+              "y",
+              "options.type"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "type is \"filter\" and y is longer than x",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.type == \"filter\" and length(y) > length(x)",
+            "requires": [
+              "options.type",
+              "y",
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "y is empty and type is \"filter\"",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(y) == 0 and options.type == \"filter\"",
+            "requires": [
+              "y",
+              "options.type"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "type is not one of \"circular\", \"open\", \"filter\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "cpgram",
+      "file": "functions/timeseries/cpgram.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fewer than 4 values remain after missing values are dropped",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "cpgram condition 0 (fewer than 4 values remain after missing values are dropped): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options.frequency is zero, negative or NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(options.frequency) and options.frequency > 0)",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "x contains a missing value leaving fewer than 4 values",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "cpgram condition 2 (x contains a missing value leaving fewer than 4 values): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          }
+        }
+      ]
+    },
+    {
+      "function": "croston",
+      "file": "functions/timeseries/croston.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "type is not one of \"croston\", \"sba\", \"sbj\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "alpha is outside the closed interval [0, 1]",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.alpha < 0 or options.alpha > 1",
+            "requires": [
+              "options.alpha"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "y has fewer than two non-zero values",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "countNonZero(y) < 2",
+            "requires": [
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "decompose",
+      "file": "functions/timeseries/decompose.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "frequency is not greater than 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.frequency <= 1",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "x has fewer than two complete periods (length less than 2 * frequency)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) < 2 * options.frequency",
+            "requires": [
+              "x",
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "dfKernel",
+      "file": "functions/timeseries/df-kernel.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the kernel argument carries a property that is not a known kernel option field",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "diffinv",
+      "file": "functions/timeseries/diffinv.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "lag is below 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.lag < 1",
+            "requires": [
+              "options.lag"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "differences is below 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.differences < 1",
+            "requires": [
+              "options.differences"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "xi has a length different from lag * differences",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(options.xi) != options.lag * options.differences",
+            "requires": [
+              "options.xi",
+              "options.lag",
+              "options.differences"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "dmTest",
+      "file": "functions/timeseries/dm-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "h is less than 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.h < 1",
+            "requires": [
+              "options.h"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "h is larger than the number of forecast errors",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The horizon h is compared with the number of usable paired forecast errors after alignment and missing-value handling. That usable error count is not a fixed scalar input."
+          }
+        },
+        {
+          "index": 2,
+          "when": "e1 and e2 have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not sameLength(e1, e2)",
+            "requires": [
+              "e1",
+              "e2"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "alternative is not one of the allowed values",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 4,
+          "when": "the loss differential has a missing value between its first and last valid times",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "dmTest condition 4 (the loss differential has a missing value between its first and last valid times): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          }
+        },
+        {
+          "index": 5,
+          "when": "all times contain a missing value",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition refers to time values that are not exposed as a fixed input path by this overload; the available inputs are the two error vectors and options."
+          }
+        },
+        {
+          "index": 6,
+          "when": "the variance of the DM statistic is zero at horizon 1",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "dmTest condition 6 (the variance of the DM statistic is zero at horizon 1): a numerical result or data-derived quantity must first be computed."
+          }
+        }
+      ]
+    },
+    {
+      "function": "easter",
+      "file": "functions/timeseries/easter.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known easter options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "ets",
+      "file": "functions/timeseries/ets.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "model string does not match the three-letter pattern of A, M, N and Z",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "ets condition 0 (model string does not match the three-letter pattern of A, M, N and Z): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 1,
+          "when": "ic is not aic, aicc or bic",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 2,
+          "when": "frequency is not positive",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.frequency <= 0",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "nmse is outside the range 1 to 30",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.nmse < 1 or options.nmse > 30",
+            "requires": [
+              "options.nmse"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "damped is true for a model without trend (N trend letter)",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "ets condition 4 (damped is true for a model without trend (N trend letter)): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 5,
+          "when": "a seasonal component is requested with frequency 1 or less",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "Whether the model requests a seasonal component is encoded in the ETS model specification, while frequency is a separate scalar. The model-code semantics must be decoded before this guard can be evaluated."
+          }
+        },
+        {
+          "index": 6,
+          "when": "a multiplicative trend or season is requested for data that are not all positive",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "ets condition 6 (a multiplicative trend or season is requested for data that are not all positive): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 7,
+          "when": "a seasonal model is requested on fewer than two full seasonal periods of values",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "ets condition 7 (a seasonal model is requested on fewer than two full seasonal periods of values): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        }
+      ]
+    },
+    {
+      "function": "fft",
+      "file": "functions/timeseries/fft.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an unknown option name is passed in the options object",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "forecastArima",
+      "file": "functions/timeseries/forecast-arima.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option key is not one of the known forecastArima options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "forecastEts",
+      "file": "functions/timeseries/forecast-ets.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the forecast horizon h is 0 (below 1)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.h < 1",
+            "requires": [
+              "options.h"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "options contains a name that is not a known forecastEts option",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "forecastFromArima",
+      "file": "functions/timeseries/forecast-from-arima.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the horizon h is less than 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.h < 1",
+            "requires": [
+              "options.h"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "the horizon h is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(options.h)",
+            "requires": [
+              "options.h"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "the options object contains a name that is not a known option",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "forecastStlm",
+      "file": "functions/timeseries/forecast-stlm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the accepted forecastStlm options",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "forecastStlm condition 0 (an option name is not one of the accepted forecastStlm options): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "forecast",
+      "file": "functions/timeseries/forecast.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "h is below 1 for a forecast from an arima fit",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.h < 1",
+            "requires": [
+              "options.h"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "h is below 1 for a raw series forecast with ets",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.h < 1",
+            "requires": [
+              "options.h"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "the object is neither a supported model nor a numeric series",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "forecast condition 2 (the object is neither a supported model nor a numeric series): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        }
+      ]
+    },
+    {
+      "function": "fourier",
+      "file": "functions/timeseries/fourier.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "frequency is zero or negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.frequency <= 0",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "K is below 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.K < 1",
+            "requires": [
+              "options.K"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "n is below 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.n < 1",
+            "requires": [
+              "options.n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "h is given and below 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.h < 1",
+            "requires": [
+              "options.h"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "K is greater than frequency / 2",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.K > options.frequency / 2",
+            "requires": [
+              "options.K",
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "an option name is not recognised",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "holtWinters",
+      "file": "functions/timeseries/holt-winters.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "frequency is zero or negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.frequency <= 0",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "seasonal fit requested (gamma not false) with frequency 1 or less, using the default frequency",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "holtWinters condition 1 (seasonal fit requested (gamma not false) with frequency 1 or less, using the default frequency): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 2,
+          "when": "gamma is false and the series has too few observations for the chosen model",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "holtWinters condition 2 (gamma is false and the series has too few observations for the chosen model): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 3,
+          "when": "alpha is 0",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.alpha == 0",
+            "requires": [
+              "options.alpha"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "alpha, beta or gamma is outside the unit interval",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(options.alpha) and options.alpha >= 0 and options.alpha <= 1) or (options.beta != null and options.beta != false and not (isFinite(options.beta) and options.beta >= 0 and options.beta <= 1)) or (options.gamma != null and options.gamma != false and not (isFinite(options.gamma) and options.gamma >= 0 and options.gamma <= 1))",
+            "requires": [
+              "options.alpha"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "holt",
+      "file": "functions/timeseries/holt.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fewer than two observations are supplied",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(y) < 2",
+            "requires": [
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "the series is empty",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(y) == 0",
+            "requires": [
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "hw",
+      "file": "functions/timeseries/hw.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "y has fewer than frequency + 3 observations",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(y) < options.frequency + 3",
+            "requires": [
+              "y",
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "options contains a key that is not a known hw option",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "invBoxCox",
+      "file": "functions/timeseries/inv-box-cox.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "biasadj is true and fvar is not provided",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.biasadj == true and options.fvar == null",
+            "requires": [
+              "options"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "kalmanForecast",
+      "file": "functions/timeseries/kalman-forecast.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "nAhead is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "nAhead < 0",
+            "requires": [
+              "nAhead"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "nAhead is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(nAhead)",
+            "requires": [
+              "nAhead"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "the state vector a is empty",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "kalmanForecast condition 2 (the state vector a is empty): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 3,
+          "when": "Z does not have the same length as the state a",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "The condition compares internal state-space model components (Z and the filtered state a) nested in the supplied model object; their structure is not specified as independently addressable inputs."
+          }
+        },
+        {
+          "index": 4,
+          "when": "h is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(mod.h)",
+            "requires": [
+              "mod.h"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "kalmanLike",
+      "file": "functions/timeseries/kalman-like.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the model has inconsistent shapes (for example Z has a different length from the state dimension implied by T)",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "kalmanLike condition 0 (the model has inconsistent shapes (for example Z has a different length from the state dimension implied by T)): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options.nit is neither -1 nor 0",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "kalmanLike condition 1 (options.nit is neither -1 nor 0): the check requires enumerating or validating dynamic object keys."
+          }
+        }
+      ]
+    },
+    {
+      "function": "kalmanRun",
+      "file": "functions/timeseries/kalman-run.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "nit is neither -1 nor 0",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.nit != -1 and options.nit != 0",
+            "requires": [
+              "options.nit"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "the model matrices and vectors have inconsistent shapes (T is 2x2 but a has length 1)",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "kalmanRun condition 1 (the model matrices and vectors have inconsistent shapes (T is 2x2 but a has length 1)): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "kalmanSmooth",
+      "file": "functions/timeseries/kalman-smooth.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.nit is given a value other than -1 or 0",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The `nit` option accepts only -1 or 0; validate this finite numeric choice with the ordinary form control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the model matrices and vectors have inconsistent shapes",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "kalmanSmooth condition 1 (the model matrices and vectors have inconsistent shapes): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "kernapply",
+      "file": "functions/timeseries/kernapply.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the series is shorter than the kernel window 2m + 1",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The required window length is derived from the kernel's support parameter m as 2m + 1, then compared with the series length. The kernel support metadata is not exposed as a fixed scalar path in this overload."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the series is shorter than the kernel window 2m + 1 when circular is true",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For circular application, the same derived kernel window 2m + 1 is compared with the series length. This still requires extracting the kernel's support parameter from its object representation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "kernelValue",
+      "file": "functions/timeseries/kernel-value.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the kernel argument carries a key that is not a known kernel field, as checked by checkOptions",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "kernel",
+      "file": "functions/timeseries/kernel.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a coefficient is NaN",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "kernel condition 0 (a coefficient is NaN): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the name is not one of the known kernels",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "kernel condition 1 (the name is not one of the known kernels): the check requires enumerating or validating dynamic object keys."
+          }
+        },
+        {
+          "index": 2,
+          "when": "m is not an integer",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For kernel, the verifier could not establish that this guard stays false on valid input: the trigger-side result was true, but at least one baseline result was unknown. The expression `not isInteger(options.m)` has no demonstrated safe separation for \"m is not an integer\", so it is withdrawn to avoid an uncertain preflight warning."
+          }
+        },
+        {
+          "index": 3,
+          "when": "m is a vector for the Dirichlet kernel",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "kernel condition 3 (m is a vector for the Dirichlet kernel): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 4,
+          "when": "r is omitted for the Dirichlet kernel",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for kernel#4 evaluates false under `options.name == \"Dirichlet\" and options.r == null`, so the expression misses the observed condition \"r is omitted for the Dirichlet kernel\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
+          }
+        },
+        {
+          "index": 5,
+          "when": "r is less than 1 for the Fejer kernel",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.r < 1",
+            "requires": [
+              "options.r"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "kpssStatistic",
+      "file": "functions/timeseries/kpss-statistic.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "lag is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(lag)",
+            "requires": [
+              "lag"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "lag is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "lag < 0",
+            "requires": [
+              "lag"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "lag is not an integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isInteger(lag)",
+            "requires": [
+              "lag"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "ma",
+      "file": "functions/timeseries/ma.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "order is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(order)",
+            "requires": [
+              "order"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "order is not an integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isInteger(order)",
+            "requires": [
+              "order"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "order is less than 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "order < 1",
+            "requires": [
+              "order"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "order is longer than the time series",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "order > length(x)",
+            "requires": [
+              "order",
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "makeArima",
+      "file": "functions/timeseries/make-arima.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "ssInit is neither Gardner1980 nor Rossignol2011",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The `ssInit` option accepts only \"Gardner1980\" or \"Rossignol2011\"; validate this finite choice with the ordinary form control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the AR polynomial has a root inside or on the unit circle",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The stationarity check computes roots of the AR polynomial assembled from phi and tests their modulus against one; this requires polynomial-root computation."
+          }
+        },
+        {
+          "index": 2,
+          "when": "an AR coefficient is missing (NaN)",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "makeArima condition 2 (an AR coefficient is missing (NaN)): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a moving-average coefficient is infinite",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "makeArima condition 3 (a moving-average coefficient is infinite): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        }
+      ]
+    },
+    {
+      "function": "meanf",
+      "file": "functions/timeseries/meanf.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the series is empty after missing values are removed",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "meanf condition 0 (the series is empty after missing values are removed): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          }
+        }
+      ]
+    },
+    {
+      "function": "mstl",
+      "file": "functions/timeseries/mstl.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "frequency is zero or negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.frequency <= 0",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "seasonal series has at most two periods",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The check compares the number of observations with two complete seasonal periods. Period/frequency information is derived from the time-series object and seasonal specification, not solely from a fixed scalar input."
+          }
+        },
+        {
+          "index": 2,
+          "when": "x contains missing values and fewer than two observed values remain",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "mstl condition 2 (x contains missing values and fewer than two observed values remain): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          }
+        }
+      ]
+    },
+    {
+      "function": "mvfft",
+      "file": "functions/timeseries/mvfft.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the columns differ in length",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "mvfft condition 0 (the columns differ in length): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "naInterp",
+      "file": "functions/timeseries/na-interp.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "frequency is zero or negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.frequency <= 0",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "fewer than two non-missing values are present",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "naInterp condition 1 (fewer than two non-missing values are present): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          }
+        }
+      ]
+    },
+    {
+      "function": "naive",
+      "file": "functions/timeseries/naive.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name that naive does not recognise is supplied",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "ndiffs",
+      "file": "functions/timeseries/ndiffs.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "test is not one of \"kpss\", \"adf\", \"pp\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options contains a key that is not a known ndiffs option",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "nextn",
+      "file": "functions/timeseries/nextn.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "n is negative or not an integer (including NaN, Infinity, or null)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "n == null or not isInteger(n) or n < 0",
+            "requires": [
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "n is a non-integer number",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isInteger(n)",
+            "requires": [
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "factors is an empty array",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(factors) == 0",
+            "requires": [
+              "factors"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "a factor is not an integer or is less than 2",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "nextn condition 3 (a factor is not an integer or is less than 2): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          }
+        }
+      ]
+    },
+    {
+      "function": "nsdiffs",
+      "file": "functions/timeseries/nsdiffs.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "frequency is zero or negative (or NaN)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.frequency <= 0 or not isFinite(options.frequency)",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "frequency is exactly 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.frequency == 1",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "ocsbTest",
+      "file": "functions/timeseries/ocsb-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "frequency is not greater than 1, so the data are not seasonal",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.frequency <= 1",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "pacf",
+      "file": "functions/timeseries/pacf.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not recognised by pacf",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "poTest",
+      "file": "functions/timeseries/po-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x has fewer than 2 or more than 6 columns",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "poTest condition 0 (x has fewer than 2 or more than 6 columns): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the first column is an exact linear function of the remaining columns, so the cointegrating regression fits exactly",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "poTest condition 1 (the first column is an exact linear function of the remaining columns, so the cointegrating regression fits exactly): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 2,
+          "when": "an unknown option name is given",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "ppTest",
+      "file": "functions/timeseries/pp-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the computed statistic is not finite, because the series has too few values for the regression",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "ppTest condition 0 (the computed statistic is not finite, because the series has too few values for the regression): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          }
+        }
+      ]
+    },
+    {
+      "function": "predictAr",
+      "file": "functions/timeseries/predict-ar.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "nAhead is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(nAhead)",
+            "requires": [
+              "nAhead"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "nAhead is null (NA), which is not documented as nullable",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for predictAr#1 evaluates false under `nAhead == null`, so the expression misses the observed condition \"nAhead is null (NA), which is not documented as nullable\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
+          }
+        }
+      ]
+    },
+    {
+      "function": "predictArima",
+      "file": "functions/timeseries/predict-arima.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "nAhead is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(nAhead)",
+            "requires": [
+              "nAhead"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "the fitted model has regressors but newxreg has a different number of columns",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "predictArima condition 1 (the fitted model has regressors but newxreg has a different number of columns): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "predictHoltWinters",
+      "file": "functions/timeseries/predict-holt-winters.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "nAhead is less than 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.nAhead < 1",
+            "requires": [
+              "options.nAhead"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "nAhead is NaN, which fails the check that it is at least 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(options.nAhead)",
+            "requires": [
+              "options.nAhead"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "options contains a name that is not a known option of predictHoltWinters",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "runsTest",
+      "file": "functions/timeseries/runs-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x contains a missing value (null, undefined or NaN)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For runsTest, the verifier could not establish that this guard stays false on valid input: the trigger-side result was true, but at least one baseline result was unknown. The expression `anyMissing(x)` has no demonstrated safe separation for \"x contains a missing value (null, undefined or NaN)\", so it is withdrawn to avoid an uncertain preflight warning."
+          }
+        },
+        {
+          "index": 1,
+          "when": "x contains a NaN number",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For runsTest, the verifier could not establish that this guard stays false on valid input: the trigger-side result was true, but at least one baseline result was unknown. The expression `anyMissing(x)` has no demonstrated safe separation for \"x contains a NaN number\", so it is withdrawn to avoid an uncertain preflight warning."
+          }
+        },
+        {
+          "index": 2,
+          "when": "x takes three or more distinct values, or only one value",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "countDistinct(x) != 2",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "options contains a key that is not a known option of runsTest",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rwf",
+      "file": "functions/timeseries/rwf.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "lag is below 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.lag < 1",
+            "requires": [
+              "options.lag"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "the series has fewer than lag + 1 values",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(y) < options.lag + 1",
+            "requires": [
+              "y",
+              "options.lag"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "drift is true but the series has no non-missing steps",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "rwf condition 2 (drift is true but the series has no non-missing steps): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          }
+        }
+      ]
+    },
+    {
+      "function": "seasonaldummy",
+      "file": "functions/timeseries/seasonaldummy.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "frequency is 1 or less, or NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.frequency <= 1 or not isFinite(options.frequency)",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "n is less than 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.n < 1",
+            "requires": [
+              "options.n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "h is given and is less than 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.h < 1",
+            "requires": [
+              "options.h"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "snaive",
+      "file": "functions/timeseries/snaive.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.frequency is undefined (omitted from the options object)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "snaive condition 0 (options.frequency is undefined (omitted from the options object)): the check requires enumerating or validating dynamic object keys."
+          }
+        }
+      ]
+    },
+    {
+      "function": "specAr",
+      "file": "functions/timeseries/spec-ar.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "nFreq is below 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.nFreq < 1",
+            "requires": [
+              "options.nFreq"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "order is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.order < 0",
+            "requires": [
+              "options.order"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "order is not below the length of x",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "specAr condition 2 (order is not below the length of x): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 3,
+          "when": "frequency is 0 or below",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.frequency <= 0",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "specPgram",
+      "file": "functions/timeseries/spec-pgram.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the series has fewer than 2 values",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) < 2",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "the columns of a matrix of series have unequal lengths",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "specPgram condition 1 (the columns of a matrix of series have unequal lengths): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the series is empty",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) == 0",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "taper is outside 0 to 0.5",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.taper < 0 or options.taper > 0.5",
+            "requires": [
+              "options.taper"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "frequency is not positive",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.frequency <= 0",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "the series contains missing values and naAction is \"fail\"",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "specPgram condition 5 (the series contains missing values and naAction is \"fail\"): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          }
+        }
+      ]
+    },
+    {
+      "function": "specTaper",
+      "file": "functions/timeseries/spec-taper.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "p is greater than 0.5",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "p > 0.5",
+            "requires": [
+              "p"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "p is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "p < 0",
+            "requires": [
+              "p"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "p is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(p)",
+            "requires": [
+              "p"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "spectrum",
+      "file": "functions/timeseries/spectrum.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.kernel contains an unknown field",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "spectrum condition 0 (options.kernel contains an unknown field): the check requires enumerating or validating dynamic object keys."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options contains an unknown field",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "spectrum condition 1 (options contains an unknown field): the check requires enumerating or validating dynamic object keys."
+          }
+        }
+      ]
+    },
+    {
+      "function": "stl",
+      "file": "functions/timeseries/stl.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the frequency is below 2 or the series length is not greater than 2 * frequency",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.frequency < 2 or length(x) <= 2 * options.frequency",
+            "requires": [
+              "options.frequency",
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "sWindow is not given",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.sWindow == null",
+            "requires": [],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "stlf",
+      "file": "functions/timeseries/stlf.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the frequency is not greater than 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.frequency <= 1",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "the series has two periods or fewer (length not greater than twice the frequency)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(y) <= 2 * options.frequency",
+            "requires": [
+              "y",
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "stlm",
+      "file": "functions/timeseries/stlm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "frequency is not greater than 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.frequency <= 1",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "the series has two periods or fewer (length not greater than 2 * frequency)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(y) <= 2 * options.frequency",
+            "requires": [
+              "y",
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "an option name is not one of the known stlm options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "structTS",
+      "file": "functions/timeseries/struct-ts.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "frequency is not positive",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.frequency <= 0",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "type is not one of the allowed names",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 2,
+          "when": "type is BSM and frequency is not an integer of at least 2",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.type == \"BSM\" and not (isInteger(options.frequency) and options.frequency >= 2)",
+            "requires": [
+              "options.type",
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "the first value of the series is missing",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "structTS condition 3 (the first value of the series is missing): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          }
+        },
+        {
+          "index": 4,
+          "when": "the series contains an infinite value",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "structTS condition 4 concerns an infinite series observation. The available aggregate finite check also rejects NaN; the missing-value check cannot isolate Infinity when both occur in the series, so a safe exact guard is unavailable."
+          }
+        },
+        {
+          "index": 5,
+          "when": "fewer than 2 observed values are given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The check counts observed values after excluding missing entries from the series. The DSL can detect whether all values are missing, but cannot count the non-missing elements."
+          }
+        },
+        {
+          "index": 6,
+          "when": "the series is constant",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "Constancy is assessed after the time-series missing-value handling. A distinct-value count over the raw vector cannot safely distinguish a constant observed series from one containing missing values."
+          }
+        },
+        {
+          "index": 7,
+          "when": "fixed does not have one entry per variance of the chosen type",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "structTS condition 7 (fixed does not have one entry per variance of the chosen type): a numerical result or data-derived quantity must first be computed."
+          }
+        }
+      ]
+    },
+    {
+      "function": "supsmu",
+      "file": "functions/timeseries/supsmu.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "span is a string other than \"cv\", or a number outside [0, 1]",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.span != \"cv\" and not (isFinite(options.span) and options.span >= 0 and options.span <= 1)",
+            "requires": [
+              "options.span"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "span is a number greater than 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "isFinite(options.span) and options.span > 1",
+            "requires": [
+              "options.span"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "the weights vector length differs from the number of observations",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not sameLength(options.wt, x)",
+            "requires": [
+              "options.wt",
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "periodic is true and some finite x lies outside [0, 1]",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "supsmu condition 3 (periodic is true and some finite x lies outside [0, 1]): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          }
+        },
+        {
+          "index": 4,
+          "when": "every observation has a missing or infinite value, so none is left",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "supsmu condition 4 (every observation has a missing or infinite value, so none is left): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          }
+        }
+      ]
+    },
+    {
+      "function": "terasvirtaTest",
+      "file": "functions/timeseries/terasvirta-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the lag is below 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.lag < 1",
+            "requires": [
+              "options.lag"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "the series is too short for the requested lag, so no regression rows remain",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "terasvirtaTest condition 1 (the series is too short for the requested lag, so no regression rows remain): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        }
+      ]
+    },
+    {
+      "function": "thetaf",
+      "file": "functions/timeseries/thetaf.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "frequency is zero",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.frequency == 0",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "fewer than two observations are given",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(y) < 2",
+            "requires": [
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "tsCV",
+      "file": "functions/timeseries/ts-cv.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.h is below 1 (or is NaN, which fails the same comparison)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.h < 1",
+            "requires": [
+              "options.h"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "options.h is NaN",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "tsCV condition 1 (options.h is NaN): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "tsFilter",
+      "file": "functions/timeseries/ts-filter.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the method is convolution and the filter f is longer than the series x",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "(options.method == null or options.method == \"convolution\") and length(f) > length(x)",
+            "requires": [
+              "f",
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "options contains a key that is not a known tsFilter option",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "tsclean",
+      "file": "functions/timeseries/tsclean.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known tsclean options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "tsdiag",
+      "file": "functions/timeseries/tsdiag.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "gofLag is zero",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.gofLag == 0",
+            "requires": [
+              "options.gofLag"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "gofLag is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.gofLag < 0",
+            "requires": [
+              "options.gofLag"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "gofLag is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(options.gofLag)",
+            "requires": [
+              "options.gofLag"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "tslm",
+      "file": "functions/timeseries/tslm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "frequency is zero or negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.frequency <= 0",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "season is true while frequency is 1 or below",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.season == true and options.frequency <= 1",
+            "requires": [
+              "options.season",
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "tsoutliers",
+      "file": "functions/timeseries/tsoutliers.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "frequency is zero or negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.frequency <= 0",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "x contains missing values and fewer than two observed values remain",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "tsoutliers condition 1 (x contains missing values and fewer than two observed values remain): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+[
+{
+"function": "contrast",
+"file": "functions/emmeans/contrast.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the first argument is not a grid from emmeans or refGrid",
+"message": "the first argument must be a grid from emmeans or refGrid",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[1]}",
+"observedMessage": "contrast: the first argument must be a grid from emmeans or refGrid",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "ref is a position outside the levels of the grid",
+"message": "invalid 'ref'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"emmeans\",\"args\":[{\"$call\":\"lm\",\"args\":[\"y ~ g\",{\"y\":[5,7,6,9,11,10],\"g\":[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"]}]},\"g\"]},\"trt.vs.ctrl\",{\"ref\":5}]}",
+"observedMessage": "contrast: invalid 'ref' 5",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "the reference level is excluded from the contrasts",
+"message": "is excluded",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"emmeans\",\"args\":[{\"$call\":\"lm\",\"args\":[\"y ~ g\",{\"y\":[5,7,6,9,11,10],\"g\":[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"]}]},\"g\"]},\"trt.vs.ctrl\",{\"exclude\":[1]}]}",
+"observedMessage": "contrast: the 'ref' level a is excluded",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "exclude or include is given together with interaction",
+"message": "'exclude' and 'include' are not supported with 'interaction'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"emmeans\",\"args\":[{\"$call\":\"lm\",\"args\":[\"y ~ g + h\",{\"y\":[5,7,6,9,11,10,8,12],\"g\":[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\",\"a\",\"c\"],\"h\":[\"u\",\"v\",\"u\",\"v\",\"u\",\"v\",\"v\",\"u\"]}]},[\"g\",\"h\"]]},\"eff\",{\"interaction\":\"pairwise\",\"exclude\":[1]}]}",
+"observedMessage": "contrast: 'exclude' and 'include' are not supported with 'interaction'",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "exclude is given with the \"poly\" method",
+"message": "are not supported with poly",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"emmeans\",\"args\":[{\"$call\":\"lm\",\"args\":[\"y ~ g\",{\"y\":[5,7,6,9,11,10],\"g\":[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"]}]},\"g\"]},\"poly\",{\"exclude\":[1]}]}",
+"observedMessage": "contrast: 'exclude' and 'include' are not supported with poly",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "interaction gives a number of methods different from the number of variables",
+"message": "'interaction' needs one method per variable",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"emmeans\",\"args\":[{\"$call\":\"lm\",\"args\":[\"y ~ g + h\",{\"y\":[5,7,6,9,11,10,8,12],\"g\":[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\",\"a\",\"c\"],\"h\":[\"u\",\"v\",\"u\",\"v\",\"u\",\"v\",\"v\",\"u\"]}]},[\"g\",\"h\"]]},\"eff\",{\"interaction\":[\"eff\",\"pairwise\",\"eff\"]}]}",
+"observedMessage": "contrast: 'interaction' needs one method per variable (g, h)",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "a by variable is not a variable of the grid",
+"message": "is not a variable of the grid",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"emmeans\",\"args\":[{\"$call\":\"lm\",\"args\":[\"y ~ g\",{\"y\":[5,7,6,9,11,10],\"g\":[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"]}]},\"g\"]},\"eff\",{\"by\":\"zz\"}]}",
+"observedMessage": "contrast: 'zz' is not a variable of the grid",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "exclude leaves fewer levels than the method needs",
+"message": "fewer than",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"emmeans\",\"args\":[{\"$call\":\"lm\",\"args\":[\"y ~ g\",{\"y\":[5,7,6,9,11,10],\"g\":[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"]}]},\"g\"]},\"eff\",{\"exclude\":[1,2]}]}",
+"observedMessage": "contrast: fewer than 2 levels left after 'exclude'/'include'",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "emmConfint",
+"file": "functions/emmeans/emm-confint.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option key not in the emmConfint set is supplied, such as infer, which is fixed by this function",
+"message": "unknown option 'infer' for emmConfint",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"emmeans\",\"args\":[\"lm\",\"y ~ g\"]},{\"infer\":true}]}",
+"triggerStatus": "llm"
+}
+]
+},
+{
+"function": "emmSummary",
+"file": "functions/emmeans/emm-summary.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "an option name is not one of the known emmSummary options",
+"message": "unknown option 'foo' for emmSummary",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"emmeans\",\"args\":[{\"$call\":\"lm\",\"args\":[\"y ~ g\",{\"y\":[5,7,6,9,11,10],\"g\":[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"]}]},\"g\"]},{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for emmSummary (known: infer, level, adjust, by, type, null, side, delta, df, crossAdjust, biasAdjust, sigma)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "emmTest",
+"file": "functions/emmeans/emm-test.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains a key that is not one of the known emmTest options",
+"message": "unknown option",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"emmeans\",\"args\":[{\"$call\":\"lm\",\"args\":[\"y ~ g\",{\"y\":[5,7,6,9],\"g\":[\"a\",\"a\",\"b\",\"b\"]}]},\"g\"]},{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for emmTest (known: joint, level, adjust, by, type, null, side, delta, df, crossAdjust, biasAdjust, sigma)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "emmeans",
+"file": "functions/emmeans/emmeans.json",
+"overloads": [
+"sig-01",
+"sig-02",
+"sig-03"
+],
+"conditions": [
+{
+"index": 0,
+"when": "nesting is given together with a grid instead of a fitted model",
+"message": "'nesting' is given when the grid is built from the fit",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"emmeans\",\"args\":[{\"$call\":\"lm\",\"args\":[\"y ~ g\",{\"y\":[5,7,6,9,11,10],\"g\":[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"]}]},\"g\"]},\"g\",{\"nesting\":\"h %in% g\"}]}",
+"observedMessage": "emmeans: 'nesting' is given when the grid is built from the fit (refGrid or emmeans of the fit), not with a grid",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "a variable named in specs is not a variable of the grid",
+"message": "is not a variable of the grid",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ g\",{\"y\":[5,7,6,9,11,10],\"g\":[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"]}]},\"z\"]}",
+"observedMessage": "emmeans: 'z' is not a variable of the grid (g)",
+"triggerStatus": "verified"
+},
+{
+"index": 2,
+"when": "a vector of weights is given while the factors are nested",
+"message": "a vector of weights is not supported with nested factors",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ g + h\",{\"y\":[5,7,6,9,11,10],\"g\":[\"a\",\"a\",\"b\",\"b\",\"c\",\"c\"],\"h\":[\"u\",\"v\",\"u\",\"v\",\"u\",\"v\"]}]},\"g\",{\"nesting\":\"h %in% g\",\"weights\":[0.2,0.3,0.5,0.1,0.4,0.6]}]}",
+"observedMessage": "emmeans: a vector of weights is not supported with nested factors",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "emmprep",
+"file": "functions/emmeans/emmprep.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options contains a key that is not an emmprep option",
+"message": "unknown option 'foo' for emmprep",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"rma\",\"args\":[[-0.9,-1.6,-1.4,-0.2],[0.3,0.2,0.4,0.05]]},{\"foo\":1}]}",
+"observedMessage": "unknown option 'foo' for emmprep (known: df, sigma, measure)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "emtrends",
+"file": "functions/emmeans/emtrends.json",
+"overloads": [
+"sig-01",
+"sig-02",
+"sig-03"
+],
+"conditions": [
+{
+"index": 0,
+"when": "options.var is missing or not a string",
+"message": "'var' (the variable of the trends) is required",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ g * x\",{\"y\":[1,2,3,2,5,8],\"g\":[\"a\",\"a\",\"a\",\"b\",\"b\",\"b\"],\"x\":[1,2,3,1,2,3]}]},\"g\",{}]}",
+"observedMessage": "emtrends: 'var' (the variable of the trends) is required",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "options.var involves more than one variable",
+"message": "'var' must involve exactly one variable",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ g * x\",{\"y\":[1,2,3,2,5,8],\"g\":[\"a\",\"a\",\"a\",\"b\",\"b\",\"b\"],\"x\":[1,2,3,1,2,3]}]},\"g\",{\"var\":\"x:g\"}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 2,
+"when": "options.var is not a variable of the model",
+"message": "is not a variable of the model",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ g * x\",{\"y\":[1,2,3,2,5,8],\"g\":[\"a\",\"a\",\"a\",\"b\",\"b\",\"b\"],\"x\":[1,2,3,1,2,3]}]},\"g\",{\"var\":\"z\"}]}",
+"observedMessage": "emtrends: 'z' is not a variable of the model",
+"triggerStatus": "verified"
+},
+{
+"index": 3,
+"when": "options.var is a non-numeric variable of the model",
+"message": "must be numeric",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ g * x\",{\"y\":[1,2,3,2,5,8],\"g\":[\"a\",\"a\",\"a\",\"b\",\"b\",\"b\"],\"x\":[1,2,3,1,2,3]}]},\"x\",{\"var\":\"g\"}]}",
+"observedMessage": "emtrends: 'g' must be numeric",
+"triggerStatus": "verified"
+},
+{
+"index": 4,
+"when": "options.deltaVar is zero",
+"message": "the step 'deltaVar' must be finite and non-zero",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ g * x\",{\"y\":[1,2,3,2,5,8],\"g\":[\"a\",\"a\",\"a\",\"b\",\"b\",\"b\"],\"x\":[1,2,3,1,2,3]}]},\"g\",{\"var\":\"x\",\"deltaVar\":0}]}",
+"observedMessage": "emtrends: the step 'deltaVar' must be finite and non-zero",
+"triggerStatus": "verified"
+},
+{
+"index": 5,
+"when": "options.maxDegree is outside the integers 1 to 5",
+"message": "'maxDegree' must be an integer from 1 to 5",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ g * x\",{\"y\":[1,2,3,2,5,8],\"g\":[\"a\",\"a\",\"a\",\"b\",\"b\",\"b\"],\"x\":[1,2,3,1,2,3]}]},\"g\",{\"var\":\"x\",\"maxDegree\":6}]}",
+"observedMessage": "emtrends: 'maxDegree' must be an integer from 1 to 5",
+"triggerStatus": "verified"
+},
+{
+"index": 6,
+"when": "options.regrid is a value other than \"response\"",
+"message": "'regrid' must be \"response\"",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ g * x\",{\"y\":[1,2,3,2,5,8],\"g\":[\"a\",\"a\",\"a\",\"b\",\"b\",\"b\"],\"x\":[1,2,3,1,2,3]}]},\"g\",{\"var\":\"x\",\"regrid\":\"log\"}]}",
+"observedMessage": "emtrends: 'regrid' must be \"response\" (the trends of the response); other scales are not supported",
+"triggerStatus": "verified"
+},
+{
+"index": 7,
+"when": "options.counterfactuals is given",
+"message": "'counterfactuals' is not supported for trends",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ g * x\",{\"y\":[1,2,3,2,5,8],\"g\":[\"a\",\"a\",\"a\",\"b\",\"b\",\"b\"],\"x\":[1,2,3,1,2,3]}]},\"g\",{\"var\":\"x\",\"counterfactuals\":\"g\"}]}",
+"observedMessage": "emtrends: 'counterfactuals' is not supported for trends",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "jointTests",
+"file": "functions/emmeans/joint-tests.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "a nesting option is given together with a grid rather than a fitted model or emmprep result",
+"message": "'nesting' is given when the grid is built from the fit",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"emmprep\",\"args\":[\"y ~ A\",{\"y\":[1,2,3,4],\"A\":[\"a\",\"b\",\"a\",\"b\"]}]},{\"nesting\":\"B %in% A\"}]}",
+"triggerStatus": "llm"
+},
+{
+"index": 1,
+"when": "a by variable is nested or groups a nested factor",
+"message": "'by' is not supported with nested factors",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"lm\",\"args\":[\"y ~ A + B\",{\"y\":[1,2,3,4],\"A\":[\"a1\",\"a1\",\"a2\",\"a2\"],\"B\":[\"b1\",\"b2\",\"b3\",\"b4\"]}]},{\"nesting\":\"B %in% A\",\"by\":\"A\"}]}",
+"observedMessage": "jointTests: 'by' is not supported with nested factors (a 'by' variable is nested or groups a nested one)",
+"triggerStatus": "verified"
+}
+]
+},
+{
+"function": "regrid",
+"file": "functions/emmeans/regrid.json",
+"overloads": [
+"sig-01"
+],
+"conditions": [
+{
+"index": 0,
+"when": "the first argument is not an EmmGrid",
+"message": "the first argument must be a grid",
+"kind": "TypeError",
+"trigger": "{\"arguments\":[{}]}",
+"observedMessage": "regrid: the first argument must be a grid",
+"triggerStatus": "verified"
+},
+{
+"index": 1,
+"when": "transform is not one of the listed scale names",
+"message": "unknown transform 'foo'",
+"kind": "RangeError",
+"trigger": "{\"arguments\":[{\"$call\":\"emmeans\",\"args\":[{\"$call\":\"lm\",\"args\":[\"y ~ g\",{\"y\":[5,7,6,9],\"g\":[\"a\",\"a\",\"b\",\"b\"]}]},\"~g\"]},{\"transform\":\"foo\"}]}",
+"observedMessage": "regrid: unknown transform 'foo'",
+"triggerStatus": "verified"
+}
+]
+}
+]

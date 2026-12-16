@@ -1,0 +1,1840 @@
+[
+{
+"function": "contrast",
+"file": "functions/emmeans/contrast.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(grid: EmmGrid, method?: ContrastMethod | Record<string, readonly number[]>, options?: ContrastOptions): EmmGrid",
+"arguments": [
+{
+"id": "grid",
+"type": "typescript-type",
+"tsType": "EmmGrid",
+"required": true,
+"description": "A grid from {@link emmeans} (or any grid)."
+},
+{
+"id": "method",
+"type": "typescript-type",
+"tsType": "ContrastMethod | Record<string, readonly number[]>",
+"required": false,
+"description": "The method, or coefficients by name (one per mean of a `by` group)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ContrastOptions",
+"required": false,
+"description": "`by`, `adjust`, `ref`, `reverse`, `interaction`, `simple`, `exclude`, `include`.",
+"options": [
+{
+"id": "by",
+"type": "typescript-type",
+"tsType": "null | readonly string[] | string",
+"description": "The `by` variables (default: those of the grid)."
+},
+{
+"id": "adjust",
+"type": "string",
+"tsType": "string",
+"description": "The default adjustment of the summaries (default: the method's)."
+},
+{
+"id": "ref",
+"type": "string-or-number",
+"tsType": "number | string",
+"description": "The reference level of trt.vs.ctrl, trt.vs.ctrl1, trt.vs.ctrlk and dunnett (1-based position or a label); given, it\noverrides trt.vs.ctrl1's first level and trt.vs.ctrlk's last, as emmeans. Default 1 …"
+},
+{
+"id": "reverse",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Reverse the order of pairwise differences (pairs and pairwise only)."
+},
+{
+"id": "interaction",
+"type": "string-scalar-or-vector",
+"tsType": "ContrastMethod | readonly ContrastMethod[]",
+"description": "Interaction contrasts: one method per variable (or one for all)."
+},
+{
+"id": "simple",
+"type": "string-scalar-or-vector",
+"tsType": "readonly string[] | string",
+"description": "Simple contrasts: the variable(s) contrasted, the others becoming `by` variables."
+},
+{
+"id": "exclude",
+"type": "typescript-type",
+"tsType": "number | readonly (number | string)[] | string",
+"description": "Levels left out of the contrasts (weight 0 in all of them): 1-based positions among the means of a `by` group,\nor their labels (R's `exclude`). Not with `include`, \"poly\", given coefficients or `inter…"
+},
+{
+"id": "include",
+"type": "typescript-type",
+"tsType": "number | readonly (number | string)[] | string",
+"description": "The levels contrasted, the others left out (R's `include`, the complement of `exclude`)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "emmConfint",
+"file": "functions/emmeans/emm-confint.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(grid: EmmGrid, options?: Omit<EmmSummaryOptions, \"infer\">): EmmSummary",
+"arguments": [
+{
+"id": "grid",
+"type": "typescript-type",
+"tsType": "EmmGrid",
+"required": true,
+"description": "An estimated-marginal-means grid."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "Omit<EmmSummaryOptions, \"infer\">",
+"required": false,
+"description": "Summary options other than `infer`; see {@link EmmSummaryOptions}.",
+"options": [
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"description": "A fixed df for every row (Infinity for asymptotic results)."
+},
+{
+"id": "adjust",
+"type": "string",
+"tsType": "string",
+"description": "The multiplicity adjustment: tukey, scheffe, sidak, bonferroni, dunnettx, mvt, none, holm, hochberg, hommel, BH, BY, fdr."
+},
+{
+"id": "by",
+"type": "typescript-type",
+"tsType": "null | readonly string[] | string",
+"description": "The `by` variables of the families (null: one family). Default: the grid's."
+},
+{
+"id": "level",
+"type": "number",
+"tsType": "number",
+"description": "The confidence level. Default 0.95."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"link\" | \"response\"",
+"description": "\"response\" back-transforms (the link and the response transformation); \"link\" does not."
+},
+{
+"id": "sigma",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "The error SD σ of the bias adjustment, one value or one per row (recycled)."
+},
+{
+"id": "biasAdjust",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Adjust back-transformed estimates (`type: \"response\"`) for bias (R's `bias.adjust`): h(η) + h''(η) σ²/2 with h\nthe inverse transformation, its SE |h'(η) + h'''(η) σ²/2| × SE and the interval limits th…"
+},
+{
+"id": "null",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "The null value(s) on the linear-predictor scale. Default 0."
+},
+{
+"id": "side",
+"type": "string-or-number",
+"tsType": "\"!=\" | \"+\" | \"-\" | \"<\" | \"=\" | \">\" | \"both\" | \"equivalence\" | \"left\" | \"noninferiority\" | \"nonsuperiority\" | \"right\" | \"two-sided\" | -1 | 0 | 1 | 2",
+"description": "-1 (left-tailed: \"<\", \"-\", \"left\", \"nonsuperiority\"), 0 (two-sided: 2, \"=\", \"!=\", \"two-sided\", \"both\",\n\"equivalence\") or 1 (right-tailed: \">\", \"+\", \"right\", \"noninferiority\"). Default 0."
+},
+{
+"id": "delta",
+"type": "number",
+"tsType": "number",
+"description": "The threshold δ of equivalence (side 0), non-inferiority (side 1) and non-superiority (side −1) tests, on the\nlinear-predictor scale (R's `delta`). Default 0 (the ordinary tests). A negative value is …"
+},
+{
+"id": "crossAdjust",
+"type": "string",
+"tsType": "string",
+"description": "An adjustment across `by` groups of equal size: one of pAdjust's methods or \"sidak\"."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "emmSummary",
+"file": "functions/emmeans/emm-summary.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(grid: EmmGrid, options?: EmmSummaryOptions): EmmSummary",
+"arguments": [
+{
+"id": "grid",
+"type": "typescript-type",
+"tsType": "EmmGrid",
+"required": true,
+"description": "A grid from {@link refGrid }, {@link emmeans}, {@link contrast}, {@link emtrends} or {@link regrid}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "EmmSummaryOptions",
+"required": false,
+"description": "See {@link EmmSummaryOptions}.",
+"options": [
+{
+"id": "infer",
+"type": "typescript-type",
+"tsType": "boolean | readonly [boolean, boolean]",
+"description": "[intervals, tests] (one value for both). Defaults: intervals for means, tests for contrasts."
+},
+{
+"id": "level",
+"type": "number",
+"tsType": "number",
+"description": "The confidence level. Default 0.95."
+},
+{
+"id": "adjust",
+"type": "string",
+"tsType": "string",
+"description": "The multiplicity adjustment: tukey, scheffe, sidak, bonferroni, dunnettx, mvt, none, holm, hochberg, hommel, BH, BY, fdr."
+},
+{
+"id": "by",
+"type": "typescript-type",
+"tsType": "null | readonly string[] | string",
+"description": "The `by` variables of the families (null: one family). Default: the grid's."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"link\" | \"response\"",
+"description": "\"response\" back-transforms (the link and the response transformation); \"link\" does not."
+},
+{
+"id": "null",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "The null value(s) on the linear-predictor scale. Default 0."
+},
+{
+"id": "side",
+"type": "string-or-number",
+"tsType": "\"!=\" | \"+\" | \"-\" | \"<\" | \"=\" | \">\" | \"both\" | \"equivalence\" | \"left\" | \"noninferiority\" | \"nonsuperiority\" | \"right\" | \"two-sided\" | -1 | 0 | 1 | 2",
+"description": "-1 (left-tailed: \"<\", \"-\", \"left\", \"nonsuperiority\"), 0 (two-sided: 2, \"=\", \"!=\", \"two-sided\", \"both\",\n\"equivalence\") or 1 (right-tailed: \">\", \"+\", \"right\", \"noninferiority\"). Default 0."
+},
+{
+"id": "delta",
+"type": "number",
+"tsType": "number",
+"description": "The threshold δ of equivalence (side 0), non-inferiority (side 1) and non-superiority (side −1) tests, on the\nlinear-predictor scale (R's `delta`). Default 0 (the ordinary tests). A negative value is …"
+},
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"description": "A fixed df for every row (Infinity for asymptotic results)."
+},
+{
+"id": "crossAdjust",
+"type": "string",
+"tsType": "string",
+"description": "An adjustment across `by` groups of equal size: one of pAdjust's methods or \"sidak\"."
+},
+{
+"id": "biasAdjust",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Adjust back-transformed estimates (`type: \"response\"`) for bias (R's `bias.adjust`): h(η) + h''(η) σ²/2 with h\nthe inverse transformation, its SE |h'(η) + h'''(η) σ²/2| × SE and the interval limits th…"
+},
+{
+"id": "sigma",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "The error SD σ of the bias adjustment, one value or one per row (recycled)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "emmTest",
+"file": "functions/emmeans/emm-test.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(grid: EmmGrid, options?: EmmTestOptions): EmmSummary",
+"arguments": [
+{
+"id": "grid",
+"type": "typescript-type",
+"tsType": "EmmGrid",
+"required": true,
+"description": "An estimated-marginal-means grid returned by {@link emmeans} or another grid constructor."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "EmmTestOptions",
+"required": false,
+"description": "See {@link EmmTestOptions}; `joint` requests a joint test within each `by` group.",
+"options": [
+{
+"id": "joint",
+"type": "boolean",
+"tsType": "boolean",
+"description": "The joint (F or chi-square) test of all rows of each `by` group instead of row-wise tests."
+},
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"description": "A fixed df for every row (Infinity for asymptotic results)."
+},
+{
+"id": "adjust",
+"type": "string",
+"tsType": "string",
+"description": "The multiplicity adjustment: tukey, scheffe, sidak, bonferroni, dunnettx, mvt, none, holm, hochberg, hommel, BH, BY, fdr."
+},
+{
+"id": "by",
+"type": "typescript-type",
+"tsType": "null | readonly string[] | string",
+"description": "The `by` variables of the families (null: one family). Default: the grid's."
+},
+{
+"id": "level",
+"type": "number",
+"tsType": "number",
+"description": "The confidence level. Default 0.95."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"link\" | \"response\"",
+"description": "\"response\" back-transforms (the link and the response transformation); \"link\" does not."
+},
+{
+"id": "sigma",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "The error SD σ of the bias adjustment, one value or one per row (recycled)."
+},
+{
+"id": "biasAdjust",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Adjust back-transformed estimates (`type: \"response\"`) for bias (R's `bias.adjust`): h(η) + h''(η) σ²/2 with h\nthe inverse transformation, its SE |h'(η) + h'''(η) σ²/2| × SE and the interval limits th…"
+},
+{
+"id": "null",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "The null value(s) on the linear-predictor scale. Default 0."
+},
+{
+"id": "side",
+"type": "string-or-number",
+"tsType": "\"!=\" | \"+\" | \"-\" | \"<\" | \"=\" | \">\" | \"both\" | \"equivalence\" | \"left\" | \"noninferiority\" | \"nonsuperiority\" | \"right\" | \"two-sided\" | -1 | 0 | 1 | 2",
+"description": "-1 (left-tailed: \"<\", \"-\", \"left\", \"nonsuperiority\"), 0 (two-sided: 2, \"=\", \"!=\", \"two-sided\", \"both\",\n\"equivalence\") or 1 (right-tailed: \">\", \"+\", \"right\", \"noninferiority\"). Default 0."
+},
+{
+"id": "delta",
+"type": "number",
+"tsType": "number",
+"description": "The threshold δ of equivalence (side 0), non-inferiority (side 1) and non-superiority (side −1) tests, on the\nlinear-predictor scale (R's `delta`). Default 0 (the ordinary tests). A negative value is …"
+},
+{
+"id": "crossAdjust",
+"type": "string",
+"tsType": "string",
+"description": "An adjustment across `by` groups of equal size: one of pAdjust's methods or \"sidak\"."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "emmeans",
+"file": "functions/emmeans/emmeans.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(object: object, specs: `~${string}` | readonly string[], options?: EmmeansOptions): EmmGrid",
+"arguments": [
+{
+"id": "object",
+"type": "typescript-type",
+"tsType": "object",
+"required": true,
+"description": "A fitted model from a formula (lm, aov, glm, manova, lmer, glmer, clm, clmm, polr, coxph or\ncoxme), the result of {@link emmprep }, or a grid ({@link refGrid }, an earlier result)."
+},
+{
+"id": "specs",
+"type": "string-scalar-or-vector",
+"tsType": "`~${string}` | readonly string[]",
+"required": true,
+"description": "The variables of the means."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "EmmeansOptions | undefined",
+"required": false,
+"description": "`by`, `weights` and, for a fitted model, the options of {@link refGrid }.",
+"options": [
+{
+"id": "by",
+"type": "string-scalar-or-vector",
+"tsType": "readonly string[] | string",
+"description": "The `by` variables (conditioning, simple effects)."
+},
+{
+"id": "weights",
+"type": "typescript-type",
+"tsType": "EmmWeights",
+"description": "The weights of the averaging. Default \"equal\"."
+},
+{
+"id": "adjust",
+"type": "string",
+"tsType": "string",
+"description": "The default multiplicity adjustment of the summaries: of the contrasts with a two-sided formula\n(`\"pairwise ~ A\"`), else of the means (as R's `adjust` given to emmeans)."
+},
+{
+"id": "at",
+"type": "typescript-type",
+"tsType": "Record<string, readonly GridValue[]>",
+"description": "Values of variables: factor levels or covariate values (R's `at`)."
+},
+{
+"id": "covReduce",
+"type": "typescript-type",
+"tsType": "CovReduce | Record<string, CovReduce>",
+"description": "How covariates are reduced: one for all, or per covariate (others by the mean). Default \"mean\"."
+},
+{
+"id": "covKeep",
+"type": "typescript-type",
+"tsType": "number | readonly (number | string)[]",
+"description": "Covariates kept as factors: names, or a number n so that a covariate with at most n distinct values is kept\n(default 2, as R's `cov.keep = \"2\"`)."
+},
+{
+"id": "nuisance",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "Factors averaged over and left out of the grid (R's `nuisance`)."
+},
+{
+"id": "wtNuis",
+"type": "string",
+"tsType": "\"equal\" | \"proportional\"",
+"description": "The weights of the nuisance factors (\"equal\" or \"proportional\"; R's `wt.nuis`). Default \"equal\"."
+},
+{
+"id": "offset",
+"type": "number",
+"tsType": "number",
+"description": "An offset replacing the model's (R's `offset`, a number)."
+},
+{
+"id": "lmerDf",
+"type": "string",
+"tsType": "LmerDfMethod",
+"description": "The df method of lmer fits (R's `lmer.df`). Default \"kenward-roger\"."
+},
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"description": "A fixed df (R's `df`), Infinity for asymptotic results."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"link\" | \"response\"",
+"description": "\"response\" makes summaries back-transform by default (R's `type`)."
+},
+{
+"id": "regrid",
+"type": "string",
+"tsType": "RegridTransform",
+"description": "Regrid at once (R's `regrid`): \"response\", \"log\", \"logit\", ..."
+},
+{
+"id": "multName",
+"type": "string",
+"tsType": "string",
+"description": "The name of the factor of a multivariate response's components (R's `mult.names`). Default \"rep.meas\"."
+},
+{
+"id": "mode",
+"type": "string",
+"tsType": "OrdinalMode",
+"description": "Ordinal fits (clm, clmm, polr): the scale of the grid, `\"latent\"` (default), `\"linear.predictor\"`, `\"cum.prob\"`,\n`\"exc.prob\"`, `\"prob\"`, `\"mean.class\"` or `\"scale\"` (clm with a scale model). Not for o…"
+},
+{
+"id": "rescale",
+"type": "number-pair",
+"tsType": "readonly [number, number]",
+"description": "Ordinal fits, mode `\"latent\"`: the latent values times `rescale[1]` plus `rescale[0]`. Default [0, 1]."
+},
+{
+"id": "nesting",
+"type": "typescript-type",
+"tsType": "Readonly<Record<string, readonly string[] | string>> | null | readonly string[] | string",
+"description": "Nested factors (R's `nesting`): \"B %in% A\", \"C %in% (A*B)\" (several separated by commas, or an array), a record\n`{ B: \"A\", C: [\"A\", \"B\"] }`, or null for none. Default: detected from the data (a factor…"
+},
+{
+"id": "sigma",
+"type": "number",
+"tsType": "number",
+"description": "The error SD for the bias adjustment of back-transformed estimates (R's `sigma`), replacing the fit's residual SD\n(lm, lmer and gaussian glm fits; the other fits have none)."
+},
+{
+"id": "biasAdjust",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Adjust back-transformed estimates for bias by default in the summaries (R's `bias.adjust`: the summaries'\noption `biasAdjust`); with `regrid`, the regridded estimates are bias-adjusted."
+},
+{
+"id": "multLevs",
+"type": "typescript-type",
+"tsType": "Readonly<Record<string, readonly GridValue[]>>",
+"description": "The factors of a multivariate response (manova fits), replacing its single factor (R's `mult.levs`): each name\nwith its levels, the combinations (the first fastest) one per response. Not with `multNam…"
+},
+{
+"id": "counterfactuals",
+"type": "string-scalar-or-vector",
+"tsType": "readonly string[] | string",
+"description": "Counterfactual variables (R's `counterfactuals`, G-computation): the grid holds, for each combination of their\nlevels and of the actual levels of the factors among them (\"actual_A\"), the mean response…"
+}
+]
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(object: object, specs: `${string}~${string}`, options?: EmmeansOptions): EmmList",
+"arguments": [
+{
+"id": "object",
+"type": "typescript-type",
+"tsType": "object",
+"required": true,
+"description": "Supported fitted-model result, prepared emmeans object, or existing marginal-means grid."
+},
+{
+"id": "specs",
+"type": "string",
+"tsType": "`${string}~${string}`",
+"required": true,
+"description": "Variables defining the marginal means; a two-sided formula supplies the contrast method on the left and factors on the right."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "EmmeansOptions | undefined",
+"required": false,
+"description": "Reference-grid construction, averaging weights, and contrast adjustment settings.",
+"options": [
+{
+"id": "by",
+"type": "string-scalar-or-vector",
+"tsType": "readonly string[] | string",
+"description": "The `by` variables (conditioning, simple effects)."
+},
+{
+"id": "weights",
+"type": "typescript-type",
+"tsType": "EmmWeights",
+"description": "The weights of the averaging. Default \"equal\"."
+},
+{
+"id": "adjust",
+"type": "string",
+"tsType": "string",
+"description": "The default multiplicity adjustment of the summaries: of the contrasts with a two-sided formula\n(`\"pairwise ~ A\"`), else of the means (as R's `adjust` given to emmeans)."
+},
+{
+"id": "at",
+"type": "typescript-type",
+"tsType": "Record<string, readonly GridValue[]>",
+"description": "Values of variables: factor levels or covariate values (R's `at`)."
+},
+{
+"id": "covReduce",
+"type": "typescript-type",
+"tsType": "CovReduce | Record<string, CovReduce>",
+"description": "How covariates are reduced: one for all, or per covariate (others by the mean). Default \"mean\"."
+},
+{
+"id": "covKeep",
+"type": "typescript-type",
+"tsType": "number | readonly (number | string)[]",
+"description": "Covariates kept as factors: names, or a number n so that a covariate with at most n distinct values is kept\n(default 2, as R's `cov.keep = \"2\"`)."
+},
+{
+"id": "nuisance",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "Factors averaged over and left out of the grid (R's `nuisance`)."
+},
+{
+"id": "wtNuis",
+"type": "string",
+"tsType": "\"equal\" | \"proportional\"",
+"description": "The weights of the nuisance factors (\"equal\" or \"proportional\"; R's `wt.nuis`). Default \"equal\"."
+},
+{
+"id": "offset",
+"type": "number",
+"tsType": "number",
+"description": "An offset replacing the model's (R's `offset`, a number)."
+},
+{
+"id": "lmerDf",
+"type": "string",
+"tsType": "LmerDfMethod",
+"description": "The df method of lmer fits (R's `lmer.df`). Default \"kenward-roger\"."
+},
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"description": "A fixed df (R's `df`), Infinity for asymptotic results."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"link\" | \"response\"",
+"description": "\"response\" makes summaries back-transform by default (R's `type`)."
+},
+{
+"id": "regrid",
+"type": "string",
+"tsType": "RegridTransform",
+"description": "Regrid at once (R's `regrid`): \"response\", \"log\", \"logit\", ..."
+},
+{
+"id": "multName",
+"type": "string",
+"tsType": "string",
+"description": "The name of the factor of a multivariate response's components (R's `mult.names`). Default \"rep.meas\"."
+},
+{
+"id": "mode",
+"type": "string",
+"tsType": "OrdinalMode",
+"description": "Ordinal fits (clm, clmm, polr): the scale of the grid, `\"latent\"` (default), `\"linear.predictor\"`, `\"cum.prob\"`,\n`\"exc.prob\"`, `\"prob\"`, `\"mean.class\"` or `\"scale\"` (clm with a scale model). Not for o…"
+},
+{
+"id": "rescale",
+"type": "number-pair",
+"tsType": "readonly [number, number]",
+"description": "Ordinal fits, mode `\"latent\"`: the latent values times `rescale[1]` plus `rescale[0]`. Default [0, 1]."
+},
+{
+"id": "nesting",
+"type": "typescript-type",
+"tsType": "Readonly<Record<string, readonly string[] | string>> | null | readonly string[] | string",
+"description": "Nested factors (R's `nesting`): \"B %in% A\", \"C %in% (A*B)\" (several separated by commas, or an array), a record\n`{ B: \"A\", C: [\"A\", \"B\"] }`, or null for none. Default: detected from the data (a factor…"
+},
+{
+"id": "sigma",
+"type": "number",
+"tsType": "number",
+"description": "The error SD for the bias adjustment of back-transformed estimates (R's `sigma`), replacing the fit's residual SD\n(lm, lmer and gaussian glm fits; the other fits have none)."
+},
+{
+"id": "biasAdjust",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Adjust back-transformed estimates for bias by default in the summaries (R's `bias.adjust`: the summaries'\noption `biasAdjust`); with `regrid`, the regridded estimates are bias-adjusted."
+},
+{
+"id": "multLevs",
+"type": "typescript-type",
+"tsType": "Readonly<Record<string, readonly GridValue[]>>",
+"description": "The factors of a multivariate response (manova fits), replacing its single factor (R's `mult.levs`): each name\nwith its levels, the combinations (the first fastest) one per response. Not with `multNam…"
+},
+{
+"id": "counterfactuals",
+"type": "string-scalar-or-vector",
+"tsType": "readonly string[] | string",
+"description": "Counterfactual variables (R's `counterfactuals`, G-computation): the grid holds, for each combination of their\nlevels and of the actual levels of the factors among them (\"actual_A\"), the mean response…"
+}
+]
+}
+]
+},
+{
+"overload": "sig-03",
+"tsSignature": "(object: object, specs: readonly string[] | string, options?: EmmeansOptions): EmmGrid",
+"arguments": [
+{
+"id": "object",
+"type": "typescript-type",
+"tsType": "object",
+"required": true,
+"description": "Supported fitted-model result, prepared emmeans object, or existing marginal-means grid."
+},
+{
+"id": "specs",
+"type": "string-scalar-or-vector",
+"tsType": "readonly string[] | string",
+"required": true,
+"description": "Variables defining the marginal means; a two-sided formula supplies the contrast method on the left and factors on the right."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "EmmeansOptions | undefined",
+"required": false,
+"description": "Reference-grid construction, averaging weights, and contrast adjustment settings.",
+"options": [
+{
+"id": "by",
+"type": "string-scalar-or-vector",
+"tsType": "readonly string[] | string",
+"description": "The `by` variables (conditioning, simple effects)."
+},
+{
+"id": "weights",
+"type": "typescript-type",
+"tsType": "EmmWeights",
+"description": "The weights of the averaging. Default \"equal\"."
+},
+{
+"id": "adjust",
+"type": "string",
+"tsType": "string",
+"description": "The default multiplicity adjustment of the summaries: of the contrasts with a two-sided formula\n(`\"pairwise ~ A\"`), else of the means (as R's `adjust` given to emmeans)."
+},
+{
+"id": "at",
+"type": "typescript-type",
+"tsType": "Record<string, readonly GridValue[]>",
+"description": "Values of variables: factor levels or covariate values (R's `at`)."
+},
+{
+"id": "covReduce",
+"type": "typescript-type",
+"tsType": "CovReduce | Record<string, CovReduce>",
+"description": "How covariates are reduced: one for all, or per covariate (others by the mean). Default \"mean\"."
+},
+{
+"id": "covKeep",
+"type": "typescript-type",
+"tsType": "number | readonly (number | string)[]",
+"description": "Covariates kept as factors: names, or a number n so that a covariate with at most n distinct values is kept\n(default 2, as R's `cov.keep = \"2\"`)."
+},
+{
+"id": "nuisance",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "Factors averaged over and left out of the grid (R's `nuisance`)."
+},
+{
+"id": "wtNuis",
+"type": "string",
+"tsType": "\"equal\" | \"proportional\"",
+"description": "The weights of the nuisance factors (\"equal\" or \"proportional\"; R's `wt.nuis`). Default \"equal\"."
+},
+{
+"id": "offset",
+"type": "number",
+"tsType": "number",
+"description": "An offset replacing the model's (R's `offset`, a number)."
+},
+{
+"id": "lmerDf",
+"type": "string",
+"tsType": "LmerDfMethod",
+"description": "The df method of lmer fits (R's `lmer.df`). Default \"kenward-roger\"."
+},
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"description": "A fixed df (R's `df`), Infinity for asymptotic results."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"link\" | \"response\"",
+"description": "\"response\" makes summaries back-transform by default (R's `type`)."
+},
+{
+"id": "regrid",
+"type": "string",
+"tsType": "RegridTransform",
+"description": "Regrid at once (R's `regrid`): \"response\", \"log\", \"logit\", ..."
+},
+{
+"id": "multName",
+"type": "string",
+"tsType": "string",
+"description": "The name of the factor of a multivariate response's components (R's `mult.names`). Default \"rep.meas\"."
+},
+{
+"id": "mode",
+"type": "string",
+"tsType": "OrdinalMode",
+"description": "Ordinal fits (clm, clmm, polr): the scale of the grid, `\"latent\"` (default), `\"linear.predictor\"`, `\"cum.prob\"`,\n`\"exc.prob\"`, `\"prob\"`, `\"mean.class\"` or `\"scale\"` (clm with a scale model). Not for o…"
+},
+{
+"id": "rescale",
+"type": "number-pair",
+"tsType": "readonly [number, number]",
+"description": "Ordinal fits, mode `\"latent\"`: the latent values times `rescale[1]` plus `rescale[0]`. Default [0, 1]."
+},
+{
+"id": "nesting",
+"type": "typescript-type",
+"tsType": "Readonly<Record<string, readonly string[] | string>> | null | readonly string[] | string",
+"description": "Nested factors (R's `nesting`): \"B %in% A\", \"C %in% (A*B)\" (several separated by commas, or an array), a record\n`{ B: \"A\", C: [\"A\", \"B\"] }`, or null for none. Default: detected from the data (a factor…"
+},
+{
+"id": "sigma",
+"type": "number",
+"tsType": "number",
+"description": "The error SD for the bias adjustment of back-transformed estimates (R's `sigma`), replacing the fit's residual SD\n(lm, lmer and gaussian glm fits; the other fits have none)."
+},
+{
+"id": "biasAdjust",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Adjust back-transformed estimates for bias by default in the summaries (R's `bias.adjust`: the summaries'\noption `biasAdjust`); with `regrid`, the regridded estimates are bias-adjusted."
+},
+{
+"id": "multLevs",
+"type": "typescript-type",
+"tsType": "Readonly<Record<string, readonly GridValue[]>>",
+"description": "The factors of a multivariate response (manova fits), replacing its single factor (R's `mult.levs`): each name\nwith its levels, the combinations (the first fastest) one per response. Not with `multNam…"
+},
+{
+"id": "counterfactuals",
+"type": "string-scalar-or-vector",
+"tsType": "readonly string[] | string",
+"description": "Counterfactual variables (R's `counterfactuals`, G-computation): the grid holds, for each combination of their\nlevels and of the actual levels of the factors among them (\"actual_A\"), the mean response…"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "emmprep",
+"file": "functions/emmeans/emmprep.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: RmaGlmmResult | RmaMvResult | RmaResult, options?: EmmprepOptions): EmmprepObject",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "RmaGlmmResult | RmaMvResult | RmaResult",
+"required": true,
+"description": "A fit whose moderators were a one-sided formula with `data`."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "EmmprepOptions",
+"required": false,
+"description": "The df, sigma and the measure (for the back-transformation).",
+"options": [
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"description": "The degrees of freedom (default: Infinity for z tests, the fit's for t tests: k - p, or the smallest of rma.mv's)."
+},
+{
+"id": "sigma",
+"type": "number",
+"tsType": "number",
+"description": "sqrt(tau^2) for the prediction intervals and the bias adjustment (default: the fit's, when it has one tau^2)."
+},
+{
+"id": "measure",
+"type": "string",
+"tsType": "string",
+"description": "The effect-size measure, for the back-transformation (type \"response\"): ratios (RR, OR, IRR, PETO) exp, PLO the\ninverse logit. Default: the fit's (rmaGlmm, or rma of an escalc result)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "emtrends",
+"file": "functions/emmeans/emtrends.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: object, specs: `~${string}` | readonly string[], options: EmtrendsOptions): EmmGrid",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "object",
+"required": true,
+"description": "A fitted model from a formula (lm, aov, glm, manova, lmer, glmer, clm, clmm, polr, coxph or coxme) or\nthe result of {@link emmprep }."
+},
+{
+"id": "specs",
+"type": "string-scalar-or-vector",
+"tsType": "`~${string}` | readonly string[]",
+"required": true,
+"description": "The variables over which the trends are given (as in {@link emmeans})."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "EmtrendsOptions",
+"required": true,
+"description": "`var` (required), `deltaVar`, `maxDegree` and the options of {@link emmeans}.",
+"options": [
+{
+"id": "var",
+"type": "string",
+"tsType": "string",
+"description": "The numeric variable of the trends, or a monotone function of one such as \"log(x)\" (the chain rule)."
+},
+{
+"id": "deltaVar",
+"type": "number",
+"tsType": "number",
+"description": "The step h of the difference quotient (f(x + h) − f(x)) / h. Default 0.001 × the range of the variable."
+},
+{
+"id": "maxDegree",
+"type": "number",
+"tsType": "number",
+"description": "The highest degree of the trends (1 to 5): more than 1 adds the factor \"degree\" (Newton divided differences)."
+},
+{
+"id": "by",
+"type": "string-scalar-or-vector",
+"tsType": "readonly string[] | string",
+"description": "The `by` variables (conditioning, simple effects)."
+},
+{
+"id": "weights",
+"type": "typescript-type",
+"tsType": "EmmWeights",
+"description": "The weights of the averaging. Default \"equal\"."
+},
+{
+"id": "adjust",
+"type": "string",
+"tsType": "string",
+"description": "The default multiplicity adjustment of the summaries: of the contrasts with a two-sided formula\n(`\"pairwise ~ A\"`), else of the means (as R's `adjust` given to emmeans)."
+},
+{
+"id": "at",
+"type": "typescript-type",
+"tsType": "Record<string, readonly GridValue[]>",
+"description": "Values of variables: factor levels or covariate values (R's `at`)."
+},
+{
+"id": "covReduce",
+"type": "typescript-type",
+"tsType": "CovReduce | Record<string, CovReduce>",
+"description": "How covariates are reduced: one for all, or per covariate (others by the mean). Default \"mean\"."
+},
+{
+"id": "covKeep",
+"type": "typescript-type",
+"tsType": "number | readonly (number | string)[]",
+"description": "Covariates kept as factors: names, or a number n so that a covariate with at most n distinct values is kept\n(default 2, as R's `cov.keep = \"2\"`)."
+},
+{
+"id": "nuisance",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "Factors averaged over and left out of the grid (R's `nuisance`)."
+},
+{
+"id": "wtNuis",
+"type": "string",
+"tsType": "\"equal\" | \"proportional\"",
+"description": "The weights of the nuisance factors (\"equal\" or \"proportional\"; R's `wt.nuis`). Default \"equal\"."
+},
+{
+"id": "offset",
+"type": "number",
+"tsType": "number",
+"description": "An offset replacing the model's (R's `offset`, a number)."
+},
+{
+"id": "lmerDf",
+"type": "string",
+"tsType": "LmerDfMethod",
+"description": "The df method of lmer fits (R's `lmer.df`). Default \"kenward-roger\"."
+},
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"description": "A fixed df (R's `df`), Infinity for asymptotic results."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"link\" | \"response\"",
+"description": "\"response\" makes summaries back-transform by default (R's `type`)."
+},
+{
+"id": "regrid",
+"type": "string",
+"tsType": "RegridTransform",
+"description": "Regrid at once (R's `regrid`): \"response\", \"log\", \"logit\", ..."
+},
+{
+"id": "multName",
+"type": "string",
+"tsType": "string",
+"description": "The name of the factor of a multivariate response's components (R's `mult.names`). Default \"rep.meas\"."
+},
+{
+"id": "mode",
+"type": "string",
+"tsType": "OrdinalMode",
+"description": "Ordinal fits (clm, clmm, polr): the scale of the grid, `\"latent\"` (default), `\"linear.predictor\"`, `\"cum.prob\"`,\n`\"exc.prob\"`, `\"prob\"`, `\"mean.class\"` or `\"scale\"` (clm with a scale model). Not for o…"
+},
+{
+"id": "rescale",
+"type": "number-pair",
+"tsType": "readonly [number, number]",
+"description": "Ordinal fits, mode `\"latent\"`: the latent values times `rescale[1]` plus `rescale[0]`. Default [0, 1]."
+},
+{
+"id": "nesting",
+"type": "typescript-type",
+"tsType": "Readonly<Record<string, readonly string[] | string>> | null | readonly string[] | string",
+"description": "Nested factors (R's `nesting`): \"B %in% A\", \"C %in% (A*B)\" (several separated by commas, or an array), a record\n`{ B: \"A\", C: [\"A\", \"B\"] }`, or null for none. Default: detected from the data (a factor…"
+},
+{
+"id": "sigma",
+"type": "number",
+"tsType": "number",
+"description": "The error SD for the bias adjustment of back-transformed estimates (R's `sigma`), replacing the fit's residual SD\n(lm, lmer and gaussian glm fits; the other fits have none)."
+},
+{
+"id": "biasAdjust",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Adjust back-transformed estimates for bias by default in the summaries (R's `bias.adjust`: the summaries'\noption `biasAdjust`); with `regrid`, the regridded estimates are bias-adjusted."
+},
+{
+"id": "multLevs",
+"type": "typescript-type",
+"tsType": "Readonly<Record<string, readonly GridValue[]>>",
+"description": "The factors of a multivariate response (manova fits), replacing its single factor (R's `mult.levs`): each name\nwith its levels, the combinations (the first fastest) one per response. Not with `multNam…"
+},
+{
+"id": "counterfactuals",
+"type": "string-scalar-or-vector",
+"tsType": "readonly string[] | string",
+"description": "Counterfactual variables (R's `counterfactuals`, G-computation): the grid holds, for each combination of their\nlevels and of the actual levels of the factors among them (\"actual_A\"), the mean response…"
+}
+]
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(fit: object, specs: `${string}~${string}`, options: EmtrendsOptions): EmtrendsList",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "object",
+"required": true,
+"description": "Supported fitted-model result used to estimate the marginal trends."
+},
+{
+"id": "specs",
+"type": "string",
+"tsType": "`${string}~${string}`",
+"required": true,
+"description": "Variables defining the groups over which trends are estimated; a two-sided formula also requests contrasts."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "EmtrendsOptions",
+"required": true,
+"description": "Required trend variable (`var`), finite-difference settings, and reference-grid options.",
+"options": [
+{
+"id": "var",
+"type": "string",
+"tsType": "string",
+"description": "The numeric variable of the trends, or a monotone function of one such as \"log(x)\" (the chain rule)."
+},
+{
+"id": "deltaVar",
+"type": "number",
+"tsType": "number",
+"description": "The step h of the difference quotient (f(x + h) − f(x)) / h. Default 0.001 × the range of the variable."
+},
+{
+"id": "maxDegree",
+"type": "number",
+"tsType": "number",
+"description": "The highest degree of the trends (1 to 5): more than 1 adds the factor \"degree\" (Newton divided differences)."
+},
+{
+"id": "by",
+"type": "string-scalar-or-vector",
+"tsType": "readonly string[] | string",
+"description": "The `by` variables (conditioning, simple effects)."
+},
+{
+"id": "weights",
+"type": "typescript-type",
+"tsType": "EmmWeights",
+"description": "The weights of the averaging. Default \"equal\"."
+},
+{
+"id": "adjust",
+"type": "string",
+"tsType": "string",
+"description": "The default multiplicity adjustment of the summaries: of the contrasts with a two-sided formula\n(`\"pairwise ~ A\"`), else of the means (as R's `adjust` given to emmeans)."
+},
+{
+"id": "at",
+"type": "typescript-type",
+"tsType": "Record<string, readonly GridValue[]>",
+"description": "Values of variables: factor levels or covariate values (R's `at`)."
+},
+{
+"id": "covReduce",
+"type": "typescript-type",
+"tsType": "CovReduce | Record<string, CovReduce>",
+"description": "How covariates are reduced: one for all, or per covariate (others by the mean). Default \"mean\"."
+},
+{
+"id": "covKeep",
+"type": "typescript-type",
+"tsType": "number | readonly (number | string)[]",
+"description": "Covariates kept as factors: names, or a number n so that a covariate with at most n distinct values is kept\n(default 2, as R's `cov.keep = \"2\"`)."
+},
+{
+"id": "nuisance",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "Factors averaged over and left out of the grid (R's `nuisance`)."
+},
+{
+"id": "wtNuis",
+"type": "string",
+"tsType": "\"equal\" | \"proportional\"",
+"description": "The weights of the nuisance factors (\"equal\" or \"proportional\"; R's `wt.nuis`). Default \"equal\"."
+},
+{
+"id": "offset",
+"type": "number",
+"tsType": "number",
+"description": "An offset replacing the model's (R's `offset`, a number)."
+},
+{
+"id": "lmerDf",
+"type": "string",
+"tsType": "LmerDfMethod",
+"description": "The df method of lmer fits (R's `lmer.df`). Default \"kenward-roger\"."
+},
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"description": "A fixed df (R's `df`), Infinity for asymptotic results."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"link\" | \"response\"",
+"description": "\"response\" makes summaries back-transform by default (R's `type`)."
+},
+{
+"id": "regrid",
+"type": "string",
+"tsType": "RegridTransform",
+"description": "Regrid at once (R's `regrid`): \"response\", \"log\", \"logit\", ..."
+},
+{
+"id": "multName",
+"type": "string",
+"tsType": "string",
+"description": "The name of the factor of a multivariate response's components (R's `mult.names`). Default \"rep.meas\"."
+},
+{
+"id": "mode",
+"type": "string",
+"tsType": "OrdinalMode",
+"description": "Ordinal fits (clm, clmm, polr): the scale of the grid, `\"latent\"` (default), `\"linear.predictor\"`, `\"cum.prob\"`,\n`\"exc.prob\"`, `\"prob\"`, `\"mean.class\"` or `\"scale\"` (clm with a scale model). Not for o…"
+},
+{
+"id": "rescale",
+"type": "number-pair",
+"tsType": "readonly [number, number]",
+"description": "Ordinal fits, mode `\"latent\"`: the latent values times `rescale[1]` plus `rescale[0]`. Default [0, 1]."
+},
+{
+"id": "nesting",
+"type": "typescript-type",
+"tsType": "Readonly<Record<string, readonly string[] | string>> | null | readonly string[] | string",
+"description": "Nested factors (R's `nesting`): \"B %in% A\", \"C %in% (A*B)\" (several separated by commas, or an array), a record\n`{ B: \"A\", C: [\"A\", \"B\"] }`, or null for none. Default: detected from the data (a factor…"
+},
+{
+"id": "sigma",
+"type": "number",
+"tsType": "number",
+"description": "The error SD for the bias adjustment of back-transformed estimates (R's `sigma`), replacing the fit's residual SD\n(lm, lmer and gaussian glm fits; the other fits have none)."
+},
+{
+"id": "biasAdjust",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Adjust back-transformed estimates for bias by default in the summaries (R's `bias.adjust`: the summaries'\noption `biasAdjust`); with `regrid`, the regridded estimates are bias-adjusted."
+},
+{
+"id": "multLevs",
+"type": "typescript-type",
+"tsType": "Readonly<Record<string, readonly GridValue[]>>",
+"description": "The factors of a multivariate response (manova fits), replacing its single factor (R's `mult.levs`): each name\nwith its levels, the combinations (the first fastest) one per response. Not with `multNam…"
+},
+{
+"id": "counterfactuals",
+"type": "string-scalar-or-vector",
+"tsType": "readonly string[] | string",
+"description": "Counterfactual variables (R's `counterfactuals`, G-computation): the grid holds, for each combination of their\nlevels and of the actual levels of the factors among them (\"actual_A\"), the mean response…"
+}
+]
+}
+]
+},
+{
+"overload": "sig-03",
+"tsSignature": "(fit: object, specs: readonly string[] | string, options: EmtrendsOptions): EmmGrid",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "object",
+"required": true,
+"description": "Supported fitted-model result used to estimate the marginal trends."
+},
+{
+"id": "specs",
+"type": "string-scalar-or-vector",
+"tsType": "readonly string[] | string",
+"required": true,
+"description": "Variables defining the groups over which trends are estimated; a two-sided formula also requests contrasts."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "EmtrendsOptions",
+"required": true,
+"description": "Required trend variable (`var`), finite-difference settings, and reference-grid options.",
+"options": [
+{
+"id": "var",
+"type": "string",
+"tsType": "string",
+"description": "The numeric variable of the trends, or a monotone function of one such as \"log(x)\" (the chain rule)."
+},
+{
+"id": "deltaVar",
+"type": "number",
+"tsType": "number",
+"description": "The step h of the difference quotient (f(x + h) − f(x)) / h. Default 0.001 × the range of the variable."
+},
+{
+"id": "maxDegree",
+"type": "number",
+"tsType": "number",
+"description": "The highest degree of the trends (1 to 5): more than 1 adds the factor \"degree\" (Newton divided differences)."
+},
+{
+"id": "by",
+"type": "string-scalar-or-vector",
+"tsType": "readonly string[] | string",
+"description": "The `by` variables (conditioning, simple effects)."
+},
+{
+"id": "weights",
+"type": "typescript-type",
+"tsType": "EmmWeights",
+"description": "The weights of the averaging. Default \"equal\"."
+},
+{
+"id": "adjust",
+"type": "string",
+"tsType": "string",
+"description": "The default multiplicity adjustment of the summaries: of the contrasts with a two-sided formula\n(`\"pairwise ~ A\"`), else of the means (as R's `adjust` given to emmeans)."
+},
+{
+"id": "at",
+"type": "typescript-type",
+"tsType": "Record<string, readonly GridValue[]>",
+"description": "Values of variables: factor levels or covariate values (R's `at`)."
+},
+{
+"id": "covReduce",
+"type": "typescript-type",
+"tsType": "CovReduce | Record<string, CovReduce>",
+"description": "How covariates are reduced: one for all, or per covariate (others by the mean). Default \"mean\"."
+},
+{
+"id": "covKeep",
+"type": "typescript-type",
+"tsType": "number | readonly (number | string)[]",
+"description": "Covariates kept as factors: names, or a number n so that a covariate with at most n distinct values is kept\n(default 2, as R's `cov.keep = \"2\"`)."
+},
+{
+"id": "nuisance",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "Factors averaged over and left out of the grid (R's `nuisance`)."
+},
+{
+"id": "wtNuis",
+"type": "string",
+"tsType": "\"equal\" | \"proportional\"",
+"description": "The weights of the nuisance factors (\"equal\" or \"proportional\"; R's `wt.nuis`). Default \"equal\"."
+},
+{
+"id": "offset",
+"type": "number",
+"tsType": "number",
+"description": "An offset replacing the model's (R's `offset`, a number)."
+},
+{
+"id": "lmerDf",
+"type": "string",
+"tsType": "LmerDfMethod",
+"description": "The df method of lmer fits (R's `lmer.df`). Default \"kenward-roger\"."
+},
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"description": "A fixed df (R's `df`), Infinity for asymptotic results."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"link\" | \"response\"",
+"description": "\"response\" makes summaries back-transform by default (R's `type`)."
+},
+{
+"id": "regrid",
+"type": "string",
+"tsType": "RegridTransform",
+"description": "Regrid at once (R's `regrid`): \"response\", \"log\", \"logit\", ..."
+},
+{
+"id": "multName",
+"type": "string",
+"tsType": "string",
+"description": "The name of the factor of a multivariate response's components (R's `mult.names`). Default \"rep.meas\"."
+},
+{
+"id": "mode",
+"type": "string",
+"tsType": "OrdinalMode",
+"description": "Ordinal fits (clm, clmm, polr): the scale of the grid, `\"latent\"` (default), `\"linear.predictor\"`, `\"cum.prob\"`,\n`\"exc.prob\"`, `\"prob\"`, `\"mean.class\"` or `\"scale\"` (clm with a scale model). Not for o…"
+},
+{
+"id": "rescale",
+"type": "number-pair",
+"tsType": "readonly [number, number]",
+"description": "Ordinal fits, mode `\"latent\"`: the latent values times `rescale[1]` plus `rescale[0]`. Default [0, 1]."
+},
+{
+"id": "nesting",
+"type": "typescript-type",
+"tsType": "Readonly<Record<string, readonly string[] | string>> | null | readonly string[] | string",
+"description": "Nested factors (R's `nesting`): \"B %in% A\", \"C %in% (A*B)\" (several separated by commas, or an array), a record\n`{ B: \"A\", C: [\"A\", \"B\"] }`, or null for none. Default: detected from the data (a factor…"
+},
+{
+"id": "sigma",
+"type": "number",
+"tsType": "number",
+"description": "The error SD for the bias adjustment of back-transformed estimates (R's `sigma`), replacing the fit's residual SD\n(lm, lmer and gaussian glm fits; the other fits have none)."
+},
+{
+"id": "biasAdjust",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Adjust back-transformed estimates for bias by default in the summaries (R's `bias.adjust`: the summaries'\noption `biasAdjust`); with `regrid`, the regridded estimates are bias-adjusted."
+},
+{
+"id": "multLevs",
+"type": "typescript-type",
+"tsType": "Readonly<Record<string, readonly GridValue[]>>",
+"description": "The factors of a multivariate response (manova fits), replacing its single factor (R's `mult.levs`): each name\nwith its levels, the combinations (the first fastest) one per response. Not with `multNam…"
+},
+{
+"id": "counterfactuals",
+"type": "string-scalar-or-vector",
+"tsType": "readonly string[] | string",
+"description": "Counterfactual variables (R's `counterfactuals`, G-computation): the grid holds, for each combination of their\nlevels and of the actual levels of the factors among them (\"actual_A\"), the mean response…"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "jointTests",
+"file": "functions/emmeans/joint-tests.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: object, options?: JointTestsOptions): EmmSummary",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "object",
+"required": true,
+"description": "A fitted model from a formula (lm, aov, glm, manova, lmer, glmer, clm, clmm, polr, coxph or coxme),\nthe result of {@link emmprep }, or a grid."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "JointTestsOptions",
+"required": false,
+"description": "`by` and the options of {@link refGrid }.",
+"options": [
+{
+"id": "by",
+"type": "string-scalar-or-vector",
+"tsType": "readonly string[] | string",
+"description": "`by` variables: separate tables for each of their combinations. With nesting, a `by` variable may not be nested\nor group a nested variable."
+},
+{
+"id": "showconf",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Add the row \"(confounded)\" where the terms' tests do not account for every estimable contrast of the grid (empty\ncells): the joint test of the rest (R's `showconf`). Default true."
+},
+{
+"id": "at",
+"type": "typescript-type",
+"tsType": "Record<string, readonly GridValue[]>",
+"description": "Values of variables: factor levels or covariate values (R's `at`)."
+},
+{
+"id": "covReduce",
+"type": "typescript-type",
+"tsType": "CovReduce | Record<string, CovReduce>",
+"description": "How covariates are reduced: one for all, or per covariate (others by the mean). Default \"mean\"."
+},
+{
+"id": "covKeep",
+"type": "typescript-type",
+"tsType": "number | readonly (number | string)[]",
+"description": "Covariates kept as factors: names, or a number n so that a covariate with at most n distinct values is kept\n(default 2, as R's `cov.keep = \"2\"`)."
+},
+{
+"id": "nuisance",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "Factors averaged over and left out of the grid (R's `nuisance`)."
+},
+{
+"id": "wtNuis",
+"type": "string",
+"tsType": "\"equal\" | \"proportional\"",
+"description": "The weights of the nuisance factors (\"equal\" or \"proportional\"; R's `wt.nuis`). Default \"equal\"."
+},
+{
+"id": "offset",
+"type": "number",
+"tsType": "number",
+"description": "An offset replacing the model's (R's `offset`, a number)."
+},
+{
+"id": "lmerDf",
+"type": "string",
+"tsType": "LmerDfMethod",
+"description": "The df method of lmer fits (R's `lmer.df`). Default \"kenward-roger\"."
+},
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"description": "A fixed df (R's `df`), Infinity for asymptotic results."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"link\" | \"response\"",
+"description": "\"response\" makes summaries back-transform by default (R's `type`)."
+},
+{
+"id": "regrid",
+"type": "string",
+"tsType": "RegridTransform",
+"description": "Regrid at once (R's `regrid`): \"response\", \"log\", \"logit\", ..."
+},
+{
+"id": "multName",
+"type": "string",
+"tsType": "string",
+"description": "The name of the factor of a multivariate response's components (R's `mult.names`). Default \"rep.meas\"."
+},
+{
+"id": "mode",
+"type": "string",
+"tsType": "OrdinalMode",
+"description": "Ordinal fits (clm, clmm, polr): the scale of the grid, `\"latent\"` (default), `\"linear.predictor\"`, `\"cum.prob\"`,\n`\"exc.prob\"`, `\"prob\"`, `\"mean.class\"` or `\"scale\"` (clm with a scale model). Not for o…"
+},
+{
+"id": "rescale",
+"type": "number-pair",
+"tsType": "readonly [number, number]",
+"description": "Ordinal fits, mode `\"latent\"`: the latent values times `rescale[1]` plus `rescale[0]`. Default [0, 1]."
+},
+{
+"id": "nesting",
+"type": "typescript-type",
+"tsType": "Readonly<Record<string, readonly string[] | string>> | null | readonly string[] | string",
+"description": "Nested factors (R's `nesting`): \"B %in% A\", \"C %in% (A*B)\" (several separated by commas, or an array), a record\n`{ B: \"A\", C: [\"A\", \"B\"] }`, or null for none. Default: detected from the data (a factor…"
+},
+{
+"id": "sigma",
+"type": "number",
+"tsType": "number",
+"description": "The error SD for the bias adjustment of back-transformed estimates (R's `sigma`), replacing the fit's residual SD\n(lm, lmer and gaussian glm fits; the other fits have none)."
+},
+{
+"id": "biasAdjust",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Adjust back-transformed estimates for bias by default in the summaries (R's `bias.adjust`: the summaries'\noption `biasAdjust`); with `regrid`, the regridded estimates are bias-adjusted."
+},
+{
+"id": "multLevs",
+"type": "typescript-type",
+"tsType": "Readonly<Record<string, readonly GridValue[]>>",
+"description": "The factors of a multivariate response (manova fits), replacing its single factor (R's `mult.levs`): each name\nwith its levels, the combinations (the first fastest) one per response. Not with `multNam…"
+},
+{
+"id": "counterfactuals",
+"type": "string-scalar-or-vector",
+"tsType": "readonly string[] | string",
+"description": "Counterfactual variables (R's `counterfactuals`, G-computation): the grid holds, for each combination of their\nlevels and of the actual levels of the factors among them (\"actual_A\"), the mean response…"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "kenwardRoger",
+"file": "functions/emmeans/kenward-roger.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: LmerResult): KenwardRoger",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "LmerResult",
+"required": true,
+"description": "The object returned by lmer (not a copy)."
+}
+]
+}
+]
+},
+{
+"function": "pairs",
+"file": "functions/emmeans/pairs.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(grid: EmmGrid, options?: Omit<ContrastOptions, \"interaction\">): EmmGrid",
+"arguments": [
+{
+"id": "grid",
+"type": "typescript-type",
+"tsType": "EmmGrid",
+"required": true,
+"description": "An estimated-marginal-means grid."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "Omit<ContrastOptions, \"interaction\">",
+"required": false,
+"description": "See {@link ContrastOptions} (without `interaction`).",
+"options": [
+{
+"id": "exclude",
+"type": "typescript-type",
+"tsType": "number | readonly (number | string)[] | string",
+"description": "Levels left out of the contrasts (weight 0 in all of them): 1-based positions among the means of a `by` group,\nor their labels (R's `exclude`). Not with `include`, \"poly\", given coefficients or `inter…"
+},
+{
+"id": "adjust",
+"type": "string",
+"tsType": "string",
+"description": "The default adjustment of the summaries (default: the method's)."
+},
+{
+"id": "by",
+"type": "typescript-type",
+"tsType": "null | readonly string[] | string",
+"description": "The `by` variables (default: those of the grid)."
+},
+{
+"id": "simple",
+"type": "string-scalar-or-vector",
+"tsType": "readonly string[] | string",
+"description": "Simple contrasts: the variable(s) contrasted, the others becoming `by` variables."
+},
+{
+"id": "reverse",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Reverse the order of pairwise differences (pairs and pairwise only)."
+},
+{
+"id": "ref",
+"type": "string-or-number",
+"tsType": "number | string",
+"description": "The reference level of trt.vs.ctrl, trt.vs.ctrl1, trt.vs.ctrlk and dunnett (1-based position or a label); given, it\noverrides trt.vs.ctrl1's first level and trt.vs.ctrlk's last, as emmeans. Default 1 …"
+},
+{
+"id": "include",
+"type": "typescript-type",
+"tsType": "number | readonly (number | string)[] | string",
+"description": "The levels contrasted, the others left out (R's `include`, the complement of `exclude`)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "refGrid",
+"file": "functions/emmeans/ref-grid.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: object, options?: RefGridOptions): EmmGrid",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "object",
+"required": true,
+"description": "A fitted model from a formula (lm, aov, glm, manova, lmer, glmer, clm, clmm, polr, coxph or coxme) or\nthe result of {@link emmprep } (the object returned, not a copy)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "RefGridOptions",
+"required": false,
+"description": "See {@link RefGridOptions}.",
+"options": [
+{
+"id": "at",
+"type": "typescript-type",
+"tsType": "Record<string, readonly GridValue[]>",
+"description": "Values of variables: factor levels or covariate values (R's `at`)."
+},
+{
+"id": "covReduce",
+"type": "typescript-type",
+"tsType": "CovReduce | Record<string, CovReduce>",
+"description": "How covariates are reduced: one for all, or per covariate (others by the mean). Default \"mean\"."
+},
+{
+"id": "covKeep",
+"type": "typescript-type",
+"tsType": "number | readonly (number | string)[]",
+"description": "Covariates kept as factors: names, or a number n so that a covariate with at most n distinct values is kept\n(default 2, as R's `cov.keep = \"2\"`)."
+},
+{
+"id": "nuisance",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "Factors averaged over and left out of the grid (R's `nuisance`)."
+},
+{
+"id": "wtNuis",
+"type": "string",
+"tsType": "\"equal\" | \"proportional\"",
+"description": "The weights of the nuisance factors (\"equal\" or \"proportional\"; R's `wt.nuis`). Default \"equal\"."
+},
+{
+"id": "offset",
+"type": "number",
+"tsType": "number",
+"description": "An offset replacing the model's (R's `offset`, a number)."
+},
+{
+"id": "lmerDf",
+"type": "string",
+"tsType": "LmerDfMethod",
+"description": "The df method of lmer fits (R's `lmer.df`). Default \"kenward-roger\"."
+},
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"description": "A fixed df (R's `df`), Infinity for asymptotic results."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"link\" | \"response\"",
+"description": "\"response\" makes summaries back-transform by default (R's `type`)."
+},
+{
+"id": "regrid",
+"type": "string",
+"tsType": "RegridTransform",
+"description": "Regrid at once (R's `regrid`): \"response\", \"log\", \"logit\", ..."
+},
+{
+"id": "multName",
+"type": "string",
+"tsType": "string",
+"description": "The name of the factor of a multivariate response's components (R's `mult.names`). Default \"rep.meas\"."
+},
+{
+"id": "mode",
+"type": "string",
+"tsType": "OrdinalMode",
+"description": "Ordinal fits (clm, clmm, polr): the scale of the grid, `\"latent\"` (default), `\"linear.predictor\"`, `\"cum.prob\"`,\n`\"exc.prob\"`, `\"prob\"`, `\"mean.class\"` or `\"scale\"` (clm with a scale model). Not for o…"
+},
+{
+"id": "rescale",
+"type": "number-pair",
+"tsType": "readonly [number, number]",
+"description": "Ordinal fits, mode `\"latent\"`: the latent values times `rescale[1]` plus `rescale[0]`. Default [0, 1]."
+},
+{
+"id": "nesting",
+"type": "typescript-type",
+"tsType": "Readonly<Record<string, readonly string[] | string>> | null | readonly string[] | string",
+"description": "Nested factors (R's `nesting`): \"B %in% A\", \"C %in% (A*B)\" (several separated by commas, or an array), a record\n`{ B: \"A\", C: [\"A\", \"B\"] }`, or null for none. Default: detected from the data (a factor…"
+},
+{
+"id": "sigma",
+"type": "number",
+"tsType": "number",
+"description": "The error SD for the bias adjustment of back-transformed estimates (R's `sigma`), replacing the fit's residual SD\n(lm, lmer and gaussian glm fits; the other fits have none)."
+},
+{
+"id": "biasAdjust",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Adjust back-transformed estimates for bias by default in the summaries (R's `bias.adjust`: the summaries'\noption `biasAdjust`); with `regrid`, the regridded estimates are bias-adjusted."
+},
+{
+"id": "multLevs",
+"type": "typescript-type",
+"tsType": "Readonly<Record<string, readonly GridValue[]>>",
+"description": "The factors of a multivariate response (manova fits), replacing its single factor (R's `mult.levs`): each name\nwith its levels, the combinations (the first fastest) one per response. Not with `multNam…"
+},
+{
+"id": "counterfactuals",
+"type": "string-scalar-or-vector",
+"tsType": "readonly string[] | string",
+"description": "Counterfactual variables (R's `counterfactuals`, G-computation): the grid holds, for each combination of their\nlevels and of the actual levels of the factors among them (\"actual_A\"), the mean response…"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "regrid",
+"file": "functions/emmeans/regrid.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(grid: EmmGrid, options?: RegridOptions): EmmGrid",
+"arguments": [
+{
+"id": "grid",
+"type": "typescript-type",
+"tsType": "EmmGrid",
+"required": true,
+"description": "An estimated-marginal-means grid to re-express on another scale."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "RegridOptions",
+"required": false,
+"description": "See {@link RegridOptions}.",
+"options": [
+{
+"id": "transform",
+"type": "string",
+"tsType": "RegridTransform",
+"description": "The new scale: \"response\" (default), \"log\", \"logit\", \"probit\", \"cloglog\", \"sqrt\" or \"identity\"."
+},
+{
+"id": "biasAdjust",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Bias-adjust the back-transformed estimates (R's `bias.adjust`): h(η) + h''(η) σ²/2 and its derivative, before any\nnew scale. Default false."
+},
+{
+"id": "sigma",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "The error SD σ of the bias adjustment (default the grid's), one value or one per row."
+}
+]
+}
+]
+}
+]
+}
+]

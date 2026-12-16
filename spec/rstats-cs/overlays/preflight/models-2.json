@@ -1,0 +1,75 @@
+{
+  "formatVersion": "0.1.0",
+  "functions": [
+    {
+      "function": "tobit",
+      "file": "functions/models/tobit.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the lower limit is not below the upper limit",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.left >= options.right",
+            "requires": [
+              "options.left",
+              "options.right"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "the left limit is NaN",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The left limit is NaN specifically. isFinite rejects both NaN and Infinity, while Tobit permits infinite censoring limits; the DSL has no NaN-only predicate that preserves this distinction."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the formula has no response on its left-hand side",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "tobit condition 2 (the formula has no response on its left-hand side): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          }
+        },
+        {
+          "index": 3,
+          "when": "the formula contains an offset() term",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "tobit condition 3 (the formula contains an offset() term): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          }
+        },
+        {
+          "index": 4,
+          "when": "the response column is not numeric",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "tobit condition 4 (the response column is not numeric): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 5,
+          "when": "an option name is not recognised",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        },
+        {
+          "index": 6,
+          "when": "naAction is \"fail\" and a model variable has a missing value",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The missing-value check applies only to variables actually referenced by the formula and depends on naAction=\"fail\". The DSL cannot parse the formula to resolve its variable names and then scan those selected data-frame columns."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2081 @@
+[
+{
+"function": "add",
+"file": "functions/linalg/add.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Operand, y: Operand): number[] | number[][]",
+"arguments": [
+{
+"id": "x",
+"type": "typescript-type",
+"tsType": "Operand",
+"required": true,
+"description": "Left scalar, vector, or matrix operand."
+},
+{
+"id": "y",
+"type": "typescript-type",
+"tsType": "Operand",
+"required": true,
+"description": "Right scalar, vector, or matrix operand."
+}
+]
+}
+]
+},
+{
+"function": "backsolve",
+"file": "functions/linalg/backsolve.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(r: MatrixInput, x: Float64Array | readonly number[], options?: BacksolveOptions): number[]",
+"arguments": [
+{
+"id": "r",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "A triangular matrix (array of rows)."
+},
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Float64Array<ArrayBufferLike> | readonly number[]",
+"required": true,
+"description": "The right-hand side vector."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "BacksolveOptions | undefined",
+"required": false,
+"description": "See {@link BacksolveOptions}.",
+"options": [
+{
+"id": "k",
+"type": "number",
+"tsType": "number",
+"description": "Number of rows and columns of the triangular matrix to use (its top-left `k` x `k` block). Default: the number of columns of the matrix."
+},
+{
+"id": "upperTri",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the upper triangle of the matrix. Default: `true` for `backsolve`, `false` for `forwardsolve`. R's `upper.tri`."
+},
+{
+"id": "transpose",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Solve `t(r) y = x` instead of `r y = x`. Default: `false`."
+}
+]
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(r: MatrixInput, x: MatrixInput, options?: BacksolveOptions): number[][]",
+"arguments": [
+{
+"id": "r",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "A triangular matrix (array of rows)."
+},
+{
+"id": "x",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "The right-hand side matrix (array of rows); only its first `k` rows are used."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "BacksolveOptions | undefined",
+"required": false,
+"description": "See {@link BacksolveOptions}.",
+"options": [
+{
+"id": "k",
+"type": "number",
+"tsType": "number",
+"description": "Number of rows and columns of the triangular matrix to use (its top-left `k` x `k` block). Default: the number of columns of the matrix."
+},
+{
+"id": "upperTri",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the upper triangle of the matrix. Default: `true` for `backsolve`, `false` for `forwardsolve`. R's `upper.tri`."
+},
+{
+"id": "transpose",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Solve `t(r) y = x` instead of `r y = x`. Default: `false`."
+}
+]
+}
+]
+},
+{
+"overload": "sig-03",
+"tsSignature": "(r: MatrixInput, x: VectorOrMatrix, options?: BacksolveOptions): number[] | number[][]",
+"arguments": [
+{
+"id": "r",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "A triangular matrix (array of rows)."
+},
+{
+"id": "x",
+"type": "numeric-vector-or-rows",
+"tsType": "VectorOrMatrix",
+"required": true,
+"description": "The right-hand side, a vector or a matrix."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "BacksolveOptions | undefined",
+"required": false,
+"description": "See {@link BacksolveOptions}.",
+"options": [
+{
+"id": "k",
+"type": "number",
+"tsType": "number",
+"description": "Number of rows and columns of the triangular matrix to use (its top-left `k` x `k` block). Default: the number of columns of the matrix."
+},
+{
+"id": "upperTri",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the upper triangle of the matrix. Default: `true` for `backsolve`, `false` for `forwardsolve`. R's `upper.tri`."
+},
+{
+"id": "transpose",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Solve `t(r) y = x` instead of `r y = x`. Default: `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "cbind",
+"file": "functions/linalg/cbind.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(...args: Operand[]): number[][]",
+"arguments": [
+{
+"id": "args",
+"type": "typescript-type",
+"tsType": "Operand[]",
+"required": true,
+"description": "Numeric vectors, matrices, or data frames to combine as columns."
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(...frames: DataFrame[]): DataFrame",
+"arguments": [
+{
+"id": "frames",
+"type": "typescript-type",
+"tsType": "DataFrame[]",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "chol",
+"file": "functions/linalg/chol.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: MatrixInput, options?: CholOptions & { pivot?: false; }): number[][]",
+"arguments": [
+{
+"id": "x",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "A square symmetric positive definite matrix (array of rows)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "(CholOptions & { pivot?: false; }) | undefined",
+"required": false,
+"description": "See {@link CholOptions}.",
+"options": [
+{
+"id": "pivot",
+"type": "boolean",
+"tsType": "false",
+"description": "Use diagonal pivoting (largest remaining diagonal first), which also works for positive semi-definite matrices. Default: `false`."
+},
+{
+"id": "tol",
+"type": "number",
+"tsType": "number",
+"description": "Stopping tolerance for the pivoted decomposition. A negative value means `n * eps * max(diag(x))`. Default: `-1`. Used only with `pivot: true`."
+}
+]
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(x: MatrixInput, options: CholOptions & { pivot: true; }): CholPivotResult",
+"arguments": [
+{
+"id": "x",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "A square symmetric matrix (array of rows). Only the upper triangle is used."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "CholOptions & { pivot: true; }",
+"required": true,
+"description": "See {@link CholOptions}; `pivot` must be `true`.",
+"options": [
+{
+"id": "pivot",
+"type": "boolean",
+"tsType": "true",
+"description": "Use diagonal pivoting (largest remaining diagonal first), which also works for positive semi-definite matrices. Default: `false`."
+},
+{
+"id": "tol",
+"type": "number",
+"tsType": "number",
+"description": "Stopping tolerance for the pivoted decomposition. A negative value means `n * eps * max(diag(x))`. Default: `-1`. Used only with `pivot: true`."
+}
+]
+}
+]
+},
+{
+"overload": "sig-03",
+"tsSignature": "(x: MatrixInput, options?: CholOptions): CholPivotResult | number[][]",
+"arguments": [
+{
+"id": "x",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "A square symmetric matrix (array of rows)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "CholOptions | undefined",
+"required": false,
+"description": "See {@link CholOptions}.",
+"options": [
+{
+"id": "pivot",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use diagonal pivoting (largest remaining diagonal first), which also works for positive semi-definite matrices. Default: `false`."
+},
+{
+"id": "tol",
+"type": "number",
+"tsType": "number",
+"description": "Stopping tolerance for the pivoted decomposition. A negative value means `n * eps * max(diag(x))`. Default: `-1`. Used only with `pivot: true`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "chol2inv",
+"file": "functions/linalg/chol2inv.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Float64Array | MatrixInput | readonly number[], options?: Chol2InvOptions): number[][]",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector-or-rows",
+"tsType": "Float64Array<ArrayBufferLike> | MatrixInput | readonly number[]",
+"required": true,
+"description": "The upper triangular Cholesky factor `R` (array of rows), e.g. from {@link chol}. A vector is treated as a one-column matrix."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "Chol2InvOptions",
+"required": false,
+"description": "See {@link Chol2InvOptions}.",
+"options": [
+{
+"id": "size",
+"type": "number",
+"tsType": "number",
+"description": "Number of rows and columns of `x` to use (its top-left `size` x `size` upper triangle). Default: the number of columns of `x`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "crossprod",
+"file": "functions/linalg/crossprod.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: VectorOrMatrix, y?: VectorOrMatrix): number[][]",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector-or-rows",
+"tsType": "VectorOrMatrix",
+"required": true,
+"description": "A matrix (array of rows) or a vector."
+},
+{
+"id": "y",
+"type": "numeric-vector-or-rows",
+"tsType": "VectorOrMatrix | undefined",
+"required": false,
+"description": "A matrix or a vector with the same number of rows as `x`. Defaults to `x`."
+}
+]
+}
+]
+},
+{
+"function": "det",
+"file": "functions/linalg/det.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: MatrixInput): number",
+"arguments": [
+{
+"id": "x",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "A square matrix (array of rows)."
+}
+]
+}
+]
+},
+{
+"function": "determinant",
+"file": "functions/linalg/determinant.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: MatrixInput, options?: { logarithm?: boolean; }): Determinant",
+"arguments": [
+{
+"id": "x",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "A square matrix (array of rows)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ logarithm?: boolean; }",
+"required": false,
+"description": "`logarithm`: return the natural logarithm of the modulus. Default: `true`.",
+"options": [
+{
+"id": "logarithm",
+"type": "boolean",
+"tsType": "boolean",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "diag",
+"file": "functions/linalg/diag.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Operand, options?: DiagOptions): number[] | number[][]",
+"arguments": [
+{
+"id": "x",
+"type": "typescript-type",
+"tsType": "Operand",
+"required": true,
+"description": "Vector or matrix used to construct or extract a diagonal."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "DiagOptions",
+"required": false,
+"description": "See {@link DiagOptions}; controls matrix dimensions when constructing a diagonal matrix.",
+"options": [
+{
+"id": "nrow",
+"type": "number",
+"tsType": "number",
+"description": "Number of rows of the matrix built from a vector or a number (R's `nrow`). Default: the length of the vector. An\nerror with a matrix, as in R."
+},
+{
+"id": "ncol",
+"type": "number",
+"tsType": "number",
+"description": "Number of columns of the matrix built from a vector or a number (R's `ncol`). Default: `nrow`. An error with a matrix."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "divide",
+"file": "functions/linalg/divide.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Operand, y: Operand): number[] | number[][]",
+"arguments": [
+{
+"id": "x",
+"type": "typescript-type",
+"tsType": "Operand",
+"required": true,
+"description": "Numerator scalar, vector, or matrix operand."
+},
+{
+"id": "y",
+"type": "typescript-type",
+"tsType": "Operand",
+"required": true,
+"description": "Denominator scalar, vector, or matrix operand."
+}
+]
+}
+]
+},
+{
+"function": "eigen",
+"file": "functions/linalg/eigen.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: MatrixInput, options?: EigenOptions): EigenResult",
+"arguments": [
+{
+"id": "x",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "A square matrix (array of rows)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "EigenOptions",
+"required": false,
+"description": "See {@link EigenOptions}.",
+"options": [
+{
+"id": "symmetric",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Treat the matrix as symmetric (only its lower triangle is then used). Default: detected automatically,\nlike R's `isSymmetric()` (relative difference between the matrix and its transpose at most `100 *…"
+},
+{
+"id": "onlyValues",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Compute only the eigenvalues. Default: `false`. R's `only.values`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "expm",
+"file": "functions/linalg/expm.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: MatrixInput, options?: ExpmOptions): number[][]",
+"arguments": [
+{
+"id": "x",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "A square matrix (array of rows)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ExpmOptions",
+"required": false,
+"description": "See {@link ExpmOptions}.",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "ExpmMethod",
+"description": "`\"Higham08.b\"` (default): Higham's scaling and squaring with Padé approximants after balancing (LAPACK's\n`dgebal`, permutation then scaling). `\"Higham08\"`: the same without balancing. `\"Pade\"` and `\"T…"
+},
+{
+"id": "order",
+"type": "number",
+"tsType": "number",
+"description": "Degree of the Padé approximant or the Taylor polynomial (a positive integer up to 2147483647, R's integer range,\nand with order * (n^3 + 64) at most 2^31 for an n x n matrix, a bound on the time), use…"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "forwardsolve",
+"file": "functions/linalg/forwardsolve.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(l: MatrixInput, x: Float64Array | readonly number[], options?: BacksolveOptions): number[]",
+"arguments": [
+{
+"id": "l",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "A triangular matrix (array of rows)."
+},
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Float64Array<ArrayBufferLike> | readonly number[]",
+"required": true,
+"description": "The right-hand side vector."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "BacksolveOptions | undefined",
+"required": false,
+"description": "See {@link BacksolveOptions}.",
+"options": [
+{
+"id": "k",
+"type": "number",
+"tsType": "number",
+"description": "Number of rows and columns of the triangular matrix to use (its top-left `k` x `k` block). Default: the number of columns of the matrix."
+},
+{
+"id": "upperTri",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the upper triangle of the matrix. Default: `true` for `backsolve`, `false` for `forwardsolve`. R's `upper.tri`."
+},
+{
+"id": "transpose",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Solve `t(r) y = x` instead of `r y = x`. Default: `false`."
+}
+]
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(l: MatrixInput, x: MatrixInput, options?: BacksolveOptions): number[][]",
+"arguments": [
+{
+"id": "l",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "A triangular matrix (array of rows)."
+},
+{
+"id": "x",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "The right-hand side matrix (array of rows); only its first `k` rows are used."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "BacksolveOptions | undefined",
+"required": false,
+"description": "See {@link BacksolveOptions}.",
+"options": [
+{
+"id": "k",
+"type": "number",
+"tsType": "number",
+"description": "Number of rows and columns of the triangular matrix to use (its top-left `k` x `k` block). Default: the number of columns of the matrix."
+},
+{
+"id": "upperTri",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the upper triangle of the matrix. Default: `true` for `backsolve`, `false` for `forwardsolve`. R's `upper.tri`."
+},
+{
+"id": "transpose",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Solve `t(r) y = x` instead of `r y = x`. Default: `false`."
+}
+]
+}
+]
+},
+{
+"overload": "sig-03",
+"tsSignature": "(l: MatrixInput, x: VectorOrMatrix, options?: BacksolveOptions): number[] | number[][]",
+"arguments": [
+{
+"id": "l",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "A triangular matrix (array of rows)."
+},
+{
+"id": "x",
+"type": "numeric-vector-or-rows",
+"tsType": "VectorOrMatrix",
+"required": true,
+"description": "The right-hand side, a vector or a matrix."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "BacksolveOptions | undefined",
+"required": false,
+"description": "See {@link BacksolveOptions}.",
+"options": [
+{
+"id": "k",
+"type": "number",
+"tsType": "number",
+"description": "Number of rows and columns of the triangular matrix to use (its top-left `k` x `k` block). Default: the number of columns of the matrix."
+},
+{
+"id": "upperTri",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the upper triangle of the matrix. Default: `true` for `backsolve`, `false` for `forwardsolve`. R's `upper.tri`."
+},
+{
+"id": "transpose",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Solve `t(r) y = x` instead of `r y = x`. Default: `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "ginv",
+"file": "functions/linalg/ginv.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: MatrixInput, options?: { tol?: number; }): number[][]",
+"arguments": [
+{
+"id": "x",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "A matrix (array of rows)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ tol?: number; }",
+"required": false,
+"description": "`tol`: relative tolerance for treating singular values as zero. Default: `sqrt(Number.EPSILON)`.",
+"options": [
+{
+"id": "tol",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "kappa",
+"file": "functions/linalg/kappa.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(z: MatrixInput, options?: KappaOptions): number",
+"arguments": [
+{
+"id": "z",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "A matrix (array of rows)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "KappaOptions",
+"required": false,
+"description": "See {@link KappaOptions}.",
+"options": [
+{
+"id": "exact",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Compute the condition number exactly instead of estimating it. Default: `false`."
+},
+{
+"id": "norm",
+"type": "string",
+"tsType": "NormType",
+"description": "The norm. Default: `\"2\"` when `exact` is `true`, otherwise `\"1\"`. With `exact: true`, `\"2\"` uses the singular\nvalues and other norms use `norm(z) * norm(solve(z))`. With `exact: false`, as in R: the e…"
+},
+{
+"id": "method",
+"type": "string",
+"tsType": "\"direct\" | \"qr\"",
+"description": "Estimation method when `exact` is `false`: `\"qr\"` applies LINPACK's `dtrco` estimate to the `R` factor of\nthe QR decomposition (of the transpose if `z` is wide); `\"direct\"` uses `1 / rcond(z)`. Defaul…"
+},
+{
+"id": "triangular",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Treat `z` as triangular and use only its triangle given by `uplo`. Default: `false`. Has an effect only with `method: \"direct\"` (as in R)."
+},
+{
+"id": "uplo",
+"type": "string",
+"tsType": "\"L\" | \"U\"",
+"description": "With `triangular: true`, use the upper (`\"U\"`) or lower (`\"L\"`) triangle. Default: `\"U\"`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "kronecker",
+"file": "functions/linalg/kronecker.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Operand, y: Operand): number[] | number[][]",
+"arguments": [
+{
+"id": "x",
+"type": "typescript-type",
+"tsType": "Operand",
+"required": true,
+"description": "First scalar, vector, or matrix operand."
+},
+{
+"id": "y",
+"type": "typescript-type",
+"tsType": "Operand",
+"required": true,
+"description": "Second scalar, vector, or matrix operand."
+}
+]
+}
+]
+},
+{
+"function": "lu",
+"file": "functions/linalg/lu.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: MatrixInput): LuResult",
+"arguments": [
+{
+"id": "x",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "Numeric matrix to factorize."
+}
+]
+}
+]
+},
+{
+"function": "matMul",
+"file": "functions/linalg/mat-mul.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Operand, y: Operand): number[][]",
+"arguments": [
+{
+"id": "x",
+"type": "typescript-type",
+"tsType": "Operand",
+"required": true,
+"description": "Left vector or matrix operand."
+},
+{
+"id": "y",
+"type": "typescript-type",
+"tsType": "Operand",
+"required": true,
+"description": "Right vector or matrix operand; its dimensions must be conformable with `x`."
+}
+]
+}
+]
+},
+{
+"function": "matrix",
+"file": "functions/linalg/matrix.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(data: Sample | number, options?: MatrixOptions): number[][]",
+"arguments": [
+{
+"id": "data",
+"type": "numeric-scalar-or-vector",
+"tsType": "Sample | number",
+"required": true,
+"description": "Scalar fill value or vector of matrix entries."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "MatrixOptions",
+"required": false,
+"description": "See {@link MatrixOptions}; specifies dimensions and fill order.",
+"options": [
+{
+"id": "nrow",
+"type": "number",
+"tsType": "number",
+"description": "Number of rows (R's `nrow`). Default: the length of the data divided by `ncol` (rounded up), or the length of\nthe data when `ncol` is not given either."
+},
+{
+"id": "ncol",
+"type": "number",
+"tsType": "number",
+"description": "Number of columns (R's `ncol`). Default: the length of the data divided by `nrow` (rounded up), or 1 when `nrow`\nis not given either."
+},
+{
+"id": "byrow",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Fill by rows instead of by columns (R's default). Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "multiply",
+"file": "functions/linalg/multiply.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Operand, y: Operand): number[] | number[][]",
+"arguments": [
+{
+"id": "x",
+"type": "typescript-type",
+"tsType": "Operand",
+"required": true,
+"description": "Left scalar, vector, or matrix operand."
+},
+{
+"id": "y",
+"type": "typescript-type",
+"tsType": "Operand",
+"required": true,
+"description": "Right scalar, vector, or matrix operand."
+}
+]
+}
+]
+},
+{
+"function": "norm",
+"file": "functions/linalg/norm.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: MatrixInput, options?: NormOptions): number",
+"arguments": [
+{
+"id": "x",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "A matrix (array of rows)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "NormOptions",
+"required": false,
+"description": "See {@link NormOptions}.",
+"options": [
+{
+"id": "type",
+"type": "string",
+"tsType": "(string & {}) | NormType",
+"description": "Which norm to compute (a single character, case-insensitive). Default: `\"O\"`.\n- `\"O\"` or `\"1\"`: one norm, the maximum absolute column sum\n- `\"I\"`: infinity norm, the maximum absolute row sum\n- `\"F\"` o…"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "outer",
+"file": "functions/linalg/outer.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample, y: Sample, fun?: OuterFun): number[][]",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "First numeric vector."
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": "Second numeric vector."
+},
+{
+"id": "fun",
+"type": "typescript-type",
+"tsType": "OuterFun | undefined",
+"required": false,
+"description": "Operation applied to each pair; defaults to multiplication."
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(x: Sample, y: Sample, options: OuterOptions): number[][]",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": ""
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "OuterOptions",
+"required": true,
+"description": "",
+"options": [
+{
+"id": "fun",
+"type": "typescript-type",
+"tsType": "OuterFun",
+"description": "The operation. Default `\"*\"`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "prcomp",
+"file": "functions/linalg/prcomp.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: MatrixInput, options?: PrcompOptions): PrcompResult",
+"arguments": [
+{
+"id": "x",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "Numeric data matrix, with observations in rows and variables in columns."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "PrcompOptions",
+"required": false,
+"description": "See {@link PrcompOptions}; controls centering, scaling, retained components, and returned scores.",
+"options": [
+{
+"id": "center",
+"type": "typescript-type",
+"tsType": "boolean | readonly number[]",
+"description": "Centre the columns (default `true`), or subtract the given values."
+},
+{
+"id": "scale",
+"type": "typescript-type",
+"tsType": "boolean | readonly number[]",
+"description": "Scale the columns to unit variance (default `false`), or divide by the given values."
+},
+{
+"id": "rank",
+"type": "number",
+"tsType": "number",
+"description": "The number k of components to keep in `rotation` and `x` (R's `rank.`): `min(trunc(rank), nrow, ncol)`. It must\nbe finite with a positive integer part. Default: all `min(nrow, ncol)`. `sdev` always ha…"
+},
+{
+"id": "tol",
+"type": "number",
+"tsType": "number",
+"description": "Drop the components whose standard deviation is at most `tol` times that of the first: `rotation` and `x` keep\nthe components with `sdev > sdev[0] * tol` if they are fewer than k. Default: none are dr…"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qrCoef",
+"file": "functions/linalg/qr-coef.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(q: QR, y: Float64Array | readonly number[]): number[]",
+"arguments": [
+{
+"id": "q",
+"type": "typescript-type",
+"tsType": "QR",
+"required": true,
+"description": "A QR decomposition from {@link qr}."
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "Float64Array<ArrayBufferLike> | readonly number[]",
+"required": true,
+"description": "The response vector, with as many elements as the decomposed matrix has rows."
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(q: QR, y: MatrixInput): number[][]",
+"arguments": [
+{
+"id": "q",
+"type": "typescript-type",
+"tsType": "QR",
+"required": true,
+"description": "A QR decomposition from {@link qr}."
+},
+{
+"id": "y",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "The response matrix (array of rows), with as many rows as the decomposed matrix."
+}
+]
+},
+{
+"overload": "sig-03",
+"tsSignature": "(q: QR, y: VectorOrMatrix): number[] | number[][]",
+"arguments": [
+{
+"id": "q",
+"type": "typescript-type",
+"tsType": "QR",
+"required": true,
+"description": "A QR decomposition from {@link qr}."
+},
+{
+"id": "y",
+"type": "numeric-vector-or-rows",
+"tsType": "VectorOrMatrix",
+"required": true,
+"description": "The response, a vector or a matrix."
+}
+]
+}
+]
+},
+{
+"function": "qrFitted",
+"file": "functions/linalg/qr-fitted.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(q: QR, y: Float64Array | readonly number[], options?: { k?: number; }): number[]",
+"arguments": [
+{
+"id": "q",
+"type": "typescript-type",
+"tsType": "QR",
+"required": true,
+"description": "A QR decomposition from {@link qr}."
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "Float64Array<ArrayBufferLike> | readonly number[]",
+"required": true,
+"description": "The response vector, with as many elements as the decomposed matrix has rows."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "undefined | { k?: number; }",
+"required": false,
+"description": "`k`: the number of pivoted columns to project onto (an integer from 0 to `rank`). Default: `q.rank`.",
+"options": [
+{
+"id": "k",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(q: QR, y: MatrixInput, options?: { k?: number; }): number[][]",
+"arguments": [
+{
+"id": "q",
+"type": "typescript-type",
+"tsType": "QR",
+"required": true,
+"description": "A QR decomposition from {@link qr} (not `lapack: true`)."
+},
+{
+"id": "y",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "The response matrix (array of rows), with as many rows as the decomposed matrix."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "undefined | { k?: number; }",
+"required": false,
+"description": "`k`: the number of pivoted columns to project onto (an integer from 0 to `rank`). Default: `q.rank`.",
+"options": [
+{
+"id": "k",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+},
+{
+"overload": "sig-03",
+"tsSignature": "(q: QR, y: VectorOrMatrix, options?: { k?: number; }): number[] | number[][]",
+"arguments": [
+{
+"id": "q",
+"type": "typescript-type",
+"tsType": "QR",
+"required": true,
+"description": "A QR decomposition from {@link qr} (not `lapack: true`)."
+},
+{
+"id": "y",
+"type": "numeric-vector-or-rows",
+"tsType": "VectorOrMatrix",
+"required": true,
+"description": "The response, a vector or a matrix."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "undefined | { k?: number; }",
+"required": false,
+"description": "`k`: the number of pivoted columns to project onto (an integer from 0 to `rank`). Default: `q.rank`.",
+"options": [
+{
+"id": "k",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qrQ",
+"file": "functions/linalg/qr-q.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(q: QR, options?: QRQOptions): number[][]",
+"arguments": [
+{
+"id": "q",
+"type": "typescript-type",
+"tsType": "QR",
+"required": true,
+"description": "A QR decomposition from {@link qr}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "QRQOptions",
+"required": false,
+"description": "See {@link QRQOptions}.",
+"options": [
+{
+"id": "complete",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Return the full `n` x `n` matrix `Q`. Default: `false`, which returns the first `min(n, p)` columns (`n` x `min(n, p)`)."
+},
+{
+"id": "dvec",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Diagonal of a diagonal matrix that `Q` is multiplied by on the right. Its length must equal the number of returned columns. Default: all ones."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qrQty",
+"file": "functions/linalg/qr-qty.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(q: QR, y: Float64Array | readonly number[]): number[]",
+"arguments": [
+{
+"id": "q",
+"type": "typescript-type",
+"tsType": "QR",
+"required": true,
+"description": "A QR decomposition from {@link qr}."
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "Float64Array<ArrayBufferLike> | readonly number[]",
+"required": true,
+"description": "A vector with as many elements as the decomposed matrix has rows."
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(q: QR, y: MatrixInput): number[][]",
+"arguments": [
+{
+"id": "q",
+"type": "typescript-type",
+"tsType": "QR",
+"required": true,
+"description": "A QR decomposition from {@link qr}."
+},
+{
+"id": "y",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "A matrix (array of rows) with as many rows as the decomposed matrix."
+}
+]
+},
+{
+"overload": "sig-03",
+"tsSignature": "(q: QR, y: VectorOrMatrix): number[] | number[][]",
+"arguments": [
+{
+"id": "q",
+"type": "typescript-type",
+"tsType": "QR",
+"required": true,
+"description": "A QR decomposition from {@link qr}."
+},
+{
+"id": "y",
+"type": "numeric-vector-or-rows",
+"tsType": "VectorOrMatrix",
+"required": true,
+"description": "A vector or a matrix with as many rows as the decomposed matrix."
+}
+]
+}
+]
+},
+{
+"function": "qrQy",
+"file": "functions/linalg/qr-qy.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(q: QR, y: Float64Array | readonly number[]): number[]",
+"arguments": [
+{
+"id": "q",
+"type": "typescript-type",
+"tsType": "QR",
+"required": true,
+"description": "A QR decomposition from {@link qr}."
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "Float64Array<ArrayBufferLike> | readonly number[]",
+"required": true,
+"description": "A vector with as many elements as the decomposed matrix has rows."
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(q: QR, y: MatrixInput): number[][]",
+"arguments": [
+{
+"id": "q",
+"type": "typescript-type",
+"tsType": "QR",
+"required": true,
+"description": "A QR decomposition from {@link qr}."
+},
+{
+"id": "y",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "A matrix (array of rows) with as many rows as the decomposed matrix."
+}
+]
+},
+{
+"overload": "sig-03",
+"tsSignature": "(q: QR, y: VectorOrMatrix): number[] | number[][]",
+"arguments": [
+{
+"id": "q",
+"type": "typescript-type",
+"tsType": "QR",
+"required": true,
+"description": "A QR decomposition from {@link qr}."
+},
+{
+"id": "y",
+"type": "numeric-vector-or-rows",
+"tsType": "VectorOrMatrix",
+"required": true,
+"description": "A vector or a matrix with as many rows as the decomposed matrix."
+}
+]
+}
+]
+},
+{
+"function": "qrR",
+"file": "functions/linalg/qr-r.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(q: QR, options?: { complete?: boolean; }): number[][]",
+"arguments": [
+{
+"id": "q",
+"type": "typescript-type",
+"tsType": "QR",
+"required": true,
+"description": "A QR decomposition from {@link qr}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ complete?: boolean; }",
+"required": false,
+"description": "`complete`: return all `n` rows instead of the first `min(n, p)`. Default: `false`.",
+"options": [
+{
+"id": "complete",
+"type": "boolean",
+"tsType": "boolean",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qrResid",
+"file": "functions/linalg/qr-resid.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(q: QR, y: Float64Array | readonly number[]): number[]",
+"arguments": [
+{
+"id": "q",
+"type": "typescript-type",
+"tsType": "QR",
+"required": true,
+"description": "A QR decomposition from {@link qr}."
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "Float64Array<ArrayBufferLike> | readonly number[]",
+"required": true,
+"description": "The response vector, with as many elements as the decomposed matrix has rows."
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(q: QR, y: MatrixInput): number[][]",
+"arguments": [
+{
+"id": "q",
+"type": "typescript-type",
+"tsType": "QR",
+"required": true,
+"description": "A QR decomposition from {@link qr} (not `lapack: true`)."
+},
+{
+"id": "y",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "The response matrix (array of rows), with as many rows as the decomposed matrix."
+}
+]
+},
+{
+"overload": "sig-03",
+"tsSignature": "(q: QR, y: VectorOrMatrix): number[] | number[][]",
+"arguments": [
+{
+"id": "q",
+"type": "typescript-type",
+"tsType": "QR",
+"required": true,
+"description": "A QR decomposition from {@link qr} (not `lapack: true`)."
+},
+{
+"id": "y",
+"type": "numeric-vector-or-rows",
+"tsType": "VectorOrMatrix",
+"required": true,
+"description": "The response, a vector or a matrix."
+}
+]
+}
+]
+},
+{
+"function": "qrSolve",
+"file": "functions/linalg/qr-solve.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(a: MatrixInput | QR, b?: VectorOrMatrix, options?: { tol?: number; }): number[] | number[][]",
+"arguments": [
+{
+"id": "a",
+"type": "typescript-type",
+"tsType": "MatrixInput | QR",
+"required": true,
+"description": "A matrix (array of rows) or a QR decomposition from {@link qr}."
+},
+{
+"id": "b",
+"type": "numeric-vector-or-rows",
+"tsType": "VectorOrMatrix | undefined",
+"required": false,
+"description": "The right-hand side, a vector or a matrix. Default: the identity matrix."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ tol?: number; }",
+"required": false,
+"description": "`tol`: the tolerance passed to {@link qr} when `a` is a matrix. Default: `1e-7`.",
+"options": [
+{
+"id": "tol",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qrX",
+"file": "functions/linalg/qr-x.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(q: QR, options?: { complete?: boolean; ncol?: number; }): number[][]",
+"arguments": [
+{
+"id": "q",
+"type": "typescript-type",
+"tsType": "QR",
+"required": true,
+"description": "A QR decomposition from {@link qr}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ complete?: boolean; ncol?: number; }",
+"required": false,
+"description": "`complete`: whether the default `ncol` is the number of rows (`true`) or `min(nrow, ncol)` (`false`, the default).\n`ncol`: the number of columns to return, from 0 to `max(nrow, ncol)`; columns beyond the original ones are taken\nfrom `Q` (as in R). A larger `ncol` is an error (R pads zero columns).",
+"options": [
+{
+"id": "complete",
+"type": "boolean",
+"tsType": "boolean",
+"description": ""
+},
+{
+"id": "ncol",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qr",
+"file": "functions/linalg/qr.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: MatrixInput, options?: QROptions): QR",
+"arguments": [
+{
+"id": "x",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "A matrix (array of rows)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "QROptions",
+"required": false,
+"description": "See {@link QROptions}.",
+"options": [
+{
+"id": "tol",
+"type": "number",
+"tsType": "number",
+"description": "Tolerance for detecting linear dependence: a column whose remaining norm falls below `tol` times its\noriginal norm is moved to the right end and reduces the rank. Default: `1e-7`. Used only when `lapa…"
+},
+{
+"id": "lapack",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use LAPACK-style full column pivoting (R's `LAPACK = TRUE`). The rank is then always `min(nrow, ncol)`\nand is not detected. Default: `false` (R's LINPACK-style limited pivoting with `tol`)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "rbind",
+"file": "functions/linalg/rbind.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(...args: Operand[]): number[][]",
+"arguments": [
+{
+"id": "args",
+"type": "typescript-type",
+"tsType": "Operand[]",
+"required": true,
+"description": "Numeric vectors, matrices, or data frames to combine as rows."
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(...frames: DataFrame[]): DataFrame",
+"arguments": [
+{
+"id": "frames",
+"type": "typescript-type",
+"tsType": "DataFrame[]",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "rcond",
+"file": "functions/linalg/rcond.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: MatrixInput, options?: RcondOptions): number",
+"arguments": [
+{
+"id": "x",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "A matrix (array of rows)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "RcondOptions",
+"required": false,
+"description": "See {@link RcondOptions}.",
+"options": [
+{
+"id": "norm",
+"type": "string",
+"tsType": "\"1\" | \"I\" | \"O\"",
+"description": "The norm: `\"O\"` or `\"1\"` (one norm) or `\"I\"` (infinity norm). Default: `\"O\"`."
+},
+{
+"id": "triangular",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Treat `x` as triangular and use only its triangle given by `uplo`. Default: `false`."
+},
+{
+"id": "uplo",
+"type": "string",
+"tsType": "\"L\" | \"U\"",
+"description": "With `triangular: true`, use the upper (`\"U\"`) or lower (`\"L\"`) triangle; any other value is an error for a\nsquare matrix (a non-square matrix uses R of its QR decomposition, as in R). Default: `\"U\"`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "schur",
+"file": "functions/linalg/schur.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: MatrixInput): SchurResult",
+"arguments": [
+{
+"id": "x",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "A square matrix (array of rows)."
+}
+]
+}
+]
+},
+{
+"function": "seq",
+"file": "functions/linalg/seq.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(from?: number, to?: number, options?: SeqOptions): number[]",
+"arguments": [
+{
+"id": "from",
+"type": "number",
+"tsType": "number | undefined",
+"required": false,
+"description": "First value of the sequence (default 1)."
+},
+{
+"id": "to",
+"type": "number",
+"tsType": "number | undefined",
+"required": false,
+"description": "Last value of the sequence."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "SeqOptions",
+"required": false,
+"description": "See {@link SeqOptions}; selects the step size or requested output length.",
+"options": [
+{
+"id": "by",
+"type": "number",
+"tsType": "number",
+"description": "Increment."
+},
+{
+"id": "lengthOut",
+"type": "number",
+"tsType": "number",
+"description": "Desired length."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "solve",
+"file": "functions/linalg/solve.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(a: MatrixInput, b?: undefined, options?: SolveOptions): number[][]",
+"arguments": [
+{
+"id": "a",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "A square matrix (array of rows)."
+},
+{
+"id": "b",
+"type": "typescript-type",
+"tsType": "undefined",
+"required": false,
+"description": "Omit (or pass `undefined`) to compute the inverse."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "SolveOptions | undefined",
+"required": false,
+"description": "See {@link SolveOptions}.",
+"options": [
+{
+"id": "tol",
+"type": "number",
+"tsType": "number",
+"description": "Tolerance for detecting singularity: throws if the estimated reciprocal condition number (one norm) is\nsmaller than this. A value of 0 or less disables the check. Default: `Number.EPSILON`."
+}
+]
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(a: MatrixInput, b: Float64Array | readonly number[], options?: SolveOptions): number[]",
+"arguments": [
+{
+"id": "a",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "A square matrix (array of rows)."
+},
+{
+"id": "b",
+"type": "numeric-vector",
+"tsType": "Float64Array<ArrayBufferLike> | readonly number[]",
+"required": true,
+"description": "The right-hand side vector, with as many elements as `a` has rows."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "SolveOptions | undefined",
+"required": false,
+"description": "See {@link SolveOptions}.",
+"options": [
+{
+"id": "tol",
+"type": "number",
+"tsType": "number",
+"description": "Tolerance for detecting singularity: throws if the estimated reciprocal condition number (one norm) is\nsmaller than this. A value of 0 or less disables the check. Default: `Number.EPSILON`."
+}
+]
+}
+]
+},
+{
+"overload": "sig-03",
+"tsSignature": "(a: MatrixInput, b: MatrixInput, options?: SolveOptions): number[][]",
+"arguments": [
+{
+"id": "a",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "A square matrix (array of rows)."
+},
+{
+"id": "b",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "The right-hand side matrix (array of rows), with as many rows as `a`."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "SolveOptions | undefined",
+"required": false,
+"description": "See {@link SolveOptions}.",
+"options": [
+{
+"id": "tol",
+"type": "number",
+"tsType": "number",
+"description": "Tolerance for detecting singularity: throws if the estimated reciprocal condition number (one norm) is\nsmaller than this. A value of 0 or less disables the check. Default: `Number.EPSILON`."
+}
+]
+}
+]
+},
+{
+"overload": "sig-04",
+"tsSignature": "(a: MatrixInput, b?: VectorOrMatrix, options?: SolveOptions): number[] | number[][]",
+"arguments": [
+{
+"id": "a",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "A square matrix (array of rows)."
+},
+{
+"id": "b",
+"type": "numeric-vector-or-rows",
+"tsType": "VectorOrMatrix | undefined",
+"required": false,
+"description": "The right-hand side, a vector or a matrix. Omit to compute the inverse."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "SolveOptions | undefined",
+"required": false,
+"description": "See {@link SolveOptions}.",
+"options": [
+{
+"id": "tol",
+"type": "number",
+"tsType": "number",
+"description": "Tolerance for detecting singularity: throws if the estimated reciprocal condition number (one norm) is\nsmaller than this. A value of 0 or less disables the check. Default: `Number.EPSILON`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "subtract",
+"file": "functions/linalg/subtract.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Operand, y: Operand): number[] | number[][]",
+"arguments": [
+{
+"id": "x",
+"type": "typescript-type",
+"tsType": "Operand",
+"required": true,
+"description": "Left scalar, vector, or matrix operand."
+},
+{
+"id": "y",
+"type": "typescript-type",
+"tsType": "Operand",
+"required": true,
+"description": "Right scalar, vector, or matrix operand."
+}
+]
+}
+]
+},
+{
+"function": "svd",
+"file": "functions/linalg/svd.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: MatrixInput, options?: SvdOptions): SvdResult",
+"arguments": [
+{
+"id": "x",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "A matrix (array of rows)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "SvdOptions",
+"required": false,
+"description": "See {@link SvdOptions}.",
+"options": [
+{
+"id": "nu",
+"type": "number",
+"tsType": "number",
+"description": "Number of left singular vectors to compute. Default: `min(nrow, ncol)`. A fraction is truncated toward zero, and values above the number of rows (`Infinity` included) are reduced to it. Negative value…"
+},
+{
+"id": "nv",
+"type": "number",
+"tsType": "number",
+"description": "Number of right singular vectors to compute. Default: `min(nrow, ncol)`. A fraction is truncated toward zero, and values above the number of columns (`Infinity` included) are reduced to it. Negative v…"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "t",
+"file": "functions/linalg/t.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Operand): number[][]",
+"arguments": [
+{
+"id": "x",
+"type": "typescript-type",
+"tsType": "Operand",
+"required": true,
+"description": "Numeric vector or matrix to transpose."
+}
+]
+}
+]
+},
+{
+"function": "tcrossprod",
+"file": "functions/linalg/tcrossprod.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: VectorOrMatrix, y?: VectorOrMatrix): number[][]",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector-or-rows",
+"tsType": "VectorOrMatrix",
+"required": true,
+"description": "A matrix (array of rows) or a vector."
+},
+{
+"id": "y",
+"type": "numeric-vector-or-rows",
+"tsType": "VectorOrMatrix | undefined",
+"required": false,
+"description": "A matrix or a vector with the same number of columns as `x`. Defaults to `x`."
+}
+]
+}
+]
+}
+]

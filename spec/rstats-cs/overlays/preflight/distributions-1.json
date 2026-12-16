@@ -1,0 +1,2579 @@
+{
+  "formatVersion": "0.1.0",
+  "functions": [
+    {
+      "function": "darcsine",
+      "file": "functions/distributions/darcsine.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dbeta",
+      "file": "functions/distributions/dbeta.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dbinom",
+      "file": "functions/distributions/dbinom.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dcauchy",
+      "file": "functions/distributions/dcauchy.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dchisq",
+      "file": "functions/distributions/dchisq.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the documented option set",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dexp",
+      "file": "functions/distributions/dexp.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "df",
+      "file": "functions/distributions/df.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dgamma",
+      "file": "functions/distributions/dgamma.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "rate and scale are both supplied but their product differs from 1 by at least 1e-15",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for dgamma#0 evaluates false under `options.rate != null and options.scale != null and (options.rate * options.scale <= 0.999999999999999 or options.rate * options.scale >= 1.000000000000001)`, so the expression misses the observed condition \"rate and scale are both supplied but their product differs from 1 by at least 1e-15\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dinvgamma",
+      "file": "functions/distributions/dinvgamma.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "distSummary",
+      "file": "functions/distributions/dist-summary.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the params object contains a key that the chosen distribution does not take, such as ncp for chisq",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The allowed params keys depend on the selected distribution (for example, ncp is not valid for chisq); validate the params object against that distribution's declared parameter schema."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the distribution name is not in the supported catalog",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The distribution argument is restricted to the supported distribution catalog; validate it with the function's ordinary form-choice control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dkumar",
+      "file": "functions/distributions/dkumar.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dlaplace",
+      "file": "functions/distributions/dlaplace.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dlnorm",
+      "file": "functions/distributions/dlnorm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dlogis",
+      "file": "functions/distributions/dlogis.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dmultinom",
+      "file": "functions/distributions/dmultinom.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x and prob have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not sameLength(x, prob)",
+            "requires": [
+              "x",
+              "prob"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "a prob element is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "allFinite(prob) and not allNonNegativeFinite(prob)",
+            "requires": [
+              "prob"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "a prob element is non-finite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(prob)",
+            "requires": [
+              "prob"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "all prob elements are 0",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(prob) > 0 and allNonNegativeFinite(prob) and countNonZero(prob) == 0",
+            "requires": [
+              "prob"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "an x element is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "allFinite(x) and not allNonNegativeFinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "an x element is not an integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allInteger(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "options.size differs from the sum of x",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition compares options.size with the sum of every count in x. The DSL has no sum/reduction predicate, so it cannot calculate the vector total from the fixed input path."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dnbinom",
+      "file": "functions/distributions/dnbinom.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "neither `prob` nor `mu` is given",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "Exactly one of options.prob and options.mu is required; enforce this one-of rule in the ordinary conditional required-field validator."
+          }
+        },
+        {
+          "index": 1,
+          "when": "both `prob` and `mu` are given",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.prob != null and options.mu != null",
+            "requires": [
+              "options.prob",
+              "options.mu"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "dnorm",
+      "file": "functions/distributions/dnorm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key other than mean, sd, or log",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dpareto",
+      "file": "functions/distributions/dpareto.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dpois",
+      "file": "functions/distributions/dpois.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dt",
+      "file": "functions/distributions/dt.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key other than log or ncp",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dtriang",
+      "file": "functions/distributions/dtriang.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dunif",
+      "file": "functions/distributions/dunif.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dweibull",
+      "file": "functions/distributions/dweibull.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dwilcox",
+      "file": "functions/distributions/dwilcox.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not recognised",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "mvrnorm",
+      "file": "functions/distributions/mvrnorm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "Sigma is not p x p, where p is the length of mu (a row length differs from p)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "Sigma must have p rows and every row must have p entries, where p=length(mu). The DSL can compare outer lengths but cannot inspect every nested row length."
+          }
+        },
+        {
+          "index": 1,
+          "when": "Sigma has a negative eigenvalue beyond the tolerance relative to the largest eigenvalue",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The condition is based on the minimum eigenvalue of Sigma relative to the largest eigenvalue and tol; it requires an eigendecomposition, not a fixed-path scalar comparison."
+          }
+        },
+        {
+          "index": 2,
+          "when": "n is 0",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "n == 0",
+            "requires": [
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "n is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "n < 0",
+            "requires": [
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "an element of Sigma is not finite (infinite)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(Sigma)",
+            "requires": [
+              "Sigma"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "rows of Sigma have different lengths",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires checking every row of Sigma for the same length. The DSL has no row iterator or all-rows-same-length predicate."
+          }
+        },
+        {
+          "index": 6,
+          "when": "options.tol is NaN or null",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.tol) or options.tol == null",
+            "requires": [
+              "options.tol"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "nextRNGStream",
+      "file": "functions/distributions/next-rng-stream.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "state is not a valid L'Ecuyer-CMRG state, for example because it has six elements instead of seven",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "A valid L'Ecuyer-CMRG state must contain exactly seven integers, begin with kind code 10407, and satisfy the seed-word range/nonzero invariants; validate the complete state schema before calling nextRNGStream."
+          }
+        }
+      ]
+    },
+    {
+      "function": "nextRNGSubStream",
+      "file": "functions/distributions/next-rng-sub-stream.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "state is not a valid L'Ecuyer-CMRG state, for example when it does not hold seven integers",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "A valid L'Ecuyer-CMRG state must contain exactly seven integers, begin with kind code 10407, and satisfy the seed-word range/nonzero invariants; validate the complete state schema before calling nextRNGSubStream."
+          }
+        }
+      ]
+    },
+    {
+      "function": "parcsine",
+      "file": "functions/distributions/parcsine.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pbeta",
+      "file": "functions/distributions/pbeta.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pbinom",
+      "file": "functions/distributions/pbinom.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pbirthday",
+      "file": "functions/distributions/pbirthday.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "classes is less than 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.classes < 1",
+            "requires": [
+              "options.classes"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "classes is infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.classes)",
+            "requires": [
+              "options.classes"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "coincident is less than 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.coincident < 1",
+            "requires": [
+              "options.coincident"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "coincident is not an integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isInteger(options.coincident)",
+            "requires": [
+              "options.coincident"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "pbvnorm",
+      "file": "functions/distributions/pbvnorm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "rho is greater than 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "rho > 1",
+            "requires": [
+              "rho"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "rho is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(rho)",
+            "requires": [
+              "rho"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "lower does not have exactly two elements",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(lower) != 2",
+            "requires": [
+              "lower"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "upper does not have exactly two elements",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(upper) != 2",
+            "requires": [
+              "upper"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "pcauchy",
+      "file": "functions/distributions/pcauchy.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pchisq",
+      "file": "functions/distributions/pchisq.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the documented option set",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pexp",
+      "file": "functions/distributions/pexp.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pf",
+      "file": "functions/distributions/pf.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pgamma",
+      "file": "functions/distributions/pgamma.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "rate and scale are both supplied but their product differs from 1 by at least 1e-15",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for pgamma#0 evaluates false under `options.rate != null and options.scale != null and (options.rate * options.scale <= 0.999999999999999 or options.rate * options.scale >= 1.000000000000001)`, so the expression misses the observed condition \"rate and scale are both supplied but their product differs from 1 by at least 1e-15\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pgeom",
+      "file": "functions/distributions/pgeom.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name not in the known set is passed",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pinvgamma",
+      "file": "functions/distributions/pinvgamma.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pkumar",
+      "file": "functions/distributions/pkumar.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "plaplace",
+      "file": "functions/distributions/plaplace.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "plnorm",
+      "file": "functions/distributions/plnorm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "plogis",
+      "file": "functions/distributions/plogis.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pmvnorm",
+      "file": "functions/distributions/pmvnorm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known pmvnorm options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pmvt",
+      "file": "functions/distributions/pmvt.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "df is negative or NaN (null is converted to NaN)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "df < 0 or not isFinite(df)",
+            "requires": [
+              "df"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "an option name is not recognised",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pnbinom",
+      "file": "functions/distributions/pnbinom.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "neither options.prob nor options.mu is given",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "Exactly one of options.prob and options.mu is required; enforce this one-of rule in the ordinary conditional required-field validator."
+          }
+        },
+        {
+          "index": 1,
+          "when": "both options.prob and options.mu are given",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.prob != null and options.mu != null",
+            "requires": [
+              "options.prob",
+              "options.mu"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "pnorm",
+      "file": "functions/distributions/pnorm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key other than mean, sd, lowerTail, or logP",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "ppareto",
+      "file": "functions/distributions/ppareto.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "ppois",
+      "file": "functions/distributions/ppois.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "psmirnov",
+      "file": "functions/distributions/psmirnov.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "sizes does not have exactly two elements",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "length(sizes) != 2",
+            "requires": [
+              "sizes"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "a sample size is not a positive integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allInteger(sizes) or not allNonNegativeFinite(sizes)",
+            "requires": [
+              "sizes"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "a sample size is zero",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "length(sizes) == 2 and countNonZero(sizes) < 2",
+            "requires": [
+              "sizes"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "alternative is not one of the three allowed strings",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "psmirnov condition 3 (alternative is not one of the three allowed strings): the alternative argument is a finite set of supported hypothesis labels and belongs in the ordinary form-choice validator."
+          }
+        },
+        {
+          "index": 4,
+          "when": "z is given but its length is not m + n",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "z must have length m+n, but m and n are the two elements of the sizes vector. The DSL cannot index that vector or reduce its entries to calculate m+n."
+          }
+        },
+        {
+          "index": 5,
+          "when": "an option name is not recognised",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pt",
+      "file": "functions/distributions/pt.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key other than lowerTail, logP, or ncp",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "ptriang",
+      "file": "functions/distributions/ptriang.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "ptukey",
+      "file": "functions/distributions/ptukey.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known options nranges, lowerTail and logP",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "punif",
+      "file": "functions/distributions/punif.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pweibull",
+      "file": "functions/distributions/pweibull.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qarcsine",
+      "file": "functions/distributions/qarcsine.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qbeta",
+      "file": "functions/distributions/qbeta.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qbinom",
+      "file": "functions/distributions/qbinom.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qbirthday",
+      "file": "functions/distributions/qbirthday.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "prob is below 0, above 1, or NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "prob < 0 or prob > 1 or not isFinite(prob)",
+            "requires": [
+              "prob"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "classes is less than 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.classes < 1",
+            "requires": [
+              "options.classes"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "classes is infinite",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "classes must be a finite positive integer; enforce the numeric finite/integer constraint in the ordinary argument validator rather than conflating Infinity with NaN."
+          }
+        },
+        {
+          "index": 3,
+          "when": "coincident is not a positive integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isInteger(options.coincident) and options.coincident > 0)",
+            "requires": [
+              "options.coincident"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "qcauchy",
+      "file": "functions/distributions/qcauchy.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qchisq",
+      "file": "functions/distributions/qchisq.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the documented option set",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qexp",
+      "file": "functions/distributions/qexp.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qf",
+      "file": "functions/distributions/qf.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qgamma",
+      "file": "functions/distributions/qgamma.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "rate and scale are both supplied but their product differs from 1 by at least 1e-15",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for qgamma#0 evaluates false under `options.rate != null and options.scale != null and (options.rate * options.scale <= 0.999999999999999 or options.rate * options.scale >= 1.000000000000001)`, so the expression misses the observed condition \"rate and scale are both supplied but their product differs from 1 by at least 1e-15\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qhyper",
+      "file": "functions/distributions/qhyper.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of lowerTail or logP",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the internal limit check fails for very large parameters, where the standard deviation exceeds 2^21 (the check applies when limitTime is set)",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The limit is determined by the hypergeometric standard deviation and the internal table/iteration limitTime calculation; it requires evaluating the distribution's work estimate, not a simple bound on one input."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qinvgamma",
+      "file": "functions/distributions/qinvgamma.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qkumar",
+      "file": "functions/distributions/qkumar.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qlaplace",
+      "file": "functions/distributions/qlaplace.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qlnorm",
+      "file": "functions/distributions/qlnorm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qlogis",
+      "file": "functions/distributions/qlogis.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qmvnorm",
+      "file": "functions/distributions/qmvnorm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "neither corr nor sigma is given",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "Exactly one of corr or sigma must be supplied; enforce this one-of rule in the ordinary conditional required-field validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qmvt",
+      "file": "functions/distributions/qmvt.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "df is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(df)",
+            "requires": [
+              "df"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "qnbinom",
+      "file": "functions/distributions/qnbinom.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "both prob and mu are given",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.prob != null and options.mu != null",
+            "requires": [
+              "options.prob",
+              "options.mu"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "neither prob nor mu is given",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "Exactly one of options.prob and options.mu is required; enforce this one-of rule in the ordinary conditional required-field validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qnorm",
+      "file": "functions/distributions/qnorm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key other than mean, sd, lowerTail, or logP",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qpareto",
+      "file": "functions/distributions/qpareto.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qpois",
+      "file": "functions/distributions/qpois.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qsignrank",
+      "file": "functions/distributions/qsignrank.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known keys of qsignrank",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qsmirnov",
+      "file": "functions/distributions/qsmirnov.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "sizes does not contain exactly two sample sizes",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "length(sizes) != 2",
+            "requires": [
+              "sizes"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "a sample size is less than 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allNonNegativeFinite(sizes) or countNonZero(sizes) != length(sizes)",
+            "requires": [
+              "sizes"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "a sample size is not an integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allInteger(sizes)",
+            "requires": [
+              "sizes"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "alternative is not one of the three allowed names",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "alternative must be one of the three documented two-sample Smirnov alternatives; validate the finite alternative set with the ordinary form-choice control."
+          }
+        },
+        {
+          "index": 4,
+          "when": "z is given with a length other than m + n",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "z must have length m+n, but m and n are the two entries of the sizes vector. The DSL cannot index that vector or reduce its entries to calculate m+n."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qt",
+      "file": "functions/distributions/qt.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key other than lowerTail, logP, or ncp",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qtriang",
+      "file": "functions/distributions/qtriang.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qunif",
+      "file": "functions/distributions/qunif.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key outside the function's documented option set",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qweibull",
+      "file": "functions/distributions/qweibull.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qwilcox",
+      "file": "functions/distributions/qwilcox.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "m and n are so large that the required table would take more than 2^29 steps to build",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The work limit is m times the requested table length J+1, where J depends on the target quantile and the smaller-tail search. Computing J requires running the discrete-quantile search, so m and n alone are insufficient."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the table would lose accuracy near the centre for m = n = 550 or larger",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "Accuracy loss is determined by the table's internal valid-end index and whether the requested quantile reaches the unstable center. The documented m=n>=550 region is only an approximation, not an exact preflight boundary."
+          }
+        },
+        {
+          "index": 2,
+          "when": "lowerTail is given as null",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.lowerTail == null",
+            "requires": [
+              "options.lowerTail"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "rWishart",
+      "file": "functions/distributions/r-wishart.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "sigma is an empty matrix, so the dimension p is 0",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(sigma) == 0",
+            "requires": [
+              "sigma"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "a row of sigma has a length different from p, so sigma is not square",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "Sigma must be square, which requires checking the length of every nested row against the outer matrix dimension; the DSL has no row iterator or matrix-shape predicate."
+          }
+        },
+        {
+          "index": 2,
+          "when": "n is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "n < 0",
+            "requires": [
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "df is smaller than the matrix dimension p",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "df < length(sigma)",
+            "requires": [
+              "df",
+              "sigma"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "r2dtable",
+      "file": "functions/distributions/r2dtable.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "n is NaN, infinite, not greater than -1, or not less than 2^31",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(n) or n <= -1 or n >= 2147483648",
+            "requires": [
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "the sum of r differs from the sum of c",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The condition compares sum(r) with sum(c). The DSL has no vector sum/reduction predicate for either margin vector."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the grand total is above 2147483647",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The grand total is the sum of the row margins (or column margins); the DSL has no sum/reduction predicate to calculate it before comparing with 2147483647."
+          }
+        },
+        {
+          "index": 3,
+          "when": "n is at least 1 and the grand total is above 2^24 (16777216)",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The grand total is the sum of the row or column margins; the DSL has no sum/reduction predicate to compare it with 2^24 when n>=1."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rarcsine",
+      "file": "functions/distributions/rarcsine.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known keys of rarcsine",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rbeta",
+      "file": "functions/distributions/rbeta.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the options object contains a key that rbeta does not define",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "rbeta accepts only its declared option keys; reject unknown keys in the ordinary option-schema validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rexp",
+      "file": "functions/distributions/rexp.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name other than rate is supplied in options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rf",
+      "file": "functions/distributions/rf.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name other than ncp is given in the options object",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rgamma",
+      "file": "functions/distributions/rgamma.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the options object contains a key other than rate or scale",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "rgamma accepts only rate and scale option keys; reject every other key in the ordinary option-schema validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rlaplace",
+      "file": "functions/distributions/rlaplace.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key other than mu or sigma",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rlogis",
+      "file": "functions/distributions/rlogis.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known keys of rlogis",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rmultinom",
+      "file": "functions/distributions/rmultinom.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "size is negative (truncated value below zero, here size at or below -1 before truncation)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "size <= -1",
+            "requires": [
+              "size"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "size is 2^31 or more",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "size >= 2147483648",
+            "requires": [
+              "size"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "a prob element is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "allFinite(prob) and not allNonNegativeFinite(prob)",
+            "requires": [
+              "prob"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "a prob element is non-finite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(prob)",
+            "requires": [
+              "prob"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "prob has no positive value (all weights zero)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(prob) > 0 and allNonNegativeFinite(prob) and countNonZero(prob) == 0",
+            "requires": [
+              "prob"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "n is negative (at or below -1 before truncation)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "n <= -1",
+            "requires": [
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "n is non-finite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(n)",
+            "requires": [
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "RNGkind",
+      "file": "functions/distributions/rn-gkind.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the requested kind is not supported; nothing is changed",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The requested RNG kind is restricted to the supported generator names; validate it with the function's ordinary form-choice control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rnbinom",
+      "file": "functions/distributions/rnbinom.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "neither prob nor mu is given",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "Exactly one of options.prob and options.mu is required; enforce this one-of rule in the ordinary conditional required-field validator."
+          }
+        },
+        {
+          "index": 1,
+          "when": "both prob and mu are given",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.prob != null and options.mu != null",
+            "requires": [
+              "options.prob",
+              "options.mu"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "rnorm",
+      "file": "functions/distributions/rnorm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name in options is not one of the known rnorm options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rsignrank",
+      "file": "functions/distributions/rsignrank.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the sample size n is 2^27 or larger",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "n >= 134217728",
+            "requires": [
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "rsmirnov",
+      "file": "functions/distributions/rsmirnov.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "sizes does not have exactly two entries",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(sizes) != 2",
+            "requires": [
+              "sizes"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "a sample size is zero, negative or not an integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(sizes) == 2 and (not allInteger(sizes) or not allNonNegativeFinite(sizes) or countNonZero(sizes) < 2)",
+            "requires": [
+              "sizes"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "z does not have m + n values",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "z must have length m+n, but m and n are the two elements of the sizes vector. The DSL cannot index that vector or reduce its entries to calculate m+n."
+          }
+        },
+        {
+          "index": 3,
+          "when": "alternative is not one of the three allowed strings",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "rsmirnov condition 3 (alternative is not one of the three allowed strings): the alternative argument is a finite set of supported hypothesis labels and belongs in the ordinary form-choice validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rt",
+      "file": "functions/distributions/rt.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the options object contains a key other than ncp",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "rt accepts only the ncp option key; reject every other key in the ordinary option-schema validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rtriang",
+      "file": "functions/distributions/rtriang.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of a, b, c",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rweibull",
+      "file": "functions/distributions/rweibull.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name other than scale is passed in the options object",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rwilcox",
+      "file": "functions/distributions/rwilcox.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the sum m + n exceeds 2147483647",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "m + n > 2147483647",
+            "requires": [
+              "m",
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "the second sample size n exceeds 2^24 (16777216)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "n > 16777216",
+            "requires": [
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "sampleInt",
+      "file": "functions/distributions/sample-int.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "n is negative, not finite, or above 4.5e15",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(n) or n < 0 or n > 4500000000000000",
+            "requires": [
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "n is NaN",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "n must be a finite nonnegative integer; enforce the numeric finite/integer constraint in the ordinary argument validator rather than treating NaN as a separate structural case."
+          }
+        },
+        {
+          "index": 2,
+          "when": "replace is given as null",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.replace == null",
+            "requires": [
+              "options.replace"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "size is at or below -1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.size <= -1",
+            "requires": [
+              "options.size"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "a positive size is requested from an empty population (n = 0)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "n == 0 and options.size > 0",
+            "requires": [
+              "n",
+              "options.size"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "size is 2^31 or more together with prob",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.size >= 2147483648 and options.prob != null",
+            "requires": [
+              "options.size",
+              "options.prob"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "prob has a length different from n",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(options.prob) != n",
+            "requires": [
+              "options.prob",
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 7,
+          "when": "size exceeds n when sampling without replacement",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.replace == false and options.size > n",
+            "requires": [
+              "options.replace",
+              "options.size",
+              "n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "sample",
+      "file": "functions/distributions/sample.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.size is larger than the number of candidates while options.replace is false",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.replace == false and options.size > length(x)",
+            "requires": [
+              "options.replace",
+              "options.size",
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "options.size is negative (at or below -1)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.size <= -1",
+            "requires": [
+              "options.size"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "options.size is not a finite number",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.size)",
+            "requires": [
+              "options.size"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "options.replace is null",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        },
+        {
+          "index": 4,
+          "when": "options.prob has a different length from x",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not sameLength(x, options.prob)",
+            "requires": [
+              "x",
+              "options.prob"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "x is empty and a positive sample size is requested",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) == 0 and options.size > 0",
+            "requires": [
+              "x",
+              "options.size"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "options.size is 2^31 or more while options.prob is given",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.size >= 2147483648 and options.prob != null",
+            "requires": [
+              "options.size",
+              "options.prob"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "setRandomSeed",
+      "file": "functions/distributions/set-random-seed.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the kind code is not one of 10403, 403, 10407 or 407",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The first state element must be one of the four supported RNG kind codes 10403, 403, 10407, or 407; validate the RNG-state discriminant in the ordinary state-schema validator."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the L'Ecuyer-CMRG state does not have 7 integers",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The expression `length(state) != 7` also evaluates true for a recorded valid setRandomSeed call. It therefore violates the required false-on-valid-input property for \"the L'Ecuyer-CMRG state does not have 7 integers\"; the available input context does not support a narrower safe guard, so this condition remains a function-level validation."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a state element is not a 32-bit integer",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "Every RNG-state element must be a signed 32-bit integer; validate the element type and range in the ordinary state-schema validator."
+          }
+        },
+        {
+          "index": 3,
+          "when": "the L'Ecuyer-CMRG seeds are invalid, here the first three are all zero",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "For an L'Ecuyer-CMRG state, the first three seed words cannot all be zero; enforce this state-specific invariant in the ordinary RNG-state validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "setSeed",
+      "file": "functions/distributions/set-seed.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "seed is NaN (or NA, which is converted to NaN)",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "seed must be a finite number; reject NaN in the ordinary numeric argument validator."
+          }
+        },
+        {
+          "index": 1,
+          "when": "seed is positive or negative infinity",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "seed must be a finite number; reject positive or negative Infinity in the ordinary numeric argument validator."
+          }
+        },
+        {
+          "index": 2,
+          "when": "seed is finite but its absolute value exceeds 2147483647",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "seed < -2147483647 or seed > 2147483647",
+            "requires": [
+              "seed"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "setWarningHandler",
+      "file": "functions/distributions/set-warning-handler.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "handler is neither a function nor null",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "handler must be either a function or null; enforce this function-or-null union type in the ordinary argument validator."
+          }
+        }
+      ]
+    }
+  ]
+}

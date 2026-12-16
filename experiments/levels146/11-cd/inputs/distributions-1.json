@@ -1,0 +1,4835 @@
+[
+{
+"function": "darcsine",
+"file": "functions/distributions/darcsine.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(x: T, options?: ArcsineParams & DensityOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Evaluation point(s)."
+},
+{
+"id": "options",
+"type": "arcsine-density-options",
+"tsType": "ArcsineParams & DensityOptions",
+"required": false,
+"description": "Distribution parameters and output-tail options.",
+"options": [
+{
+"id": "a",
+"type": "number",
+"tsType": "number",
+"description": "Finite lower endpoint."
+},
+{
+"id": "b",
+"type": "number",
+"tsType": "number",
+"description": "Finite upper endpoint."
+},
+{
+"id": "log",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Return the natural logarithm of the density."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "dbeta",
+"file": "functions/distributions/dbeta.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(x: T, shape1: number, shape2: number, options?: DensityOptions & NoncentralOption): VectorResult<T>",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Evaluation point(s)."
+},
+{
+"id": "shape1",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "First beta shape parameter."
+},
+{
+"id": "shape2",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Second beta shape parameter."
+},
+{
+"id": "options",
+"type": "beta-density-options",
+"tsType": "DensityOptions & NoncentralOption",
+"required": false,
+"description": "Output options and optional noncentrality parameter.",
+"options": [
+{
+"id": "log",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Return log density."
+},
+{
+"id": "ncp",
+"type": "number",
+"tsType": "number",
+"description": "Optional noncentrality parameter."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "dbinom",
+"file": "functions/distributions/dbinom.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(x: T, size: number, prob: number, options?: DensityOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Count value(s)."
+},
+{
+"id": "size",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of trials."
+},
+{
+"id": "prob",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Probability of success on each trial, in [0, 1]."
+},
+{
+"id": "options",
+"type": "binomial-density-options",
+"tsType": "DensityOptions",
+"required": false,
+"description": "Output probability options.",
+"options": [
+{
+"id": "log",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Return log probability mass."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "dcauchy",
+"file": "functions/distributions/dcauchy.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(x: T, options?: DensityOptions & LocationScaleParams): VectorResult<T>",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Evaluation point(s) at which to calculate the density."
+},
+{
+"id": "options",
+"type": "cauchy-density-options",
+"tsType": "DensityOptions & LocationScaleParams",
+"required": false,
+"description": "Distribution parameters and density output option.",
+"options": [
+{
+"id": "location",
+"type": "number",
+"tsType": "number",
+"description": "Location parameter."
+},
+{
+"id": "scale",
+"type": "number",
+"tsType": "number",
+"description": "Positive scale parameter."
+},
+{
+"id": "log",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Return the natural logarithm of the density."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "dchisq",
+"file": "functions/distributions/dchisq.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(x: T, df: number, options?: DensityOptions & NoncentralOption): VectorResult<T>",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Evaluation point(s)."
+},
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Degrees of freedom."
+},
+{
+"id": "options",
+"type": "chisq-density-options",
+"tsType": "DensityOptions & NoncentralOption",
+"required": false,
+"description": "Distribution output and noncentrality options.",
+"options": [
+{
+"id": "log",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Return log density."
+},
+{
+"id": "ncp",
+"type": "number",
+"tsType": "number",
+"description": "Optional noncentrality parameter; omitted selects the central distribution."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "dexp",
+"file": "functions/distributions/dexp.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(x: T, options?: DensityOptions & ExponentialParams): VectorResult<T>",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Evaluation point(s)."
+},
+{
+"id": "options",
+"type": "exponential-density-options",
+"tsType": "DensityOptions & ExponentialParams",
+"required": false,
+"description": "Exponential rate and output options.",
+"options": [
+{
+"id": "rate",
+"type": "number",
+"tsType": "number",
+"description": "Rate parameter."
+},
+{
+"id": "log",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Return log density."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "df",
+"file": "functions/distributions/df.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(x: T, df1: number, df2: number, options?: DensityOptions & NoncentralOption): VectorResult<T>",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Evaluation point(s)."
+},
+{
+"id": "df1",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Numerator degrees of freedom."
+},
+{
+"id": "df2",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Denominator degrees of freedom."
+},
+{
+"id": "options",
+"type": "f-density-options",
+"tsType": "DensityOptions & NoncentralOption",
+"required": false,
+"description": "Distribution parameters and output-tail options.",
+"options": [
+{
+"id": "ncp",
+"type": "number",
+"tsType": "number",
+"description": "Optional noncentrality parameter; omission selects the central F distribution."
+},
+{
+"id": "log",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Return the natural logarithm of the density."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "dgamma",
+"file": "functions/distributions/dgamma.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(x: T, shape: number, options?: DensityOptions & GammaParams): VectorResult<T>",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Evaluation point(s)."
+},
+{
+"id": "shape",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Gamma shape parameter."
+},
+{
+"id": "options",
+"type": "gamma-density-options",
+"tsType": "DensityOptions & GammaParams",
+"required": false,
+"description": "Gamma parameterization and output-tail options.",
+"options": [
+{
+"id": "rate",
+"type": "number",
+"tsType": "number",
+"description": "Rate; defaults to 1 when scale is also omitted."
+},
+{
+"id": "scale",
+"type": "number",
+"tsType": "number",
+"description": "Scale; defaults to 1/rate."
+},
+{
+"id": "log",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Return log density."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "dgeom",
+"file": "functions/distributions/dgeom.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "<T extends Vectorizable>(x: T, prob: number, options?: DensityOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "- Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape."
+},
+{
+"id": "prob",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Probability of success on each trial."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "DensityOptions",
+"required": false,
+"description": "- `log` (see {@link DensityOptions}).",
+"options": [
+{
+"id": "log",
+"type": "boolean",
+"tsType": "boolean",
+"description": "If `true`, return the log of the density (or probability). Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "dhyper",
+"file": "functions/distributions/dhyper.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "<T extends Vectorizable>(x: T, m: number, n: number, k: number, options?: DensityOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "- Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape."
+},
+{
+"id": "m",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Number of white balls in the urn."
+},
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Number of black balls in the urn."
+},
+{
+"id": "k",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Number of balls drawn."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "DensityOptions",
+"required": false,
+"description": "- `log` (see {@link DensityOptions}).",
+"options": [
+{
+"id": "log",
+"type": "boolean",
+"tsType": "boolean",
+"description": "If `true`, return the log of the density (or probability). Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "dinvgamma",
+"file": "functions/distributions/dinvgamma.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(x: T, alpha: number, options?: DensityOptions & InvgammaParams): VectorResult<T>",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Evaluation point(s)."
+},
+{
+"id": "alpha",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Shape parameter."
+},
+{
+"id": "options",
+"type": "invgamma-density-options",
+"tsType": "DensityOptions & InvgammaParams",
+"required": false,
+"description": "Distribution parameters and output-tail options.",
+"options": [
+{
+"id": "beta",
+"type": "number",
+"tsType": "number",
+"description": "Positive finite scale parameter."
+},
+{
+"id": "log",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Return the natural logarithm of the density."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "distSummary",
+"file": "functions/distributions/dist-summary.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(distribution: DistName, params?: Record<string, number | undefined>): DistSummary",
+"arguments": [
+{
+"id": "distribution",
+"type": "string",
+"tsType": "DistName",
+"required": true,
+"description": "Distribution name from the supported distribution catalog."
+},
+{
+"id": "params",
+"type": "typescript-type",
+"tsType": "Record<string, number | undefined>",
+"required": false,
+"description": "Named numeric parameters for the selected distribution; omitted parameters use that distribution's defaults."
+}
+]
+}
+]
+},
+{
+"function": "dkumar",
+"file": "functions/distributions/dkumar.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(x: T, a: number, b: number, options?: DensityOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Evaluation point(s)."
+},
+{
+"id": "a",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "First shape parameter."
+},
+{
+"id": "b",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Second shape parameter."
+},
+{
+"id": "options",
+"type": "kumar-density-options",
+"tsType": "DensityOptions",
+"required": false,
+"description": "Distribution parameters and output-tail options.",
+"options": [
+{
+"id": "log",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Return the natural logarithm of the density."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "dlaplace",
+"file": "functions/distributions/dlaplace.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(x: T, options?: DensityOptions & LaplaceParams): VectorResult<T>",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Evaluation point(s) at which to calculate the density."
+},
+{
+"id": "options",
+"type": "laplace-density-options",
+"tsType": "DensityOptions & LaplaceParams",
+"required": false,
+"description": "Distribution parameters and density output option.",
+"options": [
+{
+"id": "mu",
+"type": "number",
+"tsType": "number",
+"description": "Location parameter."
+},
+{
+"id": "sigma",
+"type": "number",
+"tsType": "number",
+"description": "Positive scale parameter."
+},
+{
+"id": "log",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Return the natural logarithm of the density."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "dlnorm",
+"file": "functions/distributions/dlnorm.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(x: T, options?: DensityOptions & LognormalParams): VectorResult<T>",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Evaluation point(s) at which to calculate the density."
+},
+{
+"id": "options",
+"type": "lognormal-density-options",
+"tsType": "DensityOptions & LognormalParams",
+"required": false,
+"description": "Distribution parameters and density output option.",
+"options": [
+{
+"id": "meanlog",
+"type": "number",
+"tsType": "number",
+"description": "Mean of the logarithm."
+},
+{
+"id": "sdlog",
+"type": "number",
+"tsType": "number",
+"description": "Standard deviation of the logarithm."
+},
+{
+"id": "log",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Return the natural logarithm of the density."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "dlogis",
+"file": "functions/distributions/dlogis.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(x: T, options?: DensityOptions & LocationScaleParams): VectorResult<T>",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Evaluation point(s)."
+},
+{
+"id": "options",
+"type": "logistic-density-options",
+"tsType": "DensityOptions & LocationScaleParams",
+"required": false,
+"description": "Distribution parameters and output-tail options.",
+"options": [
+{
+"id": "location",
+"type": "number",
+"tsType": "number",
+"description": "Location parameter."
+},
+{
+"id": "scale",
+"type": "number",
+"tsType": "number",
+"description": "Positive scale parameter."
+},
+{
+"id": "log",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Return the natural logarithm of the density."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "dmultinom",
+"file": "functions/distributions/dmultinom.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], prob: readonly number[], options?: MultinomialOptions): number",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "- Counts, a vector of K non-negative integers."
+},
+{
+"id": "prob",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "- Category weights, K finite non-negative numbers, not all 0 (divided by their sum)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "MultinomialOptions",
+"required": false,
+"description": "- `size` and `log` (see {@link MultinomialOptions}).",
+"options": [
+{
+"id": "size",
+"type": "number",
+"tsType": "number",
+"description": "Total number of objects; defaults to the sum of `x` (it must equal it, as in R)."
+},
+{
+"id": "log",
+"type": "boolean",
+"tsType": "boolean",
+"description": "If `true`, return the log probability. Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "dnbinom",
+"file": "functions/distributions/dnbinom.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "<T extends Vectorizable>(x: T, size: number, options: DensityOptions & NegBinomialParams): VectorResult<T>",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "- Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape."
+},
+{
+"id": "size",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Target number of successes (need not be an integer)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "DensityOptions & NegBinomialParams",
+"required": true,
+"description": "- `prob` or `mu` (see {@link NegBinomialParams}; exactly one is required) and `log` (see {@link DensityOptions}).",
+"options": [
+{
+"id": "prob",
+"type": "number",
+"tsType": "number",
+"description": "Probability of success on each trial (`0 < prob <= 1`). Do not combine with `mu`."
+},
+{
+"id": "mu",
+"type": "number",
+"tsType": "number",
+"description": "Mean (`mu = size * (1 - prob) / prob`). Do not combine with `prob`."
+},
+{
+"id": "log",
+"type": "boolean",
+"tsType": "boolean",
+"description": "If `true`, return the log of the density (or probability). Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "dnorm",
+"file": "functions/distributions/dnorm.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(x: T, options?: { mean?: number; sd?: number; log?: boolean; }): VectorResult<T>",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Point(s) at which to evaluate the density."
+},
+{
+"id": "options",
+"type": "distribution-density-options",
+"tsType": "{ mean?: number; sd?: number; log?: boolean; }",
+"required": false,
+"description": "Normal distribution parameters and output scale.",
+"options": [
+{
+"id": "mean",
+"type": "number",
+"tsType": "number",
+"description": "Population mean."
+},
+{
+"id": "sd",
+"type": "number",
+"tsType": "number",
+"description": "Population standard deviation."
+},
+{
+"id": "log",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Return the log density."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "dpareto",
+"file": "functions/distributions/dpareto.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(x: T, options?: DensityOptions & ParetoParams): VectorResult<T>",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Evaluation point(s) at which to calculate the density."
+},
+{
+"id": "options",
+"type": "pareto-density-options",
+"tsType": "DensityOptions & ParetoParams",
+"required": false,
+"description": "Distribution parameters and density output option.",
+"options": [
+{
+"id": "a",
+"type": "number",
+"tsType": "number",
+"description": "Positive shape parameter."
+},
+{
+"id": "b",
+"type": "number",
+"tsType": "number",
+"description": "Positive finite lower support bound."
+},
+{
+"id": "log",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Return the natural logarithm of the density."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "dpois",
+"file": "functions/distributions/dpois.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(x: T, lambda: number, options?: DensityOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Count value(s)."
+},
+{
+"id": "lambda",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Poisson rate and mean parameter; must be non-negative."
+},
+{
+"id": "options",
+"type": "poisson-density-options",
+"tsType": "DensityOptions",
+"required": false,
+"description": "Output probability options.",
+"options": [
+{
+"id": "log",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Return log probability mass."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "dsignrank",
+"file": "functions/distributions/dsignrank.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "<T extends Vectorizable>(x: T, n: number, options?: DensityOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "- Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape."
+},
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Number of observations."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "DensityOptions",
+"required": false,
+"description": "- `log` (see {@link DensityOptions}).",
+"options": [
+{
+"id": "log",
+"type": "boolean",
+"tsType": "boolean",
+"description": "If `true`, return the log of the density (or probability). Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "dt",
+"file": "functions/distributions/dt.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(x: T, df: number, options?: DensityOptions & NoncentralOption): VectorResult<T>",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Evaluation point(s)."
+},
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Degrees of freedom; must be positive for a defined result."
+},
+{
+"id": "options",
+"type": "t-density-options",
+"tsType": "DensityOptions & NoncentralOption",
+"required": false,
+"description": "Density scale and optional noncentrality parameter.",
+"options": [
+{
+"id": "log",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Return log density."
+},
+{
+"id": "ncp",
+"type": "number",
+"tsType": "number",
+"description": "Noncentrality parameter; omitted or zero selects the central distribution."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "dtriang",
+"file": "functions/distributions/dtriang.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(x: T, options?: DensityOptions & TriangParams): VectorResult<T>",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Evaluation point(s) at which to calculate the density."
+},
+{
+"id": "options",
+"type": "triang-density-options",
+"tsType": "DensityOptions & TriangParams",
+"required": false,
+"description": "Distribution parameters and density output option.",
+"options": [
+{
+"id": "a",
+"type": "number",
+"tsType": "number",
+"description": "Finite lower support bound."
+},
+{
+"id": "b",
+"type": "number",
+"tsType": "number",
+"description": "Finite upper support bound."
+},
+{
+"id": "c",
+"type": "number",
+"tsType": "number",
+"description": "Finite mode in [a,b]; omitted c defaults to the midpoint."
+},
+{
+"id": "log",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Return the natural logarithm of the density."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "dunif",
+"file": "functions/distributions/dunif.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(x: T, options?: DensityOptions & UniformParams): VectorResult<T>",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Evaluation point(s)."
+},
+{
+"id": "options",
+"type": "uniform-density-options",
+"tsType": "DensityOptions & UniformParams",
+"required": false,
+"description": "Uniform interval and output options.",
+"options": [
+{
+"id": "min",
+"type": "number",
+"tsType": "number",
+"description": "Lower endpoint."
+},
+{
+"id": "max",
+"type": "number",
+"tsType": "number",
+"description": "Upper endpoint."
+},
+{
+"id": "log",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Return log density."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "dweibull",
+"file": "functions/distributions/dweibull.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(x: T, shape: number, options?: DensityOptions & WeibullParams): VectorResult<T>",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Evaluation point(s) at which to calculate the density."
+},
+{
+"id": "shape",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Shape parameter."
+},
+{
+"id": "options",
+"type": "weibull-density-options",
+"tsType": "DensityOptions & WeibullParams",
+"required": false,
+"description": "Distribution parameters and density output option.",
+"options": [
+{
+"id": "scale",
+"type": "number",
+"tsType": "number",
+"description": "Positive scale parameter."
+},
+{
+"id": "log",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Return the natural logarithm of the density."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "dwilcox",
+"file": "functions/distributions/dwilcox.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "<T extends Vectorizable>(x: T, m: number, n: number, options?: DensityOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "- Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape."
+},
+{
+"id": "m",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Size of the first sample."
+},
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Size of the second sample."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "DensityOptions",
+"required": false,
+"description": "- `log` (see {@link DensityOptions}).",
+"options": [
+{
+"id": "log",
+"type": "boolean",
+"tsType": "boolean",
+"description": "If `true`, return the log of the density (or probability). Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "getRandomSeed",
+"file": "functions/distributions/get-random-seed.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(): Int32Array",
+"arguments": []
+}
+]
+},
+{
+"function": "mvrnorm",
+"file": "functions/distributions/mvrnorm.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number, mu: readonly number[], Sigma: MatrixInput, options?: MvrnormOptions): number[][]",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of draws (fractions are truncated, as in R)."
+},
+{
+"id": "mu",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "The mean vector (length p)."
+},
+{
+"id": "Sigma",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "The covariance matrix (p x p, symmetric; only the lower triangle is read for 2 x 2, as R)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "MvrnormOptions",
+"required": false,
+"description": "See {@link MvrnormOptions}.",
+"options": [
+{
+"id": "tol",
+"type": "number",
+"tsType": "number",
+"description": "Tolerance, relative to the largest eigenvalue, for a lack of positive definiteness of `Sigma` (default `1e-6`)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "nextRNGStream",
+"file": "functions/distributions/next-rng-stream.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(state: ArrayLike<number>): Int32Array",
+"arguments": [
+{
+"id": "state",
+"type": "typescript-type",
+"tsType": "ArrayLike<number>",
+"required": true,
+"description": "A 7-integer state as returned by {@link getRandomSeed } after\n`RNGkind({ kind: \"L'Ecuyer-CMRG\" })`, or copied from R's `.Random.seed`."
+}
+]
+}
+]
+},
+{
+"function": "nextRNGSubStream",
+"file": "functions/distributions/next-rng-sub-stream.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(state: ArrayLike<number>): Int32Array",
+"arguments": [
+{
+"id": "state",
+"type": "typescript-type",
+"tsType": "ArrayLike<number>",
+"required": true,
+"description": "A 7-integer state, as for {@link nextRNGStream}."
+}
+]
+}
+]
+},
+{
+"function": "parcsine",
+"file": "functions/distributions/parcsine.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(q: T, options?: ArcsineParams & TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "q",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Quantile point(s)."
+},
+{
+"id": "options",
+"type": "arcsine-tail-options",
+"tsType": "ArcsineParams & TailOptions",
+"required": false,
+"description": "Distribution parameters and output-tail options.",
+"options": [
+{
+"id": "a",
+"type": "number",
+"tsType": "number",
+"description": "Finite lower endpoint."
+},
+{
+"id": "b",
+"type": "number",
+"tsType": "number",
+"description": "Finite upper endpoint."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the lower tail when true; use the upper tail when false."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Interpret or return probabilities on the natural-log scale."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "pbeta",
+"file": "functions/distributions/pbeta.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(q: T, shape1: number, shape2: number, options?: NoncentralOption & TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "q",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Evaluation point(s)."
+},
+{
+"id": "shape1",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "First beta shape parameter."
+},
+{
+"id": "shape2",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Second beta shape parameter."
+},
+{
+"id": "options",
+"type": "beta-tail-options",
+"tsType": "NoncentralOption & TailOptions",
+"required": false,
+"description": "Output options and optional noncentrality parameter.",
+"options": [
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use lower-tail probability."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use log probabilities."
+},
+{
+"id": "ncp",
+"type": "number",
+"tsType": "number",
+"description": "Optional noncentrality parameter."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "pbinom",
+"file": "functions/distributions/pbinom.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(q: T, size: number, prob: number, options?: TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "q",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Count threshold(s)."
+},
+{
+"id": "size",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of trials."
+},
+{
+"id": "prob",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Probability of success on each trial, in [0, 1]."
+},
+{
+"id": "options",
+"type": "binomial-tail-options",
+"tsType": "TailOptions",
+"required": false,
+"description": "Output probability options.",
+"options": [
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use lower-tail probability."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use log probabilities."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "pbirthday",
+"file": "functions/distributions/pbirthday.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number, options?: BirthdayOptions): number",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of people in the birthday problem."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "BirthdayOptions",
+"required": false,
+"description": "See {@link BirthdayOptions}; sets the number of coincident birthdays required.",
+"options": [
+{
+"id": "classes",
+"type": "number",
+"tsType": "number",
+"description": "The number of equally likely classes. Default `365`."
+},
+{
+"id": "coincident",
+"type": "number",
+"tsType": "number",
+"description": "How many must share a class. Default `2`."
+},
+{
+"id": "exact",
+"type": "boolean",
+"tsType": "boolean",
+"description": "For `coincident` >= 3, the exact probability instead of R's approximation. Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "pbvnorm",
+"file": "functions/distributions/pbvnorm.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(lower: readonly [number, number] | readonly number[], upper: readonly [number, number] | readonly number[], rho: number): number",
+"arguments": [
+{
+"id": "lower",
+"type": "typescript-type",
+"tsType": "readonly [number, number] | readonly number[]",
+"required": true,
+"description": "- Lower bounds `[a1, a2]`."
+},
+{
+"id": "upper",
+"type": "typescript-type",
+"tsType": "readonly [number, number] | readonly number[]",
+"required": true,
+"description": "- Upper bounds `[b1, b2]`."
+},
+{
+"id": "rho",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Correlation, in [−1, 1]."
+}
+]
+}
+]
+},
+{
+"function": "pcauchy",
+"file": "functions/distributions/pcauchy.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(q: T, options?: LocationScaleParams & TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "q",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Quantile(s) at which to evaluate the cumulative probability."
+},
+{
+"id": "options",
+"type": "cauchy-tail-options",
+"tsType": "LocationScaleParams & TailOptions",
+"required": false,
+"description": "Distribution parameters and tail/probability-scale options.",
+"options": [
+{
+"id": "location",
+"type": "number",
+"tsType": "number",
+"description": "Location parameter."
+},
+{
+"id": "scale",
+"type": "number",
+"tsType": "number",
+"description": "Positive scale parameter."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the lower tail when true; use the upper tail when false."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Interpret input probabilities or return output probabilities on the natural-log scale."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "pchisq",
+"file": "functions/distributions/pchisq.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(q: T, df: number, options?: NoncentralOption & TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "q",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Quantile(s) at which to evaluate the cumulative probability."
+},
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Degrees of freedom."
+},
+{
+"id": "options",
+"type": "chisq-tail-options",
+"tsType": "NoncentralOption & TailOptions",
+"required": false,
+"description": "Distribution output and noncentrality options.",
+"options": [
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Return the lower-tail probability when true; otherwise the upper tail."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Return the natural logarithm of the probability."
+},
+{
+"id": "ncp",
+"type": "number",
+"tsType": "number",
+"description": "Optional noncentrality parameter; omitted selects the central distribution."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "pexp",
+"file": "functions/distributions/pexp.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(q: T, options?: ExponentialParams & TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "q",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Evaluation point(s)."
+},
+{
+"id": "options",
+"type": "exponential-tail-options",
+"tsType": "ExponentialParams & TailOptions",
+"required": false,
+"description": "Exponential rate and output options.",
+"options": [
+{
+"id": "rate",
+"type": "number",
+"tsType": "number",
+"description": "Rate parameter."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use lower-tail probability."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use log probabilities."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "pf",
+"file": "functions/distributions/pf.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(q: T, df1: number, df2: number, options?: NoncentralOption & TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "q",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Quantile point(s)."
+},
+{
+"id": "df1",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Numerator degrees of freedom."
+},
+{
+"id": "df2",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Denominator degrees of freedom."
+},
+{
+"id": "options",
+"type": "f-tail-options",
+"tsType": "NoncentralOption & TailOptions",
+"required": false,
+"description": "Distribution parameters and output-tail options.",
+"options": [
+{
+"id": "ncp",
+"type": "number",
+"tsType": "number",
+"description": "Optional noncentrality parameter; omission selects the central F distribution."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the lower tail when true; use the upper tail when false."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Interpret or return probabilities on the natural-log scale."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "pgamma",
+"file": "functions/distributions/pgamma.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(q: T, shape: number, options?: GammaParams & TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "q",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Evaluation point(s)."
+},
+{
+"id": "shape",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Gamma shape parameter."
+},
+{
+"id": "options",
+"type": "gamma-tail-options",
+"tsType": "GammaParams & TailOptions",
+"required": false,
+"description": "Gamma parameterization and output-tail options.",
+"options": [
+{
+"id": "rate",
+"type": "number",
+"tsType": "number",
+"description": "Rate; defaults to 1 when scale is also omitted."
+},
+{
+"id": "scale",
+"type": "number",
+"tsType": "number",
+"description": "Scale; defaults to 1/rate."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use lower-tail probability when true."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Interpret or return log probabilities."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "pgeom",
+"file": "functions/distributions/pgeom.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "<T extends Vectorizable>(q: T, prob: number, options?: TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "q",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "- Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape."
+},
+{
+"id": "prob",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Probability of success on each trial."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "TailOptions",
+"required": false,
+"description": "- `lowerTail` and `logP` (see {@link TailOptions}).",
+"options": [
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "If `true`, probabilities are P[X <= x]; if `false`, P[X > x]. Default `true`."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "If `true`, probabilities are given (to `q*`) and returned (from `p*`) as log(p). Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "phyper",
+"file": "functions/distributions/phyper.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "<T extends Vectorizable>(q: T, m: number, n: number, k: number, options?: TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "q",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "- Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape."
+},
+{
+"id": "m",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Number of white balls in the urn."
+},
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Number of black balls in the urn."
+},
+{
+"id": "k",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Number of balls drawn."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "TailOptions",
+"required": false,
+"description": "- `lowerTail` and `logP` (see {@link TailOptions}).",
+"options": [
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "If `true`, probabilities are P[X <= x]; if `false`, P[X > x]. Default `true`."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "If `true`, probabilities are given (to `q*`) and returned (from `p*`) as log(p). Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "pinvgamma",
+"file": "functions/distributions/pinvgamma.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(q: T, alpha: number, options?: InvgammaParams & TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "q",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Quantile point(s)."
+},
+{
+"id": "alpha",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Shape parameter."
+},
+{
+"id": "options",
+"type": "invgamma-tail-options",
+"tsType": "InvgammaParams & TailOptions",
+"required": false,
+"description": "Distribution parameters and output-tail options.",
+"options": [
+{
+"id": "beta",
+"type": "number",
+"tsType": "number",
+"description": "Positive finite scale parameter."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the lower tail when true; use the upper tail when false."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Interpret or return probabilities on the natural-log scale."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "pkumar",
+"file": "functions/distributions/pkumar.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(q: T, a: number, b: number, options?: TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "q",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Quantile point(s)."
+},
+{
+"id": "a",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "First shape parameter."
+},
+{
+"id": "b",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Second shape parameter."
+},
+{
+"id": "options",
+"type": "kumar-tail-options",
+"tsType": "TailOptions",
+"required": false,
+"description": "Distribution parameters and output-tail options.",
+"options": [
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the lower tail when true; use the upper tail when false."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Interpret or return probabilities on the natural-log scale."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "plaplace",
+"file": "functions/distributions/plaplace.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(q: T, options?: LaplaceParams & TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "q",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Quantile(s) at which to evaluate the cumulative probability."
+},
+{
+"id": "options",
+"type": "laplace-tail-options",
+"tsType": "LaplaceParams & TailOptions",
+"required": false,
+"description": "Distribution parameters and tail/probability-scale options.",
+"options": [
+{
+"id": "mu",
+"type": "number",
+"tsType": "number",
+"description": "Location parameter."
+},
+{
+"id": "sigma",
+"type": "number",
+"tsType": "number",
+"description": "Positive scale parameter."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the lower tail when true; use the upper tail when false."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Interpret input probabilities or return output probabilities on the natural-log scale."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "plnorm",
+"file": "functions/distributions/plnorm.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(q: T, options?: LognormalParams & TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "q",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Quantile(s) at which to evaluate the cumulative probability."
+},
+{
+"id": "options",
+"type": "lognormal-tail-options",
+"tsType": "LognormalParams & TailOptions",
+"required": false,
+"description": "Distribution parameters and tail/probability-scale options.",
+"options": [
+{
+"id": "meanlog",
+"type": "number",
+"tsType": "number",
+"description": "Mean of the logarithm."
+},
+{
+"id": "sdlog",
+"type": "number",
+"tsType": "number",
+"description": "Standard deviation of the logarithm."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the lower tail when true; use the upper tail when false."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Interpret input probabilities or return output probabilities on the natural-log scale."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "plogis",
+"file": "functions/distributions/plogis.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(q: T, options?: LocationScaleParams & TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "q",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Quantile point(s)."
+},
+{
+"id": "options",
+"type": "logistic-tail-options",
+"tsType": "LocationScaleParams & TailOptions",
+"required": false,
+"description": "Distribution parameters and output-tail options.",
+"options": [
+{
+"id": "location",
+"type": "number",
+"tsType": "number",
+"description": "Location parameter."
+},
+{
+"id": "scale",
+"type": "number",
+"tsType": "number",
+"description": "Positive scale parameter."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the lower tail when true; use the upper tail when false."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Interpret or return probabilities on the natural-log scale."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "pmvnorm",
+"file": "functions/distributions/pmvnorm.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(lower: readonly number[], upper: readonly number[], options?: MvtOptions): MvtProbability",
+"arguments": [
+{
+"id": "lower",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Lower integration bounds, one per dimension."
+},
+{
+"id": "upper",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Upper integration bounds, one per dimension."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "MvtOptions",
+"required": false,
+"description": "See {@link MvtOptions}; specifies the correlation or covariance structure and numerical integration controls.",
+"options": [
+{
+"id": "corr",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"description": "The correlation matrix (array of rows); give this or `sigma` (with both, `sigma` is ignored with a warning, as\nmvtnorm; with neither, the identity in pmvnorm and pmvt and the one-dimensional identity …"
+},
+{
+"id": "sigma",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"description": "The covariance matrix (array of rows), standardised to a correlation with the limits divided by the SDs."
+},
+{
+"id": "abseps",
+"type": "number",
+"tsType": "number",
+"description": "Absolute error tolerance (3.5 standard errors). Default 1e-6 (1e-5 for qmvt and qmvnorm)."
+},
+{
+"id": "maxpts",
+"type": "number",
+"tsType": "number",
+"description": "Maximum number of points per shift (at least 64 are used). Default 1e6 / 12 (about 83,000)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "pmvt",
+"file": "functions/distributions/pmvt.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(lower: readonly number[], upper: readonly number[], df: number, options?: MvtOptions): MvtProbability",
+"arguments": [
+{
+"id": "lower",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "The lower limits (−Infinity allowed)."
+},
+{
+"id": "upper",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "The upper limits (Infinity allowed)."
+},
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "The degrees of freedom (Infinity or 0 gives the normal, as mvtnorm)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "MvtOptions",
+"required": false,
+"description": "The matrix and the tolerance, see {@link MvtOptions}.",
+"options": [
+{
+"id": "corr",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"description": "The correlation matrix (array of rows); give this or `sigma` (with both, `sigma` is ignored with a warning, as\nmvtnorm; with neither, the identity in pmvnorm and pmvt and the one-dimensional identity …"
+},
+{
+"id": "sigma",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"description": "The covariance matrix (array of rows), standardised to a correlation with the limits divided by the SDs."
+},
+{
+"id": "abseps",
+"type": "number",
+"tsType": "number",
+"description": "Absolute error tolerance (3.5 standard errors). Default 1e-6 (1e-5 for qmvt and qmvnorm)."
+},
+{
+"id": "maxpts",
+"type": "number",
+"tsType": "number",
+"description": "Maximum number of points per shift (at least 64 are used). Default 1e6 / 12 (about 83,000)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "pnbinom",
+"file": "functions/distributions/pnbinom.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "<T extends Vectorizable>(q: T, size: number, options: NegBinomialParams & TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "q",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "- Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape."
+},
+{
+"id": "size",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Target number of successes (need not be an integer)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "NegBinomialParams & TailOptions",
+"required": true,
+"description": "- `prob` or `mu` (see {@link NegBinomialParams}; exactly one is required), `lowerTail` and `logP` (see {@link TailOptions}).",
+"options": [
+{
+"id": "prob",
+"type": "number",
+"tsType": "number",
+"description": "Probability of success on each trial (`0 < prob <= 1`). Do not combine with `mu`."
+},
+{
+"id": "mu",
+"type": "number",
+"tsType": "number",
+"description": "Mean (`mu = size * (1 - prob) / prob`). Do not combine with `prob`."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "If `true`, probabilities are P[X <= x]; if `false`, P[X > x]. Default `true`."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "If `true`, probabilities are given (to `q*`) and returned (from `p*`) as log(p). Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "pnorm",
+"file": "functions/distributions/pnorm.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(q: T, options?: NormalOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "q",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Evaluation point(s)."
+},
+{
+"id": "options",
+"type": "normal-options",
+"tsType": "NormalOptions",
+"required": false,
+"description": "Normal distribution parameters and tail conventions.",
+"options": [
+{
+"id": "mean",
+"type": "number",
+"tsType": "number",
+"description": "Normal distribution mean."
+},
+{
+"id": "sd",
+"type": "number",
+"tsType": "number",
+"description": "Normal distribution standard deviation."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the lower tail when true; use the upper tail when false."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Interpret or return probabilities on the natural-log scale."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "ppareto",
+"file": "functions/distributions/ppareto.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(q: T, options?: ParetoParams & TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "q",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Quantile(s) at which to evaluate the cumulative probability."
+},
+{
+"id": "options",
+"type": "pareto-tail-options",
+"tsType": "ParetoParams & TailOptions",
+"required": false,
+"description": "Distribution parameters and tail/probability-scale options.",
+"options": [
+{
+"id": "a",
+"type": "number",
+"tsType": "number",
+"description": "Positive shape parameter."
+},
+{
+"id": "b",
+"type": "number",
+"tsType": "number",
+"description": "Positive finite lower support bound."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the lower tail when true; use the upper tail when false."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Interpret input probabilities or return output probabilities on the natural-log scale."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "ppois",
+"file": "functions/distributions/ppois.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(q: T, lambda: number, options?: TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "q",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Count threshold(s)."
+},
+{
+"id": "lambda",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Poisson rate and mean parameter; must be non-negative."
+},
+{
+"id": "options",
+"type": "poisson-tail-options",
+"tsType": "TailOptions",
+"required": false,
+"description": "Output probability options.",
+"options": [
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use lower-tail probability."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use log probabilities."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "psignrank",
+"file": "functions/distributions/psignrank.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "<T extends Vectorizable>(q: T, n: number, options?: TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "q",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "- Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape."
+},
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Number of observations."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "TailOptions",
+"required": false,
+"description": "- `lowerTail` and `logP` (see {@link TailOptions}).",
+"options": [
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "If `true`, probabilities are P[X <= x]; if `false`, P[X > x]. Default `true`."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "If `true`, probabilities are given (to `q*`) and returned (from `p*`) as log(p). Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "psmirnov",
+"file": "functions/distributions/psmirnov.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(q: number, sizes: readonly number[], options?: PsmirnovOptions): number",
+"arguments": [
+{
+"id": "q",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Observed two-sample Smirnov statistic, as a scalar or vector of values."
+},
+{
+"id": "sizes",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "The two sample sizes, in the order m and n."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "PsmirnovOptions | undefined",
+"required": false,
+"description": "See {@link PsmirnovOptions}; `z` supplies pooled observations when ties are present.",
+"options": [
+{
+"id": "z",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "The pooled data of both samples (length m + n): the distribution given them, with ties. Default: no ties."
+},
+{
+"id": "alternative",
+"type": "alternative-hypothesis",
+"tsType": "SmirnovAlternative",
+"description": "`\"two.sided\"` (default): max |F_x - F_y|; `\"greater\"`: max (F_x - F_y); `\"less\"`: max (F_y - F_x)."
+},
+{
+"id": "exact",
+"type": "boolean",
+"tsType": "boolean",
+"description": "The exact distribution (default `true`) or the limiting one."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "`true` (default): P(D < q); `false`: P(D >= q)."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Return log probabilities. Default `false`."
+}
+]
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(q: readonly number[], sizes: readonly number[], options?: PsmirnovOptions): number[]",
+"arguments": [
+{
+"id": "q",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "sizes",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "PsmirnovOptions | undefined",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "z",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "The pooled data of both samples (length m + n): the distribution given them, with ties. Default: no ties."
+},
+{
+"id": "alternative",
+"type": "alternative-hypothesis",
+"tsType": "SmirnovAlternative",
+"description": "`\"two.sided\"` (default): max |F_x - F_y|; `\"greater\"`: max (F_x - F_y); `\"less\"`: max (F_y - F_x)."
+},
+{
+"id": "exact",
+"type": "boolean",
+"tsType": "boolean",
+"description": "The exact distribution (default `true`) or the limiting one."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "`true` (default): P(D < q); `false`: P(D >= q)."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Return log probabilities. Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "pt",
+"file": "functions/distributions/pt.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(q: T, df: number, options?: NoncentralOption & TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "q",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Evaluation point(s)."
+},
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Degrees of freedom; must be positive for a defined result."
+},
+{
+"id": "options",
+"type": "t-tail-options",
+"tsType": "NoncentralOption & TailOptions",
+"required": false,
+"description": "Tail convention and optional noncentrality parameter.",
+"options": [
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the lower tail when true."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Interpret or return log probabilities."
+},
+{
+"id": "ncp",
+"type": "number",
+"tsType": "number",
+"description": "Noncentrality parameter; omitted or zero selects the central distribution."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "ptriang",
+"file": "functions/distributions/ptriang.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(q: T, options?: TailOptions & TriangParams): VectorResult<T>",
+"arguments": [
+{
+"id": "q",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Quantile(s) at which to evaluate the cumulative probability."
+},
+{
+"id": "options",
+"type": "triang-tail-options",
+"tsType": "TailOptions & TriangParams",
+"required": false,
+"description": "Distribution parameters and tail/probability-scale options.",
+"options": [
+{
+"id": "a",
+"type": "number",
+"tsType": "number",
+"description": "Finite lower support bound."
+},
+{
+"id": "b",
+"type": "number",
+"tsType": "number",
+"description": "Finite upper support bound."
+},
+{
+"id": "c",
+"type": "number",
+"tsType": "number",
+"description": "Finite mode in [a,b]; omitted c defaults to the midpoint."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the lower tail when true; use the upper tail when false."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Interpret input probabilities or return output probabilities on the natural-log scale."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "ptukey",
+"file": "functions/distributions/ptukey.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "<T extends Vectorizable>(q: T, nmeans: number, df: number, options?: TukeyOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "q",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "- Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape."
+},
+{
+"id": "nmeans",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Number of means (sample size of each range)."
+},
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Degrees of freedom of the standard deviation estimate."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "TukeyOptions",
+"required": false,
+"description": "- `nranges`, `lowerTail` and `logP` (see {@link TukeyOptions}).",
+"options": [
+{
+"id": "nranges",
+"type": "number",
+"tsType": "number",
+"description": "Number of groups whose ranges are compared; the statistic is the maximum of that many ranges. Default `1`."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "If `true`, probabilities are P[X <= x]; if `false`, P[X > x]. Default `true`."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "If `true`, probabilities are given (to `q*`) and returned (from `p*`) as log(p). Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "punif",
+"file": "functions/distributions/punif.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(q: T, options?: TailOptions & UniformParams): VectorResult<T>",
+"arguments": [
+{
+"id": "q",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Evaluation point(s)."
+},
+{
+"id": "options",
+"type": "uniform-tail-options",
+"tsType": "TailOptions & UniformParams",
+"required": false,
+"description": "Uniform interval and output options.",
+"options": [
+{
+"id": "min",
+"type": "number",
+"tsType": "number",
+"description": "Lower endpoint."
+},
+{
+"id": "max",
+"type": "number",
+"tsType": "number",
+"description": "Upper endpoint."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use lower-tail probability."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use log probabilities."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "pweibull",
+"file": "functions/distributions/pweibull.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(q: T, shape: number, options?: TailOptions & WeibullParams): VectorResult<T>",
+"arguments": [
+{
+"id": "q",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Quantile(s) at which to evaluate the cumulative probability."
+},
+{
+"id": "shape",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Shape parameter."
+},
+{
+"id": "options",
+"type": "weibull-tail-options",
+"tsType": "TailOptions & WeibullParams",
+"required": false,
+"description": "Distribution parameters and tail/probability-scale options.",
+"options": [
+{
+"id": "scale",
+"type": "number",
+"tsType": "number",
+"description": "Positive scale parameter."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the lower tail when true; use the upper tail when false."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Interpret input probabilities or return output probabilities on the natural-log scale."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "pwilcox",
+"file": "functions/distributions/pwilcox.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "<T extends Vectorizable>(q: T, m: number, n: number, options?: TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "q",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "- Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape."
+},
+{
+"id": "m",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Size of the first sample."
+},
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Size of the second sample."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "TailOptions",
+"required": false,
+"description": "- `lowerTail` and `logP` (see {@link TailOptions}).",
+"options": [
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "If `true`, probabilities are P[X <= x]; if `false`, P[X > x]. Default `true`."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "If `true`, probabilities are given (to `q*`) and returned (from `p*`) as log(p). Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qarcsine",
+"file": "functions/distributions/qarcsine.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(p: T, options?: ArcsineParams & TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "p",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Probability value(s)."
+},
+{
+"id": "options",
+"type": "arcsine-tail-options",
+"tsType": "ArcsineParams & TailOptions",
+"required": false,
+"description": "Distribution parameters and output-tail options.",
+"options": [
+{
+"id": "a",
+"type": "number",
+"tsType": "number",
+"description": "Finite lower endpoint."
+},
+{
+"id": "b",
+"type": "number",
+"tsType": "number",
+"description": "Finite upper endpoint."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the lower tail when true; use the upper tail when false."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Interpret or return probabilities on the natural-log scale."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qbeta",
+"file": "functions/distributions/qbeta.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(p: T, shape1: number, shape2: number, options?: NoncentralOption & TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "p",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Probability value(s), or log probabilities when logP is true."
+},
+{
+"id": "shape1",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "First beta shape parameter."
+},
+{
+"id": "shape2",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Second beta shape parameter."
+},
+{
+"id": "options",
+"type": "beta-tail-options",
+"tsType": "NoncentralOption & TailOptions",
+"required": false,
+"description": "Output options and optional noncentrality parameter.",
+"options": [
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use lower-tail probability."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use log probabilities."
+},
+{
+"id": "ncp",
+"type": "number",
+"tsType": "number",
+"description": "Optional noncentrality parameter."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qbinom",
+"file": "functions/distributions/qbinom.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(p: T, size: number, prob: number, options?: TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "p",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Probability value(s), or log probabilities when logP is true."
+},
+{
+"id": "size",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of trials."
+},
+{
+"id": "prob",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Probability of success on each trial, in [0, 1]."
+},
+{
+"id": "options",
+"type": "binomial-tail-options",
+"tsType": "TailOptions",
+"required": false,
+"description": "Output probability options.",
+"options": [
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use lower-tail probability."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use log probabilities."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qbirthday",
+"file": "functions/distributions/qbirthday.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(prob?: number, options?: BirthdayOptions): number",
+"arguments": [
+{
+"id": "prob",
+"type": "number",
+"tsType": "number",
+"required": false,
+"description": "Target probability for the birthday coincidence event."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "BirthdayOptions",
+"required": false,
+"description": "See {@link BirthdayOptions}; sets the number of coincident birthdays required.",
+"options": [
+{
+"id": "classes",
+"type": "number",
+"tsType": "number",
+"description": "The number of equally likely classes. Default `365`."
+},
+{
+"id": "coincident",
+"type": "number",
+"tsType": "number",
+"description": "How many must share a class. Default `2`."
+},
+{
+"id": "exact",
+"type": "boolean",
+"tsType": "boolean",
+"description": "For `coincident` >= 3, the exact probability instead of R's approximation. Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qcauchy",
+"file": "functions/distributions/qcauchy.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(p: T, options?: LocationScaleParams & TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "p",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Probability value(s) for which to calculate the quantile."
+},
+{
+"id": "options",
+"type": "cauchy-tail-options",
+"tsType": "LocationScaleParams & TailOptions",
+"required": false,
+"description": "Distribution parameters and tail/probability-scale options.",
+"options": [
+{
+"id": "location",
+"type": "number",
+"tsType": "number",
+"description": "Location parameter."
+},
+{
+"id": "scale",
+"type": "number",
+"tsType": "number",
+"description": "Positive scale parameter."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the lower tail when true; use the upper tail when false."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Interpret input probabilities or return output probabilities on the natural-log scale."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qchisq",
+"file": "functions/distributions/qchisq.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(p: T, df: number, options?: NoncentralOption & TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "p",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Probability value(s), or log probabilities when logP is true."
+},
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Degrees of freedom."
+},
+{
+"id": "options",
+"type": "chisq-tail-options",
+"tsType": "NoncentralOption & TailOptions",
+"required": false,
+"description": "Distribution output and noncentrality options.",
+"options": [
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Interpret p as a lower-tail probability when true; otherwise as an upper-tail probability."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Interpret p on the natural-log probability scale."
+},
+{
+"id": "ncp",
+"type": "number",
+"tsType": "number",
+"description": "Optional noncentrality parameter; omitted selects the central distribution."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qexp",
+"file": "functions/distributions/qexp.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(p: T, options?: ExponentialParams & TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "p",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Probability value(s), or log probabilities when logP is true."
+},
+{
+"id": "options",
+"type": "exponential-tail-options",
+"tsType": "ExponentialParams & TailOptions",
+"required": false,
+"description": "Exponential rate and output options.",
+"options": [
+{
+"id": "rate",
+"type": "number",
+"tsType": "number",
+"description": "Rate parameter."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use lower-tail probability."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use log probabilities."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qf",
+"file": "functions/distributions/qf.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(p: T, df1: number, df2: number, options?: NoncentralOption & TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "p",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Probability value(s)."
+},
+{
+"id": "df1",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Numerator degrees of freedom."
+},
+{
+"id": "df2",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Denominator degrees of freedom."
+},
+{
+"id": "options",
+"type": "f-tail-options",
+"tsType": "NoncentralOption & TailOptions",
+"required": false,
+"description": "Distribution parameters and output-tail options.",
+"options": [
+{
+"id": "ncp",
+"type": "number",
+"tsType": "number",
+"description": "Optional noncentrality parameter; omission selects the central F distribution."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the lower tail when true; use the upper tail when false."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Interpret or return probabilities on the natural-log scale."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qgamma",
+"file": "functions/distributions/qgamma.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(p: T, shape: number, options?: GammaParams & TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "p",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Probability value(s), or log probabilities when logP is true."
+},
+{
+"id": "shape",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Gamma shape parameter."
+},
+{
+"id": "options",
+"type": "gamma-tail-options",
+"tsType": "GammaParams & TailOptions",
+"required": false,
+"description": "Gamma parameterization and output-tail options.",
+"options": [
+{
+"id": "rate",
+"type": "number",
+"tsType": "number",
+"description": "Rate; defaults to 1 when scale is also omitted."
+},
+{
+"id": "scale",
+"type": "number",
+"tsType": "number",
+"description": "Scale; defaults to 1/rate."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use lower-tail probability when true."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Interpret or return log probabilities."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qgeom",
+"file": "functions/distributions/qgeom.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "<T extends Vectorizable>(p: T, prob: number, options?: TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "p",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "- Probability (or log probability with `logP`): a number, `number[]` or `Float64Array`. The result has the same shape."
+},
+{
+"id": "prob",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Probability of success on each trial."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "TailOptions",
+"required": false,
+"description": "- `lowerTail` and `logP` (see {@link TailOptions}).",
+"options": [
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "If `true`, probabilities are P[X <= x]; if `false`, P[X > x]. Default `true`."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "If `true`, probabilities are given (to `q*`) and returned (from `p*`) as log(p). Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qhyper",
+"file": "functions/distributions/qhyper.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "<T extends Vectorizable>(p: T, m: number, n: number, k: number, options?: TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "p",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "- Probability (or log probability with `logP`): a number, `number[]` or `Float64Array`. The result has the same shape."
+},
+{
+"id": "m",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Number of white balls in the urn."
+},
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Number of black balls in the urn."
+},
+{
+"id": "k",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Number of balls drawn."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "TailOptions",
+"required": false,
+"description": "- `lowerTail` and `logP` (see {@link TailOptions}).",
+"options": [
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "If `true`, probabilities are P[X <= x]; if `false`, P[X > x]. Default `true`."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "If `true`, probabilities are given (to `q*`) and returned (from `p*`) as log(p). Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qinvgamma",
+"file": "functions/distributions/qinvgamma.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(p: T, alpha: number, options?: InvgammaParams & TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "p",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Probability value(s)."
+},
+{
+"id": "alpha",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Shape parameter."
+},
+{
+"id": "options",
+"type": "invgamma-tail-options",
+"tsType": "InvgammaParams & TailOptions",
+"required": false,
+"description": "Distribution parameters and output-tail options.",
+"options": [
+{
+"id": "beta",
+"type": "number",
+"tsType": "number",
+"description": "Positive finite scale parameter."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the lower tail when true; use the upper tail when false."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Interpret or return probabilities on the natural-log scale."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qkumar",
+"file": "functions/distributions/qkumar.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(p: T, a: number, b: number, options?: TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "p",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Probability value(s)."
+},
+{
+"id": "a",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "First shape parameter."
+},
+{
+"id": "b",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Second shape parameter."
+},
+{
+"id": "options",
+"type": "kumar-tail-options",
+"tsType": "TailOptions",
+"required": false,
+"description": "Distribution parameters and output-tail options.",
+"options": [
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the lower tail when true; use the upper tail when false."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Interpret or return probabilities on the natural-log scale."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qlaplace",
+"file": "functions/distributions/qlaplace.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(p: T, options?: LaplaceParams & TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "p",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Probability value(s) for which to calculate the quantile."
+},
+{
+"id": "options",
+"type": "laplace-tail-options",
+"tsType": "LaplaceParams & TailOptions",
+"required": false,
+"description": "Distribution parameters and tail/probability-scale options.",
+"options": [
+{
+"id": "mu",
+"type": "number",
+"tsType": "number",
+"description": "Location parameter."
+},
+{
+"id": "sigma",
+"type": "number",
+"tsType": "number",
+"description": "Positive scale parameter."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the lower tail when true; use the upper tail when false."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Interpret input probabilities or return output probabilities on the natural-log scale."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qlnorm",
+"file": "functions/distributions/qlnorm.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(p: T, options?: LognormalParams & TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "p",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Probability value(s) for which to calculate the quantile."
+},
+{
+"id": "options",
+"type": "lognormal-tail-options",
+"tsType": "LognormalParams & TailOptions",
+"required": false,
+"description": "Distribution parameters and tail/probability-scale options.",
+"options": [
+{
+"id": "meanlog",
+"type": "number",
+"tsType": "number",
+"description": "Mean of the logarithm."
+},
+{
+"id": "sdlog",
+"type": "number",
+"tsType": "number",
+"description": "Standard deviation of the logarithm."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the lower tail when true; use the upper tail when false."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Interpret input probabilities or return output probabilities on the natural-log scale."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qlogis",
+"file": "functions/distributions/qlogis.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(p: T, options?: LocationScaleParams & TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "p",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Probability value(s)."
+},
+{
+"id": "options",
+"type": "logistic-tail-options",
+"tsType": "LocationScaleParams & TailOptions",
+"required": false,
+"description": "Distribution parameters and output-tail options.",
+"options": [
+{
+"id": "location",
+"type": "number",
+"tsType": "number",
+"description": "Location parameter."
+},
+{
+"id": "scale",
+"type": "number",
+"tsType": "number",
+"description": "Positive scale parameter."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the lower tail when true; use the upper tail when false."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Interpret or return probabilities on the natural-log scale."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qmvnorm",
+"file": "functions/distributions/qmvnorm.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(p: number, options?: QmvtOptions): number",
+"arguments": [
+{
+"id": "p",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Target probability for the multivariate normal quantile."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "QmvtOptions",
+"required": false,
+"description": "See {@link QmvtOptions}; specifies the correlation structure and integration controls.",
+"options": [
+{
+"id": "tail",
+"type": "string",
+"tsType": "\"both.tails\" | \"lower.tail\" | \"upper.tail\"",
+"description": "\"both.tails\" (P(−c ≤ T ≤ c) = p, the default), \"lower.tail\" (P(T ≤ c) = p) or \"upper.tail\" (P(T ≥ c) = p). At p = 0\nand 1 the ends of the support (0 or ±Infinity)."
+},
+{
+"id": "corr",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"description": "The correlation matrix (array of rows); give this or `sigma` (with both, `sigma` is ignored with a warning, as\nmvtnorm; with neither, the identity in pmvnorm and pmvt and the one-dimensional identity …"
+},
+{
+"id": "sigma",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"description": "The covariance matrix (array of rows), standardised to a correlation with the limits divided by the SDs."
+},
+{
+"id": "abseps",
+"type": "number",
+"tsType": "number",
+"description": "Absolute error tolerance (3.5 standard errors). Default 1e-6 (1e-5 for qmvt and qmvnorm)."
+},
+{
+"id": "maxpts",
+"type": "number",
+"tsType": "number",
+"description": "Maximum number of points per shift (at least 64 are used). Default 1e6 / 12 (about 83,000)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qmvt",
+"file": "functions/distributions/qmvt.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(p: number, df: number, options?: QmvtOptions): number",
+"arguments": [
+{
+"id": "p",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Target probability for the multivariate t quantile."
+},
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Degrees of freedom of the multivariate t distribution."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "QmvtOptions",
+"required": false,
+"description": "See {@link QmvtOptions}; specifies the correlation structure and integration controls.",
+"options": [
+{
+"id": "tail",
+"type": "string",
+"tsType": "\"both.tails\" | \"lower.tail\" | \"upper.tail\"",
+"description": "\"both.tails\" (P(−c ≤ T ≤ c) = p, the default), \"lower.tail\" (P(T ≤ c) = p) or \"upper.tail\" (P(T ≥ c) = p). At p = 0\nand 1 the ends of the support (0 or ±Infinity)."
+},
+{
+"id": "corr",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"description": "The correlation matrix (array of rows); give this or `sigma` (with both, `sigma` is ignored with a warning, as\nmvtnorm; with neither, the identity in pmvnorm and pmvt and the one-dimensional identity …"
+},
+{
+"id": "sigma",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"description": "The covariance matrix (array of rows), standardised to a correlation with the limits divided by the SDs."
+},
+{
+"id": "abseps",
+"type": "number",
+"tsType": "number",
+"description": "Absolute error tolerance (3.5 standard errors). Default 1e-6 (1e-5 for qmvt and qmvnorm)."
+},
+{
+"id": "maxpts",
+"type": "number",
+"tsType": "number",
+"description": "Maximum number of points per shift (at least 64 are used). Default 1e6 / 12 (about 83,000)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qnbinom",
+"file": "functions/distributions/qnbinom.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "<T extends Vectorizable>(p: T, size: number, options: NegBinomialParams & TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "p",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "- Probability (or log probability with `logP`): a number, `number[]` or `Float64Array`. The result has the same shape."
+},
+{
+"id": "size",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Target number of successes (need not be an integer)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "NegBinomialParams & TailOptions",
+"required": true,
+"description": "- `prob` or `mu` (see {@link NegBinomialParams}; exactly one is required), `lowerTail` and `logP` (see {@link TailOptions}).",
+"options": [
+{
+"id": "prob",
+"type": "number",
+"tsType": "number",
+"description": "Probability of success on each trial (`0 < prob <= 1`). Do not combine with `mu`."
+},
+{
+"id": "mu",
+"type": "number",
+"tsType": "number",
+"description": "Mean (`mu = size * (1 - prob) / prob`). Do not combine with `prob`."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "If `true`, probabilities are P[X <= x]; if `false`, P[X > x]. Default `true`."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "If `true`, probabilities are given (to `q*`) and returned (from `p*`) as log(p). Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qnorm",
+"file": "functions/distributions/qnorm.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(p: T, options?: NormalOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "p",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Probability value(s), or log probabilities when logP is true."
+},
+{
+"id": "options",
+"type": "normal-options",
+"tsType": "NormalOptions",
+"required": false,
+"description": "Normal distribution parameters and tail conventions.",
+"options": [
+{
+"id": "mean",
+"type": "number",
+"tsType": "number",
+"description": "Normal distribution mean."
+},
+{
+"id": "sd",
+"type": "number",
+"tsType": "number",
+"description": "Normal distribution standard deviation."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the lower tail when true; use the upper tail when false."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Interpret or return probabilities on the natural-log scale."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qpareto",
+"file": "functions/distributions/qpareto.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(p: T, options?: ParetoParams & TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "p",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Probability value(s) for which to calculate the quantile."
+},
+{
+"id": "options",
+"type": "pareto-tail-options",
+"tsType": "ParetoParams & TailOptions",
+"required": false,
+"description": "Distribution parameters and tail/probability-scale options.",
+"options": [
+{
+"id": "a",
+"type": "number",
+"tsType": "number",
+"description": "Positive shape parameter."
+},
+{
+"id": "b",
+"type": "number",
+"tsType": "number",
+"description": "Positive finite lower support bound."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the lower tail when true; use the upper tail when false."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Interpret input probabilities or return output probabilities on the natural-log scale."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qpois",
+"file": "functions/distributions/qpois.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(p: T, lambda: number, options?: TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "p",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Probability value(s), or log probabilities when logP is true."
+},
+{
+"id": "lambda",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Poisson rate and mean parameter; must be non-negative."
+},
+{
+"id": "options",
+"type": "poisson-tail-options",
+"tsType": "TailOptions",
+"required": false,
+"description": "Output probability options.",
+"options": [
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use lower-tail probability."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use log probabilities."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qsignrank",
+"file": "functions/distributions/qsignrank.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "<T extends Vectorizable>(p: T, n: number, options?: TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "p",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "- Probability (or log probability with `logP`): a number, `number[]` or `Float64Array`. The result has the same shape."
+},
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Number of observations."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "TailOptions",
+"required": false,
+"description": "- `lowerTail` and `logP` (see {@link TailOptions}).",
+"options": [
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "If `true`, probabilities are P[X <= x]; if `false`, P[X > x]. Default `true`."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "If `true`, probabilities are given (to `q*`) and returned (from `p*`) as log(p). Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qsmirnov",
+"file": "functions/distributions/qsmirnov.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(p: number, sizes: readonly number[], options?: QsmirnovOptions): number",
+"arguments": [
+{
+"id": "p",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Cumulative probability, as a scalar or vector of values."
+},
+{
+"id": "sizes",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "The two sample sizes, in the order m and n."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "QsmirnovOptions | undefined",
+"required": false,
+"description": "See {@link QsmirnovOptions}; `z` supplies pooled observations when ties are present.",
+"options": [
+{
+"id": "z",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "The pooled data of both samples (length m + n), as in {@link psmirnov}."
+},
+{
+"id": "alternative",
+"type": "alternative-hypothesis",
+"tsType": "SmirnovAlternative",
+"description": "The statistic, as in {@link psmirnov}."
+}
+]
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(p: readonly number[], sizes: readonly number[], options?: QsmirnovOptions): number[]",
+"arguments": [
+{
+"id": "p",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "sizes",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "QsmirnovOptions | undefined",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "z",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "The pooled data of both samples (length m + n), as in {@link psmirnov}."
+},
+{
+"id": "alternative",
+"type": "alternative-hypothesis",
+"tsType": "SmirnovAlternative",
+"description": "The statistic, as in {@link psmirnov}."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qt",
+"file": "functions/distributions/qt.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(p: T, df: number, options?: NoncentralOption & TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "p",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Probability value(s), or log probabilities when logP is true."
+},
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Degrees of freedom; must be positive for a defined result."
+},
+{
+"id": "options",
+"type": "t-tail-options",
+"tsType": "NoncentralOption & TailOptions",
+"required": false,
+"description": "Tail convention and optional noncentrality parameter.",
+"options": [
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the lower tail when true."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Interpret or return log probabilities."
+},
+{
+"id": "ncp",
+"type": "number",
+"tsType": "number",
+"description": "Noncentrality parameter; omitted or zero selects the central distribution."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qtriang",
+"file": "functions/distributions/qtriang.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(p: T, options?: TailOptions & TriangParams): VectorResult<T>",
+"arguments": [
+{
+"id": "p",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Probability value(s) for which to calculate the quantile."
+},
+{
+"id": "options",
+"type": "triang-tail-options",
+"tsType": "TailOptions & TriangParams",
+"required": false,
+"description": "Distribution parameters and tail/probability-scale options.",
+"options": [
+{
+"id": "a",
+"type": "number",
+"tsType": "number",
+"description": "Finite lower support bound."
+},
+{
+"id": "b",
+"type": "number",
+"tsType": "number",
+"description": "Finite upper support bound."
+},
+{
+"id": "c",
+"type": "number",
+"tsType": "number",
+"description": "Finite mode in [a,b]; omitted c defaults to the midpoint."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the lower tail when true; use the upper tail when false."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Interpret input probabilities or return output probabilities on the natural-log scale."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qtukey",
+"file": "functions/distributions/qtukey.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "<T extends Vectorizable>(p: T, nmeans: number, df: number, options?: TukeyOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "p",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "- Probability (or log probability with `logP`): a number, `number[]` or `Float64Array`. The result has the same shape."
+},
+{
+"id": "nmeans",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Number of means (sample size of each range)."
+},
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Degrees of freedom of the standard deviation estimate."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "TukeyOptions",
+"required": false,
+"description": "- `nranges`, `lowerTail` and `logP` (see {@link TukeyOptions}).",
+"options": [
+{
+"id": "nranges",
+"type": "number",
+"tsType": "number",
+"description": "Number of groups whose ranges are compared; the statistic is the maximum of that many ranges. Default `1`."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "If `true`, probabilities are P[X <= x]; if `false`, P[X > x]. Default `true`."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "If `true`, probabilities are given (to `q*`) and returned (from `p*`) as log(p). Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qunif",
+"file": "functions/distributions/qunif.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(p: T, options?: TailOptions & UniformParams): VectorResult<T>",
+"arguments": [
+{
+"id": "p",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Probability value(s), or log probabilities when logP is true."
+},
+{
+"id": "options",
+"type": "uniform-tail-options",
+"tsType": "TailOptions & UniformParams",
+"required": false,
+"description": "Uniform interval and output options.",
+"options": [
+{
+"id": "min",
+"type": "number",
+"tsType": "number",
+"description": "Lower endpoint."
+},
+{
+"id": "max",
+"type": "number",
+"tsType": "number",
+"description": "Upper endpoint."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use lower-tail probability."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use log probabilities."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qweibull",
+"file": "functions/distributions/qweibull.json",
+"overloads": [
+{
+"overload": "vectorized",
+"tsSignature": "<T extends Vectorizable>(p: T, shape: number, options?: TailOptions & WeibullParams): VectorResult<T>",
+"arguments": [
+{
+"id": "p",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "Probability value(s) for which to calculate the quantile."
+},
+{
+"id": "shape",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Shape parameter."
+},
+{
+"id": "options",
+"type": "weibull-tail-options",
+"tsType": "TailOptions & WeibullParams",
+"required": false,
+"description": "Distribution parameters and tail/probability-scale options.",
+"options": [
+{
+"id": "scale",
+"type": "number",
+"tsType": "number",
+"description": "Positive scale parameter."
+},
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the lower tail when true; use the upper tail when false."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Interpret input probabilities or return output probabilities on the natural-log scale."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qwilcox",
+"file": "functions/distributions/qwilcox.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "<T extends Vectorizable>(p: T, m: number, n: number, options?: TailOptions): VectorResult<T>",
+"arguments": [
+{
+"id": "p",
+"type": "numeric-input",
+"tsType": "T",
+"required": true,
+"description": "- Probability (or log probability with `logP`): a number, `number[]` or `Float64Array`. The result has the same shape."
+},
+{
+"id": "m",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Size of the first sample."
+},
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Size of the second sample."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "TailOptions",
+"required": false,
+"description": "- `lowerTail` and `logP` (see {@link TailOptions}).",
+"options": [
+{
+"id": "lowerTail",
+"type": "boolean",
+"tsType": "boolean",
+"description": "If `true`, probabilities are P[X <= x]; if `false`, P[X > x]. Default `true`."
+},
+{
+"id": "logP",
+"type": "boolean",
+"tsType": "boolean",
+"description": "If `true`, probabilities are given (to `q*`) and returned (from `p*`) as log(p). Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "rWishart",
+"file": "functions/distributions/r-wishart.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number, df: number, sigma: MatrixInput): number[][][]",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of Wishart random matrices to generate."
+},
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Degrees of freedom of the Wishart distribution; must be at least the matrix dimension."
+},
+{
+"id": "sigma",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "Positive-definite scale matrix."
+}
+]
+}
+]
+},
+{
+"function": "r2dtable",
+"file": "functions/distributions/r2dtable.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number, r: readonly number[], c: readonly number[]): number[][][]",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of tables (fractions are truncated, as in R)."
+},
+{
+"id": "r",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Row totals (non-negative integers, at least two)."
+},
+{
+"id": "c",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Column totals (non-negative integers, at least two), with the same sum as `r`."
+}
+]
+}
+]
+},
+{
+"function": "rarcsine",
+"file": "functions/distributions/rarcsine.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number, options?: { a?: number; b?: number; }): number[]",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of random values to generate."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ a?: number; b?: number; }",
+"required": false,
+"description": "Support interval endpoints `a` and `b`.",
+"options": [
+{
+"id": "a",
+"type": "number",
+"tsType": "number",
+"description": ""
+},
+{
+"id": "b",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+}
+]
+}
+]

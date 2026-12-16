@@ -1,0 +1,548 @@
+{
+  "formatVersion": "0.1.0",
+  "functions": [
+    {
+      "function": "baujatPlotData",
+      "file": "functions/plot/baujat-plot-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the fit argument is undefined or is not a fit that rmaMh, rmaPeto or rma produced",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "baujatPlotData condition 0 (the fit argument is undefined or is not a fit that rmaMh, rmaPeto or rma produced): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "biplotData",
+      "file": "functions/plot/biplot-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a chosen component is not an integer between 1 and the number of components of the fit",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "biplotData condition 0 (a chosen component is not an integer between 1 and the number of components of the fit): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "boxplotData",
+      "file": "functions/plot/boxplot-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known boxplotData options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "coefPlotData",
+      "file": "functions/plot/coef-plot-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "level is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.level <= 0 or options.level >= 1",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "level is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(options.level)",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "options contains a key that is not a known option",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "coxphForestData",
+      "file": "functions/plot/coxph-forest-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the fit argument is not a coxph result created from a formula",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "coxphForestData condition 0 (the fit argument is not a coxph result created from a formula): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        }
+      ]
+    },
+    {
+      "function": "dendrogramData",
+      "file": "functions/plot/dendrogram-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option key is not one of the known dendrogramData options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "densityPlotData",
+      "file": "functions/plot/density-plot-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a missing value (NaN) is present in x while naRm is false",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.naRm == false and anyMissing(x)",
+            "requires": [
+              "options.naRm",
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "bw is a rule other than nrd0 or nrd, such as the unsupported ucv, bcv or SJ",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The `bw` option accepts numeric bandwidths or the supported rules \"nrd0\" and \"nrd\"; reject other rule strings with the ordinary choice validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "emmPlotData",
+      "file": "functions/plot/emm-plot-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the first argument is not a grid from emmeans",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "emmPlotData condition 0 (the first argument is not a grid from emmeans): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 1,
+          "when": "level is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.level <= 0 or options.level >= 1",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "an option name is not known to emmPlotData",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "emmipData",
+      "file": "functions/plot/emmip-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "The level is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(options.level) and options.level > 0 and options.level < 1)",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "The formula has no x variable",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "emmipData condition 1 (The formula has no x variable): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          }
+        },
+        {
+          "index": 2,
+          "when": "An option name is not recognised",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "forecastPlotData",
+      "file": "functions/plot/forecast-plot-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "frequency is not a positive number",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(options.frequency) and options.frequency > 0)",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "forestPlotData",
+      "file": "functions/plot/forest-plot-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the number of labels differs from the number of studies",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The label vector length must match the number of studies in the forest-plot input. The study count is derived from the supplied study records, not a separate fixed scalar field."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the fit is a meta-regression (rma with moderators), so there is no single pooled estimate",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "forestPlotData condition 1 (the fit is a meta-regression (rma with moderators), so there is no single pooled estimate): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the options object contains a name that is not a known option",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "funnelPlotData",
+      "file": "functions/plot/funnel-plot-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "n is not an integer, or is less than 2",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isInteger(options.n) and options.n >= 2)",
+            "requires": [
+              "options.n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "n is a non-integer number",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isInteger(options.n)",
+            "requires": [
+              "options.n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "an option name is not a known field of the options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "histPlotData",
+      "file": "functions/plot/hist-plot-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of breaks, right, includeLowest",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "labbePlotData",
+      "file": "functions/plot/labbe-plot-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the fit does not come from rmaMh or rmaPeto",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "labbePlotData condition 0 (the fit does not come from rmaMh or rmaPeto): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 1,
+          "when": "an option name is not recognised",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "ordinalProbData",
+      "file": "functions/plot/ordinal-prob-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the first argument is not a fit of clm, clmm or polr",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "ordinalProbData condition 0 (the first argument is not a fit of clm, clmm or polr): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 1,
+          "when": "type is neither \"prob\" nor \"cum.prob\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 2,
+          "when": "level is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.level <= 0 or options.level >= 1",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "n is not an integer of 2 or more",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isInteger(options.n) and options.n >= 2)",
+            "requires": [
+              "options.n"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "variable is not a variable of the fit's data",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "ordinalProbData condition 4 (variable is not a variable of the fit's data): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          }
+        },
+        {
+          "index": 5,
+          "when": "from or to is not finite, or from is not less than to",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(options.from) and isFinite(options.to) and options.from < options.to)",
+            "requires": [
+              "options.from",
+              "options.to"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "predictionBandData",
+      "file": "functions/plot/prediction-band-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "level is 0, which is not strictly greater than 0",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.level == 0",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "level is 1, which is not strictly less than 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.level == 1",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "level is 1.5, which lies outside the open interval (0, 1)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.level <= 0 or options.level >= 1",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "options contains a name that is not a known option",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "survPlotData",
+      "file": "functions/plot/surv-plot-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fun is not one of surv, event, cumhaz or cloglog",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "survTableData",
+      "file": "functions/plot/surv-table-data.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.times contains a non-finite value such as NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(options.times)",
+            "requires": [
+              "options.times"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "options is not an object (for example a string)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "survTableData condition 1 (options is not an object (for example a string)): the check requires enumerating or validating dynamic object keys."
+          }
+        },
+        {
+          "index": 2,
+          "when": "options is null",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          }
+        },
+        {
+          "index": 3,
+          "when": "options contains a key other than times",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    }
+  ]
+}
