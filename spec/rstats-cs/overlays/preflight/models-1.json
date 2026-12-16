@@ -2516,9 +2516,16 @@
         {
           "index": 0,
           "when": "contrast is an empty list",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(contrast) == 0",
+            "requires": [
+              "contrast"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
