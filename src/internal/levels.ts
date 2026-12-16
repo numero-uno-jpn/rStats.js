@@ -296,3 +296,37 @@ export function orderedLevels(values: ArrayLike<unknown>, levels: unknown, call:
   const { codes, levels: order } = applyLevels(values, list, call);
   return { labels: codes.map((c) => (Number.isNaN(c) ? NaN : order[c]!)), order };
 }
+
+/**
+ * The order of the labels of a categorical input: by their position in `order` (the texts of the levels given) when
+ * given, else `otherwise` (the function's own sort)
+ */
+export function levelComparator<T>(order: readonly string[] | undefined, otherwise: (a: T, b: T) => number): (a: T, b: T) => number {
+  if (order === undefined) return otherwise;
+  const rank = new Map(order.map((l, i) => [l, i]));
+  return (a, b) => (rank.get(levelKey(a) ?? "") ?? Infinity) - (rank.get(levelKey(b) ?? "") ?? Infinity);
+}
+
+/**
+ * The texts of a list of levels given to a function that had `levels` before 1.46.0 (the formulas, xtabs, loglm,
+ * balTab, naiveBayes): numbers and booleans are written as R's as.character writes them (so the type widened from
+ * strings keeps the meaning of the strings). A missing value is an error (it cannot be a level), as is a list that
+ * is not an array; duplicates are left to the function's own check. `undefined` stays `undefined`.
+ */
+export function givenLevelTexts(list: readonly LevelValue[] | undefined, name: string): string[] | undefined {
+  if (list === undefined) return undefined;
+  if (!Array.isArray(list)) throw new TypeError(`levels of '${name}' must be an array`);
+  return list.map((l) => {
+    const t = levelKey(l);
+    if (t === undefined) throw new TypeError(`levels of '${name}' must be numbers, strings or booleans`);
+    if (t === null) throw new RangeError(`levels of '${name}' cannot contain a missing value (null, NaN or the empty string "")`);
+    return t;
+  });
+}
+
+/** givenLevelTexts for every key of a `levels` option (`undefined` stays `undefined`) */
+export function givenLevelsTexts(levels: LevelsOption | undefined): Record<string, string[]> | undefined {
+  if (levels === undefined) return undefined;
+  if (typeof levels !== "object" || levels === null || Array.isArray(levels)) throw new TypeError("'levels' must be an object of lists keyed by name");
+  return Object.fromEntries(Object.entries(levels).flatMap(([k, v]) => (v === undefined ? [] : [[k, givenLevelTexts(v, k)!]])));
+}

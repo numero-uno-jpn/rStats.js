@@ -13,7 +13,7 @@
 // from the new data; the user's choice 2, a documented departure from R).
 
 import { formatR } from "../htest/core/simulate.js";
-import { numberLevels } from "../internal/levels.js";
+import { levelKey, numberLevels, type LevelValue } from "../internal/levels.js";
 import { compareCodePoints } from "./modelFrame.js";
 import { maxOf, minOf } from "../internal/extremes.js";
 
@@ -251,6 +251,11 @@ export interface EvalContext {
   /** Whether `state` comes from a fit (prediction: reuse, and new factor levels are an error) */
   predicting: boolean;
   warnings: string[];
+  /**
+   * Levels given for columns (the `levels` option of the survival formulas, 1.46.0): such a column is a factor with
+   * these levels (R's factor(x, levels = ...)); a value not among them, and an empty string, is missing
+   */
+  levels?: Readonly<Record<string, readonly LevelValue[]>>;
 }
 
 const warnOnce = (ctx: EvalContext, w: string): void => {
@@ -262,6 +267,8 @@ function columnValue(name: string, ctx: EvalContext): Value {
   const col = Object.hasOwn(ctx.data, name) ? ctx.data[name] : undefined;
   if (col === undefined) throw new RangeError(`object '${name}' not found`);
   const vals = Array.from(col as ArrayLike<unknown>);
+  const given = ctx.levels !== undefined && Object.hasOwn(ctx.levels, name) ? ctx.levels[name] : undefined;
+  if (given !== undefined) return givenFactor(name, vals, given);
   const kinds = new Set(vals.filter((x) => x !== null && x !== undefined && !(typeof x === "number" && Number.isNaN(x))).map((x) => typeof x));
   if (kinds.size > 1) throw new TypeError(`column '${name}' mixes ${[...kinds].join(" and ")} values`);
   const kind = [...kinds][0] ?? "number";
@@ -269,6 +276,30 @@ function columnValue(name: string, ctx: EvalContext): Value {
   if (kind === "boolean") return { k: "lgl", v: vals.map((x) => (typeof x === "boolean" ? x : null)) };
   if (kind === "string") return { k: "str", v: vals.map((x) => (typeof x === "string" ? x : null)) };
   throw new TypeError(`column '${name}' has values of an unsupported type`);
+}
+
+/** A column with levels given (the model frames' rule, src/models/modelFrame.ts): R's factor(x, levels = ...) */
+function givenFactor(name: string, vals: readonly unknown[], given: readonly LevelValue[]): Value {
+  if (!Array.isArray(given)) throw new TypeError(`levels of '${name}' must be an array`);
+  const levels = given.map((l) => {
+    const t = levelKey(l);
+    if (t === undefined) throw new TypeError(`levels of '${name}' must be numbers, strings or booleans`);
+    if (t === null) throw new RangeError(`levels of '${name}' cannot contain a missing value (null, NaN or the empty string "")`);
+    return t;
+  });
+  const dup = levels.findIndex((l, i) => levels.indexOf(l) !== i);
+  if (dup >= 0) throw new RangeError(`factor level [${dup + 1}] is duplicated`);
+  const kinds = new Set(vals.filter((x) => levelKey(x) !== null).map((x) => typeof x));
+  if (kinds.size > 1) throw new TypeError(`column '${name}' mixes ${[...kinds].join(" and ")} values`);
+  const pos = new Map(levels.map((l, i) => [l, i]));
+  // a value not among the levels is missing, as in R (its row is dropped)
+  // TODO(1.46.0 b): dataUsage notInLevels
+  const codes = vals.map((x) => {
+    const t = levelKey(x);
+    if (t === undefined) throw new TypeError(`column '${name}' has values of an unsupported type`);
+    return t === null ? -1 : (pos.get(t) ?? -1);
+  });
+  return { k: "fac", levels, codes };
 }
 
 const lengthOf = (v: Value): number => (v.k === "mat" ? (v.cols[0]?.length ?? 0) : v.k === "fac" ? v.codes.length : v.v.length);

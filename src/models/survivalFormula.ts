@@ -10,7 +10,7 @@
 // formula (calls, factors, the dot without Surv's variables), coded with an intercept that the Cox model then drops.
 
 import { formatR } from "../htest/core/simulate.js";
-import { numberLevels } from "../internal/levels.js";
+import { numberLevels, type LevelsOption } from "../internal/levels.js";
 import { INVALID_STATUS, readEvent, SURV_EVENT_TYPE } from "../internal/eventCode.js";
 import { dotColumns, expandDot, formulaVariables, parseFormula, termsOf, type FormulaNode, type ParsedFormula } from "./formula.js";
 import { evalExpr, deparseExpr, type Expr, type Value } from "./formulaExpr.js";
@@ -73,8 +73,8 @@ export function crossLabels(parts: readonly { prefix: string; levels: string[]; 
 }
 
 /** strata(a, b): the crossing labelled "a=1, b=x" (R's strata() levels) */
-function strataValue(e: Call, data: DataFrame, n: number): { levels: string[]; codes: number[] } {
-  const ctx = { data: data as Record<string, ArrayLike<unknown>>, n, state: {}, predicting: false, warnings: [] as string[] };
+function strataValue(e: Call, data: DataFrame, n: number, levels?: LevelsOption): { levels: string[]; codes: number[] } {
+  const ctx = { data: data as Record<string, ArrayLike<unknown>>, n, state: {}, predicting: false, warnings: [] as string[], ...(levels === undefined ? {} : { levels }) };
   const parts = e.args.filter((a) => a.name === undefined).map((a) => ({ prefix: `${deparseExpr(a.value)}=`, ...levelsOf(evalExpr(a.value, ctx)) }));
   if (parts.length === 0) throw new RangeError("strata() needs at least one variable");
   const { codes, names } = crossLabels(parts, n);
@@ -82,8 +82,8 @@ function strataValue(e: Call, data: DataFrame, n: number): { levels: string[]; c
 }
 
 /** The (time, status, start) of a Surv() call on the data, status 0/1 (NaN missing) */
-function survValues(e: Call, data: DataFrame, n: number, warnings: string[] = []): { time: number[]; status: number[]; start?: number[] } {
-  const ctx = { data: data as Record<string, ArrayLike<unknown>>, n, state: {}, predicting: false, warnings: [] as string[] };
+function survValues(e: Call, data: DataFrame, n: number, warnings: string[] = [], levels?: LevelsOption): { time: number[]; status: number[]; start?: number[] } {
+  const ctx = { data: data as Record<string, ArrayLike<unknown>>, n, state: {}, predicting: false, warnings: [] as string[], ...(levels === undefined ? {} : { levels }) };
   const named: Record<string, Expr> = {};
   const positional: Expr[] = [];
   for (const a of e.args) {
@@ -119,8 +119,17 @@ function survValues(e: Call, data: DataFrame, n: number, warnings: string[] = []
   const time = num(named.time, "time");
   const ev = evalExpr(named.event, ctx);
   let status: number[];
+  const eventName = named.event.t === "name" ? named.event.v : undefined;
   if (ev.k === "lgl") status = ev.v.map((b) => (b === null ? NaN : b ? 1 : 0));
-  else if (ev.k === "num") {
+  else if (ev.k === "fac" && eventName !== undefined && levels !== undefined && Object.hasOwn(levels, eventName)) {
+    // the event column with levels given (1.46.0): [the censored value, the event value], R's Surv(time, status ==
+    // <event value>) with a value not among the levels missing (as factor(status, levels = ...) makes it), its row
+    // dropped
+    if (ev.levels.length !== 2) {
+      throw new RangeError(`Surv(): levels.${eventName} must have exactly two values, [<censored value>, <event value>]; it has ${ev.levels.length}`);
+    }
+    status = ev.codes.map((c) => (c < 0 ? NaN : c));
+  } else if (ev.k === "num") {
     // the 1/2 coding (2 the event) when the largest value is 2, else 0/1; other values are missing with R's warning
     // (log 5; the rule of src/internal/eventCode.ts, experiments/levels-log.md)
     const r = readEvent(ev.v, SURV_EVENT_TYPE);
@@ -194,6 +203,8 @@ function splitSpecials(rhs: FormulaNode): { rest: FormulaNode | undefined; strat
 /** Options of the formula frame */
 export interface SurvFrameOptions {
   weights?: readonly (number | null)[] | Float64Array | string;
+  /** Levels given for columns (1.46.0): the event column of Surv() (two values), factors, strata and groups */
+  levels?: LevelsOption;
   contrasts?: Record<string, DesignContrast>;
   /** Whether cluster() is accepted (coxph, survreg) */
   allowCluster?: boolean;
@@ -258,7 +269,7 @@ export function survFrame(formula: string, data: DataFrame, options: SurvFrameOp
   if (cluster.length > 1) throw new SyntaxError("invalid formula: only one cluster() term is allowed");
   if (cluster.length > 0 && options.allowCluster === false) throw new SyntaxError("invalid formula: cluster() is not allowed here");
   const survWarnings: string[] = [];
-  const sv = survValues(lhs, data, n, survWarnings);
+  const sv = survValues(lhs, data, n, survWarnings, options.levels);
 
   const extra: DataFrame = { [SYN.time]: sv.time, [SYN.status]: sv.status };
   if (sv.start !== undefined) extra[SYN.start] = sv.start;
@@ -266,12 +277,13 @@ export function survFrame(formula: string, data: DataFrame, options: SurvFrameOp
   if (strata.length > 0) {
     // several strata() terms cross, as one strata() of all their variables
     const all: Call = { t: "call", fn: "strata", args: strata.flatMap((s) => s.args.filter((a) => a.name === undefined)) };
-    strataValue_ = strataValue(all, data, n);
+    strataValue_ = strataValue(all, data, n, options.levels);
     extra[SYN.strata] = strataValue_.codes.map((c) => (c < 0 ? null : String(c)));
   }
   let clusterLevels: string[] | undefined;
+  const levelsCtx = options.levels === undefined ? {} : { levels: options.levels };
   if (cluster.length > 0) {
-    const ctx = { data: data as Record<string, ArrayLike<unknown>>, n, state: {}, predicting: false, warnings: [] as string[] };
+    const ctx = { data: data as Record<string, ArrayLike<unknown>>, n, state: {}, predicting: false, warnings: [] as string[], ...levelsCtx };
     const a = cluster[0]!.args;
     if (a.length !== 1) throw new RangeError("cluster() takes one variable");
     const { levels, codes } = levelsOf(evalExpr(a[0]!.value, ctx));
@@ -280,7 +292,7 @@ export function survFrame(formula: string, data: DataFrame, options: SurvFrameOp
   }
   let frailtyLevels: { levels: string[]; codes: number[] } | undefined;
   if (frailty.length > 0) {
-    const ctx = { data: data as Record<string, ArrayLike<unknown>>, n, state: {}, predicting: false, warnings: [] as string[] };
+    const ctx = { data: data as Record<string, ArrayLike<unknown>>, n, state: {}, predicting: false, warnings: [] as string[], ...levelsCtx };
     const a = frailty[0]!.call.args;
     if (a.length < 1 || a[0]!.name !== undefined) throw new RangeError("frailty() needs the grouping variable as its first argument");
     frailtyLevels = levelsOf(evalExpr(a[0]!.value, ctx));
@@ -294,7 +306,7 @@ export function survFrame(formula: string, data: DataFrame, options: SurvFrameOp
   }
   const innerLevels: Record<string, string[]> = {};
   for (const c of inner) {
-    const v = strataValue(c.call, data, n);
+    const v = strataValue(c.call, data, n, options.levels);
     extra[c.label] = v.codes.map((k) => (k < 0 ? null : v.levels[k]!));
     innerLevels[c.label] = v.levels;
   }
@@ -306,7 +318,7 @@ export function survFrame(formula: string, data: DataFrame, options: SurvFrameOp
   const d = design(mparsed, frameData, {
     extraVariables,
     dropUnusedLevels: true,
-    ...(inner.length === 0 ? {} : { levels: innerLevels }),
+    ...(inner.length === 0 && options.levels === undefined ? {} : { levels: { ...options.levels, ...innerLevels } }),
     ...(options.contrasts === undefined ? {} : { contrasts: options.contrasts }),
     ...(options.weights === undefined ? {} : { weights: SYN.weights }),
   });
@@ -373,12 +385,12 @@ export function survFrame(formula: string, data: DataFrame, options: SurvFrameOp
 }
 
 /** The groups of a survfit formula's right-hand side: each variable (a column or a call) labelled "name=level" */
-export function survfitGroups(formula: string, data: DataFrame): { frame: SurvFrame; groups?: { codes: number[]; names: string[] } } {
+export function survfitGroups(formula: string, data: DataFrame, levels?: LevelsOption): { frame: SurvFrame; groups?: { codes: number[]; names: string[] } } {
   if (typeof data !== "object" || data === null) throw new TypeError("data must be an object of columns");
   const parsed = parseFormula(formula);
   const n = Object.values(data)[0]?.length ?? 0;
   const vars = formulaVariables(expandDot(parsed.rhs, dotColumns(parsed, Object.keys(data))), []);
-  const ctx = { data: data as Record<string, ArrayLike<unknown>>, n, state: {}, predicting: false, warnings: [] as string[] };
+  const ctx = { data: data as Record<string, ArrayLike<unknown>>, n, state: {}, predicting: false, warnings: [] as string[], ...(levels === undefined ? {} : { levels }) };
   // the variables of the right-hand side, each evaluated: a strata() call gives its own "a=1" labels
   const exprOf = new Map<string, Expr>();
   const walk = (nd: FormulaNode): void => {
@@ -391,12 +403,12 @@ export function survfitGroups(formula: string, data: DataFrame): { frame: SurvFr
   walk(parsed.rhs);
   const parts = vars.map((name) => {
     const e = exprOf.get(name);
-    const lv = e?.t === "call" && e.fn === "strata" ? strataValue(e, data, n) : levelsOf(evalExpr(e ?? { t: "name", v: name }, ctx));
+    const lv = e?.t === "call" && e.fn === "strata" ? strataValue(e, data, n, levels) : levelsOf(evalExpr(e ?? { t: "name", v: name }, ctx));
     return { prefix: `${name}=`, ...lv };
   });
   // the frame for time and status (and the rows with a missing group dropped)
   const groupCodes = parts.length === 0 ? undefined : crossLabels(parts, n);
-  const frame = survFrame(`${formula.slice(0, formula.indexOf("~"))} ~ 1`, data);
+  const frame = survFrame(`${formula.slice(0, formula.indexOf("~"))} ~ 1`, data, levels === undefined ? {} : { levels });
   if (groupCodes === undefined) return { frame };
   // rows kept: those with a group too
   const keep = frame.rows.filter((r) => groupCodes.codes[r]! >= 0);

@@ -14,7 +14,7 @@ import type { ContrastName } from "./modelMatrix.js";
 import { formulaInfoOf, predictionMatrix, type FormulaModelInfo } from "./formulaPredict.js";
 import { attachSurvInfo, levelsOf, strataNamesOf, survFrame, survInfoOf, type SurvFormulaInfo } from "./survivalFormula.js";
 import type { Value } from "./formulaExpr.js";
-import { numberLevels } from "../internal/levels.js";
+import { binaryLevels, checkLevelsKeys, numberLevels, type LevelsOption } from "../internal/levels.js";
 import { ldexpWide, scaleToUnit } from "../internal/summary.js";
 import { checkedDot } from "../linalg/dot.js";
 import { maxOf, midpoint, minOf } from "../internal/extremes.js";
@@ -26,12 +26,12 @@ import { eventStatus } from "../internal/eventCode.js";
 import { checkOptions, nestedOptions } from "../internal/checkOptions.js";
 import { isOptionsObject } from "../internal/optionalArgs.js";
 const SURVREG_KEYS_2 = /* @__PURE__ */ new Set([
-  "weights", "contrasts", "naAction", "dist", "scale", "init", "df", "parms", "control", "confLevel",
+  "weights", "contrasts", "naAction", "levels", "dist", "scale", "init", "df", "parms", "control", "confLevel",
 ]);
 const SURVREG_CONTROL_KEYS = ["maxiter", "relTolerance", "tolerChol"] as const;
 const SURVREG_KEYS_3 = /* @__PURE__ */ new Set([
-  "type", "time2", "dist", "weights", "offset", "strata", "scale", "init", "df", "parms", "control", "intercept",
-  "confLevel",
+  "type", "levels", "time2", "dist", "weights", "offset", "strata", "scale", "init", "df", "parms", "control",
+  "intercept", "confLevel",
 ]);
 const SURVREG_PREDICT_KEYS = ["type", "p", "newX", "newStrata", "newOffset", "seFit", "newdata"] as const;
 const SURVREG_RESIDUALS_KEYS = ["type", "weighted"] as const;
@@ -72,6 +72,15 @@ export interface SurvregControl {
 export interface SurvregOptions {
   /** The coding of the response. Default `"right"`. */
   type?: SurvregType;
+  /**
+   * The values of the inputs in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `"1"`
+   * are one value; the empty string is missing). Arrays (right and left censoring): `event: [<censored value>, <event
+   * value>]` codes the event (R's `Surv(time, event == <event value>)`; any value not listed and not missing is an
+   * error). Formula: the keys are columns; the event column of `Surv()` takes `[<censored value>, <event value>]`
+   * (exactly two; a value not listed is missing, its row dropped, as in R), a factor or `strata()` column the order
+   * of its levels. Without it, the event is read by Surv()'s codings and factor levels are sorted.
+   */
+  levels?: LevelsOption;
   /** The end of each interval, for `"interval"` and `"interval2"` data. */
   time2?: readonly number[];
   /** The distribution of the response. Default `"weibull"`. */
@@ -865,7 +874,7 @@ function fitCore(
  */
 export function survreg(
   time: readonly number[],
-  event?: readonly (number | boolean)[],
+  event?: readonly (number | string | boolean | null)[],
   x?: readonly (readonly number[])[],
   options?: SurvregOptions,
 ): SurvregResult;
@@ -888,7 +897,7 @@ export function survreg(
 export function survreg(formula: string, data: DataFrame, options?: SurvregFormulaOptions): SurvregResult;
 export function survreg(
   time: readonly number[] | string,
-  event?: readonly (number | boolean)[] | DataFrame,
+  event?: readonly (number | string | boolean | null)[] | DataFrame,
   x: readonly (readonly number[])[] | SurvregFormulaOptions = [],
   options: SurvregOptions = {},
 ): SurvregResult {
@@ -902,9 +911,21 @@ export function survreg(
   options = naOptions(options, ["time2", "weights", "offset", "init"]); // generated: na-normalize.mjs
   if (typeof time === "string")
     return survregFormula(time, event as DataFrame, (Array.isArray(x) ? {} : x) as SurvregFormulaOptions);
+  // the event coded by the levels given (1.46.0): right and left censoring only (the interval codes are fixed)
+  let ev = event as readonly (number | string | boolean | null)[] | undefined;
+  if (options.levels !== undefined) {
+    checkLevelsKeys(options.levels, ["event"], "survreg");
+    const { levels, ...rest } = options;
+    if (levels.event !== undefined) {
+      if ((rest.type ?? "right") !== "right" && rest.type !== "left") throw new RangeError("survreg: levels.event applies to right and left censoring only");
+      if (ev === undefined) throw new RangeError("survreg: levels.event is given without 'event'");
+      ev = binaryLevels(ev, levels, { fn: "survreg", name: "event", survival: true });
+    }
+    options = rest;
+  }
   return survregArrays(
     time,
-    event as readonly (number | boolean)[] | undefined,
+    ev as readonly (number | boolean)[] | undefined,
     x as readonly (readonly number[])[],
     options,
   );
@@ -932,11 +953,12 @@ function survregFormula(formula: string, data: DataFrame, options: SurvregFormul
 }
 
 function survregFormulaFit(formula: string, data: DataFrame, options: SurvregFormulaOptions): SurvregResult {
-  const { weights, contrasts, ...rest } = options;
+  const { weights, contrasts, levels, ...rest } = options;
   const f = survFrame(formula, data, {
     allowCluster: false,
     ...(weights === undefined ? {} : { weights }),
     ...(contrasts === undefined ? {} : { contrasts }),
+    ...(levels === undefined ? {} : { levels }),
   });
   if (f.start !== undefined)
     throw new RangeError("survreg: counting-process data Surv(start, stop, status) are not supported");
