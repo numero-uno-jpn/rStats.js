@@ -25,7 +25,7 @@ const META_SUBGROUP_KEYS = [
 const METABIAS_KEYS = ["method", "counts"] as const;
 const METABIAS_COUNTS_KEYS = ["e1", "n1", "e2", "n2"] as const;
 const METAINF_KEYS = [
-  "methodTau", "methodRandomCi", "methodTauCi", "level", "levelMa", "levelPredict", "levelHetstat", "pooled",
+  "methodTau", "methodRandomCi", "methodTauCi", "level", "levelMa", "levelPredict", "levelHetstat", "pooled", "studlab",
 ] as const;
 const METACUM_KEYS = [
   "methodTau", "methodRandomCi", "methodTauCi", "level", "levelMa", "levelPredict", "levelHetstat", "pooled",
@@ -326,6 +326,8 @@ export function metareg(m: MetaResult, mods: readonly (readonly number[])[]): Rm
  * @category Meta-analysis
  */
 export interface MetaInfluenceResult extends DataUsageResult {
+  /** Study labels, in the order of the leave-one-out or cumulative steps. */
+  studlab?: string[];
   /** The pooled estimate of each step. */
   TE: number[];
   /** The standard error of the pooled estimate of each step. */
@@ -398,7 +400,7 @@ export function metainf(m: MetaResult, options: MetaCommonOptions & { pooled?: "
   checkOptions(options, METAINF_KEYS, "metainf"); // generated: option-keys.mjs
   // one step per study; omitting a study without weight gives the full fit (meta: experiments/check134-meta-log.md, 1, 3)
   const all = m.TE.map((_, i) => i);
-  return reported("metainf", sequenceOf(m, all.map((i) => all.filter((j) => j !== i)), options.pooled ?? "common", options), m);
+  return reported("metainf", { ...sequenceOf(m, all.map((i) => all.filter((j) => j !== i)), options.pooled ?? "common", options), studlab: (m.studlab ?? all.map((i) => String(i + 1))).map((s) => `Omitting ${s}`) }, m);
 }
 
 /**
@@ -418,7 +420,7 @@ export function metacum(m: MetaResult, options: MetaCommonOptions & { pooled?: "
   // one step per study; adding a study without weight repeats the step before (NaN when there is none yet: meta,
   // experiments/check134-meta-log.md, 1, 3)
   const all = m.TE.map((_, i) => i);
-  return reported("metacum", sequenceOf(m, all.map((j) => all.filter((i) => i <= j)), options.pooled ?? "common", options), m);
+  return reported("metacum", { ...sequenceOf(m, all.map((j) => all.filter((i) => i <= j)), options.pooled ?? "common", options), studlab: (m.studlab ?? all.map((i) => String(i + 1))).map((s, i) => `Adding ${s} (k=${i + 1})`) }, m);
 }
 
 /**
@@ -536,7 +538,9 @@ export function trimfill(m: MetaResult, options: MetaCommonOptions & { side?: "l
   const TE = [...te0, ...filledY.map((v) => sgn * v)].map((v) => v * cs), seTE = [...se0, ...filledS].map((v) => v * cs);
   // 1.44.3 (K3): the interval method and levelMa of m too, as meta's trimfill (it was classic at 0.95)
   const meta = metaCore(TE, seTE, { methodTau: options.methodTau ?? m.methodTau, methodRandomCi: m.methodRandomCi, levelMa: m.levelMa, ...options });
-  return reported("trimfill", { k0, side, TE, seTE, filled: TE.map((_, i) => i >= k), meta, warnings: [...(m.warnings ?? []), ...droppedNote(m)] }, m);
+  const studlab = [...(m.studlab ?? idx.map((i) => String(i + 1))), ...Array.from({ length: k0 }, (_, i) => `Filled study ${i + 1}`)];
+  const metaWithLabels = { ...meta, studlab };
+  return reported("trimfill", { k0, side, TE, seTE, studlab, filled: TE.map((_, i) => i >= k), meta: metaWithLabels, warnings: [...(m.warnings ?? []), ...droppedNote(m)] }, m);
 }
 
 /** The variance of Kendall's S of x and y under independence, corrected for ties in x and in y. */
