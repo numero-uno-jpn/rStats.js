@@ -2544,7 +2544,8 @@
           "index": 5,
           "when": "margin is NaN",
           "preflightUnsupported": {
-            "code": "The condition is NaN-specific for margin. isFinite rejects both NaN and Infinity, and the DSL has no NaN-only predicate; using not isFinite would conflate this condition with a distinct non-finite case."
+            "code": "unsupported-structure",
+            "description": "The condition is NaN-specific for margin. isFinite rejects both NaN and Infinity, and the DSL has no NaN-only predicate; using not isFinite would conflate this condition with a distinct non-finite case."
           }
         },
         {
