@@ -1,0 +1,882 @@
+{
+  "formatVersion": "0.1.0",
+  "domain": "timeseries",
+  "functions": [
+    {
+      "function": "acf",
+      "file": "functions/timeseries/acf.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "input": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric time series (a vector or the matrix form accepted by the API)."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "adfTest",
+      "file": "functions/timeseries/adf-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric observations of the time series."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "ar",
+      "file": "functions/timeseries/ar.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Univariate time-series observations used to fit the autoregressive process."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "arima",
+      "file": "functions/timeseries/arima.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "xIn": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric time series; missing observations are represented by `NaN`."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "arima0",
+      "file": "functions/timeseries/arima0.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Time-series observations; missing values trigger the exact-likelihood fallback when the fast recursion is requested."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "autoArima",
+      "file": "functions/timeseries/auto-arima.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric time series to model."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "boxCoxLambda",
+      "file": "functions/timeseries/box-cox-lambda.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Positive time-series observations to transform or use for lambda selection."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "boxTest",
+      "file": "functions/timeseries/box-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric time-series observations."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "ccf",
+      "file": "functions/timeseries/ccf.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "xInput": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "First numeric time series."
+            },
+            "yInput": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Second numeric time series, paired by observation index with `xInput`."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "checkresiduals",
+      "file": "functions/timeseries/checkresiduals.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "residuals": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Model residuals or a numeric residual series."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "cpgram",
+      "file": "functions/timeseries/cpgram.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric time series for the cumulative periodogram."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "croston",
+      "file": "functions/timeseries/croston.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric time-series observations."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "cvLm",
+      "file": "functions/timeseries/cv-lm.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "predictor",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric predictor matrix, one row per observation and one column per predictor."
+            },
+            "y0": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric response vector, one value per row of `x`."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "diffinv",
+      "file": "functions/timeseries/diffinv.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Differenced time-series values."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "dmTest",
+      "file": "functions/timeseries/dm-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "e1": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Forecast errors from the first forecasting method, aligned by observation."
+            },
+            "e2": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Forecast errors from the second forecasting method, aligned with `e1`."
+            }
+          },
+          "options": {
+            "options.power": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Power applied to absolute forecast errors before comparing losses."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "ets",
+      "file": "functions/timeseries/ets.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric time series; missing observations are represented by `NaN`."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "findfrequency",
+      "file": "functions/timeseries/findfrequency.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric time series, with missing observations allowed."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "forecastArima",
+      "file": "functions/timeseries/forecast-arima.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric time series to fit."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "forecast",
+      "file": "functions/timeseries/forecast.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "object": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric time series or a supported fitted time-series model."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "holtWinters",
+      "file": "functions/timeseries/holt-winters.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric time series to smooth."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "holt",
+      "file": "functions/timeseries/holt.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Time-series observations used to estimate the level and trend components."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "hw",
+      "file": "functions/timeseries/hw.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Seasonal time-series observations used to estimate the level, trend, and seasonal components."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "jarqueBeraTest",
+      "file": "functions/timeseries/jarque-bera-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric time-series observations to test for normality."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "kalmanLike",
+      "file": "functions/timeseries/kalman-like.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Observed time series; missing values are skipped by the filter."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "kalmanRun",
+      "file": "functions/timeseries/kalman-run.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Observed time series; missing values are skipped by the filter."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "kalmanSmooth",
+      "file": "functions/timeseries/kalman-smooth.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Observed time series to smooth."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "kpssStatistic",
+      "file": "functions/timeseries/kpss-statistic.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Time-series observations."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "kpssTest",
+      "file": "functions/timeseries/kpss-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric observations of the time series."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "ma",
+      "file": "functions/timeseries/ma.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric time series to smooth."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "meanf",
+      "file": "functions/timeseries/meanf.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric time-series observations."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "mstl",
+      "file": "functions/timeseries/mstl.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric time series to decompose."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "naInterp",
+      "file": "functions/timeseries/na-interp.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric time series in which missing values are to be interpolated."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "naive",
+      "file": "functions/timeseries/naive.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric time-series observations."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "ndiffs",
+      "file": "functions/timeseries/ndiffs.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric time series to difference until the selected stationarity test no longer rejects."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "pacf",
+      "file": "functions/timeseries/pacf.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "input": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric time series (a vector or the matrix form accepted by the API)."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "ppTest",
+      "file": "functions/timeseries/pp-test.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric observations of the time series."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "rwf",
+      "file": "functions/timeseries/rwf.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric time-series observations."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "ses",
+      "file": "functions/timeseries/ses.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric time-series observations."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "snaive",
+      "file": "functions/timeseries/snaive.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric time-series observations."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "specTaper",
+      "file": "functions/timeseries/spec-taper.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric time series to taper."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "stl",
+      "file": "functions/timeseries/stl.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric seasonal time series to decompose."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "stlf",
+      "file": "functions/timeseries/stlf.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric time-series observations."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "stlm",
+      "file": "functions/timeseries/stlm.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Seasonal time-series observations to decompose and model."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "structTS",
+      "file": "functions/timeseries/struct-ts.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric time series to decompose into structural components."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "supsmu",
+      "file": "functions/timeseries/supsmu.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.wt": {
+              "dataRole": "weight",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Weights of the observations. Default: equal."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "thetaf",
+      "file": "functions/timeseries/thetaf.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric time-series observations."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "tsCV",
+      "file": "functions/timeseries/ts-cv.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric time series to cross-validate."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
