@@ -129,3 +129,22 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
 - **外れ**: spec:validate の ajv の部分と check-exports.mjs は、本体の node_modules に ajv と @typescript/typescript6 が
   無く流せなかった (worktree の node_modules は本体への symlink。本体に install はしていない)。validate.mjs・
   test-bootstrap.mjs・validate-expressions.mjs は通過。
+
+### 区切り 6: 網羅の配列 (fuzz1351) — 見送り
+
+- levels の組を網羅の配列に足すには、factors ファイルの `levels` の因子 (今は "default"/"given" だけで値の形がない)、
+  新しい R の実験 (factor(x, levels) の作り手) と試験の呼び出しを書き、分野ごとの fixture を作り直す必要がある
+  (tests 分野・regression 分野は分野全体の作り直しで 1 時間を超える。HANDOFF: regression で約 1.5 時間)。指示どおり
+  見送った。fuzz-coverage.mjs --write-todo で新しい `levels` の選択肢を todo.json に載せた (未網羅として記録)。
+- **外れ**: fuzz-coverage.mjs --write-factors は factors ファイルの人の書いた `$comment` を機械の文に戻し、io.json などの
+  関数の並びも変えた (土台が機械の出力とずれている)。すべて元に戻し、検査が指摘した 2 件 (lda の groups
+  [groupLevels, levels]、split の groups [drop, levels]) だけ手で直した。
+
+### 区切り 7: 全体の試験 (Node 24) で見つかったこと
+
+- 1 回目: 9 ファイルが落ちた。原因は `LevelsError` (クラス) を値として entries から export したこと。試験の仕組み
+  (docComments の collectFunctions、demo の例、comparisons の台帳、rNames など) は「値の export はすべて関数」を前提に
+  している。**Choice E1**: `LevelsError` は export しない (メッセージの ID の型 `LevelsErrorId` と `LevelValue`・
+  `LevelsOption` だけ型として export)。エラーは RangeError で `name === "LevelsError"` と `messageId`・`params` で見分ける
+  (TSDoc に書いた)。推奨: このまま (値の export にするなら試験の一覧と demo を合わせて足す)。
+- fuzzCoverage: 上の todo の更新と factors の 2 件で通過。

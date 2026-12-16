@@ -78,7 +78,9 @@ export type LevelValue = string | number | boolean;
 export type LevelsOption = Readonly<Record<string, readonly LevelValue[]>>;
 
 /**
- * The identifiers of the messages of a LevelsError, for a translation of its text (as the input errors of rstats-ui)
+ * The identifiers of the messages of the errors of the `levels` option, for a translation of their text (as the input
+ * errors of rstats-ui): such an error is a RangeError whose `name` is `"LevelsError"`, with `messageId` (one of these)
+ * and `params` (`fn`, `name`, `levels`, `found` and others by message).
  *
  * @category Data frames
  */
@@ -97,7 +99,8 @@ export type LevelsErrorId =
 /**
  * An error of the `levels` option or of the values it codes: a RangeError (a TypeError's cases, a list that is not an
  * array or values of mixed types, are RangeErrors too, so that one class catches them) with the identifier of its
- * message and the parameters of the text, for a translation (the input errors of rstats-ui).
+ * message and the parameters of the text, for a translation (the input errors of rstats-ui). The class is not exported:
+ * catch a RangeError and tell it by its `name`, `"LevelsError"`, and its `messageId` (a {@link LevelsErrorId}).
  *
  * @category Data frames
  */

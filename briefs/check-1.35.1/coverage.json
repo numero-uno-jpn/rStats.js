@@ -481,43 +481,43 @@
  "totals": {
   "functions": 845,
   "uncoveredFunctions": 1,
-  "keys": 3098,
-  "uncoveredKeys": 236,
+  "keys": 3158,
+  "uncoveredKeys": 296,
   "values": 2069,
   "uncoveredValues": 265,
-  "pairs": 486287,
-  "uncoveredPairs": 98890,
-  "triples": 183977,
-  "uncoveredTriples": 67542,
-  "axisGaps": 3482,
-  "functionsWithAxisGaps": 603
+  "pairs": 491029,
+  "uncoveredPairs": 101567,
+  "triples": 185011,
+  "uncoveredTriples": 68130,
+  "axisGaps": 3497,
+  "functionsWithAxisGaps": 614
  },
  "areas": {
   "causal": {
    "functions": 10,
    "uncoveredFunctions": 0,
-   "keys": 38,
-   "uncoveredKeys": 0,
+   "keys": 42,
+   "uncoveredKeys": 4,
    "values": 27,
    "uncoveredValues": 0,
-   "pairs": 5224,
-   "uncoveredPairs": 71,
-   "triples": 2637,
-   "uncoveredTriples": 70,
-   "axisGaps": 2,
-   "functionsWithAxisGaps": 2
+   "pairs": 5474,
+   "uncoveredPairs": 196,
+   "triples": 2819,
+   "uncoveredTriples": 161,
+   "axisGaps": 3,
+   "functionsWithAxisGaps": 3
   },
   "descriptive": {
    "functions": 68,
    "uncoveredFunctions": 0,
-   "keys": 171,
-   "uncoveredKeys": 0,
+   "keys": 174,
+   "uncoveredKeys": 3,
    "values": 78,
    "uncoveredValues": 0,
-   "pairs": 33221,
-   "uncoveredPairs": 1345,
-   "triples": 12969,
-   "uncoveredTriples": 411,
+   "pairs": 33319,
+   "uncoveredPairs": 1394,
+   "triples": 13077,
+   "uncoveredTriples": 465,
    "axisGaps": 95,
    "functionsWithAxisGaps": 46
   },
@@ -580,12 +580,12 @@
   "mixed": {
    "functions": 22,
    "uncoveredFunctions": 0,
-   "keys": 96,
-   "uncoveredKeys": 12,
+   "keys": 97,
+   "uncoveredKeys": 13,
    "values": 61,
    "uncoveredValues": 14,
-   "pairs": 18918,
-   "uncoveredPairs": 6269,
+   "pairs": 19032,
+   "uncoveredPairs": 6329,
    "triples": 7938,
    "uncoveredTriples": 5860,
    "axisGaps": 67,
@@ -600,8 +600,8 @@
    "uncoveredValues": 0,
    "pairs": 17994,
    "uncoveredPairs": 5194,
-   "triples": 2754,
-   "uncoveredTriples": 1716,
+   "triples": 2882,
+   "uncoveredTriples": 1762,
    "axisGaps": 16,
    "functionsWithAxisGaps": 5
   },
@@ -636,14 +636,14 @@
   "regression": {
    "functions": 91,
    "uncoveredFunctions": 0,
-   "keys": 261,
-   "uncoveredKeys": 0,
+   "keys": 264,
+   "uncoveredKeys": 3,
    "values": 206,
    "uncoveredValues": 0,
-   "pairs": 61589,
-   "uncoveredPairs": 7338,
-   "triples": 28314,
-   "uncoveredTriples": 2708,
+   "pairs": 62151,
+   "uncoveredPairs": 7632,
+   "triples": 28502,
+   "uncoveredTriples": 2802,
    "axisGaps": 57,
    "functionsWithAxisGaps": 45
   },
@@ -678,16 +678,16 @@
   "tests": {
    "functions": 277,
    "uncoveredFunctions": 1,
-   "keys": 1158,
-   "uncoveredKeys": 138,
+   "keys": 1207,
+   "uncoveredKeys": 187,
    "values": 1042,
    "uncoveredValues": 106,
-   "pairs": 174591,
-   "uncoveredPairs": 50973,
-   "triples": 55334,
-   "uncoveredTriples": 22034,
-   "axisGaps": 1478,
-   "functionsWithAxisGaps": 224
+   "pairs": 178309,
+   "uncoveredPairs": 53122,
+   "triples": 55762,
+   "uncoveredTriples": 22337,
+   "axisGaps": 1492,
+   "functionsWithAxisGaps": 234
   },
   "timeseries": {
    "functions": 94,
@@ -1052,6 +1052,34 @@
   ],
   "options": [
    [
+    "match",
+    "levels"
+   ],
+   [
+    "tableOneSmd",
+    "levels"
+   ],
+   [
+    "trimWeights",
+    "levels"
+   ],
+   [
+    "weightit",
+    "levels"
+   ],
+   [
+    "aggregate",
+    "levels"
+   ],
+   [
+    "split",
+    "levels"
+   ],
+   [
+    "tapply",
+    "levels"
+   ],
+   [
     "contrast",
     "by"
    ],
@@ -1396,6 +1424,10 @@
     "nesting"
    ],
    [
+    "coxme",
+    "levels"
+   ],
+   [
     "glmer",
     "weights"
    ],
@@ -1444,6 +1476,22 @@
     "type"
    ],
    [
+    "cvGlmnet",
+    "levels"
+   ],
+   [
+    "geeglm",
+    "levels"
+   ],
+   [
+    "glmnet",
+    "levels"
+   ],
+   [
+    "ansariTest",
+    "levels"
+   ],
+   [
     "aov",
     "weights"
    ],
@@ -1453,6 +1501,10 @@
    ],
    [
     "aov",
+    "levels"
+   ],
+   [
+    "chisqTest",
     "levels"
    ],
    [
@@ -1468,12 +1520,24 @@
     "nMinus1"
    ],
    [
+    "clogit",
+    "levels"
+   ],
+   [
+    "cochranQTest",
+    "levels"
+   ],
+   [
     "coxph",
     "tt"
    ],
    [
     "coxph",
     "contrasts"
+   ],
+   [
+    "coxph",
+    "levels"
    ],
    [
     "coxph",
@@ -1544,6 +1608,22 @@
     "names"
    ],
    [
+    "cuminc",
+    "levels"
+   ],
+   [
+    "dscfAllPairsTest",
+    "levels"
+   ],
+   [
+    "dunnettTest",
+    "levels"
+   ],
+   [
+    "dunnTest",
+    "levels"
+   ],
+   [
     "factanal",
     "covmat"
    ],
@@ -1580,6 +1660,26 @@
     "midp"
    ],
    [
+    "frdAllPairsConoverTest",
+    "levels"
+   ],
+   [
+    "frdManyOneNemenyiTest",
+    "levels"
+   ],
+   [
+    "free1way",
+    "levels"
+   ],
+   [
+    "gamesHowellTest",
+    "levels"
+   ],
+   [
+    "glhtDunnett",
+    "levels"
+   ],
+   [
     "glm",
     "link"
    ],
@@ -1612,6 +1712,34 @@
     "dispersion"
    ],
    [
+    "kappa2",
+    "levels"
+   ],
+   [
+    "ksTest",
+    "levels"
+   ],
+   [
+    "kwAllPairsConoverTest",
+    "levels"
+   ],
+   [
+    "kwAllPairsDunnTest",
+    "levels"
+   ],
+   [
+    "kwAllPairsNemenyiTest",
+    "levels"
+   ],
+   [
+    "kwManyOneConoverTest",
+    "levels"
+   ],
+   [
+    "kwManyOneDunnTest",
+    "levels"
+   ],
+   [
     "lm",
     "weights"
    ],
@@ -1622,6 +1750,14 @@
    [
     "lm",
     "intercept"
+   ],
+   [
+    "manyOneUTest",
+    "levels"
+   ],
+   [
+    "mcnemarTest",
+    "levels"
    ],
    [
     "metabias",
@@ -1704,12 +1840,28 @@
     "nullEffect"
    ],
    [
+    "moodTest",
+    "levels"
+   ],
+   [
     "netmeta",
     "referenceGroup"
    ],
    [
+    "numDEpi",
+    "levels"
+   ],
+   [
+    "pageTest",
+    "levels"
+   ],
+   [
     "pairwiseTTest",
     "paired"
+   ],
+   [
+    "pairwiseTTest",
+    "levels"
    ],
    [
     "pairwiseWilcoxTest",
@@ -1726,6 +1878,18 @@
    [
     "pairwiseWilcoxTest",
     "tolRoot"
+   ],
+   [
+    "pairwiseWilcoxTest",
+    "levels"
+   ],
+   [
+    "powerCT",
+    "levels"
+   ],
+   [
+    "powerEpi",
+    "levels"
    ],
    [
     "ranktest",
@@ -1824,12 +1988,36 @@
     "slab"
    ],
    [
+    "rmst2",
+    "levels"
+   ],
+   [
+    "scheffeTest",
+    "levels"
+   ],
+   [
+    "shirleyWilliamsTest",
+    "levels"
+   ],
+   [
+    "ssizeCT",
+    "levels"
+   ],
+   [
+    "ssizeEpi",
+    "levels"
+   ],
+   [
     "step",
     "scope"
    ],
    [
     "stepAIC",
     "scope"
+   ],
+   [
+    "survdiff",
+    "levels"
    ],
    [
     "survfit",
@@ -1840,8 +2028,16 @@
     "times"
    ],
    [
+    "survfit",
+    "levels"
+   ],
+   [
     "survfitCoxph",
     "times"
+   ],
+   [
+    "survfitCoxph",
+    "levels"
    ],
    [
     "survfitCoxph",
@@ -1884,8 +2080,16 @@
     "control.timefix"
    ],
    [
+    "survivalROC",
+    "levels"
+   ],
+   [
     "survreg",
     "contrasts"
+   ],
+   [
+    "survreg",
+    "levels"
    ],
    [
     "survreg",
@@ -1956,12 +2160,24 @@
     "newOffset"
    ],
    [
+    "survSplit",
+    "levels"
+   ],
+   [
+    "svyglm",
+    "levels"
+   ],
+   [
     "svyglm",
     "link"
    ],
    [
     "svyglm",
     "family.link"
+   ],
+   [
+    "tamhaneT2Test",
+    "levels"
    ],
    [
     "trimfill",
@@ -1992,8 +2208,32 @@
     "maxiter"
    ],
    [
+    "tTest",
+    "levels"
+   ],
+   [
+    "TukeyHSD",
+    "levels"
+   ],
+   [
+    "tukeyTest",
+    "levels"
+   ],
+   [
+    "varTest",
+    "levels"
+   ],
+   [
     "wilcoxTest",
     "tolRoot"
+   ],
+   [
+    "wilcoxTest",
+    "levels"
+   ],
+   [
+    "williamsTest",
+    "levels"
    ]
   ],
   "values": [
@@ -3335,8 +3575,8 @@
     "a2f62dbeda9a"
    ],
    "match": [
-    3,
-    "d912dd432c46"
+    37,
+    "8100b5ae5dd3"
    ],
    "matchWeights": [
     4,
@@ -3350,17 +3590,25 @@
     12,
     "70bb78053c7b"
    ],
+   "tableOneSmd": [
+    21,
+    "52d0c12f371e"
+   ],
    "trimWeights": [
-    2,
-    "894227d6ede0"
+    33,
+    "f418848cbe25"
    ],
    "weightit": [
-    7,
-    "caf62415e7a4"
+    46,
+    "9dc862cf8ad8"
    ],
    "addmargins": [
     4,
     "28bf7935918c"
+   ],
+   "aggregate": [
+    14,
+    "8fdc516746d1"
    ],
    "boxplotStats": [
     1,
@@ -3458,6 +3706,14 @@
     90,
     "04de1d4b1114"
    ],
+   "split": [
+    21,
+    "52d0c12f371e"
+   ],
+   "tapply": [
+    14,
+    "8fdc516746d1"
+   ],
    "xtabs": [
     16,
     "fa9d6d62f8ee"
@@ -3551,8 +3807,8 @@
     "a056192bdd27"
    ],
    "coxme": [
-    266,
-    "50542d8fba15"
+    326,
+    "378c807fd402"
    ],
    "coxmeAnova": [
     29,
@@ -3715,8 +3971,8 @@
     "364e9725bfa6"
    ],
    "cvGlmnet": [
-    264,
-    "a29b77783ede"
+    364,
+    "c3feb955a04b"
    ],
    "dummyCoef": [
     25,
@@ -3727,8 +3983,8 @@
     "627e79e2a3f8"
    ],
    "geeglm": [
-    1310,
-    "158dcd4f52ab"
+    1418,
+    "c481bd9f721c"
    ],
    "geePredict": [
     72,
@@ -3759,8 +4015,8 @@
     "470827bef651"
    ],
    "glmnet": [
-    220,
-    "e32a76003183"
+    306,
+    "5532b32c6a77"
    ],
    "glmnetCoef": [
     47,
@@ -4083,8 +4339,8 @@
     "778ccb344798"
    ],
    "ansariTest": [
-    254,
-    "21a44f2bfdaf"
+    301,
+    "9aec6503a863"
    ],
    "aov": [
     610,
@@ -4107,12 +4363,20 @@
     "8a562b62bf4d"
    ],
    "chisqTest": [
-    554,
-    "e54aa6a85615"
+    613,
+    "6f5fcdb73402"
    ],
    "ciCoords": [
     23,
     "72c1c421051e"
+   ],
+   "clogit": [
+    34,
+    "d5dca005d235"
+   ],
+   "cochranQTest": [
+    8,
+    "f74b64067dff"
    ],
    "confint": [
     134,
@@ -4131,8 +4395,8 @@
     "f9a6d3dbb933"
    ],
    "coxph": [
-    2256,
-    "c8b2ff2874d2"
+    2374,
+    "0505d6be9dbd"
    ],
    "coxphResiduals": [
     5,
@@ -4145,6 +4409,22 @@
    "crr": [
     186,
     "df0b48bd62e5"
+   ],
+   "cuminc": [
+    32,
+    "74ef63efdde5"
+   ],
+   "dscfAllPairsTest": [
+    20,
+    "e8239de7b319"
+   ],
+   "dunnettTest": [
+    24,
+    "7d9cfd199e79"
+   ],
+   "dunnTest": [
+    34,
+    "0d0d5f2b5481"
    ],
    "escalc": [
     397,
@@ -4162,9 +4442,29 @@
     142,
     "72007ccc00c7"
    ],
+   "frdAllPairsConoverTest": [
+    30,
+    "05693a3b2da7"
+   ],
+   "frdManyOneNemenyiTest": [
+    24,
+    "7d9cfd199e79"
+   ],
+   "free1way": [
+    59,
+    "40e86fc656fa"
+   ],
    "friedmanTest": [
     140,
     "44138a7bf455"
+   ],
+   "gamesHowellTest": [
+    20,
+    "e8239de7b319"
+   ],
+   "glhtDunnett": [
+    24,
+    "7d9cfd199e79"
    ],
    "glm": [
     1406,
@@ -4218,13 +4518,37 @@
     63,
     "55c3f2e6a2a1"
    ],
+   "kappa2": [
+    12,
+    "86baf4f9d9dd"
+   ],
    "kruskalTest": [
     154,
     "b380b8aa2cf3"
    ],
    "ksTest": [
-    200,
-    "bb0714ba1842"
+    240,
+    "d8cbd47ce2ea"
+   ],
+   "kwAllPairsConoverTest": [
+    30,
+    "05693a3b2da7"
+   ],
+   "kwAllPairsDunnTest": [
+    29,
+    "ea876b6060d8"
+   ],
+   "kwAllPairsNemenyiTest": [
+    23,
+    "3672a2f87e8d"
+   ],
+   "kwManyOneConoverTest": [
+    36,
+    "54facdb4e629"
+   ],
+   "kwManyOneDunnTest": [
+    36,
+    "1722d4760ba0"
    ],
    "lm": [
     550,
@@ -4266,9 +4590,13 @@
     282,
     "692ca44ac8ac"
    ],
+   "manyOneUTest": [
+    36,
+    "1722d4760ba0"
+   ],
    "mcnemarTest": [
-    160,
-    "da6679802ef1"
+    229,
+    "a371ee1b6c76"
    ],
    "mcreg": [
     165,
@@ -4319,8 +4647,8 @@
     "67d6394003ee"
    ],
    "moodTest": [
-    196,
-    "4ab4253dc9c7"
+    233,
+    "7ce5fcac07e3"
    ],
    "multiclassRoc": [
     2,
@@ -4335,28 +4663,40 @@
     "a633d93c354b"
    ],
    "numDEpi": [
-    20,
-    "85138da3e9f9"
+    47,
+    "f548a8da8e28"
    ],
    "onewayTest": [
     214,
     "573a8077a065"
+   ],
+   "pageTest": [
+    24,
+    "7d9cfd199e79"
    ],
    "pairwisePropTest": [
     291,
     "d2d24a2abce1"
    ],
    "pairwiseTTest": [
-    378,
-    "5134da5a8c04"
+    431,
+    "f223cea4604c"
    ],
    "pairwiseWilcoxTest": [
-    1263,
-    "c7163c8a1c7c"
+    1352,
+    "7bd0cd366947"
    ],
    "poissonTest": [
     481,
     "be9d32fb92bd"
+   ],
+   "powerCT": [
+    25,
+    "83c43b5d3b15"
+   ],
+   "powerEpi": [
+    26,
+    "e786c99013ec"
    ],
    "predict": [
     157,
@@ -4406,6 +4746,10 @@
     932,
     "4722fd9950cc"
    ],
+   "rmst2": [
+    30,
+    "e042cad2803b"
+   ],
    "robustRma": [
     27,
     "bb6b1234464b"
@@ -4413,6 +4757,10 @@
    "rocTest": [
     37,
     "da08e09bbfae"
+   ],
+   "scheffeTest": [
+    20,
+    "e8239de7b319"
    ],
    "seSpPPVNPV": [
     3,
@@ -4422,29 +4770,41 @@
     109,
     "137896385728"
    ],
+   "shirleyWilliamsTest": [
+    32,
+    "527fcdf5c87b"
+   ],
    "smoothRoc": [
     20,
     "e9adb98f0400"
    ],
+   "ssizeCT": [
+    25,
+    "83c43b5d3b15"
+   ],
+   "ssizeEpi": [
+    26,
+    "e786c99013ec"
+   ],
    "survdiff": [
-    159,
-    "cb961655bf63"
+    230,
+    "511467d76ccd"
    ],
    "survfit": [
-    371,
-    "776950a18c5c"
+    444,
+    "8d4df4aee5b7"
    ],
    "survfitCoxph": [
-    2271,
-    "7d4f2a6b4989"
+    2390,
+    "ba1c47085f42"
    ],
    "survivalROC": [
-    52,
-    "0725ea011ee4"
+    89,
+    "3bced2cf7a0b"
    ],
    "survreg": [
-    3917,
-    "ad01610e4d7c"
+    4072,
+    "1689ea7baa25"
    ],
    "survregPredict": [
     608,
@@ -4454,9 +4814,17 @@
     299,
     "b4b93959322e"
    ],
+   "survSplit": [
+    36,
+    "b5d45edf18b4"
+   ],
    "svyglm": [
-    440,
-    "e873f27a14a6"
+    517,
+    "49e062735685"
+   ],
+   "tamhaneT2Test": [
+    23,
+    "3672a2f87e8d"
    ],
    "timeROC": [
     3,
@@ -4471,28 +4839,36 @@
     "9cb0948a48f6"
    ],
    "tTest": [
-    347,
-    "b6d3b5bb05dc"
+    400,
+    "582c0b4de71a"
    ],
    "TukeyHSD": [
-    220,
-    "5099315c7fae"
+    299,
+    "30f84aeaf5dc"
+   ],
+   "tukeyTest": [
+    20,
+    "e8239de7b319"
    ],
    "varTest": [
-    309,
-    "852651899b10"
+    357,
+    "682301c2eaaa"
    ],
    "vcalc": [
     98,
     "587102343a13"
    ],
    "wilcoxTest": [
-    854,
-    "139dfe986a30"
+    931,
+    "4430d468d44a"
    ],
    "wilcoxTOST": [
     32,
     "c056293fd5e0"
+   ],
+   "williamsTest": [
+    23,
+    "3672a2f87e8d"
    ],
    "accuracy": [
     2,
@@ -4561,8 +4937,8 @@
     "d5d9e1d829b3"
    ],
    "weightit": [
-    68,
-    "ea5b5ec38b69"
+    159,
+    "0079b038903a"
    ],
    "merge": [
     27,
@@ -4575,6 +4951,10 @@
    "qcc": [
     366,
     "d09ff017aaa4"
+   ],
+   "split": [
+    54,
+    "71be68329a8d"
    ],
    "contrast": [
     10667,
@@ -4632,6 +5012,10 @@
     157,
     "5031b4735247"
    ],
+   "lda": [
+    46,
+    "e2e5efd858f4"
+   ],
    "clm": [
     88,
     "364751a6062e"
@@ -4641,20 +5025,20 @@
     "55f80d38057e"
    ],
    "cvGlmnet": [
-    133,
-    "8f3f8865b58d"
+    170,
+    "39fa124b2ae5"
    ],
    "geeglm": [
-    346,
-    "4bd7aef882ae"
+    366,
+    "314c9b738414"
    ],
    "geePredict": [
     58,
     "9ef50eada147"
    ],
    "glmnet": [
-    133,
-    "fb6a50885e4c"
+    170,
+    "6f93cfb3e645"
    ],
    "mle": [
     222,
@@ -4725,8 +5109,8 @@
     "4773ec49fbd0"
    ],
    "ansariTest": [
-    174,
-    "5734bdff4015"
+    190,
+    "73c876b607ba"
    ],
    "aovEz": [
     228,
@@ -4737,28 +5121,32 @@
     "2647483db756"
    ],
    "chisqTest": [
-    558,
-    "fefacbd3d961"
+    590,
+    "1ca2ae9cc0e0"
    ],
    "covRoc": [
     6,
     "e464dd5f062f"
    ],
    "coxph": [
-    794,
-    "046c581c7639"
+    815,
+    "52d44a5a788a"
    ],
    "crr": [
     33,
     "9b4d91e8686a"
+   ],
+   "cuminc": [
+    4,
+    "e141dde65dd2"
    ],
    "escalc": [
     213,
     "af918499186f"
    ],
    "ksTest": [
-    109,
-    "3d45d36cd50c"
+    121,
+    "d72207bad962"
    ],
    "mcreg": [
     282,
@@ -4769,8 +5157,8 @@
     "1acd8495a339"
    ],
    "pairwiseTTest": [
-    253,
-    "e7f606855b15"
+    268,
+    "f627b8293dc4"
    ],
    "predictRmaMv": [
     1,
@@ -4820,17 +5208,21 @@
     4,
     "498817978f6e"
    ],
+   "shirleyWilliamsTest": [
+    12,
+    "1ffb7fbc77f6"
+   ],
    "survfit": [
-    165,
-    "3f3bd2e9e87e"
+    186,
+    "7c1022dfb9ac"
    ],
    "survivalROC": [
-    11,
-    "3b91715cd39d"
+    17,
+    "e3cd732cbe54"
    ],
    "survreg": [
-    6325,
-    "1b4b6bf25021"
+    6461,
+    "64cd4c1aedce"
    ],
    "survregPredict": [
     145,
@@ -4841,8 +5233,8 @@
     "9a07fb2ce376"
    ],
    "tTest": [
-    208,
-    "5942819660d3"
+    224,
+    "5be8d55e793f"
    ],
    "varRoc": [
     6,
@@ -4853,8 +5245,8 @@
     "0c0a389f91aa"
    ],
    "wilcoxTest": [
-    235,
-    "d43900b6b34e"
+    247,
+    "c2e18ee460dd"
    ],
    "wilcoxTOST": [
     24,
@@ -4994,6 +5386,7 @@
    "via": 36,
    "keys": {
     "estimand": 94,
+    "levels": 0,
     "M": 99,
     "caliper": 97
    },
@@ -5017,11 +5410,11 @@
     "optionsCombined": 77
    },
    "axisGaps": [],
-   "factors": 13,
+   "factors": 14,
    "groups": 0,
    "pairs": {
-    "total": 523,
-    "uncovered": 3
+    "total": 591,
+    "uncovered": 37
    },
    "triples": {
     "total": 0,
@@ -5167,7 +5560,8 @@
    "direct": 30,
    "via": 0,
    "keys": {
-    "factor": 18
+    "factor": 18,
+    "levels": 0
    },
    "values": {},
    "axes": {
@@ -5181,14 +5575,17 @@
     "scaleTiny": 14,
     "pow2": 13,
     "offset": 15,
-    "outlier": 11
+    "outlier": 11,
+    "optionsCombined": 0
    },
-   "axisGaps": [],
-   "factors": 10,
+   "axisGaps": [
+    "optionsCombined"
+   ],
+   "factors": 11,
    "groups": 0,
    "pairs": {
-    "total": 196,
-    "uncovered": 0
+    "total": 238,
+    "uncovered": 21
    },
    "triples": {
     "total": 0,
@@ -5205,7 +5602,8 @@
    "keys": {
     "at": 40,
     "lower": 30,
-    "treat": 24
+    "treat": 24,
+    "levels": 0
    },
    "values": {},
    "axes": {
@@ -5223,11 +5621,11 @@
     "optionsCombined": 22
    },
    "axisGaps": [],
-   "factors": 14,
+   "factors": 15,
    "groups": 0,
    "pairs": {
-    "total": 438,
-    "uncovered": 2
+    "total": 500,
+    "uncovered": 33
    },
    "triples": {
     "total": 0,
@@ -5243,6 +5641,7 @@
    "via": 463,
    "keys": {
     "method": 769,
+    "levels": 0,
     "link": 739,
     "estimand": 729,
     "stabilize": 617
@@ -5277,15 +5676,15 @@
     "optionsCombined": 454
    },
    "axisGaps": [],
-   "factors": 14,
+   "factors": 15,
    "groups": 4,
    "pairs": {
-    "total": 689,
-    "uncovered": 7
+    "total": 767,
+    "uncovered": 46
    },
    "triples": {
-    "total": 2200,
-    "uncovered": 68
+    "total": 2382,
+    "uncovered": 159
    }
   },
   "weightSummary": {
@@ -5381,7 +5780,9 @@
    ],
    "direct": 47,
    "via": 0,
-   "keys": {},
+   "keys": {
+    "levels": 0
+   },
    "values": {},
    "axes": {
     "na": 33,
@@ -5402,11 +5803,11 @@
     "offset",
     "outlier"
    ],
-   "factors": 7,
+   "factors": 8,
    "groups": 0,
    "pairs": {
-    "total": 80,
-    "uncovered": 0
+    "total": 108,
+    "uncovered": 14
    },
    "triples": {
     "total": 0,
@@ -7747,6 +8148,7 @@
    "via": 0,
    "keys": {
     "drop": 22,
+    "levels": 0,
     "sep": 18
    },
    "values": {},
@@ -7770,15 +8172,15 @@
     "offset",
     "outlier"
    ],
-   "factors": 10,
-   "groups": 0,
+   "factors": 11,
+   "groups": 1,
    "pairs": {
-    "total": 194,
-    "uncovered": 0
+    "total": 236,
+    "uncovered": 21
    },
    "triples": {
-    "total": 0,
-    "uncovered": 0
+    "total": 108,
+    "uncovered": 54
    }
   },
   "subset": {
@@ -7945,7 +8347,9 @@
    ],
    "direct": 57,
    "via": 0,
-   "keys": {},
+   "keys": {
+    "levels": 0
+   },
    "values": {},
    "axes": {
     "na": 35,
@@ -7966,11 +8370,11 @@
     "offset",
     "outlier"
    ],
-   "factors": 7,
+   "factors": 8,
    "groups": 0,
    "pairs": {
-    "total": 80,
-    "uncovered": 0
+    "total": 108,
+    "uncovered": 14
    },
    "triples": {
     "total": 0,
@@ -17662,6 +18066,7 @@
     "ties": 42,
     "weights": 47,
     "contrasts": 23,
+    "levels": 0,
     "vfixed": 35,
     "vinit": 31,
     "sparse": 45,
@@ -17697,11 +18102,11 @@
    "axisGaps": [
     "single"
    ],
-   "factors": 24,
+   "factors": 25,
    "groups": 0,
    "pairs": {
-    "total": 1549,
-    "uncovered": 266
+    "total": 1663,
+    "uncovered": 326
    },
    "triples": {
     "total": 0,
@@ -19021,14 +19426,14 @@
    },
    "axisGaps": [],
    "factors": 16,
-   "groups": 0,
+   "groups": 1,
    "pairs": {
     "total": 596,
     "uncovered": 60
    },
    "triples": {
-    "total": 0,
-    "uncovered": 0
+    "total": 128,
+    "uncovered": 46
    }
   },
   "ldaPredict": {
@@ -21357,6 +21762,7 @@
     "grouped": 189,
     "keep": 185,
     "family": 221,
+    "levels": 0,
     "typeMultinomial": 184,
     "alpha": 184,
     "lambda": 130,
@@ -21407,15 +21813,15 @@
     "optionsCombined": 275
    },
    "axisGaps": [],
-   "factors": 39,
+   "factors": 40,
    "groups": 5,
    "pairs": {
-    "total": 4742,
-    "uncovered": 264
+    "total": 4940,
+    "uncovered": 364
    },
    "triples": {
-    "total": 3422,
-    "uncovered": 133
+    "total": 3496,
+    "uncovered": 170
    }
   },
   "dummyCoef": {
@@ -21507,6 +21913,7 @@
     "id": 512,
     "waves": 307,
     "family": 404,
+    "levels": 0,
     "link": 239,
     "corstr": 399,
     "std.err": 240,
@@ -21578,15 +21985,15 @@
     "optionsCombined": 510
    },
    "axisGaps": [],
-   "factors": 34,
+   "factors": 35,
    "groups": 2,
    "pairs": {
-    "total": 4501,
-    "uncovered": 1310
+    "total": 4695,
+    "uncovered": 1418
    },
    "triples": {
-    "total": 1784,
-    "uncovered": 346
+    "total": 1824,
+    "uncovered": 366
    }
   },
   "geePredict": {
@@ -21886,6 +22293,7 @@
    "via": 0,
    "keys": {
     "family": 185,
+    "levels": 0,
     "typeMultinomial": 152,
     "alpha": 156,
     "lambda": 111,
@@ -21931,15 +22339,15 @@
     "optionsCombined": 230
    },
    "axisGaps": [],
-   "factors": 35,
+   "factors": 36,
    "groups": 5,
    "pairs": {
-    "total": 3483,
-    "uncovered": 220
+    "total": 3653,
+    "uncovered": 306
    },
    "triples": {
-    "total": 2904,
-    "uncovered": 133
+    "total": 2978,
+    "uncovered": 170
    }
   },
   "glmnetCoef": {
@@ -26600,6 +27008,7 @@
     "exact": 61,
     "confInt": 65,
     "confLevel": 75,
+    "levels": 0,
     "naAction": 12
    },
    "values": {
@@ -26631,15 +27040,15 @@
     "scaleTiny",
     "pow2"
    ],
-   "factors": 17,
+   "factors": 18,
    "groups": 1,
    "pairs": {
-    "total": 787,
-    "uncovered": 254
+    "total": 869,
+    "uncovered": 301
    },
    "triples": {
-    "total": 528,
-    "uncovered": 174
+    "total": 560,
+    "uncovered": 190
    }
   },
   "aov": {
@@ -27369,6 +27778,7 @@
    "via": 0,
    "keys": {
     "correct": 61,
+    "levels": 0,
     "p": 21,
     "rescaleP": 13,
     "simulatePValue": 0,
@@ -27399,15 +27809,15 @@
     "offset",
     "outlier"
    ],
-   "factors": 18,
+   "factors": 19,
    "groups": 2,
    "pairs": {
-    "total": 868,
-    "uncovered": 554
+    "total": 954,
+    "uncovered": 613
    },
    "triples": {
-    "total": 639,
-    "uncovered": 558
+    "total": 675,
+    "uncovered": 590
    }
   },
   "ciAuc": {
@@ -27521,6 +27931,7 @@
    "via": 0,
    "keys": {
     "method": 81,
+    "levels": 0,
     "confLevel": 83,
     "control": 106,
     "control.eps": 76,
@@ -27549,11 +27960,11 @@
     "single",
     "largeN"
    ],
-   "factors": 14,
+   "factors": 15,
    "groups": 0,
    "pairs": {
-    "total": 530,
-    "uncovered": 0
+    "total": 598,
+    "uncovered": 34
    },
    "triples": {
     "total": 0,
@@ -27567,7 +27978,9 @@
    ],
    "direct": 31,
    "via": 0,
-   "keys": {},
+   "keys": {
+    "levels": 0
+   },
    "values": {},
    "axes": {
     "na": 19,
@@ -27590,11 +28003,11 @@
     "offset",
     "outlier"
    ],
-   "factors": 4,
+   "factors": 5,
    "groups": 0,
    "pairs": {
-    "total": 22,
-    "uncovered": 0
+    "total": 38,
+    "uncovered": 8
    },
    "triples": {
     "total": 0,
@@ -28212,6 +28625,7 @@
     "weights": 480,
     "contrasts": 0,
     "naAction": 21,
+    "levels": 0,
     "ties": 338,
     "init": 0,
     "control": 0,
@@ -28264,15 +28678,15 @@
     "weightsExtreme",
     "singular"
    ],
-   "factors": 34,
+   "factors": 35,
    "groups": 1,
    "pairs": {
-    "total": 3574,
-    "uncovered": 2256
+    "total": 3746,
+    "uncovered": 2374
    },
    "triples": {
-    "total": 1276,
-    "uncovered": 794
+    "total": 1308,
+    "uncovered": 815
    }
   },
   "coxphResiduals": {
@@ -28472,7 +28886,8 @@
     "group": 55,
     "strata": 53,
     "rho": 89,
-    "cencode": 74
+    "cencode": 74,
+    "levels": 0
    },
    "values": {},
    "axes": {
@@ -28492,15 +28907,15 @@
    "axisGaps": [
     "single"
    ],
-   "factors": 14,
+   "factors": 15,
    "groups": 1,
    "pairs": {
-    "total": 468,
-    "uncovered": 0
+    "total": 532,
+    "uncovered": 32
    },
    "triples": {
-    "total": 111,
-    "uncovered": 0
+    "total": 119,
+    "uncovered": 4
    }
   },
   "cvmTest": {
@@ -28724,7 +29139,9 @@
    ],
    "direct": 56,
    "via": 0,
-   "keys": {},
+   "keys": {
+    "levels": 0
+   },
    "values": {},
    "axes": {
     "na": 39,
@@ -28740,11 +29157,11 @@
     "outlier": 11
    },
    "axisGaps": [],
-   "factors": 10,
+   "factors": 11,
    "groups": 0,
    "pairs": {
-    "total": 173,
-    "uncovered": 0
+    "total": 213,
+    "uncovered": 20
    },
    "triples": {
     "total": 0,
@@ -28759,7 +29176,8 @@
    "direct": 78,
    "via": 0,
    "keys": {
-    "alternative": 44
+    "alternative": 44,
+    "levels": 0
    },
    "values": {
     "alternative=greater": 15,
@@ -28777,14 +29195,17 @@
     "scaleTiny": 24,
     "pow2": 32,
     "offset": 27,
-    "outlier": 19
+    "outlier": 19,
+    "optionsCombined": 0
    },
-   "axisGaps": [],
-   "factors": 11,
+   "axisGaps": [
+    "optionsCombined"
+   ],
+   "factors": 12,
    "groups": 0,
    "pairs": {
-    "total": 253,
-    "uncovered": 0
+    "total": 301,
+    "uncovered": 24
    },
    "triples": {
     "total": 0,
@@ -28800,7 +29221,8 @@
    "via": 0,
    "keys": {
     "method": 105,
-    "altp": 80
+    "altp": 80,
+    "levels": 0
    },
    "values": {
     "method=bh": 13,
@@ -28827,11 +29249,11 @@
     "optionsCombined": 70
    },
    "axisGaps": [],
-   "factors": 13,
+   "factors": 14,
    "groups": 0,
    "pairs": {
-    "total": 502,
-    "uncovered": 0
+    "total": 570,
+    "uncovered": 34
    },
    "triples": {
     "total": 0,
@@ -29793,7 +30215,8 @@
    "direct": 117,
    "via": 0,
    "keys": {
-    "pAdjustMethod": 92
+    "pAdjustMethod": 92,
+    "levels": 0
    },
    "values": {
     "pAdjustMethod=BH": 10,
@@ -29817,14 +30240,17 @@
     "scaleTiny": 42,
     "pow2": 49,
     "offset": 49,
-    "outlier": 30
+    "outlier": 30,
+    "optionsCombined": 0
    },
-   "axisGaps": [],
-   "factors": 11,
+   "axisGaps": [
+    "optionsCombined"
+   ],
+   "factors": 12,
    "groups": 0,
    "pairs": {
-    "total": 373,
-    "uncovered": 0
+    "total": 433,
+    "uncovered": 30
    },
    "triples": {
     "total": 0,
@@ -29873,7 +30299,8 @@
    "direct": 59,
    "via": 0,
    "keys": {
-    "alternative": 31
+    "alternative": 31,
+    "levels": 0
    },
    "values": {
     "alternative=greater": 9,
@@ -29891,14 +30318,17 @@
     "scaleTiny": 18,
     "pow2": 23,
     "offset": 19,
-    "outlier": 13
+    "outlier": 13,
+    "optionsCombined": 0
    },
-   "axisGaps": [],
-   "factors": 11,
+   "axisGaps": [
+    "optionsCombined"
+   ],
+   "factors": 12,
    "groups": 0,
    "pairs": {
-    "total": 253,
-    "uncovered": 0
+    "total": 301,
+    "uncovered": 24
    },
    "triples": {
     "total": 0,
@@ -29913,6 +30343,7 @@
    "direct": 344,
    "via": 338,
    "keys": {
+    "levels": 0,
     "blocks": 128,
     "event": 137,
     "weights": 179,
@@ -29947,11 +30378,11 @@
     "optionsCombined": 264
    },
    "axisGaps": [],
-   "factors": 23,
+   "factors": 24,
    "groups": 0,
    "pairs": {
-    "total": 1635,
-    "uncovered": 0
+    "total": 1753,
+    "uncovered": 59
    },
    "triples": {
     "total": 0,
@@ -30105,7 +30536,9 @@
    ],
    "direct": 60,
    "via": 0,
-   "keys": {},
+   "keys": {
+    "levels": 0
+   },
    "values": {},
    "axes": {
     "na": 36,
@@ -30121,11 +30554,11 @@
     "outlier": 12
    },
    "axisGaps": [],
-   "factors": 10,
+   "factors": 11,
    "groups": 0,
    "pairs": {
-    "total": 173,
-    "uncovered": 0
+    "total": 213,
+    "uncovered": 20
    },
    "triples": {
     "total": 0,
@@ -30140,7 +30573,8 @@
    "direct": 60,
    "via": 0,
    "keys": {
-    "alternative": 41
+    "alternative": 41,
+    "levels": 0
    },
    "values": {
     "alternative=greater": 14,
@@ -30158,14 +30592,17 @@
     "scaleTiny": 22,
     "pow2": 25,
     "offset": 30,
-    "outlier": 17
+    "outlier": 17,
+    "optionsCombined": 0
    },
-   "axisGaps": [],
-   "factors": 11,
+   "axisGaps": [
+    "optionsCombined"
+   ],
+   "factors": 12,
    "groups": 0,
    "pairs": {
-    "total": 253,
-    "uncovered": 0
+    "total": 301,
+    "uncovered": 24
    },
    "triples": {
     "total": 0,
@@ -31447,7 +31884,8 @@
    "direct": 75,
    "via": 0,
    "keys": {
-    "weight": 51
+    "weight": 51,
+    "levels": 0
    },
    "values": {
     "weight=equal": 16,
@@ -31465,7 +31903,8 @@
     "scaleTiny": 0,
     "pow2": 0,
     "offset": 0,
-    "outlier": 0
+    "outlier": 0,
+    "optionsCombined": 0
    },
    "axisGaps": [
     "ties",
@@ -31473,13 +31912,14 @@
     "scaleTiny",
     "pow2",
     "offset",
-    "outlier"
+    "outlier",
+    "optionsCombined"
    ],
-   "factors": 5,
+   "factors": 6,
    "groups": 0,
    "pairs": {
-    "total": 54,
-    "uncovered": 0
+    "total": 78,
+    "uncovered": 12
    },
    "triples": {
     "total": 0,
@@ -31622,7 +32062,8 @@
    "keys": {
     "naAction": 12,
     "alternative": 172,
-    "exact": 144
+    "exact": 144,
+    "levels": 0
    },
    "values": {
     "naAction=fail": 6,
@@ -31653,15 +32094,15 @@
     "scaleTiny",
     "pow2"
    ],
-   "factors": 15,
+   "factors": 16,
    "groups": 1,
    "pairs": {
-    "total": 537,
-    "uncovered": 200
+    "total": 605,
+    "uncovered": 240
    },
    "triples": {
-    "total": 324,
-    "uncovered": 109
+    "total": 348,
+    "uncovered": 121
    }
   },
   "kwAllPairsConoverTest": {
@@ -31672,7 +32113,8 @@
    "direct": 153,
    "via": 0,
    "keys": {
-    "pAdjustMethod": 121
+    "pAdjustMethod": 121,
+    "levels": 0
    },
    "values": {
     "pAdjustMethod=BH": 12,
@@ -31696,14 +32138,17 @@
     "scaleTiny": 53,
     "pow2": 67,
     "offset": 63,
-    "outlier": 40
+    "outlier": 40,
+    "optionsCombined": 0
    },
-   "axisGaps": [],
-   "factors": 11,
+   "axisGaps": [
+    "optionsCombined"
+   ],
+   "factors": 12,
    "groups": 0,
    "pairs": {
-    "total": 373,
-    "uncovered": 0
+    "total": 433,
+    "uncovered": 30
    },
    "triples": {
     "total": 0,
@@ -31718,7 +32163,8 @@
    "direct": 138,
    "via": 0,
    "keys": {
-    "pAdjustMethod": 106
+    "pAdjustMethod": 106,
+    "levels": 0
    },
    "values": {
     "pAdjustMethod=BH": 14,
@@ -31741,14 +32187,17 @@
     "scaleTiny": 50,
     "pow2": 60,
     "offset": 58,
-    "outlier": 36
+    "outlier": 36,
+    "optionsCombined": 0
    },
-   "axisGaps": [],
-   "factors": 11,
+   "axisGaps": [
+    "optionsCombined"
+   ],
+   "factors": 12,
    "groups": 0,
    "pairs": {
-    "total": 353,
-    "uncovered": 0
+    "total": 411,
+    "uncovered": 29
    },
    "triples": {
     "total": 0,
@@ -31763,7 +32212,8 @@
    "direct": 71,
    "via": 0,
    "keys": {
-    "dist": 35
+    "dist": 35,
+    "levels": 0
    },
    "values": {
     "dist=Chisquare": 16,
@@ -31780,14 +32230,17 @@
     "scaleTiny": 20,
     "pow2": 21,
     "offset": 27,
-    "outlier": 15
+    "outlier": 15,
+    "optionsCombined": 0
    },
-   "axisGaps": [],
-   "factors": 11,
+   "axisGaps": [
+    "optionsCombined"
+   ],
+   "factors": 12,
    "groups": 0,
    "pairs": {
-    "total": 233,
-    "uncovered": 0
+    "total": 279,
+    "uncovered": 23
    },
    "triples": {
     "total": 0,
@@ -31803,6 +32256,7 @@
    "via": 0,
    "keys": {
     "alternative": 122,
+    "levels": 0,
     "pAdjustMethod": 150
    },
    "values": {
@@ -31834,11 +32288,11 @@
     "optionsCombined": 110
    },
    "axisGaps": [],
-   "factors": 13,
+   "factors": 14,
    "groups": 0,
    "pairs": {
-    "total": 559,
-    "uncovered": 0
+    "total": 631,
+    "uncovered": 36
    },
    "triples": {
     "total": 0,
@@ -31854,6 +32308,7 @@
    "via": 0,
    "keys": {
     "pAdjustMethod": 148,
+    "levels": 0,
     "alternative": 120
    },
    "values": {
@@ -31885,11 +32340,11 @@
     "optionsCombined": 108
    },
    "axisGaps": [],
-   "factors": 13,
+   "factors": 14,
    "groups": 0,
    "pairs": {
-    "total": 559,
-    "uncovered": 0
+    "total": 631,
+    "uncovered": 36
    },
    "triples": {
     "total": 0,
@@ -32617,6 +33072,7 @@
    "via": 0,
    "keys": {
     "pAdjustMethod": 148,
+    "levels": 0,
     "alternative": 120
    },
    "values": {
@@ -32648,11 +33104,11 @@
     "optionsCombined": 108
    },
    "axisGaps": [],
-   "factors": 13,
+   "factors": 14,
    "groups": 0,
    "pairs": {
-    "total": 559,
-    "uncovered": 0
+    "total": 631,
+    "uncovered": 36
    },
    "triples": {
     "total": 0,
@@ -32753,7 +33209,8 @@
    "direct": 81,
    "via": 0,
    "keys": {
-    "correct": 32
+    "correct": 32,
+    "levels": 0
    },
    "values": {},
    "axes": {
@@ -32767,7 +33224,8 @@
     "scaleTiny": 0,
     "pow2": 0,
     "offset": 0,
-    "outlier": 0
+    "outlier": 0,
+    "optionsCombined": 0
    },
    "axisGaps": [
     "constant",
@@ -32777,13 +33235,14 @@
     "scaleTiny",
     "pow2",
     "offset",
-    "outlier"
+    "outlier",
+    "optionsCombined"
    ],
-   "factors": 12,
+   "factors": 14,
    "groups": 0,
    "pairs": {
-    "total": 286,
-    "uncovered": 160
+    "total": 390,
+    "uncovered": 229
    },
    "triples": {
     "total": 0,
@@ -33761,6 +34220,7 @@
    "via": 0,
    "keys": {
     "alternative": 38,
+    "levels": 0,
     "naAction": 12
    },
    "values": {
@@ -33792,11 +34252,11 @@
     "pow2",
     "optionsCombined"
    ],
-   "factors": 14,
+   "factors": 15,
    "groups": 0,
    "pairs": {
-    "total": 444,
-    "uncovered": 196
+    "total": 506,
+    "uncovered": 233
    },
    "triples": {
     "total": 0,
@@ -34237,6 +34697,7 @@
    "keys": {
     "x1": 31,
     "x2": 31,
+    "levels": 0,
     "alpha": 25
    },
    "values": {},
@@ -34255,11 +34716,11 @@
     "optionsCombined": 30
    },
    "axisGaps": [],
-   "factors": 14,
+   "factors": 15,
    "groups": 0,
    "pairs": {
-    "total": 298,
-    "uncovered": 20
+    "total": 350,
+    "uncovered": 47
    },
    "triples": {
     "total": 0,
@@ -34510,7 +34971,8 @@
    "direct": 58,
    "via": 0,
    "keys": {
-    "alternative": 31
+    "alternative": 31,
+    "levels": 0
    },
    "values": {
     "alternative=greater": 10,
@@ -34528,14 +34990,17 @@
     "scaleTiny": 18,
     "pow2": 22,
     "offset": 18,
-    "outlier": 13
+    "outlier": 13,
+    "optionsCombined": 0
    },
-   "axisGaps": [],
-   "factors": 11,
+   "axisGaps": [
+    "optionsCombined"
+   ],
+   "factors": 12,
    "groups": 0,
    "pairs": {
-    "total": 253,
-    "uncovered": 0
+    "total": 301,
+    "uncovered": 24
    },
    "triples": {
     "total": 0,
@@ -34664,6 +35129,7 @@
    "keys": {
     "poolSd": 44,
     "paired": 0,
+    "levels": 0,
     "pAdjustMethod": 71,
     "alternative": 45
    },
@@ -34702,15 +35168,15 @@
     "scaleTiny",
     "pow2"
    ],
-   "factors": 16,
+   "factors": 17,
    "groups": 1,
    "pairs": {
-    "total": 877,
-    "uncovered": 378
+    "total": 965,
+    "uncovered": 431
    },
    "triples": {
-    "total": 342,
-    "uncovered": 253
+    "total": 360,
+    "uncovered": 268
    }
   },
   "pairwiseWilcoxTest": {
@@ -34727,6 +35193,7 @@
     "correct": 39,
     "confLevel": 0,
     "tolRoot": 0,
+    "levels": 0,
     "pAdjustMethod": 55,
     "alternative": 38
    },
@@ -34769,11 +35236,11 @@
     "scaleTiny",
     "pow2"
    ],
-   "factors": 20,
+   "factors": 21,
    "groups": 0,
    "pairs": {
-    "total": 1964,
-    "uncovered": 1263
+    "total": 2094,
+    "uncovered": 1352
    },
    "triples": {
     "total": 0,
@@ -35199,6 +35666,7 @@
     "time": 31,
     "status": 31,
     "group": 31,
+    "levels": 0,
     "alpha": 26
    },
    "values": {},
@@ -35217,11 +35685,11 @@
     "optionsCombined": 30
    },
    "axisGaps": [],
-   "factors": 14,
+   "factors": 15,
    "groups": 0,
    "pairs": {
-    "total": 282,
-    "uncovered": 0
+    "total": 332,
+    "uncovered": 25
    },
    "triples": {
     "total": 0,
@@ -35240,6 +35708,7 @@
     "x1": 32,
     "x2": 32,
     "failureFlag": 16,
+    "levels": 0,
     "alpha": 24
    },
    "values": {},
@@ -35258,11 +35727,11 @@
     "optionsCombined": 31
    },
    "axisGaps": [],
-   "factors": 14,
+   "factors": 15,
    "groups": 0,
    "pairs": {
-    "total": 306,
-    "uncovered": 0
+    "total": 358,
+    "uncovered": 26
    },
    "triples": {
     "total": 0,
@@ -37296,7 +37765,8 @@
     "tau": 60,
     "covariates": 64,
     "covariateNames": 36,
-    "confLevel": 69
+    "confLevel": 69,
+    "levels": 0
    },
    "values": {},
    "axes": {
@@ -37316,11 +37786,11 @@
    "axisGaps": [
     "single"
    ],
-   "factors": 14,
+   "factors": 15,
    "groups": 0,
    "pairs": {
-    "total": 412,
-    "uncovered": 0
+    "total": 472,
+    "uncovered": 30
    },
    "triples": {
     "total": 0,
@@ -37526,7 +37996,9 @@
    ],
    "direct": 59,
    "via": 0,
-   "keys": {},
+   "keys": {
+    "levels": 0
+   },
    "values": {},
    "axes": {
     "na": 39,
@@ -37542,11 +38014,11 @@
     "outlier": 12
    },
    "axisGaps": [],
-   "factors": 10,
+   "factors": 11,
    "groups": 0,
    "pairs": {
-    "total": 173,
-    "uncovered": 0
+    "total": 213,
+    "uncovered": 20
    },
    "triples": {
     "total": 0,
@@ -37685,7 +38157,8 @@
    "keys": {
     "alternative": 114,
     "method": 107,
-    "nperm": 105
+    "nperm": 105,
+    "levels": 0
    },
    "values": {
     "alternative=greater": 38,
@@ -37709,15 +38182,15 @@
     "optionsCombined": 117
    },
    "axisGaps": [],
-   "factors": 14,
+   "factors": 15,
    "groups": 1,
    "pairs": {
-    "total": 466,
-    "uncovered": 0
+    "total": 530,
+    "uncovered": 32
    },
    "triples": {
-    "total": 293,
-    "uncovered": 0
+    "total": 317,
+    "uncovered": 12
    }
   },
   "smoothRoc": {
@@ -37780,6 +38253,7 @@
     "time": 33,
     "status": 33,
     "group": 33,
+    "levels": 0,
     "alpha": 27
    },
    "values": {},
@@ -37798,11 +38272,11 @@
     "optionsCombined": 32
    },
    "axisGaps": [],
-   "factors": 14,
+   "factors": 15,
    "groups": 0,
    "pairs": {
-    "total": 282,
-    "uncovered": 0
+    "total": 332,
+    "uncovered": 25
    },
    "triples": {
     "total": 0,
@@ -37821,6 +38295,7 @@
     "x1": 31,
     "x2": 31,
     "failureFlag": 14,
+    "levels": 0,
     "alpha": 25
    },
    "values": {},
@@ -37839,11 +38314,11 @@
     "optionsCombined": 30
    },
    "axisGaps": [],
-   "factors": 14,
+   "factors": 15,
    "groups": 0,
    "pairs": {
-    "total": 306,
-    "uncovered": 0
+    "total": 358,
+    "uncovered": 26
    },
    "triples": {
     "total": 0,
@@ -38112,7 +38587,8 @@
    "direct": 234,
    "via": 0,
    "keys": {
-    "rho": 126
+    "rho": 126,
+    "levels": 0
    },
    "values": {},
    "axes": {
@@ -38126,7 +38602,8 @@
     "scaleTiny": 0,
     "pow2": 0,
     "offset": 0,
-    "outlier": 66
+    "outlier": 66,
+    "optionsCombined": 0
    },
    "axisGaps": [
     "single",
@@ -38134,13 +38611,14 @@
     "scaleHuge",
     "scaleTiny",
     "pow2",
-    "offset"
+    "offset",
+    "optionsCombined"
    ],
-   "factors": 12,
+   "factors": 14,
    "groups": 0,
    "pairs": {
-    "total": 330,
-    "uncovered": 159
+    "total": 442,
+    "uncovered": 230
    },
    "triples": {
     "total": 0,
@@ -38160,6 +38638,7 @@
     "confInt": 326,
     "times": 0,
     "group": 108,
+    "levels": 0,
     "start": 80,
     "id": 160,
     "weights": 502,
@@ -38209,15 +38688,15 @@
     "single",
     "largeN"
    ],
-   "factors": 27,
+   "factors": 28,
    "groups": 1,
    "pairs": {
-    "total": 2330,
-    "uncovered": 371
+    "total": 2470,
+    "uncovered": 444
    },
    "triples": {
-    "total": 1302,
-    "uncovered": 165
+    "total": 1344,
+    "uncovered": 186
    }
   },
   "survfitCoxph": {
@@ -38232,6 +38711,7 @@
     "confType": 97,
     "confInt": 82,
     "times": 0,
+    "levels": 0,
     "ties": 84,
     "weights": 150,
     "init": 0,
@@ -38281,11 +38761,11 @@
     "weights0",
     "weightsExtreme"
    ],
-   "factors": 30,
+   "factors": 31,
    "groups": 0,
    "pairs": {
-    "total": 3152,
-    "uncovered": 2271
+    "total": 3314,
+    "uncovered": 2390
    },
    "triples": {
     "total": 0,
@@ -38301,6 +38781,7 @@
    "via": 0,
    "keys": {
     "predictTime": 88,
+    "levels": 0,
     "cutValues": 35,
     "method": 45,
     "span": 43,
@@ -38331,15 +38812,15 @@
     "single",
     "largeN"
    ],
-   "factors": 16,
+   "factors": 17,
    "groups": 1,
    "pairs": {
-    "total": 603,
-    "uncovered": 52
+    "total": 675,
+    "uncovered": 89
    },
    "triples": {
-    "total": 186,
-    "uncovered": 11
+    "total": 198,
+    "uncovered": 17
    }
   },
   "survreg": {
@@ -38353,6 +38834,7 @@
     "weights": 250,
     "contrasts": 0,
     "naAction": 21,
+    "levels": 0,
     "dist": 278,
     "scale": 0,
     "init": 0,
@@ -38418,15 +38900,15 @@
     "singular",
     "optionsCombined"
    ],
-   "factors": 33,
+   "factors": 34,
    "groups": 4,
    "pairs": {
-    "total": 4987,
-    "uncovered": 3917
+    "total": 5191,
+    "uncovered": 4072
    },
    "triples": {
-    "total": 6664,
-    "uncovered": 6325
+    "total": 6808,
+    "uncovered": 6461
    }
   },
   "survregPredict": {
@@ -38556,7 +39038,8 @@
     "event": 38,
     "episode": 37,
     "id": 38,
-    "zero": 61
+    "zero": 61,
+    "levels": 0
    },
    "values": {},
    "axes": {
@@ -38577,11 +39060,11 @@
     "single",
     "largeN"
    ],
-   "factors": 17,
+   "factors": 18,
    "groups": 0,
    "pairs": {
-    "total": 602,
-    "uncovered": 0
+    "total": 674,
+    "uncovered": 36
    },
    "triples": {
     "total": 0,
@@ -38598,6 +39081,7 @@
    "keys": {
     "weights": 229,
     "family": 372,
+    "levels": 0,
     "link": 0,
     "epsilon": 230,
     "maxit": 218,
@@ -38669,11 +39153,11 @@
    "axisGaps": [
     "single"
    ],
-   "factors": 23,
+   "factors": 24,
    "groups": 0,
    "pairs": {
-    "total": 2242,
-    "uncovered": 440
+    "total": 2382,
+    "uncovered": 517
    },
    "triples": {
     "total": 0,
@@ -38688,7 +39172,8 @@
    "direct": 66,
    "via": 0,
    "keys": {
-    "welch": 31
+    "welch": 31,
+    "levels": 0
    },
    "values": {},
    "axes": {
@@ -38702,14 +39187,17 @@
     "scaleTiny": 20,
     "pow2": 23,
     "offset": 20,
-    "outlier": 13
+    "outlier": 13,
+    "optionsCombined": 0
    },
-   "axisGaps": [],
-   "factors": 11,
+   "axisGaps": [
+    "optionsCombined"
+   ],
+   "factors": 12,
    "groups": 0,
    "pairs": {
-    "total": 233,
-    "uncovered": 0
+    "total": 279,
+    "uncovered": 23
    },
    "triples": {
     "total": 0,
@@ -39178,7 +39666,8 @@
     "mu": 94,
     "paired": 30,
     "varEqual": 110,
-    "confLevel": 83
+    "confLevel": 83,
+    "levels": 0
    },
    "values": {
     "naAction=fail": 6,
@@ -39208,15 +39697,15 @@
     "scaleTiny",
     "pow2"
    ],
-   "factors": 18,
+   "factors": 19,
    "groups": 1,
    "pairs": {
-    "total": 991,
-    "uncovered": 347
+    "total": 1083,
+    "uncovered": 400
    },
    "triples": {
-    "total": 608,
-    "uncovered": 208
+    "total": 640,
+    "uncovered": 224
    }
   },
   "tTOST": {
@@ -39287,7 +39776,8 @@
    "direct": 36,
    "via": 0,
    "keys": {
-    "confLevel": 9
+    "confLevel": 9,
+    "levels": 0
    },
    "values": {},
    "axes": {
@@ -39301,7 +39791,8 @@
     "scaleTiny": 0,
     "pow2": 0,
     "offset": 0,
-    "outlier": 0
+    "outlier": 0,
+    "optionsCombined": 0
    },
    "axisGaps": [
     "ties",
@@ -39313,13 +39804,14 @@
     "scaleTiny",
     "pow2",
     "offset",
-    "outlier"
+    "outlier",
+    "optionsCombined"
    ],
-   "factors": 12,
+   "factors": 14,
    "groups": 0,
    "pairs": {
-    "total": 308,
-    "uncovered": 220
+    "total": 416,
+    "uncovered": 299
    },
    "triples": {
     "total": 0,
@@ -39333,7 +39825,9 @@
    ],
    "direct": 59,
    "via": 0,
-   "keys": {},
+   "keys": {
+    "levels": 0
+   },
    "values": {},
    "axes": {
     "na": 39,
@@ -39349,11 +39843,11 @@
     "outlier": 11
    },
    "axisGaps": [],
-   "factors": 10,
+   "factors": 11,
    "groups": 0,
    "pairs": {
-    "total": 173,
-    "uncovered": 0
+    "total": 213,
+    "uncovered": 20
    },
    "triples": {
     "total": 0,
@@ -39835,6 +40329,7 @@
     "ratio": 56,
     "alternative": 45,
     "confLevel": 48,
+    "levels": 0,
     "naAction": 12
    },
    "values": {
@@ -39866,11 +40361,11 @@
     "scaleTiny",
     "pow2"
    ],
-   "factors": 16,
+   "factors": 17,
    "groups": 0,
    "pairs": {
-    "total": 743,
-    "uncovered": 309
+    "total": 823,
+    "uncovered": 357
    },
    "triples": {
     "total": 0,
@@ -40050,6 +40545,7 @@
     "confInt": 130,
     "confLevel": 132,
     "tolRoot": 0,
+    "levels": 0,
     "naAction": 12
    },
    "values": {
@@ -40085,15 +40581,15 @@
     "scaleTiny",
     "pow2"
    ],
-   "factors": 21,
+   "factors": 22,
    "groups": 1,
    "pairs": {
-    "total": 1752,
-    "uncovered": 854
+    "total": 1874,
+    "uncovered": 931
    },
    "triples": {
-    "total": 648,
-    "uncovered": 235
+    "total": 672,
+    "uncovered": 247
    }
   },
   "wilcoxTOST": {
@@ -40155,7 +40651,8 @@
    "direct": 66,
    "via": 0,
    "keys": {
-    "alternative": 28
+    "alternative": 28,
+    "levels": 0
    },
    "values": {
     "alternative=greater": 14,
@@ -40172,14 +40669,17 @@
     "scaleTiny": 17,
     "pow2": 20,
     "offset": 22,
-    "outlier": 15
+    "outlier": 15,
+    "optionsCombined": 0
    },
-   "axisGaps": [],
-   "factors": 11,
+   "axisGaps": [
+    "optionsCombined"
+   ],
+   "factors": 12,
    "groups": 0,
    "pairs": {
-    "total": 233,
-    "uncovered": 0
+    "total": 279,
+    "uncovered": 23
    },
    "triples": {
     "total": 0,

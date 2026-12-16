@@ -105,7 +105,7 @@ export {
 export { aov, TukeyHSD, zTest, type TukeyHSDOptions, type TukeyHSDResult, type ZTestOptions } from "../htest/aov.js";
 export type { GroupLabel, GroupLevelsOptions } from "../htest/groups.js";
 export type { FormulaGroupLevelsOptions } from "../htest/testFormula.js";
-export { LevelsError, type LevelValue, type LevelsOption, type LevelsErrorId } from "../internal/levels.js";
+export type { LevelValue, LevelsOption, LevelsErrorId } from "../internal/levels.js";
 export { lm, confint, predict, type LmOptions, type LmResult, type ConfintOptions, type PredictOptions } from "../models/lm.js";
 export {
   lmHatvalues, lmRstandard, lmRstudent, lmCooksDistance, type LmRstandardOptions,

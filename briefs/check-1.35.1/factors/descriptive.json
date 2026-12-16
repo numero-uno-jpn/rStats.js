@@ -482,7 +482,7 @@
     "split": {
       "axes": ["na","single","smallN","constant","ties","scaleHuge","scaleTiny","optionsCombined"],
       "axesEdited": true,
-      "groups": [],
+      "groups": [["drop","levels"]],
       "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"impossible input: one sample cannot be both single and smallN"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"impossible input: one sample cannot be both single and ties"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"impossible input: one sample cannot be both single and constant"},{"levels":{"@constant":"yes","@ties":"yes"},"reason":"impossible input: one sample cannot be both constant and ties"}],
       "factors": {
         "drop": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},

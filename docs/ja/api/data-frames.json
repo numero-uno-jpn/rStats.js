@@ -54,25 +54,10 @@
     "en": "A value of a level in the `levels` option: matched by its text as R's `as.character` writes it, so `true` and\n`\"TRUE\"` are the same value, as are `1` and `\"1\"`.",
     "ja": "`levels` オプションの水準の値です。R の `as.character` が書く文字で照合するので、`true` と\n`\"TRUE\"` は同じ値で、`1` と `\"1\"` も同じ値です。"
   },
-  "LevelsError#summary": {
-    "hash": "b945948f9dfe",
-    "en": "An error of the `levels` option or of the values it codes: a RangeError (a TypeError's cases, a list that is not an\narray or values of mixed types, are RangeErrors too, so that one class catches them) with the identifier of its\nmessage and the parameters of the text, for a translation (the input errors of rstats-ui).",
-    "ja": "`levels` オプション、またはそれが符号化する値のエラーです。RangeError で (TypeError に当たる場合、つまり\n配列でない並びや種類の混ざった値も RangeError にし、1 つのクラスで捕まえられるようにします)、メッセージの\n識別子と文の引数を持ちます。翻訳のためです (rstats-ui の入力エラーと同じ)。"
-  },
-  "LevelsError.messageId#summary": {
-    "hash": "f9ed300d0b50",
-    "en": "The identifier of the message, such as `\"levels.unlisted\"`",
-    "ja": "メッセージの識別子です。`\"levels.unlisted\"` などです。"
-  },
-  "LevelsError.params#summary": {
-    "hash": "d2e3586fa1ee",
-    "en": "The parameters of the message: `fn`, `name`, `levels`, `found` and others by message",
-    "ja": "メッセージの引数です: `fn`、`name`、`levels`、`found` と、メッセージごとのほかのもの"
-  },
   "LevelsErrorId#summary": {
-    "hash": "1632592c40c2",
-    "en": "The identifiers of the messages of a LevelsError, for a translation of its text (as the input errors of rstats-ui)",
-    "ja": "LevelsError のメッセージの識別子です。その文の翻訳のためです (rstats-ui の入力エラーと同じ)"
+    "hash": "a0e5e5c7a586",
+    "en": "The identifiers of the messages of the errors of the `levels` option, for a translation of their text (as the input\nerrors of rstats-ui): such an error is a RangeError whose `name` is `\"LevelsError\"`, with `messageId` (one of these)\nand `params` (`fn`, `name`, `levels`, `found` and others by message).",
+    "ja": "`levels` オプションのエラーのメッセージの識別子です。その文の翻訳のためです (rstats-ui の\n入力エラーと同じ): そのエラーは `name` が `\"LevelsError\"` の RangeError で、`messageId` (このどれか)\nと `params` (`fn`、`name`、`levels`、`found` と、メッセージごとのほかのもの) を持ちます。"
   },
   "LevelsOption#summary": {
     "hash": "d096d6d38ecb",
