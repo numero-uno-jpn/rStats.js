@@ -931,3 +931,10 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
 - Choice U31 (推奨で実装): 台帳の接頭辞 DU。他の案: 分野ごとの新しい接頭辞 (MT10 のように既存の分野の続き)。理由: EV・OR・PF・
   EM のように、見つけた作業ごとにまとまった接頭辞にしてきたため。docs/reliability.md は公開の手順で生成するので触っていない
   (EM1 のときと同じ)。
+
+### 6. 仕上げ
+- typecheck (`tsc --noEmit`) 通過。spec:validate 通過、`scaffold.mjs --check` は差なし (既存の tTest の paired の drift 警告
+  1 件だけ)。api-ja-extract は未訳 0・stale 0。differences check ok (1494 項目)。
+- 全体の試験 (Node 24): **1135 ファイル・13298 成功・34 skip・失敗 0** (642 秒)。Node 22・Linux は流していない (公開の前に)。
+- この段の Choices (推奨で実装、ユーザーの確認待ち): U28 式の dataUsage の subject は start があるときだけ、U29 id と
+  frailty()・tt() はエラー、U30 id で robust の fit への survfitCoxph はエラー、U31 台帳の接頭辞 DU。
