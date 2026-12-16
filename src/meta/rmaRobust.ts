@@ -435,5 +435,5 @@ export function predictRmaMv(fit: RmaMvResult, options: PredictRmaMvOptions = {}
     out["pi.lb"].push(pred - crit * sp); out["pi.ub"].push(pred + crit * sp); out["tau2.level"].push(tl); out["gamma2.level"].push(gl);
   });
   void pchisq; void pnorm;
-  return out;
+  return inheritUsage(out, [fit]);
 }

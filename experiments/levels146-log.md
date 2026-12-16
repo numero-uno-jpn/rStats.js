@@ -417,3 +417,61 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   `nobs` = 2 (イベント数、R の慣習)。survfit (NA なし): n = 9、n.id = 6。→ unit row、parts.subject に対象者の数。
 - lmer: nobs 9 (12 − 3)、ngrps 4 (応答がすべて NA の群 z が消える)。
 - Wilcoxon の符号順位の差 0 は R が順位から外す (V = 17.5)。dataUsage では除外に数えない (Choice U で扱う)。
+
+## 2026-12-16 (セッション 86、実装のエージェント) — 区切り 1〜4: 型・仕組み・modelFrame・検定の補助・単位と派生の結果
+
+### 区切り 1: 型と仕組み (src/internal/dataUsage.ts、新規)
+- 公開の型 `DataUsage`・`DataDrop`・`DataUsageUnit`・`DataDropReason`・`DataUsageResult` (TSDoc 英語、@category Hypothesis
+  tests)。`HTest` と `NaActionResult` が `DataUsageResult` を継ぐ (結果の型に `dataUsage?` が出る)。他の結果の型への追加は
+  未 (下の「次に渡すこと」)。
+- その場の受け皿 `Usage` (行ごとに最初の理由と変数の並び、`parts`、`Usage.ofSamples` = 別々に与えた標本 x・y・リストの和)。
+  `build()` は除いた行を昇順に、(理由, 変数の並び) ごとにまとめる。`nUsed = nInput − 除いた行の数` (重み 0 も数える)。
+- 集め方の判断 (設計書 3 節からの変更、Choice U1): 警告と同じく**関数が受け皿を作って渡す**形にした。設計書は「出口の
+  reported() が付ける」だったが、JavaScript には入口の印がないため、throw した呼び出しの記録が次の呼び出しに混ざる (例:
+  tTest([1, NaN]) が dropNaN の後で「not enough observations」)。warnings.ts の `withWarnings` と同じく try/finally の
+  `withUsage(sink, f)` で、遠い所 (design の中の modelFrame) だけがその場の受け皿に書く。出口の付け方は 3 つ:
+  - `attachUsage(result, usage)` (検定の出口)、`recordNaAction(...)` (当てはめの出口、既存の naAction と同じ行から作る)、
+  - `reported(source, result, ...given)` が given (渡された当てはめ) の dataUsage を写す (`inheritUsage`、複数なら parts
+    "1"・"2"…)。これで summary・anova・predict など reported に当てはめを渡す派生の結果は自動で埋まる。
+  - 入れ子: `unreported(f)` の間は受け皿を外す (内側の行は外側の入力の行ではない)。内側の公開関数の結果に付いた
+    dataUsage は外側が `attachUsage` で置き換える (式の検定 → ベクトルの形、など)。
+- 対象の関数の一覧: `experiments/levels146/06-datausage/{list-exports,classify,targets}.mjs` → `targets.json`。全 923 関数の
+  うち **299 関数** (検定 109・当てはめ 55・派生 135)。分類は型の形 (p 値・係数・naAction・当てはめを受ける引数) で機械に
+  出し、境目を手で決めた (Choices U2〜)。
+
+### 区切り 2: modelFrame の経路
+- modelFrame が、受け皿があり行数が同じとき、除いた行に理由を記録: 変数ごとの missing、並びにない値は notInLevels、
+  重みの NaN は missingWeight、重み 0 (行は残る) は zeroWeight。重みの変数名は R の model frame と同じ "(weights)"。
+- 当てはめ: `withNaAction` が関数 (thunk) を受けたら受け皿の中で当てはめる (12 の当てはめを `() =>` に機械で書き換え)。
+  自前の frame を持つ当てはめ (nls・survreg など) のために `formulaMissing` (式の列から理由を補う) を `explain` で渡す。
+  `recordNaAction` は naAction (R と同じ形、変えていない) と dataUsage を**同じ rows・nInput から**作る (`fitUsage`:
+  使っていない行 = 除いた行、理由は受け皿から、無ければ "missing")。lm・glm・aov は design を `frameUsage` で包む。
+  行列の形 (lm・glm) は `rowUsage`。
+- 持ち越しの TODO (並びにない値 + naAction "fail"): R の probe で t.test・kruskal.test の式・lm がすべてエラーと確認。
+  当てはめは既に naFail でエラーだった。検定の式は `testFormulaData` (受け皿つき) で「fail かつ 1 行でも除いた」ときに
+  "missing values in object"。modelFrame の TODO コメントは消した。
+- 式を受ける検定 (13): 受け皿の数え方 (データの行) で、内側のベクトルの呼び出しの数え方を置き換える。対の式
+  (Pair(a, b) ~ 1) は unit "pair"・incompletePair に変換 (`asPairs`)。Friedman・Quade・Page の式はデータの行を上に、
+  内側のブロックの数え方を parts.block に (`rowsWithInner`)。
+
+### 区切り 3: 検定の補助と、その場の除去
+- `dropNaN(x, sink?, variable?)`・`completePairs(x, y, sink?, reason?, names?)`・`completeRows(y, sink?)` に受け皿の引数
+  (省略可、既存の呼び出しは不変)。`labelledGroups` は結果に `usage` (x, g の形: 入力の行と群ごとの parts、群名の欠測は
+  missingLabel。リストの形: 標本ごとの parts、行番号は標本の中)。`keptValues`・`pairUsage`・`labelPairUsage`・
+  `sampleUsage`・`columnsUsage`・`keptUsage` (使った行が分かる当てはめ)・`countEntries` を足した。
+- その場の除去は、計算を変えないよう**元のフィルタはそのまま残し、横で数える**形にした (挙動を変えない方)。
+- 多重比較は `Layout` に usage を持たせ、`allPairs`・`manyOne` が付ける (14 関数が一度に埋まる)。
+- 数の表 (分割表・成功数と試行数) の単位は**与えた数の個数** (セル・群) にした (Choice U3)。
+
+### 区切り 4: 単位と、当てはめから作る結果
+- 対 (pair)・ブロック (block)・メタ分析 (study: meta の TE/seTE から `withStudies`、metafor は k、rmaMv は行、
+  netmeta は比較の行)・生存時間 (row と parts.subject: coxph・survfit の counting process。R の n.id と一致)・混合モデル
+  (parts に群の因子ごと、unit subject、R の ngrps と一致)・aovEz (行と parts.subject、欠けたセルの ID の行は
+  emptyGroup)。
+- 派生の結果: reported(…, fit) は自動。渡さないもの (confint・emmeans 一族・influence・clm 系・mixed の confint/predict・
+  step など 60 余り) は出口の return を機械で `inheritUsage(…, [fit])` に包んだ (`/tmp` の補助、return の解析は入れ子の
+  関数を除く)。ranktest は reported に内側の corTest の結果を渡していたため、写すと corTest の行が付く。外側で計算し直した
+  (この型の given は他に無いことを機械で確かめた: given の一覧は fit・...fits・m・model・grid など渡された当てはめだけ)。
+- 一時的な事故: 機械で import を足す所が option-keys.mjs の生成ブロックの中だった。ブロックの外へ移す修正の 1 回目は、
+  生成ブロックにもとからある import (isOptionsObject など) まで外へ出し、触っていない 6 ファイルも変えた → 6 ファイルを
+  戻し、開始時 4b300def4 の生成ブロックと突き合わせて全ファイルを直した (ブロックは開始時とすべて同一を確認)。
