@@ -26,6 +26,10 @@ assert.equal(evaluatePreflightExpression("anyDuplicated(x)", { x: [0, -0] }), fa
 assert.equal(evaluatePreflightExpression("anyDuplicated(x)", { x: [0, 0] }), true);
 assert.equal(evaluatePreflightExpression("options.x != null", { options: { x: null } }), false);
 assert.equal(evaluatePreflightExpression("length(x) == 1", { x: 2 }), true);
+assert.equal(evaluatePreflightExpression("not isFinite(x)", { x: "0.39" }), true);
+assert.equal(evaluatePreflightExpression("not isFinite(x)", { x: NaN }), true);
+assert.equal(evaluatePreflightExpression("not isFinite(x)", { x: Infinity }), true);
+assert.equal(evaluatePreflightExpression("isFinite(x)", { x: 0.39 }), true);
 assert.equal(evaluatePreflightExpression("n < 1", { n: undefined }, { requires: ["n"] }), false);
 assert.equal(evaluatePreflightExpression("n < 1", { n: PREFLIGHT_UNKNOWN }, { requires: ["n"] }), undefined);
 console.log("preflight expression self-tests passed");
