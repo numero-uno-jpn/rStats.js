@@ -997,14 +997,9 @@
         {
           "index": 1,
           "when": "x contains a missing rating while lmer is false",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "anyMissing(x)",
-            "requires": [],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The missing-rating condition applies only when `lmer` is false. A bare `anyMissing(x)` also flags missing ratings on the `lmer: true` path that explicitly accepts them; retain the conditional rule in the function validator."
           }
         },
         {
@@ -1919,14 +1914,9 @@
         {
           "index": 3,
           "when": "a kept row of y contains an infinite value",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "not allFinite(y) and not anyMissing(y)",
-            "requires": [],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The check is on rows retained after missing-row filtering. Applying the aggregate to the original y either suppresses an infinite value when another row contains a missing value or inspects rows that will be discarded; the DSL cannot perform the same row selection."
           }
         },
         {
