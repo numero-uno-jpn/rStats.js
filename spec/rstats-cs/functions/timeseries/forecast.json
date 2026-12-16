@@ -24,8 +24,17 @@
             "description": "Numeric time series or a supported fitted time-series model.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric time series or a supported fitted time-series model."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -207,7 +216,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "forecastFromArima: 'h' must be at least 1"
+        "observedMessage": "forecastFromArima: 'h' must be at least 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.h < 1",
+          "requires": [
+            "options.h"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "h is below 1 for a raw series forecast with ets",
@@ -241,7 +262,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Forecast horizon out of bounds"
+        "observedMessage": "Forecast horizon out of bounds",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.h < 1",
+          "requires": [
+            "options.h"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the object is neither a supported model nor a numeric series",
@@ -261,7 +294,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "forecast: unsupported object"
+        "observedMessage": "forecast: unsupported object",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "forecast condition 2 (the object is neither a supported model nor a numeric series): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -396,6 +434,7 @@
     "tests": [
       "test/check1351Fixes-p2f.test.ts",
       "test/forecastSimple.test.ts",
+      "test/formatB2146-stage1.test.ts",
       "test/plot.test.ts",
       "test/resultWarnings134b.test.ts"
     ],

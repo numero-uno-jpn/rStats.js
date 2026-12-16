@@ -24,8 +24,19 @@
             "description": "An array of samples, or one sample with group labels `g`.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "group",
+            "acceptedScales": [
+              "binary",
+              "nominal",
+              "ordinal"
+            ],
+            "notes": [
+              "Semantic evidence: An array of samples, or one sample with group labels `g`."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -90,7 +101,18 @@
                 }
               }
             ],
+            "dataRole": "group",
+            "acceptedScales": [
+              "binary",
+              "nominal",
+              "ordinal"
+            ],
+            "notes": [
+              "Semantic evidence: Group labels, parallel to `x` (or the options, when `x` is an array of samples).\n\nThere is also a formula form, `onewayTest(\"y ~ A + B\", data, options)` (next overload)."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
@@ -287,6 +309,32 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: OnewayTestOptions): OnewayTestResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "group",
+            "acceptedScales": [
+              "nominal",
+              "ordinal",
+              "binary"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -315,7 +363,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -348,7 +409,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "not enough groups"
+        "observedMessage": "not enough groups",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For onewayTest, fewer, two, groups, given must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"not enough groups\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a group has fewer than two observations",
@@ -374,7 +440,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "not enough observations"
+        "observedMessage": "not enough observations",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For onewayTest, group, fewer, two, observations must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"not enough observations\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "all groups are constant, so the pooled within-group variance is 0",
@@ -400,7 +471,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For onewayTest, all, groups, constant, so must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"the pooled within-group variance is 0\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the Welch test is used and two or more groups are constant while the within-group variance is positive",
@@ -431,7 +507,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Welch's test is not defined with two or more constant groups"
+        "observedMessage": "Welch's test is not defined with two or more constant groups",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For onewayTest, Welch, test, used, two must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"Welch's test is not defined with two or more constant groups\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a formula variable has a missing value and naAction is \"fail\"",
@@ -466,7 +547,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing values in object"
+        "observedMessage": "missing values in object",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For onewayTest, formula, variable, missing, value must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"missing values in object\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

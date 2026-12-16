@@ -1,0 +1,5 @@
+{"experiment":"fuzz1351-tests-Csurv","fn":"survSplit","index":308,"property":"length-mismatch-silent","opts":{"event":"ev","episode":"ep","id":"subj","zero":0,"cut":["8.0108642578125001e-306","1.0204315185546875e-305"]},"detail":{"short":"data.names"}}
+{"experiment":"fuzz1351-tests-Csurv","fn":"survSplit","index":318,"property":"length-mismatch-silent","opts":{"cut":["3.8146972656250001e-306","6.3896179199218747e-306"]},"detail":{"short":"data.names"}}
+{"experiment":"fuzz1351-tests-Csurv","fn":"survSplit","index":337,"property":"length-mismatch-silent","opts":{"event":"ev","zero":0,"cut":["100000000"]},"detail":{"short":"data.names"}}
+{"experiment":"fuzz1351-tests-Csurv","fn":"survSplit","index":347,"property":"length-mismatch-silent","opts":{"start":"from","end":"to","zero":2,"cut":["100000000"]},"detail":{"short":"data.names"}}
+{"experiment":"fuzz1351-tests-Csurv","fn":"survSplit","index":356,"property":"length-mismatch-silent","opts":{"id":"subj","zero":0,"cut":["1.2159347534179687e+294","3.6621093749999999e+294"]},"detail":{"short":"data.names"}}

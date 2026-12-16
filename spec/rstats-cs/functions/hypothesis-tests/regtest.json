@@ -86,10 +86,19 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "frequency",
+                "acceptedScales": [
+                  "count"
+                ],
+                "notes": [
+                  "Semantic evidence: The predictor: the standard error \"sei\" (default), the variance \"vi\", or from the sample sizes `ni`: \"ni\", \"ninv\"\n(1 / ni), \"sqrtni\" (the square root of ni) or \"sqrtninv\" (1 / sqrt(ni))."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "acceptedValues": "typescript",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -107,9 +116,18 @@
                 "conditional": "predictor == \"ni\" or predictor == \"ninv\" or predictor == \"sqrtni\" or predictor == \"sqrtninv\"",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "frequency",
+                "acceptedScales": [
+                  "count"
+                ],
+                "notes": [
+                  "Semantic evidence: The sample sizes of the studies, for the predictors \"ni\", \"ninv\", \"sqrtni\" and \"sqrtninv\" (as metafor's `ni`)."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -233,10 +251,19 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "frequency",
+                "acceptedScales": [
+                  "count"
+                ],
+                "notes": [
+                  "Semantic evidence: The predictor: the standard error \"sei\" (default), the variance \"vi\", or from the sample sizes `ni`: \"ni\", \"ninv\"\n(1 / ni), \"sqrtni\" (the square root of ni) or \"sqrtninv\" (1 / sqrt(ni))."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "acceptedValues": "typescript",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -254,9 +281,18 @@
                 "conditional": "predictor == \"ni\" or predictor == \"ninv\" or predictor == \"sqrtni\" or predictor == \"sqrtninv\"",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "frequency",
+                "acceptedScales": [
+                  "count"
+                ],
+                "notes": [
+                  "Semantic evidence: The sample sizes of the studies, for the predictors \"ni\", \"ninv\", \"sqrtni\" and \"sqrtninv\" (as metafor's `ni`)."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -329,7 +365,7 @@
             }
           }
         ],
-        "tsSignature": "(x: RmaResult | readonly number[], viOrOptions?: RegtestOptions | readonly number[], maybeOptions?: RegtestOptions): { model: string; predictor: string; zval: number; pval: number; dfs: number; est: number; \"ci.lb\": number; \"ci.ub\": number; warnings: string[]; fit?: RmaResult; }",
+        "tsSignature": "(x: RmaResult | readonly number[], viOrOptions?: RegtestOptions | readonly number[], maybeOptions?: RegtestOptions): { model: string; predictor: string; zval: number; pval: number; dfs: number; est: number; \"ci.lb\": number; \"ci.ub\": number; warnings: string[]; fit?: RmaResult; dataUsage?: DataUsage; }",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -353,7 +389,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -382,7 +431,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "yi and vi must have equal lengths and at least two studies"
+        "observedMessage": "yi and vi must have equal lengths and at least two studies",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The regtest condition depends on the derived quantity fewer, two, studies, supplied after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"yi and vi must have equal lengths and at least two studies\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a study effect estimate is NA, NaN or infinite",
@@ -405,7 +459,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The regtest condition is based on the retained set after study, effect, estimate, NA are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"NA/NaN/Inf in foreign function call (arg 1)\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "predictor is not one of the allowed values",
@@ -429,7 +488,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a sample-size predictor is used without ni",
@@ -453,7 +517,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For regtest, sample, size, predictor, used must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"No sample size information available to use this predictor.\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "ni does not have one value per study",
@@ -481,7 +550,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The regtest condition concerns ni, does, one, value in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"ni must have one value per study\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -794,6 +868,7 @@
   "verification": {
     "tests": [
       "test/cs145Lib.test.ts",
+      "test/dataUsage146.test.ts",
       "test/debug144.test.ts",
       "test/fix135-meta.test.ts",
       "test/fuzz135-meta.test.ts",

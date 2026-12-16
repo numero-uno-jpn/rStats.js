@@ -324,7 +324,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -364,7 +377,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The netmeta condition depends on the derived quantity standard, error, zero, negative after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"TE must be finite and seTE positive\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a treatment effect is NaN or infinite",
@@ -397,7 +415,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The netmeta condition is based on the retained set after treatment, effect, NaN, infinite are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"TE must be finite and seTE positive\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the input arrays have different lengths",
@@ -433,7 +456,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "netmeta: the inputs must have the same length"
+        "observedMessage": "netmeta: the inputs must have the same length",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The netmeta condition depends on the derived quantity input, arrays, different, lengths after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"netmeta: the inputs must have the same length\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "treat1 and treat2 are identical in a comparison",
@@ -465,7 +493,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "netmeta: treat1 and treat2 must differ"
+        "observedMessage": "netmeta: treat1 and treat2 must differ",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The netmeta condition depends on the derived quantity treat1, treat2, identical, comparison after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"netmeta: treat1 and treat2 must differ\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the network consists of more than one subnetwork",
@@ -502,7 +535,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "netmeta: the network is not connected (see netconnection)"
+        "observedMessage": "netmeta: the network is not connected (see netconnection)",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The netmeta condition depends on the derived quantity network, consists, more, one after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"netmeta: the network is not connected (see netconnection)\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "referenceGroup does not match any treatment label",
@@ -542,7 +580,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Admissible values for argument 'reference.group':\n  'A' - 'B' - 'C'\n  (unmatched value: 'Z')"
+        "observedMessage": "Admissible values for argument 'reference.group':\n  'A' - 'B' - 'C'\n  (unmatched value: 'Z')",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "For netmeta, referenceGroup, does, match, any must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"Admissible values for argument 'reference.group':\n  'A' - 'B' - 'C'\n  (unmatched value: 'Z')\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "tau2 is negative",
@@ -582,7 +625,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Argument 'tau2' must be larger equal 0."
+        "observedMessage": "Argument 'tau2' must be larger equal 0.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The recorded error trigger for netmeta#6 evaluates false under `tau2 < 0`, so the expression misses the observed condition \"tau2 is negative\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a confidence level is not strictly between 0 and 1",
@@ -622,7 +670,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Argument 'level' must be a numeric between 0 and 1."
+        "observedMessage": "Argument 'level' must be a numeric between 0 and 1.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For netmeta, confidence, level, strictly, between must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"Argument 'level' must be a numeric between 0 and 1.\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

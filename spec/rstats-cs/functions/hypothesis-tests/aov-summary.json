@@ -130,7 +130,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -157,7 +170,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "aovSummary() needs a fit from aov() with a formula"
+        "observedMessage": "aovSummary() needs a fit from aov() with a formula",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The aovSummary check requires fit as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"aovSummary() needs a fit from aov() with a formula\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "fit is an object without an effects array, such as a plain object that is not a fit from aov() with a formula",
@@ -175,7 +193,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "aovSummary() needs a fit from aov() with a formula"
+        "observedMessage": "aovSummary() needs a fit from aov() with a formula",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The aovSummary check requires fit, object, without, effects as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"aovSummary() needs a fit from aov() with a formula\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

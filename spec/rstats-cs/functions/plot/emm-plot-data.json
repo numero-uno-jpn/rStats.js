@@ -256,7 +256,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "emmPlotData: the first argument must be a grid from emmeans"
+        "observedMessage": "emmPlotData: the first argument must be a grid from emmeans",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "emmPlotData condition 0 (the first argument is not a grid from emmeans): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "level is not strictly between 0 and 1",
@@ -306,7 +311,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'level' must be between 0 and 1"
+        "observedMessage": "'level' must be between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.level <= 0 or options.level >= 1",
+          "requires": [
+            "options.level"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not known to emmPlotData",
@@ -356,7 +373,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for emmPlotData (known: level, type, adjust, comparisons, comparisonAdjust, alpha)"
+        "observedMessage": "unknown option 'foo' for emmPlotData (known: level, type, adjust, comparisons, comparisonAdjust, alpha)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

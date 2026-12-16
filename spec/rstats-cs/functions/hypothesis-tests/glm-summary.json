@@ -99,7 +99,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -148,7 +161,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for glmSummary (known: dispersion)"
+        "observedMessage": "unknown option 'foo' for glmSummary (known: dispersion)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "an option name other than those known for glmSummary is given: this requires data-structure inspection or a computation outside the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -244,8 +262,10 @@
   },
   "verification": {
     "tests": [
+      "test/dataUsage146.test.ts",
       "test/degenerate134-models.test.ts",
       "test/fix135-models.test.ts",
+      "test/formatB2146-stage1.test.ts",
       "test/fuzz135-models.test.ts",
       "test/fuzz1351-regression-glmfam.test.ts",
       "test/fuzz1351-regression-glmnb.test.ts",

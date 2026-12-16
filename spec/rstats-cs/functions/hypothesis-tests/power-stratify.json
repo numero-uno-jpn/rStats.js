@@ -271,7 +271,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "powerStratify: 'n' must be positive and finite"
+        "observedMessage": "powerStratify: 'n' must be positive and finite",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "n <= 0",
+          "requires": [
+            "n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the sum of g P (1 - P) V is not positive, for example when timeUnit is below 1 so that the entry period is negative",
@@ -303,7 +315,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "powerStratify: the formula's fraction of events is not positive (timeUnit too short: entry over timeUnit − 1)"
+        "observedMessage": "powerStratify: the formula's fraction of events is not positive (timeUnit too short: entry over timeUnit − 1)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The powerStratify condition depends on the derived quantity sum, g, P, V after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"powerStratify: the formula's fraction of events is not positive (timeUnit too short: entry over timeUnit − 1)\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

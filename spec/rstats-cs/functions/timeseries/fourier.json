@@ -216,7 +216,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "fourier: 'frequency' must be positive"
+        "observedMessage": "fourier: 'frequency' must be positive",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.frequency <= 0",
+          "requires": [
+            "options.frequency"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "K is below 1",
@@ -238,7 +250,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "fourier: 'K' must be at least 1"
+        "observedMessage": "fourier: 'K' must be at least 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.K < 1",
+          "requires": [
+            "options.K"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n is below 1",
@@ -260,7 +284,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'ts' object must have one or more observations"
+        "observedMessage": "'ts' object must have one or more observations",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.n < 1",
+          "requires": [
+            "options.n"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "h is given and below 1",
@@ -283,7 +319,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "fourier: 'h' must be at least 1"
+        "observedMessage": "fourier: 'h' must be at least 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.h < 1",
+          "requires": [
+            "options.h"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "K is greater than frequency / 2",
@@ -305,7 +353,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "K must be not be greater than period/2"
+        "observedMessage": "K must be not be greater than period/2",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.K > options.frequency / 2",
+          "requires": [
+            "options.K",
+            "options.frequency"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not recognised",
@@ -328,7 +389,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'bogus' for fourier (known: frequency, K, n, h)"
+        "observedMessage": "unknown option 'bogus' for fourier (known: frequency, K, n, h)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

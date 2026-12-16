@@ -320,7 +320,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "wpCorrelation: exactly one of 'n', 'r', 'power' and 'alpha' must be left out (or null)"
+        "observedMessage": "wpCorrelation: exactly one of 'n', 'r', 'power' and 'alpha' must be left out (or null)",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The recorded error trigger for wpCorrelation#0 evaluates false under `(options.n == null and options.r != null and options.power != null and options.alpha != null) or (options.r == null and options.n != null and options.power != null and options.alpha != null) or (options.power == null and options.n != null and options.r != null and options.alpha != null) or (options.alpha == null and options.n != null and options.r != null and options.power != null)`, so the expression misses the observed condition \"not exactly one of n, r, power and alpha is left out or null\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "p is negative or not an integer",
@@ -343,7 +348,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "wpCorrelation: 'p' (the number of variables partialled out) must be a non-negative integer"
+        "observedMessage": "wpCorrelation: 'p' (the number of variables partialled out) must be a non-negative integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.p < 0 or not isInteger(options.p)",
+          "requires": [
+            "options.p"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "rho0 is not strictly between -1 and 1",
@@ -366,7 +383,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "wpCorrelation: 'rho0' must be strictly between -1 and 1"
+        "observedMessage": "wpCorrelation: 'rho0' must be strictly between -1 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.rho0 <= -1 or options.rho0 >= 1",
+          "requires": [
+            "options.rho0"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alpha is given but not strictly between 0 and 1",
@@ -388,7 +417,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "wpCorrelation: 'alpha' must be strictly between 0 and 1"
+        "observedMessage": "wpCorrelation: 'alpha' must be strictly between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.alpha != null and (options.alpha <= 0 or options.alpha >= 1)",
+          "requires": [
+            "options.alpha"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "power is given but not strictly between 0 and 1",
@@ -410,7 +451,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "wpCorrelation: 'power' must be strictly between 0 and 1"
+        "observedMessage": "wpCorrelation: 'power' must be strictly between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.power != null and (options.power <= 0 or options.power >= 1)",
+          "requires": [
+            "options.power"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n is not at least 4 or does not exceed 3 + p",
@@ -432,7 +485,20 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.n != null and (options.n < 4 or options.n <= 3 + options.p)",
+          "requires": [
+            "options.n",
+            "options.p"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "r is outside [-1, 1]",
@@ -454,7 +520,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "wpCorrelation: 'r' must be between -1 and 1"
+        "observedMessage": "wpCorrelation: 'r' must be between -1 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.r != null and (options.r < -1 or options.r > 1)",
+          "requires": [
+            "options.r"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alternative is not one of the listed choices",
@@ -477,7 +555,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “two.sided”, “less”, “greater”"
+        "observedMessage": "'arg' should be one of “two.sided”, “less”, “greater”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition is an option-choice or primitive field validation already handled by the form validator.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

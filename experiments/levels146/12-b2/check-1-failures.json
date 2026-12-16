@@ -1,0 +1,78 @@
+[
+ {
+  "test": "test/format.test.ts > families rma",
+  "message": "Error: Snapshot `families > rma 1` mismatched"
+ },
+ {
+  "test": "test/format.test.ts > families metagen",
+  "message": "Error: Snapshot `families > metagen 1` mismatched"
+ },
+ {
+  "test": "test/formatB2146-stage1.test.ts > format 1.46.0 b2, stage 1 formats the reference binomial glm summary with coefficient names",
+  "message": "AssertionError: expected 'Coefficients:\\n             estimate …' to contain 'covUnscaled'"
+ },
+ {
+  "test": "test/formatB2146-stage1.test.ts > format 1.46.0 b2, stage 1 combines ARIMA and ETS forecasts, and retains a supplied time index",
+  "message": "AssertionError: expected [ { msg: 'forecastPoint' }, …(4) ] to deeply equal [ 'Point Forecast', 'Lo 80', …(3) ]"
+ },
+ {
+  "test": "test/formatB2146-stage1.test.ts > format 1.46.0 b2, stage 1 formats the named-table result families using the reference inputs",
+  "message": "RangeError: unknown option 'eig' for cmdscale (known: k, add, xRet)"
+ },
+ {
+  "test": "test/formatB2146-stage2.test.ts > format 1.46.0 b2, stage 2 prints Gray tests and uses the union of curve time points",
+  "message": "RangeError: unknown option '0' for cuminc (known: group, strata, rho, cencode, levels)"
+ },
+ {
+  "test": "test/formatB2146-stage2.test.ts > format 1.46.0 b2, stage 2 prints common/random subgroup tables and within/between tests",
+  "message": "RangeError: unknown option 'sm' for metagen (known: methodTau, methodRandomCi, methodTauCi, level, levelMa, levelPredict, levelHetstat, studlab)"
+ },
+ {
+  "test": "test/formatB2146-stage3.test.ts > format 1.46.0 b2, stage 3 retains the reference study labels and allows duplicates but rejects invalid labels",
+  "message": "RangeError: unknown option 'sm' for metagen (known: methodTau, methodRandomCi, methodTauCi, level, levelMa, levelPredict, levelHetstat, studlab)"
+ },
+ {
+  "test": "test/formatB2146-stage3.test.ts > format 1.46.0 b2, stage 3 back-transforms the reference OR by default and labels the log scale when disabled",
+  "message": "RangeError: unknown option 'sm' for metagen (known: methodTau, methodRandomCi, methodTauCi, level, levelMa, levelPredict, levelHetstat, studlab)"
+ },
+ {
+  "test": "test/formatB2146-stage3.test.ts > format 1.46.0 b2, stage 3 carries the reference trim-and-fill labels and pooled results",
+  "message": "RangeError: unknown option 'sm' for metagen (known: methodTau, methodRandomCi, methodTauCi, level, levelMa, levelPredict, levelHetstat, studlab)"
+ },
+ {
+  "test": "test/formatB2146-stage4.test.ts > format 1.46.0 b2, stage 4 translates meta, subgroup, influence, and trim-fill output in every non-English locale",
+  "message": "RangeError: unknown option 'sm' for metagen (known: methodTau, methodRandomCi, methodTauCi, level, levelMa, levelPredict, levelHetstat, studlab)"
+ },
+ {
+  "test": "test/formatB2146-stage4.test.ts > format 1.46.0 b2, stage 4 keeps the original trim-fill study labels and appends two filled labels",
+  "message": "RangeError: unknown option 'sm' for metagen (known: methodTau, methodRandomCi, methodTauCi, level, levelMa, levelPredict, levelHetstat, studlab)"
+ },
+ {
+  "test": "test/formatDictionaries.test.ts > the dictionaries of format() cover the labels and terms of the doc examples ja",
+  "message": "AssertionError: expected [ 'term TE (forestPlotData)' ] to deeply equal []"
+ },
+ {
+  "test": "test/formatDictionaries.test.ts > the dictionaries of format() cover the labels and terms of the doc examples zh-Hans",
+  "message": "AssertionError: expected [ 'term TE (forestPlotData)' ] to deeply equal []"
+ },
+ {
+  "test": "test/formatDictionaries.test.ts > the dictionaries of format() cover the labels and terms of the doc examples ko",
+  "message": "AssertionError: expected [ 'term TE (forestPlotData)' ] to deeply equal []"
+ },
+ {
+  "test": "test/formatDictionaries.test.ts > the dictionaries of format() cover the labels and terms of the doc examples es",
+  "message": "AssertionError: expected [ 'term TE (forestPlotData)' ] to deeply equal []"
+ },
+ {
+  "test": "test/formatDictionaries.test.ts > the dictionaries of format() cover the labels and terms of the doc examples de",
+  "message": "AssertionError: expected [ 'term TE (forestPlotData)' ] to deeply equal []"
+ },
+ {
+  "test": "test/formatDictionaries.test.ts > the dictionaries of format() cover the labels and terms of the doc examples fr",
+  "message": "AssertionError: expected [ 'term TE (forestPlotData)' ] to deeply equal []"
+ },
+ {
+  "test": "test/formatDictionaries.test.ts > the dictionaries of format() cover the labels and terms of the doc examples pt-BR",
+  "message": "AssertionError: expected [ 'term TE (forestPlotData)' ] to deeply equal []"
+ }
+]

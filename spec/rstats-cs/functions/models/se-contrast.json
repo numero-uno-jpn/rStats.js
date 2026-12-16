@@ -170,7 +170,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'contrast' must not be empty"
+        "observedMessage": "'contrast' must not be empty",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(contrast) == 0",
+          "requires": [
+            "contrast"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.coef has a different number of values from the number of groups",
@@ -236,7 +248,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'coef' must have one value per group"
+        "observedMessage": "'coef' must have one value per group",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "seContrast condition 1 (options.coef has a different number of values from the number of groups): the check requires enumerating or validating dynamic object keys.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.coef does not sum to 0",
@@ -301,7 +318,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'coef' must define a contrast, i.e., sum to 0"
+        "observedMessage": "'coef' must define a contrast, i.e., sum to 0",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "seContrast condition 2 (options.coef does not sum to 0): the check requires enumerating or validating dynamic object keys.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a group is shorter than the number of rows of the data",
@@ -358,7 +380,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "each group must have one value per row of the data"
+        "observedMessage": "each group must have one value per row of the data",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "seContrast condition 3 (a group is shorter than the number of rows of the data): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a column of numeric weights does not sum to zero",
@@ -408,7 +435,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "Each numeric contrast column must be summed and checked for a zero total. The DSL has no sum/reduction predicate for matrix columns.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the fitted model has no residual degrees of freedom",
@@ -455,7 +487,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "no degrees of freedom for residuals"
+        "observedMessage": "no degrees of freedom for residuals",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "Residual degrees of freedom are derived from the fitted model's residual state and design matrix; they are not available as a fixed scalar input to seContrast.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

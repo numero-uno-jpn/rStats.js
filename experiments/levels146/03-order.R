@@ -1,0 +1,73 @@
+# levels 1.46.0 probe 3: the order of the groups (factor(g, levels = ...)) in the many-to-one and all-pairs tests,
+# the two-sample formula tests, the tables and the classes; and what R does with a listed level that has no data
+suppressPackageStartupMessages({ library(PMCMRplus); library(survival); library(cmprsk); library(irr); library(e1071); library(MASS); library(tableone) })
+options(digits = 15)
+run <- function(label, expr) {
+  w <- character(0)
+  r <- withCallingHandlers(tryCatch(expr, error = function(e) paste("ERROR:", conditionMessage(e))),
+    warning = function(m) { w <<- c(w, conditionMessage(m)); invokeRestart("muffleWarning") })
+  cat(sprintf("%-34s %s%s\n", label, if (is.character(r)) paste(r, collapse = " ") else paste(sprintf("%.15g", r), collapse = " "),
+    if (length(w)) paste0("  [W] ", paste(unique(w), collapse = " | ")) else ""))
+}
+x <- c(5.2, 4.8, 6.1, 5.9, 7.2, 6.8, 4.1, 4.5, 6.6, 7.9, 5.5, 3.9, 6.3, 7.1, 4.4, 5.1, 6.9, 7.4, 3.8, 5.0)
+g <- rep(c("lo", "mid", "hi", "ctl"), 5)
+L <- c("ctl", "lo", "mid", "hi")
+gf <- factor(g, levels = L)
+# many-to-one: the control is the first level
+run("dunnettTest stat", dunnettTest(x, gf)$statistic)
+run("dunnettTest p", dunnettTest(x, gf)$p.value)
+run("dunnettTest names", rownames(dunnettTest(x, gf)$statistic))
+run("kwManyOneDunnTest p", kwManyOneDunnTest(x, gf)$p.value)
+run("manyOneUTest stat", manyOneUTest(x, gf)$statistic)
+run("kwManyOneConoverTest stat", kwManyOneConoverTest(x, gf)$statistic)
+run("dunnettTest empty first", dunnettTest(x, factor(g, levels = c("zz", L)))$statistic)
+run("dunnettTest empty first names", rownames(dunnettTest(x, factor(g, levels = c("zz", L)))$statistic))
+run("dunnettTest empty middle names", rownames(dunnettTest(x, factor(g, levels = c("ctl", "zz", "lo", "mid", "hi")))$statistic))
+# all pairs: the order of the levels
+run("tukeyTest stat", as.numeric(tukeyTest(x, gf)$statistic))
+run("tukeyTest rows", rownames(tukeyTest(x, gf)$statistic))
+run("kwAllPairsDunnTest p", as.numeric(kwAllPairsDunnTest(x, gf)$p.value))
+run("gamesHowellTest stat", as.numeric(gamesHowellTest(x, gf)$statistic))
+run("pairwise.t.test p", as.numeric(pairwise.t.test(x, gf)$p.value))
+run("pairwise.t.test rows", rownames(pairwise.t.test(x, gf)$p.value))
+run("TukeyHSD diff", TukeyHSD(aov(x ~ gf))$gf[, "diff"])
+run("TukeyHSD names", rownames(TukeyHSD(aov(x ~ gf))$gf))
+# williams: the doses in the order given (the first the control)
+dose <- rep(c("10", "0", "5", "20"), 5)
+run("williamsTest stat", williamsTest(x, factor(dose, levels = c("0", "5", "10", "20")))$statistic)
+# Friedman many-to-one with the groups in the given order
+b <- rep(1:5, each = 4)
+run("frdManyOneNemenyiTest stat", frdManyOneNemenyiTest(x, gf, factor(b))$statistic)
+run("pageTest stat", pageTest(x, gf, factor(b))$statistic)
+# two-sample formula: the first level is x
+d <- data.frame(x, g2 = rep(c("b", "a"), 10))
+run("t.test b first", t.test(x ~ factor(g2, levels = c("b", "a")), data = d)$statistic)
+run("wilcox.test b first", wilcox.test(x ~ factor(g2, levels = c("b", "a")), data = d, exact = FALSE)$statistic)
+run("var.test b first", var.test(x ~ factor(g2, levels = c("b", "a")), data = d)$statistic)
+# tables
+r1 <- c("a", "b", "c", "a", "b", "c", "a", "a", "b", "c", "c", "b", "a", "b", "c", "a", "b", "c", "a", "b")
+r2 <- c("a", "b", "b", "a", "c", "c", "a", "b", "b", "c", "a", "b", "a", "b", "c", "c", "b", "c", "b", "b")
+run("chisq.test rows", { t <- table(factor(r1, levels = c("c", "a", "b")), factor(r2, levels = c("b", "c", "a"))); c(chisq.test(t)$statistic, as.numeric(t)) })
+run("chisq.test empty level", chisq.test(table(factor(r1, levels = c("c", "a", "b", "z")), r2))$statistic)
+run("mcnemar.test order", mcnemar.test(factor(r1, levels = c("c", "a", "b")), factor(r2, levels = c("c", "a", "b")))$statistic)
+run("kappa2 equal", kappa2(data.frame(factor(r1, levels = c("c", "a", "b")), factor(r2, levels = c("c", "a", "b"))), "equal")$value)
+run("kappa2 equal sorted", kappa2(data.frame(r1, r2), "equal")$value)
+run("kappa2 equal unused", kappa2(data.frame(factor(r1, levels = c("a", "b", "c", "d")), factor(r2, levels = c("a", "b", "c", "d"))), "equal")$value)
+run("kappa2 squared num", kappa2(data.frame(c(1, 2, 3, 1, 2, 3, 2, 1), c(1, 3, 3, 2, 2, 1, 2, 1)), "squared")$value)
+run("kappa2 squared num order", kappa2(data.frame(factor(c(1, 2, 3, 1, 2, 3, 2, 1), levels = c(3, 1, 2)), factor(c(1, 3, 3, 2, 2, 1, 2, 1), levels = c(3, 1, 2))), "squared")$value)
+# classes: naiveBayes, lda (matrix), cuminc's groups and causes
+cl <- rep(c("s", "v", "e", "s", "v"), 4)
+X <- cbind(x, b)
+run("naiveBayes levels", naiveBayes(X, factor(cl, levels = c("v", "e", "s")))$levels)
+run("naiveBayes apriori", as.numeric(naiveBayes(X, factor(cl, levels = c("v", "e", "s")))$apriori))
+run("lda lev", lda(X, factor(cl, levels = c("v", "e", "s")))$lev)
+run("lda scaling", abs(as.numeric(lda(X, factor(cl, levels = c("v", "e", "s")))$scaling)))
+run("lda means", as.numeric(lda(X, factor(cl, levels = c("v", "e", "s")))$means))
+ftime <- c(5, 8, 12, 12, 15, 20, 22, 25, 30, 31, 35, 40, 42, 45, 50, 60, 7, 18, 27, 33)
+fstat <- c(1, 2, 0, 1, 2, 1, 0, 2, 1, 1, 0, 2, 1, 2, 0, 1, 2, 1, 0, 1)
+grp <- rep(c("B", "A"), 10)
+run("cuminc names", names(cuminc(ftime, fstat, factor(grp, levels = c("B", "A")))))
+run("cuminc test", as.numeric(cuminc(ftime, fstat, factor(grp, levels = c("B", "A")))$Tests))
+run("cuminc causes order", names(cuminc(ftime, factor(fstat, levels = c(0, 2, 1)), grp, cencode = 0)))
+# tableone SMD with the groups in the given order
+run("tableone smd", { t <- CreateTableOne(vars = "x", strata = "g2", data = data.frame(x, g2 = factor(rep(c("b", "a"), 10), levels = c("b", "a")))); as.numeric(ExtractSmd(t)) })

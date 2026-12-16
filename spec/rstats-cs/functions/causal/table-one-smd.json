@@ -24,8 +24,20 @@
             "description": "- the variable values for the two groups.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "covariate",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "nominal"
+            ],
+            "notes": [
+              "Semantic evidence: The argument description identifies x as the variable values compared between two groups; the factor option documents categorical handling."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -43,8 +55,18 @@
             "description": "- the two group labels, one per observation.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "group",
+            "acceptedScales": [
+              "binary",
+              "nominal"
+            ],
+            "notes": [
+              "Semantic evidence: The argument description identifies group as the two group labels, one per observation."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -81,6 +103,36 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
+                }
+              },
+              {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The two groups in order, `{ group: [<first>, <second>] }`, as R's `factor(group, levels = ...)` (values matched by\ntheir text; the empty string is missing): any other value is an error. (The SMD is the same in either order.)",
+                "conditional": "always",
+                "constraints": [],
+                "keys": [
+                  {
+                    "key": "group",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": 2,
+                      "meaning": "ordered",
+                      "valuesFrom": "group"
+                    },
+                    "description": "The two groups in the order of the output (the SMD is the same in either order)."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript"
                 }
               }
             ],
@@ -153,7 +205,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' and 'group' must have the same length"
+        "observedMessage": "'x' and 'group' must have the same length",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(x) != length(group)",
+          "requires": [
+            "x",
+            "group"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "group does not have exactly two distinct levels",
@@ -180,7 +245,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'group' must have exactly two levels"
+        "observedMessage": "'group' must have exactly two levels",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "countDistinct(group) != 2",
+          "requires": [
+            "group"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x contains non-numeric values while factor is not true",
@@ -205,7 +282,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' must be numeric unless factor: true"
+        "observedMessage": "'x' must be numeric unless factor: true",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The DSL has no predicate for checking every element's primitive type and the factor option together.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains a key that is not known to tableOneSmd",
@@ -233,7 +315,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for tableOneSmd (known: factor)"
+        "observedMessage": "unknown option 'foo' for tableOneSmd (known: factor)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "For tableOneSmd, options contains a key that is not known to tableOneSmd; this finite-choice or option-key rule can be rejected by the form validator before calling the library.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -311,6 +398,28 @@
           "widget": "scaffold"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 4,
+        "label": "Group order",
+        "help": "The two groups in order, `{ group: [<first>, <second>] }`, as R's `factor(group, levels = ...)` (values matched by\ntheir text; the empty string is missing): any other value is an error. (The SMD is the same in either order.)",
+        "localized": {
+          "ja": {
+            "label": "群の順序",
+            "help": "2 つの群を順に並べたもので、`{ group: [<first>, <second>] }` です。R の `factor(group, levels = ...)` と同じです (値は\n文字で照合し、空文字は欠測です)。ほかの値はエラーです。(SMD はどちらの順序でも同じです。)"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -353,7 +462,9 @@
       "test/causalEdge.test.ts",
       "test/check1351Fixes-p2c.test.ts",
       "test/degenerate134b-causal.test.ts",
-      "test/fuzz1351-causal-fns.test.ts"
+      "test/fuzz1351-causal-fns.test.ts",
+      "test/levels146Order.test.ts",
+      "test/levels146Same.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/causal.json",

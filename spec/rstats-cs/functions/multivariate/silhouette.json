@@ -134,7 +134,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "clusters must be an array of integer codes"
+        "observedMessage": "clusters must be an array of integer codes",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "d is not the result of dist() (not an object with a values array and a numeric size)",
@@ -158,7 +163,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "d must be the result of dist()"
+        "observedMessage": "d must be the result of dist()",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "silhouette condition 1 (d is not the result of dist() (not an object with a values array and a numeric size)): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the number of clusters entries differs from the number of observations in d",
@@ -199,7 +209,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "clusters and d are incompatible: the clustering has a different number of observations"
+        "observedMessage": "clusters and d are incompatible: the clustering has a different number of observations",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The cluster-label vector must be compared with the number of original observations represented by distance object d. The condensed distance length is not the observation count, and the DSL has no distance-object metadata accessor.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a cluster code is missing (NaN)",
@@ -239,7 +254,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "clusters must not have missing values"
+        "observedMessage": "clusters must not have missing values",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "silhouette condition 3 (a cluster code is missing (NaN)): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a cluster code is not an integer",
@@ -277,7 +297,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "clusters must be integer codes"
+        "observedMessage": "clusters must be integer codes",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "allFinite(clusters) and not allInteger(clusters)",
+          "requires": [
+            "clusters"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

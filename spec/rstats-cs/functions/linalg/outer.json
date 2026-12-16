@@ -253,7 +253,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "object 'max' of mode 'function' was not found"
+        "observedMessage": "object 'max' of mode 'function' was not found",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "outer condition 0 (fun is a name that does not resolve to an operation or function): the check requires enumerating or validating dynamic object keys.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

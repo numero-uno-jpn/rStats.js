@@ -195,7 +195,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "data is too long"
+        "observedMessage": "data is too long",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "matrix condition 0 (nrow is 0, data is non-empty, and ncol is left out): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "ncol is 0, data is non-empty, and nrow is left out",
@@ -220,7 +225,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "data is too long"
+        "observedMessage": "data is too long",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "matrix condition 1 (ncol is 0, data is non-empty, and nrow is left out): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

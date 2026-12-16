@@ -98,19 +98,58 @@
                 "id": "treat",
                 "type": "typescript-type",
                 "required": false,
-                "tsType": "readonly (boolean | number)[]",
+                "tsType": "readonly (boolean | null | number | string)[]",
                 "description": "For a plain vector of weights: the treatment, 0/1 or booleans as weightit's `tr` (only informative with a focal\ngroup, which a vector has not).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "group",
+                "acceptedScales": [
+                  "binary"
+                ],
+                "notes": [
+                  "Semantic evidence: The option description identifies treat as the binary treatment values for a plain vector of weights."
+                ],
+                "provenance": {
+                  "acceptedScales": "llm",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "dataRole": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values of `treat` in order, `{ treat: [<control value>, <treated value>] }`, as weightit's `levels.tr`.",
+                "conditional": "treat != null",
+                "constraints": [],
+                "keys": [
+                  {
+                    "key": "treat",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": 2,
+                      "meaning": "binary",
+                      "valuesFrom": "options.treat"
+                    },
+                    "description": "[<control value>, <treated value>]."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               }
             ],
@@ -223,19 +262,58 @@
                 "id": "treat",
                 "type": "typescript-type",
                 "required": false,
-                "tsType": "readonly (boolean | number)[]",
+                "tsType": "readonly (boolean | null | number | string)[]",
                 "description": "For a plain vector of weights: the treatment, 0/1 or booleans as weightit's `tr` (only informative with a focal\ngroup, which a vector has not).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "group",
+                "acceptedScales": [
+                  "binary"
+                ],
+                "notes": [
+                  "Semantic evidence: The option description identifies treat as the binary treatment values for a plain vector of weights."
+                ],
+                "provenance": {
+                  "acceptedScales": "llm",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "dataRole": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values of `treat` in order, `{ treat: [<control value>, <treated value>] }`, as weightit's `levels.tr`.",
+                "conditional": "treat != null",
+                "constraints": [],
+                "keys": [
+                  {
+                    "key": "treat",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": 2,
+                      "meaning": "binary",
+                      "valuesFrom": "options.treat"
+                    },
+                    "description": "[<control value>, <treated value>]."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               }
             ],
@@ -318,7 +396,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'at' must be a positive number"
+        "observedMessage": "'at' must be a positive number",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "options.at <= 0",
+          "requires": [
+            "options.at"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "at is infinite",
@@ -346,7 +437,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'at' must be a positive number"
+        "observedMessage": "'at' must be a positive number",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "not isFinite(options.at)",
+          "requires": [
+            "options.at"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "at is NaN",
@@ -373,7 +477,20 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "not isFinite(options.at)",
+          "requires": [
+            "options.at"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "treat is given with a length different from the weights vector",
@@ -403,7 +520,21 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'treat' must have the length of 'w'"
+        "observedMessage": "'treat' must have the length of 'w'",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "length(options.treat) != length(w)",
+          "requires": [
+            "options.treat",
+            "w"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains a name that is not a known option",
@@ -430,7 +561,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for trimWeights (known: at, lower, treat)"
+        "observedMessage": "unknown option 'foo' for trimWeights (known: at, lower, treat)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "For trimWeights, options contains a name that is not a known option; this finite-choice or option-key rule can be rejected by the form validator before calling the library.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -531,6 +667,28 @@
           "widget": "scaffold"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 5,
+        "label": "Treatment level values",
+        "help": "The values of `treat` in order, `{ treat: [<control value>, <treated value>] }`, as weightit's `levels.tr`.",
+        "localized": {
+          "ja": {
+            "label": "処置の水準の値",
+            "help": "`treat` の値を順に並べたもので、`{ treat: [<control value>, <treated value>] }` です。weightit の `levels.tr` と同じです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -571,6 +729,8 @@
       "test/fuzz1351-causal-fns.test.ts",
       "test/iptwEdge.test.ts",
       "test/levels1451.test.ts",
+      "test/levels146Binary.test.ts",
+      "test/levels146Same.test.ts",
       "test/weightit.test.ts"
     ],
     "fixtures": [

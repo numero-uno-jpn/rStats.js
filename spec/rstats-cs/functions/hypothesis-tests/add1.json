@@ -203,7 +203,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -258,7 +271,17 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "no terms in scope for adding to object"
+        "observedMessage": "no terms in scope for adding to object",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isGiven(options.scope)",
+          "requires": [],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.k is NaN",
@@ -308,7 +331,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(options.k)",
+          "requires": [
+            "options.k"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.k is infinite",
@@ -359,7 +394,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "k must be finite"
+        "observedMessage": "k must be finite",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(options.k)",
+          "requires": [
+            "options.k"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.scale is negative",
@@ -408,7 +455,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "scale must be non-negative"
+        "observedMessage": "scale must be non-negative",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.scale < 0",
+          "requires": [
+            "options.scale"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.scale is NaN",
@@ -458,7 +517,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(options.scale)",
+          "requires": [
+            "options.scale"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

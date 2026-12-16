@@ -247,7 +247,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "ssizeStratify: 'power' must be strictly between 0 and 1"
+        "observedMessage": "ssizeStratify: 'power' must be strictly between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "power <= 0 or power >= 1",
+          "requires": [
+            "power"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -288,7 +288,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "ordinalProbData: the first argument must be a fit of clm, clmm or polr"
+        "observedMessage": "ordinalProbData: the first argument must be a fit of clm, clmm or polr",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "ordinalProbData condition 0 (the first argument is not a fit of clm, clmm or polr): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "type is neither \"prob\" nor \"cum.prob\"",
@@ -333,7 +338,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'type' should be \"prob\" or \"cum.prob\""
+        "observedMessage": "'type' should be \"prob\" or \"cum.prob\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "level is not strictly between 0 and 1",
@@ -378,7 +388,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'level' must be between 0 and 1"
+        "observedMessage": "'level' must be between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.level <= 0 or options.level >= 1",
+          "requires": [
+            "options.level"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n is not an integer of 2 or more",
@@ -423,7 +445,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'n' must be an integer of 2 or more"
+        "observedMessage": "'n' must be an integer of 2 or more",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isInteger(options.n) and options.n >= 2)",
+          "requires": [
+            "options.n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "variable is not a variable of the fit's data",
@@ -465,7 +499,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "ordinalProbData: 'z' is not a variable of the fit's data"
+        "observedMessage": "ordinalProbData: 'z' is not a variable of the fit's data",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "ordinalProbData condition 4 (variable is not a variable of the fit's data): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "from or to is not finite, or from is not less than to",
@@ -511,7 +550,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'from' and 'to' must be finite with from < to"
+        "observedMessage": "'from' and 'to' must be finite with from < to",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isFinite(options.from) and isFinite(options.to) and options.from < options.to)",
+          "requires": [
+            "options.from",
+            "options.to"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

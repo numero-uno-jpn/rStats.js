@@ -436,7 +436,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'b' is null (R's NA); leave it out for the inverse"
+        "observedMessage": "'b' is null (R's NA); leave it out for the inverse",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a is not square",
@@ -465,7 +470,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the matrix must be square (got 2 x 3)"
+        "observedMessage": "the matrix must be square (got 2 x 3)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "Determining whether `a` is square requires comparing its row count with every nested row length; no matrix-shape predicate is available.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "b has a row count different from the order of a",
@@ -497,7 +507,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "b (3 x 1) is not compatible with a (2 x 2)"
+        "observedMessage": "b (3 x 1) is not compatible with a (2 x 2)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "solve condition 2 (b has a row count different from the order of a): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a is exactly singular",
@@ -528,7 +543,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the system is exactly singular: U[2, 2] = 0"
+        "observedMessage": "the system is exactly singular: U[2, 2] = 0",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "solve condition 3 (a is exactly singular): a numerical result or data-derived quantity must first be computed.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "tol is NaN",
@@ -562,7 +582,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "solve condition 4 (tol is NaN): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

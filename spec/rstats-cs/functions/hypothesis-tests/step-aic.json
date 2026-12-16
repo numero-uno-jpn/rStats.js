@@ -209,7 +209,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -275,7 +288,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'scope.foo' for stepAIC (known: lower, upper)"
+        "observedMessage": "unknown option 'scope.foo' for stepAIC (known: lower, upper)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The scope object accepts only the lower and upper model terms; reject any other scope key in the ordinary form/schema validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the options object contains a key that is not a stepAIC option",
@@ -329,7 +347,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'bogus' for stepAIC (known: scope, direction, k, scale, steps)"
+        "observedMessage": "unknown option 'bogus' for stepAIC (known: scope, direction, k, scale, steps)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "stepAIC accepts only its declared option names; validate the options object's keys against the published option schema.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

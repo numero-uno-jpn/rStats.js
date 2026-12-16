@@ -166,7 +166,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -218,7 +231,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "partialAuc must be a numeric vector of length 2"
+        "observedMessage": "partialAuc must be a numeric vector of length 2",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The auc condition concerns partialAuc, array, exactly, two in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"partialAuc must be a numeric vector of length 2\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a limit of partialAuc lies outside [0, 1]",
@@ -262,7 +280,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the limits of partialAuc must be within [0, 1]"
+        "observedMessage": "the limits of partialAuc must be within [0, 1]",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The auc condition depends on the derived quantity limit, partialAuc, lies, outside after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"the limits of partialAuc must be within [0, 1]\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the two limits of partialAuc are equal",
@@ -306,7 +329,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the limits of partialAuc must differ"
+        "observedMessage": "the limits of partialAuc must differ",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The auc condition depends on the derived quantity two, limits, partialAuc, equal after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"the limits of partialAuc must differ\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "focus is not an unambiguous abbreviation of \"specificity\" or \"sensitivity\"",
@@ -351,7 +379,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “specificity”, “sensitivity”"
+        "observedMessage": "'arg' should be one of “specificity”, “sensitivity”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "focus is not an unambiguous abbreviation of \"specificity\" or \"sensitivity\": this requires data-structure inspection or a computation outside the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "focus is given as null",
@@ -396,7 +429,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' must be NULL or a character vector: 'focus' is null"
+        "observedMessage": "'arg' must be NULL or a character vector: 'focus' is null",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The auc condition concerns focus, given, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"'arg' must be NULL or a character vector: 'focus' is null\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

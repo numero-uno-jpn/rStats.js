@@ -195,7 +195,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The condition requires distinguishing a non-number from NaN; the current DSL has no type-test or NaN-only predicate for scalar inputs.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "k is infinite",
@@ -237,7 +242,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "k must be finite"
+        "observedMessage": "k must be finite",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The condition requires distinguishing positive or negative infinity from NaN; the current DSL exposes finiteness but not an infinity-only predicate.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "scale is not a number (including NaN)",
@@ -278,7 +288,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The condition requires distinguishing a non-number from NaN; the current DSL has no type-test or NaN-only predicate for scalar inputs.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "scale is negative",
@@ -318,7 +333,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "scale must be non-negative"
+        "observedMessage": "scale must be non-negative",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The recorded error trigger for extractAIC#3 evaluates false under `scale < 0`, so the expression misses the observed condition \"scale is negative\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

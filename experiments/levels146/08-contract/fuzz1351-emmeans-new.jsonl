@@ -1,0 +1,11 @@
+{"experiment":"fuzz1351-emmeans-new","fn":"emmeans.new","index":424,"property":"data-usage-missing","opts":{"bias.adjust":false,"type":"response","adjust":"holm","counterfactuals":["A","B"]},"detail":{"functions":["emmSummary"]}}
+{"experiment":"fuzz1351-emmeans-new","fn":"emmeans.new","index":437,"property":"data-usage-missing","opts":{"bias.adjust":false,"regrid":"log","sigma":1.5,"adjust":"bonferroni"},"detail":{"functions":["emmSummary"]}}
+{"experiment":"fuzz1351-emmeans-new","fn":"emmeans.new","index":451,"property":"data-usage-missing","opts":{"bias.adjust":false,"type":"link","regrid":"response","sigma":0},"detail":{"functions":["emmSummary"]}}
+{"experiment":"fuzz1351-emmeans-new","fn":"emmeans.new","index":464,"property":"data-usage-missing","opts":{"regrid":"log","sigma":1.5,"adjust":"bonferroni"},"detail":{"functions":["emmSummary"]}}
+{"experiment":"fuzz1351-emmeans-new","fn":"emmeans.new","index":492,"property":"data-usage-missing","opts":{"bias.adjust":true,"type":"link","regrid":"log","sigma":-0.5},"detail":{"functions":["emmSummary"]}}
+{"experiment":"fuzz1351-emmeans-new","fn":"emmeans.new","index":519,"property":"data-usage-missing","opts":{"bias.adjust":true,"sigma":1.5},"detail":{"functions":["emmSummary"]}}
+{"experiment":"fuzz1351-emmeans-new","fn":"emmeans.new","index":532,"property":"data-usage-missing","opts":{"bias.adjust":false,"type":"response","sigma":-0.5,"adjust":"none","counterfactuals":"A"},"detail":{"functions":["emmSummary"]}}
+{"experiment":"fuzz1351-emmeans-new","fn":"emmeans.new","index":546,"property":"data-usage-missing","opts":{"bias.adjust":false,"regrid":"response","sigma":0,"adjust":"sidak"},"detail":{"functions":["emmSummary"]}}
+{"experiment":"fuzz1351-emmeans-new","fn":"emtrends.new","index":559,"property":"data-usage-missing","opts":{"type":"response","regrid":"response","sigma":0.4},"detail":{"functions":["emmSummary"]}}
+{"experiment":"fuzz1351-emmeans-new","fn":"emtrends.new","index":573,"property":"data-usage-missing","opts":{"regrid":"response","sigma":0},"detail":{"functions":["emmSummary"]}}
+{"experiment":"fuzz1351-emmeans-new","fn":"emtrends.new","index":594,"property":"data-usage-missing","opts":{"bias.adjust":false,"type":"link"},"detail":{"functions":["emmSummary"]}}

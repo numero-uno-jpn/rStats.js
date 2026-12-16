@@ -260,7 +260,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -295,7 +308,21 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' and 'y' must have the same length"
+        "observedMessage": "'x' and 'y' must have the same length",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "length(x) != length(y)",
+          "requires": [
+            "x",
+            "y"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x contains an infinite value",
@@ -324,7 +351,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' must not contain infinite values: the polyserial correlation is undefined"
+        "observedMessage": "'x' must not contain infinite values: the polyserial correlation is undefined",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "not allFinite(x)",
+          "requires": [
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x is constant (its standard deviation is zero)",
@@ -351,7 +391,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the standard deviation of 'x' is zero (a constant x): the polyserial correlation is undefined"
+        "observedMessage": "the standard deviation of 'x' is zero (a constant x): the polyserial correlation is undefined",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The polyserial condition depends on the derived quantity x, constant, its, standard after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"the standard deviation of 'x' is zero (a constant x): the polyserial correlation is undefined\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

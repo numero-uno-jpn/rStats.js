@@ -24,8 +24,17 @@
             "description": "Numbers of successes per group.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "success-count",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: Numbers of successes per group."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -43,8 +52,17 @@
             "description": "Numbers of trials per group. Groups with `NaN` in `x` or `n` are dropped (the rows and columns are then\nnumbered over the groups kept, as in R).",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "frequency",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: Numbers of trials per group. Groups with `NaN` in `x` or `n` are dropped (the rows and columns are then\nnumbered over the groups kept, as in R)."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -142,7 +160,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -177,7 +208,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' and 'n' must have the same length"
+        "observedMessage": "'x' and 'n' must have the same length",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(x) != length(n)",
+          "requires": [
+            "x",
+            "n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "fewer than two groups remain after dropping groups with NaN",
@@ -200,7 +244,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "too few groups"
+        "observedMessage": "too few groups",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For pairwisePropTest, fewer, two, groups, remain must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"too few groups\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not recognised",
@@ -228,7 +277,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for pairwisePropTest (known: pAdjustMethod, correct)"
+        "observedMessage": "unknown option 'foo' for pairwisePropTest (known: pAdjustMethod, correct)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -369,6 +423,7 @@
   },
   "verification": {
     "tests": [
+      "test/dataUsage146.test.ts",
       "test/fuzz135-htest.test.ts",
       "test/htest-basic.test.ts",
       "test/htestWarnings.test.ts",

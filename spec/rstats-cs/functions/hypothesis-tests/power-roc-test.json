@@ -318,7 +318,16 @@
                 }
               }
             ],
+            "dataRole": "frequency",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: Power, sample sizes, significance level, target AUC, and variance/alternative settings for the requested calculation."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",

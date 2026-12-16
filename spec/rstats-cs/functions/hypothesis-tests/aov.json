@@ -24,8 +24,19 @@
             "description": "An array of samples (groups), or one sample with group labels `g`.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "group",
+            "acceptedScales": [
+              "binary",
+              "nominal",
+              "ordinal"
+            ],
+            "notes": [
+              "Semantic evidence: An array of samples (groups), or one sample with group labels `g`."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -43,8 +54,19 @@
             "description": "Group labels, parallel to `x`.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "group",
+            "acceptedScales": [
+              "binary",
+              "nominal",
+              "ordinal"
+            ],
+            "notes": [
+              "Semantic evidence: Group labels, parallel to `x`."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -121,9 +143,18 @@
                 "conditional": "overload == \"formula\"",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "weight",
+                "acceptedScales": [
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: Weights: an array parallel to the rows of `data`, or the name of a numeric column."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -152,21 +183,36 @@
               },
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list-map",
                 "required": false,
-                "tsType": "Record<string, readonly string[]>",
-                "description": "The order of the levels of a factor (`{ A: [\"c\", \"a\", \"b\"] }`), as `factor(x, levels = ...)` in R.",
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The order of the levels of a factor (`{ A: [\"c\", \"a\", \"b\"] }`), as `factor(x, levels = ...)` in R: values not\namong them are missing (their rows dropped). Values are matched by their text as R's `as.character` writes them,\nso numbers and booleans may be given (`{ dose: [10, 1, 5] }`, `{ smoker: [true, false] }`); the empty string is\nmissing and cannot be a level.",
                 "conditional": "overload == \"formula\"",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "keys": [
+                  {
+                    "keysFrom": "data",
+                    "appliesTo": "a factor on the right-hand side",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "reference-first"
+                    },
+                    "description": "The first level is the reference (the baseline of treatment contrasts).",
+                    "role": "predictor",
+                    "provenance": "llm"
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               },
               {
@@ -211,6 +257,33 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: LmFormulaOptions): AovStrataFit | LmFormulaResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "predictor",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "nominal"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -239,7 +312,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -286,7 +372,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "there are 2 Error terms: only 1 is allowed"
+        "observedMessage": "there are 2 Error terms: only 1 is allowed",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For aov, formula, more, one, Error must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"there are 2 Error terms: only 1 is allowed\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "weights are given for a formula with an Error() term",
@@ -333,7 +424,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "weights are not supported in a multistratum aov() fit"
+        "observedMessage": "weights are not supported in a multistratum aov() fit",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For aov, weights, given, formula, Error must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"weights are not supported in a multistratum aov() fit\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "naAction is \"fail\" and a model variable has a missing value",
@@ -370,7 +466,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing values in object"
+        "observedMessage": "missing values in object",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The aov check requires naAction, fail, model, variable as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"missing values in object\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the response of an Error() formula is infinite",
@@ -410,7 +511,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "NA/NaN/Inf in 'y'"
+        "observedMessage": "NA/NaN/Inf in 'y'",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For aov, response, Error, formula, infinite must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"NA/NaN/Inf in 'y'\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the formula with an Error() term has no response",
@@ -442,7 +548,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the formula has no response"
+        "observedMessage": "the formula has no response",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For aov, formula, Error, term, no must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"the formula has no response\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a factor for which contrasts apply has fewer than 2 levels",
@@ -472,7 +583,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "contrasts can be applied only to factors with 2 or more levels"
+        "observedMessage": "contrasts can be applied only to factors with 2 or more levels",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For aov, factor, which, contrasts, apply must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"contrasts can be applied only to factors with 2 or more levels\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -749,6 +865,7 @@
       "test/aovStrata.test.ts",
       "test/argumentErrorTypes.test.ts",
       "test/check1351Fixes-p3b.test.ts",
+      "test/dataUsage146.test.ts",
       "test/degenerate134b-followups.test.ts",
       "test/etaSquaredRm.test.ts",
       "test/formula122.test.ts",
@@ -760,6 +877,7 @@
       "test/issue299.test.ts",
       "test/issue457.test.ts",
       "test/jstat-replacement.test.ts",
+      "test/levels146Same.test.ts",
       "test/options134.test.ts",
       "test/rest133aov.test.ts",
       "test/rest133strata.test.ts",

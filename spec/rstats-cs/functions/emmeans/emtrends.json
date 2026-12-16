@@ -1933,7 +1933,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "emtrends: 'var' (the variable of the trends) is required"
+        "observedMessage": "emtrends: 'var' (the variable of the trends) is required",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "A finite option choice or required option value is handled by ordinary form validation.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.var involves more than one variable",
@@ -1985,7 +1990,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "emtrends condition 1 (options.var involves more than one variable): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.var is not a variable of the model",
@@ -2038,7 +2048,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "emtrends: 'z' is not a variable of the model"
+        "observedMessage": "emtrends: 'z' is not a variable of the model",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "emtrends condition 2 (options.var is not a variable of the model): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.var is a non-numeric variable of the model",
@@ -2091,7 +2106,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "emtrends: 'g' must be numeric"
+        "observedMessage": "emtrends: 'g' must be numeric",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "emtrends condition 3 (options.var is a non-numeric variable of the model): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.deltaVar is zero",
@@ -2145,7 +2165,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "emtrends: the step 'deltaVar' must be finite and non-zero"
+        "observedMessage": "emtrends: the step 'deltaVar' must be finite and non-zero",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "emtrends condition 4 (options.deltaVar is zero): the check requires enumerating or validating dynamic object keys.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.maxDegree is outside the integers 1 to 5",
@@ -2199,7 +2224,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "emtrends: 'maxDegree' must be an integer from 1 to 5"
+        "observedMessage": "emtrends: 'maxDegree' must be an integer from 1 to 5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "emtrends condition 5 (options.maxDegree is outside the integers 1 to 5): the check requires enumerating or validating dynamic object keys.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.regrid is a value other than \"response\"",
@@ -2253,7 +2283,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "emtrends: 'regrid' must be \"response\" (the trends of the response); other scales are not supported"
+        "observedMessage": "emtrends: 'regrid' must be \"response\" (the trends of the response); other scales are not supported",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "A finite option choice or required option value is handled by ordinary form validation.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.counterfactuals is given",
@@ -2307,7 +2342,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "emtrends: 'counterfactuals' is not supported for trends"
+        "observedMessage": "emtrends: 'counterfactuals' is not supported for trends",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "emtrends condition 7 (options.counterfactuals is given): the check requires enumerating or validating dynamic object keys.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -3223,6 +3263,7 @@
   },
   "verification": {
     "tests": [
+      "test/dataUsage146.test.ts",
       "test/debug144-emmeans.test.ts",
       "test/degenerate134b-emmeans.test.ts",
       "test/emmeans123.test.ts",

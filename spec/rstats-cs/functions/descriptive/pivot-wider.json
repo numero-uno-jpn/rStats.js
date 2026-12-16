@@ -313,7 +313,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Column `name` doesn't exist."
+        "observedMessage": "Column `name` doesn't exist.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "a column named in data is missing from the data frame: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an idCols column is also a namesFrom column",
@@ -351,7 +356,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "`id_cols` can't select a column already selected by `names_from`. Column `time` has already been selected."
+        "observedMessage": "`id_cols` can't select a column already selected by `names_from`. Column `time` has already been selected.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "an idCols column is also a namesFrom column: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "several rows fill the same cell and no valuesFn is given for that value column",
@@ -386,7 +396,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "values from 'score' are not uniquely identified; use valuesFn to summarise them"
+        "observedMessage": "values from 'score' are not uniquely identified; use valuesFn to summarise them",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "several rows fill the same cell and no valuesFn is given for that value column: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "valuesFill is a string but the value column is numeric",
@@ -421,7 +436,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "valuesFill is a string but the value column is numeric: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -300,7 +300,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "gsdesignSurvival: 'ifrac' must be an array of numbers"
+        "observedMessage": "gsdesignSurvival: 'ifrac' must be an array of numbers",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The gsdesignSurvival condition concerns ifrac, array in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"gsdesignSurvival: 'ifrac' must be an array of numbers\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "hazRatio is negative",
@@ -322,7 +327,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "gsdesignSurvival: 'hazRatio' must be positive and not 1"
+        "observedMessage": "gsdesignSurvival: 'hazRatio' must be positive and not 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "hazRatio < 0",
+          "requires": [
+            "hazRatio"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "hazRatio equals 1",
@@ -344,7 +361,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "gsdesignSurvival: 'hazRatio' must be positive and not 1"
+        "observedMessage": "gsdesignSurvival: 'hazRatio' must be positive and not 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "hazRatio == 1",
+          "requires": [
+            "hazRatio"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "hazRatio is infinite",
@@ -368,7 +397,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "gsdesignSurvival: 'hazRatio' must be positive and not 1"
+        "observedMessage": "gsdesignSurvival: 'hazRatio' must be positive and not 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(hazRatio)",
+          "requires": [
+            "hazRatio"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the information fractions do not reach 1 at the last look",
@@ -389,7 +430,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The gsdesignSurvival condition concerns information, fractions, do, reach in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"ifrac\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "sigLevel is not in (0, 1)",
@@ -414,7 +460,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "gsdesignSurvival: 'sigLevel' must be in (0, 1)"
+        "observedMessage": "gsdesignSurvival: 'sigLevel' must be in (0, 1)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.sigLevel <= 0 or options.sigLevel >= 1",
+          "requires": [
+            "options.sigLevel"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

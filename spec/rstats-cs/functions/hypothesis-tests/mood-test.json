@@ -24,8 +24,17 @@
             "description": "First numeric sample; `NaN` values are omitted.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: First numeric sample; `NaN` values are omitted."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -43,8 +52,17 @@
             "description": "Second numeric sample; `NaN` values are omitted.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Second numeric sample; `NaN` values are omitted."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -115,6 +133,25 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
+                }
+              },
+              {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "Formula form: the order of the grouping column's levels, `{ g: [<x level>, <y level>] }` keyed by the column's\nname, as R's `y ~ factor(g, levels = ...)` (values matched by their text, so `1` and `\"1\"` are one value; the\nempty string is missing): the first level is the sample x (the difference x - y). A value not listed is missing,\nits row dropped, as in R. Not with the array form.",
+                "conditional": "formula != null",
+                "constraints": [],
+                "keys": [],
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript"
                 }
               }
             ],
@@ -243,6 +280,38 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "Formula form: the order of the grouping column's levels, `{ g: [<x level>, <y level>] }` keyed by the column's\nname, as R's `y ~ factor(g, levels = ...)` (values matched by their text, so `1` and `\"1\"` are one value; the\nempty string is missing): the first level is the sample x (the difference x - y). A value not listed is missing,\nits row dropped, as in R. Not with the array form.",
+                "conditional": "formula != null",
+                "constraints": [],
+                "keys": [
+                  {
+                    "keysFrom": "data",
+                    "appliesTo": "the grouping column of y ~ g",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": 2,
+                      "meaning": "reference-first"
+                    },
+                    "description": "The first level is the sample x (the difference x - y); a value not listed is missing.",
+                    "role": "group",
+                    "provenance": "llm"
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript"
+                }
               }
             ],
             "provenance": {
@@ -257,6 +326,32 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: MoodTestOptions): HTest",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "group",
+            "acceptedScales": [
+              "nominal",
+              "ordinal",
+              "binary"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -285,7 +380,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -323,7 +431,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "moodTest condition 0: alternative is explicitly null. Null is not one of the supported alternative labels, so the ordinary form-choice validator must reject it before the function is called.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alternative is not one of the allowed names or abbreviations",
@@ -353,7 +466,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid alternative \"both\" (expected \"two.sided\", \"less\" or \"greater\")"
+        "observedMessage": "invalid alternative \"both\" (expected \"two.sided\", \"less\" or \"greater\")",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "fewer than three observations remain in total after NaN removal",
@@ -376,7 +494,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "not enough observations"
+        "observedMessage": "not enough observations",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The moodTest condition is based on the retained set after fewer, three, observations, remain are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"not enough observations\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "one sample is empty after NaN removal",
@@ -399,7 +522,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "not enough observations in each sample"
+        "observedMessage": "not enough observations in each sample",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The moodTest condition is based on the retained set after one, sample, empty, NaN are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"not enough observations in each sample\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "formula form with naAction \"fail\" and a missing value in a formula variable",
@@ -434,7 +562,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing values in object"
+        "observedMessage": "missing values in object",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For moodTest, formula, form, naAction, fail must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"missing values in object\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -688,6 +821,28 @@
           "widget": "scaffold"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 7,
+        "label": "Factor level order",
+        "help": "Formula form: the order of the grouping column's levels, `{ g: [<x level>, <y level>] }` keyed by the column's\nname, as R's `y ~ factor(g, levels = ...)` (values matched by their text, so `1` and `\"1\"` are one value; the\nempty string is missing): the first level is the sample x (the difference x - y). A value not listed is missing,\nits row dropped, as in R. Not with the array form.",
+        "localized": {
+          "ja": {
+            "label": "水準の順序",
+            "help": "式の形: グループ化の列の水準の順序で、列の名前を鍵にした `{ g: [<x level>, <y level>] }` です。\nR の `y ~ factor(g, levels = ...)` と同じです (値は文字で照合するので、`1` と `\"1\"` は同じ値です。\n空文字は欠測です): 1 番目の水準が標本 x です (差は x - y)。並べていない値は欠測で、\nその行を除きます。R と同じです。配列の形では使えません。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -730,7 +885,9 @@
       "test/degenerate134-htest.test.ts",
       "test/formulaTests.test.ts",
       "test/fuzz135-htest.test.ts",
-      "test/htest-basic.test.ts"
+      "test/htest-basic.test.ts",
+      "test/levels146Order.test.ts",
+      "test/levels146Same.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/na.json",

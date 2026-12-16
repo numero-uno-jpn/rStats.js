@@ -102,7 +102,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -131,7 +144,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'ratings' must have at least one subject and one rater"
+        "observedMessage": "'ratings' must have at least one subject and one rater",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For kendallW, ratings, no, subjects, raters must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'ratings' must have at least one subject and one rater\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the rows of ratings do not all have the same number of raters",
@@ -157,7 +175,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the rows of 'ratings' must have the same length"
+        "observedMessage": "the rows of 'ratings' must have the same length",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The kendallW condition compares rows, ratings, do, all across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"the rows of 'ratings' must have the same length\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "fewer than two subjects remain after dropping subjects with missing ratings",
@@ -180,7 +203,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "at least two subjects with complete ratings are needed"
+        "observedMessage": "at least two subjects with complete ratings are needed",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For kendallW, fewer, two, subjects, remain must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"at least two subjects with complete ratings are needed\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

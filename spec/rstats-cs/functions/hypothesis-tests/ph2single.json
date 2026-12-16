@@ -260,7 +260,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'pu' must be below 'pa' (no design exists otherwise)"
+        "observedMessage": "'pu' must be below 'pa' (no design exists otherwise)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "pu >= pa",
+          "requires": [
+            "pu",
+            "pa"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "pu is outside [0, 1]",
@@ -281,7 +294,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'pu' must be in [0, 1]"
+        "observedMessage": "'pu' must be in [0, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "pu < 0 or pu > 1",
+          "requires": [
+            "pu"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "ep1 is not in (0, 1)",
@@ -302,7 +327,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'ep1' must be in (0, 1)"
+        "observedMessage": "'ep1' must be in (0, 1)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "ep1 <= 0 or ep1 >= 1",
+          "requires": [
+            "ep1"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "pu is not numeric",
@@ -323,7 +360,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'pu' must be numeric"
+        "observedMessage": "'pu' must be numeric",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The ph2single check must distinguish the invalid type/value combination in pu, numeric from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"'pu' must be numeric\" remains a type-specific function check.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "nsoln is not a positive integer",
@@ -347,7 +389,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'nsoln' must be a positive integer"
+        "observedMessage": "'nsoln' must be a positive integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isInteger(options.nsoln) and options.nsoln > 0)",
+          "requires": [
+            "options.nsoln"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "nmax is not an integer from 1 to 2^20",
@@ -371,7 +425,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'nmax' must be an integer from 1 to 2^20"
+        "observedMessage": "'nmax' must be an integer from 1 to 2^20",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The ph2single check must distinguish the invalid type/value combination in nmax, integer from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"'nmax' must be an integer from 1 to 2^20\" remains a type-specific function check.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "no design has n at most nmax",
@@ -395,7 +454,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "no design with n at most 5: increase 'nmax'"
+        "observedMessage": "no design with n at most 5: increase 'nmax'",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The ph2single condition concerns no, design, n, at in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"no design with n at most 5: increase 'nmax'\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

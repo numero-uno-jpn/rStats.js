@@ -43,8 +43,17 @@
             "description": "Predictor values at which to evaluate the spline.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "predictor",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Predictor values at which to evaluate the spline."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -200,7 +209,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'deriv' must be between 0 and 3"
+        "observedMessage": "'deriv' must be between 0 and 3",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isInteger(options.deriv) and options.deriv >= 0 and options.deriv <= 3)",
+          "requires": [
+            "options.deriv"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x contains a missing value (NaN)",
@@ -246,7 +267,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing values in 'x'"
+        "observedMessage": "missing values in 'x'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "anyMissing(x)",
+          "requires": [
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

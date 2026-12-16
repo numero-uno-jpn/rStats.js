@@ -129,6 +129,12 @@
         "type": "string",
         "description": "Optional null-value label; not returned by this function.",
         "required": false
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0): the units counted, how many were given and used, and those left out by reason.",
+        "required": false
       }
     ]
   },
@@ -137,17 +143,32 @@
       {
         "when": "The number of non-NaN observations is less than 3 or greater than 5000",
         "message": "A RangeError states that the sample size must be between 3 and 5000.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The shapiroTest condition is based on the retained set after number, non, NaN, observations are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"A RangeError states that the sample size must be between 3 and 5000.\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "Any retained observation is infinite",
         "message": "A RangeError states that x must be finite.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The shapiroTest condition is based on the retained set after Any, retained, observation, infinite are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"A RangeError states that x must be finite.\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "All retained observations are identical",
         "message": "A RangeError states that all x values are identical.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The shapiroTest condition depends on the derived quantity All, retained, observations, identical after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"A RangeError states that all x values are identical.\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": []

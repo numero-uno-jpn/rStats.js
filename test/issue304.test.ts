@@ -1,6 +1,7 @@
 // Issue #304: the nortest tests reject an infinite observation (review_fix_log_issue304.md).
 import { describe, expect, it } from "vitest";
 import { adTest, cvmTest, lillieTest, pearsonTest, sfTest } from "../src/index.js";
+import "./helpers/ignoreDataUsage.js";
 
 describe("issue #304: normality tests with an infinite value", () => {
   const tests = { adTest, cvmTest, lillieTest, sfTest, pearsonTest };

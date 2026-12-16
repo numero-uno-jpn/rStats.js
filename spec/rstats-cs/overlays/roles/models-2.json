@@ -1,0 +1,373 @@
+{
+  "formatVersion": "0.1.0",
+  "functions": [
+    {
+      "function": "rlm",
+      "file": "functions/models/rlm.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.weights": {
+              "dataRole": "weight",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Non-negative observation weights, or a column name."
+            }
+          },
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "A formula such as `\"y ~ x1 + x2\"`."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "predictor",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "A formula such as `\"y ~ x1 + x2\"`."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "function": "rq",
+      "file": "functions/models/rq.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.weights": {
+              "dataRole": "weight",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Nonnegative prior observation weights."
+            }
+          },
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "A formula such as `y ~ x`."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "predictor",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "A formula such as `y ~ x`."
+            }
+          ],
+          "keys": {
+            "options.levels": [
+              {
+                "appliesTo": "a factor on the right-hand side",
+                "role": "predictor"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "function": "SSasymp",
+      "file": "functions/models/s-sasymp.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "input": {
+              "dataRole": "predictor",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Predictor values."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "SSasympOff",
+      "file": "functions/models/s-sasymp-off.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "input": {
+              "dataRole": "predictor",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Predictor values."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "SSasympOrig",
+      "file": "functions/models/s-sasymp-orig.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "input": {
+              "dataRole": "predictor",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Predictor values at which the original asymptotic curve is evaluated."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "SSbiexp",
+      "file": "functions/models/s-sbiexp.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "input": {
+              "dataRole": "predictor",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Predictor values, typically time."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "SSfol",
+      "file": "functions/models/s-sfol.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "input": {
+              "dataRole": "time",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Time since dose for each observation."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "SSfpl",
+      "file": "functions/models/s-sfpl.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "input": {
+              "dataRole": "predictor",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Predictor values."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "SSgompertz",
+      "file": "functions/models/s-sgompertz.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "input": {
+              "dataRole": "predictor",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Predictor values."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "SSlogis",
+      "file": "functions/models/s-slogis.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "input": {
+              "dataRole": "predictor",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Predictor values."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "SSmicmen",
+      "file": "functions/models/s-smicmen.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "input": {
+              "dataRole": "predictor",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Predictor values at which the Michaelis–Menten curve is evaluated."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "SSweibull",
+      "file": "functions/models/s-sweibull.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "input": {
+              "dataRole": "predictor",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Predictor values, typically time or dose."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "thetaMd",
+      "file": "functions/models/theta-md.json",
+      "overloads": [
+        {
+          "overload": "sig-02",
+          "options": {
+            "options.weights": {
+              "dataRole": "weight",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Prior weights, one per observation (non-negative). Default: 1."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "thetaMl",
+      "file": "functions/models/theta-ml.json",
+      "overloads": [
+        {
+          "overload": "sig-02",
+          "options": {
+            "options.weights": {
+              "dataRole": "weight",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Prior weights, one per observation (non-negative). Default: 1."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "thetaMm",
+      "file": "functions/models/theta-mm.json",
+      "overloads": [
+        {
+          "overload": "sig-02",
+          "options": {
+            "options.weights": {
+              "dataRole": "weight",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Prior weights, one per observation (non-negative). Default: 1."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "tobit",
+      "file": "functions/models/tobit.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Regression formula for the latent response and predictors."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "predictor",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "Regression formula for the latent response and predictors."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

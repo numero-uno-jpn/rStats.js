@@ -166,7 +166,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'gofLag' must be positive"
+        "observedMessage": "'gofLag' must be positive",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.gofLag == 0",
+          "requires": [
+            "options.gofLag"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "gofLag is negative",
@@ -208,7 +220,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'gofLag' must be positive"
+        "observedMessage": "'gofLag' must be positive",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.gofLag < 0",
+          "requires": [
+            "options.gofLag"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "gofLag is NaN",
@@ -251,7 +275,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "anyMissing(options.gofLag)",
+          "requires": [
+            "options.gofLag"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

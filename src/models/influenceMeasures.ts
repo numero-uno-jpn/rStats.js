@@ -33,6 +33,8 @@ import {
   type GlmResult,
 } from "./glm.js";
 import { padOut } from "./naAction.js";
+import { inheritUsage } from "../internal/dataUsage.js";
+import type { DataUsageResult } from "../internal/dataUsage.js";
 
 const EPS = 2 ** -52;
 
@@ -217,7 +219,7 @@ function covratioOf(b: InfluenceBase): number[] {
  *
  * @category Linear models and ANOVA
  */
-export interface LmInfluence {
+export interface LmInfluence extends DataUsageResult {
   /** The leverages (R's `hat`). */
   hat: number[];
   /**
@@ -273,7 +275,7 @@ function padInfluence(fit: object, b: InfluenceBase): LmInfluence {
  * @category Linear models and ANOVA
  */
 export function lmInfluence(fit: LmResult): LmInfluence {
-  return padInfluence(fit, lmBase(fit));
+  return inheritUsage(padInfluence(fit, lmBase(fit)), [fit]);
 }
 
 /** lmInfluence without the padding of naAction "exclude" (one value per row used), for the internal callers */
@@ -374,7 +376,7 @@ export function lmCovratioRows(fit: LmResult): number[] {
  *
  * @category Linear models and ANOVA
  */
-export interface InfluenceMeasures {
+export interface InfluenceMeasures extends DataUsageResult {
   /** dfbetas, one column per coefficient that is not aliased (R's `dfb.*` columns). */
   dfbetas: number[][];
   /** The names of the coefficients, in the order of the columns of `dfbetas`. */
@@ -464,7 +466,7 @@ function padMeasures(fit: object, m: InfluenceMeasures, weights: number[] | unde
  * @category Linear models and ANOVA
  */
 export function lmInfluenceMeasures(fit: LmResult): InfluenceMeasures {
-  return padMeasures(fit, lmInfluenceMeasuresRows(fit), fit.weights, 1);
+  return inheritUsage(padMeasures(fit, lmInfluenceMeasuresRows(fit), fit.weights, 1), [fit]);
 }
 
 /** lmInfluenceMeasures without the padding of naAction "exclude" (one value per row used), for the internal callers */
@@ -488,7 +490,7 @@ export function lmInfluenceMeasuresRows(fit: LmResult): InfluenceMeasures {
  * @category Generalized linear models
  */
 export function glmInfluence(fit: GlmResult): LmInfluence {
-  return padInfluence(fit, glmBase(fit));
+  return inheritUsage(padInfluence(fit, glmBase(fit)), [fit]);
 }
 
 /** glmInfluence without the padding of naAction "exclude" (one value per row used), for the internal callers */
@@ -617,7 +619,7 @@ export function glmRstudentRows(fit: GlmResult): number[] {
  * @category Generalized linear models
  */
 export function glmInfluenceMeasures(fit: GlmResult): InfluenceMeasures {
-  return padMeasures(fit, glmInfluenceMeasuresRows(fit), fit.priorWeights, NaN);
+  return inheritUsage(padMeasures(fit, glmInfluenceMeasuresRows(fit), fit.priorWeights, NaN), [fit]);
 }
 
 /** glmInfluenceMeasures without the padding of naAction "exclude" (one value per row used), for the internal callers */

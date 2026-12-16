@@ -325,7 +325,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'by.x' and 'by.y' specify different numbers of columns"
+        "observedMessage": "'by.x' and 'by.y' specify different numbers of columns",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(options.byX) != length(options.byY)",
+          "requires": [
+            "options.byX",
+            "options.byY"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

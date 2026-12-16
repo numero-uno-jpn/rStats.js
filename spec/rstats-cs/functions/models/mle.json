@@ -609,7 +609,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "some named values are not arguments to the supplied log-likelihood"
+        "observedMessage": "some named values are not arguments to the supplied log-likelihood",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "mle condition 0 (a name in `fixed` is not a parameter named in `start`): the check requires enumerating or validating dynamic object keys.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a name in `lower` or `upper` is not a parameter named in `start`",
@@ -635,7 +640,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "some named values are not arguments to the supplied log-likelihood"
+        "observedMessage": "some named values are not arguments to the supplied log-likelihood",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "mle condition 1 (a name in `lower` or `upper` is not a parameter named in `start`): the check requires enumerating or validating dynamic object keys.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the likelihood is flat in some direction at the optimum, so the Hessian is singular",
@@ -657,7 +667,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "mle condition 2 (the likelihood is flat in some direction at the optimum, so the Hessian is singular): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "`nobs` is not a whole number",
@@ -680,7 +695,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isInteger(options.nobs)",
+          "requires": [
+            "options.nobs"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

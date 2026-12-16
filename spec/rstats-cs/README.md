@@ -12,7 +12,7 @@ This directory contains the language-neutral public contracts for rStats functio
 ## Layout
 
 - `catalog.json`: index of function specifications.
-- `common-types.json`: registry of language-neutral type IDs referenced by contracts. Numeric/string/boolean vectors and matrices declare a scalar `elementType`; vectors of records or semantic values declare an `itemType`; string-keyed maps declare a `valueType`. Fixed-length vectors may declare `length`. Records may contain typed, required/optional fields (field IDs preserve public property casing, including uppercase names such as `B`) and may be recursive for syntax trees; semantic variant cycles are rejected. Semantic types may declare `acceptedValues` for finite string domains and a `variants` list of referenced common type IDs when their alternatives are structurally expressible; prose remains authoritative for alternatives involving literals, omission, or function-specific conditions.
+- `common-types.json`: registry of language-neutral type IDs referenced by contracts. Numeric/string/boolean vectors and matrices declare a scalar `elementType`; vectors of records or semantic values declare an `itemType`; string-keyed maps declare a `valueType`. Fixed-length vectors may declare `length`. Records may contain typed, required/optional fields (field IDs preserve public property casing, including uppercase names such as `B`) and may be recursive for syntax trees; semantic variant cycles are rejected. Semantic types may declare `acceptedValues` for finite string domains and a `variants` list of referenced common type IDs when their alternatives are structurally expressible; prose remains authoritative for alternatives involving literals, omission, or function-specific conditions. A type may declare `parameters` that every use states (see [Level lists](#level-lists-levels-options)).
 - `schema/`: JSON Schema definitions for catalogues, function contracts, and shared types.
 - `functions/`: one JSON file per function contract.
 
@@ -27,16 +27,16 @@ npm run spec:validate
 Validation combines five checks:
 
 1. **Bootstrap invariants** — catalogue/file consistency, unique function and overload IDs, required
-   sections, contiguous argument positions, nested option IDs, prerequisite argument references, primitive default types, and default membership in accepted-value sets (all option definitions use the canonical `options` array), function-name consistency, shared-type references (including scalar element types, vector item types, map value types, fixed vector lengths, record field types, option-descriptor alignment with shared record fields, and acyclic semantic variant references), interface-control references, and equality between UI choices and option accepted-value lists. Verification references are checked for category, existence, regular-file status, and repository containment.
+   sections, contiguous argument positions, nested option IDs, prerequisite argument references, primitive default types, and default membership in accepted-value sets (all option definitions use the canonical `options` array), function-name consistency, shared-type references (including scalar element types, vector item types, map value types, fixed vector lengths, record field types, option-descriptor alignment with shared record fields, and acyclic semantic variant references), interface-control references, and equality between UI choices and option accepted-value lists. Uses of a parameterized type (`level-list`) state its required parameters within their declared domains (a binary list has count 2), every map of level lists lists its `keys`, and `valuesFrom` / `keysFrom` name inputs of the same overload. Verification references are checked for category, existence, regular-file status, and repository containment.
 2. **JSON Schema** — Ajv CLI `5.0.0`, explicitly configured for Draft 2020-12, validates the catalogue,
    shared-type registry, and every function contract. The schema constrains option metadata, accepted
    value strings, and error/warning condition objects.
 3. **Schema regression probes** — canonical documents must pass; mutations with unknown properties,
-   invalid option/result required-flag types, duplicate accepted values, non-string accepted values, unsupported error kinds, malformed error metadata, and malformed verification metadata, invalid fixed vector lengths, malformed shared record fields, non-string overload result types, undocumented option IDs and option type/requiredness/accepted-value drift from shared records must fail.
+   invalid option/result required-flag types, levels keys with both or neither of `key` and `keysFrom`, level-list counts below 1, duplicate accepted values, non-string accepted values, unsupported error kinds, malformed error metadata, and malformed verification metadata, invalid fixed vector lengths, malformed shared record fields, non-string overload result types, undocumented option IDs and option type/requiredness/accepted-value drift from shared records must fail.
 4. **TypeScript API consistency** — the Compiler API checks runtime-value exports from both the declared implementation source and every mapped public package entry point (unmappable or missing entry sources fail closed), verifies that both resolve to the same symbol, and checks overload counts,
    argument counts/names/order/optionality, option-property names and requiredness, primitive option
    categories, finite string-literal accepted-value sets (including string/object unions and nested records), nested object
-   option properties, direct literal defaults visible in the implementation body, and argument, option, and object-result field shapes where the common-type registry provides machine-checkable metadata. An overload may override the function-level result type with `resultType` when its return shape differs from sibling overloads. This includes scalar/vector/matrix alternatives, fixed-length tuples, arrays of declared record items, typed string-keyed maps, string formula inputs, column-oriented data-frame index signatures, and explicitly declared record fields, including recursive syntax-tree records and specialized hypothesis-test result records; ambiguous or under-specified record alternatives are not inferred. It respects only the explicitly supported `overload == name` result-field condition; other conditions are not guessed. Result fields can declare `required` when their TypeScript optionality is part of the contract. It checks semantic variants only when their alternatives are statically expressible, including explicitly described record fields. Semantic alternatives without variants and record types without field metadata remain unverified. If any constituent can only be classified as unverified, the whole shape check is reported as unverified rather than accepted as a verified match. Fixed-length vector contracts (such as a two-count pair) require a TypeScript tuple of the declared length. It does not infer statistical constraints, defaults supplied through helpers or computed expressions, undeclared nested discriminated unions, or record structure from shared-type IDs.
+   option properties, direct literal defaults visible in the implementation body, and argument, option, and object-result field shapes where the common-type registry provides machine-checkable metadata. An overload may override the function-level result type with `resultType` when its return shape differs from sibling overloads. This includes scalar/vector/matrix alternatives, fixed-length tuples, arrays of declared record items, typed string-keyed maps, string formula inputs, column-oriented data-frame index signatures, and explicitly declared record fields, including recursive syntax-tree records and specialized hypothesis-test result records; ambiguous or under-specified record alternatives are not inferred. It respects only the explicitly supported `overload == name` result-field condition; other conditions are not guessed. Result fields can declare `required` when their TypeScript optionality is part of the contract. It checks semantic variants only when their alternatives are statically expressible, including explicitly described record fields. A recursive type (a record met again inside its own check, such as `data-usage`'s `parts` or a syntax-tree node) matches when it is met with the same TypeScript type, the outer check deciding; with another TypeScript type it is unverified. Semantic alternatives without variants and record types without field metadata remain unverified. If any constituent can only be classified as unverified, the whole shape check is reported as unverified rather than accepted as a verified match. Fixed-length vector contracts (such as a two-count pair) require a TypeScript tuple of the declared length. It does not infer statistical constraints, defaults supplied through helpers or computed expressions, undeclared nested discriminated unions, or record structure from shared-type IDs.
 5. **Expression syntax** — a restricted parser validates every declarative constraint and interface `visibleWhen` / `enabledWhen` condition without evaluating it. Constraint identifiers are allowlisted (`value`, `family`, `link`); interface conditions are limited to the `overload` selector and known overload IDs. It rejects JavaScript syntax, unknown identifiers/function calls, property access, assignments, and malformed expressions.
 
 Ajv CLI is invoked at a pinned version through `npx`; it is a development/CI validator only and is not
@@ -91,6 +91,43 @@ is `always` (no condition) or an applicability expression over `overload`, `fitC
 the fitted-model argument) and the function's argument and option IDs. `scripts/rstats-cs/verify-claims.mjs` runs the
 library to check those claims (constraints at their bounds, applicability on base calls where the condition is false,
 trigger calls) and turns them `verified`, removes refuted ones, or leaves them `llm` when they cannot be checked.
+
+## Level lists (levels options)
+
+A `levels` option (1.46.0) gives the values of inputs in order, as R's `factor(x, levels = ...)`. Its shared types:
+
+- `level-value`: a string, number or boolean, matched by its text as R's `as.character` writes it (`1` and `"1"` are one
+  value); missing values cannot be listed.
+- `level-list`: the values of one input in order (distinct, none missing). It declares three parameters that each use
+  states in `typeParameters`:
+  - `count`: exactly n (an integer; 2 for a binary coding) or at least n (`{ "min": n }`).
+  - `meaning`: `binary` (two values, the first coded 0 and the second 1), `ordered` (the order is used as given: an
+    ordinal scale, doses, or the order of the output; no reference), or `reference-first` (the first is the reference
+    category: the baseline of contrasts, the control group, the base class, the sample x of a two-group formula).
+  - `valuesFrom` (optional): the input of the same overload whose distinct values are the candidates (`status`,
+    `options.group`, `pilot.status`).
+- `level-list-map`: level lists keyed by input. The option lists the keys it accepts in this overload in `keys` (empty:
+  none applies), each with `type: "level-list"` and its `typeParameters`, as an exact `key` or as keys taken from an
+  input (`keysFrom`: the columns of a formula's `data`, the names of a record argument, the positions of a list of
+  factors), with `appliesTo` naming the role in prose. The roles of formula columns, and so their `valuesFrom`, are
+  specified later; until then their keys carry no `valuesFrom`.
+- `level-list-or-map`: a keyless list or a map (btm's players or `{ players, outcome }`); a keyless list option states
+  `typeParameters` on the option itself.
+
+How values that are not listed are treated (an error for arrays, missing for formula columns) is part of each
+function's description, not of the type.
+
+## Data usage (the result field dataUsage)
+
+The tests, the fits and the results made from a fit report the observations they used and left out (1.46.0) in the
+result field `dataUsage`, of the shared type `data-usage`: what is counted (`data-usage-unit`: rows, pairs, blocks,
+studies, subjects, series, the cells of a table of counts, groups), how many units were given (`nInput`) and used
+(`nUsed`), the units left out by reason and variable (`dropped`, `data-drop` with a `data-drop-reason`), and the counts
+of the parts (`parts`: samples, groups, fits, subjects, a grouping factor's levels). `nInput` is `nUsed` plus the counts
+of `dropped`. The scaffold writes the field into a contract's `result.fields` from TypeScript when every overload's
+object result declares it (the rest of the list stays pending); the hand-written contracts and the shared record types
+of their results list it too. A function with an overload whose result is an array (the numeric form of
+`trimWeights`, `polrPredict`'s classes, `rqAnova`'s list) does not list it.
 
 ## Declarative constraint expressions
 

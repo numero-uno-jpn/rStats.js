@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { coxph, type CoxphOptions } from "../src/index.js";
 import { Comparison, loadAnovaFixture } from "./helpers/anova.js";
 import { num } from "./helpers/fixture.js";
+import "./helpers/ignoreDataUsage.js";
 
 const fixture = loadAnovaFixture("coxph");
 

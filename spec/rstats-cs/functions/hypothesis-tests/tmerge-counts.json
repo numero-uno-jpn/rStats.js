@@ -95,7 +95,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "not a result of tmerge"
+        "observedMessage": "not a result of tmerge",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "tmergeCounts condition 0 (the argument is not a data frame returned by tmerge, so no stored counts exist): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

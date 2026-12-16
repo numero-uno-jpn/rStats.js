@@ -251,7 +251,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -286,7 +299,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' and 'y' must have the same length"
+        "observedMessage": "'x' and 'y' must have the same length",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(x) != length(y)",
+          "requires": [
+            "x",
+            "y"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "two is zero (not positive)",
@@ -316,7 +342,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'two' must be a positive number"
+        "observedMessage": "'two' must be a positive number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.two <= 0",
+          "requires": [
+            "options.two"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "mode is neither 1 nor 2",
@@ -346,7 +384,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'mode' must be 1 or 2"
+        "observedMessage": "'mode' must be 1 or 2",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.mode != 1 and options.mode != 2",
+          "requires": [
+            "options.mode"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "confLevel is outside [0, 1]",
@@ -376,7 +426,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "confLevel must be a number between 0 and 1"
+        "observedMessage": "confLevel must be a number between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.confLevel < 0 or options.confLevel > 1",
+          "requires": [
+            "options.confLevel"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "ciMethod is not one of the known methods",
@@ -406,7 +468,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “package”, “exact”"
+        "observedMessage": "'arg' should be one of “package”, “exact”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x contains an infinite value",
@@ -435,7 +502,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' and 'y' must not contain infinite values"
+        "observedMessage": "'x' and 'y' must not contain infinite values",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(x)",
+          "requires": [
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "fewer than 2 complete pairs remain after dropping NaN pairs",
@@ -462,7 +541,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "fewer than 2 complete pairs"
+        "observedMessage": "fewer than 2 complete pairs",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The blandAltman condition is based on the retained set after fewer, complete, pairs, remain are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"fewer than 2 complete pairs\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -165,7 +165,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "size must be non-negative, truncated to an integer up to 2147483647"
+        "observedMessage": "size must be non-negative, truncated to an integer up to 2147483647",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "size <= -1",
+          "requires": [
+            "size"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "size is 2^31 or more",
@@ -189,7 +201,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "size must be non-negative, truncated to an integer up to 2147483647"
+        "observedMessage": "size must be non-negative, truncated to an integer up to 2147483647",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "size >= 2147483648",
+          "requires": [
+            "size"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a prob element is negative",
@@ -212,7 +236,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "prob must contain non-negative finite numbers"
+        "observedMessage": "prob must contain non-negative finite numbers",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "allFinite(prob) and not allNonNegativeFinite(prob)",
+          "requires": [
+            "prob"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a prob element is non-finite",
@@ -237,7 +273,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "prob must contain non-negative finite numbers"
+        "observedMessage": "prob must contain non-negative finite numbers",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(prob)",
+          "requires": [
+            "prob"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "prob has no positive value (all weights zero)",
@@ -260,7 +308,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "prob must contain at least one positive value"
+        "observedMessage": "prob must contain at least one positive value",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(prob) > 0 and allNonNegativeFinite(prob) and countNonZero(prob) == 0",
+          "requires": [
+            "prob"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n is negative (at or below -1 before truncation)",
@@ -284,7 +344,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "n must be a non-negative finite number"
+        "observedMessage": "n must be a non-negative finite number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "n <= -1",
+          "requires": [
+            "n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n is non-finite",
@@ -310,7 +382,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "n must be a non-negative finite number"
+        "observedMessage": "n must be a non-negative finite number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(n)",
+          "requires": [
+            "n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

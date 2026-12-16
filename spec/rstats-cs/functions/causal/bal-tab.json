@@ -20,24 +20,19 @@
             "position": 1,
             "type": "typescript-type",
             "required": true,
-            "tsType": "readonly (boolean | number)[]",
-            "description": "- the binary treatment assignment, one value per unit.",
-            "constraints": [
-              {
-                "kind": "enum",
-                "expression": "value == 0 or value == 1 or value == true or value == false",
-                "message": "tr must be one of 0, 1, true, false",
-                "provenance": {
-                  "expression": "verified",
-                  "kind": "verified",
-                  "message": "verified"
-                },
-                "llmModel": "anthropic/claude-haiku-5.5"
-              }
+            "tsType": "readonly (boolean | null | number | string)[]",
+            "description": "- the binary treatment assignment, one value per unit (0/1 or booleans; with `levels.tr`, any two values).",
+            "constraints": [],
+            "dataRole": "group",
+            "acceptedScales": [
+              "binary"
             ],
-            "llmModel": "anthropic/claude-haiku-5.5",
+            "notes": [
+              "Semantic evidence: The argument description calls tr the binary treatment assignment and documents two-value coding."
+            ],
             "provenance": {
-              "constraints": "verified",
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -55,8 +50,20 @@
             "description": "- named numeric or categorical covariate columns to assess.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "covariate",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "nominal"
+            ],
+            "notes": [
+              "Semantic evidence: The argument description identifies named numeric or categorical covariate columns."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -121,9 +128,18 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "weight",
+                "acceptedScales": [
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: The option description identifies these values as weights after matching or weighting."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -159,21 +175,44 @@
               },
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list-map",
                 "required": false,
-                "tsType": "Readonly<Record<string, readonly string[]>>",
-                "description": "The order of the levels of string covariates (R's factor levels); default code-point order.",
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The order of the levels of string covariates (R's factor levels), keyed by the covariate's name; default\ncode-point order. The key `tr` (1.46.0) is the treatment instead, `{ tr: [<control value>, <treated value>] }`\n(values matched by their text, the empty string missing; any value not listed is an error).",
                 "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "keys": [
+                  {
+                    "key": "tr",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": 2,
+                      "meaning": "binary",
+                      "valuesFrom": "tr"
+                    },
+                    "description": "[<control value>, <treated value>]."
+                  },
+                  {
+                    "keysFrom": "covariates",
+                    "appliesTo": "a covariate of strings",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered"
+                    },
+                    "description": "The order of its levels."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               },
               {
@@ -215,7 +254,7 @@
             }
           }
         ],
-        "tsSignature": "(tr: readonly (boolean | number)[], covariates: Readonly<Record<string, readonly number[] | readonly string[]>>, options?: BalTabOptions): BalTabResult",
+        "tsSignature": "(tr: readonly (boolean | null | number | string)[], covariates: Readonly<Record<string, readonly number[] | readonly string[]>>, options?: BalTabOptions): BalTabResult",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -240,7 +279,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -280,7 +332,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'tr' must contain both groups"
+        "observedMessage": "'tr' must contain both groups",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The number of distinct treatment groups must be computed from the treatment values.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "both options.match and options.weightit are given",
@@ -373,7 +430,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "give 'match' or 'weightit', not both"
+        "observedMessage": "give 'match' or 'weightit', not both",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.match != null and options.weightit != null",
+          "requires": [
+            "options.match",
+            "options.weightit"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.weights does not have the length of tr",
@@ -418,7 +488,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'weights' must have the length of 'tr'"
+        "observedMessage": "'weights' must have the length of 'tr'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(options.weights) != length(tr)",
+          "requires": [
+            "options.weights",
+            "tr"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.estimand is 'ATO' and no weights are available",
@@ -460,7 +543,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "estimand 'ATO' needs the weights"
+        "observedMessage": "estimand 'ATO' needs the weights",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "Whether matching or weighting produced usable weights depends on fitted objects.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a covariate column does not have the length of tr",
@@ -494,7 +582,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "covariate 'age' must have the length of 'tr'"
+        "observedMessage": "covariate 'age' must have the length of 'tr'",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The rule quantifies over arbitrary covariate columns and their row lengths.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a covariate mixes numbers and strings",
@@ -533,7 +626,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "covariate 'x' must be all numbers or all strings"
+        "observedMessage": "covariate 'x' must be all numbers or all strings",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The DSL cannot inspect the element types of every covariate column.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a string covariate has a value not among the declared levels of options.levels",
@@ -579,7 +677,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "covariate 'g' has values not among its levels"
+        "observedMessage": "covariate 'g' has values not among its levels",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "Checking every covariate value against its corresponding levels requires set membership over dynamic columns.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a numeric covariate contains NaN or an infinite value",
@@ -620,7 +723,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "covariate 'age' has missing or infinite values"
+        "observedMessage": "covariate 'age' has missing or infinite values",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The rule quantifies over arbitrary numeric covariate columns; the DSL has no object-wide column iteration.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -934,6 +1042,9 @@
       "test/degenerate134b-causal.test.ts",
       "test/fuzz1351-causal-fns.test.ts",
       "test/iptwEdge.test.ts",
+      "test/levels146Binary.test.ts",
+      "test/levels146Same.test.ts",
+      "test/levels146Widen.test.ts",
       "test/resultWarnings134b.test.ts",
       "test/weightit.test.ts"
     ],

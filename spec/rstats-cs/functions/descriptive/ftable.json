@@ -216,7 +216,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "ftable: a dimension is both a row and a column variable"
+        "observedMessage": "ftable: a dimension is both a row and a column variable",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "a dimension appears in both rowVars and colVars: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains a key that ftable does not recognise",
@@ -252,7 +257,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'bogus' for ftable (known: rowVars, colVars)"
+        "observedMessage": "unknown option 'bogus' for ftable (known: rowVars, colVars)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

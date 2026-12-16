@@ -79,7 +79,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -138,7 +151,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "metareg: mods must have one row per study (3), not 2"
+        "observedMessage": "metareg: mods must have one row per study (3), not 2",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The metareg condition compares number, rows, mods, differs across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"metareg: mods must have one row per study (3), not 2\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

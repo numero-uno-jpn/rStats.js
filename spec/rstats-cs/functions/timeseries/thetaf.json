@@ -24,8 +24,17 @@
             "description": "Numeric time-series observations.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric time-series observations."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -189,7 +198,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'frequency' must be positive"
+        "observedMessage": "'frequency' must be positive",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.frequency == 0",
+          "requires": [
+            "options.frequency"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "fewer than two observations are given",
@@ -209,7 +230,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "thetaf: at least two values are needed"
+        "observedMessage": "thetaf: at least two values are needed",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(y) < 2",
+          "requires": [
+            "y"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

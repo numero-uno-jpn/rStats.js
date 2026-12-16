@@ -24,8 +24,17 @@
             "description": "Numeric time-series observations.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric time-series observations."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -199,7 +208,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of \"croston\", \"sba\", \"sbj\""
+        "observedMessage": "'arg' should be one of \"croston\", \"sba\", \"sbj\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alpha is outside the closed interval [0, 1]",
@@ -226,7 +240,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "alpha must be between 0 and 1"
+        "observedMessage": "alpha must be between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.alpha < 0 or options.alpha > 1",
+          "requires": [
+            "options.alpha"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "y has fewer than two non-zero values",
@@ -249,7 +275,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "croston: at least two non-zero values are needed"
+        "observedMessage": "croston: at least two non-zero values are needed",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "countNonZero(y) < 2",
+          "requires": [
+            "y"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

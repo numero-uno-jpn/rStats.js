@@ -340,7 +340,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -372,7 +385,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Processing terminated since k = 0."
+        "observedMessage": "Processing terminated since k = 0.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The rmaPeto condition compares no, tables, remain, k across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"Processing terminated since k = 0.\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "one of the two outcomes never occurred in any table, so the summed variance is zero",
@@ -409,7 +427,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "One of the two outcomes never occurred in any of the tables. Peto's method cannot be used."
+        "observedMessage": "One of the two outcomes never occurred in any of the tables. Peto's method cannot be used.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The rmaPeto condition compares one, two, outcomes, never across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"One of the two outcomes never occurred in any of the tables. Peto's method cannot be used.\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not recognised by rmaPeto",
@@ -441,7 +464,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for rmaPeto (known: ai, bi, ci, di, n1i, n2i, add, to, drop00, level, slab)"
+        "observedMessage": "unknown option 'foo' for rmaPeto (known: ai, bi, ci, di, n1i, n2i, add, to, drop00, level, slab)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

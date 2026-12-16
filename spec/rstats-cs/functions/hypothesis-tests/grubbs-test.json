@@ -24,8 +24,17 @@
             "description": "Numeric sample.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric sample."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -168,7 +177,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -204,7 +226,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Grubbs type 11 is not supported (type 10 only)"
+        "observedMessage": "Grubbs type 11 is not supported (type 10 only)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The `type` option accepts only the documented value 10; reject other values in the ordinary form choice validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the sample contains an infinite value",
@@ -228,7 +255,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "x must contain finite values"
+        "observedMessage": "x must contain finite values",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The condition is specifically about Infinity; allFinite also rejects NaN, which appears in valid baseline calls, so it would over-report.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "after NaN observations are removed, fewer than two values remain",
@@ -248,7 +280,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "sample size must be at least 2"
+        "observedMessage": "sample size must be at least 2",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The grubbsTest condition is based on the retained set after NaN, observations, removed, fewer are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"sample size must be at least 2\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains a key that is not a known option",
@@ -273,7 +310,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for grubbsTest (known: type, opposite, twoSided)"
+        "observedMessage": "unknown option 'foo' for grubbsTest (known: type, opposite, twoSided)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

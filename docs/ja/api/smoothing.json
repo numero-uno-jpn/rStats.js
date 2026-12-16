@@ -1279,6 +1279,11 @@
     "en": "Predictions of a loess fit at new points (a number per point with one predictor, or rows). Equivalent to R's\n`predict.loess()`. With the interpolated surface, NaN outside the range of the data (as R). With `se`, the standard\nerrors s ||l|| (l the operator row of the prediction), the residual scale and the degrees of freedom one.delta^2 /\ntwo.delta.",
     "ja": "新しい点での loess の当てはめの予測値です (説明変数が 1 つのときは点ごとの数値、複数のときは行)。R の `predict.loess()` と同等です。補間した曲面では、データの範囲の外は (R と同じく) NaN です。`se` を指定すると、標準誤差 s ||l|| (l は予測の作用素の行)、残差の尺度、および自由度 one.delta^2 / two.delta も返します。"
   },
+  "predictLoess.dataUsage#summary": {
+    "hash": "3c90ef77142d",
+    "en": "The observations used and left out (1.46.0).",
+    "ja": "使った観測と除いた観測です (1.46.0)。"
+  },
   "predictLoess.df#summary": {
     "hash": "ea36b4045c5c",
     "en": "The degrees of freedom one.delta^2 / two.delta (with `se`).",

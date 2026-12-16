@@ -14,6 +14,7 @@ import { checkLmerOptions, lmerInternals, lmerWithCriterion, logicalOption, type
 import { fixedEffectsDescription, lmerHypotheses, type HypothesisType, type LmerHypotheses } from "./lmerHypotheses.js";
 import { fTestOf, lmerSatterthwaite, type LmerFRow, type LmerSatterthwaite } from "./lmerTest.js";
 import type { DataFrame } from "./modelFrame.js";
+import type { DataUsageResult } from "../internal/dataUsage.js";
 
 /**
  * Options of {@link lmerAnova} for one fit. R's `ddf` gives the Error `lmerAnova: argument 'ddf' is not supported`,
@@ -31,7 +32,7 @@ export interface LmerAnovaOptions {
  *
  * @category Mixed models
  */
-export interface LmerAnovaTable {
+export interface LmerAnovaTable extends DataUsageResult {
   /** The type of the sums of squares. */
   type: LmerAnovaType;
   /** The terms (R's row names), in the order of the formula's terms; terms without a test come last. */
@@ -76,7 +77,7 @@ export interface LmerCompareOptions {
  *
  * @category Mixed models
  */
-export interface LmerCompareTable {
+export interface LmerCompareTable extends DataUsageResult {
   /** The models' names (R's row names), in the order of the rows. */
   names: string[];
   /** The number of parameters of each model (fixed effects, θ and σ). */

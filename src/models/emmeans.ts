@@ -48,7 +48,8 @@ export interface EmmeansOptions extends RefGridOptions {
 
 /**
  * The result of {@link emmeans} with a two-sided formula `"method ~ specs"` (R's emm_list): the means and their
- * contrasts by the method.
+ * contrasts by the method. The list has no `dataUsage` of its own (a field beside the grids could be taken for one of
+ * them): each grid has the fit's counts.
  *
  * @category Estimated marginal means
  */
@@ -61,7 +62,8 @@ export interface EmmList {
 
 /**
  * The result of {@link emtrends} with a two-sided formula `"method ~ specs"` (R's emm_list): the trends and their
- * contrasts by the method.
+ * contrasts by the method. The list has no `dataUsage` of its own (a field beside the grids could be taken for one of
+ * them): each grid has the fit's counts.
  *
  * @category Estimated marginal means
  */
@@ -194,11 +196,13 @@ export function emmeans(object: object, specs: string | readonly string[], optio
   const two = twoSidedSpecs(fn, specs);
   if (two !== undefined) {
     const { adjust, ...rest } = options;
-    const means = emmeansOf(fn, object, two.rhs, rest);
+    // (a list of grids has no counts of its own: each grid has them, the means' from the fit and the contrasts' from
+    // the means, dataUsage 1.46.0)
+    const means = inheritUsage(emmeansOf(fn, object, two.rhs, rest), [object]);
     return { emmeans: means, contrasts: contrast(means, two.method, adjust === undefined ? {} : { adjust }) };
   }
   const out = emmeansOf(fn, object, specs, options);
-  return options.adjust === undefined ? out : { ...out, adjust: options.adjust };
+  return inheritUsage(options.adjust === undefined ? out : { ...out, adjust: options.adjust }, [object]);
 }
 
 /** emmeans with one-sided specs */
@@ -860,7 +864,7 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
   if (ct.invLabel !== undefined) result.invLabel = ct.invLabel;
   if (ct.stillOn !== undefined) result.stillOn = ct.stillOn;
   else delete (result as Partial<EmmGrid>).stillOn;
-  return result;
+  return inheritUsage(result, [grid]);
 }
 
 /**
@@ -880,7 +884,7 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
  */
 export function pairs(grid: EmmGrid, options: Omit<ContrastOptions, "interaction"> = {}): EmmGrid {
   checkOptions(options, PAIRS_KEYS, "pairs"); // generated: option-keys.mjs
-  return contrast(grid, "pairwise", options);
+  return inheritUsage(contrast(grid, "pairwise", options), [grid]);
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -935,7 +939,7 @@ export interface EmmSummaryOptions {
  *
  * @category Estimated marginal means
  */
-export interface EmmSummary {
+export interface EmmSummary extends DataUsageResult {
   /** The column names in order. */
   columns: string[];
   /** The columns (one value per row). */
@@ -1092,7 +1096,7 @@ export function emmSummary(grid: EmmGrid, options: EmmSummaryOptions = {}): EmmS
   checkOptions(options, EMM_SUMMARY_KEYS, "emmSummary"); // generated: option-keys.mjs
   options = naOptions(options, ["null", "sigma"]); // generated: na-normalize.mjs
   // (the warnings it adds, the bias adjustment's, go to the handler; the grid's were passed by the fit)
-  return reported("emmSummary", summaryOf("emmSummary", grid, options), grid);
+  return inheritUsage(reported("emmSummary", summaryOf("emmSummary", grid, options), grid), [grid]);
 }
 
 /** The summary of a grid (emmSummary, emmConfint, emmTest; `fn` names the caller in messages) */
@@ -1404,7 +1408,7 @@ function adjustMessage(what: string, method: string, fam: number | string, m: nu
 export function emmConfint(grid: EmmGrid, options: Omit<EmmSummaryOptions, "infer"> = {}): EmmSummary {
   checkOptions(options, EMM_CONFINT_KEYS, "emmConfint"); // generated: option-keys.mjs
   options = naOptions(options, ["null", "sigma"]); // generated: na-normalize.mjs
-  return reported("emmConfint", summaryOf("emmConfint", grid, { ...options, infer: [true, false] }), grid);
+  return inheritUsage(reported("emmConfint", summaryOf("emmConfint", grid, { ...options, infer: [true, false] }), grid), [grid]);
 }
 
 /**
@@ -1431,7 +1435,7 @@ export function emmTest(grid: EmmGrid, options: EmmTestOptions = {}): EmmSummary
   checkOptions(options, EMM_TEST_KEYS, "emmTest"); // generated: option-keys.mjs
   options = naOptions(options, ["null", "sigma"]); // generated: na-normalize.mjs
   const { joint, ...rest } = options;
-  if (joint !== true) return reported("emmTest", summaryOf("emmTest", grid, { ...rest, infer: [false, true] }), grid);
+  if (joint !== true) return inheritUsage(reported("emmTest", summaryOf("emmTest", grid, { ...rest, infer: [false, true] }), grid), [grid]);
   const by = options.by === undefined ? grid.by : options.by === null ? [] : typeof options.by === "string" ? [options.by] : [...options.by];
   const groups = byGroups(grid, by);
   const rows = groups.map((grp) => jointTestOf(grid, grp.rows, options.null, options.df));
@@ -1454,7 +1458,7 @@ export function emmTest(grid: EmmGrid, options: EmmTestOptions = {}): EmmSummary
     if (notes.includes("d")) messages.push("d: df1 reduced due to linear dependence");
     if (notes.includes("nonEst")) messages.push("nonEst: not estimable");
   }
-  return { columns, data, messages, warnings: grid.warnings.slice() };
+  return inheritUsage({ columns, data, messages, warnings: grid.warnings.slice() }, [grid]);
 }
 
 /** The joint Wald test of some rows of a grid */
@@ -1741,7 +1745,7 @@ export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSum
   // (rows ordered by the terms, then the by groups, as R: log 6.2)
   const jtMessages = anyE ? ["e: df1 reduced due to non-estimability"] : [];
   if (confoundedSkipped > 0) jtMessages.push(`The "(confounded)" row is not computed: ${confoundedSkipped} means, some not estimable (at most ${CONFOUNDED_MAX}); use showconf: false`);
-  return { columns, data, messages: jtMessages, warnings: g.warnings.slice() };
+  return inheritUsage({ columns, data, messages: jtMessages, warnings: g.warnings.slice() }, [fit]);
 }
 
 /** The most means of a by group for the "(confounded)" row when some are not estimable (experiments/debug144-log.md E9) */
@@ -1912,7 +1916,7 @@ export function regrid(grid: EmmGrid, options: RegridOptions = {}): EmmGrid {
     out.invLabel = "response";
   }
   if (REFERENCE_GRIDS.has(grid)) REFERENCE_GRIDS.add(out);
-  return out;
+  return inheritUsage(out, [grid]);
 }
 
 /**
@@ -2090,6 +2094,8 @@ export interface EmtrendsOptions extends EmmeansOptions {
 import { buildGrid as gridOf } from "./emmGrid.js";
 import { evalExpr, parseExpr, exprVariables, type Expr } from "./formulaExpr.js";
 import { maxOf, minOf } from "../internal/extremes.js";
+import { inheritUsage } from "../internal/dataUsage.js";
+import type { DataUsageResult } from "../internal/dataUsage.js";
 // Generated by `node scripts/option-keys.mjs --write` from the option types; do not edit (begin)
 import { checkOptions } from "../internal/checkOptions.js";
 const EMMEANS_KEYS = /* @__PURE__ */ new Set([
@@ -2187,11 +2193,13 @@ export function emtrends(fit: object, specs: string | readonly string[], options
   const two = twoSidedSpecs(fn, specs);
   if (two !== undefined) {
     const { adjust, ...rest } = options;
-    const trends = emtrendsOf(fn, fit, two.rhs, rest);
+    // (a list of grids has no counts of its own: each grid has them, the trends' from the fit and the contrasts' from
+    // the trends, dataUsage 1.46.0)
+    const trends = inheritUsage(emtrendsOf(fn, fit, two.rhs, rest), [fit]);
     return { emtrends: trends, contrasts: contrast(trends, two.method, adjust === undefined ? {} : { adjust }) };
   }
   const out = emtrendsOf(fn, fit, specs, options);
-  return options.adjust === undefined ? out : { ...out, adjust: options.adjust };
+  return inheritUsage(options.adjust === undefined ? out : { ...out, adjust: options.adjust }, [fit]);
 }
 
 /** emtrends with one-sided specs */

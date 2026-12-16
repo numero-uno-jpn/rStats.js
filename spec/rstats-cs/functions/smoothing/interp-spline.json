@@ -24,8 +24,17 @@
             "description": "Numeric predictor values, strictly increasing and without duplicates.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "predictor",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric predictor values, strictly increasing and without duplicates."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -43,8 +52,17 @@
             "description": "Numeric response values corresponding to `x`.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric response values corresponding to `x`."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -158,7 +176,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "must have at least 'ord'=4 points"
+        "observedMessage": "must have at least 'ord'=4 points",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(x) < 4 or length(y) < 4",
+          "requires": [
+            "x",
+            "y"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -679,7 +679,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown method 'Foo'"
+        "observedMessage": "unknown method 'Foo'",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "maxit is infinite or beyond the integer range",
@@ -707,7 +712,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'maxit' is not an integer"
+        "observedMessage": "'maxit' is not an integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isInteger(options.control.maxit) or options.control.maxit > 2147483647",
+          "requires": [
+            "options.control.maxit"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "reltol is negative",
@@ -733,7 +750,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'reltol' must be a non-negative finite number"
+        "observedMessage": "'reltol' must be a non-negative finite number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.control.reltol < 0",
+          "requires": [
+            "options.control.reltol"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "tmax is less than 1 for SANN",
@@ -760,7 +789,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'tmax' is not a positive integer"
+        "observedMessage": "'tmax' is not a positive integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.method == \"SANN\" and options.control.tmax < 1",
+          "requires": [
+            "options.method",
+            "options.control.tmax"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "temp is not positive for SANN",
@@ -787,7 +829,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'temp' must be a positive finite number"
+        "observedMessage": "'temp' must be a positive finite number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.method == \"SANN\" and not (isFinite(options.control.temp) and options.control.temp > 0)",
+          "requires": [
+            "options.method",
+            "options.control.temp"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method Brent is used with more than one parameter",
@@ -814,7 +869,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "method = \"Brent\" is only available for one-dimensional optimization"
+        "observedMessage": "method = \"Brent\" is only available for one-dimensional optimization",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.method == \"Brent\" and length(par) > 1",
+          "requires": [
+            "options.method",
+            "par"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method Brent is used with an infinite lower or upper bound",
@@ -838,7 +906,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'lower' and 'upper' must be finite values"
+        "observedMessage": "'lower' and 'upper' must be finite values",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For the Brent method, either bound may be a scalar or a vector. The condition is specifically about infinite elements in either representation; the restricted DSL has no single predicate that safely tests Infinity across both scalar and vector inputs without conflating missing values.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method L-BFGS-B evaluates fn to a non-finite value",
@@ -861,7 +934,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "optim condition 7 (method L-BFGS-B evaluates fn to a non-finite value): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

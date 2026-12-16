@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import type { DataFrame } from "../src/index.js";
 import { kruskalTest, lm, lmRstandard, mean, naResid, tTest } from "../src/index.js";
-import { format } from "../src/entries/format.js";
+import { format, localeJa } from "../src/entries/format.js";
 
 const r = JSON.parse(readFileSync(new URL("./fixtures/guide14.json", import.meta.url), "utf8")) as Record<string, any>;
 const num = (v: unknown): number => (v === "NA" ? NaN : v === "Inf" ? Infinity : Number(v));
@@ -46,7 +46,9 @@ describe("analysis guide 14: missing values and naAction", () => {
     close(fo.coefficients, r.coef);
     expect(fo.naAction!.omitted.map((i) => i + 1)).toEqual(r.omitted);
     expect(fo.residuals).toHaveLength(r.lenResidOmit);
-    expect(format(fo)).toContain(`(${r.omitted.length} observations deleted due to missingness)`);
+    // (1.46.0: the line of dataUsage, in place of R's naprint line "(42 observations deleted due to missingness)")
+    expect(format(fo)).toContain(`n = ${aq.Ozone!.length - r.omitted.length} (${r.omitted.length} rows left out for missing values: `);
+    expect(format(fo)).not.toContain("observations deleted");
     const fe = lm(F, aq as DataFrame, { naAction: "exclude" });
     close(fe.coefficients, r.coefExclude);
     const res = naResid(fe, fe.residuals) as number[];
@@ -57,6 +59,31 @@ describe("analysis guide 14: missing values and naAction", () => {
   });
   it("5. fail", () => {
     expect(() => lm(F, aq as DataFrame, { naAction: "fail" })).toThrow(r.failMessage);
+  });
+  it("7. dataUsage: the rows used (R's nobs) and those left out by reason and variable (1.46.0)", () => {
+    const fit = lm(F, aq as DataFrame);
+    const u = fit.dataUsage!;
+    expect(u).toMatchObject({ unit: "row", nInput: aq.Ozone!.length, nUsed: r.lenResidOmit });
+    // the rows missing in both variables, in Solar.R only and in Ozone only, counted from the data
+    const oz = (i: number): boolean => Number.isNaN(aq.Ozone![i]!), sr = (i: number): boolean => Number.isNaN(aq["Solar.R"]![i]!);
+    const rows = (f: (i: number) => boolean): number[] => aq.Ozone!.flatMap((_, i) => (f(i) ? [i] : []));
+    expect(u.dropped).toEqual([
+      { reason: "missing", variable: "Ozone", variables: ["Ozone", "Solar.R"], count: 2, rows: rows((i) => oz(i) && sr(i)) },
+      { reason: "missing", variable: "Solar.R", count: 5, rows: rows((i) => sr(i) && !oz(i)) },
+      { reason: "missing", variable: "Ozone", count: 35, rows: rows((i) => oz(i) && !sr(i)) },
+    ]);
+    expect(u.dropped.flatMap((d) => d.rows).sort((a, b) => a - b).map((i) => i + 1)).toEqual(r.omitted);
+    expect(format(fit).trimEnd().split("\n").at(-1)).toBe("n = 111 (42 rows left out for missing values: 2 rows in Ozone and Solar.R, 5 rows in Solar.R, 35 rows in Ozone)");
+    expect(format(fit, { locale: localeJa() }).trimEnd().split("\n").at(-1)).toBe("n = 111 (欠測で 42 行を除外: Ozone・Solar.R 2 行、Solar.R 5 行、Ozone 35 行)");
+    const by = (m: number) => aq.Ozone!.filter((_, i) => aq.Month![i] === m);
+    const t = tTest(by(5), by(8)).dataUsage!;
+    expect(t).toMatchObject({ unit: "row", nInput: 62, nUsed: 52 });
+    expect(t.dropped.map((d) => [d.variable, d.count])).toEqual([["x", by(5).filter(Number.isNaN).length], ["y", by(8).filter(Number.isNaN).length]]);
+    expect(Object.keys(t.parts!)).toEqual(["x", "y"]);
+    const month = aq.Month!.map((m, i) => ([0, 39, 79].includes(i) ? NaN : m));
+    const k = kruskalTest(aq.Temp!, month).dataUsage!;
+    expect(k).toMatchObject({ nInput: 153, nUsed: 150 });
+    expect(k.dropped).toEqual([{ reason: "missingLabel", variable: "g", count: 3, rows: [0, 39, 79] }]);
   });
   it("6. the formula form of a test", () => {
     const rows = aq.Month!.flatMap((m, i) => (m === 5 || m === 8 ? [i] : []));

@@ -24,8 +24,19 @@
             "description": "Values whose integer frequencies are counted.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "group",
+            "acceptedScales": [
+              "nominal",
+              "ordinal",
+              "binary"
+            ],
+            "notes": [
+              "Semantic evidence: The argument description identifies bin as values whose integer frequencies are counted."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -205,7 +216,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The recorded error trigger for tabulate#0 evaluates false under `nbins == null`, so the expression misses the observed condition \"nbins is null\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "nbins is NaN",
@@ -228,7 +244,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "nbins must be a finite nonnegative integer; enforce the numeric type/range/integer constraint in the ordinary argument validator rather than conflating NaN with Infinity.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "nbins truncated towards 0 is negative",
@@ -249,7 +270,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "nbins <= -1",
+          "requires": [
+            "nbins"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "nbins is 2^31 or larger",
@@ -270,7 +303,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "nbins >= 2147483648",
+          "requires": [
+            "nbins"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -282,7 +282,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the counts must be non-negative numbers"
+        "observedMessage": "the counts must be non-negative numbers",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "allFinite(table.counts) and not allNonNegativeFinite(table.counts)",
+          "requires": [
+            "table"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the starting table has a different length from the table counts",
@@ -330,7 +342,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'start' and 'table' must be same length"
+        "observedMessage": "'start' and 'table' must be same length",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not sameLength(options.start, table.counts)",
+          "requires": [
+            "options.start",
+            "table"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "eps is zero or negative",
@@ -374,7 +399,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'eps' must be positive"
+        "observedMessage": "'eps' must be positive",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.eps <= 0",
+          "requires": [
+            "options.eps"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "iter is not a positive integer",
@@ -418,7 +455,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'iter' must be a positive integer"
+        "observedMessage": "'iter' must be a positive integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isInteger(options.iter) and options.iter > 0)",
+          "requires": [
+            "options.iter"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

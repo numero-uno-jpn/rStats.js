@@ -178,9 +178,18 @@
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
+                "dataRole": "weight",
+                "acceptedScales": [
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: Non-negative case weights, or the name of a data column."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -228,21 +237,50 @@
               },
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list-map",
                 "required": false,
-                "tsType": "Record<string, readonly string[]>",
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "Explicit level orders (the response's too: the order of its categories).",
                 "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "keys": [
+                  {
+                    "keysFrom": "data",
+                    "appliesTo": "the response",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered"
+                    },
+                    "description": "The categories lowest first (the order of the thresholds).",
+                    "role": "response",
+                    "provenance": "llm"
+                  },
+                  {
+                    "keysFrom": "data",
+                    "appliesTo": "a factor on the right-hand side",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "reference-first"
+                    },
+                    "description": "The first level is the reference (the baseline of treatment contrasts).",
+                    "role": "predictor",
+                    "provenance": "llm"
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               },
               {
@@ -330,6 +368,33 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: ClmOptions): ClmResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "ordinal"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "predictor",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "nominal"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -355,7 +420,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -403,7 +481,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'link' should be one of \"logit\", \"probit\", \"cloglog\", \"loglog\", \"cauchit\""
+        "observedMessage": "'link' should be one of \"logit\", \"probit\", \"cloglog\", \"loglog\", \"cauchit\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the threshold structure is not one of the supported structures",
@@ -442,7 +525,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'threshold' should be one of \"flexible\", \"symmetric\", \"symmetric2\", \"equidistant\""
+        "observedMessage": "'threshold' should be one of \"flexible\", \"symmetric\", \"symmetric2\", \"equidistant\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "maxIter is negative",
@@ -481,7 +569,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'maxIter' must be a non-negative integer"
+        "observedMessage": "'maxIter' must be a non-negative integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.maxIter < 0",
+          "requires": [
+            "options.maxIter"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "data is null",
@@ -500,7 +600,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "data must be an object of columns"
+        "observedMessage": "data must be an object of columns",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the response in the formula is numeric rather than a factor",
@@ -536,7 +641,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "response in 'formula' needs to be a factor"
+        "observedMessage": "response in 'formula' needs to be a factor",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "clm condition 4 (the response in the formula is numeric rather than a factor): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a case weight is negative",
@@ -582,7 +692,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing or negative weights not allowed"
+        "observedMessage": "missing or negative weights not allowed",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
+          "requires": [
+            "options.weights"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the length of start differs from the number of parameters (here 2 thresholds plus 1 coefficient)",
@@ -623,7 +745,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "length of start is 1 should equal 3"
+        "observedMessage": "length of start is 1 should equal 3",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The required start-vector length depends on the formula's threshold count and the number of design-matrix coefficients after factor expansion. The DSL cannot parse formula terms or derive the expanded parameter count.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a variable has a missing value and naAction is \"fail\"",
@@ -662,7 +789,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing values in object"
+        "observedMessage": "missing values in object",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "clm condition 7 (a variable has a missing value and naAction is \"fail\"): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -1148,6 +1280,7 @@
     "tests": [
       "test/check1351Fixes-p3b.test.ts",
       "test/clmIterationLimit134.test.ts",
+      "test/dataUsage146.test.ts",
       "test/debug144-emmeans.test.ts",
       "test/degenerate134-models2.test.ts",
       "test/degenerate134b-followups.test.ts",
@@ -1156,6 +1289,8 @@
       "test/formatAnova1451.test.ts",
       "test/fuzz1351-plot-emmip.test.ts",
       "test/guide03.test.ts",
+      "test/levels146Same.test.ts",
+      "test/levels146Widen.test.ts",
       "test/mixed1443.test.ts",
       "test/options134.test.ts",
       "test/ordinal125.test.ts",

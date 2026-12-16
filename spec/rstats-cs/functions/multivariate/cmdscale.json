@@ -208,7 +208,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'k' must be in {1, 2, ..  2}"
+        "observedMessage": "'k' must be in {1, 2, ..  2}",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The upper bound for k is the number of objects represented by the distance object minus one. That object count is metadata, not the distance vector's ordinary length.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "k is a non-integer value",
@@ -245,7 +250,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'k' must be in {1, 2, ..  2}"
+        "observedMessage": "'k' must be in {1, 2, ..  2}",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isInteger(options.k)",
+          "requires": [
+            "options.k"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "k is NaN",
@@ -283,7 +300,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "cmdscale condition 2 (k is NaN): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the input has fewer than two objects",
@@ -306,7 +328,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'k' must be in {1, 2, ..  n - 1}"
+        "observedMessage": "'k' must be in {1, 2, ..  n - 1}",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The check needs the number of original objects represented by the distance object; the condensed distance-vector length does not directly provide a fixed object-count field.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not known to cmdscale",
@@ -336,7 +363,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for cmdscale (known: k, add, xRet)"
+        "observedMessage": "unknown option 'foo' for cmdscale (known: k, add, xRet)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -475,6 +507,7 @@
       "test/cluster-mds-numerics.test.ts",
       "test/cmdscale.test.ts",
       "test/degenerate134-mvsmooth.test.ts",
+      "test/formatB2146-stage1.test.ts",
       "test/fuzz1351-multivariate-cmdscale.test.ts",
       "test/isoMDS.test.ts",
       "test/resultWarnings134b.test.ts",

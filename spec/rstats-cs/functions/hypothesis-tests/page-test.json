@@ -71,6 +71,50 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The long form (x, groups, blocks): the hypothesised order of the treatments, `{ groups: [...] }`, as R's\n`factor(groups, levels = ...)` (values matched by their text; the empty string is missing). Every label must be\nlisted. Without it, the treatments are in sorted order.",
+                "conditional": "groups != null",
+                "constraints": [],
+                "keys": [],
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript"
+                }
+              },
+              {
+                "id": "naAction",
+                "type": "t-test-na-action",
+                "required": false,
+                "tsType": "\"fail\" | \"omit\"",
+                "default": "omit",
+                "description": "With a formula: the rows with a missing value in a variable of the formula are left out (`\"omit\"`, default) or\nmake the test throw \"missing values in object\" (`\"fail\"`). R's `na.action = na.omit` and `na.fail`. Not used\nwith vectors.",
+                "acceptedValues": [
+                  "omit",
+                  "fail"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               }
             ],
             "provenance": {
@@ -106,8 +150,17 @@
             "description": "Numeric observations.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric observations."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -125,8 +178,19 @@
             "description": "Treatment labels, parallel to x.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "group",
+            "acceptedScales": [
+              "binary",
+              "nominal",
+              "ordinal"
+            ],
+            "notes": [
+              "Semantic evidence: Treatment labels, parallel to x."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -191,6 +255,63 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The long form (x, groups, blocks): the hypothesised order of the treatments, `{ groups: [...] }`, as R's\n`factor(groups, levels = ...)` (values matched by their text; the empty string is missing). Every label must be\nlisted. Without it, the treatments are in sorted order.",
+                "conditional": "groups != null",
+                "constraints": [],
+                "keys": [
+                  {
+                    "key": "groups",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered",
+                      "valuesFrom": "groups"
+                    },
+                    "description": "The hypothesised order of the treatments."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript"
+                }
+              },
+              {
+                "id": "naAction",
+                "type": "t-test-na-action",
+                "required": false,
+                "tsType": "\"fail\" | \"omit\"",
+                "default": "omit",
+                "description": "With a formula: the rows with a missing value in a variable of the formula are left out (`\"omit\"`, default) or\nmake the test throw \"missing values in object\" (`\"fail\"`). R's `na.action = na.omit` and `na.fail`. Not used\nwith vectors.",
+                "acceptedValues": [
+                  "omit",
+                  "fail"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               }
             ],
             "provenance": {
@@ -261,7 +382,7 @@
             "type": "typescript-type",
             "required": false,
             "tsType": "PageTestOptions | undefined",
-            "description": "Alternative hypothesis.",
+            "description": "Alternative hypothesis, and `naAction`: `\"omit\"` (default) or `\"fail\"` (R's `na.action`; 1.46.0).",
             "options": [
               {
                 "id": "alternative",
@@ -292,9 +413,55 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The long form (x, groups, blocks): the hypothesised order of the treatments, `{ groups: [...] }`, as R's\n`factor(groups, levels = ...)` (values matched by their text; the empty string is missing). Every label must be\nlisted. Without it, the treatments are in sorted order.",
+                "conditional": "groups != null",
+                "constraints": [],
+                "keys": [],
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript"
+                }
+              },
+              {
+                "id": "naAction",
+                "type": "t-test-na-action",
+                "required": false,
+                "tsType": "\"fail\" | \"omit\"",
+                "default": "omit",
+                "description": "With a formula: the rows with a missing value in a variable of the formula are left out (`\"omit\"`, default) or\nmake the test throw \"missing values in object\" (`\"fail\"`). R's `na.action = na.omit` and `na.fail`. Not used\nwith vectors.",
+                "acceptedValues": [
+                  "omit",
+                  "fail"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               }
             ],
+            "defaultExpression": "omit",
             "provenance": {
+              "defaultExpression": "tsdoc",
               "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
@@ -306,6 +473,32 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: PageTestOptions): HTest",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "group",
+            "acceptedScales": [
+              "nominal",
+              "ordinal",
+              "binary"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -318,7 +511,7 @@
     ]
   },
   "semantics": {
-    "summary": "Page's ordered aligned rank-sum test. Equivalent to R's `PMCMRplus::pageTest()`.\nPage's test from long-form observations. Treatment and block labels follow R's factor() level order.\nPage's test from a formula and data frame: `\"y ~ treatment | block\"`.",
+    "summary": "Page's ordered aligned rank-sum test. Equivalent to R's `PMCMRplus::pageTest()`.\nPage's test from long-form observations. Treatment and block labels follow R's factor() level order.\nPage's test from a formula and data frame: `\"y ~ treatment | block\"`. As the formula forms of `friedmanTest` and\n`quadeTest` (PMCMRplus's `pageTest` has no formula form): the rows where `y`, the treatment or the block is missing\nare dropped first (`naAction: \"fail\"` makes them an error); then every combination of treatment and block must occur\nexactly once.",
     "details": [
       "The matrix form y has one row per block and one column per treatment, with columns in the hypothesised treatment order.",
       "The long form (x, groups, blocks) and the formula form read treatment and block labels in factor() level order.",
@@ -334,7 +527,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -377,7 +583,21 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x', 'groups' and 'blocks' must have the same length"
+        "observedMessage": "'x', 'groups' and 'blocks' must have the same length",
+        "preflight": {
+          "overloads": [
+            "sig-02"
+          ],
+          "expression": "not sameLength(x, groups) or not sameLength(x, blocks)",
+          "requires": [
+            "x",
+            "groups",
+            "blocks"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an observation is Infinity or otherwise non-finite in the long form",
@@ -414,7 +634,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing or non-finite values are not allowed"
+        "observedMessage": "missing or non-finite values are not allowed",
+        "preflight": {
+          "overloads": [
+            "sig-02"
+          ],
+          "expression": "not allFinite(x)",
+          "requires": [
+            "x"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a treatment or block label is NaN",
@@ -451,7 +683,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing treatment or block labels are not allowed"
+        "observedMessage": "missing treatment or block labels are not allowed",
+        "preflight": {
+          "overloads": [
+            "sig-02"
+          ],
+          "expression": "anyMissing(groups) or anyMissing(blocks)",
+          "requires": [
+            "groups",
+            "blocks"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "fewer than two treatments are present in the long form",
@@ -486,7 +731,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "at least two treatments and one block are required"
+        "observedMessage": "at least two treatments and one block are required",
+        "preflight": {
+          "overloads": [
+            "sig-02"
+          ],
+          "expression": "countDistinct(groups) < 2",
+          "requires": [
+            "groups"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the matrix has fewer than two columns",
@@ -511,7 +768,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'y' must be a non-empty matrix with at least two columns"
+        "observedMessage": "'y' must be a non-empty matrix with at least two columns",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For pageTest, matrix, fewer, two, columns must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'y' must be a non-empty matrix with at least two columns\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the matrix contains a missing (NaN) value",
@@ -539,7 +801,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The condition is NaN-specific within a nested matrix. anyMissing only scans a flat vector, while allFinite recursively scans matrices but also rejects Infinity; neither can isolate NaN in this nested input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the matrix contains an infinite value",
@@ -568,7 +835,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing or non-finite values are not allowed in a block"
+        "observedMessage": "missing or non-finite values are not allowed in a block",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The condition is Infinity-specific within a nested matrix. allFinite recursively detects non-finite cells but also rejects NaN, and the DSL has no Infinity-only predicate.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the alternative is an unrecognised string",
@@ -598,7 +870,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid alternative \"x\" (expected \"two.sided\", \"less\" or \"greater\")"
+        "observedMessage": "invalid alternative \"x\" (expected \"two.sided\", \"less\" or \"greater\")",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "the alternative is an unrecognised string: this requires data-structure inspection or a computation outside the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -847,6 +1124,28 @@
           "widget": "scaffold"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 8,
+        "label": "Treatment level order",
+        "help": "The long form (x, groups, blocks): the hypothesised order of the treatments, `{ groups: [...] }`, as R's\n`factor(groups, levels = ...)` (values matched by their text; the empty string is missing). Every label must be\nlisted. Without it, the treatments are in sorted order.",
+        "localized": {
+          "ja": {
+            "label": "処理の水準順序",
+            "help": "長い形 (x, groups, blocks): 仮説の処理の順序で、`{ groups: [...] }` です。R の\n`factor(groups, levels = ...)` と同じです (値は文字で照合し、空文字は欠測です)。すべてのラベルを\n並べる必要があります。与えないときは、処理は並べ替えた順序です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -884,6 +1183,8 @@
   "verification": {
     "tests": [
       "test/fuzz1351-tests-htestAfrd.test.ts",
+      "test/levels146Order.test.ts",
+      "test/levels146Same.test.ts",
       "test/numerics19.test.ts",
       "test/pageTest.test.ts",
       "test/tests1443.test.ts"

@@ -159,7 +159,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'nrow' or 'ncol' cannot be specified when 'x' is a matrix"
+        "observedMessage": "'nrow' or 'ncol' cannot be specified when 'x' is a matrix",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "diag condition 0 (x is a matrix and options.nrow or options.ncol is given): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.nrow is negative",
@@ -180,7 +185,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid 'nrow' value"
+        "observedMessage": "invalid 'nrow' value",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.nrow < 0",
+          "requires": [
+            "options.nrow"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x is an empty vector and options.nrow is positive",
@@ -201,7 +218,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' must have positive length"
+        "observedMessage": "'x' must have positive length",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "diag condition 2 (x is an empty vector and options.nrow is positive): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x is a matrix whose rows have different lengths",
@@ -227,7 +249,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "all rows of the matrix must have the same length"
+        "observedMessage": "all rows of the matrix must have the same length",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "diag condition 3 (x is a matrix whose rows have different lengths): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

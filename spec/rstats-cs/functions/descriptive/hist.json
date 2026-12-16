@@ -24,8 +24,17 @@
             "description": "Numeric sample to bin.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric sample to bin."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -180,7 +189,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid number of 'breaks'"
+        "observedMessage": "invalid number of 'breaks'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(options.breaks) < 2",
+          "requires": [
+            "options.breaks"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a numeric break point is NaN or infinite",
@@ -211,7 +232,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'breaks' are not finite"
+        "observedMessage": "'breaks' are not finite",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For hist, the verifier could not establish that this guard stays false on valid input: the trigger-side result was true, but at least one baseline result was unknown. The expression `options.breaks != null and not allFinite(options.breaks)` has no demonstrated safe separation for \"a numeric break point is NaN or infinite\", so it is withdrawn to avoid an uncertain preflight warning.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "breaks is a string that is not one of the supported rules",
@@ -236,7 +262,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “sturges”, “fd”, “freedman-diaconis”, “scott”"
+        "observedMessage": "'arg' should be one of “sturges”, “fd”, “freedman-diaconis”, “scott”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the number of cells is less than 1",
@@ -261,7 +292,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid number of 'breaks'"
+        "observedMessage": "invalid number of 'breaks'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.breaks < 1",
+          "requires": [
+            "options.breaks"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "some finite values of x fall outside the given break points",
@@ -289,7 +332,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "some 'x' not counted; maybe 'breaks' do not span range of 'x'"
+        "observedMessage": "some 'x' not counted; maybe 'breaks' do not span range of 'x'",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "some finite values of x fall outside the given break points: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

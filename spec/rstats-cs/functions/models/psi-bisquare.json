@@ -196,7 +196,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "c must be positive and finite"
+        "observedMessage": "c must be positive and finite",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.c <= 0",
+          "requires": [
+            "options.c"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the tuning constant c is infinite",
@@ -219,7 +231,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "c must be positive and finite"
+        "observedMessage": "c must be positive and finite",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(options.c)",
+          "requires": [
+            "options.c"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

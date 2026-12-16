@@ -243,7 +243,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "NA/NaN/Inf in foreign function call (arg 1)"
+        "observedMessage": "NA/NaN/Inf in foreign function call (arg 1)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(x)",
+          "requires": [
+            "x"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "centersInput is a count below 1 or above the number of rows of x",
@@ -275,7 +287,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "centers must be between 1 and nrow(x)"
+        "observedMessage": "centers must be between 1 and nrow(x)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "kmeans condition 1 (centersInput is a count below 1 or above the number of rows of x): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "centersInput is NaN",
@@ -309,7 +326,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "argument 'centers' is NaN (R's NA)"
+        "observedMessage": "argument 'centers' is NaN (R's NA)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "kmeans condition 2 (centersInput is NaN): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "algorithm does not match exactly one known algorithm name",
@@ -344,7 +366,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid algorithm"
+        "observedMessage": "invalid algorithm",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "iterMax is below 1",
@@ -379,7 +406,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'iter.max' must be positive"
+        "observedMessage": "'iter.max' must be positive",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.iterMax < 1",
+          "requires": [
+            "options.iterMax"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "Hartigan-Wong is used with as many clusters as observations",
@@ -407,7 +446,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "number of cluster centres must lie between 1 and nrow(x)"
+        "observedMessage": "number of cluster centres must lie between 1 and nrow(x)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The condition compares the requested cluster count with the number of observations while also checking the Hartigan-Wong algorithm. The cluster count may be a scalar or an initial-centers matrix, so its meaning cannot be inferred from a single fixed path.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "two rows of the initial centers are identical",
@@ -448,7 +492,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "initial centers are not distinct"
+        "observedMessage": "initial centers are not distinct",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "kmeans condition 6 (two rows of the initial centers are identical): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "initial centers have a different number of columns than x",
@@ -486,7 +535,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "must have same number of columns in 'x' and 'centers'"
+        "observedMessage": "must have same number of columns in 'x' and 'centers'",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "kmeans condition 7 (initial centers have a different number of columns than x): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -645,6 +699,7 @@
     "tests": [
       "test/cluster-mds-numerics.test.ts",
       "test/degenerate134-mvsmooth.test.ts",
+      "test/formatB2146-stage1.test.ts",
       "test/fuzz1351-multivariate-models.test.ts",
       "test/kmeans.test.ts",
       "test/nan1445.test.ts",

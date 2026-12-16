@@ -24,8 +24,17 @@
             "description": "Observed time series; missing values are skipped by the filter.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Observed time series; missing values are skipped by the filter."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -227,7 +236,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'nit' must be -1 or 0"
+        "observedMessage": "'nit' must be -1 or 0",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.nit != -1 and options.nit != 0",
+          "requires": [
+            "options.nit"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the model matrices and vectors have inconsistent shapes (T is 2x2 but a has length 1)",
@@ -282,7 +303,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "kalmanRun condition 1 (the model matrices and vectors have inconsistent shapes (T is 2x2 but a has length 1)): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

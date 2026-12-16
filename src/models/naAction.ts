@@ -6,7 +6,9 @@
 // its field `naAction` (R's attribute na.action).
 //
 // Provenance: written for rStats.js (1.43.0), from R's outputs (experiments/na143-probe1.R, na143-probe2.R) and the
-// help pages' text; no R source read.
+// help pages' text; no R source read. 1.46.0: the same rows give the fit's dataUsage (src/internal/dataUsage.ts).
+
+import { attachUsage, currentUsage, fitUsage, fullUsage, Usage, usageOf, withUsage, type DataUsageResult } from "../internal/dataUsage.js";
 
 
 /**
@@ -66,7 +68,7 @@ export interface TestNaActionOptions {
  *
  * @category Linear models and ANOVA
  */
-export interface NaActionResult {
+export interface NaActionResult extends DataUsageResult {
   /** The input rows left out for a missing value and the action (absent when none was left out). R's `na.action`. */
   naAction?: NaActionInfo;
 }
@@ -95,8 +97,15 @@ export function naFail(action: NaAction, kept: number, nInput: number | undefine
  */
 export const ZERO_WEIGHT_ROWS: unique symbol = Symbol("rstats.zeroWeightRows");
 
-/** Records the rows dropped (those of `0..nInput-1` not in `rows`) in the field `naAction` of a fit and returns it */
-export function recordNaAction<T extends object>(fit: T, action: NaAction, rows: readonly number[], nInput: number | undefined): T {
+/**
+ * Records the rows dropped (those of `0..nInput-1` not in `rows`) in the field `naAction` of a fit and the counts of
+ * the rows used and left out in its field `dataUsage` (1.46.0, with the reasons recorded in `sink`, by default the
+ * sink set by withUsage), and returns it. Without `nInput` (a fit of vectors given without their number), the rows used
+ * are all the input.
+ */
+export function recordNaAction<T extends object>(fit: T, action: NaAction, rows: readonly number[], nInput: number | undefined, sink: Usage | undefined = currentUsage()): T {
+  const zero = (fit as { [ZERO_WEIGHT_ROWS]?: readonly number[] })[ZERO_WEIGHT_ROWS];
+  attachUsage(fit, nInput === undefined ? fullUsage(rows.length) : fitUsage(rows, nInput, sink, zero));
   if (nInput === undefined || rows.length >= nInput) return fit;
   const used = new Set(rows);
   const omitted: number[] = [];
@@ -114,6 +123,14 @@ export function rowsUsed(fit: object): readonly number[] | undefined {
   return undefined;
 }
 
+/** The input rows a fit used according to its dataUsage (all but those left out, the rows of weight 0 kept) */
+function rowsOfUsage(fit: object): number[] | undefined {
+  const u = usageOf(fit);
+  if (u === undefined || u.unit !== "row") return undefined;
+  const out = new Set(u.dropped.filter((d) => d.reason !== "zeroWeight").flatMap((d) => d.rows));
+  return Array.from({ length: u.nInput }, (_, i) => i).filter((i) => !out.has(i));
+}
+
 /** The number of rows of a data frame (its first column), or undefined */
 export function frameRows(data: object): number | undefined {
   for (const col of Object.values(data)) if (col !== null && typeof col === "object" && "length" in col) return (col as ArrayLike<unknown>).length;
@@ -124,15 +141,47 @@ export function frameRows(data: object): number | undefined {
  * The action applied after a fit whose rows used are known (`rows`, or found by rowsUsed): "fail" throws when a row
  * was left out, otherwise the rows left out are recorded. The fit is returned.
  */
-export function finishNaAction<T extends object>(fit: T, action: NaAction, nInput: number | undefined, rows: readonly number[] | undefined = rowsUsed(fit)): T {
-  if (rows === undefined) return fit;
+export function finishNaAction<T extends object>(fit: T, action: NaAction, nInput: number | undefined, rows: readonly number[] | undefined = rowsUsed(fit), sink: Usage | undefined = currentUsage()): T {
+  if (rows === undefined) {
+    // the rows used are not known: the counts are those recorded by the model frame (1.46.0)
+    if (sink !== undefined && nInput !== undefined && sink.nInput === nInput && usageOf(fit) === undefined) attachUsage(fit, sink);
+    return fit;
+  }
   naFail(action, rows.length, nInput);
-  return recordNaAction(fit, action, rows, nInput);
+  return recordNaAction(fit, action, rows, nInput, sink);
 }
 
-/** finishNaAction with the option read from the options and the number of input rows from the data frame */
-export function withNaAction<T extends object>(fit: T, options: { naAction?: unknown } | undefined, data: object, fn: string, rows?: readonly number[]): T {
-  return finishNaAction(fit, naActionOption(options?.naAction, fn), frameRows(data), rows ?? rowsUsed(fit));
+/**
+ * finishNaAction with the option read from the options and the number of input rows from the data frame. `fit` is the
+ * fit, or a function that fits (1.46.0): run with a sink of dataUsage, so that the reasons of the rows its model frame
+ * leaves out are known.
+ */
+export function withNaAction<T extends object>(
+  fit: T | (() => T),
+  options: { naAction?: unknown } | undefined,
+  data: object,
+  fn: string,
+  rows?: readonly number[] | (() => readonly number[] | undefined),
+  explain?: (sink: Usage) => void,
+): T {
+  const nInput = frameRows(data);
+  const sink = typeof fit === "function" ? new Usage("row", -1) : currentUsage();
+  const value = typeof fit === "function" ? withUsage(sink, fit as () => T) : fit;
+  // (the reasons of the rows a fit's own frame leaves out without recording them: from the formula's columns)
+  if (explain !== undefined && sink !== undefined) explain(sink);
+  // (rows given as a function: read after the fit, which fills them; a fit that recorded its rows left out itself
+  // (survfit) is recorded again with the reasons found since)
+  const given = typeof rows === "function" ? rows() : rows;
+  return finishNaAction(value, naActionOption(options?.naAction, fn), nInput, given ?? rowsUsed(value) ?? rowsOfUsage(value), sink);
+}
+
+/**
+ * Runs f (the part of a fit that makes its model frame) with a sink of dataUsage, whose number of input rows is that of
+ * the first model frame made
+ */
+export function frameUsage<T>(f: (sink: Usage) => T): { value: T; sink: Usage } {
+  const sink = new Usage("row", -1);
+  return { value: withUsage(sink, () => f(sink)), sink };
 }
 
 /** The options without naAction, for a fitting function's inner calls (which check their keys) */
@@ -143,9 +192,9 @@ export function withoutNaAction<T extends object | undefined>(options: T): T {
 }
 
 /** The same for a fit that records the rows used as booleans per input row (glm's usedRows) */
-export function recordNaActionMask<T extends object>(fit: T, action: NaAction, used: readonly boolean[] | undefined): T {
+export function recordNaActionMask<T extends object>(fit: T, action: NaAction, used: readonly boolean[] | undefined, sink?: Usage): T {
   if (used === undefined) return fit;
-  return recordNaAction(fit, action, used.flatMap((u, i) => (u ? [i] : [])), used.length);
+  return recordNaAction(fit, action, used.flatMap((u, i) => (u ? [i] : [])), used.length, sink ?? currentUsage());
 }
 
 /**

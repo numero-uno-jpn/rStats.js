@@ -156,7 +156,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -183,7 +196,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'fit' must be the result of lm or glm"
+        "observedMessage": "'fit' must be the result of lm or glm",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "vcovHC condition 0 (fit is not the result of lm or glm): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "sandwich is not true or false",
@@ -223,7 +241,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'sandwich' must be true or false"
+        "observedMessage": "'sandwich' must be true or false",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "sandwich is a boolean option; reject values other than true or false in the ordinary primitive-type validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "omega is not an array or typed array",
@@ -263,7 +286,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'omega' must give an array of numbers"
+        "observedMessage": "'omega' must give an array of numbers",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "vcovHC condition 2 (omega is not an array or typed array): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "omega has a length different from the number of observations",
@@ -307,7 +335,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'omega' must have one value per observation (4)"
+        "observedMessage": "'omega' must have one value per observation (4)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "vcovHC condition 3 (omega has a length different from the number of observations): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "omega contains a non-finite value",
@@ -354,7 +387,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'omega' must be finite"
+        "observedMessage": "'omega' must be finite",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(options.omega)",
+          "requires": [
+            "options.omega"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "type is HC2 to HC5 and an observation has hat value 1 (the covariance is undefined)",
@@ -394,7 +439,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "HC3 covariances are undefined for hat values of 1 as for observation(s) 4"
+        "observedMessage": "HC3 covariances are undefined for hat values of 1 as for observation(s) 4",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "vcovHC condition 5 (type is HC2 to HC5 and an observation has hat value 1 (the covariance is undefined)): a numerical result or data-derived quantity must first be computed.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "type is HC1 and the number of observations is not more than the number of coefficients",
@@ -430,7 +480,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "HC1 covariances need more observations than coefficients"
+        "observedMessage": "HC1 covariances need more observations than coefficients",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "vcovHC condition 6 (type is HC1 and the number of observations is not more than the number of coefficients): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "type is not one of the listed estimators or an unambiguous abbreviation of one",
@@ -470,7 +525,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “HC3”, “const”, “HC”, “HC0”, “HC1”, “HC2”, “HC4”, “HC4m”, “HC5”"
+        "observedMessage": "'arg' should be one of “HC3”, “const”, “HC”, “HC0”, “HC1”, “HC2”, “HC4”, “HC4m”, “HC5”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "type is restricted to the documented HC estimators and unambiguous abbreviations; validate it with the ordinary form-choice control.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

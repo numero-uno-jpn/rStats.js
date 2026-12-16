@@ -190,7 +190,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'pu' must be in [0, 1]"
+        "observedMessage": "'pu' must be in [0, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "pu < 0 or pu > 1",
+          "requires": [
+            "pu"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "nmax is 0, which is below the allowed minimum of 1",
@@ -214,7 +226,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "nmax cannot exceed 1000"
+        "observedMessage": "nmax cannot exceed 1000",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The ph2simon condition depends on the derived quantity nmax, which, below, allowed after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"nmax cannot exceed 1000\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "nmax is above 1000",
@@ -238,7 +255,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "nmax cannot exceed 1000"
+        "observedMessage": "nmax cannot exceed 1000",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.nmax > 1000",
+          "requires": [
+            "options.nmax"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not recognised",
@@ -262,7 +291,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for ph2simon (known: nmax)"
+        "observedMessage": "unknown option 'foo' for ph2simon (known: nmax)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "no design within nmax meets the error bounds",
@@ -286,7 +320,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "  No feasible solution found. \n\tIncrease maximum sample size.  Current nmax value = 5."
+        "observedMessage": "  No feasible solution found. \n\tIncrease maximum sample size.  Current nmax value = 5.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The ph2simon condition concerns no, design, within, nmax in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"  No feasible solution found. \n\tIncrease maximum sample size.  Current nmax value = 5.\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

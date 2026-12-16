@@ -24,8 +24,17 @@
             "description": "the observations",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: The argument description identifies values as the observations."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -43,8 +52,18 @@
             "description": "the subgroup of each observation (groups in order of first appearance)",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "group",
+            "acceptedScales": [
+              "nominal",
+              "ordinal"
+            ],
+            "notes": [
+              "Semantic evidence: The argument description identifies groups as the subgroup of each observation."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -116,7 +135,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "values and groups must have the same length"
+        "observedMessage": "values and groups must have the same length",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(values) != length(groups)",
+          "requires": [
+            "values",
+            "groups"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "subgroups have unequal sizes",
@@ -147,7 +179,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the groups must all have the same size"
+        "observedMessage": "the groups must all have the same size",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "subgroups have unequal sizes: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the subgroup size is 1 (below 2)",
@@ -174,7 +211,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the group size must be between 2 and 10"
+        "observedMessage": "the group size must be between 2 and 10",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "the subgroup size is 1 (below 2): this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the subgroup size is 11 (above 10)",
@@ -217,7 +259,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the group size must be between 2 and 10"
+        "observedMessage": "the group size must be between 2 and 10",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "the subgroup size is 11 (above 10): this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

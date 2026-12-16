@@ -24,8 +24,17 @@
             "description": "Numeric time series to decompose.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric time series to decompose."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -191,7 +200,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'frequency' must be positive"
+        "observedMessage": "'frequency' must be positive",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.frequency <= 0",
+          "requires": [
+            "options.frequency"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "seasonal series has at most two periods",
@@ -221,7 +242,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "series is not periodic or has less than two periods"
+        "observedMessage": "series is not periodic or has less than two periods",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The check compares the number of observations with two complete seasonal periods. Period/frequency information is derived from the time-series object and seasonal specification, not solely from a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x contains missing values and fewer than two observed values remain",
@@ -247,7 +273,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "need at least two non-NA values to interpolate"
+        "observedMessage": "need at least two non-NA values to interpolate",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "mstl condition 2 (x contains missing values and fewer than two observed values remain): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

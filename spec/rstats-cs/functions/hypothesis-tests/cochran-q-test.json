@@ -18,10 +18,10 @@
           {
             "id": "y",
             "position": 1,
-            "type": "matrix",
+            "type": "typescript-type",
             "required": true,
-            "tsType": "readonly (readonly number[])[]",
-            "description": "Blocks as rows, treatments as columns, values 0 or 1. Rows with a missing value are dropped.",
+            "tsType": "readonly (readonly (boolean | null | number | string)[])[]",
+            "description": "Blocks as rows, treatments as columns, values 0 or 1 (any two labels with `levels.y`). Rows with a missing\nvalue are dropped.",
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "description": "tsdoc",
@@ -34,9 +34,60 @@
             "pending": [
               "constraints"
             ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "CochranQTestOptions",
+            "default": {},
+            "description": "See {@link CochranQTestOptions}.",
+            "options": [
+              {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values of the responses in order, `{ y: [<0 value>, <1 value>] }`, as R's `factor(x, levels = ...)` (values\nmatched by their text, so `1` and `\"1\"` are one value; the empty string is missing): the test of the responses\nrecoded to 0/1 (any two labels). Any value not listed and not missing is an error.",
+                "conditional": "always",
+                "constraints": [],
+                "keys": [
+                  {
+                    "key": "y",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": 2,
+                      "meaning": "binary",
+                      "valuesFrom": "y"
+                    },
+                    "description": "[<0 value>, <1 value>] for every cell."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
           }
         ],
-        "tsSignature": "(y: readonly (readonly number[])[]): ChisqStatTestResult",
+        "tsSignature": "(y: readonly (readonly (boolean | null | number | string)[])[], options?: CochranQTestOptions): ChisqStatTestResult",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -60,7 +111,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -96,7 +160,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the responses must be 0 or 1 (or NaN)"
+        "observedMessage": "the responses must be 0 or 1 (or NaN)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -121,6 +190,28 @@
           "ja": {
             "label": "2 値応答行列",
             "help": "ブロックを行、処理を列とし、値は 0 または 1 です。欠測値を含む行は除かれます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 2,
+        "label": "Response levels",
+        "help": "The values of the responses in order, `{ y: [<0 value>, <1 value>] }`, as R's `factor(x, levels = ...)` (values\nmatched by their text, so `1` and `\"1\"` are one value; the empty string is missing): the test of the responses\nrecoded to 0/1 (any two labels). Any value not listed and not missing is an error.",
+        "localized": {
+          "ja": {
+            "label": "応答の水準",
+            "help": "応答の値を順に並べたもので、`{ y: [<0 value>, <1 value>] }` です。R の `factor(x, levels = ...)` と同じです (値は\n文字で照合するので、`1` と `\"1\"` は同じ値です。空文字は欠測です): 応答を 0/1 に直した検定です (任意の\n2 つのラベル)。並べていない欠測でない値はエラーです。"
           }
         },
         "provenance": {
@@ -173,6 +264,8 @@
     "tests": [
       "test/degenerate134-htest.test.ts",
       "test/fuzz1351-tests-htestAprop.test.ts",
+      "test/levels146Binary.test.ts",
+      "test/levels146Same.test.ts",
       "test/moreTests.test.ts"
     ],
     "fixtures": [

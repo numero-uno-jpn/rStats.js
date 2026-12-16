@@ -297,7 +297,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -339,7 +352,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'alpha' must be a single number in (0, 0.5)"
+        "observedMessage": "'alpha' must be a single number in (0, 0.5)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isFinite(options.alpha) and options.alpha > 0 and options.alpha < 0.5)",
+          "requires": [
+            "options.alpha"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "mu is not finite",
@@ -374,7 +399,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'mu' must be a finite number"
+        "observedMessage": "'mu' must be a finite number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(options.mu)",
+          "requires": [
+            "options.mu"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "paired is true but y is omitted",
@@ -404,7 +441,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'y' is required when paired is true"
+        "observedMessage": "'y' is required when paired is true",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.paired == true and y == null",
+          "requires": [
+            "options.paired"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "paired is not true or false",
@@ -437,7 +486,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'paired' must be true or false"
+        "observedMessage": "'paired' must be true or false",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "paired is a boolean option; reject values other than true or false in the ordinary primitive-type validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "hypothesis is not one of the listed choices",
@@ -470,7 +524,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “EQU”, “MET”"
+        "observedMessage": "'arg' should be one of “EQU”, “MET”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition is an option-choice or primitive field validation already handled by the form validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "ses is not one of the listed choices",
@@ -503,7 +562,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “rb”, “odds”, “logodds”, “cstat”"
+        "observedMessage": "'arg' should be one of “rb”, “odds”, “logodds”, “cstat”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition is an option-choice or primitive field validation already handled by the form validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "hypothesis is null",
@@ -535,7 +599,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "For wilcoxTOST, hypothesis is null; reject this unsupported literal or option choice in the form validator before calling the library.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

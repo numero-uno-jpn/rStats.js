@@ -18,3 +18,4 @@ export {
   type MediationMonteCarloOptions, type MediationMonteCarloResult, type MonteCarloEffect,
   type ModeratedMediationOptions, type ModeratedMediationResult,
 } from "../causal/mediationProcedures.js";
+export type { LevelValue, LevelsOption, LevelsErrorId } from "../internal/levels.js";

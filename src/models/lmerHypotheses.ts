@@ -22,6 +22,7 @@ import { qr, qrResid } from "../linalg/qr.js";
 import { parseFormula, splitBarTerms, termsOf, type FormulaNode } from "./formula.js";
 import type { DataFrame, FrameVariable } from "./modelFrame.js";
 import { design, type DesignContrast } from "./modelMatrix.js";
+import type { LevelsOption } from "../internal/levels.js";
 
 /** A term of the fixed-effects formula. */
 export interface FixedEffectsTerm {
@@ -64,7 +65,7 @@ export interface FixedEffectsDescriptionOptions {
   /** A contrast per factor of the fixed-effects part (default `"contr.treatment"`). */
   contrasts?: Record<string, DesignContrast>;
   /** The order of the levels of a factor. */
-  levels?: Record<string, readonly string[]>;
+  levels?: LevelsOption;
 }
 
 /** The hypothesis matrix of one term. */

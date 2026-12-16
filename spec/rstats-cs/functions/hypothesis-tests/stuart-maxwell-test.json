@@ -23,7 +23,16 @@
             "tsType": "readonly Counts[]",
             "description": "A square table of counts as an array of rows.",
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "frequency",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: A square table of counts as an array of rows."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -60,7 +69,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -96,7 +118,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Too many equal marginals, cannot compute"
+        "observedMessage": "Too many equal marginals, cannot compute",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The implementation first removes categories with no off-diagonal counts, then counts the remaining categories. That requires inspecting and reducing the contingency-table cells.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the categories split into groups with no off-diagonal counts linking them, so the covariance matrix is singular",
@@ -139,7 +166,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the categories fall into groups without counts between them: the covariance matrix is singular"
+        "observedMessage": "the categories fall into groups without counts between them: the covariance matrix is singular",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "stuartMaxwellTest condition 1 (the categories split into groups with no off-diagonal counts linking them, so the covariance matrix is singular): a numerical result or data-derived quantity must first be computed.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -20,45 +20,9 @@
             "position": 1,
             "type": "typescript-type",
             "required": true,
-            "tsType": "readonly (boolean | number)[]",
-            "constraints": [
-              {
-                "kind": "range",
-                "expression": "value >= 0 and value <= 1",
-                "message": "tr must be >= 0 and <= 1",
-                "provenance": {
-                  "expression": "verified",
-                  "kind": "verified",
-                  "message": "verified"
-                },
-                "llmModel": "anthropic/claude-haiku-5.5"
-              },
-              {
-                "kind": "domain",
-                "expression": "isInteger(value)",
-                "message": "tr must be an integer",
-                "provenance": {
-                  "expression": "verified",
-                  "kind": "verified",
-                  "message": "verified"
-                },
-                "llmModel": "anthropic/claude-haiku-5.5"
-              },
-              {
-                "kind": "enum",
-                "expression": "value == 0 or value == 1",
-                "message": "tr must be one of 0, 1",
-                "provenance": {
-                  "expression": "verified",
-                  "kind": "verified",
-                  "message": "verified"
-                },
-                "llmModel": "anthropic/claude-haiku-5.5"
-              }
-            ],
-            "llmModel": "anthropic/claude-haiku-5.5",
+            "tsType": "readonly (boolean | null | number | string)[]",
+            "constraints": [],
             "provenance": {
-              "constraints": "verified",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -136,6 +100,36 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
+                }
+              },
+              {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values of the treatment in order, `{ tr: [<control value>, <treated value>] }`, as R's `factor(tr, levels =\n...)` (values matched by their text, so `1` and `\"1\"` are one value; the empty string is missing): `tr` may then\nhold any two labels (strings, numbers, booleans), coded 0/1 by them. Any value not listed is an error.",
+                "conditional": "always",
+                "constraints": [],
+                "keys": [
+                  {
+                    "key": "tr",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": 2,
+                      "meaning": "binary",
+                      "valuesFrom": "tr"
+                    },
+                    "description": "[<control value>, <treated value>]."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript"
                 }
               },
               {
@@ -230,7 +224,7 @@
             ]
           }
         ],
-        "tsSignature": "(tr: readonly (boolean | number)[], covariates: Readonly<Record<string, CovariateColumn>>, options?: WeightitOptions): WeightitResult",
+        "tsSignature": "(tr: readonly (boolean | null | number | string)[], covariates: Readonly<Record<string, CovariateColumn>>, options?: WeightitOptions): WeightitResult",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -256,7 +250,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -299,7 +306,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown method 'foo'"
+        "observedMessage": "unknown method 'foo'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.method != \"glm\" and options.method != \"cbps\" and options.method != \"ipt\" and options.method != \"ebal\"",
+          "requires": [
+            "options.method"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "estimand is not ATE, ATT, ATC or ATO",
@@ -333,7 +352,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown estimand 'ATEX'"
+        "observedMessage": "unknown estimand 'ATEX'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.estimand != \"ATE\" and options.estimand != \"ATT\" and options.estimand != \"ATC\" and options.estimand != \"ATO\"",
+          "requires": [
+            "options.estimand"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "estimand is ATO with method ipt or ebal",
@@ -368,7 +399,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "\"ATO\" is not an allowable estimand for inverse probability tilting with a binary treatment. Only \"ATE\", \"ATT\", and \"ATC\" are allowed."
+        "observedMessage": "\"ATO\" is not an allowable estimand for inverse probability tilting with a binary treatment. Only \"ATE\", \"ATT\", and \"ATC\" are allowed.",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.estimand == \"ATO\" and (options.method == \"ipt\" or options.method == \"ebal\")",
+          "requires": [
+            "options.estimand",
+            "options.method"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "stabilize is true with method glm and an estimand other than ATE",
@@ -403,7 +447,21 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "`stabilize` can only be supplied when `estimand = \"ATE\"`."
+        "observedMessage": "`stabilize` can only be supplied when `estimand = \"ATE\"`.",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.stabilize == true and options.method == \"glm\" and options.estimand != \"ATE\"",
+          "requires": [
+            "options.stabilize",
+            "options.method",
+            "options.estimand"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the treatment vector has only one unique value",
@@ -434,7 +492,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "The treatment must have at least two unique values."
+        "observedMessage": "The treatment must have at least two unique values.",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "countDistinct(tr) < 2",
+          "requires": [
+            "tr"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "covariates has no columns",
@@ -458,7 +528,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'covariates' must have at least one column"
+        "observedMessage": "'covariates' must have at least one column",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "Checking whether a covariate object has any own columns requires object-key inspection, which the DSL does not support.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -780,6 +855,28 @@
           "widget": "scaffold"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 7,
+        "label": "Treatment level order",
+        "help": "The values of the treatment in order, `{ tr: [<control value>, <treated value>] }`, as R's `factor(tr, levels =\n...)` (values matched by their text, so `1` and `\"1\"` are one value; the empty string is missing): `tr` may then\nhold any two labels (strings, numbers, booleans), coded 0/1 by them. Any value not listed is an error.",
+        "localized": {
+          "ja": {
+            "label": "処置の水準の順序",
+            "help": "処置の値を順に並べたものです。`{ tr: [<control value>, <treated value>] }` で、R の `factor(tr, levels =\n...)` と同じです (値は文字で照合するので、`1` と `\"1\"` は同じ値です。空文字は欠測です)。このとき `tr` は\n任意の 2 つのラベル (文字列、数値、真偽値) でよく、それぞれ 0/1 に符号化します。並べていない値はエラーです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -822,6 +919,8 @@
       "test/degenerate134b-causal.test.ts",
       "test/fuzz1351-causal-fns.test.ts",
       "test/iptwEdge.test.ts",
+      "test/levels146Binary.test.ts",
+      "test/levels146Same.test.ts",
       "test/resultWarnings134b.test.ts",
       "test/survfitCoxph.test.ts",
       "test/svyglm.test.ts",

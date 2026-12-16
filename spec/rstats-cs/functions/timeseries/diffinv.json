@@ -24,8 +24,17 @@
             "description": "Differenced time-series values.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Differenced time-series values."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -174,7 +183,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "bad value for 'lag' or 'differences'"
+        "observedMessage": "bad value for 'lag' or 'differences'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.lag < 1",
+          "requires": [
+            "options.lag"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "differences is below 1",
@@ -199,7 +220,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "bad value for 'lag' or 'differences'"
+        "observedMessage": "bad value for 'lag' or 'differences'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.differences < 1",
+          "requires": [
+            "options.differences"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "xi has a length different from lag * differences",
@@ -228,7 +261,21 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'xi' does not have the right length"
+        "observedMessage": "'xi' does not have the right length",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(options.xi) != options.lag * options.differences",
+          "requires": [
+            "options.xi",
+            "options.lag",
+            "options.differences"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

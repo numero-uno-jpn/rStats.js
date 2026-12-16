@@ -202,42 +202,99 @@
       {
         "when": "x and y have incompatible numbers of observations",
         "message": "A RangeError reports incompatible dimensions.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflight": {
+          "overloads": [
+            "two-vectors"
+          ],
+          "expression": "not sameLength(x, y)",
+          "requires": [
+            "x",
+            "y"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a matrix-like input has rows with different lengths",
         "message": "A TypeError reports that all matrix rows must have the same length.",
-        "kind": "TypeError"
+        "kind": "TypeError",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "a matrix-like input has rows with different lengths: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method or use is invalid or an ambiguous abbreviation",
         "message": "A RangeError reports an invalid method or use argument.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "method or use is invalid or an ambiguous abbreviation: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "use is all.obs and any input contains NaN",
         "message": "A RangeError reports missing observations.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflight": {
+          "overloads": [
+            "two-vectors"
+          ],
+          "expression": "options.use == \"all.obs\" and (anyMissing(x) or anyMissing(y))",
+          "requires": [
+            "x",
+            "y",
+            "options.use"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "use is complete.obs and no complete observations remain",
         "message": "A RangeError reports that no complete element pairs remain.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "use is complete.obs and no complete observations remain: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains a key other than method or use",
         "message": "An unknown-option TypeError is raised.",
-        "kind": "TypeError"
+        "kind": "TypeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x is a vector and y is omitted",
         "message": "A TypeError requires both x and y, or a matrix-like x.",
-        "kind": "TypeError"
+        "kind": "TypeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "When x is a vector, y is required; enforce this conditional required-argument rule in the ordinary overload validator (the matrix overload may omit y).",
+          "provenance": "llm"
+        }
       },
       {
         "when": "use is pairwise.complete.obs and method is not pearson",
         "message": "A RangeError states that pairwise.complete.obs is unsupported for this covariance method.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": []

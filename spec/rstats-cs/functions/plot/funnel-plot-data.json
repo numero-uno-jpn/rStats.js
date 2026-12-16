@@ -275,7 +275,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'n' must be an integer of at least 2"
+        "observedMessage": "'n' must be an integer of at least 2",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isInteger(options.n) and options.n >= 2)",
+          "requires": [
+            "options.n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n is a non-integer number",
@@ -330,7 +342,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'n' must be an integer of at least 2"
+        "observedMessage": "'n' must be an integer of at least 2",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isInteger(options.n)",
+          "requires": [
+            "options.n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not a known field of the options",
@@ -385,7 +409,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for funnelPlotData (known: level, reference, contours, contourCentre, n)"
+        "observedMessage": "unknown option 'foo' for funnelPlotData (known: level, reference, contours, contourCentre, n)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

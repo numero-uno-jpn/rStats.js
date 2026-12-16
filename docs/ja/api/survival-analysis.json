@@ -24,6 +24,11 @@
     "en": "Most iterations. Default 20.",
     "ja": "反復の最大回数です。既定は 20 です。"
   },
+  "ClogitOptions.levels#summary": {
+    "hash": "434b019b62ae",
+    "en": "The values of `y` in order, `{ y: [<control value>, <case value>] }`, as R's `factor(x, levels = ...)` (values\nmatched by their text, so `1` and `\"1\"` are one value; the empty string is missing): R's `clogit(y == <case value>\n~ ...)`. Any value not listed and not missing is then an error. Without it, Surv()'s codings apply.",
+    "ja": "`y` の値を順に並べたもので、`{ y: [<control value>, <case value>] }` です。R の `factor(x, levels = ...)` と同じです (値は\n文字で照合するので、`1` と `\"1\"` は同じ値です。空文字は欠測です): R の `clogit(y == <case value>\n~ ...)` と同じです。このとき並べていない欠測でない値はエラーです。与えないときは、Surv() の符号化で読みます。"
+  },
   "ClogitOptions.method#summary": {
     "hash": "3fc13ecae1bf",
     "en": "The likelihood: `\"exact\"` (default, R's), or `\"approximate\"` / `\"breslow\"` (the Cox likelihood with Breslow's ties).",
@@ -264,6 +269,11 @@
     "en": "A contrast per factor (default `\"contr.treatment\"`).",
     "ja": "因子ごとの対比です (既定は `\"contr.treatment\"`)。"
   },
+  "CoxphFormulaOptions.id#summary": {
+    "hash": "7ecce0a60d94",
+    "en": "Subject identifiers (R's `id`; 1.46.0): an array parallel to the rows of `data`, or the name of a column. As the\noption `id` of the matrix form: the rows with a missing id are dropped (an error with `naAction: \"fail\"`), `nId` is\nthe number of distinct ids among the rows used (R's `n.id`), and when an id has more than one event among the rows\nused the variance is the robust one by default, clustered by id unless the formula has a `cluster()` term. With\n`Surv(start, stop, status)`, `dataUsage` counts the subjects (its part `subject`). Not with a frailty() or tt() term.",
+    "ja": "被験者識別子です (R の `id`。1.46.0)。`data` の行と並ぶ配列、または列の名前で与えます。行列形式の\n`id` オプションと同じく、id が欠測している行は除外し (`naAction: \"fail\"` ではエラー)、`nId` は使った行の中の異なる id の数です (R の `n.id`)。\n使った行の中で 2 つ以上のイベントを持つ id があるときは、既定で分散をロバスト分散にし、式に `cluster()` の項がなければ id ごとにクラスター化します。\n`Surv(start, stop, status)` では、`dataUsage` が被験者を数えます (その `subject` の部分)。frailty() や tt() の項とは一緒に使えません。"
+  },
   "CoxphFormulaOptions.tt#summary": {
     "hash": "f64da3c26e8c",
     "en": "The time-transform functions of the formula's tt() terms (R's `tt`): one function, or one per tt() term in their\norder. Each is called once with the covariate's values and the event times at which they are taken (equal-length\narrays, one entry per row at risk at each event time) and returns the transformed values, as R's\n`tt(x, t, ...)` (e.g. `(x, t) => x.map((v, i) => v * Math.log(t[i] + 20))`). The fit is that of the data split at\nevery event time (R's computation; its `n` and `nevent` are those of the original rows, its linear predictors one\nper split row, as R's).",
@@ -415,9 +425,9 @@
     "ja": "{@link coxph} のオプション。"
   },
   "CoxphOptions.cluster#summary": {
-    "hash": "779615355c16",
-    "en": "Cluster labels, one per observation, for the robust variance (R's `cluster`): the observations of a cluster are\ntreated as correlated. Rows with a missing label (`null` or NaN) are dropped, like rows with a missing stratum.\nFor counting-process data, `id` supplies the subject clusters when `cluster` is absent. Without either, each row\nis its own cluster for the default robust variance of non-integer weights. At least two clusters are needed.",
-    "ja": "ロバスト分散のための、観測値ごとに 1 つのクラスターラベルです (R の `cluster`)。同じクラスターの観測値は相関していると扱います。\nラベルが欠測 (`null` または NaN) の行は、層が欠測している行と同じく除外します。\n計数過程データでは、`cluster` がない場合に `id` が被験者ごとのクラスターを指定します。どちらもない場合、整数でない重みに対する既定のロバスト分散では、各行を独立したクラスターとして扱います。クラスターは少なくとも 2 つ必要です。"
+    "hash": "efe64763b2b0",
+    "en": "Cluster labels, one per observation, for the robust variance (R's `cluster`): the observations of a cluster are\ntreated as correlated. Rows with a missing label (`null` or NaN) are dropped, like rows with a missing stratum.\n`id` supplies the subject clusters when `cluster` is absent (with or without `start`; before 1.46.0 only with\n`start`). Without either, each row is its own cluster for the default robust variance of non-integer weights. At\nleast two clusters are needed.",
+    "ja": "ロバスト分散のための、観測値ごとに 1 つのクラスターラベルです (R の `cluster`)。同じクラスターの観測値は相関していると扱います。\nラベルが欠測 (`null` または NaN) の行は、層が欠測している行と同じく除外します。\n`cluster` がない場合は、`id` が被験者ごとのクラスターを指定します (`start` の有無によりません。1.46.0 より前は\n`start` があるときだけでした)。どちらもない場合、整数でない重みに対する既定のロバスト分散では、各行を独立したクラスターとして扱います。クラスターは少なくとも 2 つ必要です。"
   },
   "CoxphOptions.confLevel#summary": {
     "hash": "f8c806fc5453",
@@ -430,14 +440,19 @@
     "ja": "{@link CoxphControl} を参照してください。"
   },
   "CoxphOptions.id#summary": {
-    "hash": "3bbe3082bc13",
-    "en": "Subject identifiers for counting-process data; missing identifiers drop their rows.",
-    "ja": "計数過程データの被験者識別子です。識別子が欠測している行は除外します。"
+    "hash": "ade7cf5d89e2",
+    "en": "Subject identifiers (R's `id`), one per observation; missing identifiers drop their rows. `nId` is the number of\ndistinct identifiers among the rows used. When an identifier has more than one event among the rows used, the\nvariance is the robust one by default (see `robust`), and the robust variance is clustered by identifier unless\n`cluster` is given, with or without `start` (as R; before 1.46.0 only with `start`).",
+    "ja": "被験者識別子です (R の `id`)。観測値ごとに 1 つ与え、識別子が欠測している行は除外します。`nId` は\n使った行の中の異なる識別子の数です。使った行の中で 2 つ以上のイベントを持つ識別子があるときは、既定で分散をロバスト分散にし (`robust` を参照)、\n`cluster` を指定しなければロバスト分散を識別子ごとにクラスター化します。`start` の有無によりません (R と同じです。1.46.0 より前は `start` があるときだけでした)。"
   },
   "CoxphOptions.init#summary": {
     "hash": "b9fe0b5291f4",
     "en": "Starting coefficients. Default 0.",
     "ja": "開始時の係数。既定は 0。"
+  },
+  "CoxphOptions.levels#summary": {
+    "hash": "61964b16a40f",
+    "en": "The values of the inputs in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value; the empty string is missing). Arrays: `status: [<censored value>, <event value>]` codes the status\n(R's `Surv(time, status == <event value>)`; any value not listed and not missing is an error). Formula: the keys\nare columns; the event column of `Surv()` takes `[<censored value>, <event value>]` (exactly two; a value not\nlisted is missing, its row dropped, as in R), a factor or `strata()` column the order of its levels (the first\nthe reference). Without it, the status is read by Surv()'s codings and factor levels are sorted.",
+    "ja": "入力の値を順に並べたもので、R の `factor(x, levels = ...)` と同じです (値は文字で照合するので、`1` と `\"1\"`\nは同じ値です。空文字は欠測です)。配列: `status: [<censored value>, <event value>]` で状態を符号化します\n(R の `Surv(time, status == <event value>)`。並べていない欠測でない値はエラーです)。式: 鍵は\n列です。`Surv()` のイベントの列は `[<censored value>, <event value>]` を取り (ちょうど 2 つ。並べて\nいない値は欠測で、その行を除きます。R と同じ)、因子や `strata()` の列は水準の順序を取ります (1 番目が\n基準)。与えないときは、状態は Surv() の符号化で読み、因子の水準は並べ替えます。"
   },
   "CoxphOptions.nocenter#summary": {
     "hash": "886c5b3450c8",
@@ -445,9 +460,9 @@
     "ja": "値がすべてこの集合に含まれる共変量は、中心化もスケーリングもされません。既定は `[-1, 0, 1]`。"
   },
   "CoxphOptions.robust#summary": {
-    "hash": "3d7ed3cb040a",
-    "en": "Whether to use the robust (Lin-Wei sandwich) variance. Default as R: `true` when `cluster` is given, a counting\nprocess `id` has repeated event rows, or some case weight is not an integer, else `false`. With `false` a\n`cluster` is ignored (with R's warning).",
-    "ja": "ロバスト (Lin-Wei のサンドイッチ) 分散を使うかどうかです。既定は R と同じく、`cluster` を指定した場合、計数過程データで `id` が同じイベント行が複数ある場合、またはケース重みに整数でないものがある場合は `true`、それ以外は `false` です。`false` の場合、`cluster` は R の警告を伴って無視されます。"
+    "hash": "b335979f7cf9",
+    "en": "Whether to use the robust (Lin-Wei sandwich) variance. Default as R: `true` when `cluster` is given, an `id` has\nmore than one event among the rows used, or some case weight is not an integer, else `false`. With `false` a\n`cluster` is ignored (with R's warning).",
+    "ja": "ロバスト (Lin-Wei のサンドイッチ) 分散を使うかどうかです。既定は R と同じく、`cluster` を指定した場合、使った行の中で 2 つ以上のイベントを持つ `id` がある場合、またはケース重みに整数でないものがある場合は `true`、それ以外は `false` です。`false` の場合、`cluster` は R の警告を伴って無視されます。"
   },
   "CoxphOptions.start#summary": {
     "hash": "58208bc25044",
@@ -944,6 +959,11 @@
     "en": "Group labels, one per observation. Omitted: one group.",
     "ja": "観測値ごとの群ラベルです。省略した場合は 1 群として扱います。"
   },
+  "CumincOptions.levels#summary": {
+    "hash": "67b2791c49a7",
+    "en": "The order of the groups and of the causes, as R's `factor(x, levels = ...)` (values matched by their text, so `1`\nand `\"1\"` are one value; the empty string is missing): `group: [...]` the order of the groups, `status: [...]` the\norder of the status values (the censoring code `cencode` may be among them), which sets the order of the causes.\nEvery value must be listed (any other is an error). Without it, both are sorted.",
+    "ja": "群と原因の順序で、R の `factor(x, levels = ...)` と同じです (値は文字で照合するので、`1`\nと `\"1\"` は同じ値です。空文字は欠測です): `group: [...]` は群の順序、`status: [...]` は\n状態の値の順序で (打ち切りの符号 `cencode` を含めてもかまいません)、原因の順序を決めます。\nすべての値を並べる必要があります (ほかの値はエラー)。与えないときは、どちらも並べ替えます。"
+  },
   "CumincOptions.rho#summary": {
     "hash": "a173c16c17bf",
     "en": "Power of the Gray test's weight, G(t-)^rho. Default 0.",
@@ -1023,6 +1043,11 @@
     "hash": "a554c5bfaad2",
     "en": "Numeric covariates, one row per observation. A vector is treated as one column; rows with missing values are omitted.",
     "ja": "観測値ごとに 1 行を持つ数値共変量です。ベクトルは 1 列として扱います。欠測値を含む行は除外します。"
+  },
+  "Rmst2Options.levels#summary": {
+    "hash": "8b5460cfee57",
+    "en": "The values of the inputs in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value; the empty string is missing): `status: [<censored value>, <event value>]` and `arm: [<arm 0\nvalue>, <arm 1 value>]` (survRM2 with the data recoded to 0/1). Any value not listed and not missing is then an\nerror. Without it, the codings described for `status` and `arm` apply.",
+    "ja": "入力の値を順に並べたもので、R の `factor(x, levels = ...)` と同じです (値は文字で照合するので、`1` と `\"1\"`\nは同じ値です。空文字は欠測です): `status: [<censored value>, <event value>]` と `arm: [<arm 0\nvalue>, <arm 1 value>]` です (データを 0/1 に直した survRM2)。このとき並べていない欠測でない値は\nエラーです。与えないときは、`status` と `arm` に書いた符号化で読みます。"
   },
   "Rmst2Options.tau#summary": {
     "hash": "a8e0e6621753",
@@ -1409,6 +1434,11 @@
     "en": "The name of an id variable: kept if the data have it, else created (1, 2, ... by row).",
     "ja": "ID 列の名前です。データにあればそのまま残し、なければ作成します (行の順に 1、2、...)。"
   },
+  "SurvSplitOptions.levels#summary": {
+    "hash": "c45b77471b1d",
+    "en": "The values of the status column in order, keyed by its name: `{ status: [<censored value>, <event value>] }`\n(exactly two, values matched by their text, the empty string missing) writes the event as 0/1 by them, as R's\n`Surv(time, status == <event value>)`; a value not listed is missing (NaN on the last piece), as a value of\n`factor(status, levels = ...)` not among the levels. Only for a status given as a column name.",
+    "ja": "状態の列の値を順に並べたもので、列の名前を鍵にします: `{ status: [<censored value>, <event value>] }`\n(ちょうど 2 つ。値は文字で照合し、空文字は欠測です) で、イベントをこれで 0/1 に書きます。R の\n`Surv(time, status == <event value>)` と同じです。並べていない値は欠測です (最後の区間が NaN)。\n`factor(status, levels = ...)` で水準にない値と同じです。状態を列の名前で与えたときだけです。"
+  },
   "SurvSplitOptions.start#summary": {
     "hash": "17fe9c9c1b8d",
     "en": "The name of the start variable: created for `Surv(time, status)` data (default `\"tstart\"`); for\n`Surv(start, stop, status)` data, when given, a new variable with the split start times (the response's start\nkeeps its values), else the response's start variable.",
@@ -1423,6 +1453,11 @@
     "hash": "c7e02f5eeeb1",
     "en": "Options for {@link survdiff}.",
     "ja": "{@link survdiff} のオプション。"
+  },
+  "SurvdiffOptions.levels#summary": {
+    "hash": "388a46af07df",
+    "en": "The values of the inputs in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value): `status: [<censored value>, <event value>]` codes the status (R's `Surv(time, status == <event\nvalue>)`; then any value not listed and not missing is an error), `group: [...]` gives the order of the groups\n(that of `n`, `obs` and `groups`; every group listed). The empty string is missing. Without it, the status is read\nby Surv()'s codings and the groups are sorted.",
+    "ja": "入力の値を順に並べたもので、R の `factor(x, levels = ...)` と同じです (値は文字で照合するので、`1` と `\"1\"`\nは同じ値です): `status: [<censored value>, <event value>]` で状態を符号化し (R の `Surv(time, status == <event\nvalue>)`。このとき並べていない欠測でない値はエラーです)、`group: [...]` で群の順序を与えます\n(`n`、`obs`、`groups` の順序。すべての群を並べます)。空文字は欠測です。与えないときは、状態は\nSurv() の符号化で読み、群は並べ替えます。"
   },
   "SurvdiffOptions.rho#summary": {
     "hash": "0c4651147e49",
@@ -1709,6 +1744,11 @@
     "en": "Subject identifiers for counting-process data; requires `start`; adjacent split rows are not censorings.",
     "ja": "計数過程データの被験者識別子です。`start` が必要です。同じ被験者の隣接する分割行は打ち切りとして扱いません。"
   },
+  "SurvfitOptions.levels#summary": {
+    "hash": "446e694d66a1",
+    "en": "The values of the inputs in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value; the empty string is missing). Arrays: `status: [<censored value>, <event value>]` codes the status\n(R's `Surv(time, status == <event value>)`; any value not listed and not missing is an error) and `group: [...]`\ngives the order of the curves (every group listed). Formula: the keys are columns; the event column of `Surv()`\ntakes `[<censored value>, <event value>]` (exactly two; a value not listed is missing, its row dropped, as in R)\nand a grouping column the order of its curves. Without it, the status is read by Surv()'s codings and the\ngroups are sorted.",
+    "ja": "入力の値を順に並べたもので、R の `factor(x, levels = ...)` と同じです (値は文字で照合するので、`1` と `\"1\"`\nは同じ値です。空文字は欠測です)。配列: `status: [<censored value>, <event value>]` で状態を符号化し\n(R の `Surv(time, status == <event value>)`。並べていない欠測でない値はエラーです)、`group: [...]`\nで曲線の順序を与えます (すべての群を並べます)。式: 鍵は列です。`Surv()` のイベントの列は\n`[<censored value>, <event value>]` を取り (ちょうど 2 つ。並べていない値は欠測で、その行を除きます。R と同じ)、\nグループ化の列は曲線の順序を取ります。与えないときは、状態は Surv() の符号化で読み、\n群は並べ替えます。"
+  },
   "SurvfitOptions.rmean#summary": {
     "hash": "a783869bd2ef",
     "en": "Restricted-mean upper limit: \"common\" (default), \"individual\", \"none\", or a finite number.",
@@ -1914,6 +1954,11 @@
     "en": "The NNE's smoothing parameter on the marker's scale: the neighbours of a subject with marker x are the subjects\nwith exp(−((y − x) / lambda)²) > 0 in double precision, i.e. |y − x| < about 27.3 lambda, as R. A positive finite\nnumber.",
     "ja": "NNE の平滑化パラメータで、マーカーの尺度で与えます。マーカー x の対象者の近傍は、倍精度で exp(−((y − x) / lambda)²) > 0 となる対象者、すなわち |y − x| < 約 27.3 lambda の対象者です (R と同じ)。正の有限な数です。"
   },
+  "SurvivalROCOptions.levels#summary": {
+    "hash": "79e7d9ad141d",
+    "en": "The values of `status` in order, `{ status: [<censored value>, <event value>] }`, as R's `factor(x, levels = ...)`\n(values matched by their text, so `1` and `\"1\"` are one value; the empty string is missing): survivalROC with the\nstatus recoded to 0/1. Any value not listed and not missing is then an error. Without it, Surv()'s codings apply.",
+    "ja": "`status` の値を順に並べたもので、`{ status: [<censored value>, <event value>] }` です。R の `factor(x, levels = ...)` と同じです\n(値は文字で照合するので、`1` と `\"1\"` は同じ値です。空文字は欠測です): 状態を 0/1 に直した survivalROC と同じです。\nこのとき並べていない欠測でない値はエラーです。与えないときは、Surv() の符号化で読みます。"
+  },
   "SurvivalROCOptions.method#summary": {
     "hash": "c58e52d55311",
     "en": "The estimator: `\"KM\"` (Kaplan-Meier) or `\"NNE\"` (Akritas' nearest-neighbour estimator of the conditional survival,\nR's default). Default: `\"NNE\"` when `span` or `lambda` is given, otherwise `\"KM\"` (R stops when neither is given).",
@@ -2048,6 +2093,11 @@
     "hash": "432fb03eec04",
     "en": "Whether to fit an intercept. Default `true`.",
     "ja": "切片を当てはめるかどうかです。既定は `true` です。"
+  },
+  "SurvregOptions.levels#summary": {
+    "hash": "eaf60489387f",
+    "en": "The values of the inputs in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value; the empty string is missing). Arrays (right and left censoring): `event: [<censored value>, <event\nvalue>]` codes the event (R's `Surv(time, event == <event value>)`; any value not listed and not missing is an\nerror). Formula: the keys are columns; the event column of `Surv()` takes `[<censored value>, <event value>]`\n(exactly two; a value not listed is missing, its row dropped, as in R), a factor or `strata()` column the order\nof its levels. Without it, the event is read by Surv()'s codings and factor levels are sorted.",
+    "ja": "入力の値を順に並べたもので、R の `factor(x, levels = ...)` と同じです (値は文字で照合するので、`1` と `\"1\"`\nは同じ値です。空文字は欠測です)。配列 (右側打ち切りと左側打ち切り): `event: [<censored value>, <event\nvalue>]` でイベントを符号化します (R の `Surv(time, event == <event value>)`。並べていない欠測でない値は\nエラーです)。式: 鍵は列です。`Surv()` のイベントの列は `[<censored value>, <event value>]` を取り\n(ちょうど 2 つ。並べていない値は欠測で、その行を除きます。R と同じ)、因子や `strata()` の列は水準の順序\nを取ります。与えないときは、イベントは Surv() の符号化で読み、因子の水準は並べ替えます。"
   },
   "SurvregOptions.offset#summary": {
     "hash": "1e757187c527",
@@ -3015,9 +3065,9 @@
     "ja": "数値の共変量行列。1 行が 1 つの観測値に対応します。"
   },
   "clogit#@param y": {
-    "hash": "7497f8f74205",
-    "en": "The case indicator, coded as R's `Surv()` reads clogit's response: 0/1 (1 a case), 1/2 (2 a case; the coding\n  when the largest value is 2) or true/false (true a case). Any other value is an error.",
-    "ja": "症例の指標で、R の `Surv()` が clogit の応答を読むのと同じく読みます: 0/1 (1 が症例)、1/2 (2 が症例。最大の値が 2 のときの\n  符号化)、true/false (true が症例)。ほかの値はエラーです。"
+    "hash": "13697d704f13",
+    "en": "The case indicator, coded as R's `Surv()` reads clogit's response: 0/1 (1 a case), 1/2 (2 a case; the coding\n  when the largest value is 2) or true/false (true a case); any other value is an error. With `levels.y`, any two\n  values (such as `\"control\"` and `\"case\"`).",
+    "ja": "症例の指標で、R の `Surv()` が clogit の応答を読むのと同じく読みます: 0/1 (1 が症例)、1/2 (2 が症例。最大の値が 2 のときの\n  符号化)、true/false (true が症例)。ほかの値はエラーです。`levels.y` を与えれば、任意の 2 つの\n  値です (`\"control\"` と `\"case\"` など)。"
   },
   "clogit#summary": {
     "hash": "df618f9f5735",
@@ -3055,9 +3105,9 @@
     "ja": "{@link CoxphOptions} を参照してください。"
   },
   "coxph(0)#@param status": {
-    "hash": "b720b7fd7a75",
-    "en": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\n  the largest value is 2) or true/false (true an event), with or without `start`. Any other value is an error.",
-    "ja": "イベントの指標で、R の `Surv()` と同じく読みます: 0/1 (1 がイベント)、1/2 (2 がイベント。最大の値が 2 のときの符号化)、\n  true/false (true がイベント)。`start` の有無によりません。ほかの値はエラーです。"
+    "hash": "b28cc458cf66",
+    "en": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\n  the largest value is 2) or true/false (true an event), with or without `start`; any other value is an error. With\n  `levels.status`, any two values (such as `\"alive\"` and `\"dead\"`).",
+    "ja": "イベントの指標で、R の `Surv()` と同じく読みます: 0/1 (1 がイベント)、1/2 (2 がイベント。最大の値が 2 のときの符号化)、\n  true/false (true がイベント)。`start` の有無によりません。ほかの値はエラーです。\n  `levels.status` を与えれば、任意の 2 つの値です (`\"alive\"` と `\"dead\"` など)。"
   },
   "coxph(0)#@param time": {
     "hash": "3ccfb26c22c0",
@@ -3075,9 +3125,9 @@
     "ja": "`robust` または `control.timefix` が真偽値でない場合は TypeError です。不正な引数 (無限大の重み、`start >= stop` の区間、2 つ未満のクラスターによるロバスト分散など) に対しては RangeError です。"
   },
   "coxph(0)#summary": {
-    "hash": "7969ca96f7ba",
-    "en": "Cox proportional hazards regression. Equivalent to R's `survival::coxph()`. As\n`coxph(Surv(time, status) ~ x ...)` for right-censored data and `coxph(Surv(start, stop, status) ~ x ...)` for\ncounting-process data (with the option `start`), with the values of `summary(fit)`.\nWith `robust` (by default when `cluster` is given, a counting-process `id` has repeated event rows, or a case\nweight is not an integer) the variance is the robust (Lin-Wei sandwich) one, summed over the clusters (each\nobservation its own cluster without `cluster` or `id`), as R:\n`var` is the robust variance and `naiveVar` the model-based one; `se` (and `stdError`) stay the model-based standard\nerrors (R's `se(coef)`), while `z`, `p`, the intervals `lower`/`upper`, `wald` and `waldtest` use the robust ones\n(`robustSe`); `robscore` is the robust score test at `init`. The likelihood ratio and score tests and the R^2 ignore\nthe clustering.\n\nRows with a missing time, status, covariate, weight, stratum, cluster or id are dropped. With `start`, the time is\nthe stop time and the risk set is `start < t <= stop`; start and stop times are merged together unless\n`control.timefix` is false. Counting-process means are unweighted; right-censored means are weighted. With `id`,\n`nId` reports distinct subjects; `rsq` still uses the number of rows. R's warnings are returned in `warnings`.",
-    "ja": "Cox 比例ハザード回帰です。R の `survival::coxph()` と同等です。右側打ち切りデータの `coxph(Surv(time, status) ~ x ...)` と、計数過程データの `coxph(Surv(start, stop, status) ~ x ...)` (`start` オプションを使用) に対応し、`summary(fit)` の値を返します。\n`robust` を指定した場合 (既定では、`cluster` を指定した場合、計数過程データで `id` が同じイベント行が複数ある場合、またはケース重みが整数でない場合)、分散はクラスターごとに合計したロバスト (Lin-Wei のサンドイッチ) 分散になります (R と同じく、`cluster` も `id` もない場合は各観測値を独立したクラスターとして扱います)。\n`var` はロバスト分散、`naiveVar` はモデルに基づく分散です。`se` (および `stdError`) はモデルに基づく標準誤差のままです (R の `se(coef)`)。一方、`z`、`p`、信頼区間 `lower`/`upper`、`wald`、`waldtest` にはロバストな値 (`robustSe`) を使います。`robscore` は `init` におけるロバストスコア検定です。尤度比検定、スコア検定、R^2 はクラスター化を無視します。\n\n時刻、status、共変量、重み、層、クラスター、または id が欠測している行は除外します。`start` を指定した場合、time は終了時刻であり、時刻 t のリスク集合は `start < t <= stop` です。`control.timefix` が false でない限り、開始時刻と終了時刻を統合します。計数過程データの平均は重み付けせず、右側打ち切りデータの平均は重み付けします。`id` を指定した場合、`nId` は異なる被験者の数を返します。`rsq` は引き続き行数を使います。R の警告は `warnings` で返します。"
+    "hash": "20d5583e05bb",
+    "en": "Cox proportional hazards regression. Equivalent to R's `survival::coxph()`. As\n`coxph(Surv(time, status) ~ x ...)` for right-censored data and `coxph(Surv(start, stop, status) ~ x ...)` for\ncounting-process data (with the option `start`), with the values of `summary(fit)`.\nWith `robust` (by default when `cluster` is given, an `id` has more than one event among the rows used, or a case\nweight is not an integer) the variance is the robust (Lin-Wei sandwich) one, summed over the clusters (each\nobservation its own cluster without `cluster` or `id`), as R:\n`var` is the robust variance and `naiveVar` the model-based one; `se` (and `stdError`) stay the model-based standard\nerrors (R's `se(coef)`), while `z`, `p`, the intervals `lower`/`upper`, `wald` and `waldtest` use the robust ones\n(`robustSe`); `robscore` is the robust score test at `init`. The likelihood ratio and score tests and the R^2 ignore\nthe clustering.\n\nRows with a missing time, status, covariate, weight, stratum, cluster or id are dropped. With `start`, the time is\nthe stop time and the risk set is `start < t <= stop`; start and stop times are merged together unless\n`control.timefix` is false. Counting-process means are unweighted; right-censored means are weighted. With `id`,\n`nId` reports distinct subjects; `rsq` still uses the number of rows. R's warnings are returned in `warnings`.",
+    "ja": "Cox 比例ハザード回帰です。R の `survival::coxph()` と同等です。右側打ち切りデータの `coxph(Surv(time, status) ~ x ...)` と、計数過程データの `coxph(Surv(start, stop, status) ~ x ...)` (`start` オプションを使用) に対応し、`summary(fit)` の値を返します。\n`robust` を指定した場合 (既定では、`cluster` を指定した場合、使った行の中で 2 つ以上のイベントを持つ `id` がある場合、またはケース重みが整数でない場合)、分散はクラスターごとに合計したロバスト (Lin-Wei のサンドイッチ) 分散になります (R と同じく、`cluster` も `id` もない場合は各観測値を独立したクラスターとして扱います)。\n`var` はロバスト分散、`naiveVar` はモデルに基づく分散です。`se` (および `stdError`) はモデルに基づく標準誤差のままです (R の `se(coef)`)。一方、`z`、`p`、信頼区間 `lower`/`upper`、`wald`、`waldtest` にはロバストな値 (`robustSe`) を使います。`robscore` は `init` におけるロバストスコア検定です。尤度比検定、スコア検定、R^2 はクラスター化を無視します。\n\n時刻、status、共変量、重み、層、クラスター、または id が欠測している行は除外します。`start` を指定した場合、time は終了時刻であり、時刻 t のリスク集合は `start < t <= stop` です。`control.timefix` が false でない限り、開始時刻と終了時刻を統合します。計数過程データの平均は重み付けせず、右側打ち切りデータの平均は重み付けします。`id` を指定した場合、`nId` は異なる被験者の数を返します。`rsq` は引き続き行数を使います。R の警告は `warnings` で返します。"
   },
   "coxph(1)#@example": {
     "hash": "f2167be5edf2",
@@ -3235,9 +3285,9 @@
     "ja": "⟦code1⟧"
   },
   "rmst2#@param arm": {
-    "hash": "86aa8e8de071",
-    "en": "Treatment indicator (0 or 1; booleans are also accepted).",
-    "ja": "治療群の指標です (0 または 1。真偽値も受け付けます)。"
+    "hash": "09e3d7f7a0b1",
+    "en": "Treatment indicator (0 or 1; booleans are also accepted; with `levels.arm`, any two values).",
+    "ja": "治療群の指標です (0 または 1。真偽値も受け付けます。`levels.arm` を与えれば任意の 2 つの値)。"
   },
   "rmst2#@param options": {
     "hash": "ef55ffdbb866",
@@ -3245,9 +3295,9 @@
     "ja": "制限時間、共変量、任意の行列列名、信頼水準を指定します。"
   },
   "rmst2#@param status": {
-    "hash": "19987a90d7be",
-    "en": "The event indicator, coded as R's `Surv()` reads it within each arm: 0/1 (1 an event), 1/2 (2 an event;\n  the coding when the arm's largest value is 2) or true/false (true an event). Values no coding defines are omitted\n  with a warning (as survRM2). The default tau reads the events with the same coding (survRM2 counts a 1 as an event\n  there, also in a 1/2-coded arm).",
-    "ja": "イベントの指標で、R の `Surv()` と同じく群ごとに読みます: 0/1 (1 がイベント)、1/2 (2 がイベント。\n  群の最大の値が 2 のときの符号化)、true/false (true がイベント)。どの符号化にも当たらない値は、警告とともに除外します\n  (survRM2 と同じ)。既定の tau も同じ符号化でイベントを読みます (survRM2 は、1/2 で符号化した群でも、\n  そこでは 1 をイベントとして数えます)。"
+    "hash": "6eddd8d3fbf1",
+    "en": "The event indicator, coded as R's `Surv()` reads it within each arm: 0/1 (1 an event), 1/2 (2 an event;\n  the coding when the arm's largest value is 2) or true/false (true an event). Values no coding defines are omitted\n  with a warning (as survRM2). The default tau reads the events with the same coding (survRM2 counts a 1 as an event\n  there, also in a 1/2-coded arm). With `levels.status`, any two values.",
+    "ja": "イベントの指標で、R の `Surv()` と同じく群ごとに読みます: 0/1 (1 がイベント)、1/2 (2 がイベント。\n  群の最大の値が 2 のときの符号化)、true/false (true がイベント)。どの符号化にも当たらない値は、警告とともに除外します\n  (survRM2 と同じ)。既定の tau も同じ符号化でイベントを読みます (survRM2 は、1/2 で符号化した群でも、\n  そこでは 1 をイベントとして数えます)。`levels.status` を与えれば、任意の 2 つの値です。"
   },
   "rmst2#@param time": {
     "hash": "5c2950cfd3c6",
@@ -3325,9 +3375,9 @@
     "ja": "⟦code1⟧"
   },
   "survdiff#@param group": {
-    "hash": "36a43786f511",
-    "en": "Group labels, one per observation.",
-    "ja": "観測値ごとの群ラベル。"
+    "hash": "b3253398a040",
+    "en": "Group labels, one per observation (in the order of `levels.group` when given).",
+    "ja": "観測値ごとの群ラベルです (`levels.group` を与えたときはその順序)。"
   },
   "survdiff#@param options": {
     "hash": "fbcc677f090d",
@@ -3335,9 +3385,9 @@
     "ja": "{@link SurvdiffOptions} を参照してください。"
   },
   "survdiff#@param status": {
-    "hash": "3a558ae13f81",
-    "en": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\n  the largest value is 2) or true/false (true an event). Any other value is an error.",
-    "ja": "イベントの指標で、R の `Surv()` と同じく読みます: 0/1 (1 がイベント)、1/2 (2 がイベント。最大の値が 2 のときの\n  符号化)、true/false (true がイベント)。ほかの値はエラーです。"
+    "hash": "0a5338502b73",
+    "en": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\n  the largest value is 2) or true/false (true an event); any other value is an error. With `levels.status`, any two\n  values (such as `\"alive\"` and `\"dead\"`).",
+    "ja": "イベントの指標で、R の `Surv()` と同じく読みます: 0/1 (1 がイベント)、1/2 (2 がイベント。最大の値が 2 のときの\n  符号化)、true/false (true がイベント)。ほかの値はエラーです。`levels.status` を与えれば、任意の 2 つの\n  値です (`\"alive\"` と `\"dead\"` など)。"
   },
   "survdiff#@param time": {
     "hash": "3dd925b91994",
@@ -3360,9 +3410,9 @@
     "ja": "{@link SurvfitOptions} を参照してください。"
   },
   "survfit(0)#@param status": {
-    "hash": "3a558ae13f81",
-    "en": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\n  the largest value is 2) or true/false (true an event). Any other value is an error.",
-    "ja": "イベントの指標で、R の `Surv()` と同じく読みます: 0/1 (1 がイベント)、1/2 (2 がイベント。最大の値が 2 のときの\n  符号化)、true/false (true がイベント)。ほかの値はエラーです。"
+    "hash": "0a5338502b73",
+    "en": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\n  the largest value is 2) or true/false (true an event); any other value is an error. With `levels.status`, any two\n  values (such as `\"alive\"` and `\"dead\"`).",
+    "ja": "イベントの指標で、R の `Surv()` と同じく読みます: 0/1 (1 がイベント)、1/2 (2 がイベント。最大の値が 2 のときの\n  符号化)、true/false (true がイベント)。ほかの値はエラーです。`levels.status` を与えれば、任意の 2 つの\n  値です (`\"alive\"` と `\"dead\"` など)。"
   },
   "survfit(0)#@param time": {
     "hash": "3dd925b91994",
@@ -3420,9 +3470,9 @@
     "ja": "{@link SurvfitCoxphOptions} を参照してください。`newdata` は予測曲線に使う共変量のプロファイルを指定します。"
   },
   "survfitCoxph(0)#@param status": {
-    "hash": "3a558ae13f81",
-    "en": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\n  the largest value is 2) or true/false (true an event). Any other value is an error.",
-    "ja": "イベントの指標で、R の `Surv()` と同じく読みます: 0/1 (1 がイベント)、1/2 (2 がイベント。最大の値が 2 のときの\n  符号化)、true/false (true がイベント)。ほかの値はエラーです。"
+    "hash": "4f8e9eac0295",
+    "en": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\n  the largest value is 2) or true/false (true an event); any other value is an error. With `levels.status`, any two\n  values.",
+    "ja": "イベントの指標で、R の `Surv()` と同じく読みます: 0/1 (1 がイベント)、1/2 (2 がイベント。最大の値が 2 のときの\n  符号化)、true/false (true がイベント)。ほかの値はエラーです。`levels.status` を与えれば、任意の 2 つの\n  値です。"
   },
   "survfitCoxph(0)#@param time": {
     "hash": "9a806241583c",
@@ -3475,9 +3525,9 @@
     "ja": "`predictTime` (必須)、`cutValues`、`method`、`span`、`lambda`、`window`"
   },
   "survivalROC#@param status": {
-    "hash": "8cde2e1dcedc",
-    "en": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\n  the largest value is 2) or true/false (true an event). Any other value is an error. (R's survivalROC reads 1 as\n  the event whatever the coding, so its 1/2 results differ.)",
-    "ja": "イベントの指標で、R の `Surv()` と同じく読みます: 0/1 (1 がイベント)、1/2 (2 がイベント。最大の値が 2 のときの\n  符号化)、true/false (true がイベント)。ほかの値はエラーです。(R の survivalROC は符号化によらず 1 を\n  イベントとして読むので、1/2 での結果は異なります。)"
+    "hash": "d65d83baef37",
+    "en": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\n  the largest value is 2) or true/false (true an event); any other value is an error. With `levels.status`, any two\n  values. (R's survivalROC reads 1 as the event whatever the coding, so its 1/2 results differ.)",
+    "ja": "イベントの指標で、R の `Surv()` と同じく読みます: 0/1 (1 がイベント)、1/2 (2 がイベント。最大の値が 2 のときの\n  符号化)、true/false (true がイベント)。ほかの値はエラーです。`levels.status` を与えれば、任意の 2 つの\n  値です。(R の survivalROC は符号化によらず 1 をイベントとして読むので、1/2 での結果は異なります。)"
   },
   "survivalROC#@param time": {
     "hash": "c444ec44b2d0",
@@ -3495,9 +3545,9 @@
     "ja": "⟦code1⟧"
   },
   "survreg(0)#@param event": {
-    "hash": "937e2b4e5519",
-    "en": "The event indicator. Right and left censoring: coded as R's `Surv()` reads it, 0/1 (1 an event), 1/2 (2 an\n  event; the coding when the largest value is 2) or true/false (true an event), any other value an error. Interval\n  data: 0 = right, 1 = exact, 2 = left, 3 = interval censored.",
-    "ja": "イベントの指標です。右側打ち切りと左側打ち切り: R の `Surv()` と同じく読み、0/1 (1 がイベント)、1/2 (2 が\n  イベント。最大の値が 2 のときの符号化)、true/false (true がイベント) で、ほかの値はエラーです。区間\n  データ: 0 = 右側打ち切り、1 = 正確な時刻、2 = 左側打ち切り、3 = 区間打ち切り。"
+    "hash": "91791f0cbdef",
+    "en": "The event indicator. Right and left censoring: coded as R's `Surv()` reads it, 0/1 (1 an event), 1/2 (2 an\n  event; the coding when the largest value is 2) or true/false (true an event), any other value an error; with\n  `levels.event`, any two values. Interval data: 0 = right, 1 = exact, 2 = left, 3 = interval censored.",
+    "ja": "イベントの指標です。右側打ち切りと左側打ち切り: R の `Surv()` と同じく読み、0/1 (1 がイベント)、1/2 (2 が\n  イベント。最大の値が 2 のときの符号化)、true/false (true がイベント) で、ほかの値はエラーです。\n  `levels.event` を与えれば、任意の 2 つの値です。区間データ: 0 = 右側打ち切り、1 = 正確な時刻、2 = 左側打ち切り、3 = 区間打ち切り。"
   },
   "survreg(0)#@param options": {
     "hash": "db15d9a79da6",

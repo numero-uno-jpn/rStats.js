@@ -21,7 +21,16 @@
             "required": true,
             "description": "Ordered numeric observations.",
             "tsType": "Sample",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Ordered numeric observations."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "tsType": "typescript"
             }
           },
@@ -90,17 +99,32 @@
       {
         "when": "type is not an integer in 1..9",
         "message": "A RangeError states that type must be an integer in 1..9.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The type option is a bounded method selector and is handled by the form's choice and range validation.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x contains NaN and naRm is false",
         "message": "A RangeError states that missing values are not allowed when naRm is false.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The recorded error trigger for IQR#1 evaluates false under `options.naRm == false and anyMissing(x)`, so the expression misses the observed condition \"x contains NaN and naRm is false\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains a key other than type or naRm",
         "message": "An unknown-option TypeError is raised for IQR.",
-        "kind": "TypeError"
+        "kind": "TypeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": []

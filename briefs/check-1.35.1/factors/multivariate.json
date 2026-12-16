@@ -37,7 +37,7 @@
     "lda": {
       "axes": ["ties","constant","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
       "axesEdited": true,
-      "groups": [],
+      "groups": [["groupLevels","levels"]],
       "forbidden": [{"levels":{"@constant":"yes","@ties":"yes"},"reason":"constant columns are all ties"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"constant columns have no outlier"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale at a time"},{"levels":{"@constant":"yes","@smallN":"yes"},"reason":"R: a variable constant within groups"},{"levels":{"@constant":"yes","@scaleHuge":"yes"},"reason":"R: rank 0 or constant within groups"},{"levels":{"@constant":"yes","@scaleTiny":"yes"},"reason":"R: rank 0 or constant within groups"},{"levels":{"@smallN":"yes","@scaleHuge":"yes"},"reason":"R: variables constant within groups"},{"levels":{"@smallN":"yes","@scaleTiny":"yes"},"reason":"R: variables constant within groups"},{"levels":{"@scaleHuge":"yes","@offset":"yes"},"reason":"values of 1e308 overflow (R: rank 0)"}],
       "factors": {
         "naAction": {"levels":[{"level":"default","absent":true},{"level":"exclude","eq":["exclude"]},{"level":"fail","eq":["fail"]},{"level":"omit","eq":["omit"]}]},

@@ -283,7 +283,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "epiSssimpleestc: 'xbar' must be finite"
+        "observedMessage": "epiSssimpleestc: 'xbar' must be finite",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(xbar)",
+          "requires": [
+            "xbar"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "sigma is zero or negative",
@@ -303,7 +315,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "epiSssimpleestc: 'sigma' must be positive and finite"
+        "observedMessage": "epiSssimpleestc: 'sigma' must be positive and finite",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "sigma <= 0",
+          "requires": [
+            "sigma"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "epsilon is zero or negative",
@@ -323,7 +347,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "epiSssimpleestc: 'epsilon' must be positive and finite"
+        "observedMessage": "epiSssimpleestc: 'epsilon' must be positive and finite",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "epsilon <= 0",
+          "requires": [
+            "epsilon"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "error is neither 'relative' nor 'absolute'",
@@ -346,7 +382,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "epiSssimpleestc: 'error' must be \"relative\" or \"absolute\""
+        "observedMessage": "epiSssimpleestc: 'error' must be \"relative\" or \"absolute\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "error is relative and xbar is zero",
@@ -366,7 +407,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "epiSssimpleestc: a relative error needs a non-zero 'xbar'"
+        "observedMessage": "epiSssimpleestc: a relative error needs a non-zero 'xbar'",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The epiSssimpleestc condition depends on the derived quantity error, relative, xbar, zero after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"epiSssimpleestc: a relative error needs a non-zero 'xbar'\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "confLevel is 1 or outside (0, 1)",
@@ -389,7 +435,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "epiSssimpleestc: 'confLevel' must be strictly between 0 and 1"
+        "observedMessage": "epiSssimpleestc: 'confLevel' must be strictly between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.confLevel <= 0 or options.confLevel >= 1",
+          "requires": [
+            "options.confLevel"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "N is zero or negative",
@@ -412,7 +470,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "epiSssimpleestc: 'N' must be positive and finite"
+        "observedMessage": "epiSssimpleestc: 'N' must be positive and finite",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.N <= 0",
+          "requires": [
+            "options.N"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

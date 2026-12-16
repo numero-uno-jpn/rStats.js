@@ -119,7 +119,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -156,7 +169,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Length of 'yi' and 'vi' (or 'sei') is not the same."
+        "observedMessage": "Length of 'yi' and 'vi' (or 'sei') is not the same.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The ranktest condition depends on the derived quantity number, estimates, differs, variances after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"Length of 'yi' and 'vi' (or 'sei') is not the same.\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "fewer than two estimates are supplied",
@@ -181,7 +199,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Need at least 2 estimates for the test."
+        "observedMessage": "Need at least 2 estimates for the test.",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The ranktest condition depends on the derived quantity fewer, two, estimates, supplied after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"Need at least 2 estimates for the test.\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

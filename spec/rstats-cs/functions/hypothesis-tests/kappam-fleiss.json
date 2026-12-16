@@ -102,7 +102,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -134,7 +147,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "at least 2 subjects and 2 raters are needed"
+        "observedMessage": "at least 2 subjects and 2 raters are needed",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For kappamFleiss, fewer, subjects, raters, given must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"at least 2 subjects and 2 raters are needed\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "ratings contain a missing value (NaN)",
@@ -163,7 +181,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'ratings' contains missing values"
+        "observedMessage": "'ratings' contains missing values",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The kappamFleiss condition is based on the retained set after ratings, contain, missing, value are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"'ratings' contains missing values\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "ratings contain an infinite value",
@@ -192,7 +215,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'ratings' contains infinite values"
+        "observedMessage": "'ratings' contains infinite values",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The kappamFleiss condition is based on the retained set after ratings, contain, infinite, value are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"'ratings' contains infinite values\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not known",
@@ -222,7 +250,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for kappamFleiss (known: exact)"
+        "observedMessage": "unknown option 'foo' for kappamFleiss (known: exact)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -3,6 +3,7 @@
 // data stops its t test, R below 4) the checks here are by invariance and by the definitions.
 import { describe, expect, it } from "vitest";
 import { bootTTOST, runif, setSeed, tTOST, type BootTTOSTOptions } from "../src/index.js";
+import "./helpers/ignoreDataUsage.js";
 
 const x8 = [5.1, 4.9, 5.6, 5.8, 6.0, 5.4, 5.2, 6.1];
 const y9 = [5.3, 5.0, 5.5, 5.7, 5.9, 5.2, 4.8, 5.6, 5.0];

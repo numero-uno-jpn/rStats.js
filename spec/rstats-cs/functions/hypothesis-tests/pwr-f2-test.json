@@ -228,7 +228,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "exactly one of u, v, f2, power, and sig.level must be NULL"
+        "observedMessage": "exactly one of u, v, f2, power, and sig.level must be NULL",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For pwrF2Test, no, argument, left, unspecified must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"exactly one of u, v, f2, power, and sig.level must be NULL\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "f2 is negative",
@@ -250,7 +255,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "f2 must be positive"
+        "observedMessage": "f2 must be positive",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.f2 < 0",
+          "requires": [
+            "options.f2"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "numerator degrees of freedom u is less than 1",
@@ -272,7 +289,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "degree of freedom u for numerator must be at least 1"
+        "observedMessage": "degree of freedom u for numerator must be at least 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.u < 1",
+          "requires": [
+            "options.u"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "denominator degrees of freedom v is less than 1",
@@ -294,7 +323,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "degree of freedom v for denominator must be at least 1"
+        "observedMessage": "degree of freedom v for denominator must be at least 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.v < 1",
+          "requires": [
+            "options.v"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

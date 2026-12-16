@@ -20,23 +20,9 @@
             "position": 1,
             "type": "typescript-type",
             "required": true,
-            "tsType": "readonly (boolean | number)[]",
-            "constraints": [
-              {
-                "kind": "enum",
-                "expression": "value == true or value == false or value == 0 or value == 1",
-                "message": "tr must be one of true, false, 0, 1",
-                "provenance": {
-                  "expression": "verified",
-                  "kind": "verified",
-                  "message": "verified"
-                },
-                "llmModel": "anthropic/claude-haiku-5.5"
-              }
-            ],
-            "llmModel": "anthropic/claude-haiku-5.5",
+            "tsType": "readonly (boolean | null | number | string)[]",
+            "constraints": [],
             "provenance": {
-              "constraints": "verified",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -100,6 +86,36 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
+                }
+              },
+              {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values of the treatment in order, `{ tr: [<control value>, <treated value>] }`, as R's `factor(tr, levels =\n...)` (values matched by their text, so `1` and `\"1\"` are one value; the empty string is missing): `tr` may then\nhold any two labels (strings, numbers, booleans), coded 0/1 by them. Any value not listed is an error.",
+                "conditional": "always",
+                "constraints": [],
+                "keys": [
+                  {
+                    "key": "tr",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": 2,
+                      "meaning": "binary",
+                      "valuesFrom": "tr"
+                    },
+                    "description": "[<control value>, <treated value>]."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript"
                 }
               },
               {
@@ -192,7 +208,7 @@
             ]
           }
         ],
-        "tsSignature": "(tr: readonly (boolean | number)[], x: readonly number[], options?: MatchOptions): MatchResult",
+        "tsSignature": "(tr: readonly (boolean | null | number | string)[], x: readonly number[], options?: MatchOptions): MatchResult",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -218,7 +234,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -253,7 +282,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "length(Tr) != nrow(X)"
+        "observedMessage": "length(Tr) != nrow(X)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(tr) != length(x)",
+          "requires": [
+            "tr",
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.estimand is not ATT, ATE or ATC",
@@ -281,7 +323,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid 'estimand': ATX"
+        "observedMessage": "invalid 'estimand': ATX",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.estimand != \"ATT\" and options.estimand != \"ATE\" and options.estimand != \"ATC\"",
+          "requires": [
+            "options.estimand"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.M is not a positive integer",
@@ -309,7 +363,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'M' must be a positive integer"
+        "observedMessage": "'M' must be a positive integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.M < 1 or not isInteger(options.M)",
+          "requires": [
+            "options.M"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.caliper is not a positive finite number",
@@ -337,7 +403,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'caliper' must be a positive number"
+        "observedMessage": "'caliper' must be a positive number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(options.caliper) or options.caliper <= 0",
+          "requires": [
+            "options.caliper"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "tr contains NaN",
@@ -364,7 +442,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Match(): input includes NAs"
+        "observedMessage": "Match(): input includes NAs",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(tr)",
+          "requires": [
+            "tr"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x contains a non-finite value",
@@ -391,7 +481,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Match(): input includes NAs"
+        "observedMessage": "Match(): input includes NAs",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(x)",
+          "requires": [
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "tr contains only treated or only control observations",
@@ -416,7 +518,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Treatment indicator ('Tr') must contain both treatment and control observations"
+        "observedMessage": "Treatment indicator ('Tr') must contain both treatment and control observations",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "countDistinct(tr) != 2",
+          "requires": [
+            "tr"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -576,6 +690,28 @@
           "widget": "scaffold"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 6,
+        "label": "Treatment value order",
+        "help": "The values of the treatment in order, `{ tr: [<control value>, <treated value>] }`, as R's `factor(tr, levels =\n...)` (values matched by their text, so `1` and `\"1\"` are one value; the empty string is missing): `tr` may then\nhold any two labels (strings, numbers, booleans), coded 0/1 by them. Any value not listed is an error.",
+        "localized": {
+          "ja": {
+            "label": "処置値の順序",
+            "help": "処置の値を順に並べたものです。`{ tr: [<control value>, <treated value>] }` で、R の `factor(tr, levels =\n...)` と同じです (値は文字で照合するので、`1` と `\"1\"` は同じ値です。空文字は欠測です)。このとき `tr` は\n任意の 2 つのラベル (文字列、数値、真偽値) でよく、それぞれ 0/1 に符号化します。並べていない値はエラーです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -618,6 +754,8 @@
       "test/causalEdge.test.ts",
       "test/degenerate134b-causal.test.ts",
       "test/fuzz1351-causal-fns.test.ts",
+      "test/levels146Binary.test.ts",
+      "test/levels146Same.test.ts",
       "test/match.test.ts",
       "test/resultWarnings134b.test.ts"
     ],

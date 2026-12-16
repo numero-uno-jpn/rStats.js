@@ -83,9 +83,18 @@
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
+                "dataRole": "weight",
+                "acceptedScales": [
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: Case weights, one per row of `data` (non-negative; need not be integers), or the name of a column of `data`."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -128,21 +137,34 @@
               },
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list-map",
                 "required": false,
-                "tsType": "Record<string, readonly string[]>",
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The order of the levels of factors (the response's first level is the reference category).",
                 "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "keys": [
+                  {
+                    "keysFrom": "data",
+                    "appliesTo": "the response or a factor",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "reference-first"
+                    },
+                    "description": "The first level is the reference category (of the response: the base class)."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               },
               {
@@ -250,6 +272,33 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: MultinomOptions): MultinomResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "nominal"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "predictor",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "nominal"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -273,7 +322,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -317,7 +379,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'decay' must be a non-negative number"
+        "observedMessage": "'decay' must be a non-negative number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.decay < 0",
+          "requires": [
+            "options.decay"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "maxit is not a positive integer",
@@ -352,7 +426,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'maxit' must be a positive integer"
+        "observedMessage": "'maxit' must be a positive integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isInteger(options.maxit) and options.maxit > 0)",
+          "requires": [
+            "options.maxit"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the formula has no response",
@@ -384,7 +470,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the formula must have a response"
+        "observedMessage": "the formula must have a response",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "multinom condition 2 (the formula has no response): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a weight is negative",
@@ -423,7 +514,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
+          "requires": [
+            "options.weights"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "naAction is \"fail\" and a model variable has a missing value",
@@ -460,7 +563,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing values in object"
+        "observedMessage": "missing values in object",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "multinom condition 4 (naAction is \"fail\" and a model variable has a missing value): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the response has fewer than two classes",
@@ -492,7 +600,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "need two or more classes to fit a multinom model"
+        "observedMessage": "need two or more classes to fit a multinom model",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The number of response classes is derived from the observed response values or factor levels after formula/data resolution; the DSL cannot enumerate those dynamic classes.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the formula contains an offset() term",
@@ -530,7 +643,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "offset() terms are not supported by multinom"
+        "observedMessage": "offset() terms are not supported by multinom",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "multinom condition 6 (the formula contains an offset() term): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -803,6 +921,8 @@
       "test/degenerate134-models2.test.ts",
       "test/formula122.test.ts",
       "test/formula122edge2.test.ts",
+      "test/levels146Same.test.ts",
+      "test/levels146Widen.test.ts",
       "test/multinomEdge.test.ts",
       "test/multinomreg.test.ts",
       "test/regression1443.test.ts",

@@ -159,7 +159,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "singular matrix in qrSolve"
+        "observedMessage": "singular matrix in qrSolve",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "qrSolve condition 0 (the matrix is rank deficient (rank is less than min(nrow, ncol))): a numerical result or data-derived quantity must first be computed.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "b is omitted and a is not square",
@@ -190,7 +195,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "only square matrices can be inverted"
+        "observedMessage": "only square matrices can be inverted",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "This condition combines an omitted right-hand side `b` with a non-square matrix `a`. The DSL can test whether `b` is omitted, but cannot determine whether a nested matrix is square.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a is a LAPACK QR decomposition with some |R[k][k]| not greater than tol * |R[0][0]|",
@@ -229,7 +239,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "singular matrix in qrSolve"
+        "observedMessage": "singular matrix in qrSolve",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The check inspects each diagonal element of the stored R factor and compares its absolute magnitude with `tol * |R[0][0]|`. It requires QR-object access, matrix indexing, and an element-wise threshold scan.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

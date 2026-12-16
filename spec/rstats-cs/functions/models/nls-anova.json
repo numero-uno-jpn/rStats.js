@@ -62,7 +62,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -115,7 +128,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "nlsAnova requires at least two fitted models"
+        "observedMessage": "nlsAnova requires at least two fitted models",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "For nlsAnova, the verifier could not establish that this guard stays false on valid input: the trigger-side result was false, but at least one baseline result was unknown. The expression `length(fits) < 2` has no demonstrated safe separation for \"fewer than two fitted models are passed\", so it is withdrawn to avoid an uncertain preflight warning.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "fits have different responses, rows or weights",
@@ -194,7 +212,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "models were not all fitted to the same observations and weights"
+        "observedMessage": "models were not all fitted to the same observations and weights",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "Response identity, retained rows, and weights must be compared across nonlinear-model fits; these are fit-frame properties, not fixed scalar arguments.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a parameter of the first fit is missing from the second fit",
@@ -265,7 +288,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "models are not nested"
+        "observedMessage": "models are not nested",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "nlsAnova condition 2 (a parameter of the first fit is missing from the second fit): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the second fit has no more parameters than the first",
@@ -336,7 +364,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "models are not nested in increasing parameter dimension"
+        "observedMessage": "models are not nested in increasing parameter dimension",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "nlsAnova condition 3 (the second fit has no more parameters than the first): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

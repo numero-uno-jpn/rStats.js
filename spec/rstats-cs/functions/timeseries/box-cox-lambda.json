@@ -24,8 +24,17 @@
             "description": "Positive time-series observations to transform or use for lambda selection.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Positive time-series observations to transform or use for lambda selection."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -205,7 +214,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "boxCoxLambda: 'frequency' must be positive"
+        "observedMessage": "boxCoxLambda: 'frequency' must be positive",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.frequency <= 0",
+          "requires": [
+            "options.frequency"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "lower is greater than upper",
@@ -234,7 +255,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "boxCoxLambda: 'lower' must not exceed 'upper'"
+        "observedMessage": "boxCoxLambda: 'lower' must not exceed 'upper'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.lower > options.upper",
+          "requires": [
+            "options.lower",
+            "options.upper"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

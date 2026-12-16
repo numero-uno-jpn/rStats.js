@@ -187,7 +187,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown prediction type 'response'"
+        "observedMessage": "unknown prediction type 'response'",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "newdata is not a data frame whose number of rows can be determined",
@@ -239,7 +244,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "cannot determine the number of rows in newdata"
+        "observedMessage": "cannot determine the number of rows in newdata",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "multinomPredict condition 1 (newdata is not a data frame whose number of rows can be determined): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "newdata lacks a predictor variable of the fitted model",
@@ -296,7 +306,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "object 'x' not found"
+        "observedMessage": "object 'x' not found",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "multinomPredict condition 2 (newdata lacks a predictor variable of the fitted model): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -442,6 +457,7 @@
       "test/degenerate134-followups.test.ts",
       "test/formula122.test.ts",
       "test/formula122edge2.test.ts",
+      "test/levels146Same.test.ts",
       "test/multinomreg.test.ts",
       "test/regression1443.test.ts"
     ],

@@ -228,7 +228,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "exactly one of k, n, f, power, and sig.level must be NULL"
+        "observedMessage": "exactly one of k, n, f, power, and sig.level must be NULL",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For pwrAnovaTest, more, one, none, k must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"exactly one of k, n, f, power, and sig.level must be NULL\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "effect size f is negative",
@@ -250,7 +255,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "f must be positive"
+        "observedMessage": "f must be positive",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.f < 0",
+          "requires": [
+            "options.f"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "number of groups k is less than 2",
@@ -272,7 +289,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "number of groups must be at least 2"
+        "observedMessage": "number of groups must be at least 2",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.k < 2",
+          "requires": [
+            "options.k"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "number of observations per group n is less than 2",
@@ -294,7 +323,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "number of observations in each group must be at least 2"
+        "observedMessage": "number of observations in each group must be at least 2",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.n < 2",
+          "requires": [
+            "options.n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -77,9 +77,18 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "weight",
+                "acceptedScales": [
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: Multiply by the case weights (R's `weighted`). Default `false` for `\"score\"` and `true` for `\"dfbeta\"` and\n`\"dfbetas\"`, as R."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -212,7 +221,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'type' must be \"score\", \"dfbeta\" or \"dfbetas\""
+        "observedMessage": "'type' must be \"score\", \"dfbeta\" or \"dfbetas\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The `type` option accepts only \"score\", \"dfbeta\", or \"dfbetas\"; validate this finite set with the ordinary form choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "weighted is not true or false",
@@ -274,7 +288,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'weighted' must be true or false"
+        "observedMessage": "'weighted' must be true or false",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "fit is null or not an object returned by coxph",
@@ -295,7 +314,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'fit' must be a fit returned by coxph"
+        "observedMessage": "'fit' must be a fit returned by coxph",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "A null check only covers one branch. The condition also rejects arbitrary objects that are not coxph results; the fit's provenance/shape cannot be established from a safe scalar input path, so the full guard must remain at fit validation.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "collapse is true but the fit has no cluster or id",
@@ -357,7 +381,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'collapse' is true but the fit has no cluster or id"
+        "observedMessage": "'collapse' is true but the fit has no cluster or id",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The coxphResiduals check requires collapse, but, fit, no as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"'collapse' is true but the fit has no cluster or id\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "collapse is a string, which is neither true, false nor an array",
@@ -419,7 +448,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'collapse' must be true, false or an array of labels"
+        "observedMessage": "'collapse' must be true, false or an array of labels",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "collapse array contains a null or NaN label (length 5, not equal to the 6 data rows)",
@@ -486,7 +520,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The coxphResiduals condition compares collapse, array, contains, NaN across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"'collapse' contains missing labels\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

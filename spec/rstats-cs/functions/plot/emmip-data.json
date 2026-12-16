@@ -652,7 +652,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'level' must be between 0 and 1"
+        "observedMessage": "'level' must be between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isFinite(options.level) and options.level > 0 and options.level < 1)",
+          "requires": [
+            "options.level"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "The formula has no x variable",
@@ -708,7 +720,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "emmipData: the formula needs an x variable (trace ~ x)"
+        "observedMessage": "emmipData: the formula needs an x variable (trace ~ x)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "emmipData condition 1 (The formula has no x variable): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "An option name is not recognised",
@@ -767,7 +784,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for emmipData (known: CIs, level, at, covReduce, covKeep, nuisance, wtNuis, offset, lmerDf, df, type, regrid, multName, mode, rescale, nesting, sigma, biasAdjust, multLevs, counterfactuals, by, weights)"
+        "observedMessage": "unknown option 'foo' for emmipData (known: CIs, level, at, covReduce, covKeep, nuisance, wtNuis, offset, lmerDf, df, type, regrid, multName, mode, rescale, nesting, sigma, biasAdjust, multLevs, counterfactuals, by, weights)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

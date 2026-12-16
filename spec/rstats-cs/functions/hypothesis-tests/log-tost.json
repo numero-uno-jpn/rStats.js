@@ -299,7 +299,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -334,7 +347,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'y' is required: one-sample tests are not offered (as TOSTER)"
+        "observedMessage": "'y' is required: one-sample tests are not offered (as TOSTER)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The logTOST condition is based on the retained set after y, missing are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"'y' is required: one-sample tests are not offered (as TOSTER)\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a value of x is zero or negative",
@@ -363,7 +381,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' must be positive (a ratio scale with a true zero)"
+        "observedMessage": "'x' must be positive (a ratio scale with a true zero)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The logTOST condition depends on the derived quantity value, x, zero, negative after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'x' must be positive (a ratio scale with a true zero)\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an equivalence bound is zero or negative",
@@ -395,7 +418,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the equivalence bounds of the ratio must be positive and finite"
+        "observedMessage": "the equivalence bounds of the ratio must be positive and finite",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The logTOST condition depends on the derived quantity equivalence, bound, zero, negative after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"the equivalence bounds of the ratio must be positive and finite\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "eqb is an array of other than 1 or 2 numbers",
@@ -431,7 +459,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'eqb' must be a number or an array of 1 or 2 numbers"
+        "observedMessage": "'eqb' must be a number or an array of 1 or 2 numbers",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The logTOST condition concerns eqb, array, other, numbers in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"'eqb' must be a number or an array of 1 or 2 numbers\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "null is zero or negative",
@@ -463,7 +496,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'null' must be a positive finite number"
+        "observedMessage": "'null' must be a positive finite number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.null <= 0",
+          "requires": [
+            "options.null"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alpha is outside (0, 0.5)",
@@ -495,7 +540,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'alpha' must be a single number in (0, 0.5)"
+        "observedMessage": "'alpha' must be a single number in (0, 0.5)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The logTOST condition concerns alpha, outside in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"'alpha' must be a single number in (0, 0.5)\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "hypothesis is not a known choice",
@@ -526,7 +576,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "hypothesis is not a known choice: this requires data-structure inspection or a computation outside the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the t test has too few observations",
@@ -550,7 +605,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "not enough 'x' observations"
+        "observedMessage": "not enough 'x' observations",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The logTOST condition concerns t, test, too, few in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"not enough 'x' observations\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

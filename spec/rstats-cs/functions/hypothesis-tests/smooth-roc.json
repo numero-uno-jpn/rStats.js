@@ -201,7 +201,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -244,7 +257,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "ROC curve not smoothable (not enough points)."
+        "observedMessage": "ROC curve not smoothable (not enough points).",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The binormal method needs at least two curve points whose paired coordinates are both strictly between 0 and 1. This requires scanning the curve and counting qualifying rows; the DSL has no row-wise paired-range/count predicate.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n is below 2",
@@ -285,7 +303,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'n' must be an integer from 2 to 2^24"
+        "observedMessage": "'n' must be an integer from 2 to 2^24",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.n < 2",
+          "requires": [
+            "options.n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n is not an integer",
@@ -326,7 +356,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'n' must be an integer from 2 to 2^24"
+        "observedMessage": "'n' must be an integer from 2 to 2^24",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isInteger(options.n)",
+          "requires": [
+            "options.n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "bw is a number that is not positive and finite",
@@ -368,7 +410,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'bw' must be a positive finite number"
+        "observedMessage": "'bw' must be a positive finite number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isFinite(options.bw) and options.bw > 0)",
+          "requires": [
+            "options.bw"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "adjust is NaN",
@@ -411,7 +465,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(options.adjust)",
+          "requires": [
+            "options.adjust"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method is not one of the choices or their accepted abbreviations",
@@ -452,7 +518,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “binormal”, “density”"
+        "observedMessage": "'arg' should be one of “binormal”, “density”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition is an option-choice or primitive field validation already handled by the form validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method is null",
@@ -493,7 +564,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' must be NULL or a character vector: 'method' is null"
+        "observedMessage": "'arg' must be NULL or a character vector: 'method' is null",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.method == null",
+          "requires": [
+            "options.method"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a density-only option (bw, adjust or kernel) is given with the binormal method",
@@ -534,7 +617,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'adjust' applies only to the density method"
+        "observedMessage": "'adjust' applies only to the density method",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The recorded error trigger for smoothRoc#7 evaluates false under `options.method == \"binormal\" and (options.bw != null or options.adjust != null or options.kernel != null)`, so the expression misses the observed condition \"a density-only option (bw, adjust or kernel) is given with the binormal method\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

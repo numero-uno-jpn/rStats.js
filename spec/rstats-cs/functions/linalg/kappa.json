@@ -249,7 +249,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "argument type[1]='2' must be one of '1','O', or 'I'"
+        "observedMessage": "argument type[1]='2' must be one of '1','O', or 'I'",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains a field name that kappa does not know",
@@ -279,7 +284,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for kappa (known: exact, norm, method, triangular, uplo)"
+        "observedMessage": "unknown option 'foo' for kappa (known: exact, norm, method, triangular, uplo)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

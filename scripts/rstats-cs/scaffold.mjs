@@ -18,6 +18,10 @@
  * as drift and the file is left unchanged (--accept-drift drops it and writes the file). A hand-written value that
  * differs from TypeScript (position, required, rest, a literal default) is reported, never overwritten.
  *
+ * Result fields: the list stays pending (object-result `fields` need judgement), but the fields every test and fit
+ * shares (1.46.0: `dataUsage`, the shared type data-usage) are written from TypeScript when every overload's object
+ * result declares them, so that check-exports.mjs checks them on every contract.
+ *
  * --check writes no spec (only generated/scaffold-report.check.json) and exits 1 when a file would change.
  * The report goes to stdout and spec/rstats-cs/generated/scaffold-report.json (git-ignored).
  */
@@ -444,6 +448,43 @@ function buildArgument(parameter, context, implDefaults) {
 
 const DOC_TAGS = { category: "category", example: "examples", returns: "returns", throws: "throws", remarks: "remarks", see: "see" };
 
+/** The result fields every test and fit shares, by property name, with their shared types (1.46.0) */
+const SHARED_RESULT_FIELDS = new Map([["dataUsage", "data-usage"]]);
+
+/**
+ * The shared result fields (SHARED_RESULT_FIELDS) that the object result of every overload declares (each object
+ * variant of a union), from the TypeScript program: their requiredness from TypeScript and their description from
+ * the property's TSDoc. Arrays and other results without the property get none.
+ */
+function sharedResultFields(program, found) {
+  if (!found) return [];
+  const { ts, checker } = program;
+  const declaration = found.symbol.valueDeclaration ?? found.symbol.declarations?.[0];
+  if (!declaration) return [];
+  const signatures = checker.getTypeOfSymbolAtLocation(found.symbol, declaration).getCallSignatures();
+  if (signatures.length === 0) return [];
+  const fields = [];
+  for (const [id, type] of SHARED_RESULT_FIELDS) {
+    const properties = [];
+    const everywhere = signatures.every((signature) => {
+      const result = signature.getReturnType();
+      const members = (result.flags & ts.TypeFlags.Union) !== 0 ? result.types : [result];
+      const objects = members.filter((member) => (member.flags & (ts.TypeFlags.Object | ts.TypeFlags.Intersection)) !== 0);
+      return objects.length > 0 && objects.every((member) => {
+        const property = checker.getPropertyOfType(member, id);
+        if (property) properties.push(property);
+        return property !== undefined;
+      });
+    });
+    if (!everywhere) continue;
+    const required = properties.some((property) => (property.flags & ts.SymbolFlags.Optional) === 0);
+    const description = ts.displayPartsToString(properties[0].getDocumentationComment(checker)).trim();
+    fields.push(withMeta({ id, type, description: description || "(pending)", required },
+      { id: "typescript", type: "scaffold", description: "tsdoc", required: "typescript" }, description ? [] : ["description"]));
+  }
+  return fields;
+}
+
 function buildFresh(fn, identity, verification) {
   const program = publicProgram;
   const found = program.exportedFunctions.get(fn.name);
@@ -488,7 +529,8 @@ function buildFresh(fn, identity, verification) {
       { summary: "tsdoc", details: "scaffold" },
       description ? ["details"] : ["details", "summary"],
     ),
-    result: withMeta({ type: results[0].type, fields: [] }, { type: "typescript", fields: "scaffold" }, objectResult ? ["fields"] : []),
+    result: withMeta({ type: results[0].type, fields: sharedResultFields(program, found) }, { type: "typescript", fields: "scaffold" },
+      objectResult ? ["fields"] : []),
     errors: withMeta({ conditions: [], warnings: [] }, { conditions: "scaffold", warnings: "scaffold" }, ["conditions", "warnings"]),
     interface: withMeta({ controls: [] }, { controls: "scaffold" }, ["controls"]),
     implementations: {

@@ -85,7 +85,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -143,7 +156,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "give at least two fits"
+        "observedMessage": "give at least two fits",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(fits) < 2",
+          "requires": [
+            "fits"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a fit was made from a different number of observations or has a different number of response levels",
@@ -220,7 +245,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the models must be fitted to the same data"
+        "observedMessage": "the models must be fitted to the same data",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "Observation counts and response-level sets must be compared across fitted multinomial models. Those values are retained inside each fit and require inspecting the fitted objects.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

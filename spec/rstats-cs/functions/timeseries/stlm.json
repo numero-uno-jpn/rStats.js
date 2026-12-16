@@ -24,8 +24,17 @@
             "description": "Seasonal time-series observations to decompose and model.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Seasonal time-series observations to decompose and model."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -277,7 +286,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "y is not a seasonal ts object"
+        "observedMessage": "y is not a seasonal ts object",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.frequency <= 1",
+          "requires": [
+            "options.frequency"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the series has two periods or fewer (length not greater than 2 * frequency)",
@@ -305,7 +326,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "series is not periodic or has less than two periods"
+        "observedMessage": "series is not periodic or has less than two periods",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(y) <= 2 * options.frequency",
+          "requires": [
+            "y",
+            "options.frequency"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not one of the known stlm options",
@@ -338,7 +372,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for stlm (known: frequency, method, etsModel, sWindow, robust, lambda, biasadj)"
+        "observedMessage": "unknown option 'foo' for stlm (known: frequency, method, etsModel, sWindow, robust, lambda, biasadj)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

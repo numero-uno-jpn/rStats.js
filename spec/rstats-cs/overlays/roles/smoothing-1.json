@@ -1,0 +1,207 @@
+{
+  "formatVersion": "0.1.0",
+  "functions": [
+    {
+      "function": "bs",
+      "file": "functions/smoothing/bs.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "predictor",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric predictor values."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "interpSpline",
+      "file": "functions/smoothing/interp-spline.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "predictor",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric predictor values, strictly increasing and without duplicates."
+            },
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric response values corresponding to `x`."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "loess",
+      "file": "functions/smoothing/loess.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "predictor",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Predictor vector or matrix, with one row per observation."
+            },
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric response for each observation."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "ns",
+      "file": "functions/smoothing/ns.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "predictor",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric predictor values."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "periodicSpline",
+      "file": "functions/smoothing/periodic-spline.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "predictor",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric predictor values spanning less than one period."
+            },
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric response values corresponding to `x`."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "ppr",
+      "file": "functions/smoothing/ppr.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "predictor",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Predictor matrix, with one row per observation."
+            },
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric response for each observation."
+            }
+          }
+        },
+        {
+          "overload": "sig-02",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Formula with the numeric response on the left and predictors on the right."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "predictor",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "Formula with the numeric response on the left and predictors on the right."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "function": "predictBasis",
+      "file": "functions/smoothing/predict-basis.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "newx": {
+              "dataRole": "predictor",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "New predictor values at which to evaluate the stored basis."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "predictSpline",
+      "file": "functions/smoothing/predict-spline.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "predictor",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Predictor values at which to evaluate the spline."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

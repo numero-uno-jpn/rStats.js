@@ -43,8 +43,18 @@
             "description": "Sample identifier for each observation in `data`.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "group",
+            "acceptedScales": [
+              "nominal",
+              "ordinal"
+            ],
+            "notes": [
+              "Semantic evidence: The argument description identifies sample as the sample identifier for each observation."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -64,7 +74,7 @@
     ]
   },
   "semantics": {
-    "summary": "Groups data by a sample indicator into one row per sample, for {@link qcc }.\n\nEquivalent to `qcc::qcc.groups()` in R.",
+    "summary": "Groups data by a sample indicator into one row per sample, for {@link qcc }. A missing sample identifier (`null`,\n`undefined` or NaN) leaves its observation out, as R's NA (1.46.0: a NaN identifier was a group of its own, as R's\nNaN, while `null` was left out; D1494).\n\nEquivalent to `qcc::qcc.groups()` in R.",
     "details": [
       "Returns one row per sample, grouping each observation in `data` by the matching entry in `sample`, for use with qcc.",
       "`data` is first passed through naNumbers, so its missing-value handling follows that helper.",
@@ -115,7 +125,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "data and sample must have the same length"
+        "observedMessage": "data and sample must have the same length",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(data) != length(sample)",
+          "requires": [
+            "data",
+            "sample"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -212,6 +235,7 @@
       "test/guide06.test.ts",
       "test/levelsOrder1451.test.ts",
       "test/qcc.test.ts",
+      "test/qccGroups146.test.ts",
       "test/qccbt118Edge.test.ts"
     ],
     "fixtures": [

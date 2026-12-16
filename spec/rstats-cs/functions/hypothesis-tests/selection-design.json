@@ -201,7 +201,16 @@
                 ]
               }
             ],
+            "dataRole": "frequency",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: See {@link SelectionDesignOptions}; specifies the selection rule, effect sizes, sample sizes, and target operating characteristics."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
@@ -269,7 +278,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "selectionDesign: 'p' must be a probability in [0, 1)"
+        "observedMessage": "selectionDesign: 'p' must be a probability in [0, 1)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The selectionDesign condition concerns p, outside, example in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"selectionDesign: 'p' must be a probability in [0, 1)\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "D is not positive",
@@ -291,7 +305,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "selectionDesign: 'D' must be positive (the best arm's rate is p + D)"
+        "observedMessage": "selectionDesign: 'D' must be positive (the best arm's rate is p + D)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The selectionDesign condition depends on the derived quantity D, positive after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"selectionDesign: 'D' must be positive (the best arm's rate is p + D)\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "p + D exceeds 1",
@@ -313,7 +332,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "selectionDesign: 'p + D' must not exceed 1"
+        "observedMessage": "selectionDesign: 'p + D' must not exceed 1",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The selectionDesign condition depends on the derived quantity p, D, exceeds after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"selectionDesign: 'p + D' must not exceed 1\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "k is not an integer of at least 2",
@@ -335,7 +359,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "selectionDesign: 'k' (the number of arms) must be an integer of at least 2"
+        "observedMessage": "selectionDesign: 'k' (the number of arms) must be an integer of at least 2",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The selectionDesign check must distinguish the invalid type/value combination in k, integer, at, least from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"selectionDesign: 'k' (the number of arms) must be an integer of at least 2\" remains a type-specific function check.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "both n and the target probability are given",
@@ -359,7 +388,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "selectionDesign: give either 'n' or the target 'probability', not both"
+        "observedMessage": "selectionDesign: give either 'n' or the target 'probability', not both",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The selectionDesign condition depends on the derived quantity both, n, target, probability after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"selectionDesign: give either 'n' or the target 'probability', not both\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n is given but is not a positive integer below 2^24",
@@ -382,7 +416,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "selectionDesign: 'n' must be a positive integer below 2^24"
+        "observedMessage": "selectionDesign: 'n' must be a positive integer below 2^24",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The selectionDesign condition depends on the derived quantity n, given, but, positive after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"selectionDesign: 'n' must be a positive integer below 2^24\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "solving for n and the target probability is not reached with n up to nMax",
@@ -405,7 +444,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "selectionDesign: the probability does not reach 0.9 with at most 5 patients per arm"
+        "observedMessage": "selectionDesign: the probability does not reach 0.9 with at most 5 patients per arm",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The selectionDesign condition depends on the derived quantity solving, n, target, probability after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"selectionDesign: the probability does not reach 0.9 with at most 5 patients per arm\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

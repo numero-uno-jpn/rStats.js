@@ -1,0 +1,1202 @@
+[
+{
+"function": "acfPlotData",
+"file": "functions/plot/acf-plot-data.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(a: AcfResult): { layers: { bars: { lag: number; acf: number; }[]; band: { lag: number; lower: number; upper: number; }[]; }; meta: { xLabel: string; yLabel: string; clim: number; }; }",
+"arguments": [
+{
+"id": "a",
+"type": "typescript-type",
+"tsType": "AcfResult",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "baujatPlotData",
+"file": "functions/plot/baujat-plot-data.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: RmaMhResult | RmaResult): { layers: { studies: { x: number; y: number; id: number; label: string; }[]; }; meta: { xLabel: string; yLabel: string; }; }",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "RmaMhResult | RmaResult",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "biplotData",
+"file": "functions/plot/biplot-data.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: PrcompResult, options?: BiplotDataOptions & { variableNames?: readonly string[]; }): { layers: { observations: { x: number; y: number; index: number; }[]; variables: { x: number; y: number; variable: string; }[]; }; meta: { xLabel: string; yLabel: string; }; }",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "PrcompResult",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "BiplotDataOptions & { variableNames?: readonly string[]; }",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "choices",
+"type": "number-pair",
+"tsType": "readonly [number, number]",
+"description": "The two components, 1-based. Default `[1, 2]`."
+},
+{
+"id": "scale",
+"type": "number",
+"tsType": "number",
+"description": "The variables are scaled by lambda^scale, the observations by lambda^(1 - scale). Default `1` (as R)."
+},
+{
+"id": "pcBiplot",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Gabriel's principal component biplot: lambda = 1, observations times sqrt(n), variables over sqrt(n). Default `false`."
+},
+{
+"id": "variableNames",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "blandAltmanPlotData",
+"file": "functions/plot/bland-altman-plot-data.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: BlandAltmanResult): { layers: { points: { x: number; y: number; }[]; lines: { y: number; kind: string; }[]; intervals: { kind: string; lower: number; upper: number; }[]; }; meta: { xLabel: string; yLabel: string; n: number; confLevel: number; two: number; }; }",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "BlandAltmanResult",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "boxplotData",
+"file": "functions/plot/boxplot-data.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(groups: Readonly<Record<string, Sample>> | Sample, options?: BoxplotStatsOptions): { layers: { boxes: { group: string; lower: number; q1: number; median: number; q3: number; upper: number; n: number; notchLower: number; notchUpper: number; }[]; outliers: { group: string; y: number; }[]; }; meta: {}…",
+"arguments": [
+{
+"id": "groups",
+"type": "typescript-type",
+"tsType": "Readonly<Record<string, Sample>> | Sample",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "BoxplotStatsOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "coef",
+"type": "number",
+"tsType": "number",
+"description": "How far the whiskers reach, in hinge spreads. Default `1.5`; `0` puts them at the extremes (no outliers)."
+},
+{
+"id": "doConf",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Compute the notch interval `conf`. Default `true`."
+},
+{
+"id": "doOut",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Return the outliers `out`. Default `true`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "coefPlotData",
+"file": "functions/plot/coef-plot-data.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: LmResult & { coefNames?: readonly string[]; }, options?: { level?: number; intercept?: boolean; }): { layers: { coefficients: { term: string; estimate: number; lower: number; upper: number; y: number; }[]; }; meta: { xLabel: string; }; }",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "LmResult & { coefNames?: readonly string[]; }",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ level?: number; intercept?: boolean; }",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "level",
+"type": "number",
+"tsType": "number",
+"description": ""
+},
+{
+"id": "intercept",
+"type": "boolean",
+"tsType": "boolean",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "coxphForestData",
+"file": "functions/plot/coxph-forest-data.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: CoxphFormulaResult): { layers: { rows: Record<string, boolean | number | string>[]; }; meta: { xLabel: string; log: boolean; nevent: number; n: number; }; }",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "CoxphFormulaResult",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "cumincPlotData",
+"file": "functions/plot/cuminc-plot-data.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: CumincResult): { layers: { steps: { x: number; y: number; se: number; group: string; cause: string; stratum: string; }[]; }; meta: { xLabel: string; yLabel: string; }; }",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "CumincResult",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "cusumPlotData",
+"file": "functions/plot/cusum-plot-data.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: CusumResult): { layers: { sums: { x: number; y: number; side: string; phase: string; violation: boolean; }[]; boundaries: { y: number; side: string; }[]; }; meta: { title: string; xLabel: string; yLabel: string; calibrationEnd: number; center: number; stdDev: number; decisionInterval: number; …",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "CusumResult",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "dendrogramData",
+"file": "functions/plot/dendrogram-data.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: HclustFit, options?: DendrogramDataOptions): { layers: { segments: { x1: number; y1: number; x2: number; y2: number; merge: number; }[]; leaves: { x: number; y: number; label: string; index: number; }[]; nodes: { x: number; y: number; merge: number; }[]; }; meta: { yLabel: string; method: impo…",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "HclustFit",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "DendrogramDataOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "hang",
+"type": "number",
+"tsType": "number",
+"description": "The fraction of the height range by which a leaf hangs below the merge that takes it in (R's `hang`). Default\n`0.1`, as `plot.hclust`; a negative value puts every leaf at height 0."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "densityPlotData",
+"file": "functions/plot/density-plot-data.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample, options?: KernelDensityOptions): { layers: { curve: { x: number; y: number; }[]; rug: { x: number; }[]; }; meta: { xLabel: string; yLabel: string; bw: number; n: number; kernel: import(\"../descriptive/density.js\").DensityKernel; warnings: string[]; }; }",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "KernelDensityOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "bw",
+"type": "string-or-number",
+"tsType": "number | string",
+"description": "The bandwidth (the kernel's standard deviation): a positive number, or the rule `\"nrd0\"` (default, {@link bwNrd0})\nor `\"nrd\"` ({@link bwNrd}), in any case (as R). R's `\"ucv\"`, `\"bcv\"` and `\"SJ\"` are n…"
+},
+{
+"id": "adjust",
+"type": "number",
+"tsType": "number",
+"description": "The bandwidth is `adjust * bw`. Default `1`."
+},
+{
+"id": "kernel",
+"type": "string",
+"tsType": "string",
+"description": "The kernel; a unique prefix is accepted (as R). Default `\"gaussian\"`."
+},
+{
+"id": "weights",
+"type": "numeric-vector",
+"tsType": "Sample",
+"description": "Weights of the observations, non-negative and finite, one per value of `x` (before missing values are removed).\nDefault: 1 / n each. As in R, weights that do not sum to 1 are used as given (with a war…"
+},
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"description": "The number of equally spaced output points. Default `512`."
+},
+{
+"id": "from",
+"type": "number",
+"tsType": "number",
+"description": "The first output point. Default: the smallest value minus `cut * bw`."
+},
+{
+"id": "to",
+"type": "number",
+"tsType": "number",
+"description": "The last output point. Default: the largest value plus `cut * bw`."
+},
+{
+"id": "cut",
+"type": "number",
+"tsType": "number",
+"description": "How many bandwidths beyond the data the default `from` and `to` reach. Default `3`."
+},
+{
+"id": "naRm",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Remove missing values (NaN) first. Default `false`: a missing value is an error (as R)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "ecdfPlotData",
+"file": "functions/plot/ecdf-plot-data.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Sample): { layers: { steps: { x: number; y: number; }[]; }; meta: { xLabel: string; yLabel: string; }; }",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "emmPlotData",
+"file": "functions/plot/emm-plot-data.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(grid: EmmGrid, options?: EmmPlotDataOptions): { layers: { means: PlotRow[]; }; meta: { xLabel: string; warnings: string[]; }; }",
+"arguments": [
+{
+"id": "grid",
+"type": "typescript-type",
+"tsType": "EmmGrid",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "EmmPlotDataOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "level",
+"type": "number",
+"tsType": "number",
+"description": "The confidence level. Default 0.95."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"link\" | \"response\"",
+"description": "\"response\" back-transforms."
+},
+{
+"id": "adjust",
+"type": "string",
+"tsType": "string",
+"description": "The interval adjustment (as {@link emmConfint}; R's `int.adjust`). Default none."
+},
+{
+"id": "comparisons",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Add the comparison arrows (R's `comparisons = TRUE`): the columns `lcmpl` and `rcmpl`, the ends of each mean's\nleft and right arrow. Default false."
+},
+{
+"id": "comparisonAdjust",
+"type": "string",
+"tsType": "string",
+"description": "The adjustment of the pairwise comparisons the arrows show (R's `adjust` of `plot()`; as {@link emmConfint}).\nDefault tukey."
+},
+{
+"id": "alpha",
+"type": "number",
+"tsType": "number",
+"description": "The significance level of the comparisons the arrows show. Default 0.05."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "emmipData",
+"file": "functions/plot/emmip-data.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(object: object, formula: string, options?: EmmipDataOptions): { layers: { lines: PlotRow[]; }; meta: { xLabel: string; yLabel: string; trace: string; warnings: string[]; }; }",
+"arguments": [
+{
+"id": "object",
+"type": "typescript-type",
+"tsType": "object",
+"required": true,
+"description": "A fitted model or a grid (as {@link emmeans})."
+},
+{
+"id": "formula",
+"type": "string",
+"tsType": "string",
+"required": true,
+"description": "\"trace ~ x\" or \"trace ~ x | by\" (several variables joined by `*`); \"~ x\" for no trace."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "EmmipDataOptions",
+"required": false,
+"description": "`CIs`, `level`, `type` and the options of {@link emmeans}.",
+"options": [
+{
+"id": "CIs",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Add the confidence limits `LCL` and `UCL`. Default false."
+},
+{
+"id": "level",
+"type": "number",
+"tsType": "number",
+"description": "The confidence level. Default 0.95."
+},
+{
+"id": "weights",
+"type": "typescript-type",
+"tsType": "EmmWeights",
+"description": "The weights of the averaging. Default \"equal\"."
+},
+{
+"id": "offset",
+"type": "number",
+"tsType": "number",
+"description": "An offset replacing the model's (R's `offset`, a number)."
+},
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"description": "A fixed df (R's `df`), Infinity for asymptotic results."
+},
+{
+"id": "by",
+"type": "string-scalar-or-vector",
+"tsType": "readonly string[] | string",
+"description": "The `by` variables (conditioning, simple effects)."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"link\" | \"response\"",
+"description": "\"response\" makes summaries back-transform by default (R's `type`)."
+},
+{
+"id": "at",
+"type": "typescript-type",
+"tsType": "Record<string, readonly GridValue[]>",
+"description": "Values of variables: factor levels or covariate values (R's `at`)."
+},
+{
+"id": "covReduce",
+"type": "typescript-type",
+"tsType": "CovReduce | Record<string, CovReduce>",
+"description": "How covariates are reduced: one for all, or per covariate (others by the mean). Default \"mean\"."
+},
+{
+"id": "covKeep",
+"type": "typescript-type",
+"tsType": "number | readonly (number | string)[]",
+"description": "Covariates kept as factors: names, or a number n so that a covariate with at most n distinct values is kept\n(default 2, as R's `cov.keep = \"2\"`)."
+},
+{
+"id": "nuisance",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "Factors averaged over and left out of the grid (R's `nuisance`)."
+},
+{
+"id": "wtNuis",
+"type": "string",
+"tsType": "\"equal\" | \"proportional\"",
+"description": "The weights of the nuisance factors (\"equal\" or \"proportional\"; R's `wt.nuis`). Default \"equal\"."
+},
+{
+"id": "lmerDf",
+"type": "string",
+"tsType": "LmerDfMethod",
+"description": "The df method of lmer fits (R's `lmer.df`). Default \"kenward-roger\"."
+},
+{
+"id": "regrid",
+"type": "string",
+"tsType": "RegridTransform",
+"description": "Regrid at once (R's `regrid`): \"response\", \"log\", \"logit\", ..."
+},
+{
+"id": "multName",
+"type": "string",
+"tsType": "string",
+"description": "The name of the factor of a multivariate response's components (R's `mult.names`). Default \"rep.meas\"."
+},
+{
+"id": "mode",
+"type": "string",
+"tsType": "OrdinalMode",
+"description": "Ordinal fits (clm, clmm, polr): the scale of the grid, `\"latent\"` (default), `\"linear.predictor\"`, `\"cum.prob\"`,\n`\"exc.prob\"`, `\"prob\"`, `\"mean.class\"` or `\"scale\"` (clm with a scale model). Not for o…"
+},
+{
+"id": "rescale",
+"type": "number-pair",
+"tsType": "readonly [number, number]",
+"description": "Ordinal fits, mode `\"latent\"`: the latent values times `rescale[1]` plus `rescale[0]`. Default [0, 1]."
+},
+{
+"id": "nesting",
+"type": "typescript-type",
+"tsType": "Readonly<Record<string, readonly string[] | string>> | null | readonly string[] | string",
+"description": "Nested factors (R's `nesting`): \"B %in% A\", \"C %in% (A*B)\" (several separated by commas, or an array), a record\n`{ B: \"A\", C: [\"A\", \"B\"] }`, or null for none. Default: detected from the data (a factor…"
+},
+{
+"id": "sigma",
+"type": "number",
+"tsType": "number",
+"description": "The error SD for the bias adjustment of back-transformed estimates (R's `sigma`), replacing the fit's residual SD\n(lm, lmer and gaussian glm fits; the other fits have none)."
+},
+{
+"id": "biasAdjust",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Adjust back-transformed estimates for bias by default in the summaries (R's `bias.adjust`: the summaries'\noption `biasAdjust`); with `regrid`, the regridded estimates are bias-adjusted."
+},
+{
+"id": "multLevs",
+"type": "typescript-type",
+"tsType": "Readonly<Record<string, readonly GridValue[]>>",
+"description": "The factors of a multivariate response (manova fits), replacing its single factor (R's `mult.levs`): each name\nwith its levels, the combinations (the first fastest) one per response. Not with `multNam…"
+},
+{
+"id": "counterfactuals",
+"type": "string-scalar-or-vector",
+"tsType": "readonly string[] | string",
+"description": "Counterfactual variables (R's `counterfactuals`, G-computation): the grid holds, for each combination of their\nlevels and of the actual levels of the factors among them (\"actual_A\"), the mean response…"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "ewmaPlotData",
+"file": "functions/plot/ewma-plot-data.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: EwmaResult): { layers: { points: { x: number; y: number; phase: string; }[]; smooth: { x: number; y: number; lcl: number; ucl: number; violation: boolean; }[]; center: { y: number; }[]; }; meta: { title: string; xLabel: string; yLabel: string; calibrationEnd: number; lambda: number; nsigmas: n…",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "EwmaResult",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "forecastPlotData",
+"file": "functions/plot/forecast-plot-data.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(history: Sample, fc: ForecastResult, options?: ForecastPlotDataOptions): { layers: { history: { x: number; y: number; }[]; mean: { x: number; y: number; }[]; intervals: { x: number; level: number; lower: number; upper: number; }[]; }; meta: { title: string; levels: number[]; }; }",
+"arguments": [
+{
+"id": "history",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": ""
+},
+{
+"id": "fc",
+"type": "typescript-type",
+"tsType": "ForecastResult",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ForecastPlotDataOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "start",
+"type": "number",
+"tsType": "number",
+"description": "The time of the first observation. Default `1`."
+},
+{
+"id": "frequency",
+"type": "number",
+"tsType": "number",
+"description": "Observations per unit of time (12 for monthly data with yearly time). Default `1`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "forestPlotData",
+"file": "functions/plot/forest-plot-data.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: MetaResult | RmaGlmmResult | RmaMhResult | RmaMvResult | RmaResult, options?: ForestPlotDataOptions): { layers: { studies: { label: string; y: number; estimate: number; lower: number; upper: number; se: number; weight: number; }[]; pooled: { label: string; y: number; estimate: number; lower: n…",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "MetaResult | RmaGlmmResult | RmaMhResult | RmaMvResult | RmaResult",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ForestPlotDataOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "labels",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "The study labels. Default `\"Study 1\"`, `\"Study 2\"`, ..."
+},
+{
+"id": "level",
+"type": "number",
+"tsType": "number",
+"description": "The level of the study intervals. Default `0.95` (the pooled intervals are the fit's)."
+},
+{
+"id": "transform",
+"type": "typescript-type",
+"tsType": "(x: number) => number",
+"description": "A transformation of the estimates and limits, such as `Math.exp` for log odds ratios. Default none."
+},
+{
+"id": "common",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Show the common effect estimate (meta's results only). Default `true`."
+},
+{
+"id": "random",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Show the random effects estimate (meta's results only). Default `true`."
+},
+{
+"id": "prediction",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Show the prediction interval (meta's results only). Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "funnelPlotData",
+"file": "functions/plot/funnel-plot-data.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: MetaResult | RmaResult, options?: FunnelPlotDataOptions): { layers: { studies: { x: number; y: number; }[]; region: { y: number; xmin: number; xmax: number; }[]; reference: { x: number; y: number; }[]; contours: { level: number; y: number; xmin: number; xmax: number; }[]; }; meta: { xLabel: st…",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "MetaResult | RmaResult",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "FunnelPlotDataOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "level",
+"type": "number",
+"tsType": "number",
+"description": "The level of the pseudo confidence region. Default `0.95`."
+},
+{
+"id": "reference",
+"type": "string-or-number",
+"tsType": "\"common\" | \"random\" | number",
+"description": "The centre of the region: `\"common\"` (default, as meta's funnel), `\"random\"`, or a number."
+},
+{
+"id": "contours",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Levels of a contour-enhanced funnel plot (Peters et al. 2008), around `contourCentre`, such as `[0.9, 0.95,\n0.99]`. Default none."
+},
+{
+"id": "contourCentre",
+"type": "number",
+"tsType": "number",
+"description": "The centre of the contours (the null effect). Default `0`."
+},
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"description": "The number of standard errors of the region's outline. Default `50`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "histPlotData",
+"file": "functions/plot/hist-plot-data.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: HistResult | Sample, options?: HistOptions): { layers: { bars: { x0: number; x1: number; mid: number; count: number; density: number; }[]; }; meta: { yLabel: string; }; }",
+"arguments": [
+{
+"id": "x",
+"type": "typescript-type",
+"tsType": "HistResult | Sample",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "HistOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "breaks",
+"type": "typescript-type",
+"tsType": "\"FD\" | \"Freedman-Diaconis\" | \"Scott\" | \"Sturges\" | number | readonly number[]",
+"description": "Break points (finite: an infinite or NaN one is an error), a number of cells (a suggestion for pretty), or a\nrule: `\"Sturges\"` (default), `\"Scott\"` or `\"FD\"` (Freedman-Diaconis)."
+},
+{
+"id": "right",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Cells closed on the right, (a, b] (default `true`)."
+},
+{
+"id": "includeLowest",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Close the first cell on the left (the last on the right when `right` is false). Default `true`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "labbePlotData",
+"file": "functions/plot/labbe-plot-data.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: RmaMhResult, options?: LabbePlotDataOptions): { layers: { studies: { x: number; y: number; size: number; id: number; label: string; }[]; identity: { x: number; y: number; }[]; pooled: { x: number; y: number; }[]; }; meta: { measure: \"PETO\" | import(\"../meta/rmaMh.js\").RmaMhMeasure; estimate: n…",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "RmaMhResult",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "LabbePlotDataOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "flip",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Put group 1 on the x axis and group 2 on the y axis (default false: group 2, the control, on the x axis)."
+},
+{
+"id": "plim",
+"type": "number-pair",
+"tsType": "readonly [number, number]",
+"description": "The smallest and the largest point size (default [0.5, 3.5], as metafor's plim)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "lmDiagnosticsData",
+"file": "functions/plot/lm-diagnostics-data.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: LmResult, options?: LmDiagnosticsDataOptions): { layers: { residualsFitted: { x: number; y: number; index: number; extreme: boolean; }[]; residualsFittedSmooth: { x: number; y: number; }[]; qq: { x: number; y: number; index: number; extreme: boolean; }[]; scaleLocation: { x: number; y: number;…",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "LmResult",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "LmDiagnosticsDataOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "idN",
+"type": "number",
+"tsType": "number",
+"description": "How many of the most extreme points each panel flags (R's `id.n`). Default `3`."
+},
+{
+"id": "cookLevels",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "The levels of Cook's distance contours. Default `[0.5, 1]`."
+},
+{
+"id": "span",
+"type": "number",
+"tsType": "number",
+"description": "The span of the lowess smooths (panel.smooth's). Default `2/3`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "netgraphData",
+"file": "functions/plot/netgraph-data.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: NetgraphInput): { layers: { nodes: { x: number; y: number; label: string; }[]; edges: { from: string; to: string; x1: number; y1: number; x2: number; y2: number; studies: number; }[]; }; meta: { treatments: number; }; }",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "NetgraphInput",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "ordinalProbData",
+"file": "functions/plot/ordinal-prob-data.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: ClmResult | ClmmResult | PolrResult, variable: string, options?: OrdinalProbDataOptions): { layers: { curves: OrdinalProbRow[]; }; meta: { xLabel: string; yLabel: string; level: number; }; }",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "ClmResult | ClmmResult | PolrResult",
+"required": true,
+"description": "A fit of clm, clmm or polr."
+},
+{
+"id": "variable",
+"type": "string",
+"tsType": "string",
+"required": true,
+"description": "The variable along which to draw."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "OrdinalProbDataOptions",
+"required": false,
+"description": "The other variables' values, the points, the range, the type and the level.",
+"options": [
+{
+"id": "at",
+"type": "typescript-type",
+"tsType": "Record<string, boolean | number | string>",
+"description": "Values of the other variables (one each); omitted: the mean of a covariate, the first level of a factor."
+},
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"description": "Number of points along a covariate. Default 101."
+},
+{
+"id": "from",
+"type": "number",
+"tsType": "number",
+"description": "The start of the range of the covariate. Default: the data's minimum."
+},
+{
+"id": "to",
+"type": "number",
+"tsType": "number",
+"description": "The end of the range of the covariate. Default: the data's maximum."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"cum.prob\" | \"prob\"",
+"description": "`\"prob\"` (default): P(Y = j); `\"cum.prob\"`: P(Y ≤ j)."
+},
+{
+"id": "level",
+"type": "number",
+"tsType": "number",
+"description": "clm fits: the confidence level of the bands (on the logit scale of each probability). Default 0.95."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "predictionBandData",
+"file": "functions/plot/prediction-band-data.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: LmResult, newdata: MatrixInput | Sample, options?: { level?: number; }): { layers: { band: { x: number; fit: number; confLower: number; confUpper: number; predLower: number; predUpper: number; }[]; }; meta: { level: number; }; }",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "LmResult",
+"required": true,
+"description": ""
+},
+{
+"id": "newdata",
+"type": "numeric-matrix-or-vector",
+"tsType": "MatrixInput | Sample",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ level?: number; }",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "level",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "qccPlotData",
+"file": "functions/plot/qcc-plot-data.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: QccResult): { layers: { points: { x: number; y: number; label: string; phase: string; size: number; status: string; }[]; limits: { x: number; center: number; lcl: number; ucl: number; }[]; }; meta: { title: string; xLabel: string; yLabel: string; calibrationEnd: number; nsigmas: null | number;…",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "QccResult",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "qqPlotData",
+"file": "functions/plot/qq-plot-data.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(y: Sample): { layers: { points: { x: number; y: number; index: number; }[]; line: { x: number; y: number; }[]; }; meta: { xLabel: string; yLabel: string; intercept: number; slope: number; }; }",
+"arguments": [
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "Sample",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "rocPlotData",
+"file": "functions/plot/roc-plot-data.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: RocResult): { layers: { curve: { x: number; y: number; specificity: number; threshold: number; }[]; diagonal: { x: number; y: number; }[]; best: { x: number; y: number; specificity: number; threshold: number; youden: number; }[]; }; meta: { xLabel: string; yLabel: string; auc: number; directio…",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "RocResult",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "survPlotData",
+"file": "functions/plot/surv-plot-data.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: SurvfitResult, options?: SurvPlotDataOptions): { layers: { steps: SurvStepRow[]; censor: Record<string, number | string>[]; riskTable: Record<string, number | string>[]; }; meta: { xLabel: string; yLabel: string; groups: string[]; }; }",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "SurvfitResult",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "SurvPlotDataOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "fun",
+"type": "string",
+"tsType": "\"cloglog\" | \"cumhaz\" | \"event\" | \"surv\"",
+"description": "What to plot: `\"surv\"` (default) the survival S(t); `\"event\"` the cumulative incidence 1 - S(t); `\"cumhaz\"` the\nfit's cumulative hazard (no band); `\"cloglog\"` log(-log S(t)) against log t (as R's `fun…"
+},
+{
+"id": "riskTimes",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Times of the risk table. Default: R's `pretty()` of 0 and the last time."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "survTableData",
+"file": "functions/plot/surv-table-data.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: SurvfitResult, options?: SurvTableDataOptions): { layers: { rows: Record<string, number | string>[]; }; meta: { xLabel: string; groups: string[]; times: number[]; }; }",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "SurvfitResult",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "SurvTableDataOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "times",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "The times of the table. Default: R's `pretty()` of 0 and the last time."
+}
+]
+}
+]
+}
+]
+}
+]

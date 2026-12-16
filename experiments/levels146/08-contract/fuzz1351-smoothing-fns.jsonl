@@ -1,0 +1,4 @@
+{"experiment":"fuzz1351-smoothing-fns","fn":"runmed","index":19,"property":"na-row","opts":[],"detail":["y[3]: -1.661 -> 0.481","y[4]: -1.661 -> 0.481"]}
+{"experiment":"fuzz1351-smoothing-fns","fn":"runmed","index":49,"property":"na-row","opts":{"na.action":"na.omit"},"detail":["k: 3 -> 5"]}
+{"experiment":"fuzz1351-smoothing-fns","fn":"runmed","index":89,"property":"na-row","opts":{"endrule":"keep","na.action":"+Big_alternate"},"detail":["k: 3 -> 5"]}
+{"experiment":"fuzz1351-smoothing-fns","fn":"smoothEnds","index":130,"property":"na-row","opts":[],"detail":["y[3]: 0 -> 1.9073486328125e+294"]}

@@ -219,7 +219,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "is.finite(rank.) is not TRUE"
+        "observedMessage": "is.finite(rank.) is not TRUE",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(options.rank)",
+          "requires": [
+            "options.rank"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the truncated rank is not positive",
@@ -253,7 +265,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "as.integer(rank.) > 0 is not TRUE"
+        "observedMessage": "as.integer(rank.) > 0 is not TRUE",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "prcomp condition 1 (the truncated rank is not positive): a numerical result or data-derived quantity must first be computed.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x has no rows or no columns",
@@ -271,7 +288,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "a dimension is zero"
+        "observedMessage": "a dimension is zero",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "prcomp condition 2 (x has no rows or no columns): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "center is an array whose length differs from the number of columns of x",
@@ -307,7 +329,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "length of 'center' must equal the number of columns of 'x'"
+        "observedMessage": "length of 'center' must equal the number of columns of 'x'",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "prcomp condition 3 (center is an array whose length differs from the number of columns of x): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x contains a NaN or infinite value",
@@ -340,7 +367,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the matrix contains NaN or infinite values"
+        "observedMessage": "the matrix contains NaN or infinite values",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(x)",
+          "requires": [
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "scale is true and a column is constant (zero variance after centring)",
@@ -374,7 +413,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "cannot rescale a constant/zero column to unit variance"
+        "observedMessage": "cannot rescale a constant/zero column to unit variance",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "prcomp condition 5 (scale is true and a column is constant (zero variance after centring)): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

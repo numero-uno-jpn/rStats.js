@@ -24,8 +24,17 @@
             "description": "Response values (missing values are dropped).",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Response values (missing values are dropped)."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -43,8 +52,19 @@
             "description": "Group labels, parallel to `x` (groups in the order of the sorted labels).",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "group",
+            "acceptedScales": [
+              "binary",
+              "nominal",
+              "ordinal"
+            ],
+            "notes": [
+              "Semantic evidence: Group labels, parallel to `x` (groups in the order of the sorted labels)."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -153,7 +173,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -198,7 +231,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'confLevel' must be between 0 and 1"
+        "observedMessage": "'confLevel' must be between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.confLevel >= 1",
+          "requires": [
+            "options.confLevel"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the confidence level is NaN",
@@ -235,7 +280,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(options.confLevel)",
+          "requires": [
+            "options.confLevel"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the response contains an infinite value",
@@ -270,7 +327,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "infinite values are not allowed"
+        "observedMessage": "infinite values are not allowed",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For scheffePostHoc, response, contains, infinite, value must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"infinite values are not allowed\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the contrasts matrix has a number of rows different from the number of groups (here 3 groups but 2 rows)",
@@ -313,7 +375,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'contrasts' must have one row per group (3) and at least one column"
+        "observedMessage": "'contrasts' must have one row per group (3) and at least one column",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For scheffePostHoc, contrasts, matrix, number, rows must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'contrasts' must have one row per group (3) and at least one column\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the contrasts matrix has rows of different lengths",
@@ -360,7 +427,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'contrasts' must have one row per group (3) and at least one column"
+        "observedMessage": "'contrasts' must have one row per group (3) and at least one column",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The scheffePostHoc condition compares contrasts, matrix, rows, different across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"'contrasts' must have one row per group (3) and at least one column\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

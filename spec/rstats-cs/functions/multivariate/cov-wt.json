@@ -222,7 +222,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' must contain finite values only"
+        "observedMessage": "'x' must contain finite values only",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(x)",
+          "requires": [
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a weight is negative",
@@ -260,7 +272,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "weights must be non-negative and not all zero"
+        "observedMessage": "weights must be non-negative and not all zero",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allNonNegativeFinite(options.wt)",
+          "requires": [
+            "options.wt"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "all weights are zero so their sum is not positive",
@@ -298,7 +322,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "weights must be non-negative and not all zero"
+        "observedMessage": "weights must be non-negative and not all zero",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(options.wt) > 0 and countNonZero(options.wt) == 0 and allFinite(options.wt)",
+          "requires": [
+            "options.wt"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the number of weights differs from the number of rows of x",
@@ -335,7 +371,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "length of 'wt' must equal the number of rows in 'x'"
+        "observedMessage": "length of 'wt' must equal the number of rows in 'x'",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "covWt condition 3 (the number of weights differs from the number of rows of x): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method is neither \"unbiased\" nor \"ML\"",
@@ -369,7 +410,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "covWt: 'method' must be \"unbiased\" or \"ML\""
+        "observedMessage": "covWt: 'method' must be \"unbiased\" or \"ML\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the centre vector length differs from the number of columns of x",
@@ -407,7 +453,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "length of 'center' must equal the number of columns in 'x'"
+        "observedMessage": "length of 'center' must equal the number of columns in 'x'",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "covWt condition 5 (the centre vector length differs from the number of columns of x): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

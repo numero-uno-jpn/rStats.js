@@ -201,7 +201,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing value in the coefficients"
+        "observedMessage": "missing value in the coefficients",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "kernel condition 0 (a coefficient is NaN): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the name is not one of the known kernels",
@@ -222,7 +227,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown named kernel"
+        "observedMessage": "unknown named kernel",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "kernel condition 1 (the name is not one of the known kernels): the check requires enumerating or validating dynamic object keys.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "m is not an integer",
@@ -243,7 +253,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'m' must be numeric with non-negative integers"
+        "observedMessage": "'m' must be numeric with non-negative integers",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For kernel, the verifier could not establish that this guard stays false on valid input: the trigger-side result was true, but at least one baseline result was unknown. The expression `not isInteger(options.m)` has no demonstrated safe separation for \"m is not an integer\", so it is withdrawn to avoid an uncertain preflight warning.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "m is a vector for the Dirichlet kernel",
@@ -268,7 +283,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'m' must be a single number for the Dirichlet and Fejer kernels"
+        "observedMessage": "'m' must be a single number for the Dirichlet and Fejer kernels",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "kernel condition 3 (m is a vector for the Dirichlet kernel): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "r is omitted for the Dirichlet kernel",
@@ -286,7 +306,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "argument \"r\" is missing, with no default"
+        "observedMessage": "argument \"r\" is missing, with no default",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The recorded error trigger for kernel#4 evaluates false under `options.name == \"Dirichlet\" and options.r == null`, so the expression misses the observed condition \"r is omitted for the Dirichlet kernel\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "r is less than 1 for the Fejer kernel",
@@ -307,7 +332,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'r' is less than 1"
+        "observedMessage": "'r' is less than 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.r < 1",
+          "requires": [
+            "options.r"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

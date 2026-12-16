@@ -26,6 +26,7 @@ import { design } from "./modelMatrix.js";
 import { AOV_PERFECT_FIT, aovPerfectFit, rssWithinRounding } from "./anovaSequential.js";
 import type { ScaledTable } from "./scaledTables.js";
 import type { StrataState } from "./aovStrataTables.js";
+import type { DataUsageResult } from "../internal/dataUsage.js";
 
 /**
  * The table of one error stratum, as `summary(aov(...))` prints it.
@@ -48,7 +49,7 @@ export interface AovStratum {
  *
  * @category Linear models and ANOVA
  */
-export interface AovStrataFit {
+export interface AovStrataFit extends DataUsageResult {
   /** The formula. */
   formula: string;
   /** Always true: the fit has error strata (pass it to {@link aovSummary}). */

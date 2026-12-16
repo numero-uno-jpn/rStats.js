@@ -75,6 +75,24 @@
             "description": "Effect-measure, null-rate, and meta-analysis settings; `sm` selects the rate transformation and `incr` the zero-count correction.",
             "options": [
               {
+                "id": "studlab",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "Optional study labels, one non-empty string per input study. Duplicate labels are allowed.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
                 "id": "methodTau",
                 "type": "string",
                 "required": false,
@@ -349,7 +367,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -383,7 +414,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "metarate: events must be finite and non-negative"
+        "observedMessage": "metarate: events must be finite and non-negative",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The metarate condition depends on the derived quantity event, count, negative after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"metarate: events must be finite and non-negative\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an event count is infinite",
@@ -410,7 +446,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "metarate: events must be finite and non-negative"
+        "observedMessage": "metarate: events must be finite and non-negative",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The metarate condition is based on the retained set after event, count, infinite are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"metarate: events must be finite and non-negative\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an event count is NaN",
@@ -437,7 +478,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "metarate: events must be finite and non-negative"
+        "observedMessage": "metarate: events must be finite and non-negative",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The metarate condition is based on the retained set after event, count, NaN are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"metarate: events must be finite and non-negative\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

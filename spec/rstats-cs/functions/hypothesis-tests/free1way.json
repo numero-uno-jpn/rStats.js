@@ -24,8 +24,17 @@
             "description": "Numeric response values, one per observation.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric response values, one per observation."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -62,6 +71,38 @@
             "default": {},
             "description": "See {@link Free1wayOptions}; controls the model, link, and fitting procedure.",
             "options": [
+              {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The order of the groups, `{ groups: [...] }`, as R's `factor(groups, levels = ...)` (values matched by their text,\nso `1` and `\"1\"` are one value; the empty string is missing): the first is the reference (control) group of the\neffects. Every label must be listed. Without it, the groups are sorted (numbers in numeric order).",
+                "conditional": "always",
+                "constraints": [],
+                "keys": [
+                  {
+                    "key": "groups",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "reference-first",
+                      "valuesFrom": "groups"
+                    },
+                    "description": "The first is the reference (control) group of the effects."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript"
+                }
+              },
               {
                 "id": "blocks",
                 "type": "label-vector",
@@ -121,9 +162,18 @@
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
+                "dataRole": "weight",
+                "acceptedScales": [
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: Case weights (non-negative, fractional allowed)."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -222,9 +272,18 @@
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
+                "dataRole": "response",
+                "acceptedScales": [
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: Coarsen a numeric response into nbins + 1 classes of about equal size before the fit (as R's): the breaks are the\nresponse's quantiles (R's default type 7, of every row without a missing value, also t…"
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "verified",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -335,7 +394,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -371,7 +443,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "incorrect argument 'groups' in free1way: at least two groups needed"
+        "observedMessage": "incorrect argument 'groups' in free1way: at least two groups needed",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For free1way, fewer, two, groups, present must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"incorrect argument 'groups' in free1way: at least two groups needed\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the response and the group vector have different lengths",
@@ -397,7 +474,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'y' and 'groups' must have the same length"
+        "observedMessage": "'y' and 'groups' must have the same length",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(yIn) != length(groups)",
+          "requires": [
+            "yIn",
+            "groups"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the response contains an infinite value",
@@ -428,7 +518,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "infinite values in the response"
+        "observedMessage": "infinite values in the response",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(yIn)",
+          "requires": [
+            "yIn"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a case weight is negative",
@@ -465,7 +567,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "weights must be non-negative"
+        "observedMessage": "weights must be non-negative",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The free1way condition depends on the derived quantity case, weight, negative after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"weights must be non-negative\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "link is not one of the four allowed names",
@@ -497,7 +604,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'link' should be one of \"logit\", \"probit\", \"cloglog\", \"loglog\""
+        "observedMessage": "'link' should be one of \"logit\", \"probit\", \"cloglog\", \"loglog\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "nbins is negative",
@@ -529,7 +641,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'nbins' must be a non-negative number"
+        "observedMessage": "'nbins' must be a non-negative number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.nbins < 0",
+          "requires": [
+            "options.nbins"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "B is negative",
@@ -561,7 +685,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'B' must be a non-negative number of permutations"
+        "observedMessage": "'B' must be a non-negative number of permutations",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.B < 0",
+          "requires": [
+            "options.B"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "MPL_Jeffreys is a negative number",
@@ -593,7 +729,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'MPL_Jeffreys' must be true, false or a non-negative number"
+        "observedMessage": "'MPL_Jeffreys' must be true, false or a non-negative number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.MPL_Jeffreys < 0",
+          "requires": [
+            "options.MPL_Jeffreys"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -902,6 +1050,28 @@
           "widget": "scaffold"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 12,
+        "label": "Group order",
+        "help": "The order of the groups, `{ groups: [...] }`, as R's `factor(groups, levels = ...)` (values matched by their text,\nso `1` and `\"1\"` are one value; the empty string is missing): the first is the reference (control) group of the\neffects. Every label must be listed. Without it, the groups are sorted (numbers in numeric order).",
+        "localized": {
+          "ja": {
+            "label": "群の順序",
+            "help": "群の順序で、`{ groups: [...] }` です。R の `factor(groups, levels = ...)` と同じです (値は文字で照合するので、\n`1` と `\"1\"` は同じ値です。空文字は欠測です): 1 番目が効果の基準 (対照) 群です。すべてのラベルを\n並べる必要があります。与えないときは、群を並べ替えます (数値は数値の順)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -949,6 +1119,8 @@
       "test/degenerate134c-htest2.test.ts",
       "test/fuzz1351-tests-htestA2fw.test.ts",
       "test/guide11.test.ts",
+      "test/levels146Order.test.ts",
+      "test/levels146Same.test.ts",
       "test/rest133edge.test.ts",
       "test/rest133free1way.test.ts",
       "test/rest133free1way2.test.ts",

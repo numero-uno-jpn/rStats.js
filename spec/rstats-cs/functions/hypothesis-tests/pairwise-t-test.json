@@ -24,8 +24,17 @@
             "description": "Response values.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Response values."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -43,8 +52,19 @@
             "description": "Group labels, parallel to `x`.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "group",
+            "acceptedScales": [
+              "binary",
+              "nominal",
+              "ordinal"
+            ],
+            "notes": [
+              "Semantic evidence: Group labels, parallel to `x`."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -153,6 +173,38 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing): the first is the control group of the many-to-one tests\n(otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every\nlabel must be listed (any other is an error); a listed label without observations has no group.",
+                "conditional": "always",
+                "constraints": [],
+                "keys": [
+                  {
+                    "key": "g",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "reference-first",
+                      "valuesFrom": "g"
+                    },
+                    "description": "The order sets the direction of the pairs and the order of the result."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript"
+                }
               }
             ],
             "provenance": {
@@ -194,7 +246,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -236,7 +301,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "pooling of SD is incompatible with paired tests"
+        "observedMessage": "pooling of SD is incompatible with paired tests",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.paired == true and options.poolSd == true",
+          "requires": [
+            "options.paired",
+            "options.poolSd"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "there is only one group",
@@ -263,7 +341,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "there must be at least two groups"
+        "observedMessage": "there must be at least two groups",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "countDistinct(g) < 2",
+          "requires": [
+            "g"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the alternative option is null",
@@ -295,7 +385,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "option 'alternative' of pairwiseTTest is null (R's NA); leave it out for its default"
+        "observedMessage": "option 'alternative' of pairwiseTTest is null (R's NA); leave it out for its default",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The alternative hypothesis is a finite named choice; null is not an accepted label and should be rejected by the form's ordinary choice validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the alternative option is not one of the accepted names",
@@ -327,7 +422,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid alternative \"up\" (expected \"two.sided\", \"less\" or \"greater\")"
+        "observedMessage": "invalid alternative \"up\" (expected \"two.sided\", \"less\" or \"greater\")",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "there are no residual degrees of freedom (one observation per group)",
@@ -352,7 +452,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "no residual degrees of freedom"
+        "observedMessage": "no residual degrees of freedom",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "Residual degrees of freedom depend on the per-group observation counts and the pooled model degrees of freedom; these require aggregating group membership rather than reading a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the pooled within-group sum of squares is zero",
@@ -381,7 +486,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the pooled within-group variance is 0"
+        "observedMessage": "the pooled within-group variance is 0",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The pooled within-group sum of squares requires calculating each group's deviations from its own mean and summing squared residuals; no such groupwise statistic is exposed by the DSL.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -608,6 +718,28 @@
           "widget": "scaffold"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 7,
+        "label": "Group order",
+        "help": "The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing): the first is the control group of the many-to-one tests\n(otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every\nlabel must be listed (any other is an error); a listed label without observations has no group.",
+        "localized": {
+          "ja": {
+            "label": "群の順序",
+            "help": "群の順序で、`{ g: [...] }` です。R の `factor(g, levels = ...)` と同じです (値は文字で照合するので、`1` と\n`\"1\"` は同じ値です。空文字は欠測です): 1 番目が多対一の検定の対照群です (与えないときは並べ替えて\n最初のラベル)。順序はペアの向きと結果の順序を決めます。すべての\nラベルを並べる必要があります (ほかの値はエラー)。並べたが観測のないラベルは群になりません。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -652,6 +784,8 @@
       "test/fuzz135-htest.test.ts",
       "test/htest-basic.test.ts",
       "test/issue44.test.ts",
+      "test/levels146Order.test.ts",
+      "test/levels146Same.test.ts",
       "test/numberLevels.test.ts",
       "test/rev60.test.ts",
       "test/scaleInvariance.test.ts",

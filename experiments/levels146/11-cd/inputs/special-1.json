@@ -1,0 +1,644 @@
+[
+{
+"function": "besselI",
+"file": "functions/special/bessel-i.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: number, nu: number, options?: BesselOptions): number",
+"arguments": [
+{
+"id": "x",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Argument, `x >= 0` (`NaN` for negative `x`)."
+},
+{
+"id": "nu",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Order, any real number. For `nu < 0`, `I(x, -nu) = I(x, nu) + 2/pi sin(pi nu) K(x, nu)`\n(A&S 9.6.2, as in R)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "BesselOptions",
+"required": false,
+"description": "- `exponScaled` (see {@link BesselOptions}).",
+"options": [
+{
+"id": "exponScaled",
+"type": "boolean",
+"tsType": "boolean",
+"description": "If `true`, return `exp(-x) I(x, nu)` (for `besselI`) or `exp(x) K(x, nu)` (for `besselK`). Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "besselJ",
+"file": "functions/special/bessel-j.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: number, nu: number): number",
+"arguments": [
+{
+"id": "x",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Argument, `x >= 0` (`NaN` for negative `x`)."
+},
+{
+"id": "nu",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Order, any real number. For `nu < 0`, `J(x, -nu) = cos(pi nu) J(x, nu) - sin(pi nu) Y(x, nu)`\n(A&S 9.1.2, as in R)."
+}
+]
+}
+]
+},
+{
+"function": "besselK",
+"file": "functions/special/bessel-k.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: number, nu: number, options?: BesselOptions): number",
+"arguments": [
+{
+"id": "x",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Argument, `x >= 0` (`NaN` for negative `x`)."
+},
+{
+"id": "nu",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Order, any real number (`K(x, -nu) = K(x, nu)`)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "BesselOptions",
+"required": false,
+"description": "- `exponScaled` (see {@link BesselOptions}).",
+"options": [
+{
+"id": "exponScaled",
+"type": "boolean",
+"tsType": "boolean",
+"description": "If `true`, return `exp(-x) I(x, nu)` (for `besselI`) or `exp(x) K(x, nu)` (for `besselK`). Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "besselY",
+"file": "functions/special/bessel-y.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: number, nu: number): number",
+"arguments": [
+{
+"id": "x",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Argument, `x >= 0` (`NaN` for negative `x`; `-Infinity` at 0)."
+},
+{
+"id": "nu",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Order, any real number. For `nu < 0`, `Y(x, -nu) = sin(pi nu) J(x, nu) + cos(pi nu) Y(x, nu)`\n(A&S 9.1.2, as in R)."
+}
+]
+}
+]
+},
+{
+"function": "beta",
+"file": "functions/special/beta.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(a: number, b: number): number",
+"arguments": [
+{
+"id": "a",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- First argument."
+},
+{
+"id": "b",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Second argument."
+}
+]
+}
+]
+},
+{
+"function": "choose",
+"file": "functions/special/choose.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number, k: number, options?: RCompatibleOptions): number",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Number of items (any real number)."
+},
+{
+"id": "k",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Number chosen (rounded to an integer)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "RCompatibleOptions | undefined",
+"required": false,
+"description": "- `rCompatible` (default `true`).",
+"options": [
+{
+"id": "rCompatible",
+"type": "boolean",
+"tsType": "boolean",
+"description": "`true` (default) returns what R returns at the edge cases listed for each function; `false` returns the\nmathematical value there instead (see docs/differences-from-r.md)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "digamma",
+"file": "functions/special/digamma.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: number): number",
+"arguments": [
+{
+"id": "x",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Argument."
+}
+]
+}
+]
+},
+{
+"function": "erf",
+"file": "functions/special/erf.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: number): number",
+"arguments": [
+{
+"id": "x",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Argument."
+}
+]
+}
+]
+},
+{
+"function": "erfc",
+"file": "functions/special/erfc.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(a: number): number",
+"arguments": [
+{
+"id": "a",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Argument."
+}
+]
+}
+]
+},
+{
+"function": "erfcinv",
+"file": "functions/special/erfcinv.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(z: number): number",
+"arguments": [
+{
+"id": "z",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Value in [0, 2] whose complementary-error-function inverse is returned."
+}
+]
+}
+]
+},
+{
+"function": "erfinv",
+"file": "functions/special/erfinv.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(y: number): number",
+"arguments": [
+{
+"id": "y",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Value in [-1, 1] whose error-function inverse is returned."
+}
+]
+}
+]
+},
+{
+"function": "factorial",
+"file": "functions/special/factorial.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: number): number",
+"arguments": [
+{
+"id": "x",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Argument."
+}
+]
+}
+]
+},
+{
+"function": "gamma",
+"file": "functions/special/gamma.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: number): number",
+"arguments": [
+{
+"id": "x",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Argument."
+}
+]
+}
+]
+},
+{
+"function": "gammainc",
+"file": "functions/special/gammainc.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: number, a: number): GammaincResult",
+"arguments": [
+{
+"id": "x",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Nonnegative argument at which to evaluate the incomplete gamma function."
+},
+{
+"id": "a",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Positive shape parameter of the gamma function."
+}
+]
+}
+]
+},
+{
+"function": "lbeta",
+"file": "functions/special/lbeta.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(a: number, b: number): number",
+"arguments": [
+{
+"id": "a",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- First argument."
+},
+{
+"id": "b",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Second argument."
+}
+]
+}
+]
+},
+{
+"function": "lchoose",
+"file": "functions/special/lchoose.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number, k: number, options?: RCompatibleOptions): number",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Number of items (any real number)."
+},
+{
+"id": "k",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Number chosen (rounded to an integer)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "RCompatibleOptions | undefined",
+"required": false,
+"description": "- `rCompatible` (default `true`).",
+"options": [
+{
+"id": "rCompatible",
+"type": "boolean",
+"tsType": "boolean",
+"description": "`true` (default) returns what R returns at the edge cases listed for each function; `false` returns the\nmathematical value there instead (see docs/differences-from-r.md)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "lfactorial",
+"file": "functions/special/lfactorial.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: number): number",
+"arguments": [
+{
+"id": "x",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Argument."
+}
+]
+}
+]
+},
+{
+"function": "lgamma",
+"file": "functions/special/lgamma.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: number): number",
+"arguments": [
+{
+"id": "x",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Argument."
+}
+]
+}
+]
+},
+{
+"function": "lgamma1p",
+"file": "functions/special/lgamma1p.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: number): number",
+"arguments": [
+{
+"id": "x",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "A number."
+}
+]
+}
+]
+},
+{
+"function": "log1mexp",
+"file": "functions/special/log1mexp.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: number): number",
+"arguments": [
+{
+"id": "x",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "A number >= 0."
+}
+]
+}
+]
+},
+{
+"function": "log1pexp",
+"file": "functions/special/log1pexp.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: number): number",
+"arguments": [
+{
+"id": "x",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "A number."
+}
+]
+}
+]
+},
+{
+"function": "log1pmx",
+"file": "functions/special/log1pmx.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: number): number",
+"arguments": [
+{
+"id": "x",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "A number >= -1."
+}
+]
+}
+]
+},
+{
+"function": "perm",
+"file": "functions/special/perm.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number, k: number): number",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of available items."
+},
+{
+"id": "k",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of items selected in order."
+}
+]
+}
+]
+},
+{
+"function": "psigamma",
+"file": "functions/special/psigamma.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: number, deriv?: number, options?: RCompatibleOptions): number",
+"arguments": [
+{
+"id": "x",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Argument."
+},
+{
+"id": "deriv",
+"type": "number",
+"tsType": "number",
+"required": false,
+"description": "- Order of the derivative, an integer from 0 to 100 (rounded half to even; default 0, digamma)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "RCompatibleOptions | undefined",
+"required": false,
+"description": "- `rCompatible` (default `true`).",
+"options": [
+{
+"id": "rCompatible",
+"type": "boolean",
+"tsType": "boolean",
+"description": "`true` (default) returns what R returns at the edge cases listed for each function; `false` returns the\nmathematical value there instead (see docs/differences-from-r.md)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "trigamma",
+"file": "functions/special/trigamma.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: number, options?: RCompatibleOptions): number",
+"arguments": [
+{
+"id": "x",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "- Argument."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "RCompatibleOptions | undefined",
+"required": false,
+"description": "- `rCompatible` (default `true`).",
+"options": [
+{
+"id": "rCompatible",
+"type": "boolean",
+"tsType": "boolean",
+"description": "`true` (default) returns what R returns at the edge cases listed for each function; `false` returns the\nmathematical value there instead (see docs/differences-from-r.md)."
+}
+]
+}
+]
+}
+]
+}
+]

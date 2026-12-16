@@ -55,6 +55,21 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame): ReplicationsResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "group",
+            "acceptedScales": [
+              "nominal",
+              "ordinal",
+              "binary"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -78,7 +93,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -180,6 +208,7 @@
   },
   "verification": {
     "tests": [
+      "test/dataUsage146.test.ts",
       "test/degenerate134b-followups.test.ts",
       "test/fuzz1351-regression-aovtools.test.ts",
       "test/guide11.test.ts",

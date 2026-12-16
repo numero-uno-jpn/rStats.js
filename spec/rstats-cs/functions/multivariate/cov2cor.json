@@ -91,7 +91,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'V' is not a square numeric matrix"
+        "observedMessage": "'V' is not a square numeric matrix",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "cov2cor condition 0 (V is not square, so some row length differs from the number of rows): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

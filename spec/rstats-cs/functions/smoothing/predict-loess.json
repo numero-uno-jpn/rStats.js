@@ -99,7 +99,7 @@
             ]
           }
         ],
-        "tsSignature": "(fit: LoessResult, newdata: readonly (readonly number[])[] | readonly number[], options?: PredictLoessOptions): { fit: number[]; se?: number[]; residualScale?: number; df?: number; }",
+        "tsSignature": "(fit: LoessResult, newdata: readonly (readonly number[])[] | readonly number[], options?: PredictLoessOptions): { fit: number[]; se?: number[]; residualScale?: number; df?: number; dataUsage?: DataUsage; }",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -124,7 +124,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -174,7 +187,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "predictLoess: not a loess fit"
+        "observedMessage": "predictLoess: not a loess fit",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "predictLoess condition 0 (the fit argument is not a result of loess(), for example a linear model): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

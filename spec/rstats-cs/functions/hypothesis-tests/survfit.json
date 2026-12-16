@@ -24,8 +24,18 @@
             "description": "Follow-up times, or stop times when `options.start` is supplied.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "time",
+            "acceptedScales": [
+              "survival-time",
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Follow-up times, or stop times when `options.start` is supplied."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -39,11 +49,21 @@
             "position": 2,
             "type": "typescript-type",
             "required": true,
-            "tsType": "readonly (boolean | number)[]",
-            "description": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\nthe largest value is 2) or true/false (true an event). Any other value is an error.",
+            "tsType": "readonly (boolean | null | number | string)[]",
+            "description": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\nthe largest value is 2) or true/false (true an event); any other value is an error. With `levels.status`, any two\nvalues (such as `\"alive\"` and `\"dead\"`).",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "event",
+            "acceptedScales": [
+              "binary",
+              "nominal"
+            ],
+            "notes": [
+              "Semantic evidence: The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\nthe largest value is 2) or true/false (true an event); any other value is an error. With `levels.status`, any two\nvalues (such as `\"alive\"` and `\"dead\"`)."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -69,14 +89,67 @@
                 "conditional": "formula == null and fit == null",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "group",
+                "acceptedScales": [
+                  "binary",
+                  "nominal",
+                  "ordinal"
+                ],
+                "notes": [
+                  "Semantic evidence: Group labels, one per observation: one curve per group. Omitted: a single curve."
+                ],
+                "provenance": {
+                  "acceptedScales": "llm",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "dataRole": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values of the inputs in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value; the empty string is missing). Arrays: `status: [<censored value>, <event value>]` codes the status\n(R's `Surv(time, status == <event value>)`; any value not listed and not missing is an error) and `group: [...]`\ngives the order of the curves (every group listed). Formula: the keys are columns; the event column of `Surv()`\ntakes `[<censored value>, <event value>]` (exactly two; a value not listed is missing, its row dropped, as in R)\nand a grouping column the order of its curves. Without it, the status is read by Surv()'s codings and the\ngroups are sorted.",
+                "conditional": "fit == null",
+                "constraints": [],
+                "keys": [
+                  {
+                    "key": "status",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": 2,
+                      "meaning": "binary",
+                      "valuesFrom": "status"
+                    },
+                    "description": "[<censored value>, <event value>]; a value not listed and not missing is an error."
+                  },
+                  {
+                    "key": "group",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered",
+                      "valuesFrom": "options.group"
+                    },
+                    "description": "The order of the curves."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               },
               {
@@ -88,9 +161,19 @@
                 "conditional": "formula == null and fit == null",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "time",
+                "acceptedScales": [
+                  "survival-time",
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: Start times for counting-process data; `time` contains the stop times."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -107,9 +190,18 @@
                 "conditional": "fit == null",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "subject",
+                "acceptedScales": [
+                  "nominal"
+                ],
+                "notes": [
+                  "Semantic evidence: Subject identifiers for counting-process data; requires `start`; adjacent split rows are not censorings."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -138,9 +230,18 @@
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
+                "dataRole": "weight",
+                "acceptedScales": [
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: Case weights, non-negative (inverse probability weights need not be integers; not with `stype: 2` and the robust\nvariance)."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -401,7 +502,7 @@
             }
           }
         ],
-        "tsSignature": "(time: readonly number[], status: readonly (boolean | number)[], options?: SurvfitOptions): SurvfitResult",
+        "tsSignature": "(time: readonly number[], status: readonly (boolean | null | number | string)[], options?: SurvfitOptions): SurvfitResult",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -481,9 +582,18 @@
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
+                "dataRole": "weight",
+                "acceptedScales": [
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: Case weights: an array parallel to the rows of `data`, or the name of a column."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -500,9 +610,18 @@
                 "conditional": "fit == null",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "subject",
+                "acceptedScales": [
+                  "nominal"
+                ],
+                "notes": [
+                  "Semantic evidence: Subject identifiers (counting-process data): an array parallel to the rows of `data`, or the name of a column."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -541,6 +660,52 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
+                }
+              },
+              {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values of the inputs in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value; the empty string is missing). Arrays: `status: [<censored value>, <event value>]` codes the status\n(R's `Surv(time, status == <event value>)`; any value not listed and not missing is an error) and `group: [...]`\ngives the order of the curves (every group listed). Formula: the keys are columns; the event column of `Surv()`\ntakes `[<censored value>, <event value>]` (exactly two; a value not listed is missing, its row dropped, as in R)\nand a grouping column the order of its curves. Without it, the status is read by Surv()'s codings and the\ngroups are sorted.",
+                "conditional": "fit == null",
+                "constraints": [],
+                "keys": [
+                  {
+                    "keysFrom": "data",
+                    "appliesTo": "the event column of Surv()",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": 2,
+                      "meaning": "binary"
+                    },
+                    "description": "[<censored value>, <event value>]; a value not listed is missing.",
+                    "role": "event",
+                    "provenance": "llm"
+                  },
+                  {
+                    "keysFrom": "data",
+                    "appliesTo": "a grouping column",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered"
+                    },
+                    "description": "The order of the curves.",
+                    "role": "group",
+                    "provenance": "llm"
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript"
                 }
               },
               {
@@ -791,6 +956,47 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: SurvfitFormulaOptions): SurvfitResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-call-argument",
+              "call": "Surv",
+              "position": 1
+            },
+            "role": "time",
+            "acceptedScales": [
+              "survival-time",
+              "continuous"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-call-argument",
+              "call": "Surv",
+              "position": 2
+            },
+            "role": "event",
+            "acceptedScales": [
+              "binary",
+              "nominal"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "group",
+            "acceptedScales": [
+              "nominal",
+              "ordinal",
+              "binary"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -983,7 +1189,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -1014,7 +1233,12 @@
           "kind": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'status' must be coded 0/1 (1 = event), 1/2 (2 = event) or true/false (true = event); found 1, 3"
+        "observedMessage": "'status' must be coded 0/1 (1 = event), 1/2 (2 = event) or true/false (true = event); found 1, 3",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "survfit condition 0 (a value fits none of Surv()'s codings: 0/1, 1/2 (2 the event, the coding when the largest value is 2) or true/false): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "ctype is a number other than 1 or 2",
@@ -1042,7 +1266,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "ctype must be 1 or 2"
+        "observedMessage": "ctype must be 1 or 2",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "ctype is restricted to numeric choices 1 and 2; validate it with the ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "time and status have different lengths",
@@ -1068,7 +1297,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'time' and 'status' must have the same length"
+        "observedMessage": "'time' and 'status' must have the same length",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not sameLength(time, status)",
+          "requires": [
+            "time",
+            "status"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "confInt is not strictly between 0 and 1",
@@ -1096,7 +1338,21 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "confidence intervals must be between 0 and 1"
+        "observedMessage": "confidence intervals must be between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02",
+            "sig-03"
+          ],
+          "expression": "options.confInt <= 0 or options.confInt >= 1",
+          "requires": [
+            "options.confInt"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a case weight is negative",
@@ -1127,7 +1383,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "weights must be non-negative"
+        "observedMessage": "weights must be non-negative",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
+          "requires": [
+            "options.weights"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "id is given without start",
@@ -1158,7 +1427,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'id' requires 'start'"
+        "observedMessage": "'id' requires 'start'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.id != null and options.start == null",
+          "requires": [
+            "options"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a non-integer weight is used with stype 2 and the robust variance",
@@ -1194,7 +1475,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "non-integer weights with stype 2 and the robust variance are not supported"
+        "observedMessage": "non-integer weights with stype 2 and the robust variance are not supported",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "survfit condition 6 (a non-integer weight is used with stype 2 and the robust variance): a numerical result or data-derived quantity must first be computed.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the formula's weights name a column absent from the data frame",
@@ -1229,7 +1515,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "object 'w' not found"
+        "observedMessage": "object 'w' not found",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "survfit condition 7 (the formula's weights name a column absent from the data frame): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -1846,6 +2137,28 @@
           "widget": "scaffold"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 20,
+        "label": "Level order and coding",
+        "help": "The values of the inputs in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value; the empty string is missing). Arrays: `status: [<censored value>, <event value>]` codes the status\n(R's `Surv(time, status == <event value>)`; any value not listed and not missing is an error) and `group: [...]`\ngives the order of the curves (every group listed). Formula: the keys are columns; the event column of `Surv()`\ntakes `[<censored value>, <event value>]` (exactly two; a value not listed is missing, its row dropped, as in R)\nand a grouping column the order of its curves. Without it, the status is read by Surv()'s codings and the\ngroups are sorted.",
+        "localized": {
+          "ja": {
+            "label": "水準の順序と符号化",
+            "help": "入力の値を順に並べたもので、R の `factor(x, levels = ...)` と同じです (値は文字で照合するので、`1` と `\"1\"`\nは同じ値です。空文字は欠測です)。配列: `status: [<censored value>, <event value>]` で状態を符号化し\n(R の `Surv(time, status == <event value>)`。並べていない欠測でない値はエラーです)、`group: [...]`\nで曲線の順序を与えます (すべての群を並べます)。式: 鍵は列です。`Surv()` のイベントの列は\n`[<censored value>, <event value>]` を取り (ちょうど 2 つ。並べていない値は欠測で、その行を除きます。R と同じ)、\nグループ化の列は曲線の順序を取ります。与えないときは、状態は Surv() の符号化で読み、\n群は並べ替えます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -1889,6 +2202,7 @@
   },
   "verification": {
     "tests": [
+      "test/dataUsage146.test.ts",
       "test/debug144-survival.test.ts",
       "test/degenerate134-survival.test.ts",
       "test/diag135SurvivalEdge.test.ts",
@@ -1899,10 +2213,13 @@
       "test/fuzz135-survival.test.ts",
       "test/fuzz1351-tests-surv.test.ts",
       "test/guide04.test.ts",
+      "test/guide16.test.ts",
       "test/iptwEdge.test.ts",
       "test/issue253.test.ts",
       "test/issue254.test.ts",
       "test/levels1451.test.ts",
+      "test/levels146Binary.test.ts",
+      "test/levels146Same.test.ts",
       "test/numberLevels.test.ts",
       "test/plot.test.ts",
       "test/plotEdge121.test.ts",

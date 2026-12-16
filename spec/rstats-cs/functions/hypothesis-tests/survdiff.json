@@ -24,8 +24,18 @@
             "description": "Follow-up times, or stop times when `options.start` is supplied.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "time",
+            "acceptedScales": [
+              "survival-time",
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Follow-up times, or stop times when `options.start` is supplied."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -39,11 +49,21 @@
             "position": 2,
             "type": "typescript-type",
             "required": true,
-            "tsType": "readonly (boolean | number)[]",
-            "description": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\nthe largest value is 2) or true/false (true an event). Any other value is an error.",
+            "tsType": "readonly (boolean | null | number | string)[]",
+            "description": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\nthe largest value is 2) or true/false (true an event); any other value is an error. With `levels.status`, any two\nvalues (such as `\"alive\"` and `\"dead\"`).",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "event",
+            "acceptedScales": [
+              "binary",
+              "nominal"
+            ],
+            "notes": [
+              "Semantic evidence: The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\nthe largest value is 2) or true/false (true an event); any other value is an error. With `levels.status`, any two\nvalues (such as `\"alive\"` and `\"dead\"`)."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -58,11 +78,22 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "readonly (GroupLabel | null)[]",
-            "description": "Group labels, one per observation.",
+            "description": "Group labels, one per observation (in the order of `levels.group` when given).",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "group",
+            "acceptedScales": [
+              "binary",
+              "nominal",
+              "ordinal"
+            ],
+            "notes": [
+              "Semantic evidence: Group labels, one per observation (in the order of `levels.group` when given)."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -100,6 +131,48 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values of the inputs in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value): `status: [<censored value>, <event value>]` codes the status (R's `Surv(time, status == <event\nvalue>)`; then any value not listed and not missing is an error), `group: [...]` gives the order of the groups\n(that of `n`, `obs` and `groups`; every group listed). The empty string is missing. Without it, the status is read\nby Surv()'s codings and the groups are sorted.",
+                "conditional": "always",
+                "constraints": [],
+                "keys": [
+                  {
+                    "key": "status",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": 2,
+                      "meaning": "binary",
+                      "valuesFrom": "status"
+                    },
+                    "description": "[<censored value>, <event value>]; a value not listed and not missing is an error."
+                  },
+                  {
+                    "key": "group",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered",
+                      "valuesFrom": "group"
+                    },
+                    "description": "The order of the groups."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript"
+                }
               }
             ],
             "provenance": {
@@ -114,7 +187,7 @@
             }
           }
         ],
-        "tsSignature": "(time: readonly number[], status: readonly (boolean | number)[], group: readonly (GroupLabel | null)[], options?: SurvdiffOptions): SurvdiffResult",
+        "tsSignature": "(time: readonly number[], status: readonly (boolean | null | number | string)[], group: readonly (GroupLabel | null)[], options?: SurvdiffOptions): SurvdiffResult",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -138,7 +211,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -192,7 +278,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(options.rho)",
+          "requires": [
+            "options.rho"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "there is only one group",
@@ -224,7 +322,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "there is only 1 group"
+        "observedMessage": "there is only 1 group",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "countDistinct(group) < 2",
+          "requires": [
+            "group"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not recognised",
@@ -268,7 +378,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for survdiff (known: rho)"
+        "observedMessage": "unknown option 'foo' for survdiff (known: rho)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition is an option-choice or primitive field validation already handled by the form validator.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -370,6 +485,28 @@
           "widget": "scaffold"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 5,
+        "label": "Value levels",
+        "help": "The values of the inputs in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value): `status: [<censored value>, <event value>]` codes the status (R's `Surv(time, status == <event\nvalue>)`; then any value not listed and not missing is an error), `group: [...]` gives the order of the groups\n(that of `n`, `obs` and `groups`; every group listed). The empty string is missing. Without it, the status is read\nby Surv()'s codings and the groups are sorted.",
+        "localized": {
+          "ja": {
+            "label": "値の水準",
+            "help": "入力の値を順に並べたもので、R の `factor(x, levels = ...)` と同じです (値は文字で照合するので、`1` と `\"1\"`\nは同じ値です): `status: [<censored value>, <event value>]` で状態を符号化し (R の `Surv(time, status == <event\nvalue>)`。このとき並べていない欠測でない値はエラーです)、`group: [...]` で群の順序を与えます\n(`n`、`obs`、`groups` の順序。すべての群を並べます)。空文字は欠測です。与えないときは、状態は\nSurv() の符号化で読み、群は並べ替えます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -415,6 +552,8 @@
       "test/fuzz135-survival.test.ts",
       "test/guide04.test.ts",
       "test/levels1451.test.ts",
+      "test/levels146Binary.test.ts",
+      "test/levels146Same.test.ts",
       "test/numberLevels.test.ts",
       "test/resultAliases.test.ts",
       "test/review15.test.ts",

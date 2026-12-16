@@ -173,6 +173,26 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "backtransf",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Keep logarithmic effect measures on their original scale instead of exponentiating ratio measures. Default `true`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
               }
             ],
             "provenance": {
@@ -245,7 +265,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "print: 'digits' must be a whole number from 1 to 22: 0"
+        "observedMessage": "print: 'digits' must be a whole number from 1 to 22: 0",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isInteger(options.digits) and options.digits >= 1 and options.digits <= 22)",
+          "requires": [
+            "options.digits"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "digits is NaN",
@@ -271,7 +303,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "This condition singles out NaN specifically. The available numeric predicate isFinite returns false for both NaN and positive/negative Infinity, and the DSL has no NaN-only predicate; using it would conflate distinct error conditions.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "locale is null",
@@ -295,7 +332,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not one of the known print options",
@@ -320,7 +362,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for print (known: locale, as, digits, full, explain)"
+        "observedMessage": "unknown option 'foo' for print (known: locale, as, digits, full, explain)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a field of the locale object is not a known locale key",
@@ -347,7 +394,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'locale.foo' for print (known: tag, labels, messages, terms, explain)"
+        "observedMessage": "unknown option 'locale.foo' for print (known: tag, labels, messages, terms, explain)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The invalid field is a dynamically enumerated key inside options.locale. The DSL can read named paths but cannot enumerate an object's own keys to compare them with the locale schema.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

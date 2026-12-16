@@ -137,7 +137,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "m + n must be at most 2147483647"
+        "observedMessage": "m + n must be at most 2147483647",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "m + n > 2147483647",
+          "requires": [
+            "m",
+            "n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the second sample size n exceeds 2^24 (16777216)",
@@ -157,7 +170,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "n must be at most 2^24 (16777216)"
+        "observedMessage": "n must be at most 2^24 (16777216)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "n > 16777216",
+          "requires": [
+            "n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -1420,8 +1420,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **meta's functions and escalc with a missing study value** (`metagen`, `metabin`, `metacont`, `metaprop`,\n  `metamean`, `metarate`, `metacor`, `metainc`, `escalc`; 1.43.0): meta leaves out the studies with a missing\n  estimate, standard error, count, mean or time (k counts the rest), and metafor's `escalc` gives NA for such a study;\n  rStats.js stops (\"TE must be finite ...\", \"invalid means, standard deviations, or sample sizes\"), as `rma` does\n  (D1335). experiments/fuzz1351-na-vec.R (1.43.0).",
-        "ja": "- **研究の値が欠測の meta の関数と escalc** (`metagen`・`metabin`・`metacont`・`metaprop`・`metamean`・`metarate`・\n  `metacor`・`metainc`・`escalc`、1.43.0): meta は推定値・標準誤差・度数・平均・時間が欠測の研究を除き (k は残りを数える)、\n  metafor の `escalc` はその研究を NA にします。rStats.js は止まります (\"TE must be finite ...\"、\"invalid means, standard\n  deviations, or sample sizes\")。`rma` と同じです (D1335)。experiments/fuzz1351-na-vec.R (1.43.0)。"
+        "en": "- **meta's functions and escalc with a missing study value** (`metagen`, `metabin`, `metacont`, `metaprop`,\n  `metamean`, `metarate`, `metacor`, `metainc`, `escalc`; 1.43.0): meta leaves out the studies with a missing\n  estimate, standard error, count, mean or time (k counts the rest), and metafor's `escalc` gives NA for such a study;\n  rStats.js stops (\"TE must be finite ...\", \"invalid means, standard deviations, or sample sizes\"), as `rma` does\n  (D1335). `metamean` left out a study with a missing mean silently before 1.46.0 (since then: \"means must be\n  finite\"). experiments/fuzz1351-na-vec.R (1.43.0).",
+        "ja": "- **研究の値が欠測の meta の関数と escalc** (`metagen`・`metabin`・`metacont`・`metaprop`・`metamean`・`metarate`・\n  `metacor`・`metainc`・`escalc`、1.43.0): meta は推定値・標準誤差・度数・平均・時間が欠測の研究を除き (k は残りを数える)、\n  metafor の `escalc` はその研究を NA にします。rStats.js は止まります (\"TE must be finite ...\"、\"invalid means, standard\n  deviations, or sample sizes\")。`rma` と同じです (D1335)。`metamean` は 1.46.0 より前、平均が欠測の研究を黙って除いて\n  いました (1.46.0 から \"means must be finite\")。experiments/fuzz1351-na-vec.R (1.43.0)。"
       },
       "functions": [
         "escalc",
@@ -1447,7 +1447,9 @@
         "basis": ""
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "experiments/levels146-log.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",

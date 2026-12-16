@@ -24,8 +24,17 @@
             "description": "Sample (NaN values are dropped; for paired samples, the pairs with a NaN).",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Sample (NaN values are dropped; for paired samples, the pairs with a NaN)."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -165,7 +174,7 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
+                  "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -470,7 +479,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -512,7 +534,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'R' must be an integer from 2 to 2^24"
+        "observedMessage": "'R' must be an integer from 2 to 2^24",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.R < 2",
+          "requires": [
+            "options.R"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "R is not an integer",
@@ -545,7 +579,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'R' must be an integer from 2 to 2^24"
+        "observedMessage": "'R' must be an integer from 2 to 2^24",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isInteger(options.R)",
+          "requires": [
+            "options.R"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "R exceeds 2^24",
@@ -578,7 +624,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'R' must be an integer from 2 to 2^24"
+        "observedMessage": "'R' must be an integer from 2 to 2^24",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.R > 16777216",
+          "requires": [
+            "options.R"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "bootCi is not one of \"stud\", \"basic\", \"perc\"",
@@ -611,7 +669,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “stud”, “basic”, “perc”"
+        "observedMessage": "'arg' should be one of “stud”, “basic”, “perc”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "bootCi is null",
@@ -643,7 +706,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The bootTTOST condition concerns bootCi, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"'arg' must be NULL or a character vector\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

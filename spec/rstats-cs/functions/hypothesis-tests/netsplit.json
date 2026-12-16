@@ -35,7 +35,7 @@
             }
           }
         ],
-        "tsSignature": "(fit: NetmetaResult): Record<\"compare.common\" | \"compare.random\" | \"direct.common\" | \"direct.random\" | \"indirect.common\" | \"indirect.random\", NetsplitPart> & { \"prop.random\": number[]; \"prop.common\": number[]; warnings: string[]; }",
+        "tsSignature": "(fit: NetmetaResult): Record<\"compare.common\" | \"compare.random\" | \"direct.common\" | \"direct.random\" | \"indirect.common\" | \"indirect.random\", NetsplitPart> & { \"prop.random\": number[]; \"prop.common\": number[]; warnings: string[]; dataUsage?: DataUsage; }",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -60,7 +60,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"

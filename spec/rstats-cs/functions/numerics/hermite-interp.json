@@ -160,7 +160,21 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'xi', 'yi' and 'di' must have the same length"
+        "observedMessage": "'xi', 'yi' and 'di' must have the same length",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not sameLength(xi, yi) or not sameLength(xi, di)",
+          "requires": [
+            "xi",
+            "yi",
+            "di"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

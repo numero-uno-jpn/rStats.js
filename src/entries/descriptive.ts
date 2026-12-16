@@ -38,7 +38,8 @@ export {
 } from "../descriptive/moments.js";
 export {
   tapply, split, aggregate,
-  type TapplyResult, type SplitOptions, type AggregateValue, type GroupingLabels, type GroupingLevel,
+  type TapplyResult, type SplitOptions, type AggregateValue, type GroupingLabels, type GroupingLevel, type TapplyOptions,
+  type AggregateOptions,
 } from "../data/grouping.js";
 export {
   merge, subset, fromRows, toRows,
@@ -63,3 +64,4 @@ export {
 export type { Sample } from "../htest/types.js";
 export type { DataFrame } from "../models/modelFrame.js";
 export { medpolish, type MedpolishOptions, type MedpolishResult } from "../models/tukeyEda.js";
+export type { LevelValue, LevelsOption, LevelsErrorId } from "../internal/levels.js";

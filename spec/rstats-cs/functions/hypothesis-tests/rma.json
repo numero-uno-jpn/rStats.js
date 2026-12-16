@@ -364,9 +364,18 @@
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
+                "dataRole": "weight",
+                "acceptedScales": [
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: User-defined weights of the estimates (non-negative, one per estimate): the coefficients are their weighted least\nsquares estimates with the covariance (X'AX)^-1 X'A M A X (X'AX)^-1, M = diag(vi + tau…"
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -716,9 +725,18 @@
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
+                "dataRole": "weight",
+                "acceptedScales": [
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: User-defined weights of the estimates (non-negative, one per estimate): the coefficients are their weighted least\nsquares estimates with the covariance (X'AX)^-1 X'A M A X (X'AX)^-1, M = diag(vi + tau…"
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -765,7 +783,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -798,7 +829,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "yi and vi must have the same positive length"
+        "observedMessage": "yi and vi must have the same positive length",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The rma condition depends on the derived quantity yi, vi, empty, different after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"yi and vi must have the same positive length\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an effect estimate is NA, NaN or infinite",
@@ -827,7 +863,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "NA/NaN/Inf in foreign function call (arg 1)"
+        "observedMessage": "NA/NaN/Inf in foreign function call (arg 1)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The rma condition is based on the retained set after effect, estimate, NA, NaN are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"NA/NaN/Inf in foreign function call (arg 1)\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a sampling variance is negative",
@@ -852,7 +893,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "sampling variances must be non-negative"
+        "observedMessage": "sampling variances must be non-negative",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The rma condition depends on the derived quantity sampling, variance, negative after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"sampling variances must be non-negative\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a sampling variance is zero and the estimator is not EE or FE (REML is the default)",
@@ -877,7 +923,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "random-effects estimators require positive sampling variances"
+        "observedMessage": "random-effects estimators require positive sampling variances",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The rma condition depends on the derived quantity sampling, variance, zero, estimator after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"random-effects estimators require positive sampling variances\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method is GENQ or GENQM and no weights are given",
@@ -907,7 +958,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Must specify the 'weights' argument when method='GENQ'."
+        "observedMessage": "Must specify the 'weights' argument when method='GENQ'.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The rma condition concerns method, GENQ, GENQM, no, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"Must specify the 'weights' argument when method='GENQ'.\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the weights vector length differs from the number of estimates",
@@ -940,7 +996,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Length of 'yi' and 'weights' are not the same."
+        "observedMessage": "Length of 'yi' and 'weights' are not the same.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The rma condition depends on the derived quantity weights, vector, length, differs after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"Length of 'yi' and 'weights' are not the same.\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method is not one of the listed estimators",
@@ -970,7 +1031,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown method 'XX'"
+        "observedMessage": "unknown method 'XX'",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "level is not strictly between 0 and 100",
@@ -1000,7 +1066,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "level must be between 0 and 100"
+        "observedMessage": "level must be between 0 and 100",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For rma, level, strictly, between must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"level must be between 0 and 100\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -1639,6 +1710,8 @@
       "test/fix135-meta.test.ts",
       "test/format.test.ts",
       "test/format1442.test.ts",
+      "test/formatB2146-stage3.test.ts",
+      "test/formatB2146-stage4.test.ts",
       "test/fuzz135-meta.test.ts",
       "test/fuzz1351-emmeans-krprep.test.ts",
       "test/fuzz1351-tests-meta.test.ts",

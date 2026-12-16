@@ -85,7 +85,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'P' must be a non-empty matrix (rows of the same length)"
+        "observedMessage": "'P' must be a non-empty matrix (rows of the same length)",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The esW2 condition compares matrix, empty, first, row across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"'P' must be a non-empty matrix (rows of the same length)\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a row of the matrix has a different length from the first row",
@@ -111,7 +116,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'P' must be a non-empty matrix (rows of the same length)"
+        "observedMessage": "'P' must be a non-empty matrix (rows of the same length)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The esW2 condition compares row, matrix, different, length across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"'P' must be a non-empty matrix (rows of the same length)\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a cell lies outside the interval [0, 1]",
@@ -138,7 +148,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'P' must contain probabilities in [0, 1]"
+        "observedMessage": "'P' must contain probabilities in [0, 1]",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The esW2 condition concerns cell, lies, outside, interval in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"'P' must contain probabilities in [0, 1]\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

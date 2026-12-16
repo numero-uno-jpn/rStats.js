@@ -141,7 +141,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "arguments imply differing number of rows: 2, 3"
+        "observedMessage": "arguments imply differing number of rows: 2, 3",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "cbind condition 0 (data frames given to cbind have differing numbers of rows): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

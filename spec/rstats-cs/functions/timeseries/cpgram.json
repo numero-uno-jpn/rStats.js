@@ -24,8 +24,17 @@
             "description": "Numeric time series for the cumulative periodogram.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric time series for the cumulative periodogram."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -179,7 +188,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "cpgram needs at least 4 values"
+        "observedMessage": "cpgram needs at least 4 values",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "cpgram condition 0 (fewer than 4 values remain after missing values are dropped): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.frequency is zero, negative or NaN",
@@ -207,7 +221,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'frequency' must be positive"
+        "observedMessage": "'frequency' must be positive",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isFinite(options.frequency) and options.frequency > 0)",
+          "requires": [
+            "options.frequency"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x contains a missing value leaving fewer than 4 values",
@@ -232,7 +258,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "cpgram needs at least 4 values"
+        "observedMessage": "cpgram needs at least 4 values",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "cpgram condition 2 (x contains a missing value leaving fewer than 4 values): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

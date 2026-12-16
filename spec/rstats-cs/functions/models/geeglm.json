@@ -119,6 +119,52 @@
                 }
               },
               {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values of columns in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value; the empty string is missing; a value not listed is missing, its row dropped, as in R): the\nresponse of a binomial model `{ y: [<0 value>, <1 value>] }` (exactly two, R's `geeglm(factor(y, levels = ...) ~\n...)`), a factor of the mean model the order of its levels (the first the reference).",
+                "conditional": "always",
+                "constraints": [],
+                "keys": [
+                  {
+                    "keysFrom": "data",
+                    "appliesTo": "a binomial response",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": 2,
+                      "meaning": "binary"
+                    },
+                    "description": "[<0 value>, <1 value>]; a value not listed is missing.",
+                    "role": "response",
+                    "provenance": "llm"
+                  },
+                  {
+                    "keysFrom": "data",
+                    "appliesTo": "a factor of the mean model",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "reference-first"
+                    },
+                    "description": "The first level is the reference.",
+                    "role": "predictor",
+                    "provenance": "llm"
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript"
+                }
+              },
+              {
                 "id": "link",
                 "type": "typescript-type",
                 "required": false,
@@ -409,6 +455,37 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options: GeeOptions): GeeResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "count",
+              "nominal"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "predictor",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "nominal"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -434,7 +511,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -476,7 +566,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "id is required"
+        "observedMessage": "id is required",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The cluster identifier option id is required for geeglm; enforce required-field validation before calling the function.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the family is negative.binomial",
@@ -517,7 +612,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the negative.binomial family is not available in geeglm"
+        "observedMessage": "the negative.binomial family is not available in geeglm",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The selected family is the unsupported negative-binomial family for geeglm; constrain the family selector to the families this function supports.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "epsilon is not a positive finite number",
@@ -558,7 +658,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid convergence controls"
+        "observedMessage": "invalid convergence controls",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isFinite(options.epsilon) and options.epsilon > 0)",
+          "requires": [
+            "options.epsilon"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "corstr is userdefined and zcor is not given",
@@ -599,7 +711,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "zcor is required for userdefined and fixed working correlations"
+        "observedMessage": "zcor is required for userdefined and fixed working correlations",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "When corstr is userdefined, zcor is conditionally required; enforce this dependent required-field rule in the ordinary form/schema validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a weight is negative",
@@ -645,7 +762,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The recorded error trigger for geeglm#4 evaluates false under `allFinite(options.weights) and not allNonNegativeFinite(options.weights)`, so the expression misses the observed condition \"a weight is negative\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "scale.fix is true and scale.value is not positive",
@@ -688,7 +810,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The options object declares `scale.fix` and `scale.value` as literal keys containing dots, not as a nested `scale` object. The preflight path grammar splits dots into object traversal, so `options.scale.value` cannot address the declared `scale.value` key safely. Keep the dependent scale.fix / scale.value check in the function validator rather than reading a nonexistent nested path.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "corstr is not one of the supported working correlations",
@@ -729,7 +856,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown working correlation"
+        "observedMessage": "unknown working correlation",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "std.err is given as a value other than \"san.se\"",
@@ -770,7 +902,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "std.err = \"model\" is not supported; use \"san.se\""
+        "observedMessage": "std.err = \"model\" is not supported; use \"san.se\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -1273,6 +1410,28 @@
           "widget": "scaffold"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 17,
+        "label": "Level order",
+        "help": "The values of columns in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value; the empty string is missing; a value not listed is missing, its row dropped, as in R): the\nresponse of a binomial model `{ y: [<0 value>, <1 value>] }` (exactly two, R's `geeglm(factor(y, levels = ...) ~\n...)`), a factor of the mean model the order of its levels (the first the reference).",
+        "localized": {
+          "ja": {
+            "label": "水準の順序",
+            "help": "列の値を順に並べたもので、R の `factor(x, levels = ...)` と同じです (値は文字で照合するので、`1` と `\"1\"`\nは同じ値です。空文字は欠測です。並べていない値は欠測で、その行を除きます。R と同じ): 二項モデルの\n応答は `{ y: [<0 value>, <1 value>] }` (ちょうど 2 つ。R の `geeglm(factor(y, levels = ...) ~\n...)`)、平均モデルの因子は水準の順序です (1 番目が基準)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -1316,6 +1475,8 @@
       "test/fuzz1351-regression-gee.test.ts",
       "test/gee.test.ts",
       "test/glmnb142generics.test.ts",
+      "test/levels146Binary.test.ts",
+      "test/levels146Same.test.ts",
       "test/naaction143review.test.ts",
       "test/regression18-edge.test.ts",
       "test/regression18-oracle-all.test.ts",

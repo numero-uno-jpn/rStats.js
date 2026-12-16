@@ -24,8 +24,19 @@
             "description": "An array of samples (groups), or one sample with group labels `g` (then `options` comes third).",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "group",
+            "acceptedScales": [
+              "binary",
+              "nominal",
+              "ordinal"
+            ],
+            "notes": [
+              "Semantic evidence: An array of samples (groups), or one sample with group labels `g` (then `options` comes third)."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -72,6 +83,38 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
+                }
+              },
+              {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing): the first is the control group of the many-to-one tests\n(otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every\nlabel must be listed (any other is an error); a listed label without observations has no group.",
+                "conditional": "g != null",
+                "constraints": [],
+                "keys": [
+                  {
+                    "key": "g",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "reference-first",
+                      "valuesFrom": "g"
+                    },
+                    "description": "The order sets the direction of the pairs and the order of the result."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript"
                 }
               }
             ],
@@ -127,6 +170,38 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing): the first is the control group of the many-to-one tests\n(otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every\nlabel must be listed (any other is an error); a listed label without observations has no group.",
+                "conditional": "g != null",
+                "constraints": [],
+                "keys": [
+                  {
+                    "key": "g",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "reference-first",
+                      "valuesFrom": "g"
+                    },
+                    "description": "The order sets the direction of the pairs and the order of the result."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript"
+                }
               }
             ],
             "provenance": {
@@ -169,7 +244,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -215,7 +303,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "confLevel must be a number between 0 and 1"
+        "observedMessage": "confLevel must be a number between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "(g.confLevel != null and (not isFinite(g.confLevel) or g.confLevel < 0 or g.confLevel > 1)) or (options.confLevel != null and (not isFinite(options.confLevel) or options.confLevel < 0 or options.confLevel > 1))",
+          "requires": [
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "residual degrees of freedom are zero (N equals the number of groups)",
@@ -240,7 +340,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "no residual degrees of freedom"
+        "observedMessage": "no residual degrees of freedom",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "TukeyHSD condition 1 (residual degrees of freedom are zero (N equals the number of groups)): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "residual degrees of freedom are exactly one",
@@ -266,7 +371,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the studentized range needs at least 2 residual degrees of freedom"
+        "observedMessage": "the studentized range needs at least 2 residual degrees of freedom",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "TukeyHSD condition 2 (residual degrees of freedom are exactly one): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "fewer than two groups are supplied",
@@ -290,7 +400,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "contrasts can be applied only to factors with 2 or more levels"
+        "observedMessage": "contrasts can be applied only to factors with 2 or more levels",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The recorded error trigger for TukeyHSD#3 evaluates false under `countDistinct(g) < 2`, so the expression misses the observed condition \"fewer than two groups are supplied\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the options object contains an unknown field",
@@ -320,7 +435,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for TukeyHSD (known: confLevel)"
+        "observedMessage": "unknown option 'foo' for TukeyHSD (known: confLevel)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "TukeyHSD accepts only its declared option fields; reject any unrecognised options key in the ordinary schema validator.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -397,6 +517,28 @@
           "widget": "scaffold"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 4,
+        "label": "Group order",
+        "help": "The order of the groups, `{ g: [...] }`, as R's `factor(g, levels = ...)` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing): the first is the control group of the many-to-one tests\n(otherwise the first sorted label), and the order sets the pairs' direction and the order of the result. Every\nlabel must be listed (any other is an error); a listed label without observations has no group.",
+        "localized": {
+          "ja": {
+            "label": "群の順序",
+            "help": "群の順序で、`{ g: [...] }` です。R の `factor(g, levels = ...)` と同じです (値は文字で照合するので、`1` と\n`\"1\"` は同じ値です。空文字は欠測です): 1 番目が多対一の検定の対照群です (与えないときは並べ替えて\n最初のラベル)。順序はペアの向きと結果の順序を決めます。すべての\nラベルを並べる必要があります (ほかの値はエラー)。並べたが観測のないラベルは群になりません。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -441,9 +583,12 @@
       "test/format.test.ts",
       "test/guide01.test.ts",
       "test/guide12.test.ts",
+      "test/guide16.test.ts",
       "test/issue203.test.ts",
       "test/issue315.test.ts",
       "test/jstat-replacement.test.ts",
+      "test/levels146Order.test.ts",
+      "test/levels146Same.test.ts",
       "test/numberLevels.test.ts",
       "test/resultAliases.test.ts",
       "test/scaleInvarianceAll.test.ts",

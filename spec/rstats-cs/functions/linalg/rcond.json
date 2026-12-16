@@ -191,7 +191,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "norm must be \"O\", \"I\" or \"1\" (got \"X\")"
+        "observedMessage": "norm must be \"O\", \"I\" or \"1\" (got \"X\")",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "uplo is not \"U\" or \"L\"",
@@ -222,7 +227,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'uplo' must be \"U\" or \"L\""
+        "observedMessage": "'uplo' must be \"U\" or \"L\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The `uplo` field accepts only \"U\" or \"L\"; reject any other value with the ordinary form choice validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains a name that rcond does not know",
@@ -252,7 +262,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for rcond (known: norm, triangular, uplo)"
+        "observedMessage": "unknown option 'foo' for rcond (known: norm, triangular, uplo)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

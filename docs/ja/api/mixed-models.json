@@ -429,6 +429,11 @@
     "en": "The most Newton-Raphson iterations of the final fit at the estimated variances, started from 0 (R's\n`coxme.control(iter.max)`; truncated to an integer, as R's; a negative value is an error). The search over the\nvariances is not limited by it (as R's, whose search has its own count of inner iterations): at each variance\nthe inner iterations run to convergence. Without it the final fit also runs to convergence, from the search's\nlast solution. R warns (\"Ran out of iterations and did not converge\") when the final fit stops at the limit\n(not for 0); R's inner iterations stop at a relative change of the penalized likelihood of 1e-8, rStats.js's at\na step of 1e-11, so a small limit can stop rStats.js where R has converged.",
     "ja": "推定した分散での最終的な当てはめの、Newton-Raphson 反復の最大回数です。0 から始まります (R の `coxme.control(iter.max)`。R と同じく整数に切り捨てられ、負の値はエラー)。分散の探索はこれで制限されません (R と同じで、R の探索には内側の反復の独自の回数があります): 各分散で内側の反復は収束まで実行されます。これがない場合、最終的な当てはめも、探索の最後の解から収束まで実行されます。最終的な当てはめが上限で止まったとき、R は警告します (\"Ran out of iterations and did not converge\"。0 では警告しません)。R の内側の反復は罰則付き尤度の相対変化 1e-8 で止まり、rStats.js は歩み 1e-11 で止まるので、小さな上限では、R が収束しているところで rStats.js が止まることがあります。"
   },
+  "CoxmeOptions.levels#summary": {
+    "hash": "1113536f4422",
+    "en": "The values of columns in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value; the empty string is missing): the event column of `Surv()` takes `[<censored value>, <event\nvalue>]` (exactly two, R's `Surv(time, status == <event value>)`; a value not listed is missing, its row dropped,\nas in R), a factor of the fixed part the order of its levels (the first the reference).",
+    "ja": "列の値を順に並べたもので、R の `factor(x, levels = ...)` と同じです (値は文字で照合するので、`1` と `\"1\"`\nは同じ値です。空文字は欠測です): `Surv()` のイベントの列は `[<censored value>, <event\nvalue>]` を取り (ちょうど 2 つ。R の `Surv(time, status == <event value>)`。並べていない値は欠測で、その行を除きます。\nR と同じです)、固定部分の因子は水準の順序を取ります (1 番目が基準)。"
+  },
   "CoxmeOptions.sparse#summary": {
     "hash": "9c418ae7a456",
     "en": "coxme's sparse approximation `[minLevels, maxShare]` (default `[50, 0.02]`, R's), or `false` for the exact\nLaplace approximation.",

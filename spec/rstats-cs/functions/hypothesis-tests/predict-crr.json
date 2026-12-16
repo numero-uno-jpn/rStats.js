@@ -43,8 +43,20 @@
             "description": "New baseline covariate matrix.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "covariate",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "nominal"
+            ],
+            "notes": [
+              "Semantic evidence: New baseline covariate matrix."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -62,8 +74,20 @@
             "description": "New time-varying covariate matrix, when the fit used cov2.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "covariate",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "nominal"
+            ],
+            "notes": [
+              "Semantic evidence: New time-varying covariate matrix, when the fit used cov2."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -166,7 +190,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'cov1' is required by this fit"
+        "observedMessage": "'cov1' is required by this fit",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The predictCrr check requires fit, baseline, covariates, but as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"'cov1' is required by this fit\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a row of cov1 has a different number of columns from the fit's baseline covariates",
@@ -230,7 +259,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'cov1' has the wrong number of columns"
+        "observedMessage": "'cov1' has the wrong number of columns",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The predictCrr check requires row, cov1, different, number as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"'cov1' has the wrong number of columns\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

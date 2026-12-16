@@ -340,7 +340,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "powerFree1wayTest: 'n' must be a positive integer"
+        "observedMessage": "powerFree1wayTest: 'n' must be a positive integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "n < 1 or not isInteger(n)",
+          "requires": [
+            "n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n is NaN",
@@ -360,7 +372,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "argument 'n' is NaN (R's NA)"
+        "observedMessage": "argument 'n' is NaN (R's NA)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The powerFree1wayTest condition is based on the retained set after n, NaN are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"argument 'n' is NaN (R's NA)\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "sigLevel is not strictly between 0 and 1",
@@ -381,7 +398,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'sig.level' must be in (0, 1)"
+        "observedMessage": "'sig.level' must be in (0, 1)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.sigLevel <= 0 or options.sigLevel >= 1",
+          "requires": [
+            "options.sigLevel"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n, delta and power are all given",
@@ -403,7 +432,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "exactly one of 'n', 'delta' and 'power' must be missing"
+        "observedMessage": "exactly one of 'n', 'delta' and 'power' must be missing",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The powerFree1wayTest condition depends on the derived quantity n, delta, power, all after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"exactly one of 'n', 'delta' and 'power' must be missing\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n is null and power is missing (or delta is missing)",
@@ -424,7 +458,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "give n, or power and delta"
+        "observedMessage": "give n, or power and delta",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The condition combines n being null with a missing power or delta value. Checking only `n == null` warns on valid calls where the other solving parameter is supplied; the union of solver inputs requires a multi-field presence rule that is not safely established here.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "power is not strictly between sigLevel and 1",
@@ -446,7 +485,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'power' must be in (sig.level, 1)"
+        "observedMessage": "'power' must be in (sig.level, 1)",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The recorded error trigger for powerFree1wayTest#5 evaluates false under `options.options.power <= options.options.sigLevel or options.options.power >= 1`, so the expression misses the observed condition \"power is not strictly between sigLevel and 1\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the target power cannot be reached (for example, a zero shift)",
@@ -467,7 +511,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The powerFree1wayTest condition depends on the derived quantity target, power, cannot, be after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"the power cannot be reached\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

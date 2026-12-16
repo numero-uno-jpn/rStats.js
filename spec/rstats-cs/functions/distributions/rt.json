@@ -149,7 +149,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for rt (known: ncp)"
+        "observedMessage": "unknown option 'foo' for rt (known: ncp)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "rt accepts only the ncp option key; reject every other key in the ordinary option-schema validator.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

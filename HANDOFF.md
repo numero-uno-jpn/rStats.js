@@ -5,7 +5,43 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態 (2026-12-16、セッション 84 の終わり: 1.45.1 公開済み、rstats-ui 0.1.1 公開済み)
+## 今の状態 (2026-12-17、セッション 86: 1.46.0 の公開の手順中)
+
+作業ブランチ **dev/levels-1.46** (手元だけ、worktree `.claude/worktrees/levels146`)。記録 **experiments/levels146-log.md**。設計 briefs/levels/。
+1.46.0 は完成: 段階 (a) levels・(b) dataUsage・(b2) format の改善・(c)(d) 仕様の役割と尺度と preflight の規則。レビュー: (a) Sonnet、
+(b)・(b2)・rstats-ui は ChatGPT (本物は直した: L1〜L5、B1、C3-1、F1、rstats-ui の R2・R4・R5)。試験: 全体 Node 24 通過、Node 22 は
+既知の precleanroomBits 4 件だけ、Linux Node 24・22 は 1.46.0 の 17 ファイル。版は 1.46.0 (CHANGELOG 2026-12-17)。
+
+**rstats-ui 0.2.0** (`~/repos/EMUYN/rstats-ui`、ブランチ **chatgpt/ui-146** cce49f1b、まだ main に入れていない): 実装は ChatGPT、
+レビューの修正は私。typecheck・試験 191・ブラウザの試験は通過。test/ui146.browser.mjs は 1.46.0 の公開の後に流す。
+
+**次にやること (公開の手順):**
+1. main に載せる 1 コミット (commit-tree、作業ブランチの tree、親 origin/main) をユーザーが push → CI (約 25 分) → タグ v1.46.0 → release.yml の
+   "staged with id" → ユーザーが `npm stage approve <id>` (push の後すぐ: Pages がデモを新しい版で作り直すため)。
+2. 公開後の確認 (下の手順 6)。作業ブランチを archive/levels-1.46 に push、HANDOFF に公開の記録。
+3. rstats-ui 0.2.0: chatgpt/ui-146 を main に、`node scripts/build-metadata.mjs --rstats <rStats.js> --ref v1.46.0` で metadata/・locales/ を
+   作り直す、依存の版 (@numero-uno-jpn/rstats 1.46.0)、`npm run example:build` と `node test/ui146.browser.mjs`、版 0.2.0、タグ + release.yml。
+4. Studio への返事 (~/.claude/plans/levels-146/reply-to-studio-format.ja.md、ユーザーが渡す)。一時ブランチ chatgpt/** (rStats.js に 6 本、
+   rstats-ui に 2 本) を消すかユーザーに聞く。範囲外の小さな所見 (levels146-log.md の 3 体目の節の 5 件) は未決。
+
+**ChatGPT との作業の決まり** (ユーザーの決定、記憶 feedback-chatgpt-report-into-branch): 一時ブランチ chatgpt/** (Actions は動かない)
+を作業ツリーに触れず一時的なインデックスで作って push (experiments/levels146/chatgpt-tools/mkbranch.sh)、指示書 briefs/levels/chatgpt-*.ja.md、
+依頼文は experiments/levels146-chatgpt-request-*.ja.md に残す。報告もブランチのファイルに書かせ、チャットには SHA だけ。
+一時ブランチ: chatgpt/levels-146-design (済み)・-review (済み)・-review2 (済み)・-spec (作業中)。消すのはユーザーに聞いてから。
+
+**次にやること:**
+1. ChatGPT が区切り C を終える → 検査 (check-6 以降) → chatgpt/levels-146-spec を dev/levels-1.46 に取り込む (apply-overlays を
+   流して契約をコミット)。Choices Q1〜Q3 (Q3 = 評価器の述語の追加) はユーザーの確認待ちになる。
+2. **(b2) format の改善** を ChatGPT に (指示書はこれから。R の print の手本は experiments/levels146/10-format-b2/print-reference.{R,txt}): rStats Studio の依頼 6 件 + {rows, cols, values} の表の 6 関数。決定:
+   比の指標は meta の既定どおり既定で指数変換し format の選択肢で止める、glmSummary は項の名前の欄を足し共分散は既定で出さない、
+   meta の関数に studlab を足し metainf・metacum・trimfill まで引き継ぐ。Studio への返事の文案 ~/.claude/plans/levels-146/
+   reply-to-studio-format.ja.md (ユーザーが渡す)。
+3. rstats-ui の側 (preflight・列の尺度の推定 R9・役割と尺度での絞り込み・③ level-pair-picker / level-order-picker・入力エラー、
+   仕様の Choice L3 = roc・rocTest の型も) を ChatGPT に。
+4. 公開 (rstats-ui 0.2.0 と一緒): Node 22・Linux の試験、公開の手順 (下)。
+5. 規模の大きな項目は実行の前に必要性をユーザーに確かめる。範囲外の小さな所見 (levels146-log.md の 3 体目の節の 5 件) は未決。
+
+## 前の状態 (2026-12-16、セッション 84 の終わり: 1.45.1 公開済み、rstats-ui 0.1.1 公開済み)
 
 **1.45.1 を 2026-12-16 に公開** (main 84e3c89d、タグ v1.45.1、npm 承認済み (staged f709e990))。main とタグの push はユーザーの
 指示で (main は `!`、タグは私)。CI 緑 (Node 24・22・browser、Pages)。公開後の確認: npm の latest 1.45.1、jsDelivr の入口 19 と

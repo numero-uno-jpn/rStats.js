@@ -162,7 +162,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "newdata columns must have equal lengths"
+        "observedMessage": "newdata columns must have equal lengths",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The condition compares the lengths of all columns in newdata. The DSL has no data-frame column enumeration or row-count accessor, so it cannot verify that every column has the same length.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a variable used in the fitted expression is missing from newdata",
@@ -217,7 +222,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "nlsPredict: object 'conc' not found in newdata"
+        "observedMessage": "nlsPredict: object 'conc' not found in newdata",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "nlsPredict condition 1 (a variable used in the fitted expression is missing from newdata): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -203,7 +203,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown 'ssInit' \"foo\" (\"Gardner1980\", \"Rossignol2011\")"
+        "observedMessage": "unknown 'ssInit' \"foo\" (\"Gardner1980\", \"Rossignol2011\")",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The `ssInit` option accepts only \"Gardner1980\" or \"Rossignol2011\"; validate this finite choice with the ordinary form control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the AR polynomial has a root inside or on the unit circle",
@@ -225,7 +230,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "non-stationary AR part"
+        "observedMessage": "non-stationary AR part",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The stationarity check computes roots of the AR polynomial assembled from phi and tests their modulus against one; this requires polynomial-root computation.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an AR coefficient is missing (NaN)",
@@ -249,7 +259,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing or infinite coefficients"
+        "observedMessage": "missing or infinite coefficients",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "makeArima condition 2 (an AR coefficient is missing (NaN)): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a moving-average coefficient is infinite",
@@ -275,7 +290,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing or infinite coefficients"
+        "observedMessage": "missing or infinite coefficients",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "makeArima condition 3 (a moving-average coefficient is infinite): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

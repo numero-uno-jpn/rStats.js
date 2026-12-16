@@ -151,7 +151,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -201,7 +214,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "metabias: at least three studies"
+        "observedMessage": "metabias: at least three studies",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The metabias condition depends on the derived quantity fewer, three, studies, m after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"metabias: at least three studies\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "Harbord or Peters requested without counts",
@@ -246,7 +264,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "metabias: method 'Harbord' needs the 2 x 2 counts"
+        "observedMessage": "metabias: method 'Harbord' needs the 2 x 2 counts",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The metabias condition concerns Harbord, Peters, requested, without in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"metabias: method 'Harbord' needs the 2 x 2 counts\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a counts vector has a different length from the number of studies in m",
@@ -312,7 +335,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "metabias: counts.e1 must have one value per study (3), not 2"
+        "observedMessage": "metabias: counts.e1 must have one value per study (3), not 2",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The metabias condition depends on the derived quantity counts, vector, different, length after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"metabias: counts.e1 must have one value per study (3), not 2\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

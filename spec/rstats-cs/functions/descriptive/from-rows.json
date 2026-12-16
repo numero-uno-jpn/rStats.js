@@ -133,7 +133,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for fromRows (known: columns)"
+        "observedMessage": "unknown option 'foo' for fromRows (known: columns)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a row value is an object, array or other non-scalar value",
@@ -157,7 +162,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "row 0, column 'a': values must be numbers, strings, booleans or null"
+        "observedMessage": "row 0, column 'a': values must be numbers, strings, booleans or null",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "a row value is an object, array or other non-scalar value: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "one column mixes numbers and strings",
@@ -182,7 +192,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "column 'x' mixes number and string values"
+        "observedMessage": "column 'x' mixes number and string values",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "one column mixes numbers and strings: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

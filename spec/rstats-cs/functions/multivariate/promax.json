@@ -152,7 +152,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "infinite or missing values in 'x'"
+        "observedMessage": "infinite or missing values in 'x'",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The expression `not allFinite(x)` also evaluates true for a recorded valid promax call. It therefore violates the required false-on-valid-input property for \"the loadings matrix contains NaN or an infinite value\"; the available input context does not support a narrower safe guard, so this condition remains a function-level validation.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.m is not greater than 1",
@@ -182,7 +187,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "promax: 'm' must be greater than 1"
+        "observedMessage": "promax: 'm' must be greater than 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.m <= 1",
+          "requires": [
+            "options.m"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

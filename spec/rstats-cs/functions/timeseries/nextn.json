@@ -157,7 +157,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'n' must be a non-negative integer"
+        "observedMessage": "'n' must be a non-negative integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "n == null or not isInteger(n) or n < 0",
+          "requires": [
+            "n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n is a non-integer number",
@@ -175,7 +187,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'n' must be a non-negative integer"
+        "observedMessage": "'n' must be a non-negative integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isInteger(n)",
+          "requires": [
+            "n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "factors is an empty array",
@@ -194,7 +218,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "no factors"
+        "observedMessage": "no factors",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(factors) == 0",
+          "requires": [
+            "factors"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a factor is not an integer or is less than 2",
@@ -215,7 +251,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid factors"
+        "observedMessage": "invalid factors",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "nextn condition 3 (a factor is not an integer or is less than 2): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

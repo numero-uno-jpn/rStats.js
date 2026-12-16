@@ -167,7 +167,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'from' must be a finite number"
+        "observedMessage": "'from' must be a finite number",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "to is null",
@@ -186,7 +191,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'to' must be a finite number"
+        "observedMessage": "'to' must be a finite number",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "from is omitted and to is infinite",
@@ -209,7 +219,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'to' must be a finite number"
+        "observedMessage": "'to' must be a finite number",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "seq condition 2 (from is omitted and to is infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "from is infinite",
@@ -233,7 +248,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'from' must be a finite number"
+        "observedMessage": "'from' must be a finite number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(from) and not anyMissing(from)",
+          "requires": [
+            "from"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "to is infinite when by is given",
@@ -257,7 +284,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'to' must be a finite number"
+        "observedMessage": "'to' must be a finite number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(to) and not anyMissing(to) and options.by != null",
+          "requires": [
+            "to",
+            "options.by"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "by has the wrong sign for the direction from from to to",
@@ -279,7 +319,21 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "wrong sign in 'by' argument"
+        "observedMessage": "wrong sign in 'by' argument",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "(from < to and options.by < 0) or (from > to and options.by > 0)",
+          "requires": [
+            "from",
+            "to",
+            "options.by"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "lengthOut is negative",
@@ -301,7 +355,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'length.out' must be a non-negative number"
+        "observedMessage": "'length.out' must be a non-negative number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.lengthOut < 0",
+          "requires": [
+            "options.lengthOut"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the number of steps implied by by exceeds 2^31",
@@ -323,7 +389,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'by' argument is much too small"
+        "observedMessage": "'by' argument is much too small",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The sequence length is derived from the quotient of the endpoints and step, including direction and floating-point endpoint rounding. The restricted DSL has no sequence-length operation that reproduces those generation semantics safely.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

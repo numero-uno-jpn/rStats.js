@@ -64,12 +64,11 @@
             "options": [
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list",
                 "required": false,
                 "tsType": "readonly RocResponseValue[]",
                 "description": "The classes compared (at least two), in their order: default all the response's levels, sorted as {@link roc}\nsorts them. With scores per class, the classes are those with a column, in the columns' order (a class without\nscores and a column that is not a class are left out with pROC's warnings).",
                 "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [
                   {
                     "kind": "range",
@@ -83,14 +82,21 @@
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
+                "typeParameters": {
+                  "count": {
+                    "min": 2
+                  },
+                  "meaning": "ordered",
+                  "valuesFrom": "response"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               },
               {
@@ -159,7 +165,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -195,7 +214,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'response' must have at least two levels"
+        "observedMessage": "'response' must have at least two levels",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For multiclassRoc, response, fewer, two, classes must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'response' must have at least two levels\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "direction is \"auto\" with scores per class",
@@ -235,7 +259,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'direction=\"auto\"' not available for multivariate multiclass.roc"
+        "observedMessage": "'direction=\"auto\"' not available for multivariate multiclass.roc",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The multiclassRoc condition concerns direction, auto, scores, per in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"'direction=\"auto\"' not available for multivariate multiclass.roc\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "direction is neither \"auto\", \"<\" nor \">\"",
@@ -267,7 +296,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'direction' must be \"auto\", \"<\" or \">\""
+        "observedMessage": "'direction' must be \"auto\", \"<\" or \">\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "levels repeats a class",
@@ -302,7 +336,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'levels' must not repeat a class"
+        "observedMessage": "'levels' must not repeat a class",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For multiclassRoc, levels, repeats, class must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'levels' must not repeat a class\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "levels is not an array",
@@ -334,7 +373,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'levels' must be an array"
+        "observedMessage": "'levels' must be an array",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For multiclassRoc, levels, array must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'levels' must be an array\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the response and a single predictor have different lengths",
@@ -360,7 +404,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Response and predictor must be vectors of the same length."
+        "observedMessage": "Response and predictor must be vectors of the same length.",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For multiclassRoc, response, single, predictor, different must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"Response and predictor must be vectors of the same length.\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a score column does not have one value per observation",
@@ -390,7 +439,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the scores of class 'a' must have one value per observation"
+        "observedMessage": "the scores of class 'a' must have one value per observation",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For multiclassRoc, score, column, does, one must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"the scores of class 'a' must have one value per observation\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "no column name of the scores matches a class of the response",
@@ -421,7 +475,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "The column names of 'predictor' could not be matched to the levels of 'response'."
+        "observedMessage": "The column names of 'predictor' could not be matched to the levels of 'response'.",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "For multiclassRoc, no, column, name, scores must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"The column names of 'predictor' could not be matched to the levels of 'response'.\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -609,6 +668,8 @@
     "tests": [
       "test/diag135RocEdge.test.ts",
       "test/fuzz1351-tests-roc.test.ts",
+      "test/levels146Same.test.ts",
+      "test/levels146Widen.test.ts",
       "test/multiclassRoc.test.ts",
       "test/tests1443d.test.ts"
     ],

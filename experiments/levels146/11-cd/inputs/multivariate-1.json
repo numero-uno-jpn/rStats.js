@@ -1,0 +1,1974 @@
+[
+{
+"function": "asDist",
+"file": "functions/multivariate/as-dist.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: DistResult | readonly (readonly number[])[], options?: AsDistOptions): DistResult",
+"arguments": [
+{
+"id": "x",
+"type": "typescript-type",
+"tsType": "DistResult | readonly (readonly number[])[]",
+"required": true,
+"description": "Distance result or square numeric dissimilarity matrix."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "AsDistOptions",
+"required": false,
+"description": "See {@link AsDistOptions}; controls diagonal and upper-triangle handling.",
+"options": [
+{
+"id": "labels",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "Labels for the rows and columns of the square matrix."
+},
+{
+"id": "diag",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Store the diagonal display flag in the result."
+},
+{
+"id": "upper",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Store the upper-triangle display flag in the result."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "caCoord",
+"file": "functions/multivariate/ca-coord.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(result: CaFit, options?: CaCoordOptions): CaCoordMaps | CaMatrix",
+"arguments": [
+{
+"id": "result",
+"type": "typescript-type",
+"tsType": "CaFit",
+"required": true,
+"description": "Result returned by {@link ca}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "CaCoordOptions",
+"required": false,
+"description": "See {@link CaCoordOptions}; selects the coordinates and dimensions to return.",
+"options": [
+{
+"id": "type",
+"type": "string",
+"tsType": "\"colgab\" | \"colgreen\" | \"colprincipal\" | \"principal\" | \"rowgab\" | \"rowgreen\" | \"rowprincipal\" | \"standard\" | \"symbiplot\" | \"symmetric\"",
+"description": "Coordinate scaling convention for the row and column maps. Default `\"standard\"` (R's cacoord: the first of its\ntypes). \"symbiplot\" scales both sides by the square roots of the singular values."
+},
+{
+"id": "dim",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "One-based dimensions to include."
+},
+{
+"id": "rows",
+"type": "boolean",
+"tsType": "boolean",
+"description": "The rows only (`true`, unless `cols` is `true` too). As R's cacoord: both sides when `rows` and `cols` are both\nleft out or both `true`; the row coordinates when `rows` is `true`; the column coordinat…"
+},
+{
+"id": "cols",
+"type": "boolean",
+"tsType": "boolean",
+"description": "The columns only (`true`, unless `rows` is `true` too); see `rows`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "caSummary",
+"file": "functions/multivariate/ca-summary.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(result: CaFit): CaSummary",
+"arguments": [
+{
+"id": "result",
+"type": "typescript-type",
+"tsType": "CaFit",
+"required": true,
+"description": "Result returned by {@link ca}."
+}
+]
+}
+]
+},
+{
+"function": "ca",
+"file": "functions/multivariate/ca.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(input: CaInputTable | readonly (readonly number[])[], options?: CaOptions): CaFit",
+"arguments": [
+{
+"id": "input",
+"type": "typescript-type",
+"tsType": "CaInputTable | readonly (readonly number[])[]",
+"required": true,
+"description": "Nonnegative contingency table, as a numeric matrix or a labeled table object."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "CaOptions",
+"required": false,
+"description": "See {@link CaOptions}; controls dimensions, scaling, and supplementary points.",
+"options": [
+{
+"id": "nd",
+"type": "number",
+"tsType": "number",
+"description": "Number of dimensions to retain in the returned coordinates."
+},
+{
+"id": "suprow",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "One-based indices of supplementary rows, excluded from the active analysis."
+},
+{
+"id": "supcol",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "One-based indices of supplementary columns, excluded from the active analysis."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "cancor",
+"file": "functions/multivariate/cancor.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: VectorOrMatrix, y: VectorOrMatrix, options?: CancorOptions): CancorResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector-or-rows",
+"tsType": "VectorOrMatrix",
+"required": true,
+"description": "First data matrix or vector."
+},
+{
+"id": "y",
+"type": "numeric-vector-or-rows",
+"tsType": "VectorOrMatrix",
+"required": true,
+"description": "Second data matrix or vector."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "CancorOptions",
+"required": false,
+"description": "Column centering, rank tolerance, and optional column names.",
+"options": [
+{
+"id": "xcenter",
+"type": "typescript-type",
+"tsType": "boolean | readonly number[]",
+"description": "Center the columns of x by their means, leave them uncentered, or supply explicit centers. Default true."
+},
+{
+"id": "ycenter",
+"type": "typescript-type",
+"tsType": "boolean | readonly number[]",
+"description": "Center the columns of y by their means, leave them uncentered, or supply explicit centers. Default true."
+},
+{
+"id": "tol",
+"type": "number",
+"tsType": "number",
+"description": "Numerical tolerance used to determine the ranks of x and y. Default 1e-7."
+},
+{
+"id": "xNames",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "Names for the columns of x."
+},
+{
+"id": "yNames",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "Names for the columns of y."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "ckmeans",
+"file": "functions/multivariate/ckmeans.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], k?: number | readonly [number, number], options?: CkmeansOptions): CkmeansFit",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "- the values"
+},
+{
+"id": "k",
+"type": "number-or-count-pair",
+"tsType": "number | readonly [number, number]",
+"required": false,
+"description": "- the number of clusters, or the range `[kmin, kmax]` to choose from (default `[1, 9]`)"
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "CkmeansOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "y",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "Weights of the values (Ckmeans.1d.dp's `y`): one per value, or one for all. Default 1"
+},
+{
+"id": "method",
+"type": "string",
+"tsType": "\"linear\" | \"loglinear\" | \"quadratic\"",
+"description": "Ckmeans.1d.dp's `method` (\"linear\", \"loglinear\", \"quadratic\"): the speed of its dynamic programming; the clusters\nare the same. Accepted for compatibility (rStats.js always uses its divide and conquer…"
+},
+{
+"id": "estimateK",
+"type": "string",
+"tsType": "\"BIC 3.4.12\" | \"BIC\"",
+"description": "How a range of k is chosen: \"BIC\" (the default: the normal mixture of the clusters) or \"BIC 3.4.12\" (each value in\nits own cluster only, the criterion of Ckmeans.1d.dp 3.4.12)"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "classIntervals",
+"file": "functions/multivariate/class-intervals.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly (null | number)[], n?: number, options?: ClassIntervalsOptions): ClassIntervalsResult",
+"arguments": [
+{
+"id": "x",
+"type": "typescript-type",
+"tsType": "readonly (null | number)[]",
+"required": true,
+"description": "- the values"
+},
+{
+"id": "n",
+"type": "number",
+"tsType": "number | undefined",
+"required": false,
+"description": "- the number of classes (default: Sturges' rule); styles \"fixed\", \"headtails\" and \"box\" do not use it"
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ClassIntervalsOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "style",
+"type": "string",
+"tsType": "ClassIntervalStyle",
+"description": "The style (classInt's `style`). Default \"quantile\""
+},
+{
+"id": "intervalClosure",
+"type": "string",
+"tsType": "\"left\" | \"right\"",
+"description": "Whether the intervals are closed on the left (the default, \"[a, b)\") or the right (\"(a, b]\"); jenks gives \"right\""
+},
+{
+"id": "dataPrecision",
+"type": "number-or-null",
+"tsType": "null | number",
+"description": "The number of decimals of the data (classInt's `dataPrecision`): kept in the result, the breaks are not rounded"
+},
+{
+"id": "fixedBreaks",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "style \"fixed\": the breaks"
+},
+{
+"id": "sdM",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "style \"sd\": the multiples of the standard deviation about the mean (classInt's `sd_m`); default from pretty()"
+},
+{
+"id": "thr",
+"type": "number",
+"tsType": "number",
+"description": "style \"headtails\": the largest share of the values in the head for another break. Default 0.4"
+},
+{
+"id": "iqrMult",
+"type": "number",
+"tsType": "number",
+"description": "style \"box\": the multiple of the interquartile range for the fences (classInt's `iqr_mult`). Default 1.5"
+},
+{
+"id": "type",
+"type": "number",
+"tsType": "number",
+"description": "style \"quantile\": the type of the quantiles (1 to 9). Default 7"
+},
+{
+"id": "method",
+"type": "string",
+"tsType": "string",
+"description": "style \"hclust\": the linkage (hclust's `method`). Default \"complete\""
+},
+{
+"id": "algorithm",
+"type": "string",
+"tsType": "string",
+"description": "style \"kmeans\": kmeans's `algorithm`"
+},
+{
+"id": "iterMax",
+"type": "number",
+"tsType": "number",
+"description": "style \"kmeans\": kmeans's `iter.max`"
+},
+{
+"id": "nstart",
+"type": "number",
+"tsType": "number",
+"description": "style \"kmeans\": kmeans's `nstart`"
+},
+{
+"id": "rtimes",
+"type": "number",
+"tsType": "number",
+"description": "styles \"kmeans\" and \"bclust\": the number of copies of the values to jitter and cluster together. Default 3"
+},
+{
+"id": "largeN",
+"type": "number",
+"tsType": "number",
+"description": "Above this many distinct values, styles \"fisher\" and \"jenks\" work on a random sample (classInt's `largeN`). Default 3000"
+},
+{
+"id": "sampProp",
+"type": "number",
+"tsType": "number",
+"description": "The share of the distinct values in that sample (classInt's `samp_prop`). Default 0.1"
+},
+{
+"id": "warnLargeN",
+"type": "boolean",
+"tsType": "boolean",
+"description": "false: no sampling (and no warning) for large inputs (classInt's `warnLargeN`). Default true"
+},
+{
+"id": "warnSmallN",
+"type": "boolean",
+"tsType": "boolean",
+"description": "false: no warnings when n reaches the number of distinct values (classInt's `warnSmallN`). Default true"
+},
+{
+"id": "level",
+"type": "number",
+"tsType": "number",
+"description": "style \"dpih\": the levels of the plug-in (KernSmooth's `level`, 0 to 5). Default 2"
+},
+{
+"id": "scalest",
+"type": "string",
+"tsType": "\"iqr\" | \"minim\" | \"stdev\"",
+"description": "style \"dpih\": the scale estimate (KernSmooth's `scalest`). Default \"minim\" (the smaller of the two)"
+},
+{
+"id": "gridsize",
+"type": "number",
+"tsType": "number",
+"description": "style \"dpih\": the number of points of the binning grid (KernSmooth's `gridsize`). Default 401"
+},
+{
+"id": "rangeX",
+"type": "number-pair",
+"tsType": "readonly [number, number]",
+"description": "style \"dpih\": the range of the grid, and the first break (KernSmooth's `range.x`). Default the range of the values"
+},
+{
+"id": "truncate",
+"type": "boolean",
+"tsType": "boolean",
+"description": "style \"dpih\": leave out values outside rangeX (true, the default) or count them at its ends"
+},
+{
+"id": "iterBase",
+"type": "number",
+"tsType": "number",
+"description": "style \"bclust\": the number of bootstrap samples (e1071's `iter.base`). Default 10"
+},
+{
+"id": "baseCenters",
+"type": "number",
+"tsType": "number",
+"description": "style \"bclust\": the number of k-means centers in each sample (e1071's `base.centers`). Default 20"
+},
+{
+"id": "hclustMethod",
+"type": "string",
+"tsType": "string",
+"description": "style \"bclust\": the linkage of the tree of the centers (e1071's `hclust.method`). Default \"average\""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "cmdscale",
+"file": "functions/multivariate/cmdscale.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(input: CmdscaleInputTable | DistResult | readonly (readonly number[])[], options?: CmdscaleOptions): CmdscaleResult",
+"arguments": [
+{
+"id": "input",
+"type": "typescript-type",
+"tsType": "CmdscaleInputTable | DistResult | readonly (readonly number[])[]",
+"required": true,
+"description": "Dissimilarity matrix, distance result, or labeled distance-table input."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "CmdscaleOptions",
+"required": false,
+"description": "See {@link CmdscaleOptions}; controls the target dimension, eigenvalues, additive correction, and returned coordinates.",
+"options": [
+{
+"id": "k",
+"type": "number",
+"tsType": "number",
+"description": "Number of coordinate dimensions to retain."
+},
+{
+"id": "add",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether to add the Cailliez constant to make the dissimilarities Euclidean."
+},
+{
+"id": "xRet",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether to return the double-centered squared-distance matrix."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "covWt",
+"file": "functions/multivariate/cov-wt.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: MatrixInput, options?: CovWtOptions): CovWtResult",
+"arguments": [
+{
+"id": "x",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "Rows of observations used to calculate the weighted covariance matrix."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "CovWtOptions",
+"required": false,
+"description": "Optional weights, correlation output, centring choice, and covariance estimator method.",
+"options": [
+{
+"id": "wt",
+"type": "numeric-vector",
+"tsType": "Sample",
+"description": "Non-negative weights of the rows (scaled to sum 1). Default: equal weights."
+},
+{
+"id": "cor",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Also return the correlation matrix. Default `false`."
+},
+{
+"id": "center",
+"type": "typescript-type",
+"tsType": "Sample | boolean",
+"description": "`true` (default): centre at the weighted means; `false`: no centring; or the centre to use."
+},
+{
+"id": "method",
+"type": "string",
+"tsType": "\"ML\" | \"unbiased\"",
+"description": "`\"unbiased\"` (default): divide by 1 - sum(w^2) (w the scaled weights); `\"ML\"`: the maximum-likelihood estimate."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "cov2cor",
+"file": "functions/multivariate/cov2cor.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(V: MatrixInput): number[][]",
+"arguments": [
+{
+"id": "V",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "Square covariance matrix."
+}
+]
+}
+]
+},
+{
+"function": "cutree",
+"file": "functions/multivariate/cutree.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(tree: HclustFit, options?: CutreeOptions): CutreeResult",
+"arguments": [
+{
+"id": "tree",
+"type": "typescript-type",
+"tsType": "HclustFit",
+"required": true,
+"description": "Hierarchical clustering tree returned by {@link hclust}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "CutreeOptions",
+"required": false,
+"description": "See {@link CutreeOptions}; specifies the number of groups or a cut height.",
+"options": [
+{
+"id": "k",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "Requested number of clusters; a vector requests one partition per element."
+},
+{
+"id": "h",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "Merge-height cutoff; a vector requests one partition per element."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "dist",
+"file": "functions/multivariate/dist.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: Record<string, ArrayLike<unknown>> | readonly (readonly unknown[])[] | readonly unknown[], options?: DistOptions): DistResult",
+"arguments": [
+{
+"id": "x",
+"type": "typescript-type",
+"tsType": "Record<string, ArrayLike<unknown>> | readonly (readonly unknown[])[] | readonly unknown[]",
+"required": true,
+"description": "Numeric vector, matrix (rows are observations), or data-frame-like object of columns."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "DistOptions",
+"required": false,
+"description": "Distance method and display metadata.",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "string",
+"description": "Distance metric; a unique prefix is accepted."
+},
+{
+"id": "p",
+"type": "number",
+"tsType": "number",
+"description": "Minkowski power, required to be finite and positive when method is minkowski."
+},
+{
+"id": "diag",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Store the diagonal display flag in the result."
+},
+{
+"id": "upper",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Store the upper-triangle display flag in the result."
+},
+{
+"id": "labels",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "Labels for the observations (one per row)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "hclust",
+"file": "functions/multivariate/hclust.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(d: DistResult, options?: HclustOptions): HclustFit",
+"arguments": [
+{
+"id": "d",
+"type": "typescript-type",
+"tsType": "DistResult",
+"required": true,
+"description": "Dissimilarity result to cluster."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "HclustOptions",
+"required": false,
+"description": "See {@link HclustOptions}; selects the linkage method and tree labels.",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "string",
+"description": "Linkage method; a unique prefix and the alias ward are accepted."
+},
+{
+"id": "members",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Initial cluster sizes for the objects represented by the dissimilarities."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "isoMDS",
+"file": "functions/multivariate/iso-mds.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(input: DistResult | readonly (readonly number[])[], options?: IsoMDSOptions): IsoMDSResult",
+"arguments": [
+{
+"id": "input",
+"type": "typescript-type",
+"tsType": "DistResult | readonly (readonly number[])[]",
+"required": true,
+"description": "Dissimilarity result or square dissimilarity matrix."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "IsoMDSOptions",
+"required": false,
+"description": "See {@link IsoMDSOptions}; controls the target dimension, initial configuration, and optimization.",
+"options": [
+{
+"id": "k",
+"type": "number",
+"tsType": "number",
+"description": "Number of output dimensions."
+},
+{
+"id": "y",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"description": "Initial configuration with one row per object and k columns."
+},
+{
+"id": "maxit",
+"type": "number",
+"tsType": "number",
+"description": "Maximum number of reported iterations."
+},
+{
+"id": "tol",
+"type": "number",
+"tsType": "number",
+"description": "Relative stress-change tolerance for stopping."
+},
+{
+"id": "p",
+"type": "number",
+"tsType": "number",
+"description": "Minkowski power used to measure distances between configuration points."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "kmeans",
+"file": "functions/multivariate/kmeans.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: KmeansInputTable | Record<string, ArrayLike<unknown>> | readonly (readonly unknown[])[] | readonly unknown[], centersInput: number | readonly (readonly number[])[] | readonly number[], options?: KmeansOptions): KmeansFit",
+"arguments": [
+{
+"id": "x",
+"type": "typescript-type",
+"tsType": "KmeansInputTable | Record<string, ArrayLike<unknown>> | readonly (readonly unknown[])[] | readonly unknown[]",
+"required": true,
+"description": "Observations to cluster, supplied as rows, a matrix, or a labeled table."
+},
+{
+"id": "centersInput",
+"type": "typescript-type",
+"tsType": "number | readonly (readonly number[])[] | readonly number[]",
+"required": true,
+"description": "Number of clusters or initial cluster centers."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "KmeansOptions",
+"required": false,
+"description": "See {@link KmeansOptions}; selects the algorithm, initialization, and iteration controls.",
+"options": [
+{
+"id": "algorithm",
+"type": "string",
+"tsType": "string",
+"description": "Clustering algorithm; a unique prefix is accepted."
+},
+{
+"id": "iterMax",
+"type": "number",
+"tsType": "number",
+"description": "Maximum number of algorithm iterations (R's iter.max)."
+},
+{
+"id": "nstart",
+"type": "number",
+"tsType": "number",
+"description": "Number of random initial starts when centers is a count."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "ldaPredict",
+"file": "functions/multivariate/lda-predict.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: LdaFit, options?: LdaPredictionOptions): LdaPrediction",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "LdaFit",
+"required": true,
+"description": "A fitted LDA model."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "LdaPredictionOptions",
+"required": false,
+"description": "New observations, prior override, and number of discriminant scores.",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "string",
+"description": "Prediction method; only \"plug-in\" is supported. Default \"plug-in\"."
+},
+{
+"id": "newdata",
+"type": "numeric-vector-or-rows",
+"tsType": "VectorOrMatrix",
+"description": "New predictor rows; omitted to predict the observations used to fit the model."
+},
+{
+"id": "prior",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Prior class probabilities for this prediction. Defaults to the fitted priors."
+},
+{
+"id": "dimen",
+"type": "number",
+"tsType": "number",
+"description": "Number of discriminant score dimensions to return (an integer of 1 or more). Defaults to all available dimensions; a larger value uses them all, as R."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "lda",
+"file": "functions/multivariate/lda.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: VectorOrMatrix, grouping: readonly GroupLabel[], options?: LdaOptions & { CV?: false; }): LdaFit",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector-or-rows",
+"tsType": "VectorOrMatrix",
+"required": true,
+"description": "Predictor matrix."
+},
+{
+"id": "grouping",
+"type": "label-vector",
+"tsType": "readonly GroupLabel[]",
+"required": true,
+"description": "Class labels."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "(LdaOptions & { CV?: false; }) | undefined",
+"required": false,
+"description": "Prior probabilities, tolerance, and leave-one-out CV.",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "string",
+"description": "Fitting method; only \"moment\" is supported. Default \"moment\"."
+},
+{
+"id": "prior",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Prior class probabilities, in class-level order. Defaults to observed class proportions."
+},
+{
+"id": "tol",
+"type": "number",
+"tsType": "number",
+"description": "Numerical tolerance for rank determination and within-class covariance calculations. Default 1e-4. As MASS's lda,\nthe linear combinations of unit-variance variables whose within-groups variance is bel…"
+},
+{
+"id": "CV",
+"type": "boolean",
+"tsType": "false",
+"description": "Return leave-one-out cross-validation predictions instead of a fitted model. Default false."
+},
+{
+"id": "xNames",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "Names for predictor columns in matrix input."
+},
+{
+"id": "groupLevels",
+"type": "typescript-type",
+"tsType": "readonly GroupLabel[]",
+"description": "Declared class levels, in their order; unused levels remain in `lev` and produce warnings. An observation whose\nclass is not among them is missing (its row is dropped, or an error with `naAction: \"fai…"
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The values in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"` are one\nvalue; the empty string is missing). Matrix form: `{ grouping: [...] }`, the order of the …",
+"keys": [
+{
+"key": "grouping",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "ordered",
+"valuesFrom": "grouping"
+},
+"description": "The order of the classes."
+}
+]
+},
+{
+"id": "naAction",
+"type": "na-action",
+"tsType": "NaAction",
+"description": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors …"
+}
+]
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(x: VectorOrMatrix, grouping: readonly GroupLabel[], options: LdaOptions & { CV: true; }): LdaCVResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector-or-rows",
+"tsType": "VectorOrMatrix",
+"required": true,
+"description": "Predictor matrix or vector-or-matrix input."
+},
+{
+"id": "grouping",
+"type": "label-vector",
+"tsType": "readonly GroupLabel[]",
+"required": true,
+"description": "Class label for each observation."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "LdaOptions & { CV: true; }",
+"required": true,
+"description": "See {@link LdaOptions}; set `CV: true` to request leave-one-out predictions.",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "string",
+"description": "Fitting method; only \"moment\" is supported. Default \"moment\"."
+},
+{
+"id": "prior",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Prior class probabilities, in class-level order. Defaults to observed class proportions."
+},
+{
+"id": "tol",
+"type": "number",
+"tsType": "number",
+"description": "Numerical tolerance for rank determination and within-class covariance calculations. Default 1e-4. As MASS's lda,\nthe linear combinations of unit-variance variables whose within-groups variance is bel…"
+},
+{
+"id": "CV",
+"type": "boolean",
+"tsType": "true",
+"description": "Return leave-one-out cross-validation predictions instead of a fitted model. Default false."
+},
+{
+"id": "xNames",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "Names for predictor columns in matrix input."
+},
+{
+"id": "groupLevels",
+"type": "label-vector",
+"tsType": "readonly GroupLabel[]",
+"description": "Declared class levels, in their order; unused levels remain in `lev` and produce warnings. An observation whose\nclass is not among them is missing (its row is dropped, or an error with `naAction: \"fai…"
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The values in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"` are one\nvalue; the empty string is missing). Matrix form: `{ grouping: [...] }`, the order of the …",
+"keys": [
+{
+"key": "grouping",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "ordered",
+"valuesFrom": "grouping"
+},
+"description": "The order of the classes."
+}
+]
+},
+{
+"id": "naAction",
+"type": "na-action",
+"tsType": "NaAction",
+"description": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors …"
+}
+]
+}
+]
+},
+{
+"overload": "sig-03",
+"tsSignature": "(formula: string, data: DataFrame, options?: LdaOptions & { CV?: false; }): LdaFit",
+"arguments": [
+{
+"id": "formula",
+"type": "string",
+"tsType": "string",
+"required": true,
+"description": "Formula."
+},
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "Data frame."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "(LdaOptions & { CV?: false; }) | undefined",
+"required": false,
+"description": "Prior probabilities, tolerance, and leave-one-out CV.",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "string",
+"description": "Fitting method; only \"moment\" is supported. Default \"moment\"."
+},
+{
+"id": "prior",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Prior class probabilities, in class-level order. Defaults to observed class proportions."
+},
+{
+"id": "tol",
+"type": "number",
+"tsType": "number",
+"description": "Numerical tolerance for rank determination and within-class covariance calculations. Default 1e-4. As MASS's lda,\nthe linear combinations of unit-variance variables whose within-groups variance is bel…"
+},
+{
+"id": "CV",
+"type": "boolean",
+"tsType": "false",
+"description": "Return leave-one-out cross-validation predictions instead of a fitted model. Default false."
+},
+{
+"id": "xNames",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "Names for predictor columns in matrix input."
+},
+{
+"id": "groupLevels",
+"type": "typescript-type",
+"tsType": "readonly GroupLabel[]",
+"description": "Declared class levels, in their order; unused levels remain in `lev` and produce warnings. An observation whose\nclass is not among them is missing (its row is dropped, or an error with `naAction: \"fai…"
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The values in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"` are one\nvalue; the empty string is missing). Matrix form: `{ grouping: [...] }`, the order of the …",
+"keys": [
+{
+"keysFrom": "data",
+"appliesTo": "the response",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "ordered"
+},
+"description": "The order of the classes."
+},
+{
+"keysFrom": "data",
+"appliesTo": "a factor on the right-hand side",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "reference-first"
+},
+"description": "The first level is the reference (the baseline of treatment contrasts)."
+}
+]
+},
+{
+"id": "naAction",
+"type": "na-action",
+"tsType": "NaAction",
+"description": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors …"
+}
+]
+}
+]
+},
+{
+"overload": "sig-04",
+"tsSignature": "(formula: string, data: DataFrame, options: LdaOptions & { CV: true; }): LdaCVResult",
+"arguments": [
+{
+"id": "formula",
+"type": "string",
+"tsType": "string",
+"required": true,
+"description": "Formula with the class variable on the left and predictors on the right."
+},
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "Data frame containing the class and predictor variables."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "LdaOptions & { CV: true; }",
+"required": true,
+"description": "See {@link LdaOptions}; set `CV: true` to request leave-one-out predictions.",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "string",
+"description": "Fitting method; only \"moment\" is supported. Default \"moment\"."
+},
+{
+"id": "prior",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Prior class probabilities, in class-level order. Defaults to observed class proportions."
+},
+{
+"id": "tol",
+"type": "number",
+"tsType": "number",
+"description": "Numerical tolerance for rank determination and within-class covariance calculations. Default 1e-4. As MASS's lda,\nthe linear combinations of unit-variance variables whose within-groups variance is bel…"
+},
+{
+"id": "CV",
+"type": "boolean",
+"tsType": "true",
+"description": "Return leave-one-out cross-validation predictions instead of a fitted model. Default false."
+},
+{
+"id": "xNames",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "Names for predictor columns in matrix input."
+},
+{
+"id": "groupLevels",
+"type": "label-vector",
+"tsType": "readonly GroupLabel[]",
+"description": "Declared class levels, in their order; unused levels remain in `lev` and produce warnings. An observation whose\nclass is not among them is missing (its row is dropped, or an error with `naAction: \"fai…"
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The values in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"` are one\nvalue; the empty string is missing). Matrix form: `{ grouping: [...] }`, the order of the …",
+"keys": [
+{
+"keysFrom": "data",
+"appliesTo": "the response",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "ordered"
+},
+"description": "The order of the classes."
+},
+{
+"keysFrom": "data",
+"appliesTo": "a factor on the right-hand side",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "reference-first"
+},
+"description": "The first level is the reference (the baseline of treatment contrasts)."
+}
+]
+},
+{
+"id": "naAction",
+"type": "na-action",
+"tsType": "NaAction",
+"description": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors …"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "mahalanobis",
+"file": "functions/multivariate/mahalanobis.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: MatrixInput | Sample, center: Sample | false, cov: MatrixInput, options?: MahalanobisOptions): number[]",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-matrix-or-vector",
+"tsType": "MatrixInput | Sample",
+"required": true,
+"description": "Rows of observations; a vector is treated as one row."
+},
+{
+"id": "center",
+"type": "typescript-type",
+"tsType": "Sample | false",
+"required": true,
+"description": "Centre vector, or `false` to calculate distances without centring."
+},
+{
+"id": "cov",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "Covariance matrix; when `options.inverted` is true, supply its inverse."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "MahalanobisOptions",
+"required": false,
+"description": "Whether `cov` is already the inverse covariance matrix.",
+"options": [
+{
+"id": "inverted",
+"type": "boolean",
+"tsType": "boolean",
+"description": "`cov` is already the inverse of the covariance matrix. Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "manovaSummary",
+"file": "functions/multivariate/manova-summary.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: ManovaFit, options?: ManovaSummaryOptions): ManovaSummary",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "ManovaFit",
+"required": true,
+"description": "A result of {@link manova}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ManovaSummaryOptions",
+"required": false,
+"description": "Select a statistic or request the intercept row.",
+"options": [
+{
+"id": "tol",
+"type": "number",
+"tsType": "number",
+"description": "Numerical tolerance used when recomputing the generalized roots. Default 1e-7."
+},
+{
+"id": "intercept",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Include the sequential intercept row when the fitted model has one. Default false."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "manova",
+"file": "functions/multivariate/manova.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(formula: string, data: DataFrame, options?: ManovaOptions): ManovaFit",
+"arguments": [
+{
+"id": "formula",
+"type": "string",
+"tsType": "string",
+"required": true,
+"description": "Multivariate formula, e.g. `\"cbind(y1, y2, y3) ~ group + covariate\"`."
+},
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "Data frame."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ManovaOptions",
+"required": false,
+"description": "Numerical rank tolerance.",
+"options": [
+{
+"id": "tol",
+"type": "number",
+"tsType": "number",
+"description": "Numerical tolerance used to determine matrix and residual ranks. Default 1e-7."
+},
+{
+"id": "naAction",
+"type": "na-action",
+"tsType": "NaAction",
+"description": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors …"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "mjca",
+"file": "functions/multivariate/mjca.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(input: MjcaInputTable, options?: MjcaOptions): MjcaFit",
+"arguments": [
+{
+"id": "input",
+"type": "typescript-type",
+"tsType": "MjcaInputTable",
+"required": true,
+"description": "Categorical data table with one column per variable."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "MjcaOptions",
+"required": false,
+"description": "See {@link MjcaOptions}; controls dimensions, category scaling, and supplementary categories.",
+"options": [
+{
+"id": "lambda",
+"type": "string",
+"tsType": "\"Burt\" | \"JCA\" | \"adjusted\" | \"indicator\"",
+"description": "Analysis variant: adjusted (default), indicator or Burt; JCA is explicitly unsupported."
+},
+{
+"id": "nd",
+"type": "number",
+"tsType": "number",
+"description": "Number of dimensions requested in the result."
+},
+{
+"id": "supcol",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "One-based variable indices treated as supplementary."
+},
+{
+"id": "subsetcat",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "One-based category indices in variable/level order to include in the active analysis."
+},
+{
+"id": "reti",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether to include the indicator matrix in the result."
+},
+{
+"id": "ps",
+"type": "string",
+"tsType": "string",
+"description": "Separator used when constructing category labels."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "naiveBayesPredict",
+"file": "functions/multivariate/naive-bayes-predict.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: NaiveBayesFit, newdata: DataFrame | readonly (readonly number[])[], options: NaiveBayesPredictOptions & { type: \"raw\"; }): number[][]",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "NaiveBayesFit",
+"required": true,
+"description": "- a result of {@link naiveBayes}"
+},
+{
+"id": "newdata",
+"type": "typescript-type",
+"tsType": "DataFrame | readonly (readonly number[])[]",
+"required": true,
+"description": "- the new rows: a column per predictor (or rows of a matrix in the order of the predictors)"
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "NaiveBayesPredictOptions & { type: \"raw\"; }",
+"required": true,
+"description": "",
+"options": [
+{
+"id": "type",
+"type": "string",
+"tsType": "\"raw\"",
+"description": "`\"class\"` (the default: the most probable class of each row) or `\"raw\"` (the posterior probabilities)"
+},
+{
+"id": "threshold",
+"type": "number",
+"tsType": "number",
+"description": "The value that replaces probabilities (and standard deviations) at most `eps`. Default 0.001"
+},
+{
+"id": "eps",
+"type": "number",
+"tsType": "number",
+"description": "The bound under which a probability or standard deviation is replaced by `threshold`. Default 0"
+}
+]
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(fit: NaiveBayesFit, newdata: DataFrame | readonly (readonly number[])[], options?: NaiveBayesPredictOptions): (null | string)[]",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "NaiveBayesFit",
+"required": true,
+"description": ""
+},
+{
+"id": "newdata",
+"type": "typescript-type",
+"tsType": "DataFrame | readonly (readonly number[])[]",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "NaiveBayesPredictOptions | undefined",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "type",
+"type": "string",
+"tsType": "\"class\" | \"raw\"",
+"description": "`\"class\"` (the default: the most probable class of each row) or `\"raw\"` (the posterior probabilities)"
+},
+{
+"id": "threshold",
+"type": "number",
+"tsType": "number",
+"description": "The value that replaces probabilities (and standard deviations) at most `eps`. Default 0.001"
+},
+{
+"id": "eps",
+"type": "number",
+"tsType": "number",
+"description": "The bound under which a probability or standard deviation is replaced by `threshold`. Default 0"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "naiveBayes",
+"file": "functions/multivariate/naive-bayes.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(formula: string, data: DataFrame, options?: NaiveBayesOptions): NaiveBayesFit",
+"arguments": [
+{
+"id": "formula",
+"type": "string",
+"tsType": "string",
+"required": true,
+"description": "- `\"y ~ .\"` or `\"y ~ x1 + x2\"` (no transformations)"
+},
+{
+"id": "data",
+"type": "data-frame",
+"tsType": "DataFrame",
+"required": true,
+"description": "- the training rows: the class column and the predictors"
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "NaiveBayesOptions | undefined",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "laplace",
+"type": "number",
+"tsType": "number",
+"description": "Laplace smoothing of the categorical predictors (e1071's `laplace`): added to every count. Default 0"
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The levels of categorical columns (and of the class), in order; otherwise their sorted distinct values. Values\nare matched by their text (numbers and booleans may be given). The class of the form (x, …",
+"keys": [
+{
+"keysFrom": "data",
+"appliesTo": "the class or a categorical column",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "ordered"
+},
+"description": "The order of its levels."
+}
+]
+},
+{
+"id": "naAction",
+"type": "na-action",
+"tsType": "NaAction",
+"description": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors …"
+}
+]
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(x: DataFrame | readonly (readonly number[])[], y: readonly Cell[], options?: NaiveBayesOptions & { names?: readonly string[]; }): NaiveBayesFit",
+"arguments": [
+{
+"id": "x",
+"type": "typescript-type",
+"tsType": "DataFrame | readonly (readonly number[])[]",
+"required": true,
+"description": ""
+},
+{
+"id": "y",
+"type": "typescript-type",
+"tsType": "readonly Cell[]",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "(NaiveBayesOptions & { names?: readonly string[]; }) | undefined",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "laplace",
+"type": "number",
+"tsType": "number",
+"description": "Laplace smoothing of the categorical predictors (e1071's `laplace`): added to every count. Default 0"
+},
+{
+"id": "levels",
+"type": "level-list-map",
+"tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+"description": "The levels of categorical columns (and of the class), in order; otherwise their sorted distinct values. Values\nare matched by their text (numbers and booleans may be given). The class of the form (x, …",
+"keys": [
+{
+"key": "y",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "ordered",
+"valuesFrom": "y"
+},
+"description": "The order of the classes."
+},
+{
+"keysFrom": "x",
+"appliesTo": "a categorical column of x",
+"type": "level-list",
+"typeParameters": {
+"count": {
+"min": 1
+},
+"meaning": "ordered"
+},
+"description": "The order of its levels."
+}
+]
+},
+{
+"id": "naAction",
+"type": "na-action",
+"tsType": "NaAction",
+"description": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors …"
+},
+{
+"id": "names",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "princompPredict",
+"file": "functions/multivariate/princomp-predict.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: PrincompResult, newdata: MatrixInput | Sample): number[][]",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "PrincompResult",
+"required": true,
+"description": "Fitted principal-components result returned by {@link princomp}."
+},
+{
+"id": "newdata",
+"type": "numeric-matrix-or-vector",
+"tsType": "MatrixInput | Sample",
+"required": true,
+"description": "New observations with columns in the same order as the fitted data; a vector is treated as one row."
+}
+]
+}
+]
+},
+{
+"function": "princompSummary",
+"file": "functions/multivariate/princomp-summary.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: PrincompResult): { sdev: number[]; proportion: number[]; cumulative: number[]; warnings: string[]; }",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "PrincompResult",
+"required": true,
+"description": "Result returned by {@link princomp}."
+}
+]
+}
+]
+},
+{
+"function": "princomp",
+"file": "functions/multivariate/princomp.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: MatrixInput | null, options?: PrincompOptions): PrincompResult",
+"arguments": [
+{
+"id": "x",
+"type": "typescript-type",
+"tsType": "MatrixInput | null",
+"required": true,
+"description": "Rows of observations; pass `null` when supplying `options.covmat`."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "PrincompOptions",
+"required": false,
+"description": "Whether to use the correlation matrix, supply a covariance matrix, and compute scores.",
+"options": [
+{
+"id": "cor",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the correlation matrix (the variables scaled to unit variance). Default `false`."
+},
+{
+"id": "covmat",
+"type": "matrix",
+"tsType": "MatrixInput",
+"description": "A covariance matrix to use instead of the data's (then `x` may be `null` and there are no scores)."
+},
+{
+"id": "scores",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Return the scores. Default `true`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "promax",
+"file": "functions/multivariate/promax.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: MatrixInput, options?: PromaxOptions): { loadings: number[][]; rotmat: number[][]; }",
+"arguments": [
+{
+"id": "x",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "Loadings matrix, with variables in rows and factors in columns."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "PromaxOptions",
+"required": false,
+"description": "Power of the target pattern used by the promax rotation.",
+"options": [
+{
+"id": "m",
+"type": "number",
+"tsType": "number",
+"description": "The power of the target (Hendrickson and White's m). Default `4`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "sammon",
+"file": "functions/multivariate/sammon.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(input: DistResult | SammonInputTable | readonly (readonly number[])[], options?: SammonOptions): SammonResult",
+"arguments": [
+{
+"id": "input",
+"type": "typescript-type",
+"tsType": "DistResult | SammonInputTable | readonly (readonly number[])[]",
+"required": true,
+"description": "Dissimilarity result, distance matrix, or labeled observation table."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "SammonOptions",
+"required": false,
+"description": "See {@link SammonOptions}; controls target dimension, initialization, and stress minimization.",
+"options": [
+{
+"id": "k",
+"type": "number",
+"tsType": "number",
+"description": "Number of output dimensions."
+},
+{
+"id": "y",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"description": "Initial configuration with one row per object and k columns."
+},
+{
+"id": "niter",
+"type": "number",
+"tsType": "number",
+"description": "Maximum number of update iterations."
+},
+{
+"id": "magic",
+"type": "number",
+"tsType": "number",
+"description": "Initial step-size multiplier in (0, 0.5]."
+},
+{
+"id": "tol",
+"type": "number",
+"tsType": "number",
+"description": "Stop when the stress has fallen by less than tol over the last 10 iterations (tested every 10, as R). Default `1e-4`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "silhouette",
+"file": "functions/multivariate/silhouette.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(clusters: readonly number[], d: DistResult): SilhouetteResult | null",
+"arguments": [
+{
+"id": "clusters",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "- the cluster code of each observation (integers)"
+},
+{
+"id": "d",
+"type": "typescript-type",
+"tsType": "DistResult",
+"required": true,
+"description": "- the dissimilarities between the observations"
+}
+]
+}
+]
+},
+{
+"function": "varimax",
+"file": "functions/multivariate/varimax.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: MatrixInput, options?: VarimaxOptions): { loadings: number[][]; rotmat: number[][]; }",
+"arguments": [
+{
+"id": "x",
+"type": "matrix",
+"tsType": "MatrixInput",
+"required": true,
+"description": "Loadings matrix, with variables in rows and factors in columns."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "VarimaxOptions",
+"required": false,
+"description": "Whether to apply Kaiser normalisation and the relative convergence tolerance.",
+"options": [
+{
+"id": "normalize",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Kaiser normalisation (the rows scaled to unit length during the rotation). Default `true`."
+},
+{
+"id": "eps",
+"type": "number",
+"tsType": "number",
+"description": "The relative tolerance of the criterion's increase that stops the iterations. Default `1e-5`."
+}
+]
+}
+]
+}
+]
+}
+]

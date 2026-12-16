@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { survdiff, survfit, type SurvfitConfType } from "../src/index.js";
 import { Comparison, loadAnovaFixture } from "./helpers/anova.js";
 import { num } from "./helpers/fixture.js";
+import "./helpers/ignoreDataUsage.js";
 
 const fixture = loadAnovaFixture("survival");
 

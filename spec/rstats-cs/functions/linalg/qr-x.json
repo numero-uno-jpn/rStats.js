@@ -186,7 +186,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid ncol (got -1)"
+        "observedMessage": "invalid ncol (got -1)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isInteger(options.ncol) and options.ncol >= 0)",
+          "requires": [
+            "options.ncol"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "ncol is larger than max(nrow, ncol of x)",
@@ -221,7 +233,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "ncol must be at most max(nrow, ncol of x) = 2 (got 3)"
+        "observedMessage": "ncol must be at most max(nrow, ncol of x) = 2 (got 3)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "qrX condition 1 (ncol is larger than max(nrow, ncol of x)): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

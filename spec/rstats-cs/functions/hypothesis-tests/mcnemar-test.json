@@ -23,7 +23,16 @@
             "tsType": "readonly (number | string)[] | readonly (readonly number[])[]",
             "description": "Square table of counts as an array of rows, or the first of two paired samples of category codes.",
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "frequency",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: Square table of counts as an array of rows, or the first of two paired samples of category codes."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -63,9 +72,61 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The form of two samples: the order of the categories, `{ x: [...], y: [...] }` (Bowker's test matches the rows\nand columns by position, so give both the same order), as R's `mcnemar.test(factor(x, levels = ...),\nfactor(y, levels = ...))` (values matched by their text; the empty string is missing). Every value must be listed\n(any other is an error); a listed level without data is a row or column of zeros, as in R.",
+                "conditional": "always",
+                "constraints": [],
+                "keys": [
+                  {
+                    "key": "x",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered",
+                      "valuesFrom": "x"
+                    },
+                    "description": "The order of the rows; give y the same order."
+                  },
+                  {
+                    "key": "y",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered",
+                      "valuesFrom": "y"
+                    },
+                    "description": "The order of the columns."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript"
+                }
               }
             ],
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Second paired sample of category codes, when `x` is a sample. May be omitted (and the options passed in\nits place) when `x` is a table."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
@@ -103,6 +164,49 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
+                }
+              },
+              {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The form of two samples: the order of the categories, `{ x: [...], y: [...] }` (Bowker's test matches the rows\nand columns by position, so give both the same order), as R's `mcnemar.test(factor(x, levels = ...),\nfactor(y, levels = ...))` (values matched by their text; the empty string is missing). Every value must be listed\n(any other is an error); a listed level without data is a row or column of zeros, as in R.",
+                "conditional": "always",
+                "constraints": [],
+                "keys": [
+                  {
+                    "key": "x",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered",
+                      "valuesFrom": "x"
+                    },
+                    "description": "The order of the rows; give y the same order."
+                  },
+                  {
+                    "key": "y",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered",
+                      "valuesFrom": "y"
+                    },
+                    "description": "The order of the columns."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript"
                 }
               }
             ],
@@ -143,7 +247,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -181,7 +298,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' must be square with at least two rows and columns"
+        "observedMessage": "'x' must be square with at least two rows and columns",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The mcnemarTest condition compares x, square, fewer, two across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"'x' must be square with at least two rows and columns\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a count in x is negative or not finite",
@@ -208,7 +330,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "all entries of 'x' must be nonnegative and finite"
+        "observedMessage": "all entries of 'x' must be nonnegative and finite",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The expression `not allNonNegativeFinite(x)` also evaluates true for a recorded valid mcnemarTest call. It therefore violates the required false-on-valid-input property for \"a count in x is negative or not finite\"; the available input context does not support a narrower safe guard, so this condition remains a function-level validation.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a count in x is NaN",
@@ -237,7 +364,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "all entries of 'x' must be nonnegative and finite"
+        "observedMessage": "all entries of 'x' must be nonnegative and finite",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The mcnemarTest condition is based on the retained set after count, x, NaN are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"all entries of 'x' must be nonnegative and finite\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x is not a table and y is not supplied",
@@ -259,7 +391,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'y' is required when 'x' is not a table"
+        "observedMessage": "'y' is required when 'x' is not a table",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The mcnemarTest condition compares x, table, y, supplied across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"'y' is required when 'x' is not a table\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the table has no off-diagonal (discordant) counts",
@@ -286,7 +423,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the table has no discordant pairs"
+        "observedMessage": "the table has no discordant pairs",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The mcnemarTest condition compares table, no, off, diagonal across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"the table has no discordant pairs\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not recognised",
@@ -316,7 +458,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for mcnemarTest (known: correct)"
+        "observedMessage": "unknown option 'foo' for mcnemarTest (known: correct)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -396,6 +543,28 @@
           "widget": "scaffold"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 4,
+        "label": "Category order",
+        "help": "The form of two samples: the order of the categories, `{ x: [...], y: [...] }` (Bowker's test matches the rows\nand columns by position, so give both the same order), as R's `mcnemar.test(factor(x, levels = ...),\nfactor(y, levels = ...))` (values matched by their text; the empty string is missing). Every value must be listed\n(any other is an error); a listed level without data is a row or column of zeros, as in R.",
+        "localized": {
+          "ja": {
+            "label": "カテゴリの順序",
+            "help": "2 つの標本の形: カテゴリの順序で、`{ x: [...], y: [...] }` です (Bowker の検定は行と列を位置で\n対応させるので、両方に同じ順序を与えてください)。R の `mcnemar.test(factor(x, levels = ...),\nfactor(y, levels = ...))` と同じです (値は文字で照合し、空文字は欠測です)。すべての値を並べる必要があります\n(ほかの値はエラー)。並べたがデータのない水準は 0 の行または列です。R と同じです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -435,12 +604,15 @@
   },
   "verification": {
     "tests": [
+      "test/dataUsage146.test.ts",
       "test/degenerate134-htest.test.ts",
       "test/fuzz135-htest.test.ts",
       "test/htest-basic.test.ts",
       "test/issue140.test.ts",
       "test/issue268.test.ts",
       "test/issue45.test.ts",
+      "test/levels146Order.test.ts",
+      "test/levels146Same.test.ts",
       "test/numberLevels.test.ts",
       "test/review59.test.ts",
       "test/tableTests.test.ts"

@@ -195,7 +195,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'vec' must be sorted non-decreasingly and not contain NAs"
+        "observedMessage": "'vec' must be sorted non-decreasingly and not contain NAs",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "vec is not sorted in non-decreasing order: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "vec contains a NaN element",
@@ -222,7 +227,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'vec' must be sorted non-decreasingly and not contain NAs"
+        "observedMessage": "'vec' must be sorted non-decreasingly and not contain NAs",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "anyMissing(vec)",
+          "requires": [
+            "vec"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an unknown option name is given",
@@ -250,7 +267,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for findInterval (known: rightmostClosed, allInside, leftOpen)"
+        "observedMessage": "unknown option 'foo' for findInterval (known: rightmostClosed, allInside, leftOpen)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "an unknown option name is given: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

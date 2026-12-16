@@ -24,8 +24,17 @@
             "description": "Numeric predictor values.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "predictor",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric predictor values."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -43,8 +52,17 @@
             "description": "Optional numeric response values corresponding to `x`; omitted for a one-variable resistant line.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Optional numeric response values corresponding to `x`; omitted for a one-variable resistant line."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -174,7 +192,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "insufficient observations"
+        "observedMessage": "insufficient observations",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The check counts rows where both x and y remain usable after pairwise missing-value removal. Independent vector lengths or missingness flags cannot determine the number of complete pairs.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x and y have different lengths",
@@ -200,7 +223,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' and 'y' lengths differ"
+        "observedMessage": "'x' and 'y' lengths differ",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not sameLength(x, y)",
+          "requires": [
+            "x",
+            "y"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "iter is not a positive integer",
@@ -230,7 +266,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'iter' must be a positive integer"
+        "observedMessage": "'iter' must be a positive integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isInteger(options.iter) and options.iter > 0)",
+          "requires": [
+            "options.iter"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

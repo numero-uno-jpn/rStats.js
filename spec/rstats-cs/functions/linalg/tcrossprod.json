@@ -121,7 +121,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "non-conformable arguments (2 and 3 columns)"
+        "observedMessage": "non-conformable arguments (2 and 3 columns)",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "tcrossprod condition 0 (x and y have a different number of columns): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

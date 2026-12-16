@@ -24,8 +24,17 @@
             "description": "Numeric time series to decompose into structural components.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric time series to decompose into structural components."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -588,7 +597,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'frequency' must be positive"
+        "observedMessage": "'frequency' must be positive",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.frequency <= 0",
+          "requires": [
+            "options.frequency"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "type is not one of the allowed names",
@@ -616,7 +637,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'type' should be one of \"level\", \"trend\", \"BSM\""
+        "observedMessage": "'type' should be one of \"level\", \"trend\", \"BSM\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "type is BSM and frequency is not an integer of at least 2",
@@ -645,7 +671,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "frequency must be a positive integer >= 2 for BSM"
+        "observedMessage": "frequency must be a positive integer >= 2 for BSM",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.type == \"BSM\" and not (isInteger(options.frequency) and options.frequency >= 2)",
+          "requires": [
+            "options.type",
+            "options.frequency"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the first value of the series is missing",
@@ -670,7 +709,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the first value of the time series must not be missing"
+        "observedMessage": "the first value of the time series must not be missing",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "structTS condition 3 (the first value of the series is missing): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the series contains an infinite value",
@@ -695,7 +739,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "infinite values in the series"
+        "observedMessage": "infinite values in the series",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "structTS condition 4 concerns an infinite series observation. The available aggregate finite check also rejects NaN; the missing-value check cannot isolate Infinity when both occur in the series, so a safe exact guard is unavailable.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "fewer than 2 observed values are given",
@@ -715,7 +764,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "StructTS needs at least 2 observed values"
+        "observedMessage": "StructTS needs at least 2 observed values",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The check counts observed values after excluding missing entries from the series. The DSL can detect whether all values are missing, but cannot count the non-missing elements.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the series is constant",
@@ -738,7 +792,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the series is constant: the variances cannot be estimated"
+        "observedMessage": "the series is constant: the variances cannot be estimated",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "Constancy is assessed after the time-series missing-value handling. A distinct-value count over the raw vector cannot safely distinguish a constant observed series from one containing missing values.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "fixed does not have one entry per variance of the chosen type",
@@ -769,7 +828,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'fixed' must have 2 values (level, epsilon)"
+        "observedMessage": "'fixed' must have 2 values (level, epsilon)",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "structTS condition 7 (fixed does not have one entry per variance of the chosen type): a numerical result or data-derived quantity must first be computed.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

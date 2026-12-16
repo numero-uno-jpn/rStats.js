@@ -88,6 +88,40 @@
                 }
               },
               {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "Levels per factor, as in {@link modelMatrix }: the keys are columns, the values in order (numbers and booleans may\nbe given; values not listed are missing, their rows dropped, as in R). On a binomial response the first level is\nthe failure (R's `factor(y, levels = ...)`).",
+                "conditional": "always",
+                "constraints": [],
+                "keys": [
+                  {
+                    "keysFrom": "data",
+                    "appliesTo": "a factor on the right-hand side",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "reference-first"
+                    },
+                    "description": "The first level is the reference (the baseline of treatment contrasts).",
+                    "role": "predictor",
+                    "provenance": "llm"
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript"
+                }
+              },
+              {
                 "id": "weights",
                 "type": "typescript-type",
                 "required": false,
@@ -183,25 +217,6 @@
                 }
               },
               {
-                "id": "levels",
-                "type": "typescript-type",
-                "required": false,
-                "tsType": "Record<string, readonly string[]> | undefined",
-                "description": "Levels per factor, as in {@link modelMatrix }.",
-                "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [],
-                "provenance": {
-                  "conditional": "llm",
-                  "constraints": "llm",
-                  "description": "tsdoc",
-                  "id": "typescript",
-                  "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
-                }
-              },
-              {
                 "id": "initTheta",
                 "type": "number",
                 "required": false,
@@ -269,6 +284,34 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: GlmNbFormulaOptions): GlmNbFormulaResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "count",
+              "continuous"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "predictor",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "nominal"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -284,7 +327,7 @@
           {
             "id": "x",
             "position": 1,
-            "type": "numeric-vector-or-rows",
+            "type": "numeric-matrix-or-vector",
             "required": true,
             "tsType": "MatrixInput | Sample",
             "description": "Predictors: a matrix (array of rows) or a vector (one predictor).",
@@ -363,6 +406,25 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
+                }
+              },
+              {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "Matrix form: the values of a binomial response in order, `{ y: [<failure value>, <success value>] }`, as R's\n`glm(factor(y, levels = ...) ~ x, family = binomial)` (values matched by their text, so `1` and `\"1\"` are one\nvalue; the empty string is missing); `y` may then hold strings or booleans. Any value not listed and not missing\nis an error. The binomial and quasibinomial families only. Formula form: see {@link GlmFormulaOptions}.",
+                "conditional": "data != null",
+                "constraints": [],
+                "keys": [],
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript"
                 }
               },
               {
@@ -557,7 +619,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -600,7 +675,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "maximum number of iterations must be > 0"
+        "observedMessage": "maximum number of iterations must be > 0",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "options.maxit <= 0",
+          "requires": [
+            "options.maxit"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "initTheta is zero, negative or infinite",
@@ -634,7 +722,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'initTheta' must be positive and finite"
+        "observedMessage": "'initTheta' must be positive and finite",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "not (isFinite(options.initTheta) and options.initTheta > 0)",
+          "requires": [
+            "options.initTheta"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "all responses are zero",
@@ -661,7 +762,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "glmNb: all the responses are zero, so theta cannot be estimated"
+        "observedMessage": "glmNb: all the responses are zero, so theta cannot be estimated",
+        "preflight": {
+          "overloads": [
+            "sig-02"
+          ],
+          "expression": "length(y) > 0 and countNonZero(y) == 0",
+          "requires": [
+            "y"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a response is negative",
@@ -688,7 +801,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "negative values not allowed for the 'Poisson' family"
+        "observedMessage": "negative values not allowed for the 'Poisson' family",
+        "preflight": {
+          "overloads": [
+            "sig-02"
+          ],
+          "expression": "allFinite(y) and not allNonNegativeFinite(y)",
+          "requires": [
+            "y"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a variable of the model has a missing value and naAction is \"fail\"",
@@ -721,7 +846,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing values in object"
+        "observedMessage": "missing values in object",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "glmNb condition 4 (a variable of the model has a missing value and naAction is \"fail\"): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -1131,7 +1261,9 @@
       "test/glmnb142.test.ts",
       "test/glmnb142edge.test.ts",
       "test/glmnb142generics.test.ts",
-      "test/guide13.test.ts"
+      "test/guide13.test.ts",
+      "test/levels146Binary.test.ts",
+      "test/levels146Same.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/na.json",

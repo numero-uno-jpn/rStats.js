@@ -123,7 +123,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the table must be square with one row per level"
+        "observedMessage": "the table must be square with one row per level",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not sameLength(table, levels)",
+          "requires": [
+            "table",
+            "levels"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a row of the table has a length different from the number of levels",
@@ -153,7 +166,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the table must be square with one row per level"
+        "observedMessage": "the table must be square with one row per level",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The condition requires checking the length of every nested row against the number of levels. The DSL can inspect the outer table length but cannot iterate over rows or read each row's length.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -24,8 +24,17 @@
             "description": "Numeric time series; missing observations are represented by `NaN`.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric time series; missing observations are represented by `NaN`."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -402,7 +411,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'frequency' must be positive"
+        "observedMessage": "'frequency' must be positive",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.frequency <= 0",
+          "requires": [
+            "options.frequency"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "too few non-missing observations remain after differencing",
@@ -432,7 +453,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "too few non-missing observations"
+        "observedMessage": "too few non-missing observations",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "arima condition 1 (too few non-missing observations remain after differencing): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a regressor column length differs from the series length",
@@ -464,7 +490,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "lengths of 'x' and 'xreg' do not match"
+        "observedMessage": "lengths of 'x' and 'xreg' do not match",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "arima condition 2 (a regressor column length differs from the series length): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the number of xregNames differs from the number of xreg columns",
@@ -501,7 +532,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'xregNames' must have one name per column of 'xreg' (2 names, 1 columns)"
+        "observedMessage": "'xregNames' must have one name per column of 'xreg' (2 names, 1 columns)",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "arima condition 3 (the number of xregNames differs from the number of xreg columns): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "fixed has a length different from the number of coefficients",
@@ -538,7 +574,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "wrong length for 'fixed' (1 instead of 2)"
+        "observedMessage": "wrong length for 'fixed' (1 instead of 2)",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "arima condition 4 (fixed has a length different from the number of coefficients): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method is not one of CSS-ML, ML or CSS",
@@ -568,7 +609,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of \"CSS-ML\", \"ML\", \"CSS\""
+        "observedMessage": "'arg' should be one of \"CSS-ML\", \"ML\", \"CSS\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

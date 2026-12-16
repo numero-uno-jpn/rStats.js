@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import { cronbachAlpha, icc, kappa2, kappamFleiss, partialR, type IccOptions } from "../src/index.js";
 import { num } from "./helpers/fixture.js";
 import { Comparison, loadAnovaFixture, type KnownDifference } from "./helpers/anova.js";
+import "./helpers/ignoreDataUsage.js";
 
 const CANCELLATION = "irr computes the p-value as 2 (1 − Φ(|z|)), which loses digits to cancellation; rStats.js computes 2 Φ(−|z|)";
 /** Values that differ from R by more than 1e-12 but are within 1e-12 of the reference */

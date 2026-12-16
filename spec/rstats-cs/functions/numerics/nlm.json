@@ -324,7 +324,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid parameter length"
+        "observedMessage": "invalid parameter length",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(p) == 0",
+          "requires": [
+            "p"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a starting value in p is NaN",
@@ -350,7 +362,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing value in parameter"
+        "observedMessage": "missing value in parameter",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "anyMissing(p)",
+          "requires": [
+            "p"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the function value at the starting point is not finite",
@@ -373,7 +397,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "nlm condition 2 (the function value at the starting point is not finite): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "iterlim is less than 1",
@@ -400,7 +429,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid iteration limit in nlm"
+        "observedMessage": "invalid iteration limit in nlm",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.iterlim < 1",
+          "requires": [
+            "options.iterlim"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "gradtol is negative",
@@ -427,7 +468,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid gradient tolerance in nlm"
+        "observedMessage": "invalid gradient tolerance in nlm",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.gradtol < 0",
+          "requires": [
+            "options.gradtol"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

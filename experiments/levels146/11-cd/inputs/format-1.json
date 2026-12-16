@@ -1,0 +1,224 @@
+[
+{
+"function": "format",
+"file": "functions/format/format.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: unknown, options?: FormatOptions): string",
+"arguments": [
+{
+"id": "x",
+"type": "typescript-type",
+"tsType": "unknown",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "FormatOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "locale",
+"type": "typescript-type",
+"tsType": "FormatLocale",
+"description": "The words to use: English by default, `localeJa()`, or a locale of your own."
+},
+{
+"id": "as",
+"type": "string",
+"tsType": "\"markdown\" | \"text\"",
+"description": "`\"text\"` (default, for a console or a `<pre>`) or `\"markdown\"`."
+},
+{
+"id": "digits",
+"type": "number",
+"tsType": "number",
+"description": "Significant digits of numbers: a whole number from 1 to 22 (as R's print). Default `4`."
+},
+{
+"id": "full",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Show long vectors and nested objects too. Default `false` (they are listed by name)."
+},
+{
+"id": "explain",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Add explanations of what is shown (where the locale has them). Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "localeEn",
+"file": "functions/format/locale-en.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(): FormatLocale",
+"arguments": []
+}
+]
+},
+{
+"function": "localeJa",
+"file": "functions/format/locale-ja.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(): FormatLocale",
+"arguments": []
+}
+]
+},
+{
+"function": "print",
+"file": "functions/format/print.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: unknown, options?: FormatOptions): void",
+"arguments": [
+{
+"id": "x",
+"type": "typescript-type",
+"tsType": "unknown",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "FormatOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "locale",
+"type": "typescript-type",
+"tsType": "FormatLocale",
+"description": "The words to use: English by default, `localeJa()`, or a locale of your own."
+},
+{
+"id": "as",
+"type": "string",
+"tsType": "\"markdown\" | \"text\"",
+"description": "`\"text\"` (default, for a console or a `<pre>`) or `\"markdown\"`."
+},
+{
+"id": "digits",
+"type": "number",
+"tsType": "number",
+"description": "Significant digits of numbers: a whole number from 1 to 22 (as R's print). Default `4`."
+},
+{
+"id": "full",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Show long vectors and nested objects too. Default `false` (they are listed by name)."
+},
+{
+"id": "explain",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Add explanations of what is shown (where the locale has them). Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "resolveText",
+"file": "functions/format/resolve-text.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(text: Text, locale?: FormatLocale): string",
+"arguments": [
+{
+"id": "text",
+"type": "typescript-type",
+"tsType": "Text",
+"required": true,
+"description": "A text of a block (a string, `{ label }`, `{ term }`, `{ msg, params }`, `{ join, sep }` or `{ explain, family }`)."
+},
+{
+"id": "locale",
+"type": "typescript-type",
+"tsType": "FormatLocale | undefined",
+"required": false,
+"description": "The words: `localeJa()`, a locale of `/locales` or one's own. Default English ({@link localeEn })."
+}
+]
+}
+]
+},
+{
+"function": "toBlocks",
+"file": "functions/format/to-blocks.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: unknown, options?: FormatOptions): Block[]",
+"arguments": [
+{
+"id": "x",
+"type": "typescript-type",
+"tsType": "unknown",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "FormatOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "locale",
+"type": "typescript-type",
+"tsType": "FormatLocale",
+"description": "The words to use: English by default, `localeJa()`, or a locale of your own."
+},
+{
+"id": "as",
+"type": "string",
+"tsType": "\"markdown\" | \"text\"",
+"description": "`\"text\"` (default, for a console or a `<pre>`) or `\"markdown\"`."
+},
+{
+"id": "digits",
+"type": "number",
+"tsType": "number",
+"description": "Significant digits of numbers: a whole number from 1 to 22 (as R's print). Default `4`."
+},
+{
+"id": "full",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Show long vectors and nested objects too. Default `false` (they are listed by name)."
+},
+{
+"id": "explain",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Add explanations of what is shown (where the locale has them). Default `false`."
+}
+]
+}
+]
+}
+]
+}
+]

@@ -70,9 +70,19 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "group",
+                "acceptedScales": [
+                  "continuous",
+                  "binary"
+                ],
+                "notes": [
+                  "Semantic evidence: The option description identifies treat as a treatment coefficient in both models."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -89,9 +99,18 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "predictor",
+                "acceptedScales": [
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: The option description identifies mediator as the mediator-model response and an outcome-model coefficient."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -137,7 +156,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -225,7 +257,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the mediator model has no coefficient 'W'"
+        "observedMessage": "the mediator model has no coefficient 'W'",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "Checking required coefficients requires inspecting fitted model terms.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a model's coefficient covariance is not finite or falls outside the double range (for example, the predictor is scaled so large that its sum of squares overflows)",
@@ -296,7 +333,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "Coefficient covariance validity depends on fitted-model calculations and numeric range checks.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

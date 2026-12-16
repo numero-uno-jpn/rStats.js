@@ -91,7 +91,7 @@ export { mcnemarTest, type McnemarTestOptions, type McnemarTestResult } from "..
 export { varTest, bartlettTest, type VarTestOptions, type VarTestResult, type BartlettTestResult } from "../htest/varTest.js";
 export {
   kruskalTest, friedmanTest, cochranQTest, quadeTest, flignerTest, moodTest, pageTest,
-  type ChisqStatTestResult, type QuadeTestResult, type MoodTestOptions, type PageTestOptions,
+  type ChisqStatTestResult, type QuadeTestResult, type MoodTestOptions, type PageTestOptions, type CochranQTestOptions,
 } from "../htest/rankTests.js";
 export { onewayTest, shapiroTest, type OnewayTestOptions, type OnewayTestResult } from "../htest/onewayTest.js";
 export { mantelhaenTest, type MantelhaenTestOptions, type MantelhaenTestResult } from "../htest/mantelhaenTest.js";
@@ -103,7 +103,9 @@ export {
   type PairwiseResult, type PairwiseOptions, type PairwiseTTestOptions, type PairwiseWilcoxTestOptions, type PairwisePropTestOptions,
 } from "../htest/pairwise.js";
 export { aov, TukeyHSD, zTest, type TukeyHSDOptions, type TukeyHSDResult, type ZTestOptions } from "../htest/aov.js";
-export type { GroupLabel } from "../htest/groups.js";
+export type { GroupLabel, GroupLevelsOptions } from "../htest/groups.js";
+export type { FormulaGroupLevelsOptions } from "../htest/testFormula.js";
+export type { LevelValue, LevelsOption, LevelsErrorId } from "../internal/levels.js";
 export { lm, confint, predict, type LmOptions, type LmResult, type ConfintOptions, type PredictOptions } from "../models/lm.js";
 export {
   lmHatvalues, lmRstandard, lmRstudent, lmCooksDistance, type LmRstandardOptions,
@@ -455,6 +457,8 @@ export type { MatrixInput } from "../linalg/matrix.js";
 export type { QR } from "../linalg/qr.js";
 // The handler of R's warnings that the tests, models and fits return (also exported from the root and /distributions)
 export { setWarningHandler, type WarningHandler } from "../internal/warnings.js";
+// the counts of the observations used and left out of every test and fit (1.46.0)
+export type { DataDrop, DataDropReason, DataUsage, DataUsageResult, DataUsageUnit } from "../internal/dataUsage.js";
 
 export {
   cuminc,
@@ -511,6 +515,7 @@ export {
   type PowerEpiPilotResult,
   type SSizeEpiPilotResult,
   type NumDEpiPilotResult,
+  type SurvivalPilotOptions,
 } from "../htest/sampleSize.js";
 export {
   powerEpiInt,

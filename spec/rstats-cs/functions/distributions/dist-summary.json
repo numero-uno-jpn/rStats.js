@@ -138,7 +138,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'ncp' for distSummary (known: df)"
+        "observedMessage": "unknown option 'ncp' for distSummary (known: df)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The allowed params keys depend on the selected distribution (for example, ncp is not valid for chisq); validate the params object against that distribution's declared parameter schema.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the distribution name is not in the supported catalog",
@@ -156,7 +161,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown distribution 'foo'"
+        "observedMessage": "unknown distribution 'foo'",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The distribution argument is restricted to the supported distribution catalog; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

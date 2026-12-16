@@ -147,6 +147,32 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: TestNaActionOptions): BartlettTestResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "group",
+            "acceptedScales": [
+              "nominal",
+              "ordinal",
+              "binary"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -174,7 +200,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -207,7 +246,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' must be a list with at least 2 elements"
+        "observedMessage": "'x' must be a list with at least 2 elements",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The bartlettTest condition depends on the derived quantity fewer, two, samples, given after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'x' must be a list with at least 2 elements\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a sample has fewer than two observations",
@@ -233,7 +277,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "there must be at least 2 observations in each group"
+        "observedMessage": "there must be at least 2 observations in each group",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The bartlettTest condition depends on the derived quantity sample, fewer, two, observations after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"there must be at least 2 observations in each group\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a formula is used with naAction \"fail\" and a formula variable has a missing value",
@@ -268,7 +317,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing values in object"
+        "observedMessage": "missing values in object",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For bartlettTest, formula, used, naAction, fail must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"missing values in object\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an unknown option name is given with a formula",
@@ -303,7 +357,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for bartlettTest (known: naAction)"
+        "observedMessage": "unknown option 'foo' for bartlettTest (known: naAction)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "an unknown option name is given with a formula: this requires data-structure inspection or a computation outside the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

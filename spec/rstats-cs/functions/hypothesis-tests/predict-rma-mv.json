@@ -198,7 +198,7 @@
             }
           }
         ],
-        "tsSignature": "(fit: RmaMvResult, options?: PredictRmaMvOptions): { pred: number[]; se: number[]; \"ci.lb\": number[]; \"ci.ub\": number[]; \"pi.lb\": number[]; \"pi.ub\": number[]; \"tau2.level\": (null | string)[]; \"gamma2.level\": (null | string)[]; warnings: string[]; }",
+        "tsSignature": "(fit: RmaMvResult, options?: PredictRmaMvOptions): { pred: number[]; se: number[]; \"ci.lb\": number[]; \"ci.ub\": number[]; \"pi.lb\": number[]; \"pi.ub\": number[]; \"tau2.level\": (null | string)[]; \"gamma2.level\": (null | string)[]; warnings: string[]; dataUsage?: DataUsage; }",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -224,7 +224,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"

@@ -135,7 +135,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -190,7 +203,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'tol' must be a non-negative finite number"
+        "observedMessage": "'tol' must be a non-negative finite number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.tol < 0",
+          "requires": [
+            "options.tol"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.tol is NaN",
@@ -237,7 +262,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "anyMissing(options.tol)",
+          "requires": [
+            "options.tol"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.tol is infinite",
@@ -285,7 +322,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'tol' must be a non-negative finite number"
+        "observedMessage": "'tol' must be a non-negative finite number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(options.tol) and not anyMissing(options.tol)",
+          "requires": [
+            "options.tol"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains a key that is not a known option of manovaSummary",
@@ -331,7 +380,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for manovaSummary (known: tol, intercept)"
+        "observedMessage": "unknown option 'foo' for manovaSummary (known: tol, intercept)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -447,6 +501,7 @@
   "verification": {
     "tests": [
       "test/check1351Fixes-p2.test.ts",
+      "test/formatB2146-stage1.test.ts",
       "test/fuzz1351-multivariate-models.test.ts",
       "test/manova.test.ts",
       "test/resultWarnings134.test.ts"

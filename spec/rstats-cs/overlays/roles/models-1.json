@@ -1,0 +1,505 @@
+{
+  "formatVersion": "0.1.0",
+  "functions": [
+    {
+      "function": "betareg",
+      "file": "functions/models/betareg.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.weights": {
+              "dataRole": "weight",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Case weights, one per row of `data` (non-negative), or the name of a column of `data`."
+            }
+          },
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Formula with a response in (0, 1); optionally `response ~ mean predictors | precision predictors` to model precision."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "predictor",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "Formula with a response in (0, 1); optionally `response ~ mean predictors | precision predictors` to model precision."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "function": "btm",
+      "file": "functions/models/btm.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.formula": {
+              "dataRole": "covariate",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "The model of the abilities, without a response: `\"~ ..\"` (default, one ability per player), `\"~ .. + home\"` (with\na contest-level variable from `contestCovariates`), or player covariates indexed by th…"
+            },
+            "options.predictors": {
+              "dataRole": "covariate",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "Player covariates: one row per player, in the order of `levels`."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "clm",
+      "file": "functions/models/clm.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.weights": {
+              "dataRole": "weight",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Non-negative case weights, or the name of a data column."
+            }
+          },
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "ordinal"
+              ],
+              "evidence": "A formula such as `\"rating ~ temp + contact\"`; the response a factor (its levels in order)."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "predictor",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "A formula such as `\"rating ~ temp + contact\"`; the response a factor (its levels in order)."
+            }
+          ],
+          "keys": {
+            "options.levels": [
+              {
+                "appliesTo": "the response",
+                "role": "response"
+              },
+              {
+                "appliesTo": "a factor on the right-hand side",
+                "role": "predictor"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "function": "geeglm",
+      "file": "functions/models/geeglm.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "count",
+                "nominal"
+              ],
+              "evidence": "Formula specifying the response and marginal mean predictors."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "predictor",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "Formula specifying the response and marginal mean predictors."
+            }
+          ],
+          "keys": {
+            "options.levels": [
+              {
+                "appliesTo": "a binomial response",
+                "role": "response"
+              },
+              {
+                "appliesTo": "a factor of the mean model",
+                "role": "predictor"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "function": "getInitial",
+      "file": "functions/models/get-initial.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Nonlinear-model formula containing a self-starting model."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "predictor",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Data frame supplying the variables used by the formula."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "function": "glm",
+      "file": "functions/models/glm.json",
+      "overloads": [
+        {
+          "overload": "formula",
+          "arguments": {
+            "formula": {
+              "dataRole": "success-count",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Model formula. Examples include y ~ x1 * f and cbind(successes, failures) ~ dose."
+            }
+          }
+        },
+        {
+          "overload": "matrix",
+          "arguments": {
+            "y": {
+              "dataRole": "success-count",
+              "acceptedScales": [
+                "count"
+              ],
+              "evidence": "Numeric response vector, or a two-column successes/failures matrix for binomial families; with `levels.y` (binomial and quasibinomial families), a vector of any two labels. NaN values mark rows handled by naAction."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "glmNb",
+      "file": "functions/models/glm-nb.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "count",
+                "continuous"
+              ],
+              "evidence": "A formula such as `\"y ~ x + f\"`; `offset(log(t))` terms are offsets."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "predictor",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "A formula such as `\"y ~ x + f\"`; `offset(log(t))` terms are offsets."
+            }
+          ],
+          "keys": {
+            "options.levels": [
+              {
+                "appliesTo": "a factor on the right-hand side",
+                "role": "predictor"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "function": "line",
+      "file": "functions/models/line.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "predictor",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric predictor values."
+            },
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Optional numeric response values corresponding to `x`; omitted for a one-variable resistant line."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "loglm",
+      "file": "functions/models/loglm.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "group",
+              "acceptedScales": [
+                "nominal",
+                "ordinal",
+                "binary"
+              ],
+              "evidence": "Log-linear model formula describing the margins to fit."
+            }
+          ],
+          "keys": {
+            "options.levels": [
+              {
+                "appliesTo": "a factor (a column of the data frame)",
+                "role": "group"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "function": "multinom",
+      "file": "functions/models/multinom.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "options": {
+            "options.weights": {
+              "dataRole": "weight",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Case weights, one per row of `data` (non-negative; need not be integers), or the name of a column of `data`."
+            }
+          },
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "nominal"
+              ],
+              "evidence": "Model formula with a categorical response and predictor terms."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "predictor",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "Model formula with a categorical response and predictor terms."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "function": "nls",
+      "file": "functions/models/nls.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Response and nonlinear mean expression."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "predictor",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "Numeric data columns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "function": "polr",
+      "file": "functions/models/polr.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "ordinal"
+              ],
+              "evidence": "A formula such as `\"rating ~ treatment + age\"`."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "predictor",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "A formula such as `\"rating ~ treatment + age\"`."
+            }
+          ],
+          "keys": {
+            "options.levels": [
+              {
+                "appliesTo": "the response",
+                "role": "response"
+              },
+              {
+                "appliesTo": "a factor on the right-hand side",
+                "role": "predictor"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "function": "replications",
+      "file": "functions/models/replications.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "group",
+              "acceptedScales": [
+                "nominal",
+                "ordinal",
+                "binary"
+              ],
+              "evidence": "Formula describing the factors whose cell replication counts are requested."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -322,9 +322,48 @@
             "position": 4,
             "type": "typescript-type",
             "required": false,
-            "tsType": "SurvivalOptions | undefined",
+            "tsType": "SurvivalPilotOptions | undefined",
             "description": "Significance level.",
             "options": [
+              {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values of the pilot data's columns in order, as R's `factor(x, levels = ...)` (values matched by their text,\nso `1` and `\"1\"` are one value; the empty string is missing): `\"pilot.status\": [<censored value>, <event value>]`\nand `\"pilot.group\": [<control value>, <experimental value>]` (ssizeCT, powerCT), `\"pilot.x1\": [<0 value>, <1\nvalue>]` and `\"pilot.failureFlag\": [<alive value>, <failure value>]` (ssizeEpi, powerEpi, numDEpi). The columns\nmay then hold any two labels; any value not listed and not missing is an error.",
+                "conditional": "pilot != null",
+                "constraints": [],
+                "keys": [
+                  {
+                    "key": "pilot.x1",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": 2,
+                      "meaning": "binary",
+                      "valuesFrom": "pilot.x1"
+                    }
+                  },
+                  {
+                    "key": "pilot.failureFlag",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": 2,
+                      "meaning": "binary",
+                      "valuesFrom": "pilot.failureFlag"
+                    },
+                    "description": "[<alive value>, <failure value>]."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript"
+                }
+              },
               {
                 "id": "alpha",
                 "type": "number",
@@ -371,7 +410,7 @@
           }
         ],
         "resultType": "typescript-type",
-        "tsSignature": "(pilot: EpiPilot, n: number, theta: number, options?: SurvivalOptions): PowerEpiPilotResult",
+        "tsSignature": "(pilot: EpiPilot, n: number, theta: number, options?: SurvivalPilotOptions): PowerEpiPilotResult",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -430,7 +469,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'n' must be positive and finite"
+        "observedMessage": "'n' must be positive and finite",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "n <= 0",
+          "requires": [
+            "n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "theta is zero",
@@ -452,7 +504,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'theta' must be positive and finite"
+        "observedMessage": "'theta' must be positive and finite",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "theta <= 0",
+          "requires": [
+            "theta"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "p lies outside [0, 1]",
@@ -474,7 +539,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'p' must be in [0, 1]"
+        "observedMessage": "'p' must be in [0, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "p < 0 or p > 1",
+          "requires": [
+            "p"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "psi lies outside [0, 1]",
@@ -496,7 +573,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'psi' must be in [0, 1]"
+        "observedMessage": "'psi' must be in [0, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "psi < 0 or psi > 1",
+          "requires": [
+            "psi"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "rho2 lies outside [0, 1]",
@@ -518,7 +607,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'rho2' must be in [0, 1]"
+        "observedMessage": "'rho2' must be in [0, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "rho2 < 0 or rho2 > 1",
+          "requires": [
+            "rho2"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.alpha lies outside [0, 1]",
@@ -543,7 +644,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'alpha' must be a probability in [0, 1]"
+        "observedMessage": "'alpha' must be a probability in [0, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "options.alpha < 0 or options.alpha > 1",
+          "requires": [
+            "options.alpha"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n is not a number",
@@ -565,7 +679,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'n' must be numeric"
+        "observedMessage": "'n' must be numeric",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The powerEpi check must distinguish the invalid type/value combination in n, number from other numeric edge cases. The available finite/integer predicates would also reject valid alternative values or miss the non-numeric branch, so \"'n' must be numeric\" remains a type-specific function check.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -733,6 +852,28 @@
           "widget": "scaffold"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 8,
+        "label": "Pilot column levels",
+        "help": "The values of the pilot data's columns in order, as R's `factor(x, levels = ...)` (values matched by their text,\nso `1` and `\"1\"` are one value; the empty string is missing): `\"pilot.status\": [<censored value>, <event value>]`\nand `\"pilot.group\": [<control value>, <experimental value>]` (ssizeCT, powerCT), `\"pilot.x1\": [<0 value>, <1\nvalue>]` and `\"pilot.failureFlag\": [<alive value>, <failure value>]` (ssizeEpi, powerEpi, numDEpi). The columns\nmay then hold any two labels; any value not listed and not missing is an error.",
+        "localized": {
+          "ja": {
+            "label": "パイロット列の水準値",
+            "help": "パイロットデータの列の値を順に並べたもので、R の `factor(x, levels = ...)` と同じです (値は文字で照合するので、\n`1` と `\"1\"` は同じ値です。空文字は欠測です): `\"pilot.status\": [<censored value>, <event value>]`\nと `\"pilot.group\": [<control value>, <experimental value>]` (ssizeCT、powerCT)、`\"pilot.x1\": [<0 value>, <1\nvalue>]` と `\"pilot.failureFlag\": [<alive value>, <failure value>]` (ssizeEpi、powerEpi、numDEpi)。このとき列は\n任意の 2 つのラベルでよく、並べていない欠測でない値はエラーです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -780,6 +921,8 @@
       "test/check1351Fixes.test.ts",
       "test/degenerate134c-htest2.test.ts",
       "test/fuzz1351-tests-pilot.test.ts",
+      "test/levels146Binary.test.ts",
+      "test/levels146Same.test.ts",
       "test/numerics15.test.ts",
       "test/power135Edge.test.ts",
       "test/powerSurvEpi2.test.ts",

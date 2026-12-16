@@ -233,7 +233,21 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "psiHampel requires 0 < a < b < c"
+        "observedMessage": "psiHampel requires 0 < a < b < c",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "isFinite(options.a) and isFinite(options.b) and isFinite(options.c) and not (options.a > 0 and options.b > options.a and options.c > options.b)",
+          "requires": [
+            "options.a",
+            "options.b",
+            "options.c"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a corner is not finite (for example c is Infinity)",
@@ -259,7 +273,21 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "psiHampel requires 0 < a < b < c"
+        "observedMessage": "psiHampel requires 0 < a < b < c",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isFinite(options.a) and isFinite(options.b) and isFinite(options.c))",
+          "requires": [
+            "options.a",
+            "options.b",
+            "options.c"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

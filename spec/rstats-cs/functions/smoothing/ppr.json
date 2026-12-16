@@ -24,8 +24,17 @@
             "description": "Predictor matrix, with one row per observation.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "predictor",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Predictor matrix, with one row per observation."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -43,8 +52,17 @@
             "description": "Numeric response for each observation.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric response for each observation."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -649,6 +667,33 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options: PprOptions): PprResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "predictor",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "nominal"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -677,7 +722,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -730,7 +788,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "ppr: 'nterms' must be a positive integer"
+        "observedMessage": "ppr: 'nterms' must be a positive integer",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "options.nterms == 0",
+          "requires": [
+            "options.nterms"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "maxTerms is smaller than nterms",
@@ -775,7 +846,21 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "ppr: 'max.terms' must be at least 'nterms'"
+        "observedMessage": "ppr: 'max.terms' must be at least 'nterms'",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "options.maxTerms < options.nterms",
+          "requires": [
+            "options.maxTerms",
+            "options.nterms"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a predictor value is missing (NaN)",
@@ -821,7 +906,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "ppr: missing or infinite values in 'x' or 'y'"
+        "observedMessage": "ppr: missing or infinite values in 'x' or 'y'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "anyMissing(x)",
+          "requires": [
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the number of rows of x differs from the length of y",
@@ -864,7 +961,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "ppr: 'x' and 'y' must have the same number of rows"
+        "observedMessage": "ppr: 'x' and 'y' must have the same number of rows",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not sameLength(x, y)",
+          "requires": [
+            "x",
+            "y"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "weights have a different length from the number of cases",
@@ -912,7 +1022,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "ppr: 'weights' must have one value per case"
+        "observedMessage": "ppr: 'weights' must have one value per case",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not sameLength(options.weights, x)",
+          "requires": [
+            "options.weights",
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a weight is negative",
@@ -962,7 +1085,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "ppr: 'weights' must be non-negative"
+        "observedMessage": "ppr: 'weights' must be non-negative",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
+          "requires": [
+            "options.weights"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "all weights are zero",
@@ -1012,7 +1148,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "ppr: the weights must not all be 0"
+        "observedMessage": "ppr: the weights must not all be 0",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "length(options.weights) > 0 and countNonZero(options.weights) == 0 and allFinite(options.weights)",
+          "requires": [
+            "options.weights"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "smMethod is not one of the allowed smoothers",
@@ -1057,7 +1206,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "ppr: 'sm.method' should be one of \"supsmu\", \"spline\", \"gcvspline\""
+        "observedMessage": "ppr: 'sm.method' should be one of \"supsmu\", \"spline\", \"gcvspline\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The `smMethod` option accepts only \"gcvspline\", \"spline\", or \"supsmu\"; validate this finite method set with the ordinary form choice control.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

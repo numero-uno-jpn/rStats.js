@@ -136,6 +136,22 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: ManovaOptions): ManovaFit",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "predictor",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "nominal"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -161,7 +177,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -217,7 +246,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'tol' must be a non-negative finite number"
+        "observedMessage": "'tol' must be a non-negative finite number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.tol < 0",
+          "requires": [
+            "options.tol"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the formula contains an offset() term",
@@ -269,7 +310,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "offset() terms are not supported by manova"
+        "observedMessage": "offset() terms are not supported by manova",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "manova condition 1 (the formula contains an offset() term): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a response value is infinite (after missing-value handling)",
@@ -315,7 +361,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "NA/NaN/Inf in foreign function call (arg 1)"
+        "observedMessage": "NA/NaN/Inf in foreign function call (arg 1)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "manova condition 2 (a response value is infinite (after missing-value handling)): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "no complete cases remain after removing missing values",
@@ -346,7 +397,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "manova condition 3 (no complete cases remain after removing missing values): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the response has only one column",
@@ -381,7 +437,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "manova condition 4 (the response has only one column): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the residual matrix has rank lower than the number of responses (for example, collinear responses)",
@@ -425,7 +486,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "residuals have rank 1 < 2"
+        "observedMessage": "residuals have rank 1 < 2",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "manova condition 5 (the residual matrix has rank lower than the number of responses (for example, collinear responses)): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "naAction is \"fail\" and a model variable has a missing value",
@@ -471,7 +537,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "manova condition 6 (naAction is \"fail\" and a model variable has a missing value): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -655,6 +726,7 @@
       "test/emmeans123.test.ts",
       "test/emmeans124edge.test.ts",
       "test/emmeans135.test.ts",
+      "test/formatB2146-stage1.test.ts",
       "test/fuzz1351-emmeans-new.test.ts",
       "test/fuzz1351-multivariate-models.test.ts",
       "test/fuzz1351-plot-emmip.test.ts",

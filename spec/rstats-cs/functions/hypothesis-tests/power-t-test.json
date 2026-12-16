@@ -352,7 +352,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "exactly one of 'n', 'delta', 'sd', 'power', and 'sig.level' must be NULL"
+        "observedMessage": "exactly one of 'n', 'delta', 'sd', 'power', and 'sig.level' must be NULL",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For powerTTest, exactly, one, n, delta must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"exactly one of 'n', 'delta', 'sd', 'power', and 'sig.level' must be NULL\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "power is not a probability",
@@ -373,7 +378,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'power' must be a probability"
+        "observedMessage": "'power' must be a probability",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.power < 0 or options.power > 1",
+          "requires": [
+            "options.power"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "sd is not a positive finite number",
@@ -395,7 +412,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'sd' must be a positive finite number"
+        "observedMessage": "'sd' must be a positive finite number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isFinite(options.sd) and options.sd > 0)",
+          "requires": [
+            "options.sd"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n is less than 2 when given",
@@ -416,7 +445,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "number of observations in each group must be at least 2"
+        "observedMessage": "number of observations in each group must be at least 2",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.n < 2",
+          "requires": [
+            "options.n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n is to be solved for but delta is 0",
@@ -437,7 +478,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'n' cannot be determined when 'delta' is 0: the power does not depend on it"
+        "observedMessage": "'n' cannot be determined when 'delta' is 0: the power does not depend on it",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The powerTTest condition concerns n, be, solved, but in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"'n' cannot be determined when 'delta' is 0: the power does not depend on it\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "tol is not a positive finite number",
@@ -459,7 +505,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'tol' must be a positive finite number"
+        "observedMessage": "'tol' must be a positive finite number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isFinite(options.tol) and options.tol > 0)",
+          "requires": [
+            "options.tol"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "type is not one of the listed test types",
@@ -481,7 +539,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “two.sample”, “one.sample”, “paired”"
+        "observedMessage": "'arg' should be one of “two.sample”, “one.sample”, “paired”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -734,6 +797,7 @@
     "tests": [
       "test/degenerate134c-htest2.test.ts",
       "test/format.test.ts",
+      "test/formatDataUsage146.test.ts",
       "test/fuzz1351-tests-Bpower.test.ts",
       "test/guide15.test.ts",
       "test/issue197.test.ts",

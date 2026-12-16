@@ -103,7 +103,7 @@
             }
           }
         ],
-        "tsSignature": "(object: RmaResult, options?: ConfintRmaOptions): { random: { dim: number[]; rowNames: string[]; colNames: string[]; rows: { estimate: number; \"ci.lb\": number; \"ci.ub\": number; }[]; }; digits: Record<string, string>; \"ci.null\": boolean; \"lb.sign\": string; \"ub.sign\": string; \"tau2.min\": string; warnings: string[]; }",
+        "tsSignature": "(object: RmaResult, options?: ConfintRmaOptions): { random: { dim: number[]; rowNames: string[]; colNames: string[]; rows: { estimate: number; \"ci.lb\": number; \"ci.ub\": number; }[]; }; digits: Record<string, string>; \"ci.null\": boolean; \"lb.sign\": string; \"ub.sign\": string; \"tau2.min\": string; warnings: string[]; dataUsage?: DataUsage; }",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -128,7 +128,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -174,7 +187,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "type must be 'QP', 'GENQ' or 'PL'"
+        "observedMessage": "type must be 'QP', 'GENQ' or 'PL'",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.type is 'GENQ' but the model was not fitted with method 'GENQ' or 'GENQM'",
@@ -211,7 +229,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option."
+        "observedMessage": "Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option.",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The confintRma check requires options.type, GENQ, but, model as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option.\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -13,6 +13,8 @@ export interface WalkOptions {
   full: boolean;
   /** Add the properties' explanations where the locale has them (default false) */
   explain: boolean;
+  /** Whether logarithmic ratio measures are exponentiated for display. */
+  backtransf: boolean;
 }
 
 /** What the layouts and the generic walk share: the options, the number formats and the objects already visited */
@@ -43,8 +45,21 @@ export const isPName = (k: string): boolean => /^(p|P|pval|pvalue|pValue|PVAL|pA
 export function namedMatrix(v: Obj): { rows: ArrayLike<number>[]; rowNames?: string[]; colNames?: string[] } | undefined {
   // (also the form { rows: names, columns: names, values: matrix } of rlm's summary and vcov and of the confint of
   // polr and nls, 1.44.2: before, its names were shown as lists above a matrix numbered [1,], [,1])
-  if (isStrArray(v.rows) && isStrArray(v.columns) && isMatrix(v.values) && v.values.length === v.rows.length && v.values[0]!.length === v.columns.length) {
-    return { rows: v.values, rowNames: v.rows, colNames: v.columns };
+  const columnNames = isStrArray(v.columns) ? v.columns : isStrArray(v.cols) ? v.cols : undefined;
+  // Labelled matrix results may deliberately carry null row or column names (CA and MDS coordinates). They are still
+  // matrices and should be displayed with the ordinary [i,] / [,j] fallback labels.
+  if (Array.isArray(v.values) && isMatrix(v.values) &&
+      (v.rows === null || isStrArray(v.rows)) && (v.cols === null || isStrArray(v.cols)) &&
+      (v.rows === null || v.values.length === v.rows.length) &&
+      (v.cols === null || v.values[0]!.length === v.cols.length)) {
+    return {
+      rows: v.values,
+      ...(isStrArray(v.rows) && { rowNames: v.rows }),
+      ...(isStrArray(v.cols) && { colNames: v.cols }),
+    };
+  }
+  if (isStrArray(v.rows) && columnNames !== undefined && isMatrix(v.values) && v.values.length === v.rows.length && v.values[0]!.length === columnNames.length) {
+    return { rows: v.values, rowNames: v.rows, colNames: columnNames };
   }
   if (!isMatrix(v.rows)) return undefined;
   const names = (n: unknown): string[] | undefined => (isStrArray(n) ? n : typeof n === "string" ? [n] : undefined);

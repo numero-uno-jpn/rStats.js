@@ -387,7 +387,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "nested Wald comparison requires two fits at the same single tau"
+        "observedMessage": "nested Wald comparison requires two fits at the same single tau",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The condition compares the tau vectors retained by two quantile-regression fits, including their lengths and elementwise equality; the fit model objects are required.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the reduced fit has a different number of observations than fit",
@@ -448,7 +453,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "nested Wald comparison requires the same observations and weights"
+        "observedMessage": "nested Wald comparison requires the same observations and weights",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "rqAnova condition 1 (the reduced fit has a different number of observations than fit): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the reduced model has a column that is not in fit, so it is not a strict submodel",
@@ -523,7 +533,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the second model must be a strict nested submodel of the first"
+        "observedMessage": "the second model must be a strict nested submodel of the first",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "rqAnova condition 2 (the reduced model has a column that is not in fit, so it is not a strict submodel): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

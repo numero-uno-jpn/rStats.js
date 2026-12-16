@@ -327,7 +327,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -354,7 +367,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "contrast: the first argument must be a grid from emmeans or refGrid"
+        "observedMessage": "contrast: the first argument must be a grid from emmeans or refGrid",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "contrast condition 0 (the first argument is not a grid from emmeans or refGrid): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "ref is a position outside the levels of the grid",
@@ -405,7 +423,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "contrast: invalid 'ref' 5"
+        "observedMessage": "contrast: invalid 'ref' 5",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "contrast condition 1 (ref is a position outside the levels of the grid): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the reference level is excluded from the contrasts",
@@ -458,7 +481,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "contrast: the 'ref' level a is excluded"
+        "observedMessage": "contrast: the 'ref' level a is excluded",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "contrast condition 2 (the reference level is excluded from the contrasts): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "exclude or include is given together with interaction",
@@ -529,7 +557,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "contrast: 'exclude' and 'include' are not supported with 'interaction'"
+        "observedMessage": "contrast: 'exclude' and 'include' are not supported with 'interaction'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.interaction != null and (options.exclude != null or options.include != null)",
+          "requires": [
+            "options"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "exclude is given with the \"poly\" method",
@@ -582,7 +622,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "contrast: 'exclude' and 'include' are not supported with poly"
+        "observedMessage": "contrast: 'exclude' and 'include' are not supported with poly",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "method == \"poly\" and options.exclude != null",
+          "requires": [
+            "method",
+            "options"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "interaction gives a number of methods different from the number of variables",
@@ -654,7 +707,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "contrast: 'interaction' needs one method per variable (g, h)"
+        "observedMessage": "contrast: 'interaction' needs one method per variable (g, h)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "contrast condition 5 (interaction gives a number of methods different from the number of variables): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a by variable is not a variable of the grid",
@@ -705,7 +763,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "contrast: 'zz' is not a variable of the grid"
+        "observedMessage": "contrast: 'zz' is not a variable of the grid",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "contrast condition 6 (a by variable is not a variable of the grid): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "exclude leaves fewer levels than the method needs",
@@ -759,7 +822,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "contrast: fewer than 2 levels left after 'exclude'/'include'"
+        "observedMessage": "contrast: fewer than 2 levels left after 'exclude'/'include'",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "contrast condition 7 (exclude leaves fewer levels than the method needs): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -292,6 +292,13 @@
               "tsSignature": {
                 "type": "string",
                 "description": "TypeScript call signature text of this overload (checked by check-exports.mjs)."
+              },
+              "columnRoles": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/columnRole"
+                },
+                "minItems": 1
               }
             }
           }
@@ -404,6 +411,52 @@
         },
         "llmModel": {
           "$ref": "#/$defs/llmModel"
+        },
+        "typeParameters": {
+          "$ref": "#/$defs/typeParameters"
+        },
+        "keys": {
+          "type": "array",
+          "description": "The keys a map-typed argument accepts in this overload.",
+          "items": {
+            "$ref": "#/$defs/mapKey"
+          }
+        },
+        "dataRole": {
+          "type": "string",
+          "enum": [
+            "response",
+            "predictor",
+            "covariate",
+            "group",
+            "time",
+            "event",
+            "strata",
+            "subject",
+            "cluster",
+            "weight",
+            "offset",
+            "exposure",
+            "frequency",
+            "success-count",
+            "failure-count"
+          ]
+        },
+        "acceptedScales": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "count",
+              "nominal",
+              "survival-time"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
         }
       }
     },
@@ -565,6 +618,83 @@
               },
               "llmModel": {
                 "$ref": "#/$defs/llmModel"
+              },
+              "preflight": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "overloads",
+                  "expression",
+                  "requires",
+                  "status",
+                  "certainty"
+                ],
+                "properties": {
+                  "overloads": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "expression": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "requires": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "uniqueItems": true
+                  },
+                  "status": {
+                    "enum": [
+                      "pending",
+                      "reviewed",
+                      "verified"
+                    ]
+                  },
+                  "certainty": {
+                    "enum": [
+                      "deterministic",
+                      "estimated"
+                    ]
+                  },
+                  "provenance": {
+                    "$ref": "#/$defs/source"
+                  }
+                }
+              },
+              "preflightUnsupported": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "code",
+                  "description"
+                ],
+                "properties": {
+                  "code": {
+                    "enum": [
+                      "requires-fit",
+                      "requires-computation",
+                      "choice-validation",
+                      "natural-language",
+                      "data-unavailable",
+                      "unsupported-structure"
+                    ]
+                  },
+                  "description": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "provenance": {
+                    "$ref": "#/$defs/source"
+                  }
+                }
               }
             },
             "additionalProperties": false
@@ -946,6 +1076,52 @@
         },
         "llmModel": {
           "$ref": "#/$defs/llmModel"
+        },
+        "typeParameters": {
+          "$ref": "#/$defs/typeParameters"
+        },
+        "keys": {
+          "type": "array",
+          "description": "The keys a map-typed option accepts in this overload (empty: none applies here).",
+          "items": {
+            "$ref": "#/$defs/mapKey"
+          }
+        },
+        "dataRole": {
+          "type": "string",
+          "enum": [
+            "response",
+            "predictor",
+            "covariate",
+            "group",
+            "time",
+            "event",
+            "strata",
+            "subject",
+            "cluster",
+            "weight",
+            "offset",
+            "exposure",
+            "frequency",
+            "success-count",
+            "failure-count"
+          ]
+        },
+        "acceptedScales": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "count",
+              "nominal",
+              "survival-time"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
         }
       }
     },
@@ -1029,6 +1205,258 @@
       "type": "string",
       "pattern": "^[a-z0-9-]+/[a-z0-9.-]+$",
       "description": "The OpenRouter model ID that wrote the fields of this object whose provenance is llm (or verified after an llm write)."
+    },
+    "typeParameters": {
+      "type": "object",
+      "description": "The parameters of a parameterized shared type (common-types.json `parameters`) for this use; scripts/rstats-cs/validate.mjs checks them against the declaring type. level-list: count, meaning, valuesFrom.",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "description": "level-list: the number of values, exactly (an integer) or at least ({ min }).",
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "min"
+              ],
+              "properties": {
+                "min": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          ]
+        },
+        "meaning": {
+          "type": "string",
+          "minLength": 1,
+          "description": "level-list: what the order means (common-types.json lists the values)."
+        },
+        "valuesFrom": {
+          "type": "string",
+          "minLength": 1,
+          "description": "level-list: the input whose distinct values are listed: an argument ID, then option or record-field IDs joined by dots (options.group, pilot.status)."
+        }
+      }
+    },
+    "mapKey": {
+      "type": "object",
+      "description": "One key of a map-typed value (such as a levels option): an exact key, or keys taken from an input (the names of a record argument, the columns of a formula's data frame, the positions of a list of factors), with the type of the value under it.",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The exact key."
+        },
+        "keysFrom": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The input the keys come from (an argument ID or a dotted path); the value of each key then comes from the entry it names."
+        },
+        "appliesTo": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Which keys or calls the entry describes (a role of a formula column, a family), in prose until roles are specified."
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Shared type ID of the value under the key (the map's valueType)."
+        },
+        "typeParameters": {
+          "$ref": "#/$defs/typeParameters"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "response",
+            "predictor",
+            "covariate",
+            "group",
+            "time",
+            "event",
+            "strata",
+            "subject",
+            "cluster",
+            "weight",
+            "offset",
+            "exposure",
+            "frequency",
+            "success-count",
+            "failure-count"
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/source"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "key"
+          ],
+          "not": {
+            "required": [
+              "keysFrom"
+            ]
+          }
+        },
+        {
+          "required": [
+            "keysFrom"
+          ],
+          "not": {
+            "required": [
+              "key"
+            ]
+          }
+        }
+      ]
+    },
+    "columnRole": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "selector",
+        "role",
+        "acceptedScales"
+      ],
+      "properties": {
+        "selector": {
+          "$ref": "#/$defs/columnRoleSelector"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "response",
+            "predictor",
+            "covariate",
+            "group",
+            "time",
+            "event",
+            "strata",
+            "subject",
+            "cluster",
+            "weight",
+            "offset",
+            "exposure",
+            "frequency",
+            "success-count",
+            "failure-count"
+          ]
+        },
+        "acceptedScales": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "count",
+              "nominal",
+              "survival-time"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provenance": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "columnRoleSelector": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "side"
+          ],
+          "properties": {
+            "kind": {
+              "const": "formula-side"
+            },
+            "side": {
+              "enum": [
+                "left",
+                "right"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "side"
+          ],
+          "properties": {
+            "kind": {
+              "const": "formula-term-column"
+            },
+            "side": {
+              "const": "right"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "call",
+            "position"
+          ],
+          "properties": {
+            "kind": {
+              "const": "formula-call-argument"
+            },
+            "call": {
+              "enum": [
+                "Surv",
+                "strata",
+                "cluster",
+                "offset",
+                "I",
+                "log",
+                "sqrt",
+                "factor",
+                "poly",
+                "ns",
+                "bs",
+                "cbind"
+              ]
+            },
+            "position": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      ]
     }
   }
 }

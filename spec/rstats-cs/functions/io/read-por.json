@@ -212,7 +212,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "readPor: the file must be given as an ArrayBuffer or a typed array of its bytes"
+        "observedMessage": "readPor: the file must be given as an ArrayBuffer or a typed array of its bytes",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

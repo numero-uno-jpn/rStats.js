@@ -23,7 +23,16 @@
             "tsType": "readonly Counts[]",
             "description": "A table of counts (nonnegative, finite) as an array of rows.",
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "frequency",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: A table of counts (nonnegative, finite) as an array of rows."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -158,7 +167,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -194,7 +216,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the table must have a total above 1"
+        "observedMessage": "the table must have a total above 1",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The lblTest condition compares total, table, at, most across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"the table must have a total above 1\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the column scores do not vary over the observations (all counts lie in one column, so the variance of the statistic is 0)",
@@ -221,7 +248,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the row and column scores must vary over the observations (the variance of the statistic is 0)"
+        "observedMessage": "the row and column scores must vary over the observations (the variance of the statistic is 0)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For lblTest, column, scores, do, vary must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"the row and column scores must vary over the observations (the variance of the statistic is 0)\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alternative is null",
@@ -251,7 +283,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "option 'alternative' of lblTest is null (R's NA); leave it out for its default"
+        "observedMessage": "option 'alternative' of lblTest is null (R's NA); leave it out for its default",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "lblTest condition 2: alternative is explicitly null. Null is not one of the supported alternative labels, so the ordinary form-choice validator must reject it before the function is called.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alternative is not one of \"two.sided\", \"less\" or \"greater\"",
@@ -281,7 +318,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid alternative \"both\" (expected \"two.sided\", \"less\" or \"greater\")"
+        "observedMessage": "invalid alternative \"both\" (expected \"two.sided\", \"less\" or \"greater\")",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

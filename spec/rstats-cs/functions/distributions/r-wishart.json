@@ -129,7 +129,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'scal' must be a square, real matrix"
+        "observedMessage": "'scal' must be a square, real matrix",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(sigma) == 0",
+          "requires": [
+            "sigma"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a row of sigma has a length different from p, so sigma is not square",
@@ -157,7 +169,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'scal' must be a square, real matrix"
+        "observedMessage": "'scal' must be a square, real matrix",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "Sigma must be square, which requires checking the length of every nested row against the outer matrix dimension; the DSL has no row iterator or matrix-shape predicate.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n is negative",
@@ -186,7 +203,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "rWishart: 'n' must be a non-negative integer"
+        "observedMessage": "rWishart: 'n' must be a non-negative integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "n < 0",
+          "requires": [
+            "n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "df is smaller than the matrix dimension p",
@@ -215,7 +244,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "inconsistent degrees of freedom and dimension"
+        "observedMessage": "inconsistent degrees of freedom and dimension",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "df < length(sigma)",
+          "requires": [
+            "df",
+            "sigma"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

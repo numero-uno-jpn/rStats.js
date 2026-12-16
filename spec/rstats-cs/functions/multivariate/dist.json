@@ -237,7 +237,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "distance(): invalid p"
+        "observedMessage": "distance(): invalid p",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.method == \"minkowski\" and not (isFinite(options.p) and options.p > 0)",
+          "requires": [
+            "options.method",
+            "options.p"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method is minkowski and p is NaN",
@@ -269,7 +282,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "dist condition 1 (method is minkowski and p is NaN): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "labels is given with a length different from the number of rows",
@@ -301,7 +319,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "labels must have one entry per row"
+        "observedMessage": "labels must have one entry per row",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "dist condition 2 (labels is given with a length different from the number of rows): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -488,6 +511,7 @@
       "test/cmdscale.test.ts",
       "test/degenerate134-mvsmooth.test.ts",
       "test/dist.test.ts",
+      "test/formatB2146-stage1.test.ts",
       "test/fuzz1351-multivariate-basic.test.ts",
       "test/fuzz1351-multivariate-cmdscale.test.ts",
       "test/fuzz1351-multivariate-mds.test.ts",

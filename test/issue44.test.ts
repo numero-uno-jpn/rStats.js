@@ -9,7 +9,7 @@ const g = [2, 2, "2", "2", 10, 10, "10", "10"];
 describe("issue #44", () => {
   it("makes 2 and \"2\" one group, ordered as text (R 4.5.2)", () => {
     // there were four groups labelled "2", "10", "10", "2"
-    expect(labelledGroups(x, g)).toEqual({ labels: ["10", "2"], groups: [[20, 21, 30, 31], [1, 2, 10, 11]] });
+    expect(labelledGroups(x, g)).toMatchObject({ labels: ["10", "2"], groups: [[20, 21, 30, 31], [1, 2, 10, 11]] });
     const o = onewayTest(x, g);
     expect(o.statistic).toBeCloseTo(24.9344262295081975, 12);
     expect(o.parameter[0]).toBe(1);

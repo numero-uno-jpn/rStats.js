@@ -284,6 +284,11 @@
     "en": "The tau2 interval: \"QP\" (Q-profile), \"J\" (Jackson) or \"BJ\" (Biggerstaff-Jackson); default \"J\" for DL, else \"QP\".",
     "ja": "tau2 の区間です: \"QP\" (Q プロファイル)、\"J\" (Jackson)、または \"BJ\" (Biggerstaff-Jackson)。既定は DL の場合 \"J\"、それ以外は \"QP\" です。"
   },
+  "MetaCommonOptions.studlab#summary": {
+    "hash": "0ab6b756befe",
+    "en": "Optional study labels, one non-empty string per input study. Duplicate labels are allowed.",
+    "ja": "研究ごとのラベルです。入力した研究ごとに 1 つの空でない文字列を指定します。重複を許します。"
+  },
   "MetaInfluenceResult#summary": {
     "hash": "77ca741811bf",
     "en": "Leave-one-out or cumulative estimates of {@link metainf} / {@link metacum}: one step per study, as in meta (from\n1.34.0 also for a study without weight, which before was left out).",
@@ -299,6 +304,11 @@
     "en": "The pooled estimate of each step.",
     "ja": "各ステップの統合推定値です。"
   },
+  "MetaInfluenceResult.action#summary": {
+    "hash": "b5ae40250bab",
+    "en": "The operation represented by each row: omit one study or add one study.",
+    "ja": "各行が表す操作です。研究を1件除外するか、1件追加します。"
+  },
   "MetaInfluenceResult.lower#summary": {
     "hash": "7f9f7039c003",
     "en": "The lower bound of the pooled interval of each step.",
@@ -313,6 +323,16 @@
     "hash": "4623eee90ac8",
     "en": "The standard error of the pooled estimate of each step.",
     "ja": "各ステップの統合推定値の標準誤差です。"
+  },
+  "MetaInfluenceResult.sm#summary": {
+    "hash": "91eedbae8b69",
+    "en": "Summary measure of the pooled estimates.",
+    "ja": "統合推定値の尺度です。"
+  },
+  "MetaInfluenceResult.studlab#summary": {
+    "hash": "944e93761a46",
+    "en": "Study labels, in the order of the leave-one-out or cumulative steps.",
+    "ja": "1 件除外または累積の各ステップに対応する研究ラベルです。"
   },
   "MetaInfluenceResult.tau2#summary": {
     "hash": "cfed0c210587",
@@ -495,9 +515,9 @@
     "ja": "変量効果推定値の標準誤差です (`methodRandomCi` が \"HK\" の場合は Hartung-Knapp のもの)。"
   },
   "MetaResult.sm#summary": {
-    "hash": "2b235ddefd02",
-    "en": "The summary measure of {@link metabin} (`\"RR\"`, `\"OR\"` or `\"RD\"`; absent for the other functions): {@link metabias}' Harbord test uses it.",
-    "ja": "{@link metabin} の要約の尺度です (`\"RR\"`・`\"OR\"`・`\"RD\"`。ほかの関数では持ちません)。{@link metabias} の Harbord の検定が使います。"
+    "hash": "0f3eafcbecb5",
+    "en": "The summary measure of {@link metabin} or, when supplied, {@link metagen}; used by {@link metabias} and formatting.",
+    "ja": "{@link metabin} の要約尺度、または指定した場合の {@link metagen} の要約尺度です。{@link metabias} と表示に使います。"
   },
   "MetaResult.statistic.common#summary": {
     "hash": "5f5e82d50165",
@@ -508,6 +528,11 @@
     "hash": "dd2c0501fa49",
     "en": "The test statistic of the random effect (z, or t with Hartung-Knapp), against the null as `statistic.common`.",
     "ja": "変量効果の検定統計量です (z、または Hartung-Knapp では t)。帰無値は `statistic.common` と同じです。"
+  },
+  "MetaResult.studlab#summary": {
+    "hash": "9d34cbc66c5a",
+    "en": "Study labels in the same order as TE and seTE; omitted when not supplied.",
+    "ja": "`TE` と `seTE` と同じ順序の研究ラベルです。指定しない場合はありません。"
   },
   "MetaResult.tau#summary": {
     "hash": "f3a4372f1d7e",
@@ -574,6 +599,11 @@
     "en": "The result of {@link metaSubgroup}.",
     "ja": "{@link metaSubgroup} の結果です。"
   },
+  "MetaSubgroupResult.I2.w#summary": {
+    "hash": "d076ff05fd65",
+    "en": "I-squared within each subgroup, as a proportion.",
+    "ja": "各サブグループ内の I² です。割合 (0〜1) で表します。"
+  },
   "MetaSubgroupResult.Q.b.common#summary": {
     "hash": "0aeb7e121c19",
     "en": "Q between subgroups, from the common-effect subgroup estimates.",
@@ -634,6 +664,16 @@
     "en": "The subgroup labels, in order of first appearance. A subgroup whose studies all have no weight (an NA estimate or\nstandard error) is kept with k.w 0 and NaN values, as in meta (before 1.34.0 it was left out).",
     "ja": "サブグループのラベルです。最初に現れた順に並べます。研究がすべて重みを持たない (推定値または標準誤差が NA の) サブグループは、meta と同じく k.w が 0、値が NaN のまま残ります (1.34.0 より前は除かれていました)。"
   },
+  "MetaSubgroupResult.lower.common.w#summary": {
+    "hash": "56f4c57a0361",
+    "en": "Lower bound of the common-effect interval for each subgroup.",
+    "ja": "各サブグループの共通効果モデルによる信頼区間の下限です。"
+  },
+  "MetaSubgroupResult.lower.random.w#summary": {
+    "hash": "6a1e137bb606",
+    "en": "Lower bound of the random-effects interval for each subgroup.",
+    "ja": "各サブグループの変量効果モデルによる信頼区間の下限です。"
+  },
   "MetaSubgroupResult.pval.Q.b.common#summary": {
     "hash": "3e42e9a53fee",
     "en": "The p-value of `Q.b.common` (upper tail of chi-square).",
@@ -643,6 +683,11 @@
     "hash": "2b201e335d71",
     "en": "The p-value of `Q.b.random` (upper tail of chi-square).",
     "ja": "`Q.b.random` の p 値です (カイ二乗分布の上側確率)。"
+  },
+  "MetaSubgroupResult.pval.Q.w.common#summary": {
+    "hash": "472a8e08ade3",
+    "en": "The upper-tail chi-square p-value of Q.w.common.",
+    "ja": "Q.w.common のカイ二乗分布の上側確率です。"
   },
   "MetaSubgroupResult.seTE.common.w#summary": {
     "hash": "6260c7422037",
@@ -659,6 +704,11 @@
     "en": "The standard error of the random-effects estimate of each subgroup.",
     "ja": "各サブグループの変量効果推定値の標準誤差です。"
   },
+  "MetaSubgroupResult.sm#summary": {
+    "hash": "8212d2fba8ae",
+    "en": "Summary measure inherited from the overall meta-analysis, when present.",
+    "ja": "全体のメタ分析から引き継いだ尺度です。存在する場合に限ります。"
+  },
   "MetaSubgroupResult.tau2#summary": {
     "hash": "0c4cbc54d01b",
     "en": "The overall tau2 (of `overall`).",
@@ -668,6 +718,16 @@
     "hash": "d5b6c6786839",
     "en": "The between-study variance of each subgroup (the common one with `tauCommon`).",
     "ja": "各サブグループの研究間分散です (`tauCommon` を指定した場合は共通の値)。"
+  },
+  "MetaSubgroupResult.upper.common.w#summary": {
+    "hash": "d4d8a239c83b",
+    "en": "Upper bound of the common-effect interval for each subgroup.",
+    "ja": "各サブグループの共通効果モデルによる信頼区間の上限です。"
+  },
+  "MetaSubgroupResult.upper.random.w#summary": {
+    "hash": "9a8d9f9ce2f3",
+    "en": "Upper bound of the random-effects interval for each subgroup.",
+    "ja": "各サブグループの変量効果モデルによる信頼区間の上限です。"
   },
   "MetaSubgroupResult.warnings#summary": {
     "hash": "545ed73f481a",
@@ -2879,6 +2939,11 @@
     "en": "The side on which studies were filled.",
     "ja": "研究を補完した側です。"
   },
+  "TrimfillResult.studlab#summary": {
+    "hash": "eb7305ea9dfb",
+    "en": "Study labels of the original studies followed by labels for the filled studies.",
+    "ja": "元の研究のラベルに、補完した研究のラベルを続けたものです。"
+  },
   "TrimfillResult.warnings#summary": {
     "hash": "364a6cb71c59",
     "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the meta-analysis given, then\n\"n observation(s) dropped due to missing values\" when it has n studies without weight. (R's warning for fewer than\nthree studies, where it returns NULL, is an error here.)",
@@ -3018,6 +3083,11 @@
     "hash": "7665237e0d91",
     "en": "True when the Q-profile confidence set is empty (both bounds below 0, reported as [0, 0]), as metafor; otherwise\nfalse (before 1.34.1 always false).",
     "ja": "Q-profile の信頼集合が空のとき (両方の限界が 0 未満で、[0, 0] として報告します) は metafor と同じく true、それ以外は\nfalse です (1.34.1 より前は常に false)。"
+  },
+  "confintRma.dataUsage#summary": {
+    "hash": "3c90ef77142d",
+    "en": "The observations used and left out (1.46.0).",
+    "ja": "使った観測と除いた観測です (1.46.0)。"
   },
   "confintRma.digits#summary": {
     "hash": "b14bbb7552f6",
@@ -3365,9 +3435,9 @@
     "ja": "研究単位の効果の推定値。研究ごとに 1 つ。"
   },
   "metagen#@param options": {
-    "hash": "d8eb0d8ec16f",
-    "en": "Common- and random-effects estimation, confidence-interval, and prediction settings.",
-    "ja": "共通効果モデルと変量効果モデルの推定、信頼区間、予測の設定。"
+    "hash": "9b993eebdfa3",
+    "en": "See {@link MetagenOptions}.",
+    "ja": "{@link MetagenOptions} を参照。"
   },
   "metagen#@param seTE": {
     "hash": "23b6e55063ba",
@@ -3450,9 +3520,9 @@
     "ja": "研究ごとの標準偏差で、`n` に対応します。"
   },
   "metamean#summary": {
-    "hash": "c9c02460ade8",
-    "en": "Meta-analysis of single means (meta's `metamean()`): sm \"MRAW\" (default; variance sd^2/n) or \"MLN\" (log mean,\nvariance sd^2 / (n mean^2)). A study with a standard deviation of 0 gets no weight, as in meta: its seTE is NaN\n(R's NA; before 1.34.0 it was 0), it is left out of the pooled values and of k, and R's note \"Studies with\nnon-positive standard deviation get no weight in meta-analysis.\" is returned in `warnings`.\nEquivalent to `meta::metamean()` in R.",
-    "ja": "単一平均のメタ分析です (meta の `metamean()`): sm は \"MRAW\" (既定。分散 sd^2/n) または \"MLN\" (対数平均。分散 sd^2 / (n mean^2)) です。標準偏差が 0 の研究には、meta と同じく重みが付きません: seTE は NaN (R の NA。1.34.0 より前は 0 でした) になり、統合値と k から除かれ、R の注記 \"Studies with non-positive standard deviation get no weight in meta-analysis.\" が `warnings` に返ります。\nR の `meta::metamean()` と同等です。"
+    "hash": "f099352a523b",
+    "en": "Meta-analysis of single means (meta's `metamean()`): sm \"MRAW\" (default; variance sd^2/n) or \"MLN\" (log mean,\nvariance sd^2 / (n mean^2)). A study with a standard deviation of 0 gets no weight, as in meta: its seTE is NaN\n(R's NA; before 1.34.0 it was 0), it is left out of the pooled values and of k, and R's note \"Studies with\nnon-positive standard deviation get no weight in meta-analysis.\" is returned in `warnings`. A missing or infinite\nmean is an error, as a missing value of a study is in the other meta functions (meta leaves the study out; before\n1.46.0 a study with a NaN mean was left out without a word).\nEquivalent to `meta::metamean()` in R.",
+    "ja": "単一平均のメタ分析です (meta の `metamean()`): sm は \"MRAW\" (既定。分散 sd^2/n) または \"MLN\" (対数平均。分散 sd^2 / (n mean^2)) です。標準偏差が 0 の研究には、meta と同じく重みが付きません: seTE は NaN (R の NA。1.34.0 より前は 0 でした) になり、統合値と k から除かれ、R の注記 \"Studies with non-positive standard deviation get no weight in meta-analysis.\" が `warnings` に返ります。平均が欠測または無限大のときはエラーです。ほかの meta の関数で研究の値が欠測のときと同じです (meta はその研究を除きます。1.46.0 より前は、平均が NaN の研究を何も知らせずに除いていました)。\nR の `meta::metamean()` と同等です。"
   },
   "metaprop#@param event": {
     "hash": "6b4321dc9521",
@@ -3624,6 +3694,11 @@
     "en": "Network measures (netmeta's `netmeasures()`): the direct evidence proportion of each comparison, v_network / v_direct\n(0 without direct evidence), for the random-effects model (default, as netmeta when the fit has one) or the\ncommon-effect model. netmeta's mean path length and minimal parallelism are not provided (log 101: not reproduced).\nEquivalent to `netmeta::netmeasures()` in R.",
     "ja": "ネットワーク指標です (netmeta の `netmeasures()`): 各比較の直接エビデンス割合 v_network / v_direct (直接エビデンスがない場合は 0) を求めます。変量効果モデル (既定。netmeta と同じく、当てはめに変量効果モデルがある場合) または共通効果モデルを使用します。netmeta の平均経路長と最小並列性は提供しません (log 101: 再現していません)。\nR の `netmeta::netmeasures()` と同等です。"
   },
+  "netmeasures.dataUsage#summary": {
+    "hash": "3c90ef77142d",
+    "en": "The observations used and left out (1.46.0).",
+    "ja": "使った観測と除いた観測です (1.46.0)。"
+  },
   "netmeasures.proportion#summary": {
     "hash": "1556f76dadd4",
     "en": "The direct evidence proportion of each comparison \"treatment:treatment\" (0 without direct evidence).",
@@ -3784,6 +3859,11 @@
     "en": "The upper bounds of the confidence intervals.",
     "ja": "信頼区間の上限です。"
   },
+  "predictRma.dataUsage#summary": {
+    "hash": "3c90ef77142d",
+    "en": "The observations used and left out (1.46.0).",
+    "ja": "使った観測と除いた観測です (1.46.0)。"
+  },
   "predictRma.pi.lb#summary": {
     "hash": "d874fed636a7",
     "en": "The lower bounds of the prediction intervals.",
@@ -3838,6 +3918,11 @@
     "hash": "27258be47d88",
     "en": "The upper bounds of the confidence intervals.",
     "ja": "信頼区間の上限です。"
+  },
+  "predictRmaMv.dataUsage#summary": {
+    "hash": "3c90ef77142d",
+    "en": "The observations used and left out (1.46.0).",
+    "ja": "使った観測と除いた観測です (1.46.0)。"
   },
   "predictRmaMv.gamma2.level#summary": {
     "hash": "af1e3cce9773",
@@ -3948,6 +4033,11 @@
     "hash": "b0bda362e265",
     "en": "The upper bound of the confidence interval of est (NaN where est is).",
     "ja": "est の信頼区間の上限です (est が NaN なら NaN)。"
+  },
+  "regtest.dataUsage#summary": {
+    "hash": "3c90ef77142d",
+    "en": "The observations used and left out (1.46.0).",
+    "ja": "使った観測と除いた観測です (1.46.0)。"
   },
   "regtest.dfs#summary": {
     "hash": "169550eb7de7",

@@ -138,7 +138,21 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x', 'y' and 'm' must have the same length"
+        "observedMessage": "'x', 'y' and 'm' must have the same length",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not sameLength(x, y) or not sameLength(x, m)",
+          "requires": [
+            "x",
+            "y",
+            "m"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x is not strictly increasing (a repeated or decreasing value, or a difference that is not greater than zero)",
@@ -167,7 +181,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' must be *strictly* increasing (non - NA)"
+        "observedMessage": "'x' must be *strictly* increasing (non - NA)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "Strict increase requires comparing every x[i] with its successor x[i+1]. The DSL has no adjacent-element or monotonic-sequence predicate.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

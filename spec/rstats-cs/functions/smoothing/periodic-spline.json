@@ -24,8 +24,17 @@
             "description": "Numeric predictor values spanning less than one period.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "predictor",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric predictor values spanning less than one period."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -43,8 +52,17 @@
             "description": "Numeric response values corresponding to `x`.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric response values corresponding to `x`."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -208,7 +226,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'ord' must be >= 2"
+        "observedMessage": "'ord' must be >= 2",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.ord < 2",
+          "requires": [
+            "options.ord"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "there are fewer points than the order ord",
@@ -238,7 +268,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "at least 4 points are needed"
+        "observedMessage": "at least 4 points are needed",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(x) < options.ord",
+          "requires": [
+            "x",
+            "options.ord"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the range of x is not below the period",
@@ -272,7 +315,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the range of 'x' values exceeds one period"
+        "observedMessage": "the range of 'x' values exceeds one period",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The condition compares max(x) - min(x) with the period. The DSL has no min/max reduction over the x vector.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the period is not strictly positive",
@@ -306,7 +354,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the range of 'x' values exceeds one period"
+        "observedMessage": "the range of 'x' values exceeds one period",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.period <= 0",
+          "requires": [
+            "options.period"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

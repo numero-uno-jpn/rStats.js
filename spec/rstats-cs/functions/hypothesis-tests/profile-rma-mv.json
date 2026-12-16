@@ -342,7 +342,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -420,7 +433,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The profileRmaMv check requires requested, component, number, does as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"has no\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "steps is a number smaller than 2",
@@ -491,7 +509,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Argument 'steps' must be >= 2."
+        "observedMessage": "Argument 'steps' must be >= 2.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The profileRmaMv condition concerns steps, number, smaller in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"Argument 'steps' must be >= 2.\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

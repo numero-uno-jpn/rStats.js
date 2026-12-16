@@ -301,7 +301,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'k' must be in 1..n-1"
+        "observedMessage": "'k' must be in 1..n-1",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The upper bound for k is the number of objects in the distance representation minus one; that object count is not available as a fixed scalar field.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "niter is not an integer or is negative",
@@ -338,7 +343,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'niter' must be a non-negative integer"
+        "observedMessage": "'niter' must be a non-negative integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isInteger(options.niter) or options.niter < 0",
+          "requires": [
+            "options.niter"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "magic is not finite or lies outside (0, 0.5]",
@@ -375,7 +392,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'magic' must be in (0, 0.5]"
+        "observedMessage": "'magic' must be in (0, 0.5]",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(options.magic) or options.magic <= 0 or options.magic > 0.5",
+          "requires": [
+            "options.magic"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "tol is not finite or is not positive",
@@ -412,7 +441,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'tol' must be positive"
+        "observedMessage": "'tol' must be positive",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isFinite(options.tol) and options.tol > 0)",
+          "requires": [
+            "options.tol"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the initial configuration does not have n rows of k columns",
@@ -459,7 +500,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid initial configuration"
+        "observedMessage": "invalid initial configuration",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "sammon condition 4 (the initial configuration does not have n rows of k columns): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the initial configuration contains a non-finite value",
@@ -512,7 +558,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "initial configuration must be finite"
+        "observedMessage": "initial configuration must be finite",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(options.y)",
+          "requires": [
+            "options.y"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "two rows of the initial configuration are identical",
@@ -563,7 +621,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "duplicate points in initial configuration"
+        "observedMessage": "duplicate points in initial configuration",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "sammon condition 6 (two rows of the initial configuration are identical): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -745,6 +808,7 @@
     "tests": [
       "test/ca-acf-sammon-numerics.test.ts",
       "test/check1351Fixes-p2g.test.ts",
+      "test/formatB2146-stage1.test.ts",
       "test/fuzz1351-multivariate-mds.test.ts",
       "test/resultWarnings134.test.ts",
       "test/sammon.test.ts"

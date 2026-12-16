@@ -24,8 +24,17 @@
             "description": "Input time-series observations.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Input time-series observations."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -243,7 +252,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "tsFilter: the filter is longer than the series"
+        "observedMessage": "tsFilter: the filter is longer than the series",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "(options.method == null or options.method == \"convolution\") and length(f) > length(x)",
+          "requires": [
+            "f",
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains a key that is not a known tsFilter option",
@@ -271,7 +293,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for tsFilter (known: method, sides, circular, init)"
+        "observedMessage": "unknown option 'foo' for tsFilter (known: method, sides, circular, init)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

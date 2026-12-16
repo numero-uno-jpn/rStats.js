@@ -180,9 +180,9 @@
     "ja": "データにおける各行の度数です (R の `.wgt.`)。"
   },
   "EmmList#summary": {
-    "hash": "ec9981c4a267",
-    "en": "The result of {@link emmeans} with a two-sided formula `\"method ~ specs\"` (R's emm_list): the means and their\ncontrasts by the method.",
-    "ja": "両辺の式 `\"method ~ specs\"` を与えたときの {@link emmeans} の結果です (R の emm_list): 平均と、その method による\n対比です。"
+    "hash": "9ace4f548d76",
+    "en": "The result of {@link emmeans} with a two-sided formula `\"method ~ specs\"` (R's emm_list): the means and their\ncontrasts by the method. The list has no `dataUsage` of its own (a field beside the grids could be taken for one of\nthem): each grid has the fit's counts.",
+    "ja": "両辺の式 `\"method ~ specs\"` を与えたときの {@link emmeans} の結果です (R の emm_list): 平均と、その method による\n対比です。\nリスト自体には `dataUsage` を持たせません (グリッドと並ぶ欄は、グリッドの 1 つと取り違えられるおそれがあるため)。\n各グリッドが当てはめの数を持ちます。"
   },
   "EmmList.contrasts#summary": {
     "hash": "d7e917262e37",
@@ -415,9 +415,9 @@
     "ja": "予測区間とバイアス補正に使う sqrt(tau^2) です (既定: tau^2 を 1 つ持つ当てはめのもの)。"
   },
   "EmtrendsList#summary": {
-    "hash": "ea5527917aa6",
-    "en": "The result of {@link emtrends} with a two-sided formula `\"method ~ specs\"` (R's emm_list): the trends and their\ncontrasts by the method.",
-    "ja": "両辺の式 `\"method ~ specs\"` を与えたときの {@link emtrends} の結果です (R の emm_list): 傾きと、その method による\n対比です。"
+    "hash": "dd03c59f4e41",
+    "en": "The result of {@link emtrends} with a two-sided formula `\"method ~ specs\"` (R's emm_list): the trends and their\ncontrasts by the method. The list has no `dataUsage` of its own (a field beside the grids could be taken for one of\nthem): each grid has the fit's counts.",
+    "ja": "両辺の式 `\"method ~ specs\"` を与えたときの {@link emtrends} の結果です (R の emm_list): 傾きと、その method による\n対比です。\nリスト自体には `dataUsage` を持たせません (グリッドと並ぶ欄は、グリッドの 1 つと取り違えられるおそれがあるため)。\n各グリッドが当てはめの数を持ちます。"
   },
   "EmtrendsList.contrasts#summary": {
     "hash": "9454cf22db28",

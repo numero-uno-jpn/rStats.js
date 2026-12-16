@@ -172,3 +172,31 @@ describe("pageTest", () => {
     console.info(`pageTest 100,000 blocks: ${(performance.now() - start).toFixed(1)} ms`);
   });
 });
+
+describe("pageTest formula form: naAction (1.46.0)", () => {
+  // experiments/levels146/09-fixes/01-pagetest.txt: PMCMRplus's pageTest has no formula form; the formula form follows
+  // friedmanTest's and quadeTest's (R's friedman.test: na.omit, then the design check; na.fail: "missing values in object")
+  const g = Array.from({ length: 15 }, (_, i) => ["a", "b", "c"][i % 3]!);
+  const b = Array.from({ length: 15 }, (_, i) => `B${Math.floor(i / 3) + 1}`);
+  const withoutBlock = [1.2, 2.3, 3.1, NaN, NaN, NaN, 1.5, 1.9, 2.7, 1.1, 2.2, 3.9, 0.7, 2.5, 3.3];
+  const oneMissing = [1.2, 2.3, 3.1, 0.9, NaN, 3.5, 1.5, 1.9, 2.7, 1.1, 2.2, 3.9, 0.7, 2.5, 3.3];
+
+  it("omit (default): the rows dropped, then the blocks checked; R's value without the block (2.65165042944955)", () => {
+    const r = pageTest("y ~ g | b", { y: withoutBlock, g, b });
+    expect(r.statistic).toBeCloseTo(2.65165042944955, 13);
+    expect(r.dataUsage).toEqual({
+      unit: "row", nInput: 15, nUsed: 12, dropped: [{ reason: "missing", variable: "y", count: 3, rows: [3, 4, 5] }],
+      parts: { block: { unit: "block", nInput: 4, nUsed: 4, dropped: [] } },
+    });
+    expect(pageTest("y ~ g | b", { y: withoutBlock, g, b }, { naAction: "omit" }).statistic).toBe(r.statistic);
+    expect(() => pageTest("y ~ g | b", { y: oneMissing, g, b })).toThrow("not an unreplicated complete block design");
+  });
+
+  it("fail: a missing value is an error, as R's na.fail; an unknown value is refused", () => {
+    expect(() => pageTest("y ~ g | b", { y: withoutBlock, g, b }, { naAction: "fail" })).toThrow("missing values in object");
+    expect(() => pageTest("y ~ g | b", { y: oneMissing, g, b }, { naAction: "fail" })).toThrow("missing values in object");
+    const full = oneMissing.map((v) => (Number.isNaN(v) ? 2.8 : v));
+    expect(pageTest("y ~ g | b", { y: full, g, b }, { naAction: "fail" }).statistic).toBeCloseTo(3.00416377715996, 13);
+    expect(() => pageTest("y ~ g | b", { y: full, g, b }, { naAction: "exclude" as "fail" })).toThrow(/naAction/);
+  });
+});

@@ -135,6 +135,32 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: TestNaActionOptions): ChisqStatTestResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "group",
+            "acceptedScales": [
+              "nominal",
+              "ordinal",
+              "binary"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -161,7 +187,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -194,7 +233,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'y' must have at least two complete rows and two columns"
+        "observedMessage": "'y' must have at least two complete rows and two columns",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For friedmanTest, matrix, fewer, two, complete must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'y' must have at least two complete rows and two columns\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a formula variable has a missing value and naAction is \"fail\"",
@@ -241,7 +285,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing values in object"
+        "observedMessage": "missing values in object",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For friedmanTest, formula, variable, missing, value must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"missing values in object\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a group-block combination occurs more than once, so the design is not an unreplicated complete block design",
@@ -279,7 +328,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "not an unreplicated complete block design"
+        "observedMessage": "not an unreplicated complete block design",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For friedmanTest, group, block, combination, occurs must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"not an unreplicated complete block design\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -450,6 +504,7 @@
   "verification": {
     "tests": [
       "test/argumentErrorTypes.test.ts",
+      "test/dataUsage146.test.ts",
       "test/degenerate134-htest.test.ts",
       "test/formulaTests.test.ts",
       "test/fuzz135-htest.test.ts",

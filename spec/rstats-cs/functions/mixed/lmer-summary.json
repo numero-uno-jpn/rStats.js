@@ -106,7 +106,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -165,7 +178,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "ddf must be \"Satterthwaite\" or \"lme4\", not \"kr\""
+        "observedMessage": "ddf must be \"Satterthwaite\" or \"lme4\", not \"kr\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "ddf is restricted to the documented denominator-degrees-of-freedom methods; validate it with the ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "ddf is null",
@@ -214,7 +232,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.ddf == null",
+          "requires": [
+            "options.ddf"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options is not a plain object (here an array)",
@@ -262,7 +292,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "options must be an object"
+        "observedMessage": "options must be an object",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "options must be a plain object; reject null, arrays, and other container types in the ordinary schema validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains a key that is not a known option of lmerSummary",
@@ -312,7 +347,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for lmerSummary (known: ddf)"
+        "observedMessage": "unknown option 'foo' for lmerSummary (known: ddf)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "lmerSummary accepts only its declared option keys; reject unknown keys in the ordinary schema validator.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -211,7 +211,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "runLength must be a positive integer"
+        "observedMessage": "runLength must be a positive integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.runLength < 1 or not isInteger(options.runLength)",
+          "requires": [
+            "options.runLength"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "runLength is not an integer (fractional here)",
@@ -249,7 +261,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "runLength must be a positive integer"
+        "observedMessage": "runLength must be a positive integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isInteger(options.runLength)",
+          "requires": [
+            "options.runLength"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "runLength is NaN",
@@ -288,7 +312,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(options.runLength)",
+          "requires": [
+            "options.runLength"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the limits argument contains an unknown key",
@@ -324,7 +360,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for shewhartRules (known: lcl, ucl)"
+        "observedMessage": "unknown option 'foo' for shewhartRules (known: lcl, ucl)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "the limits argument contains an unknown key: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

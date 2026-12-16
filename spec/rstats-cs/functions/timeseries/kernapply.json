@@ -317,7 +317,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' is shorter than kernel 'k'"
+        "observedMessage": "'x' is shorter than kernel 'k'",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The required window length is derived from the kernel's support parameter m as 2m + 1, then compared with the series length. The kernel support metadata is not exposed as a fixed scalar path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the series is shorter than the kernel window 2m + 1 when circular is true",
@@ -350,7 +355,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' is shorter than kernel 'k'"
+        "observedMessage": "'x' is shorter than kernel 'k'",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For circular application, the same derived kernel window 2m + 1 is compared with the series length. This still requires extracting the kernel's support parameter from its object representation.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

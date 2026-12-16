@@ -37,7 +37,7 @@
           {
             "id": "newdata",
             "position": 2,
-            "type": "numeric-vector-or-rows",
+            "type": "numeric-matrix-or-vector",
             "required": true,
             "tsType": "MatrixInput | Sample",
             "description": "New observations with columns in the same order as the fitted data; a vector is treated as one row.",
@@ -126,7 +126,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "princompPredict: the fit has no centre (it was made from 'covmat')"
+        "observedMessage": "princompPredict: the fit has no centre (it was made from 'covmat')",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "princompPredict condition 0 (the fit was made from a covariance matrix and has no centre): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

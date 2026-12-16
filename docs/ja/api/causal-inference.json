@@ -15,9 +15,9 @@
     "ja": "推定対象です。分母の SD をこれで決めます。`\"ATO\"` には重みが必要です。既定は `match` または `weightit` のもので、なければ 2 群の併合した SD です (cobalt の `s.d.denom = \"pooled\"`。`\"ATE\"` と同じ)。"
   },
   "BalTabOptions.levels#summary": {
-    "hash": "20a982920098",
-    "en": "The order of the levels of string covariates (R's factor levels); default code-point order.",
-    "ja": "文字列の共変量の水準の順序です (R の因子の水準)。既定はコードポイント順です。"
+    "hash": "46c6876e4196",
+    "en": "The order of the levels of string covariates (R's factor levels), keyed by the covariate's name; default\ncode-point order. The key `tr` (1.46.0) is the treatment instead, `{ tr: [<control value>, <treated value>] }`\n(values matched by their text, the empty string missing; any value not listed is an error).",
+    "ja": "文字列の共変量の水準の順序です (R の因子の水準)。共変量の名前を鍵にします。既定は\nコードポイント順です。鍵 `tr` (1.46.0) は代わりに処置を表し、`{ tr: [<control value>, <treated value>] }` で与えます\n(値は文字で照合し、空文字は欠測です。並べていない値はエラーです)。"
   },
   "BalTabOptions.match#summary": {
     "hash": "b7473741df33",
@@ -188,6 +188,11 @@
     "hash": "93fe4abf2c97",
     "en": "The estimand (default `\"ATT\"`): the treated units are matched (ATT), the controls (ATC), or both (ATE).",
     "ja": "推定対象です (既定は `\"ATT\"`)。処置群の単位にマッチさせる (ATT)、対照群の単位にマッチさせる (ATC)、両方 (ATE) のいずれかです。"
+  },
+  "MatchOptions.levels#summary": {
+    "hash": "b0bd8aebe188",
+    "en": "The values of the treatment in order, `{ tr: [<control value>, <treated value>] }`, as R's `factor(tr, levels =\n...)` (values matched by their text, so `1` and `\"1\"` are one value; the empty string is missing): `tr` may then\nhold any two labels (strings, numbers, booleans), coded 0/1 by them. Any value not listed is an error.",
+    "ja": "処置の値を順に並べたものです。`{ tr: [<control value>, <treated value>] }` で、R の `factor(tr, levels =\n...)` と同じです (値は文字で照合するので、`1` と `\"1\"` は同じ値です。空文字は欠測です)。このとき `tr` は\n任意の 2 つのラベル (文字列、数値、真偽値) でよく、それぞれ 0/1 に符号化します。並べていない値はエラーです。"
   },
   "MatchResult#summary": {
     "hash": "c7f795cc7c87",
@@ -824,6 +829,11 @@
     "en": "Treat `x` as categorical (tableone's `factorVars`): numbers or strings as levels. Default false.",
     "ja": "`x` をカテゴリ変数として扱います (tableone の `factorVars`)。数値または文字列を水準とします。既定は false です。"
   },
+  "TableOneSmdOptions.levels#summary": {
+    "hash": "87d2813e0d87",
+    "en": "The two groups in order, `{ group: [<first>, <second>] }`, as R's `factor(group, levels = ...)` (values matched by\ntheir text; the empty string is missing): any other value is an error. (The SMD is the same in either order.)",
+    "ja": "2 つの群を順に並べたもので、`{ group: [<first>, <second>] }` です。R の `factor(group, levels = ...)` と同じです (値は\n文字で照合し、空文字は欠測です)。ほかの値はエラーです。(SMD はどちらの順序でも同じです。)"
+  },
   "TrimWeightsOptions#summary": {
     "hash": "ce3e27708c26",
     "en": "Options of {@link trimWeights}. Equivalent to the arguments of WeightIt's `trim()`.",
@@ -833,6 +843,11 @@
     "hash": "c5af5c1365e3",
     "en": "Below 1: the quantile (type 3) of the weights at which they are capped (0.99 caps the top 1%; below 0.5 it is\nread as 1 − `at`, as R); 1 or more: the number of largest weights set to the next largest (above half the units it\nis read as the number of units less `at`; as many as the units or more: no trimming, with R's warning).",
     "ja": "1 未満のとき: 重みを抑える分位点 (type 3) です (0.99 なら上位 1% を抑えます。R と同じく 0.5 未満は 1 − `at` と読みます)。1 以上のとき: 次に大きい重みにそろえる、最も大きい重みの個数です (単位の数の半分を超えるときは単位の数から `at` を引いた数と読み、単位の数以上なら R の警告を出して切り詰めません)。"
+  },
+  "TrimWeightsOptions.levels#summary": {
+    "hash": "206b239393df",
+    "en": "The values of `treat` in order, `{ treat: [<control value>, <treated value>] }`, as weightit's `levels.tr`.",
+    "ja": "`treat` の値を順に並べたもので、`{ treat: [<control value>, <treated value>] }` です。weightit の `levels.tr` と同じです。"
   },
   "TrimWeightsOptions.lower#summary": {
     "hash": "0c9b9dd69375",
@@ -949,6 +964,11 @@
     "en": "The estimand (default `\"ATE\"`). ipt and ebal do not allow `\"ATO\"`.",
     "ja": "推定対象です (既定は `\"ATE\"`)。ipt と ebal は `\"ATO\"` を受け付けません。"
   },
+  "WeightitOptions.levels#summary": {
+    "hash": "b0bd8aebe188",
+    "en": "The values of the treatment in order, `{ tr: [<control value>, <treated value>] }`, as R's `factor(tr, levels =\n...)` (values matched by their text, so `1` and `\"1\"` are one value; the empty string is missing): `tr` may then\nhold any two labels (strings, numbers, booleans), coded 0/1 by them. Any value not listed is an error.",
+    "ja": "処置の値を順に並べたものです。`{ tr: [<control value>, <treated value>] }` で、R の `factor(tr, levels =\n...)` と同じです (値は文字で照合するので、`1` と `\"1\"` は同じ値です。空文字は欠測です)。このとき `tr` は\n任意の 2 つのラベル (文字列、数値、真偽値) でよく、それぞれ 0/1 に符号化します。並べていない値はエラーです。"
+  },
   "WeightitOptions.link#summary": {
     "hash": "1ad9cd8e3c05",
     "en": "The link of the propensity score model: `\"logit\"` (default), `\"probit\"`, `\"cauchit\"` or `\"cloglog\"` for glm,\n`\"logit\"` or `\"probit\"` for cbps, `\"logit\"` for ipt; ebal has none.",
@@ -1040,9 +1060,9 @@
     "ja": "省略可能なマッチングまたは重み付けの結果と、バランス表示の設定。"
   },
   "balTab#@param tr": {
-    "hash": "fab7c4623f07",
-    "en": "the binary treatment assignment, one value per unit.",
-    "ja": "二値の処理割り付けです。単位ごとに 1 つの値を持ちます。"
+    "hash": "478ef8512bf9",
+    "en": "the binary treatment assignment, one value per unit (0/1 or booleans; with `levels.tr`, any two values).",
+    "ja": "二値の処理割り付けです。単位ごとに 1 つの値を持ちます (0/1 または真偽値。`levels.tr` を与えれば任意の 2 つの値)。"
   },
   "balTab#summary": {
     "hash": "bde0b740d0c4",

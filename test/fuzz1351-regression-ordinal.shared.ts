@@ -137,7 +137,7 @@ export const CALLS: Record<string, FuzzCall> = {
       if (raw.newdata !== undefined) o.newdata = newdataOf(raw.newdata);
       const f = clm(`y ~ ${rhs(i)}`, dataOf(i));
       const p = clmPredict(f, o) as unknown as Record<string, unknown>;
-      return { ...Object.fromEntries(Object.entries(p).filter(([k]) => k !== "warnings").map(([k, v]) => [k, (v as unknown[]).flat()])), dev: -2 * f.logLik, warnings: both(f.warnings, (p.warnings as string[] | undefined) ?? []) };
+      return { ...Object.fromEntries(Object.entries(p).filter(([k]) => k !== "warnings" && k !== "dataUsage").map(([k, v]) => [k, (v as unknown[]).flat()])), dev: -2 * f.logLik, warnings: both(f.warnings, (p.warnings as string[] | undefined) ?? []) };
     },
   },
   "confint.clm": {

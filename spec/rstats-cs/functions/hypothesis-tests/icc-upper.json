@@ -169,7 +169,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -196,7 +209,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' must be a matrix (an array of rows)"
+        "observedMessage": "'x' must be a matrix (an array of rows)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The ICC condition compares x, matrix, empty, array across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"'x' must be a matrix (an array of rows)\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x contains a missing rating while lmer is false",
@@ -228,7 +246,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' contains missing ratings: only the REML path (lmer: true) accepts them (psych's ANOVA path fails)"
+        "observedMessage": "'x' contains missing ratings: only the REML path (lmer: true) accepts them (psych's ANOVA path fails)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The missing-rating condition applies only when `lmer` is false. A bare `anyMissing(x)` also flags missing ratings on the `lmer: true` path that explicitly accepts them; retain the conditional rule in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x contains an infinite rating",
@@ -257,7 +280,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' contains infinite ratings"
+        "observedMessage": "'x' contains infinite ratings",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The ICC condition is based on the retained set after x, contains, infinite, rating are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"'x' contains infinite ratings\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x has a single subject",
@@ -280,7 +308,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "at least 2 subjects and 2 raters are needed"
+        "observedMessage": "at least 2 subjects and 2 raters are needed",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For ICC, x, single, subject must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"at least 2 subjects and 2 raters are needed\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "every rating is equal",
@@ -307,7 +340,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "all ratings are equal"
+        "observedMessage": "all ratings are equal",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The ICC condition depends on the derived quantity every, rating, equal after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"all ratings are equal\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "every subject has identical ratings but the ratings are not all equal",
@@ -334,7 +372,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "every subject has the same ratings: the coefficients are undefined"
+        "observedMessage": "every subject has the same ratings: the coefficients are undefined",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For ICC, every, subject, identical, ratings must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"every subject has the same ratings: the coefficients are undefined\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alpha is outside (0, 1)",
@@ -364,7 +407,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'alpha' must be a single number in (0, 1)"
+        "observedMessage": "'alpha' must be a single number in (0, 1)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.alpha <= 0 or options.alpha >= 1",
+          "requires": [
+            "options.alpha"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "lmer is not a boolean",
@@ -394,7 +449,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'lmer' must be true or false"
+        "observedMessage": "'lmer' must be true or false",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -147,7 +147,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid argument 'n'"
+        "observedMessage": "invalid argument 'n'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(n) or n <= -1 or n >= 2147483648",
+          "requires": [
+            "n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the sum of r differs from the sum of c",
@@ -173,7 +185,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "arguments 'r' and 'c' must have the same sums"
+        "observedMessage": "arguments 'r' and 'c' must have the same sums",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The condition compares sum(r) with sum(c). The DSL has no vector sum/reduction predicate for either margin vector.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the grand total is above 2147483647",
@@ -198,7 +215,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The grand total is the sum of the row margins (or column margins); the DSL has no sum/reduction predicate to calculate it before comparing with 2147483647.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n is at least 1 and the grand total is above 2^24 (16777216)",
@@ -224,7 +246,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the sum of 'r' must be at most 16777216 (2^24) to generate tables"
+        "observedMessage": "the sum of 'r' must be at most 16777216 (2^24) to generate tables",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The grand total is the sum of the row or column margins; the DSL has no sum/reduction predicate to compare it with 2^24 when n>=1.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -24,8 +24,17 @@
             "description": "Study sample sizes.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "frequency",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: Study sample sizes."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -93,6 +102,24 @@
             "default": {},
             "description": "Effect-measure, null-effect, and meta-analysis settings; `sm` selects raw means (`\"MRAW\"`) or log means (`\"MLN\"`).",
             "options": [
+              {
+                "id": "studlab",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "Optional study labels, one non-empty string per input study. Duplicate labels are allowed.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
               {
                 "id": "methodTau",
                 "type": "string",
@@ -329,12 +356,12 @@
     ]
   },
   "semantics": {
-    "summary": "Meta-analysis of single means (meta's `metamean()`): sm \"MRAW\" (default; variance sd^2/n) or \"MLN\" (log mean,\nvariance sd^2 / (n mean^2)). A study with a standard deviation of 0 gets no weight, as in meta: its seTE is NaN\n(R's NA; before 1.34.0 it was 0), it is left out of the pooled values and of k, and R's note \"Studies with\nnon-positive standard deviation get no weight in meta-analysis.\" is returned in `warnings`.\nEquivalent to `meta::metamean()` in R.",
+    "summary": "Meta-analysis of single means (meta's `metamean()`): sm \"MRAW\" (default; variance sd^2/n) or \"MLN\" (log mean,\nvariance sd^2 / (n mean^2)). A study with a standard deviation of 0 gets no weight, as in meta: its seTE is NaN\n(R's NA; before 1.34.0 it was 0), it is left out of the pooled values and of k, and R's note \"Studies with\nnon-positive standard deviation get no weight in meta-analysis.\" is returned in `warnings`. A missing or infinite\nmean is an error, as a missing value of a study is in the other meta functions (meta leaves the study out; before\n1.46.0 a study with a NaN mean was left out without a word).\nEquivalent to `meta::metamean()` in R.",
     "details": [
       "A study with a standard deviation of 0 gets no weight: its seTE is NaN, it is excluded from the pooled values and from k, and the note 'Studies with non-positive standard deviation get no weight in meta-analysis.' is returned in warnings.",
       "The default nullEffect of NaN means no test is performed, so statistic.common, pval.common, statistic.random and pval.random are NaN; a finite nullEffect is given on the data scale and transformed as the studies are.",
       "The level option affects only the study-level intervals; levelMa, levelPredict and levelHetstat keep their own defaults of 0.95 whatever level is.",
-      "The sd values must be finite and non-negative; n and mean are converted with naNumbers before the check."
+      "The sd values must be finite and non-negative, and the means finite (a missing mean is an error, 1.46.0); n and mean are converted with naNumbers before the check."
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
@@ -344,7 +371,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -382,7 +422,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "metamean: sd must be finite and non-negative"
+        "observedMessage": "metamean: sd must be finite and non-negative",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The metamean condition depends on the derived quantity standard, deviation, negative after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"metamean: sd must be finite and non-negative\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a standard deviation is infinite",
@@ -413,7 +458,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "metamean: sd must be finite and non-negative"
+        "observedMessage": "metamean: sd must be finite and non-negative",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The metamean condition is based on the retained set after standard, deviation, infinite are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"metamean: sd must be finite and non-negative\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a standard deviation is NaN",
@@ -444,7 +494,41 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "metamean: sd must be finite and non-negative"
+        "observedMessage": "metamean: sd must be finite and non-negative",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The metamean condition is based on the retained set after standard, deviation, NaN are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"metamean: sd must be finite and non-negative\".",
+          "provenance": "llm"
+        }
+      },
+      {
+        "when": "a mean is missing (NaN, null) or infinite (1.46.0; meta leaves the study out, D1425)",
+        "message": "metamean: means must be finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              10,
+              20
+            ],
+            [
+              1,
+              {
+                "$num": "NaN"
+              }
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "observedMessage": "metamean: means must be finite",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The metamean condition is based on the retained set after mean, missing, NaN, infinite are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"metamean: means must be finite\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -959,6 +1043,7 @@
   },
   "verification": {
     "tests": [
+      "test/dataUsage146.test.ts",
       "test/fix135-meta.test.ts",
       "test/fuzz135-meta.test.ts",
       "test/meta.test.ts",

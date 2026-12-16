@@ -204,7 +204,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -274,7 +287,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'type' should be one of \"prob\", \"class\", \"cum.prob\", \"linear.predictor\""
+        "observedMessage": "'type' should be one of \"prob\", \"class\", \"cum.prob\", \"linear.predictor\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "level is 1",
@@ -335,7 +353,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'level' must be in (0, 1)"
+        "observedMessage": "'level' must be in (0, 1)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.level == 1",
+          "requires": [
+            "options.level"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "level is 0",
@@ -396,7 +426,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'level' must be in (0, 1)"
+        "observedMessage": "'level' must be in (0, 1)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.level == 0",
+          "requires": [
+            "options.level"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the response in newdata has a level that is not a category of the fit",
@@ -467,7 +509,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the response in newdata has the level 'zz', which is not a category of the fit"
+        "observedMessage": "the response in newdata has the level 'zz', which is not a category of the fit",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "clmPredict condition 3 (the response in newdata has a level that is not a category of the fit): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the number of rows in newdata cannot be determined because it has no columns",
@@ -528,7 +575,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "cannot determine the number of rows in newdata"
+        "observedMessage": "cannot determine the number of rows in newdata",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "clmPredict condition 4 (the number of rows in newdata cannot be determined because it has no columns): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -772,6 +824,7 @@
     "tests": [
       "test/check1351Fixes-p3b.test.ts",
       "test/guide03.test.ts",
+      "test/levels146Same.test.ts",
       "test/ordinal125.test.ts",
       "test/ordinal125edge.test.ts",
       "test/regression1443b.test.ts"

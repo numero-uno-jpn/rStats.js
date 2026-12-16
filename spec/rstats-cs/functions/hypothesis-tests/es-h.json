@@ -127,7 +127,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "p1 and p2 must be probabilities in [0, 1]"
+        "observedMessage": "p1 and p2 must be probabilities in [0, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "p1 < 0 or p1 > 1",
+          "requires": [
+            "p1"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "p2 is outside [0, 1]",
@@ -146,7 +158,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "p1 and p2 must be probabilities in [0, 1]"
+        "observedMessage": "p1 and p2 must be probabilities in [0, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "p2 < 0 or p2 > 1",
+          "requires": [
+            "p2"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

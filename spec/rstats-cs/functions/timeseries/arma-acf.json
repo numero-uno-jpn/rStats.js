@@ -183,7 +183,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "empty model supplied"
+        "observedMessage": "empty model supplied",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(ar) == 0 and length(ma) == 0",
+          "requires": [
+            "ar",
+            "ma"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a coefficient is NaN or infinite",
@@ -208,7 +221,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing or infinite coefficients"
+        "observedMessage": "missing or infinite coefficients",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(ar) or not allFinite(ma)",
+          "requires": [
+            "ar",
+            "ma"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the AR part has a root inside or on the unit circle",
@@ -229,7 +255,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'ar' part of model is not stationary"
+        "observedMessage": "'ar' part of model is not stationary",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The check requires computing roots of the AR polynomial and determining whether any root lies inside or on the unit circle.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.lagMax is negative",
@@ -253,7 +284,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'lagMax' must be non-negative"
+        "observedMessage": "'lagMax' must be non-negative",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.lagMax < 0",
+          "requires": [
+            "options.lagMax"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

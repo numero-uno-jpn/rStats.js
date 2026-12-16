@@ -246,11 +246,12 @@ describe("F4: empty input gives a meaningful error, not the engine's (R's messag
 });
 
 describe("the review of the changes of 1.44.1 (experiments/debug144-review-diff144.md)", () => {
-  it("D2: qccGroups leaves out a row with a null label, as R's NA; a NaN label is a group of its own, last, as R", () => {
+  it("D2: qccGroups leaves out a row with a null label, as R's NA; a NaN label too (1.46.0, D1494: R's NaN is a group)", () => {
     // R 4.6.2 (experiments/debug144-d2-probe.txt)
     expect(qccGroups([10, 20, 30, 40, 50], [1, null, 2, 2, 1] as never)).toEqual({ names: ["1", "2"], groups: [[10, 50], [30, 40]] });
     expect(qccGroups([10, 20, 30, 40, 50], ["a", null, "b", "b", "a"] as never)).toEqual({ names: ["a", "b"], groups: [[10, 50], [30, 40]] });
-    expect(qccGroups([10, 20, 30, 40, 50], [1, NaN, 2, 2, 1])).toEqual({ names: ["1", "2", "NaN"], groups: [[10, 50], [30, 40], [20, NaN]] });
+    // from 1.44.1 to 1.45.1 a group "NaN", as R's NaN; 1.46.0 reads NaN as R's NA (test/qccGroups146.test.ts)
+    expect(qccGroups([10, 20, 30, 40, 50], [1, NaN, 2, 2, 1])).toEqual({ names: ["1", "2"], groups: [[10, 50], [30, 40]] });
   });
   it("D4: lmerPredict and glmerPredict take newdata's rows from the variables the model uses, as lm", () => {
     const subj = ["a", "a", "b", "b", "c", "c", "d", "d"];

@@ -252,7 +252,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "exactly one of n1, n2, d, power, and sig.level must be NULL"
+        "observedMessage": "exactly one of n1, n2, d, power, and sig.level must be NULL",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For pwrT2nTest, more, one, n1, n2 must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"exactly one of n1, n2, d, power, and sig.level must be NULL\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n1 is less than 2",
@@ -274,7 +279,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "number of observations in the first group must be at least 2"
+        "observedMessage": "number of observations in the first group must be at least 2",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The pwrT2nTest condition concerns n1, less in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"number of observations in the first group must be at least 2\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n2 is less than 2",
@@ -296,7 +306,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "number of observations in the second group must be at least 2"
+        "observedMessage": "number of observations in the second group must be at least 2",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The pwrT2nTest condition concerns n2, less in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"number of observations in the second group must be at least 2\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alternative is not an unambiguous match for two.sided, less or greater",
@@ -319,7 +334,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “two.sided”, “less”, “greater”"
+        "observedMessage": "'arg' should be one of “two.sided”, “less”, “greater”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "alternative is not an unambiguous match for two.sided, less or greater: this requires data-structure inspection or a computation outside the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alternative is null",
@@ -341,7 +361,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "pwrT2nTest condition 4: alternative is explicitly null. Null is not one of the supported alternative labels, so the ordinary form-choice validator must reject it before the function is called.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

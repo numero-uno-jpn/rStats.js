@@ -555,7 +555,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'nope' for readCsv (known: header, sep, quote, dec, numerals, rowNames, colNames, naStrings, colClasses, nrows, skip, checkNames, fill, stripWhite, blankLinesSkip, commentChar, allowEscapes, flush, stringsAsFactors, tryLogical, encoding, strict)"
+        "observedMessage": "unknown option 'nope' for readCsv (known: header, sep, quote, dec, numerals, rowNames, colNames, naStrings, colClasses, nrows, skip, checkNames, fill, stripWhite, blankLinesSkip, commentChar, allowEscapes, flush, stringsAsFactors, tryLogical, encoding, strict)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

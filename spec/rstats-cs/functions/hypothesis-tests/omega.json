@@ -184,7 +184,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'nfactors' must be a positive integer"
+        "observedMessage": "'nfactors' must be a positive integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.nfactors < 1 or not isInteger(options.nfactors)",
+          "requires": [
+            "options.nfactors"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x is null and no covmat is supplied",
@@ -202,7 +214,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "neither 'x' nor 'covmat' supplied"
+        "observedMessage": "neither 'x' nor 'covmat' supplied",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The condition is conjunctive: x is null and no options.covmat is supplied. `x == null` alone also flags calls that provide covmat, so it does not represent the documented alternative input form.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "fewer than 2 variables",
@@ -227,7 +244,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "omega needs at least 2 variables (got 1)"
+        "observedMessage": "omega needs at least 2 variables (got 1)",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For omega, fewer, variables must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"omega needs at least 2 variables (got 1)\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "nfactors exceeds the number of variables",
@@ -258,7 +280,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'nfactors' (3) must not exceed the number of variables (2)"
+        "observedMessage": "'nfactors' (3) must not exceed the number of variables (2)",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For omega, nfactors, exceeds, number, variables must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'nfactors' (3) must not exceed the number of variables (2)\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "covmat is not square",
@@ -287,7 +314,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'covmat' must be a square matrix"
+        "observedMessage": "'covmat' must be a square matrix",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The supplied covariance matrix must have the same number of columns in every row as it has rows. The DSL can inspect the outer array length but cannot inspect each nested row length or compare all rows.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "covmat contains a non-finite value",
@@ -321,7 +353,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'covmat' must be finite"
+        "observedMessage": "'covmat' must be finite",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(options.covmat)",
+          "requires": [
+            "options.covmat"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a diagonal element of covmat is not positive",
@@ -351,7 +395,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the diagonal of 'covmat' must be positive"
+        "observedMessage": "the diagonal of 'covmat' must be positive",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The condition depends on diagonal matrix entries of covmat being positive; the DSL has no indexed matrix access, diagonal extraction, or elementwise comparison for nested matrices.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "covmat is not symmetric",
@@ -381,7 +430,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'covmat' must be symmetric"
+        "observedMessage": "'covmat' must be symmetric",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "Symmetry requires comparing each off-diagonal matrix entry with its transposed counterpart. The DSL has no matrix transpose, indexed cell access, or pairwise matrix comparison.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

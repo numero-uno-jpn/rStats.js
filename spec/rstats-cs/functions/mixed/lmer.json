@@ -117,21 +117,34 @@
               },
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list-map",
                 "required": false,
-                "tsType": "Record<string, readonly string[]>",
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The order of the levels of a factor (`{ A: [\"c\", \"a\", \"b\"] }`), as `factor(x, levels = ...)` in R.",
                 "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "keys": [
+                  {
+                    "keysFrom": "data",
+                    "appliesTo": "a factor on the right-hand side",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "reference-first"
+                    },
+                    "description": "The first level is the reference (the baseline of treatment contrasts)."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               },
               {
@@ -174,6 +187,33 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: LmerOptions): LmerResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "predictor",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "nominal"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -199,7 +239,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -241,7 +294,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "options must be an object"
+        "observedMessage": "options must be an object",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "options must be a plain object; reject null, arrays, and other container types in the ordinary schema validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains a name that lmer does not know",
@@ -288,7 +346,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for lmer (known: REML, contrasts, levels, naAction)"
+        "observedMessage": "unknown option 'foo' for lmer (known: REML, contrasts, levels, naAction)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "lmer accepts only its declared option keys; reject unknown keys in the ordinary schema validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the formula contains an offset() term",
@@ -340,7 +403,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "offset() terms are not supported by lmer"
+        "observedMessage": "offset() terms are not supported by lmer",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "Detecting an offset() term requires parsing the formula and inspecting its AST; the formula is an arbitrary string and no formula predicate is available.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the response contains an infinite value",
@@ -386,7 +454,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "NA/NaN/Inf in 'y'"
+        "observedMessage": "NA/NaN/Inf in 'y'",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The response is selected by the formula's left-hand side and must be scanned for Infinity. The DSL cannot parse the formula to resolve that column, and allFinite on the whole data frame would also inspect nonnumeric factor/string columns and reject NaN.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.naAction is \"fail\" and a variable of the model has a missing value",
@@ -432,7 +505,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The missing-value check applies only to variables referenced by the formula and depends on options.naAction=\"fail\". The DSL cannot parse the formula to resolve and scan those selected data-frame columns.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -661,6 +739,7 @@
       "test/check1351Fixes-emmixed.test.ts",
       "test/check1351Fixes-mpost.test.ts",
       "test/compare134.test.ts",
+      "test/dataUsage146.test.ts",
       "test/debug144-emmeans.test.ts",
       "test/debug144.test.ts",
       "test/degenerate134-mixmeta.test.ts",
@@ -694,6 +773,7 @@
       "test/issue300.test.ts",
       "test/issue459.test.ts",
       "test/issue58.test.ts",
+      "test/levels146Same.test.ts",
       "test/lmer.test.ts",
       "test/lmerCompare.test.ts",
       "test/lmerEdgeScale.test.ts",

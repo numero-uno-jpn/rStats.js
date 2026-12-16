@@ -295,7 +295,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -350,7 +363,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown coordinate in 'ret': foo"
+        "observedMessage": "unknown coordinate in 'ret': foo",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "a coordinate name in ret is not a known coordinate: this requires data-structure inspection or a computation outside the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "ret is an empty array",
@@ -394,7 +412,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'ret' must name at least one coordinate"
+        "observedMessage": "'ret' must name at least one coordinate",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(options.ret) == 0",
+          "requires": [
+            "options.ret"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x is a string other than \"best\"",
@@ -433,7 +463,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' must be thresholds or \"best\""
+        "observedMessage": "'x' must be thresholds or \"best\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The `x` selector accepts the literal \"best\" or numeric coordinates; reject other string values in the ordinary choice/type validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "bestPolicy is not one of stop, omit or random",
@@ -475,7 +510,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “stop”, “omit”, “random”"
+        "observedMessage": "'arg' should be one of “stop”, “omit”, “random”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "confLevel is outside [0, 1]",
@@ -519,7 +559,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "confLevel must be a number between 0 and 1"
+        "observedMessage": "confLevel must be a number between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.confLevel < 0 or options.confLevel > 1",
+          "requires": [
+            "options.confLevel"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "bootN is not a positive integer",
@@ -563,7 +615,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "bootN must be an integer from 1 to 2^24"
+        "observedMessage": "bootN must be an integer from 1 to 2^24",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.bootN < 1 or not isInteger(options.bootN)",
+          "requires": [
+            "options.bootN"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "bootStratified is not true or false",
@@ -607,7 +671,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'bootStratified' must be true or false"
+        "observedMessage": "'bootStratified' must be true or false",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a stratified bootstrap is requested but the curve has fewer than two controls or fewer than two cases",
@@ -644,7 +713,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "a stratified bootstrap needs at least 2 controls and 2 cases"
+        "observedMessage": "a stratified bootstrap needs at least 2 controls and 2 cases",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The ciCoords condition depends on the derived quantity stratified, bootstrap, requested, but after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"a stratified bootstrap needs at least 2 controls and 2 cases\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

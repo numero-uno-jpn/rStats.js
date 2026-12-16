@@ -95,21 +95,34 @@
               },
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list-map",
                 "required": false,
-                "tsType": "Record<string, readonly string[]>",
-                "description": "The levels of categorical columns (and of the class), in order; otherwise their sorted distinct values",
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The levels of categorical columns (and of the class), in order; otherwise their sorted distinct values. Values\nare matched by their text (numbers and booleans may be given). The class of the form (x, y) is `y`\n(`{ y: [...] }`, the order of `levels` and the posterior probabilities): every class must then be listed (any\nother value is an error, 1.46.0; the empty string is missing).",
                 "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "keys": [
+                  {
+                    "keysFrom": "data",
+                    "appliesTo": "the class or a categorical column",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered"
+                    },
+                    "description": "The order of its levels."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               },
               {
@@ -154,6 +167,33 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: NaiveBayesOptions): NaiveBayesFit",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "nominal"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "predictor",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "nominal"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -248,21 +288,46 @@
               },
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list-map",
                 "required": false,
-                "tsType": "Record<string, readonly string[]>",
-                "description": "The levels of categorical columns (and of the class), in order; otherwise their sorted distinct values",
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The levels of categorical columns (and of the class), in order; otherwise their sorted distinct values. Values\nare matched by their text (numbers and booleans may be given). The class of the form (x, y) is `y`\n(`{ y: [...] }`, the order of `levels` and the posterior probabilities): every class must then be listed (any\nother value is an error, 1.46.0; the empty string is missing).",
                 "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "keys": [
+                  {
+                    "key": "y",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered",
+                      "valuesFrom": "y"
+                    },
+                    "description": "The order of the classes."
+                  },
+                  {
+                    "keysFrom": "x",
+                    "appliesTo": "a categorical column of x",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered"
+                    },
+                    "description": "The order of its levels."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               },
               {
@@ -355,7 +420,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -395,7 +473,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'lapace' for naiveBayes (known: laplace, levels, naAction, names)"
+        "observedMessage": "unknown option 'lapace' for naiveBayes (known: laplace, levels, naAction, names)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the formula string does not match the supported form",
@@ -423,7 +506,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "naiveBayes: not a formula: \"not a formula\""
+        "observedMessage": "naiveBayes: not a formula: \"not a formula\"",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "naiveBayes condition 1 (the formula string does not match the supported form): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the response named in the formula is not a column of data",
@@ -451,7 +539,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "naiveBayes: no column named \"z\""
+        "observedMessage": "naiveBayes: no column named \"z\"",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "naiveBayes condition 2 (the response named in the formula is not a column of data): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a predictor named in the formula is not a column of data",
@@ -479,7 +572,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "naiveBayes: no column named \"z\""
+        "observedMessage": "naiveBayes: no column named \"z\"",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "naiveBayes condition 3 (a predictor named in the formula is not a column of data): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a column has a different number of values from the class column",
@@ -508,7 +606,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "naiveBayes: column \"x1\" has 3 values, the class 2"
+        "observedMessage": "naiveBayes: column \"x1\" has 3 values, the class 2",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "naiveBayes condition 4 (a column has a different number of values from the class column): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "laplace is negative",
@@ -539,7 +642,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "laplace must be a nonnegative number"
+        "observedMessage": "laplace must be a nonnegative number",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "options.laplace < 0",
+          "requires": [
+            "options.laplace"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "laplace is not a finite number",
@@ -572,7 +688,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "laplace must be a nonnegative number"
+        "observedMessage": "laplace must be a nonnegative number",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "not isFinite(options.laplace)",
+          "requires": [
+            "options.laplace"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "names does not give one name per predictor column of the matrix x",
@@ -608,7 +737,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "naiveBayes: names must have one name per column"
+        "observedMessage": "naiveBayes: names must have one name per column",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "naiveBayes condition 7 (names does not give one name per predictor column of the matrix x): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -873,6 +1007,8 @@
     "tests": [
       "test/cluster138.test.ts",
       "test/glm1443-deep-naivebayes.test.ts",
+      "test/levels146Order.test.ts",
+      "test/levels146Same.test.ts",
       "test/levelsOrder1451.test.ts",
       "test/nan1445.test.ts",
       "test/review1444.test.ts"

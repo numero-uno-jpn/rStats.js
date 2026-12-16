@@ -1,0 +1,12 @@
+matrix statistic                   3.00416377715996
+matrix p                           0.00266311925913856
+y, groups, blocks statistic        3.00416377715996
+formula statistic                  ERROR: argument "groups" is missing, with no default
+formula with data, p               ERROR: argument "groups" is missing, with no default
+vector form, NA in y               2.68793601114312
+formula, NA in y                   ERROR: argument "groups" is missing, with no default
+formula, NA, na.action = na.omit   ERROR: argument "groups" is missing, with no default
+formula, NA, na.action = na.fail   ERROR: argument "groups" is missing, with no default
+vector form without block B2       2.65165042944955
+friedman formula, NA               ERROR: not an unreplicated complete block design
+friedman formula, NA, na.fail      ERROR: missing values in object

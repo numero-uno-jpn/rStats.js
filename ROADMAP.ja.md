@@ -29,6 +29,13 @@ SciPy (`scipy.stats`、`scipy.special`、`scipy.linalg`) は移植元のコー�
 
 ## 現状
 
+1.46.0: アプリ (rStats Studio・rstats-ui 0.2.0) のための版。`levels` で、2 値・多値の入力の符号を値で指定する ("dead"/"alive"、対照群、
+順序のある応答の並び。64 関数)。`dataUsage` で、すべての検定・当てはめ・当てはめから作る結果が、数えた単位・使った数・除いた数を
+理由と行ごとに報告する。rStats-CS に、データの入力の役割と受けられる尺度と、2597 のエラーの条件ごとの実行前の検査の規則
+(または規則がない理由。752 はライブラリを流して確認済み) を足した。`format` は glmSummary・予測・cuminc・meta のサブグループ・
+trim-and-fill を研究名つき・比の指標は指数変換して並べ、manova・ca・kmeans・尺度構成法の名前つきの表も表として並べる。途中で見つけた
+誤り: EM1、DU1〜DU3。設計は briefs/levels/、記録は experiments/levels146-log.md。
+
 1.45.1: デバッグの版 (新しい関数はない)。生存時間の関数の配列版の打ち切りの印を、R の `Surv()` と同じく 0/1・1/2・論理値で
 読む (読み方は 1 か所に)。固定の 2 値の監査で見つかった黙って誤る 7 件 (EV1〜EV7)、カテゴリの順序の誤り 6 件 (OR1〜OR6: lda の
 groupLevels、naiveBayes・glmnet・lda・loglm の数のクラス、contrast の ref)、分散分析の表の `format` で欠けたセルを空欄に (PF1)。

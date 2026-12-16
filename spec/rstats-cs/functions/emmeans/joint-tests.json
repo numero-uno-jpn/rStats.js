@@ -512,7 +512,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -560,7 +573,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "jointTests condition 0 (a nesting option is given together with a grid rather than a fitted model or emmprep result): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a by variable is nested or groups a nested factor",
@@ -607,7 +625,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "jointTests: 'by' is not supported with nested factors (a 'by' variable is nested or groups a nested one)"
+        "observedMessage": "jointTests: 'by' is not supported with nested factors (a 'by' variable is nested or groups a nested one)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "jointTests condition 1 (a by variable is nested or groups a nested factor): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

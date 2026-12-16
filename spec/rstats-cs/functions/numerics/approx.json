@@ -343,7 +343,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "need at least two non-NA values to interpolate"
+        "observedMessage": "need at least two non-NA values to interpolate",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The guard counts paired x/y observations remaining after removing rows with a missing value in either vector. This requires aligned pairwise filtering, not independent length or missing-value checks.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method is constant and no non-NA points remain",
@@ -371,7 +376,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "zero non-NA points"
+        "observedMessage": "zero non-NA points",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The constant interpolation method requires at least one usable x/y pair after pairwise missing-value removal. The DSL cannot count aligned complete pairs.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method is constant and f lies outside [0, 1]",
@@ -402,7 +412,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "approx(): invalid f value"
+        "observedMessage": "approx(): invalid f value",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.method == \"constant\" and (options.f < 0 or options.f > 1)",
+          "requires": [
+            "options.method",
+            "options.f"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n is infinite",
@@ -432,7 +455,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'length.out' must be a finite number"
+        "observedMessage": "'length.out' must be a finite number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(options.n) and not anyMissing(options.n)",
+          "requires": [
+            "options.n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n is not greater than zero",
@@ -460,7 +495,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'approx' requires n >= 1"
+        "observedMessage": "'approx' requires n >= 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.n <= 0",
+          "requires": [
+            "options.n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method is neither a unique prefix of constant nor of linear",
@@ -488,7 +535,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid interpolation method"
+        "observedMessage": "invalid interpolation method",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "rule is a value other than 1 or 2, or the pair has more or fewer than two elements",
@@ -516,7 +568,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'rule' must be 1 or 2, or a pair of them"
+        "observedMessage": "'rule' must be 1 or 2, or a pair of them",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "approx condition 6 (rule is a value other than 1 or 2, or the pair has more or fewer than two elements): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

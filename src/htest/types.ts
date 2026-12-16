@@ -3,6 +3,8 @@
 // R's named values (statistic, parameter, estimate, null.value) are split into separate number and name
 // fields. Only an estimate with two values (e.g. the means of two samples) is an array.
 
+import type { DataUsageResult } from "../internal/dataUsage.js";
+
 /**
  * Alternative hypothesis of a test, as in R. Test options also accept unambiguous
  * abbreviations (`"two"`, `"l"`, `"g"`), like R's `match.arg()`.
@@ -35,7 +37,7 @@ export type Counts = readonly number[] | Float64Array;
  *
  * @category Hypothesis tests
  */
-export interface HTest {
+export interface HTest extends DataUsageResult {
   /** Description of the test, as R's `method` (e.g. `"Welch Two Sample t-test"`). */
   method: string;
   /** Alternative hypothesis, always in full form. */

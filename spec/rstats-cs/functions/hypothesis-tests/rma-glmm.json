@@ -703,7 +703,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -732,7 +745,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Unknown 'measure' specified."
+        "observedMessage": "Unknown 'measure' specified.",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "model is not one of the four model types",
@@ -753,7 +771,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Unknown 'model' specified."
+        "observedMessage": "Unknown 'model' specified.",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a conditional model is requested for RR or RD",
@@ -774,7 +797,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Cannot use this measure with model='CM.EL' or model='CM.AL'."
+        "observedMessage": "Cannot use this measure with model='CM.EL' or model='CM.AL'.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The rmaGlmm check requires conditional, model, requested, RR as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"Cannot use this measure with model='CM.EL' or model='CM.AL'.\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method is neither ML nor EE",
@@ -795,7 +823,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Unknown 'method' specified (ML or EE)."
+        "observedMessage": "Unknown 'method' specified (ML or EE).",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "coding is not 0.5, 1 or 0",
@@ -816,7 +849,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Unknown 'coding' option specified."
+        "observedMessage": "Unknown 'coding' option specified.",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The coding parameter accepts only the literal choices 0.5, 1, and 0; this is finite-choice validation.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the number of studies k is not larger than the number of coefficients p",
@@ -856,7 +894,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Processing terminated since k <= p."
+        "observedMessage": "Processing terminated since k <= p.",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The rmaGlmm check requires number, studies, k, larger as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"Processing terminated since k <= p.\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "btt refers to a coefficient position that does not exist",
@@ -903,7 +946,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Non-existent coefficient(s) specified via 'btt'."
+        "observedMessage": "Non-existent coefficient(s) specified via 'btt'.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The rmaGlmm check requires btt, refers, coefficient, position as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"Non-existent coefficient(s) specified via 'btt'.\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

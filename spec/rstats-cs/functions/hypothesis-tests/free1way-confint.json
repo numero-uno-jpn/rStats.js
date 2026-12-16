@@ -205,7 +205,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "permutation confidence intervals only available for 2-sample comparisons in confint.free1way"
+        "observedMessage": "permutation confidence intervals only available for 2-sample comparisons in confint.free1way",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The free1wayConfint check requires permutation, interval, default, test as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"permutation confidence intervals only available for 2-sample comparisons in confint.free1way\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

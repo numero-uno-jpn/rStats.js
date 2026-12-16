@@ -39,11 +39,21 @@
             "position": 2,
             "type": "typescript-type",
             "required": true,
-            "tsType": "readonly (boolean | number)[]",
-            "description": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\nthe largest value is 2) or true/false (true an event). Any other value is an error. (R's survivalROC reads 1 as\nthe event whatever the coding, so its 1/2 results differ.)",
+            "tsType": "readonly (boolean | null | number | string)[]",
+            "description": "The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\nthe largest value is 2) or true/false (true an event); any other value is an error. With `levels.status`, any two\nvalues. (R's survivalROC reads 1 as the event whatever the coding, so its 1/2 results differ.)",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "event",
+            "acceptedScales": [
+              "binary",
+              "nominal"
+            ],
+            "notes": [
+              "Semantic evidence: The event indicator, coded as R's `Surv()` reads it: 0/1 (1 an event), 1/2 (2 an event; the coding when\nthe largest value is 2) or true/false (true an event); any other value is an error. With `levels.status`, any two\nvalues. (R's survivalROC reads 1 as the event whatever the coding, so its 1/2 resu…"
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -96,6 +106,36 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
+                }
+              },
+              {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values of `status` in order, `{ status: [<censored value>, <event value>] }`, as R's `factor(x, levels = ...)`\n(values matched by their text, so `1` and `\"1\"` are one value; the empty string is missing): survivalROC with the\nstatus recoded to 0/1. Any value not listed and not missing is then an error. Without it, Surv()'s codings apply.",
+                "conditional": "always",
+                "constraints": [],
+                "keys": [
+                  {
+                    "key": "status",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": 2,
+                      "meaning": "binary",
+                      "valuesFrom": "status"
+                    },
+                    "description": "[<censored value>, <event value>]; a value not listed and not missing is an error."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript"
                 }
               },
               {
@@ -232,7 +272,7 @@
             }
           }
         ],
-        "tsSignature": "(time: readonly number[], status: readonly (boolean | number)[], marker: readonly number[], options: SurvivalROCOptions): SurvivalROCResult",
+        "tsSignature": "(time: readonly number[], status: readonly (boolean | null | number | string)[], marker: readonly number[], options: SurvivalROCOptions): SurvivalROCResult",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -258,7 +298,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -323,7 +376,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'predictTime' must be a finite number"
+        "observedMessage": "'predictTime' must be a finite number",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "predictTime is a required numeric option for survivalROC; enforce required-field validation in the ordinary form/schema validator before calling the function.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method is \"NNE\" and neither span nor lambda is given",
@@ -380,7 +438,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "method \"NNE\" requires 'span' or 'lambda'"
+        "observedMessage": "method \"NNE\" requires 'span' or 'lambda'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.method == \"NNE\" and options.span == null and options.lambda == null",
+          "requires": [
+            "options"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "span is negative",
@@ -437,7 +507,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'span' must be a finite number at least 0"
+        "observedMessage": "'span' must be a finite number at least 0",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.span < 0",
+          "requires": [
+            "options.span"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "lambda is zero and span is not given",
@@ -494,7 +576,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'lambda' must be a positive finite number"
+        "observedMessage": "'lambda' must be a positive finite number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.lambda == 0 and options.span == null",
+          "requires": [
+            "options.lambda"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "window is neither \"symmetric\" nor \"asymmetric\"",
@@ -552,7 +646,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'window' must be \"symmetric\" or \"asymmetric\""
+        "observedMessage": "'window' must be \"symmetric\" or \"asymmetric\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "window accepts only the literal values symmetric and asymmetric; validate it with the ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a value fits none of Surv()'s codings: 0/1, 1/2 (2 the event, the coding when the largest value is 2) or true/false",
@@ -607,7 +706,12 @@
           "trigger": "verified"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'status' must be coded 0/1 (1 = event), 1/2 (2 = event) or true/false (true = event); found 0, 1, 2"
+        "observedMessage": "'status' must be coded 0/1 (1 = event), 1/2 (2 = event) or true/false (true = event); found 0, 1, 2",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The `status` vector must be checked element by element against the accepted codings 0/1, 1/2, or true/false. The DSL has no array-membership predicate for a finite set of allowed values.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method is neither \"KM\" nor \"NNE\"",
@@ -664,7 +768,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'method' must be \"KM\" or \"NNE\""
+        "observedMessage": "'method' must be \"KM\" or \"NNE\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "method accepts only KM or NNE; validate it with the ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "no subjects remain after removing NA",
@@ -688,7 +797,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "no subjects (without NA)"
+        "observedMessage": "no subjects (without NA)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The check counts complete cases jointly across time, status, and marker after missing-value removal; separate per-vector missingness predicates cannot establish that no aligned subject remains.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -958,6 +1072,28 @@
           "widget": "scaffold"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 10,
+        "label": "Status levels",
+        "help": "The values of `status` in order, `{ status: [<censored value>, <event value>] }`, as R's `factor(x, levels = ...)`\n(values matched by their text, so `1` and `\"1\"` are one value; the empty string is missing): survivalROC with the\nstatus recoded to 0/1. Any value not listed and not missing is then an error. Without it, Surv()'s codings apply.",
+        "localized": {
+          "ja": {
+            "label": "状態の水準",
+            "help": "`status` の値を順に並べたもので、`{ status: [<censored value>, <event value>] }` です。R の `factor(x, levels = ...)` と同じです\n(値は文字で照合するので、`1` と `\"1\"` は同じ値です。空文字は欠測です): 状態を 0/1 に直した survivalROC と同じです。\nこのとき並べていない欠測でない値はエラーです。与えないときは、Surv() の符号化で読みます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -999,6 +1135,8 @@
     "tests": [
       "test/fuzz1351-tests-surv.test.ts",
       "test/levels1451.test.ts",
+      "test/levels146Binary.test.ts",
+      "test/levels146Same.test.ts",
       "test/resultWarnings134b.test.ts",
       "test/survivalRocNne.test.ts",
       "test/survivalRocNneEdge.test.ts",

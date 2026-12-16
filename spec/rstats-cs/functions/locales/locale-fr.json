@@ -101,6 +101,8 @@
   "verification": {
     "tests": [
       "test/formatAll.test.ts",
+      "test/formatB2146-stage4.test.ts",
+      "test/formatDataUsage146.test.ts",
       "test/formatDictionaries.test.ts",
       "test/formatLocales.test.ts"
     ],

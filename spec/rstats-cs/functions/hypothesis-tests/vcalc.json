@@ -139,9 +139,19 @@
                 "conditional": "rvars == null",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "time",
+                "acceptedScales": [
+                  "survival-time",
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: Time points (needs phi); of the first condition when time2 is given."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -158,9 +168,19 @@
                 "conditional": "rvars == null",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "time",
+                "acceptedScales": [
+                  "survival-time",
+                  "continuous"
+                ],
+                "notes": [
+                  "Semantic evidence: The time points of the second condition of contrast-type estimates (with time1, grp1, grp2 and phi): the estimate\nis the contrast of the conditions (grp1, time1) and (grp2, time2), within-subjects whe…"
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -416,7 +436,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "There are 1 variables specified via 'rvars', but there are clusters with more rows."
+        "observedMessage": "There are 1 variables specified via 'rvars', but there are clusters with more rows.",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "vcalc condition 0 (rvars has fewer columns than the largest cluster has rows): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a sampling variance is negative",
@@ -445,7 +470,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Sampling variances must be non-negative."
+        "observedMessage": "Sampling variances must be non-negative.",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "vcalc condition 1 (a sampling variance is negative): a numerical result or data-derived quantity must first be computed.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a correlation rho is outside [-1, 1]",
@@ -480,7 +510,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Correlations must be between -1 and 1."
+        "observedMessage": "Correlations must be between -1 and 1.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "`rho` may be either a scalar or a vector. A scalar range check is expressible, but the required vector-wide bound check is not; using a scalar comparison would be unsafe for the vector overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "grp1 is given without grp2",
@@ -511,7 +546,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Must specify both 'grp1' and 'grp2' (or neither)."
+        "observedMessage": "Must specify both 'grp1' and 'grp2' (or neither).",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.grp1 != null and options.grp2 == null",
+          "requires": [
+            "options"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "time2 is given without time1",
@@ -546,7 +593,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Either specify only 'time1', both 'time1' and 'time2', or neither."
+        "observedMessage": "Either specify only 'time1', both 'time1' and 'time2', or neither.",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.time2 != null and options.time1 == null",
+          "requires": [
+            "options"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "obs is given without rho",
@@ -577,7 +636,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Must specify 'rho' when 'obs' or 'type' is specified."
+        "observedMessage": "Must specify 'rho' when 'obs' or 'type' is specified.",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.obs != null and options.rho == null",
+          "requires": [
+            "options"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "w1 does not have the same length as vi",
@@ -607,7 +678,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Length of 'w1' and 'w2' must match the length of 'vi'."
+        "observedMessage": "Length of 'w1' and 'w2' must match the length of 'vi'.",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not sameLength(options.w1, vi)",
+          "requires": [
+            "options.w1",
+            "vi"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "time1 is given without phi",
@@ -638,7 +722,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Must specify 'phi' when 'time1' and/or 'time2' is specified."
+        "observedMessage": "Must specify 'phi' when 'time1' and/or 'time2' is specified.",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.time1 != null and options.phi == null",
+          "requires": [
+            "options"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -127,12 +127,22 @@
       {
         "when": "rate and scale are both supplied but their product differs from 1 by at least 1e-15",
         "message": "A RangeError states that rate and scale can both be given only when scale equals 1/rate.",
-        "kind": "RangeError"
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The recorded error trigger for qgamma#0 evaluates false under `options.rate != null and options.scale != null and (options.rate * options.scale <= 0.999999999999999 or options.rate * options.scale >= 1.000000000000001)`, so the expression misses the observed condition \"rate and scale are both supplied but their product differs from 1 by at least 1e-15\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains a key outside the function's documented option set",
         "message": "An unknown-option TypeError is raised for qgamma.",
-        "kind": "TypeError"
+        "kind": "TypeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": []

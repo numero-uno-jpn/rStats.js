@@ -954,6 +954,59 @@
       }
     },
     {
+      "id": "D1494",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`qcc` and the other control charts"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`qcc` とその他の管理図"
+        ]
+      },
+      "version": "1.46.0",
+      "text": {
+        "en": "- **A NaN sample id in qccGroups** (`qccGroups`, 1.46.0): a missing id (`null`, `undefined` or NaN) leaves its\n  observation out, as R's NA in `qcc.groups`. R makes a NaN id (R's NaN, not NA) a sample of its own, named \"NaN\" and\n  sorted last; in JavaScript NaN is how a missing number is written, so rStats.js reads it as R's NA (from 1.44.1 to\n  1.45.1 it was a sample \"NaN\", as R's NaN, while `null` was left out). experiments/levels146/09-fixes/04-qcc-groups.txt.",
+        "ja": "- **qccGroups の NaN のサンプルの id** (`qccGroups`、1.46.0): 欠測の id (`null`・`undefined`・NaN) の観測値は、`qcc.groups` の\n  R の NA と同じく除きます。R は NaN の id (NA ではない R の NaN) を \"NaN\" という名前の 1 つのサンプルにし、最後に並べます。\n  JavaScript では欠測の数を NaN で書くので、rStats.js は R の NA として読みます (1.44.1 から 1.45.1 までは R の NaN と同じく\n  サンプル \"NaN\" にし、`null` は除いていました)。experiments/levels146/09-fixes/04-qcc-groups.txt。"
+      },
+      "functions": [
+        "qccGroups"
+      ],
+      "rFunctions": [
+        "qcc.groups"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/levels146/09-fixes/04-qcc-groups.txt",
+        "experiments/debug144-d2-probe.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-16"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "pkg:qcc",
+        "topic:interface",
+        "topic:missing"
+      ]
+    },
+    {
       "id": "D1188",
       "kind": "item",
       "section": {

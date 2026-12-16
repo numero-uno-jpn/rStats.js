@@ -175,6 +175,50 @@
                 }
               },
               {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values of `y` in order, as R's `glmnet(x, factor(y, levels = ...))` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing, an error as any missing `y`): binomial `{ y: [<0 value>, <1\nvalue>] }` (exactly two), multinomial `{ y: [...] }` the order of the classes (that of `classes`, the\ncoefficients and the predictions). Any value not listed is an error. Without it, the classes are sorted (numbers\nin numeric order).",
+                "conditional": "family == \"binomial\" or family == \"multinomial\"",
+                "constraints": [],
+                "keys": [
+                  {
+                    "key": "y",
+                    "appliesTo": "family binomial",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": 2,
+                      "meaning": "binary",
+                      "valuesFrom": "y"
+                    },
+                    "description": "[<0 value>, <1 value>]."
+                  },
+                  {
+                    "key": "y",
+                    "appliesTo": "family multinomial",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered",
+                      "valuesFrom": "y"
+                    },
+                    "description": "The order of the classes."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript"
+                }
+              },
+              {
                 "id": "typeMultinomial",
                 "type": "string",
                 "required": false,
@@ -621,9 +665,9 @@
           {
             "id": "y",
             "position": 2,
-            "type": "string-vector",
+            "type": "typescript-type",
             "required": true,
-            "tsType": "readonly string[]",
+            "tsType": "readonly (boolean | null | number | string)[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
@@ -753,6 +797,50 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
+                }
+              },
+              {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values of `y` in order, as R's `glmnet(x, factor(y, levels = ...))` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing, an error as any missing `y`): binomial `{ y: [<0 value>, <1\nvalue>] }` (exactly two), multinomial `{ y: [...] }` the order of the classes (that of `classes`, the\ncoefficients and the predictions). Any value not listed is an error. Without it, the classes are sorted (numbers\nin numeric order).",
+                "conditional": "family == \"binomial\" or family == \"multinomial\"",
+                "constraints": [],
+                "keys": [
+                  {
+                    "key": "y",
+                    "appliesTo": "family binomial",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": 2,
+                      "meaning": "binary",
+                      "valuesFrom": "y"
+                    },
+                    "description": "[<0 value>, <1 value>]."
+                  },
+                  {
+                    "key": "y",
+                    "appliesTo": "family multinomial",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered",
+                      "valuesFrom": "y"
+                    },
+                    "description": "The order of the classes."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript"
                 }
               },
               {
@@ -1166,7 +1254,7 @@
             ]
           }
         ],
-        "tsSignature": "(x: readonly (readonly number[])[], y: readonly string[], options: CvGlmnetOptions & { family: \"binomial\" | \"multinomial\"; }): CvGlmnetResult",
+        "tsSignature": "(x: readonly (readonly number[])[], y: readonly (boolean | null | number | string)[], options: CvGlmnetOptions & { family: \"binomial\" | \"multinomial\"; }): CvGlmnetResult",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -1194,7 +1282,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -1259,7 +1360,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "non-numeric y is supported only for binomial or multinomial families"
+        "observedMessage": "non-numeric y is supported only for binomial or multinomial families",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "A non-numeric response is supported only with the binomial or multinomial family; validate response type and family compatibility before calling cvGlmnet.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "family is binomial and the factor y has three classes",
@@ -1315,7 +1421,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "binomial factor y must have exactly two classes"
+        "observedMessage": "binomial factor y must have exactly two classes",
+        "preflight": {
+          "overloads": [
+            "sig-02"
+          ],
+          "expression": "options.family == \"binomial\" and not anyMissing(y) and countDistinct(y) > 2",
+          "requires": [
+            "options.family",
+            "y"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "foldid is omitted for a numeric response",
@@ -1363,7 +1482,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "foldid is required and must match y"
+        "observedMessage": "foldid is required and must match y",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "For a numeric response, foldid is required by this overload; enforce this conditional required-field rule in the ordinary form/schema validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "foldid length differs from the length of a multinomial response",
@@ -1416,7 +1540,21 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "foldid is required and must match y"
+        "observedMessage": "foldid is required and must match y",
+        "preflight": {
+          "overloads": [
+            "sig-02"
+          ],
+          "expression": "options.family == \"multinomial\" and not sameLength(options.foldid, y)",
+          "requires": [
+            "options.family",
+            "options.foldid",
+            "y"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "foldid defines fewer than three folds",
@@ -1472,7 +1610,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "at least three folds are required"
+        "observedMessage": "at least three folds are required",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "not anyMissing(options.foldid) and countDistinct(options.foldid) < 3",
+          "requires": [
+            "options.foldid"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -2182,6 +2333,28 @@
           "widget": "scaffold"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 26,
+        "label": "Class order",
+        "help": "The values of `y` in order, as R's `glmnet(x, factor(y, levels = ...))` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing, an error as any missing `y`): binomial `{ y: [<0 value>, <1\nvalue>] }` (exactly two), multinomial `{ y: [...] }` the order of the classes (that of `classes`, the\ncoefficients and the predictions). Any value not listed is an error. Without it, the classes are sorted (numbers\nin numeric order).",
+        "localized": {
+          "ja": {
+            "label": "クラスの順序",
+            "help": "`y` の値を順に並べたもので、R の `glmnet(x, factor(y, levels = ...))` と同じです (値は文字で照合するので、`1` と\n`\"1\"` は同じ値です。空文字は欠測で、ほかの欠測の `y` と同じくエラーです): binomial は `{ y: [<0 value>, <1\nvalue>] }` (ちょうど 2 つ)、multinomial は `{ y: [...] }` でクラスの順序です (`classes`、\n係数、予測の順序)。並べていない値はエラーです。与えないときは、クラスを並べ替えます (数値は\n数値の順)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -2220,6 +2393,8 @@
       "test/check1351Fixes-p3b.test.ts",
       "test/degenerate134-followups.test.ts",
       "test/glmnet.test.ts",
+      "test/levels146Binary.test.ts",
+      "test/levels146Same.test.ts",
       "test/levelsOrder1451.test.ts",
       "test/regression1443b.test.ts",
       "test/regression18-oracle-all.test.ts",

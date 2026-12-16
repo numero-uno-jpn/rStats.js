@@ -140,7 +140,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' must be NULL or a character vector"
+        "observedMessage": "'arg' must be NULL or a character vector",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "useNA cannot be null; validate it as one of the documented literals no, ifany, or always in the ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "useNA is a string other than \"no\", \"ifany\" or \"always\"",
@@ -164,7 +169,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “no”, “ifany”, “always”"
+        "observedMessage": "'arg' should be one of “no”, “ifany”, “always”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "useNA must be one of the documented literals no, ifany, or always; validate it with the ordinary form-choice control.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

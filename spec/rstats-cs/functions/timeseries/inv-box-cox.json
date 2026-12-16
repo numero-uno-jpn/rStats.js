@@ -172,7 +172,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "fvar must be provided when biasadj=TRUE"
+        "observedMessage": "fvar must be provided when biasadj=TRUE",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.biasadj == true and options.fvar == null",
+          "requires": [
+            "options"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

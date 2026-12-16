@@ -706,7 +706,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "initial value is not in the interior of the feasible region"
+        "observedMessage": "initial value is not in the interior of the feasible region",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The initial parameter vector must satisfy every linear inequality row of `ui * theta - ci` strictly. This requires matrix-vector multiplication and an all-rows positivity check.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a row of ui has a different length from theta",
@@ -743,7 +748,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "non-conformable arguments"
+        "observedMessage": "non-conformable arguments",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "constrOptim condition 1 (a row of ui has a different length from theta): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "ci does not have one value per row of ui",
@@ -780,7 +790,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'ci' must have one value per row of 'ui'"
+        "observedMessage": "'ci' must have one value per row of 'ui'",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "constrOptim condition 2 (ci does not have one value per row of ui): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method is BFGS or CG and no grad is given",
@@ -821,7 +836,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "a gradient ('grad') is needed for method \"BFGS\""
+        "observedMessage": "a gradient ('grad') is needed for method \"BFGS\"",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "(options.method == \"BFGS\" or options.method == \"CG\") and options.grad == null",
+          "requires": [
+            "options.method"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "outerIterations is less than 1",
@@ -862,7 +889,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'outerIterations' must be at least 1"
+        "observedMessage": "'outerIterations' must be at least 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.outerIterations < 1",
+          "requires": [
+            "options.outerIterations"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the objective is not finite at the starting value",
@@ -899,7 +938,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "constrOptim condition 5 (the objective is not finite at the starting value): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

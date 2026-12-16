@@ -29,6 +29,15 @@ against R and are not a priority.
 
 ## Status
 
+1.46.0: for applications (rStats Studio and rstats-ui 0.2.0). `levels` names the coding of binary and multi-level
+inputs by their values ("dead"/"alive", the control group, the order of an ordinal response) in 64 functions;
+`dataUsage` reports in every test, fit and result made from a fit what was counted, used and left out, by reason and
+row; rStats-CS describes the role and the accepted scales of the data inputs and has a preflight rule (or the reason
+why there is none) for each of its 2597 error conditions (752 verified by running the library); `format` lays out
+glmSummary, forecasts, cuminc, meta's subgroups and trim-and-fill with study labels and back-transformed ratios, and
+the labelled tables of manova, ca, kmeans and the scalings. Faults found on the way: EM1, DU1-DU3. Designs in
+briefs/levels/, experiments/levels146-log.md.
+
 1.45.1: a debugging release (no new functions): the event indicator of the survival functions' array forms is read as
 R's `Surv()` reads it (0/1, 1/2, logical) through one shared reader, seven silent faults that the audit of fixed binary
 codings found (EV1-EV7), six faults of category order (OR1-OR6: lda's groupLevels, numeric classes of naiveBayes,

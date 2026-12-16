@@ -291,9 +291,48 @@
             "position": 4,
             "type": "typescript-type",
             "required": false,
-            "tsType": "SurvivalOptions | undefined",
+            "tsType": "SurvivalPilotOptions | undefined",
             "description": "Significance level.",
             "options": [
+              {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values of the pilot data's columns in order, as R's `factor(x, levels = ...)` (values matched by their text,\nso `1` and `\"1\"` are one value; the empty string is missing): `\"pilot.status\": [<censored value>, <event value>]`\nand `\"pilot.group\": [<control value>, <experimental value>]` (ssizeCT, powerCT), `\"pilot.x1\": [<0 value>, <1\nvalue>]` and `\"pilot.failureFlag\": [<alive value>, <failure value>]` (ssizeEpi, powerEpi, numDEpi). The columns\nmay then hold any two labels; any value not listed and not missing is an error.",
+                "conditional": "pilot != null",
+                "constraints": [],
+                "keys": [
+                  {
+                    "key": "pilot.x1",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": 2,
+                      "meaning": "binary",
+                      "valuesFrom": "pilot.x1"
+                    }
+                  },
+                  {
+                    "key": "pilot.failureFlag",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": 2,
+                      "meaning": "binary",
+                      "valuesFrom": "pilot.failureFlag"
+                    },
+                    "description": "[<alive value>, <failure value>]."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript"
+                }
+              },
               {
                 "id": "alpha",
                 "type": "number",
@@ -340,7 +379,7 @@
           }
         ],
         "resultType": "typescript-type",
-        "tsSignature": "(pilot: EpiPilot, power: number, theta: number, options?: SurvivalOptions): NumDEpiPilotResult",
+        "tsSignature": "(pilot: EpiPilot, power: number, theta: number, options?: SurvivalPilotOptions): NumDEpiPilotResult",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -398,7 +437,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'power' must be strictly between 0 and 1"
+        "observedMessage": "'power' must be strictly between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "power <= 0 or power >= 1",
+          "requires": [
+            "power"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "power is not a number",
@@ -419,7 +470,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'power' must be numeric"
+        "observedMessage": "'power' must be numeric",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The numDEpi condition depends on the derived quantity power, number after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'power' must be numeric\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "theta is not positive and finite",
@@ -440,7 +496,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'theta' must be positive and finite"
+        "observedMessage": "'theta' must be positive and finite",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isFinite(theta) and theta > 0)",
+          "requires": [
+            "theta"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "p is outside [0, 1]",
@@ -461,7 +529,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'p' must be in [0, 1]"
+        "observedMessage": "'p' must be in [0, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "p < 0 or p > 1",
+          "requires": [
+            "p"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "rho2 is outside [0, 1]",
@@ -482,7 +562,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'rho2' must be in [0, 1]"
+        "observedMessage": "'rho2' must be in [0, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "rho2 < 0 or rho2 > 1",
+          "requires": [
+            "rho2"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.alpha is outside [0, 1]",
@@ -506,7 +598,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'alpha' must be a probability in [0, 1]"
+        "observedMessage": "'alpha' must be a probability in [0, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.alpha < 0 or options.alpha > 1",
+          "requires": [
+            "options.alpha"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -652,6 +756,28 @@
           "widget": "scaffold"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 7,
+        "label": "Pilot factor levels",
+        "help": "The values of the pilot data's columns in order, as R's `factor(x, levels = ...)` (values matched by their text,\nso `1` and `\"1\"` are one value; the empty string is missing): `\"pilot.status\": [<censored value>, <event value>]`\nand `\"pilot.group\": [<control value>, <experimental value>]` (ssizeCT, powerCT), `\"pilot.x1\": [<0 value>, <1\nvalue>]` and `\"pilot.failureFlag\": [<alive value>, <failure value>]` (ssizeEpi, powerEpi, numDEpi). The columns\nmay then hold any two labels; any value not listed and not missing is an error.",
+        "localized": {
+          "ja": {
+            "label": "パイロットデータの水準",
+            "help": "パイロットデータの列の値を順に並べたもので、R の `factor(x, levels = ...)` と同じです (値は文字で照合するので、\n`1` と `\"1\"` は同じ値です。空文字は欠測です): `\"pilot.status\": [<censored value>, <event value>]`\nと `\"pilot.group\": [<control value>, <experimental value>]` (ssizeCT、powerCT)、`\"pilot.x1\": [<0 value>, <1\nvalue>]` と `\"pilot.failureFlag\": [<alive value>, <failure value>]` (ssizeEpi、powerEpi、numDEpi)。このとき列は\n任意の 2 つのラベルでよく、並べていない欠測でない値はエラーです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -699,6 +825,8 @@
       "test/check1351Fixes.test.ts",
       "test/degenerate134c-htest2.test.ts",
       "test/fuzz1351-tests-pilot.test.ts",
+      "test/levels146Binary.test.ts",
+      "test/levels146Same.test.ts",
       "test/numerics15.test.ts",
       "test/power135Edge.test.ts",
       "test/powerSurvEpi2.test.ts",

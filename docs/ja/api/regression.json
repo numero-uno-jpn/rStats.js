@@ -485,9 +485,9 @@
     "ja": "能力のモデルです (応答は含めません)。`\"~ ..\"` (既定、対象ごとに 1 つの能力)、`\"~ .. + home\"` (`contestCovariates` の対戦レベルの変数を含む)、または対象で添字づけた対象の共変量と対象の変量効果を持つ `\"~ x[..] + z[..] + (1 | ..)\"` (PQL で当てはめ、共変量は `predictors` に与えます) のいずれかです。"
   },
   "BtmOptions.levels#summary": {
-    "hash": "0828a88c0bd6",
-    "en": "The players in order (default: the sorted distinct players of both columns).",
-    "ja": "対象を順に並べたものです (既定は、2 つの列に現れる異なる対象を整列したもの)。"
+    "hash": "06c340a6a7e2",
+    "en": "The players in order (default: the sorted distinct players of both columns; players are matched by their text, so\nnumbers may be given). As an object (1.46.0), `{ players: [...], outcome: [<value when player1 lost>, <value when\nplayer1 won>] }`, either key optional: `outcome` codes a one-column outcome of labels 0/1 (values matched by their\ntext, the empty string missing; any value not listed and not missing is an error), as BTm with the outcome\nrecoded to 0/1.",
+    "ja": "対象を順に並べたものです (既定は、2 つの列に現れる異なる対象を整列したもの。対象は文字で照合するので、\n数値も与えられます)。オブジェクトとして (1.46.0)、`{ players: [...], outcome: [<value when player1 lost>, <value when\nplayer1 won>] }` も与えられ、どちらの鍵も省略できます: `outcome` は 1 列の結果のラベルを 0/1 に符号化します (値は\n文字で照合し、空文字は欠測です。並べていない欠測でない値はエラー)。結果を 0/1 に\n直した BTm と同じです。"
   },
   "BtmOptions.link#summary": {
     "hash": "71c9fcdb7918",
@@ -1449,6 +1449,11 @@
     "en": "Cluster identifier column or values.",
     "ja": "クラスター識別子の列または値です。"
   },
+  "GeeOptions.levels#summary": {
+    "hash": "b4d7b8dff454",
+    "en": "The values of columns in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value; the empty string is missing; a value not listed is missing, its row dropped, as in R): the\nresponse of a binomial model `{ y: [<0 value>, <1 value>] }` (exactly two, R's `geeglm(factor(y, levels = ...) ~\n...)`), a factor of the mean model the order of its levels (the first the reference).",
+    "ja": "列の値を順に並べたもので、R の `factor(x, levels = ...)` と同じです (値は文字で照合するので、`1` と `\"1\"`\nは同じ値です。空文字は欠測です。並べていない値は欠測で、その行を除きます。R と同じ): 二項モデルの\n応答は `{ y: [<0 value>, <1 value>] }` (ちょうど 2 つ。R の `geeglm(factor(y, levels = ...) ~\n...)`)、平均モデルの因子は水準の順序です (1 番目が基準)。"
+  },
   "GeeOptions.link#summary": {
     "hash": "c100ba9c2c86",
     "en": "Link function for the response mean.",
@@ -2053,6 +2058,11 @@
     "hash": "914fc0d2db06",
     "en": "Ratio of the final to initial penalty in the automatic path.",
     "ja": "自動パスにおける最終ペナルティと初期ペナルティの比です。"
+  },
+  "GlmnetOptions.levels#summary": {
+    "hash": "4542a25756e2",
+    "en": "The values of `y` in order, as R's `glmnet(x, factor(y, levels = ...))` (values matched by their text, so `1` and\n`\"1\"` are one value; the empty string is missing, an error as any missing `y`): binomial `{ y: [<0 value>, <1\nvalue>] }` (exactly two), multinomial `{ y: [...] }` the order of the classes (that of `classes`, the\ncoefficients and the predictions). Any value not listed is an error. Without it, the classes are sorted (numbers\nin numeric order).",
+    "ja": "`y` の値を順に並べたもので、R の `glmnet(x, factor(y, levels = ...))` と同じです (値は文字で照合するので、`1` と\n`\"1\"` は同じ値です。空文字は欠測で、ほかの欠測の `y` と同じくエラーです): binomial は `{ y: [<0 value>, <1\nvalue>] }` (ちょうど 2 つ)、multinomial は `{ y: [...] }` でクラスの順序です (`classes`、\n係数、予測の順序)。並べていない値はエラーです。与えないときは、クラスを並べ替えます (数値は\n数値の順)。"
   },
   "GlmnetOptions.lowerLimits#summary": {
     "hash": "8687f0d0720c",

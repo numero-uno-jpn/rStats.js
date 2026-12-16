@@ -11,6 +11,7 @@ import { STATE_FIELDS } from "../internal/fitState.js";
 import type { Block, Text } from "./ir.js";
 import { type Ctx, type Obj, columnTable, isBoolArray, isMatrix, isNumArray, isObj, isPName, isScalar, isStrArray, namedMatrix, namesByLength, NAME_ARRAYS, sameArray, scalarText } from "./shape.js";
 import { isMarkedData, markData } from "../internal/dataMark.js";
+import type { DataDrop, DataDropReason, DataUsage, DataUsageUnit } from "../internal/dataUsage.js";
 
 type TableBlock = Extract<Block, { type: "table" }>;
 
@@ -31,6 +32,11 @@ export interface GenericOptions {
   only?: ReadonlySet<string>;
   /** Depth of nesting (0 at the top) */
   depth: number;
+  /**
+   * The result's counts of the observations used and left out (dataUsage, 1.46.0) are shown in a line of their own by
+   * the walk (usageLine): the line of R's naprint (naDeleted) is then not shown, as the counts' line says it too
+   */
+  usageShown?: boolean;
 }
 
 /** The blocks of the properties of `x` not in `used` */
@@ -68,8 +74,11 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
     done.add("naAction");
     const na = x.naAction as { omitted?: unknown } | undefined;
     const k = Array.isArray(na?.omitted) ? na.omitted.length : 0;
-    if (k > 0) naLine = { type: "line", text: { msg: k === 1 ? "naDeleted1" : "naDeleted", params: { n: String(k) } } };
+    if (k > 0 && g.usageShown !== true) naLine = { type: "line", text: { msg: k === 1 ? "naDeleted1" : "naDeleted", params: { n: String(k) } } };
   }
+  // The counts of the observations used and left out (the field dataUsage, 1.46.0) are a known field: not shown as a
+  // generic field (their own line, usageLine, is added by the walk for the result at the top)
+  done.add("dataUsage");
   // (the fields of state that later functions use, src/internal/fitState.ts, are not shown)
   const skip = (k: string, v: unknown): boolean => done.has(k) || v === undefined || v === null || typeof v === "function" || LABEL_KEYS.has(k) && isStrArray(v) || STATE_FIELDS.has(k);
   const restricted = (k: string): boolean => g.only !== undefined && !showAll && !g.only.has(k);
@@ -201,6 +210,75 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
   return blocks;
 }
 
+/** The message keys of the units of dataUsage (with "1" for one unit) */
+const UNIT_KEYS: Readonly<Record<DataUsageUnit, string>> = {
+  row: "usageUnitRow",
+  pair: "usageUnitPair",
+  block: "usageUnitBlock",
+  study: "usageUnitStudy",
+  subject: "usageUnitSubject",
+  series: "usageUnitSeries",
+  cell: "usageUnitCell",
+  group: "usageUnitGroup",
+};
+/** The message keys of the reasons of dataUsage's drops, in the order they are shown (weights of 0 last: those rows
+ * stay in a fit's rows) */
+const REASON_KEYS: Readonly<Record<DataDropReason, string>> = {
+  missing: "usageMissing",
+  missingLabel: "usageMissingLabel",
+  notInLevels: "usageNotInLevels",
+  nonFinite: "usageNonFinite",
+  invalidValue: "usageInvalidValue",
+  incompletePair: "usageIncompletePair",
+  incompleteBlock: "usageIncompleteBlock",
+  emptyGroup: "usageEmptyGroup",
+  unmatched: "usageUnmatched",
+  missingWeight: "usageMissingWeight",
+  zeroWeight: "usageZeroWeight",
+};
+/** The reasons that name their variable (the weights): shown without it */
+const NAMED_BY_REASON = new Set<DataDropReason>(["missingWeight", "zeroWeight"]);
+
+/** The counts of a result's field dataUsage (1.46.0), when it has that shape (a property of the user's data does not count) */
+export function dataUsageOf(x: Obj): DataUsage | undefined {
+  if (isMarkedData(x) || !Object.hasOwn(x, "dataUsage")) return undefined;
+  const u = x.dataUsage;
+  if (!isObj(u) || !Object.hasOwn(UNIT_KEYS, u.unit as string) || typeof u.nUsed !== "number" || !Array.isArray(u.dropped)) return undefined;
+  const ok = u.dropped.every((d: unknown) => isObj(d) && Object.hasOwn(REASON_KEYS, d.reason as string) && typeof d.count === "number");
+  return ok ? (u as unknown as DataUsage) : undefined;
+}
+
+/**
+ * The line of a result's counts (dataUsage, 1.46.0), in the words of the locale: "n = 48 (2 rows left out for missing
+ * values: 1 row in x, 1 row in group)", "n = 50 (none left out)". The number used comes first (with its unit unless the
+ * units are rows), then the units left out by reason, each with the variables that left them out (their counts when
+ * there are several). Only the counts at the top are shown (not the parts: the samples, groups, fits or subjects).
+ */
+export function usageLine(u: DataUsage): Block {
+  const units = (n: number): Text => ({ msg: `${UNIT_KEYS[u.unit]}${n === 1 ? "1" : ""}`, params: { n: String(n) } });
+  const sep = (items: Text[], key: string): Text => (items.length === 1 ? items[0]! : { join: items.flatMap((t, i) => (i === 0 ? [t] : [{ msg: key }, t])), sep: "" });
+  const vars = (d: DataDrop): Text => sep(d.variables ?? [d.variable!], "usageVarSep");
+  const n: Text = u.unit === "row" ? { msg: "usageN", params: { n: String(u.nUsed) } } : { msg: "usageNUnit", params: { units: units(u.nUsed) } };
+  let detail: Text = { msg: "usageNone" };
+  if (u.dropped.length > 0) {
+    // by reason, in the order of REASON_KEYS (each drop is one reason and one set of variables, in the order given)
+    const byReason = new Map<DataDropReason, DataDrop[]>();
+    for (const reason of Object.keys(REASON_KEYS) as DataDropReason[]) {
+      const drops = u.dropped.filter((d) => d.reason === reason);
+      if (drops.length > 0) byReason.set(reason, drops);
+    }
+    const reasons = [...byReason].map(([reason, drops]): Text => {
+      const drop: Text = { msg: REASON_KEYS[reason], params: { units: units(drops.reduce((a, d) => a + d.count, 0)) } };
+      if (NAMED_BY_REASON.has(reason) || drops.every((d) => d.variable === undefined)) return drop;
+      // one set of variables: the variables alone (the count is the reason's); several: each with its count
+      const list = drops.length === 1 ? vars(drops[0]!) : sep(drops.map((d): Text => (d.variable === undefined ? units(d.count) : { msg: "usageVar", params: { vars: vars(d), units: units(d.count) } })), "usageItemSep");
+      return { msg: "usageDetail", params: { drop, vars: list } };
+    });
+    detail = sep(reasons, "usageReasonSep");
+  }
+  return { type: "line", text: { msg: "usageLine", params: { n, detail } } };
+}
+
 /** Names given explicitly for a matrix's rows or columns (rowNames, colNames), when their length fits */
 function explicitNames(x: Obj, key: string, n: number): string[] | undefined {
   const v = x[key];
@@ -279,6 +357,32 @@ export function objectTable(v: Obj, ctx: Ctx, title?: string): TableBlock | unde
       columns: (v.colNames as string[]).map((c): Text => ({ label: c })),
       ...(rn !== undefined && rn.length === cells.length && { rowNames: rn }),
       cells: cells.map((r) => r.map((y, j) => (Number.isNaN(y) ? "" : ps[j] ? ctx.pval(y) : ctx.num(y)))),
+    };
+  }
+  // Labelled tables may contain text cells too (summary.ca's first column contains point names and its displayed
+  // numbers are pre-rounded strings). Numeric matrices keep the namedMatrix path: their column names are data labels,
+  // not translatable property names (as for nlsSummary and nlsConfint).
+  const tableRows = v.rows, tableColumns = v.cols, tableValues = v.values;
+  if (isStrArray(tableRows) && isStrArray(tableColumns) && Array.isArray(tableValues) &&
+      tableValues.length === tableRows.length &&
+      tableValues.some((row) => Array.isArray(row) && row.some((y) => typeof y === "string")) &&
+      tableValues.every((row) => Array.isArray(row) && row.length === tableColumns.length &&
+        row.every((y) => y === null || y === undefined || isScalar(y)))) {
+    let rowNames = tableRows;
+    let columns = tableColumns;
+    let values = tableValues as unknown[][];
+    // Correspondence-analysis summaries store the actual point labels in a leading "name" column.
+    if (columns[0] === "name" && values.every((row) => typeof row[0] === "string")) {
+      rowNames = values.map((row) => row[0] as string);
+      columns = columns.slice(1);
+      values = values.map((row) => row.slice(1));
+    }
+    return {
+      type: "table",
+      ...(t !== undefined && { title: t }),
+      columns: [...columns],
+      rowNames: [...rowNames],
+      cells: values.map((row) => row.map((y, j) => (y === null || y === undefined ? "" : cell(y, ctx, isPName(columns[j]!) && probabilities([y]))))),
     };
   }
   const m = namedMatrix(v);

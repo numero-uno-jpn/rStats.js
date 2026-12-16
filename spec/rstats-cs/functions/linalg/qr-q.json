@@ -164,7 +164,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "dvec must have length 2"
+        "observedMessage": "dvec must have length 2",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "qrQ condition 0 (dvec has a length different from the number of returned columns): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains a key that is not a known option of qrQ",
@@ -199,7 +204,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for qrQ (known: complete, dvec)"
+        "observedMessage": "unknown option 'foo' for qrQ (known: complete, dvec)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

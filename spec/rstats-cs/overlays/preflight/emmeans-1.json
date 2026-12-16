@@ -1,0 +1,290 @@
+{
+  "formatVersion": "0.1.0",
+  "functions": [
+    {
+      "function": "contrast",
+      "file": "functions/emmeans/contrast.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the first argument is not a grid from emmeans or refGrid",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "contrast condition 0 (the first argument is not a grid from emmeans or refGrid): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 1,
+          "when": "ref is a position outside the levels of the grid",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "contrast condition 1 (ref is a position outside the levels of the grid): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the reference level is excluded from the contrasts",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "contrast condition 2 (the reference level is excluded from the contrasts): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          }
+        },
+        {
+          "index": 3,
+          "when": "exclude or include is given together with interaction",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.interaction != null and (options.exclude != null or options.include != null)",
+            "requires": [
+              "options"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "exclude is given with the \"poly\" method",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "method == \"poly\" and options.exclude != null",
+            "requires": [
+              "method",
+              "options"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "interaction gives a number of methods different from the number of variables",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "contrast condition 5 (interaction gives a number of methods different from the number of variables): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          }
+        },
+        {
+          "index": 6,
+          "when": "a by variable is not a variable of the grid",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "contrast condition 6 (a by variable is not a variable of the grid): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 7,
+          "when": "exclude leaves fewer levels than the method needs",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "contrast condition 7 (exclude leaves fewer levels than the method needs): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          }
+        }
+      ]
+    },
+    {
+      "function": "emmConfint",
+      "file": "functions/emmeans/emm-confint.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option key not in the emmConfint set is supplied, such as infer, which is fixed by this function",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "A finite option choice or required option value is handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "emmSummary",
+      "file": "functions/emmeans/emm-summary.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known emmSummary options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "A finite option choice or required option value is handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "emmTest",
+      "file": "functions/emmeans/emm-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key that is not one of the known emmTest options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "A finite option choice or required option value is handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "emmeans",
+      "file": "functions/emmeans/emmeans.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "nesting is given together with a grid instead of a fitted model",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "emmeans condition 0 (nesting is given together with a grid instead of a fitted model): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a variable named in specs is not a variable of the grid",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "emmeans condition 1 (a variable named in specs is not a variable of the grid): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a vector of weights is given while the factors are nested",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "emmeans condition 2 (a vector of weights is given while the factors are nested): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        }
+      ]
+    },
+    {
+      "function": "emmprep",
+      "file": "functions/emmeans/emmprep.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains a key that is not an emmprep option",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "emmprep condition 0 (options contains a key that is not an emmprep option): the check requires enumerating or validating dynamic object keys."
+          }
+        }
+      ]
+    },
+    {
+      "function": "emtrends",
+      "file": "functions/emmeans/emtrends.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.var is missing or not a string",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "A finite option choice or required option value is handled by ordinary form validation."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options.var involves more than one variable",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "emtrends condition 1 (options.var involves more than one variable): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          }
+        },
+        {
+          "index": 2,
+          "when": "options.var is not a variable of the model",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "emtrends condition 2 (options.var is not a variable of the model): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 3,
+          "when": "options.var is a non-numeric variable of the model",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "emtrends condition 3 (options.var is a non-numeric variable of the model): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 4,
+          "when": "options.deltaVar is zero",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "emtrends condition 4 (options.deltaVar is zero): the check requires enumerating or validating dynamic object keys."
+          }
+        },
+        {
+          "index": 5,
+          "when": "options.maxDegree is outside the integers 1 to 5",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "emtrends condition 5 (options.maxDegree is outside the integers 1 to 5): the check requires enumerating or validating dynamic object keys."
+          }
+        },
+        {
+          "index": 6,
+          "when": "options.regrid is a value other than \"response\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "A finite option choice or required option value is handled by ordinary form validation."
+          }
+        },
+        {
+          "index": 7,
+          "when": "options.counterfactuals is given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "emtrends condition 7 (options.counterfactuals is given): the check requires enumerating or validating dynamic object keys."
+          }
+        }
+      ]
+    },
+    {
+      "function": "jointTests",
+      "file": "functions/emmeans/joint-tests.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a nesting option is given together with a grid rather than a fitted model or emmprep result",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "jointTests condition 0 (a nesting option is given together with a grid rather than a fitted model or emmprep result): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a by variable is nested or groups a nested factor",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "jointTests condition 1 (a by variable is nested or groups a nested factor): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          }
+        }
+      ]
+    },
+    {
+      "function": "regrid",
+      "file": "functions/emmeans/regrid.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the first argument is not an EmmGrid",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "regrid condition 0 (the first argument is not an EmmGrid): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 1,
+          "when": "transform is not one of the listed scale names",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "A finite option choice or required option value is handled by ordinary form validation."
+          }
+        }
+      ]
+    }
+  ]
+}

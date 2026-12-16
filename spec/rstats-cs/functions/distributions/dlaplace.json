@@ -115,7 +115,12 @@
       {
         "when": "options contains an unknown key",
         "message": "An unknown-option TypeError is raised for dlaplace.",
-        "kind": "TypeError"
+        "kind": "TypeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": []

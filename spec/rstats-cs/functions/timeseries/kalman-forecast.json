@@ -171,7 +171,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'nAhead' must be non-negative"
+        "observedMessage": "'nAhead' must be non-negative",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "nAhead < 0",
+          "requires": [
+            "nAhead"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "nAhead is NaN",
@@ -203,7 +215,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'nAhead' must be non-negative"
+        "observedMessage": "'nAhead' must be non-negative",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(nAhead)",
+          "requires": [
+            "nAhead"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the state vector a is empty",
@@ -230,7 +254,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the model needs a state 'a' of length 1 or more"
+        "observedMessage": "the model needs a state 'a' of length 1 or more",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "kalmanForecast condition 2 (the state vector a is empty): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "Z does not have the same length as the state a",
@@ -278,7 +307,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'Z' must have length 1"
+        "observedMessage": "'Z' must have length 1",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The condition compares internal state-space model components (Z and the filtered state a) nested in the supplied model object; their structure is not specified as independently addressable inputs.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "h is NaN",
@@ -326,7 +360,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(mod.h)",
+          "requires": [
+            "mod.h"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

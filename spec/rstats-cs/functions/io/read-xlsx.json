@@ -408,7 +408,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.skip < 0 or (isFinite(options.skip) and not isInteger(options.skip)) or (not isFinite(options.skip) and not anyMissing(options.skip))",
+          "requires": [
+            "options.skip"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "nMax is negative or fractional",
@@ -428,7 +440,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.nMax < 0 or (isFinite(options.nMax) and not isInteger(options.nMax))",
+          "requires": [
+            "options.nMax"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "guessMax is negative or fractional",
@@ -448,7 +472,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.guessMax < 0 or (isFinite(options.guessMax) and not isInteger(options.guessMax))",
+          "requires": [
+            "options.guessMax"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "sheet is a number outside 1 to the number of sheets",
@@ -468,7 +504,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "The condition requires inspecting file contents, workbook metadata, or dynamically named data columns that are not represented as fixed scalar paths.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "sheet is a name that the workbook does not contain",
@@ -488,7 +529,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "The condition requires inspecting file contents, workbook metadata, or dynamically named data columns that are not represented as fixed scalar paths.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "colNames has a different number of names than the sheet has columns",
@@ -511,7 +557,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "The condition requires inspecting file contents, workbook metadata, or dynamically named data columns that are not represented as fixed scalar paths.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "colTypes has a different number of types than the sheet has columns",
@@ -534,7 +585,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "The condition requires inspecting file contents, workbook metadata, or dynamically named data columns that are not represented as fixed scalar paths.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the cells to read exceed 2^27 cells and no smaller range is given",
@@ -554,7 +610,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The cell-count limit depends on the selected worksheet's used range and the parsed `range` selection. Those workbook dimensions and range geometry are file metadata, not fixed scalar paths available to preflight.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

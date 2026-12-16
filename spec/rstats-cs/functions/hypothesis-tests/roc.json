@@ -279,6 +279,31 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: RocOptions): RocResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "binary",
+              "nominal"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "predictor",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -426,7 +451,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -462,7 +500,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'response' must have two levels"
+        "observedMessage": "'response' must have two levels",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For roc, response, fewer, two, levels must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'response' must have two levels\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the predictor contains a non-numeric value",
@@ -487,7 +530,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Predictor must be numeric."
+        "observedMessage": "Predictor must be numeric.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For roc, predictor, contains, non, numeric must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"Predictor must be numeric.\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the response and the predictor have different lengths",
@@ -513,7 +561,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Response and predictor must be vectors of the same length."
+        "observedMessage": "Response and predictor must be vectors of the same length.",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For roc, response, predictor, different, lengths must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"Response and predictor must be vectors of the same length.\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a response or predictor value is missing and naRm is false",
@@ -543,7 +596,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing values in the response or the predictor with naRm false"
+        "observedMessage": "missing values in the response or the predictor with naRm false",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For roc, response, predictor, value, missing must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"missing values in the response or the predictor with naRm false\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a predictor value is infinite",
@@ -574,7 +632,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "infinite values in the predictor: cannot build a valid ROC curve"
+        "observedMessage": "infinite values in the predictor: cannot build a valid ROC curve",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For roc, predictor, value, infinite must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"infinite values in the predictor: cannot build a valid ROC curve\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the case level given in levels does not occur in the response",
@@ -607,7 +670,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "No case observation."
+        "observedMessage": "No case observation.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For roc, case, level, given, levels must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"No case observation.\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "direction is not one of auto, < or >",
@@ -639,7 +707,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “auto”, “<”, “>”"
+        "observedMessage": "'arg' should be one of “auto”, “<”, “>”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "levels does not have exactly two elements",
@@ -675,7 +748,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'levels' argument must have length 2"
+        "observedMessage": "'levels' argument must have length 2",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For roc, levels, does, exactly, two must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'levels' argument must have length 2\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -949,6 +1027,7 @@
       "test/check1351Fixes-p3u.test.ts",
       "test/check1351Fixes.test.ts",
       "test/ciCoords.test.ts",
+      "test/dataUsage146.test.ts",
       "test/degenerate134c-htest2.test.ts",
       "test/diag135RocEdge.test.ts",
       "test/fitState.test.ts",

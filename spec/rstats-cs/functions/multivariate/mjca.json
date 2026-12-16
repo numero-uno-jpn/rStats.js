@@ -330,7 +330,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "lambda 'JCA' is not supported"
+        "observedMessage": "lambda 'JCA' is not supported",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The `lambda = JCA` mode selects a joint correspondence-analysis calculation based on the full indicator table. Whether this mode is supported depends on the data transformation and algorithm path, not a standalone scalar validity check.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "lambda is neither adjusted, indicator nor Burt",
@@ -362,7 +367,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid lambda"
+        "observedMessage": "invalid lambda",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "nd is not a positive integer",
@@ -393,7 +403,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isInteger(options.nd) and options.nd > 0)",
+          "requires": [
+            "options.nd"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the table has fewer than two categorical variables",
@@ -415,7 +437,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "mjca condition 3 (the table has fewer than two categorical variables): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

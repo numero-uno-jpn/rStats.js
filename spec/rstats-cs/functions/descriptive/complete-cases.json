@@ -95,7 +95,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "no input has determined the number of cases"
+        "observedMessage": "no input has determined the number of cases",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For completeCases, the verifier could not establish that this guard stays false on valid input: the trigger-side result was false, but at least one baseline result was unknown. The expression `length(args) == 0` has no demonstrated safe separation for \"no argument is given, so the number of cases cannot be determined\", so it is withdrawn to avoid an uncertain preflight warning.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "two arguments have different numbers of rows",
@@ -121,7 +126,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "not all arguments have the same length"
+        "observedMessage": "not all arguments have the same length",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "two arguments have different numbers of rows: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

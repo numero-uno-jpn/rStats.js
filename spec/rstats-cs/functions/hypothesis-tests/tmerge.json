@@ -346,7 +346,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "data1 and data2 must be objects of columns"
+        "observedMessage": "data1 and data2 must be objects of columns",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "tmerge condition 0 (data1 or data2 is not an object of columns): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "ops is not an object",
@@ -384,7 +389,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'ops' must be an object of operations"
+        "observedMessage": "'ops' must be an object of operations",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The `ops` argument must be a record mapping names to operation definitions; reject arrays, scalars, and null in the ordinary object/type validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "delay is negative or not a number",
@@ -429,7 +439,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "delay option must be a number >= 0"
+        "observedMessage": "delay option must be a number >= 0",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isFinite(options.delay) and options.delay >= 0)",
+          "requires": [
+            "options.delay"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the first call's data1 has more than one row for a subject",
@@ -468,7 +490,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the first call to tmerge needs one row per subject in data1"
+        "observedMessage": "the first call to tmerge needs one row per subject in data1",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "tmerge condition 3 (the first call's data1 has more than one row for a subject): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "tstart is given without tstop on the first call",
@@ -502,7 +529,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "argument \"tstop\" is missing, with no default"
+        "observedMessage": "argument \"tstop\" is missing, with no default",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "This guard applies only on the first `tmerge` call. Whether `data1` already carries tmerge state is a property of the input data object's history/structure; checking only `options.tstart` and `options.tstop` would also flag later calls where those fields have different semantics.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the first call has neither a tstop column nor an event operation",
@@ -535,7 +567,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the first call to tmerge needs 'tstop' or an event operation"
+        "observedMessage": "the first call to tmerge needs 'tstop' or an event operation",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "tmerge condition 5 (the first call has neither a tstop column nor an event operation): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a subject's start is not before its stop on the first call",
@@ -573,7 +610,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "tmerge: the interval of subject 1 is not positive (start 5, stop 5)"
+        "observedMessage": "tmerge: the interval of subject 1 is not positive (start 5, stop 5)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The check compares start and stop values within each subject group; that requires grouping and row-wise paired comparisons, not independent scalar or vector-length predicates.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an operation has a type other than tdc, cumtdc, event or cumevent",
@@ -620,7 +662,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown tmerge operation 'bad'"
+        "observedMessage": "unknown tmerge operation 'bad'",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "Each operation type must be one of tdc, cumtdc, event, or cumevent; validate this finite operation-kind set before calling the function.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

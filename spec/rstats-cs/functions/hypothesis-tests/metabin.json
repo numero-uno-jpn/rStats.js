@@ -314,6 +314,24 @@
                 }
               },
               {
+                "id": "studlab",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "Optional study labels, one non-empty string per input study. Duplicate labels are allowed.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
                 "id": "methodTau",
                 "type": "string",
                 "required": false,
@@ -519,7 +537,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -562,7 +593,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "metabin: e1, n1, e2 and n2 must have the same length"
+        "observedMessage": "metabin: e1, n1, e2 and n2 must have the same length",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The metabin condition concerns four, count, vectors, do in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"metabin: e1, n1, e2 and n2 must have the same length\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "An event count exceeds its group total",
@@ -591,7 +627,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "metabin: events must lie in 0..n and n > 0"
+        "observedMessage": "metabin: events must lie in 0..n and n > 0",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For metabin, event, count, exceeds, its must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"metabin: events must lie in 0..n and n > 0\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "A group total is zero",
@@ -620,7 +661,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "metabin: events must lie in 0..n and n > 0"
+        "observedMessage": "metabin: events must lie in 0..n and n > 0",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For metabin, group, total, zero must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"metabin: events must lie in 0..n and n > 0\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "Peto's method is requested with a summary measure other than OR",
@@ -657,7 +703,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "metabin: Peto's method is for sm = 'OR'"
+        "observedMessage": "metabin: Peto's method is for sm = 'OR'",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "When method is Peto, the summary measure must be OR; enforce this conditional option compatibility in form validation.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "An option name is not recognised",
@@ -693,7 +744,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for metabin (known: sm, method, incr, methodIncr, allstudies, MHexact, QCochrane, methodTau, methodRandomCi, methodTauCi, level, levelMa, levelPredict, levelHetstat)"
+        "observedMessage": "unknown option 'foo' for metabin (known: sm, method, incr, methodIncr, allstudies, MHexact, QCochrane, methodTau, methodRandomCi, methodTauCi, level, levelMa, levelPredict, levelHetstat)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -21,11 +21,11 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 計算した場合は真の値、rStats.js の値を書きます。
 
 - [R の誤り](#r-bug) (120)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (393)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (394)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (223)
-- [意図的な違い](#design-choice) (633)
+- [意図的な違い](#design-choice) (638)
 - [R に合わせた挙動](#matched) (51)
-- [対応していないもの](#unsupported) (34)
+- [対応していないもの](#unsupported) (35)
 - [補足](#note) (33)
 - [付録 A: 補足と参照](#appendix-a)
 - [付録 B: 例](#appendix-b)
@@ -640,6 +640,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1302 | 1.35.1 | 極端な単位の x または 1e8 + x での betareg | (`betareg`, 1.35.1): R の開始値の optim は失敗する ("non-finite value supplied by optim"、"missing value where TRUE/FALSE needed") か、その共分散が正定値になりません ("the leading minor of order 2 is not positive")。rStats.js は x の単位にもシフトにも依存しません。 | R: betareg |
 | D1435 | 1.35.1 | 欠測の共変量で止まる geepack | (`geeglm`、1.43.0): 共変量・因子・クラスタの変数に NA があると、geeglm は既定のna.omit でも止まります ("nrow(zsca) and length(y) not match"。応答の NA は除く)。rStats.js は欠けた行を除きます。experiments/fuzz1351-na-model.R (1.43.0)。 | R: geepack |
 | D1471 | 1.44.4 | nd が階数より小さい ca の要約 | (`caSummary`, 1.44.4): 階数 3 の表で R の `summary(ca(x, nd = 2))` は止まります ("non-conformable arguments")。`summary(ca(x))` は 2 軸を示し、qlt と cor は各点の慣性全体に対する割合です (experiments/hold1444/probe2.R の 1 行目で qlt 832)。rStats.js はどちらも同じ表を返します。1.44.4 より前は保持した軸だけで割っていたので、nd が階数より小さいと能動の点の qlt と cor はすべて 1000 でした。補助の点は R と同じく解の軸で測ります (nd が階数より小さいときは nd 本の軸)。 | 多変量解析; R: R 本体, ca, stats4 |
+| D1490 | 1.46.0 | factor の応答の geeglm | (応答に `levels` を与えた `geeglm`、1.46.0): rStats.js は、2 つの水準を与えた応答を 0/1 に符号化し (1 番目の水準が 0。glm の二項の factor の応答と同じ)、二項モデルを当てはめます。結果は、応答を 0/1 に直した R の geeglm と同じです。R の `geeglm(factor(y, levels = ...) ~ x, family = binomial)` は止まります (警告 "using type = \"numeric\" with a factor response will be ignored" と "'-' not meaningful for factors" の後に "NA/NaN/Inf in 'y'") (experiments/levels146/02-binary.txt)。 | R: R 本体 |
 
 <a id="r-fails-mixed-models"></a>
 
@@ -1336,6 +1337,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1423 | 1.35.1 | 欠測を除くと残りが足りない | (`qqline`・`grubbsTest`・`moodTest`・`brunnerMunzelTest`・`cohensD`・`hedgesG`・`blandAltman`・`ns`・`pairwiseTTest`・`pairwiseWilcoxTest`、1.43.0): 欠測を除くと値が 0 個・1 個になる、または標本が空になるとき、R は NA・NaN や意味のない数を返します (すべて NA のデータの `qqline`、1 値の `grubbs.test`、空の標本の `mood.test` と lawstat の `brunner.munzel.test`、effectsize の `cohens_d` と `hedges_g`、組が 2 つ未満の BlandAltmanLeh、1 値の `ns`、群が 1 つしか残らない `pairwise.t.test` と `pairwise.wilcox.test` の空の表)。rStats.js は、欠測のない同じデータと同じくエラーで止まります (D0401)。experiments/fuzz1351-na-vec.R (1.43.0)。 | 一致度・信頼性・因子分析, 効果量・検出力・標本サイズ, 検定, 多重比較, 平滑化; R: BlandAltmanLeh, effectsize, lawstat |
 | D1429 | 1.35.1 | 欠測値のある ksmooth | (`ksmooth`、1.43.0): R の `ksmooth` は、ある評価点から先が NA になり (NA を最後に並べて x を整列するため)、その手前は値を返します。rStats.js は x か y が欠けた組を除きます (評価点の範囲は R の `range(x)` と同じく、欠けていないすべての x から取ります)。値は欠けていない組だけの値になります。experiments/fuzz1351-na-vec.R (1.43.0)。 | 平滑化; R: R 本体 |
 | D1475 | 1.45.0 | `pretty` と `tabulate` は 2^27 個を超える結果を拒みます | : 確保の前に、`pretty` は "cannot allocate ... values, more than 2^27 (134217728): use a smaller 'n'"、`tabulate` は "cannot allocate a table of ... bins, more than 2^27 (134217728)" (`nbins`、または `nbins` がないときの最大の bin) を投げます。それを超える配列はプロセスごと落としていました(V8 の "invalid table size"・heap out of memory: `pretty(x, { n: 2147483647 })`、`tabulate([1], 2147483647)`)。R はメモリで止まり ("cannot allocate vector of size 13.9 Gb" と "8.0 Gb")、それより下では同じ値です (`pretty(c(0.3, 9.6), n = 1e6)` は930001 個; experiments/cs145-lib/p1-crash-arraylen.txt)。 | R: R 本体 |
+| D1494 | 1.46.0 | qccGroups の NaN のサンプルの id | (`qccGroups`、1.46.0): 欠測の id (`null`・`undefined`・NaN) の観測値は、`qcc.groups` のR の NA と同じく除きます。R は NaN の id (NA ではない R の NaN) を "NaN" という名前の 1 つのサンプルにし、最後に並べます。JavaScript では欠測の数を NaN で書くので、rStats.js は R の NA として読みます (1.44.1 から 1.45.1 までは R の NaN と同じくサンプル "NaN" にし、`null` は除いていました)。experiments/levels146/09-fixes/04-qcc-groups.txt。 | R: qcc |
 
 <a id="design-choice-data-frames"></a>
 
@@ -1459,6 +1461,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0889 | 1.28.0 | Williams の臨界値 | は PMCMRplus の値です (Williams の表を出力から読み取ったもの: 自由度 5〜120 と ∞、用量 2〜10、n₀/nᵢ の β による補正、自由度での線形補間)。自由度 1e6 を超えると無限大の自由度の値を使います (R は NA)。Friedman 型の検定の行列の形は、群を "1"、"2"、… と呼びます (R は列の名前)。 | R: PMCMRplus |
 | D0991 | 1.34.0 | すべて同順位の `manyOneUTest` | U 統計量は NaN です。R の single-step の調整 (pmvnorm) は NaN の限界で失敗し ("'lower' not specified or contains NA")、rStats.js はほかの順位の比較と同じく NaN を返します。 | R: PMCMRplus |
 | D1329 | 1.35.1 | 等しい p 値に対する dunnTest の段階的減少と段階的増加の調整 | (`dunnTest`, 1.35.1, 文書化済み): dunn.test は等しい p 値を比較の順に順位づけするので、調整後の値が異なります (hochberg で 0.3663 が 2 つのとき 0.7327 と 1)。rStats.js は等しい p 値の並びに最初の順位を与えます (数 ulp 以内で等しい p 値は、その ulp によって順位づけします)。 | R: dunn.test |
+| D1491 | 1.46.0 | 観測のない対照群 | (`levels` を与えた `dunnettTest`・`kwManyOneDunnTest`・`manyOneUTest`・`kwManyOneConoverTest`・`glhtDunnett`・`frdManyOneNemenyiTest`・`williamsTest`・`shirleyWilliamsTest`、1.46.0): 与えた 1 番目の水準が対照群です。それに観測がないとき、rStats.js はエラーにします ("the control group ... has no observations")。PMCMRplus は `factor(g, levels = c("zz", ...))` で空の水準を落とし、次の水準を対照にするので、比較がメッセージなしに変わります (experiments/levels146/03-order.txt)。ほかの位置の空の水準は R と同じく落とします。 | R: PMCMRplus |
 
 <a id="design-choice-effect-sizes-and-power"></a>
 
@@ -1496,6 +1499,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1446 |  | 欠測のある評定の cronbachAlpha | (`cronbachAlpha`、1.43.0): psych の `alpha` は組ごとに完全な共分散を使い、alpha を返します。rStats.js は止まります ("'x' contains missing values")。icc と同じです (D1323)。experiments/fuzz1351-na-matrix.R (1.43.0)。 | R: psych |
 | D1070 | 1.35.0 | `blandAltmanRegression`、`blandAltmanRepeated` | : 参照の R パッケージに実装がありません (SimplyAgree・MethComp・blandr は使いません)。Bland と Altman (1999、2007) に従い、R の lm と aov で同じ式を計算した値と照合しています。反復測定の分散は論文の一元配置分散分析 (REML ではない) で、負の被験者間分散は警告とともに 0 にし。限界の区間は Zou (2013) の MOVER の区間で (`"constant"` と、Zou の推定 `method: "zou"` の `"varying"`)、R の qchisq で論文の式を計算した値と照合し、論文の例を小数 2 桁で再現します (論文についての外部の読み手の説明、experiments/papers135-chatgpt-answer.md)。 | R: R 本体 |
 | D1469 | 1.44.3 | 2 項目から 1 項目を除いたときの alpha | (`cronbachAlpha`、1.44.3): 項目が 2 つのとき (定数の項目を除いて 2 つ残るときも)、`alphaDrop` は `[NaN, NaN]` です。残る 1 項目の alpha は 0/0 (k = 1 で k/(k − 1)) です。psych の `alpha.drop$raw_alpha` はここで数を返しますが、それは alpha ではなく、確かめた例では 2 項目の共分散を残った項目の分散で割った値でした(`cbind(c(1, 2, 3, 4, 2), c(2, 3, 3, 5, 2))` で 0.8333 と 0.9615)。psych の文書にも説明はありません。experiments/review1443-tests6-fix1.R (1.44.3)。 | R: psych |
+| D1492 | 1.46.0 | kappa2 のカテゴリの順序 | (`levels.ratings` を与えた `kappa2`、1.46.0): 重みつきカッパの重みは与えたカテゴリの順序に従い、並べたカテゴリはすべて、評価がなくても重みの尺度に数えます。このとき評価はラベルでもかまいません。irr の `kappa2` は因子の水準を無視し、評価のラベルを文字として並べ替えます (`factor(r, levels = c("c", "a", "b"))` でもラベルそのままと同じ値)。rStats.js の値は、評価を与えた順序の数に直した irr の値と同じです (c、a、b で 0.558011049723757。experiments/levels146/03-order.txt・04-kappa2-order.txt)。`levels` を与えないときは irr と同じです。 | R: irr |
 
 <a id="design-choice-linear-models-and-anova"></a>
 
@@ -1763,6 +1767,8 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1465 | 1.44.3 | マーカーの欠測の行が違う 2 つの当てはめの `timeROCCompare` と `timeROCAucDiff` | は "the two fits dropped different subjects with missing values: fit both on the subjects with both markers" で止まります (1.44.3。それより前は残した時間とイベントの指標だけを比べていたので、時間と状態が等しい行なら通っていました)。timeROC の `compare` は iid 表現をそのまま対象ごとに引くので、違う対象どうしを黙って対にします: 共通の行での当てはめでは 0.1107 と 0.5673 のところ、p 値は0.1948 と 0.7002 です。当てはめは確かめのために行の添字 (`timeRocData.kept`) を持ちます。experiments/review1443-tests4-fix1.R (1.44.3)。 | R: timeROC |
 | D1481 | 1.45.1 | 配列の形で、どの符号化にも当たらないイベントの値 | (`survfit`・`survdiff`・`coxph`・`survfitCoxph`・`clogit`・`survivalROC`・`survreg`、1.45.1): status (clogit では `y`) は R の `Surv()` と同じく、0/1、1/2 (最大の値が 2 のときの符号化)、true/false として読みます。どの符号化にも当たらない値 (2 と並んだ 0、3、0.5、-1、Infinity) は、見つかった値を示すエラーです。R の `Surv()` はそれを警告 "Invalid status value, converted to NA" とともに NA にし、当てはめはその行を落とします。文字の status (R: "Invalid status value, must be logical or numeric") や、数と論理値が混ざった status もエラーです。式 (survfit・coxph・survreg・coxme・survSplit の `Surv()`) は R と同じく、警告とともに NA にします (experiments/levels/01-surv-codes.txt・02-surv-rule.txt)。 | R: survivalROC |
 | D1483 | 1.45.1 | 1/2 で符号化した status での survivalROC | (`survivalROC`、1.45.1): rStats.js は status を R の `Surv()` と同じく読みます (0/1、2 をイベントとする 1/2、または true/false)。R の `survivalROC` は 0/1 の status を受け、符号化によらず 1 をイベントとして読むので、1/2 のデータでの結果は status を反転したものの結果になります (同じデータの 0/1 と論理値の符号化で AUC 0.2073 のところ 0.8787。experiments/levels/03-functions.txt・04-more.txt)。 | R: survivalROC |
+| D1488 | 1.46.0 | `levels` を与えたときの空文字 | (`levels` オプションを持つすべての関数、1.46.0): 入力や列に `levels` を与えたとき、空文字 `""` は null・undefined・NaN と同じく欠測で、水準として並べることもできません。R の `factor(x, levels = ...)` は `""` をふつうの値として扱います (並べれば水準、並べなければ NA)。ユーザーの決定 (a)-1 (2026-12-16。rStats Studio はデータファイルの空のセルを `""` として読むため) です。`levels` を与えないときは何も変わりません: 文字の列の `""` は R と同じく、それだけで 1 つの水準です。 | R: R 本体 |
+| D1489 | 1.46.0 | 配列の形で、並びにない値 | (`survfit`・`survdiff`・`coxph`・`survfitCoxph`・`survreg`・`rmst2`・`survivalROC`・`clogit`・`glm`・`svyglm`・`glmnet`・`cvGlmnet`・`btm`・`match`・`weightit`・`balTab`・`trimWeights`・`cochranQTest`・`ssizeCT`・`powerCT`・`ssizeEpi`・`powerEpi`・`numDEpi`・`cuminc`・`dunnettTest` などの群の検定・`chisqTest`・`mcnemarTest`・`kappa2`・`naiveBayes`・`lda`・`tableOneSmd`・`tapply`・`split`・`aggregate`、1.46.0): 引数に `levels` を与えたとき、欠測でも並びにもない値は、見つかった値とその行の数を示すエラーです (名前が LevelsError の RangeError。翻訳のためのメッセージの識別子つき)。R の `factor(x, levels = ...)` はそのような値を NA にし、関数はその行を落とします (`Surv(time, status == "dead")` のようにすれば、もう一方の値として数えます)。式は R の規則のまま (その行は欠測) です。配列では、書き漏らしたラベルが黙ってデータを変えないように、rStats.js の規則にしました (briefs/levels/design-a-levels.ja.md)。 | 一致度・信頼性・因子分析, 因果推論, データフレーム, 効果量・検出力・標本サイズ, 一般化線形モデル, 検定, 多重比較, 多変量解析, 回帰; R: glmnet, survivalROC |
 
 <a id="design-choice-meta-analysis"></a>
 
@@ -1799,7 +1805,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1344 | 1.35.1 | −1/(J − 1) 未満の CS 相関 | (`rmaMv`、`confintRmaMv`; 1.35.1): rStats.js は −1/(J − 1) 以上に保ちます (G は半正定値)。metafor は周辺共分散が正定値のままである限り [−1, 1] の任意の rho を受け付けるので、その下限は −1 になりえ、境界付近では探索が別の場所で止まります (−0.3 でのプロファイルがまだ切断より上にあるところで −0.288)。 | R: metafor |
 | D1347 | 1.35.1 | netmeta のあらかじめ決めた tau2 が負または NaN | (`netmeta`, 1.35.1): rStats.js ではエラーです ("Argument 'tau2' must be larger equal 0.")。R の tau.preset は tau なので、負の tau2 の平方根は NaN で、R はこれを tau 0 として扱います (変量効果は共通効果と同じになります)。 | R: netmeta |
 | D1348 | 1.35.1 | netconnection の処置の順序 | (`netconnection`, 1.35.1): rStats.js は処置を整列して並べます。netmeta は連結していないネットワークの処置をサブネットワークごとに並べます。 | R: netmeta |
-| D1425 | 1.35.1 | 研究の値が欠測の meta の関数と escalc | (`metagen`・`metabin`・`metacont`・`metaprop`・`metamean`・`metarate`・`metacor`・`metainc`・`escalc`、1.43.0): meta は推定値・標準誤差・度数・平均・時間が欠測の研究を除き (k は残りを数える)、metafor の `escalc` はその研究を NA にします。rStats.js は止まります ("TE must be finite ..."、"invalid means, standard deviations, or sample sizes")。`rma` と同じです (D1335)。experiments/fuzz1351-na-vec.R (1.43.0)。 | R: meta, metafor |
+| D1425 | 1.35.1 | 研究の値が欠測の meta の関数と escalc | (`metagen`・`metabin`・`metacont`・`metaprop`・`metamean`・`metarate`・`metacor`・`metainc`・`escalc`、1.43.0): meta は推定値・標準誤差・度数・平均・時間が欠測の研究を除き (k は残りを数える)、metafor の `escalc` はその研究を NA にします。rStats.js は止まります ("TE must be finite ..."、"invalid means, standard deviations, or sample sizes")。`rma` と同じです (D1335)。`metamean` は 1.46.0 より前、平均が欠測の研究を黙って除いていました (1.46.0 から "means must be finite")。experiments/fuzz1351-na-vec.R (1.43.0)。 | R: meta, metafor |
 | D1460 | 1.44.3 | 欠測または無限大のモデレーター | (`rma`・`rmaGlmm`、1.44.3。値で渡しても式の `data` で渡しても同じ): 欠測の推定値・分散・度数と同じくエラーです ("infinite or missing values in 'x'"、"NA/NaN/Inf in 'x'"、D1335)。metafor の `rma` と`rma.glmm` はその研究を除き "1 study with NAs omitted from model fitting." を出します。無限大のモデレーターでは止まり、rStats.js と同じです。`rmaMv` と `metareg` は metafor の `rma.mv`、meta の `metareg` と同じくその研究を除きます (無限大のモデレーターでは R と同じく止まります)。1.44.3 より前は、そのモデレーターの列全体が冗長として落とされ、すべての研究が残っていました。experiments/review1443-meta-fix1.R (1.44.3)。 | R: meta, metafor |
 | D1473 | 1.44.5 | null や NaN を与えた選択肢はエラー | (null は 1.44.3、NaN は 1.44.5。ユーザーの決定): そこでの R の NA で、R の多くの関数は NA の引数で止まります。関数と選択肢の約 580 組 (null) と 65 組 (NaN) で黙って既定値になっていました (契約の監査の性質 option-null・option-nan で発見)。R が NA の選択肢を結果に伝える所 でも、rStats.js が NaN を返すのは分布・乱数の母数と src/internal/nullableOptions.ts に挙げた少数の選択肢 (`approx` の `yleft` のような NaN の既定値、`rmaMv` の「推定」、haven の `n_max`、`mad`・`meanAD` の `center`) だけで、ほかはエラーです ("option 'eps' of naiveBayesPredict is NaN (R's NA); leave it out for its default")。関数が自分で選択肢を確かめる所は、その文のままです。既定値にするには選択肢を省いてください。 | 数値計算; R: haven |
 
@@ -2298,6 +2304,7 @@ rStats.js にない R の機能。
 | D0621 |  | `coxph` | `coxph`: `ties = "exact"`、マルチンゲール・逸脱度・Schoenfeld・partial の残差 (スコア・dfbeta・dfbetas の残差は 1.35.0 から `coxphResiduals` にあります)、concordance。 (計数過程のデータ、`tt()` の項、1.34.1 からは式の `offset()` に対応しています。`offset()` 項のある当てはめへの `survfitCoxph` と、`offset()` と frailty・`tt()` 項の組み合わせはエラーです。曲線には各プロファイルの offset が要るためです。) |  |
 | D1007 | 1.34.1 | `id` つきの `survfit` | R の要約表は `n.max` の代わりに `n.id` (対象者の数) を持ちます。rStats.js の表は `n.max` (リスク集合の最大の大きさ) のままで、`n.id` はありません (1.34.1)。 | R: survival |
 | D1017 | 1.34.1 | `offset()` 項のある当てはめへの `survfitCoxph` | エラーです (曲線には各プロファイルの offset が要ります)。`coxph` で `offset()` と frailty・`tt()` 項を一緒に使うこともエラーです (1.34.1。それまでは offset を無視していました)。 | R: survival |
+| D1493 | 1.46.0 | frailty() や tt() の項と一緒の coxph の `id`、`id` でクラスター化した fit への `survfitCoxph` | : `coxph` の式の形は survival の `coxph(..., id = id)` と同じく `id` を受けます (`nId` と、使った行の中で 2 つ以上のイベントを持つ id があるときの id ごとのロバスト分散。experiments/levels146/09-fixes/02-coxph-id.txt・03-coxph-id-rule.txt)。ただし frailty() やtt() の項とは一緒に使えず、`survfitCoxph` は id でロバスト分散になった fit を、クラスターと同じく受けません (D0834)。どちらもエラーで知らせます。R はどちらも当てはめます (照合していません)。 | R: survival |
 
 <a id="unsupported-meta-analysis"></a>
 

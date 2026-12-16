@@ -808,7 +808,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -852,7 +865,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "roc2 must be a curve from roc()"
+        "observedMessage": "roc2 must be a curve from roc()",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The rocTest condition concerns roc2, curve, returned, roc in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"roc2 must be a curve from roc()\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "levels or direction is given in the two-curve form",
@@ -909,7 +927,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'levels' and 'direction' apply only to a response and two predictors"
+        "observedMessage": "'levels' and 'direction' apply only to a response and two predictors",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For rocTest, levels, direction, given, two must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'levels' and 'direction' apply only to a response and two predictors\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the response and a predictor have different lengths",
@@ -943,7 +966,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the response and the predictors must have the same length"
+        "observedMessage": "the response and the predictors must have the same length",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For rocTest, response, predictor, different, lengths must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"the response and the predictors must have the same length\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a partial AUC is given with method \"venkatraman\"",
@@ -1001,7 +1029,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Partial AUC is not supported for Venkatraman's test."
+        "observedMessage": "Partial AUC is not supported for Venkatraman's test.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The rocTest condition concerns partial, AUC, given, method, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"Partial AUC is not supported for Venkatraman's test.\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a partial AUC is given with method \"delong\"",
@@ -1059,7 +1092,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "DeLong's test is not supported for partial AUC. Use method=\"bootstrap\" instead."
+        "observedMessage": "DeLong's test is not supported for partial AUC. Use method=\"bootstrap\" instead.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The rocTest condition concerns partial, AUC, given, method, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"DeLong's test is not supported for partial AUC. Use method=\"bootstrap\" instead.\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "confLevel is outside [0, 1]",
@@ -1113,7 +1151,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "confLevel must be a number between 0 and 1"
+        "observedMessage": "confLevel must be a number between 0 and 1",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For rocTest, confLevel, outside must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"confLevel must be a number between 0 and 1\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a curve used by DeLong's test has fewer than 2 controls or fewer than 2 cases",
@@ -1148,7 +1191,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "DeLong's test needs at least 2 controls and 2 cases"
+        "observedMessage": "DeLong's test needs at least 2 controls and 2 cases",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The rocTest condition depends on the derived quantity curve, used, DeLong, s after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"DeLong's test needs at least 2 controls and 2 cases\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -1,0 +1,7 @@
+{"experiment":"fuzz1351-descriptive-basic","fn":"mad","index":669,"property":"na-row","opts":{"center":-1,"low":true,"high":false,"na.rm":false},"detail":["v[0]: NaN -> 1.482599970348e+308"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"rank","index":807,"property":"na-row","opts":{"ties.method":"first","na.last":false},"detail":["v[0]: 12 -> 13","v[1]: 2 -> 3","v[2]: 14 -> 15","v[3]: 1 -> 2","v[4]: 17 -> 18"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"rank","index":834,"property":"na-row","opts":{"na.last":false},"detail":["v[0]: 3.5 -> 4.5","v[2]: 2 -> 3","v[3]: 3.5 -> 4.5"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"table","index":1141,"property":"na-row","opts":{"useNA":"ifany"},"detail":["counts[1]: 1 -> 2"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"table","index":1158,"property":"na-row","opts":{"useNA":"always"},"detail":["counts[4]: 1 -> 2"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"ppoints","index":1719,"property":"na-row","opts":{"a":2},"detail":["v[0]: -0.5 -> -0.3333333333333333","v[2]: 0.5 -> 0.3333333333333333","v[3]: 1 -> 0.6666666666666666","v[4]: 1.5 -> 1"]}
+{"experiment":"fuzz1351-descriptive-basic","fn":"ppoints","index":1725,"property":"na-row","opts":[],"detail":["v[0]: 0.19230769230769232 -> 0.14705882352941177","v[1]: 0.5 -> 0.38235294117647056","v[2]: 0.8076923076923077 -> 0.6176470588235294"]}

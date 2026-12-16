@@ -119,7 +119,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "non-conformable arguments"
+        "observedMessage": "non-conformable arguments",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "matMul condition 0 (the inner dimensions of x and y do not agree): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the two vectors have different lengths, so no product is defined",
@@ -145,7 +150,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "non-conformable arguments"
+        "observedMessage": "non-conformable arguments",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "matMul condition 1 (the two vectors have different lengths, so no product is defined): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a matrix operand has rows of different lengths",
@@ -179,7 +189,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "all rows of the matrix must have the same length"
+        "observedMessage": "all rows of the matrix must have the same length",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "matMul condition 2 (a matrix operand has rows of different lengths): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

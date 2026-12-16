@@ -206,7 +206,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "specify exactly one of prob and mu"
+        "observedMessage": "specify exactly one of prob and mu",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "Exactly one of options.prob and options.mu is required; enforce this one-of rule in the ordinary conditional required-field validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "both options.prob and options.mu are given",
@@ -229,7 +234,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "specify exactly one of prob and mu"
+        "observedMessage": "specify exactly one of prob and mu",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.prob != null and options.mu != null",
+          "requires": [
+            "options.prob",
+            "options.mu"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

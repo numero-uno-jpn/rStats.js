@@ -563,7 +563,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "newx must be finite and have the fitted number of columns"
+        "observedMessage": "newx must be finite and have the fitted number of columns",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "glmnetPredict condition 0 (a row of newx has a different number of columns than the fitted model): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a penalty value s is zero",
@@ -631,7 +636,21 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "s must contain positive finite lambda values"
+        "observedMessage": "s must contain positive finite lambda values",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02",
+            "sig-03"
+          ],
+          "expression": "(isFinite(options.s) and options.s == 0) or (allFinite(options.s) and countNonZero(options.s) < length(options.s))",
+          "requires": [
+            "options.s"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "type is \"class\" for a gaussian fit",
@@ -699,7 +718,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "type=class is available only for binomial and multinomial models"
+        "observedMessage": "type=class is available only for binomial and multinomial models",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The class prediction type is not supported for a gaussian fit; restrict the type selector according to the fitted family.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the offset length differs from the number of rows of newx",
@@ -773,7 +797,22 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "offset length must match newx"
+        "observedMessage": "offset length must match newx",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02",
+            "sig-03"
+          ],
+          "expression": "not sameLength(options.offset, newx)",
+          "requires": [
+            "options.offset",
+            "newx"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a multinomial fit is given a nonzero offset",
@@ -843,7 +882,21 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "multinomial offsets must be class-specific"
+        "observedMessage": "multinomial offsets must be class-specific",
+        "preflight": {
+          "overloads": [
+            "sig-02",
+            "sig-03"
+          ],
+          "expression": "fit.family == \"multinomial\" and countNonZero(options.offset) > 0",
+          "requires": [
+            "fit",
+            "options.offset"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

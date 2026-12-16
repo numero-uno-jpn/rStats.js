@@ -155,7 +155,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'times' must be finite"
+        "observedMessage": "'times' must be finite",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(options.times)",
+          "requires": [
+            "options.times"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options is not an object (for example a string)",
@@ -192,7 +204,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "options must be an object"
+        "observedMessage": "options must be an object",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "survTableData condition 1 (options is not an object (for example a string)): the check requires enumerating or validating dynamic object keys.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options is null",
@@ -229,7 +246,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "options must be an object"
+        "observedMessage": "options must be an object",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains a key other than times",
@@ -268,7 +290,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for survTableData (known: times)"
+        "observedMessage": "unknown option 'foo' for survTableData (known: times)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

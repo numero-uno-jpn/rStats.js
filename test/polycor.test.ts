@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import { pbvnorm, polychor, polyserial } from "../src/index.js";
 import { num } from "./helpers/fixture.js";
 import { Comparison, loadAnovaFixture } from "./helpers/anova.js";
+import "./helpers/ignoreDataUsage.js";
 
 const vec = (v: unknown): number[] => (v as string[]).map(num);
 

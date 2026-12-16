@@ -25,6 +25,7 @@ import { qr } from "../linalg/qr.js";
 import { deparseFormula, expandRhs, parseFormula, splitBarTerms, termsOf, type FormulaNode, type ParsedFormula } from "./formula.js";
 import { presentLevels, type DataFrame, type FrameVariable } from "./modelFrame.js";
 import { design, type Design, type DesignContrast, type ModelMatrixOptions } from "./modelMatrix.js";
+import type { LevelsOption } from "../internal/levels.js";
 
 /** A random-effects term of a mixed model, after the expansion of its grouping expression and of `||`. */
 export interface RandomEffectsTerm {
@@ -180,7 +181,7 @@ export interface FixedPartDesign {
   /** The variables of that model frame, in its order (those of the fixed part first) */
   variables: string[];
   /** The options of the model frame of every model matrix of the structure */
-  frameOptions: { levels?: Record<string, readonly string[]>; dropUnusedLevels: true; weights?: readonly number[] };
+  frameOptions: { levels?: LevelsOption; dropUnusedLevels: true; weights?: readonly number[] };
   /** The option of a generalised model's response (any type) */
   responseOptions: { anyResponse?: true };
 }

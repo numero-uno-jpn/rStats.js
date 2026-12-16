@@ -1,0 +1,3547 @@
+{
+  "formatVersion": "0.1.0",
+  "functions": [
+    {
+      "function": "smoothRoc",
+      "file": "functions/hypothesis-tests/smooth-roc.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "The binormal method is used and fewer than two curve points lie strictly inside the unit square",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The binormal method needs at least two curve points whose paired coordinates are both strictly between 0 and 1. This requires scanning the curve and counting qualifying rows; the DSL has no row-wise paired-range/count predicate."
+          }
+        },
+        {
+          "index": 1,
+          "when": "n is below 2",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.n < 2",
+            "requires": [
+              "options.n"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "n is not an integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isInteger(options.n)",
+            "requires": [
+              "options.n"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "bw is a number that is not positive and finite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(options.bw) and options.bw > 0)",
+            "requires": [
+              "options.bw"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "adjust is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.adjust)",
+            "requires": [
+              "options.adjust"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "method is not one of the choices or their accepted abbreviations",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        },
+        {
+          "index": 6,
+          "when": "method is null",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.method == null",
+            "requires": [
+              "options.method"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 7,
+          "when": "a density-only option (bw, adjust or kernel) is given with the binormal method",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for smoothRoc#7 evaluates false under `options.method == \"binormal\" and (options.bw != null or options.adjust != null or options.kernel != null)`, so the expression misses the observed condition \"a density-only option (bw, adjust or kernel) is given with the binormal method\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
+          }
+        }
+      ]
+    },
+    {
+      "function": "ssizeCT",
+      "file": "functions/hypothesis-tests/ssize-ct.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "power is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "power <= 0 or power >= 1",
+            "requires": [
+              "power"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "k is zero or negative",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "k <= 0",
+            "requires": [
+              "k"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "pE is outside [0, 1]",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "pE < 0 or pE > 1",
+            "requires": [
+              "pE"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "pC is outside [0, 1]",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "pC < 0 or pC > 1",
+            "requires": [
+              "pC"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "RR is zero or negative",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "RR <= 0",
+            "requires": [
+              "RR"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "options.alpha is outside [0, 1]",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "options.alpha < 0 or options.alpha > 1",
+            "requires": [
+              "options.alpha"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "power is not a number",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(power)",
+            "requires": [
+              "power"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 7,
+          "when": "options contains a key that is not known to ssizeCT",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "ssizeCT rejects option names outside its declared option set; validate the supplied option keys against the function's published option schema."
+          }
+        }
+      ]
+    },
+    {
+      "function": "ssizeEpiInt",
+      "file": "functions/hypothesis-tests/ssize-epi-int.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "power is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "power <= 0 or power >= 1",
+            "requires": [
+              "power"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "power is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(power)",
+            "requires": [
+              "power"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "theta is not positive",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "theta <= 0",
+            "requires": [
+              "theta"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "psi is not a probability",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(psi) and psi >= 0 and psi <= 1)",
+            "requires": [
+              "psi"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "covariates contains a key that is not a known covariate option",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The covariates object accepts only the documented covariate names; validate each supplied key against the function's supported covariate schema."
+          }
+        }
+      ]
+    },
+    {
+      "function": "ssizeEpi",
+      "file": "functions/hypothesis-tests/ssize-epi.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "power is outside [0, 1]",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "power < 0 or power > 1",
+            "requires": [
+              "power"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "theta is zero or negative",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "theta <= 0",
+            "requires": [
+              "theta"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "p is not a number",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for ssizeEpi#2 evaluates false under `not isFinite(p)`, so the expression misses the observed condition \"p is not a number\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
+          }
+        },
+        {
+          "index": 3,
+          "when": "alpha is outside [0, 1]",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "options.alpha < 0 or options.alpha > 1",
+            "requires": [
+              "options.alpha"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "power is outside [0, 1] in the pilot-data form",
+          "preflight": {
+            "overloads": [
+              "sig-02"
+            ],
+            "expression": "power < 0 or power > 1",
+            "requires": [
+              "pilot",
+              "power"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "ssizePaired2x2",
+      "file": "functions/hypothesis-tests/ssize-paired2x2.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the target power is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "power <= 0 or power >= 1",
+            "requires": [
+              "power"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "nmax is not a positive integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isInteger(options.nmax) and options.nmax > 0)",
+            "requires": [
+              "options.nmax"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "the target power is not reached with at most nmax pairs",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The check evaluates achieved power over candidate pair counts up to `nmax`; it requires repeated power calculations rather than a fixed input comparison."
+          }
+        },
+        {
+          "index": 3,
+          "when": "an option name is not recognised",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "ssizeStratify",
+      "file": "functions/hypothesis-tests/ssize-stratify.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "power is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "power <= 0 or power >= 1",
+            "requires": [
+              "power"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "stepAIC",
+      "file": "functions/hypothesis-tests/step-aic.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the scope object contains a key other than lower or upper",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The scope object accepts only the lower and upper model terms; reject any other scope key in the ordinary form/schema validator."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the options object contains a key that is not a stepAIC option",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "stepAIC accepts only its declared option names; validate the options object's keys against the published option schema."
+          }
+        }
+      ]
+    },
+    {
+      "function": "step",
+      "file": "functions/hypothesis-tests/step.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not a known step option",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a key in the scope object is not a known scope key (lower or upper)",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The scope object accepts only the lower and upper model terms; reject any other scope key in the ordinary form/schema validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "stuartMaxwellTest",
+      "file": "functions/hypothesis-tests/stuart-maxwell-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fewer than 2 categories remain after the categories with no off-diagonal counts are removed",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The implementation first removes categories with no off-diagonal counts, then counts the remaining categories. That requires inspecting and reducing the contingency-table cells."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the categories split into groups with no off-diagonal counts linking them, so the covariance matrix is singular",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "stuartMaxwellTest condition 1 (the categories split into groups with no off-diagonal counts linking them, so the covariance matrix is singular): a numerical result or data-derived quantity must first be computed."
+          }
+        }
+      ]
+    },
+    {
+      "function": "survSplit",
+      "file": "functions/hypothesis-tests/surv-split.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "data is not an object of columns (null or a non-object)",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "survSplit condition 0 (data is not an object of columns (null or a non-object)): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 1,
+          "when": "cut is not an array of numbers",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "survSplit condition 1 (cut is not an array of numbers): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a cut point is not finite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(options.cut)",
+            "requires": [
+              "options.cut"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "the left side of the formula is not a Surv call",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "survSplit condition 3 (the left side of the formula is not a Surv call): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          }
+        },
+        {
+          "index": 4,
+          "when": "the Surv call has one argument instead of two or three",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The check parses the response formula and counts the arguments inside `Surv(...)`; the restricted DSL does not parse formula calls."
+          }
+        },
+        {
+          "index": 5,
+          "when": "for Surv(time, status) data, an observed time is not greater than zero",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The relevant time column is selected from the `Surv(time, status)` formula and must be scanned for non-positive observations; the column is not a fixed named scalar path."
+          }
+        }
+      ]
+    },
+    {
+      "function": "survdiff",
+      "file": "functions/hypothesis-tests/survdiff.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "rho is NaN or infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.rho)",
+            "requires": [
+              "options.rho"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "there is only one group",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "countDistinct(group) < 2",
+            "requires": [
+              "group"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "an option name is not recognised",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "survfitCoxph",
+      "file": "functions/hypothesis-tests/survfit-coxph.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "confType is not one of the four allowed names",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "confType is restricted to four documented confidence-curve types; validate it with the ordinary form-choice control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "confInt is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "options.confInt <= 0 or options.confInt >= 1",
+            "requires": [
+              "options.confInt"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "times contains a missing value",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "anyMissing(options.times)",
+            "requires": [
+              "options.times"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "a row of newdata does not have one value per column of x",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "survfitCoxph condition 3 (a row of newdata does not have one value per column of x): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "survfit",
+      "file": "functions/hypothesis-tests/survfit.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a value fits none of Surv()'s codings: 0/1, 1/2 (2 the event, the coding when the largest value is 2) or true/false",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "survfit condition 0 (a value fits none of Surv()'s codings: 0/1, 1/2 (2 the event, the coding when the largest value is 2) or true/false): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 1,
+          "when": "ctype is a number other than 1 or 2",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "ctype is restricted to numeric choices 1 and 2; validate it with the ordinary form-choice control."
+          }
+        },
+        {
+          "index": 2,
+          "when": "time and status have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not sameLength(time, status)",
+            "requires": [
+              "time",
+              "status"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "confInt is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02",
+              "sig-03"
+            ],
+            "expression": "options.confInt <= 0 or options.confInt >= 1",
+            "requires": [
+              "options.confInt"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "a case weight is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "id is given without start",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.id != null and options.start == null",
+            "requires": [
+              "options"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "a non-integer weight is used with stype 2 and the robust variance",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "survfit condition 6 (a non-integer weight is used with stype 2 and the robust variance): a numerical result or data-derived quantity must first be computed."
+          }
+        },
+        {
+          "index": 7,
+          "when": "the formula's weights name a column absent from the data frame",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "survfit condition 7 (the formula's weights name a column absent from the data frame): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "survivalROC",
+      "file": "functions/hypothesis-tests/survival-roc.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "predictTime is omitted from options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "predictTime is a required numeric option for survivalROC; enforce required-field validation in the ordinary form/schema validator before calling the function."
+          }
+        },
+        {
+          "index": 1,
+          "when": "method is \"NNE\" and neither span nor lambda is given",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.method == \"NNE\" and options.span == null and options.lambda == null",
+            "requires": [
+              "options"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "span is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.span < 0",
+            "requires": [
+              "options.span"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "lambda is zero and span is not given",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.lambda == 0 and options.span == null",
+            "requires": [
+              "options.lambda"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "window is neither \"symmetric\" nor \"asymmetric\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "window accepts only the literal values symmetric and asymmetric; validate it with the ordinary form-choice control."
+          }
+        },
+        {
+          "index": 5,
+          "when": "a value fits none of Surv()'s codings: 0/1, 1/2 (2 the event, the coding when the largest value is 2) or true/false",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The `status` vector must be checked element by element against the accepted codings 0/1, 1/2, or true/false. The DSL has no array-membership predicate for a finite set of allowed values."
+          }
+        },
+        {
+          "index": 6,
+          "when": "method is neither \"KM\" nor \"NNE\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "method accepts only KM or NNE; validate it with the ordinary form-choice control."
+          }
+        },
+        {
+          "index": 7,
+          "when": "no subjects remain after removing NA",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The check counts complete cases jointly across time, status, and marker after missing-value removal; separate per-vector missingness predicates cannot establish that no aligned subject remains."
+          }
+        }
+      ]
+    },
+    {
+      "function": "survregPredict",
+      "file": "functions/hypothesis-tests/survreg-predict.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "type is not one of the listed prediction types",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "type is restricted to the documented prediction types; validate it with the ordinary form-choice control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "newX rows do not have the number of columns of the fitted coefficients",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "survregPredict condition 1 (newX rows do not have the number of columns of the fitted coefficients): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 2,
+          "when": "newStrata has a different length from newX",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not sameLength(options.newStrata, options.newX)",
+            "requires": [
+              "options.newStrata",
+              "options.newX"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "newdata is given but the fit was not made from a formula",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "survregPredict condition 3 (newdata is given but the fit was not made from a formula): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        }
+      ]
+    },
+    {
+      "function": "survregResiduals",
+      "file": "functions/hypothesis-tests/survreg-residuals.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.type is not one of the listed residual types",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The residual type is restricted to the documented finite set of residual labels; validate it with the ordinary form-choice control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "survreg",
+      "file": "functions/hypothesis-tests/survreg.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the event vector length differs from the time vector length",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not sameLength(event, time)",
+            "requires": [
+              "event",
+              "time"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "the distribution name is not one of the supported distributions",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "dist must be one of the supported survival distributions; validate it with the ordinary form-choice control."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the censoring type is not one of the supported types",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "type must be one of the supported censoring types; validate it with the ordinary form-choice control."
+          }
+        },
+        {
+          "index": 3,
+          "when": "interval data is requested without options.time2",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "survreg condition 3 (interval data is requested without options.time2): the check requires enumerating or validating dynamic object keys."
+          }
+        },
+        {
+          "index": 4,
+          "when": "both options.df and options.parms are given",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "options.df != null and options.parms != null",
+            "requires": [],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "a case weight is zero or negative",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "allFinite(options.weights) and (not allNonNegativeFinite(options.weights) or countNonZero(options.weights) < length(options.weights))",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "a predictor value is infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "survreg condition 6 (a predictor value is infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          }
+        },
+        {
+          "index": 7,
+          "when": "a fixed scale is given together with more than one stratum",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.scale != null and countDistinct(options.strata) > 1",
+            "requires": [
+              "options.scale",
+              "options.strata"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "svyglm",
+      "file": "functions/hypothesis-tests/svyglm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the family is negative.binomial",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The `family` value is a family object whose family/link metadata must be inspected; the fixed-path DSL cannot identify its class or family name safely."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the family is quasi",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The `family` value is a family object whose family/link metadata must be inspected; the fixed-path DSL cannot identify its class or family name safely."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the weights option is not given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "svyglm condition 2 (the weights option is not given): the check requires enumerating or validating dynamic object keys."
+          }
+        },
+        {
+          "index": 3,
+          "when": "the weights vector length differs from the length of y",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not sameLength(options.weights, y)",
+            "requires": [
+              "options.weights",
+              "y"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "a weight is 0",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "allFinite(options.weights) and countNonZero(options.weights) < length(options.weights)",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "a weight is infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "svyglm condition 5 (a weight is infinite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          }
+        },
+        {
+          "index": 6,
+          "when": "an option name is not a known svyglm option",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "tTest",
+      "file": "functions/hypothesis-tests/t-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "paired is true and y is absent",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "tTest condition 0 (paired is true and y is absent): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 1,
+          "when": "mu is NaN or not a number",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "tTest condition 1 (mu is NaN or not a number): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 2,
+          "when": "confLevel is not finite or is outside the closed interval [0, 1]",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for tTest#2 evaluates false under `not isFinite(options.confLevel) or options.confLevel < 0 or options.confLevel > 1`, so the expression misses the observed condition \"confLevel is not finite or is outside the closed interval [0, 1]\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
+          }
+        },
+        {
+          "index": 3,
+          "when": "A required sample has too few usable observations for the selected procedure",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "tTest condition 3 (A required sample has too few usable observations for the selected procedure): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 4,
+          "when": "The data are essentially constant under the procedure's numerical threshold",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "tTest condition 4 (The data are essentially constant under the procedure's numerical threshold): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 5,
+          "when": "paired is specified in formula form",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The formula-data-frame overload does not accept a paired option; hide or reject paired for that overload in the form/schema validator."
+          }
+        },
+        {
+          "index": 6,
+          "when": "alternative is null, empty, or does not uniquely abbreviate one supported alternative",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "For tTest, alternative is null, empty, or does not uniquely abbreviate one supported alternative; reject this unsupported literal or option choice in the form validator before calling the library."
+          }
+        },
+        {
+          "index": 7,
+          "when": "naAction is not omit or fail in formula form",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "For tTest, naAction is not omit or fail in formula form; reject this unsupported literal or option choice in the form validator before calling the library."
+          }
+        }
+      ]
+    },
+    {
+      "function": "tTOST",
+      "file": "functions/hypothesis-tests/t-tost.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "alpha is outside the open interval (0, 0.5)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.alpha <= 0 or options.alpha >= 0.5",
+            "requires": [
+              "options.alpha"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "a sample contains an infinite value",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "tTOST condition 1 (a sample contains an infinite value): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a sample contains a string instead of a number",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The check requires examining every sample element's primitive type; the DSL has no element-type predicate for mixed numeric/string arrays."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a sample has fewer than 2 observations",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) < 2 or (y != null and length(y) < 2)",
+            "requires": [
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "rmCorrection is requested for paired samples where x or y is constant",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.paired == true and options.rmCorrection == true and (countDistinct(x) == 1 or countDistinct(y) == 1)",
+            "requires": [
+              "x",
+              "y",
+              "options.paired",
+              "options.rmCorrection"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "paired is true but no second sample is given",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.paired == true and y == null",
+            "requires": [
+              "options.paired"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "no bounds are given",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.eqb == null and options.lowEqbound == null and options.highEqbound == null",
+            "requires": [
+              "options"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 7,
+          "when": "an unknown choice is given for hypothesis",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "For tTOST, an unknown choice is given for hypothesis; reject this unsupported literal or option choice in the form validator before calling the library."
+          }
+        }
+      ]
+    },
+    {
+      "function": "tamhaneT2Test",
+      "file": "functions/hypothesis-tests/tamhane-t2-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known keys of tamhaneT2Test",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options.welch is given as null",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.welch == null",
+            "requires": [
+              "options.welch"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "timeROCAucCurve",
+      "file": "functions/hypothesis-tests/time-roc-auc-curve.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fp is neither 1 nor 2",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.fp != 1 and options.fp != 2",
+            "requires": [
+              "options.fp"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "level is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.level <= 0 or options.level >= 1",
+            "requires": [
+              "options.level"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "nSim is not a positive integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isInteger(options.nSim) and options.nSim > 0)",
+            "requires": [
+              "options.nSim"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "timeROCAucDiff",
+      "file": "functions/hypothesis-tests/time-roc-auc-diff.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fp is neither 1 nor 2",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.fp != 1 and options.fp != 2",
+            "requires": [
+              "options.fp"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "level is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.level <= 0 or options.level >= 1",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "timeROCCompare",
+      "file": "functions/hypothesis-tests/time-roc-compare.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known options of timeROCCompare",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the adjusted option is given as null",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.adjusted == null",
+            "requires": [
+              "options.adjusted"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "the two fits dropped different subjects with missing values",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "timeROCCompare condition 2 (the two fits dropped different subjects with missing values): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "timeROCConfint",
+      "file": "functions/hypothesis-tests/time-roc-confint.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "level is 0",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.level == 0",
+            "requires": [
+              "options.level"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "level is 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.level == 1",
+            "requires": [
+              "options.level"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "nSim is zero",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.nSim == 0",
+            "requires": [
+              "options.nSim"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "nSim is not an integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isInteger(options.nSim)",
+            "requires": [
+              "options.nSim"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "timeROC",
+      "file": "functions/hypothesis-tests/time-roc.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "iid is true while weighting is not \"marginal\"",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.iid == true and options.weighting != \"marginal\"",
+            "requires": [
+              "options.iid"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "an option name is not one of the known timeROC options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "tmergeCounts",
+      "file": "functions/hypothesis-tests/tmerge-counts.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the argument is not a data frame returned by tmerge, so no stored counts exist",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "tmergeCounts condition 0 (the argument is not a data frame returned by tmerge, so no stored counts exist): the needed value is not available through a stable, named input path in this overload."
+          }
+        }
+      ]
+    },
+    {
+      "function": "tmerge",
+      "file": "functions/hypothesis-tests/tmerge.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "data1 or data2 is not an object of columns",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "tmerge condition 0 (data1 or data2 is not an object of columns): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 1,
+          "when": "ops is not an object",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The `ops` argument must be a record mapping names to operation definitions; reject arrays, scalars, and null in the ordinary object/type validator."
+          }
+        },
+        {
+          "index": 2,
+          "when": "delay is negative or not a number",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(options.delay) and options.delay >= 0)",
+            "requires": [
+              "options.delay"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "the first call's data1 has more than one row for a subject",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "tmerge condition 3 (the first call's data1 has more than one row for a subject): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 4,
+          "when": "tstart is given without tstop on the first call",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "This guard applies only on the first `tmerge` call. Whether `data1` already carries tmerge state is a property of the input data object's history/structure; checking only `options.tstart` and `options.tstop` would also flag later calls where those fields have different semantics."
+          }
+        },
+        {
+          "index": 5,
+          "when": "the first call has neither a tstop column nor an event operation",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "tmerge condition 5 (the first call has neither a tstop column nor an event operation): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 6,
+          "when": "a subject's start is not before its stop on the first call",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The check compares start and stop values within each subject group; that requires grouping and row-wise paired comparisons, not independent scalar or vector-length predicates."
+          }
+        },
+        {
+          "index": 7,
+          "when": "an operation has a type other than tdc, cumtdc, event or cumevent",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "Each operation type must be one of tdc, cumtdc, event, or cumevent; validate this finite operation-kind set before calling the function."
+          }
+        }
+      ]
+    },
+    {
+      "function": "tost",
+      "file": "functions/hypothesis-tests/tost.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "epsilon is zero, negative, or not finite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(options.epsilon) and options.epsilon > 0)",
+            "requires": [
+              "options.epsilon"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "confLevel is 0.5 or less",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.confLevel <= 0.5",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "confLevel is 1 or greater",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.confLevel >= 1",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "alpha is 0.5 or greater (or not in (0, 0.5))",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.alpha <= 0 or options.alpha >= 0.5",
+            "requires": [
+              "options.alpha"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "y is not supplied",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The two-sample TOST requires a second sample `y`; enforce this conditional required-argument rule in form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "trimfill",
+      "file": "functions/hypothesis-tests/trimfill.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fewer than three studies with weight are in the meta-analysis",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The study count is derived from a fitted meta-analysis object and its effective weights; the fit's retained-study state is not available as a fixed input field."
+          }
+        },
+        {
+          "index": 1,
+          "when": "an option name is not recognised",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "tsumTOST",
+      "file": "functions/hypothesis-tests/tsum-tost.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "paired is true but the statistics of the second sample (m2, sd2, n2) are missing",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "tsumTOST condition 0 (paired is true but the statistics of the second sample (m2, sd2, n2) are missing): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the correlation of the pairs r12 is 1 or outside (-1, 1)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For tsumTOST, the verifier could not establish that this guard stays false on valid input: the trigger-side result was true, but at least one baseline result was unknown. The expression `stats.r12 <= -1 or stats.r12 >= 1` has no demonstrated safe separation for \"the correlation of the pairs r12 is 1 or outside (-1, 1)\", so it is withdrawn to avoid an uncertain preflight warning."
+          }
+        }
+      ]
+    },
+    {
+      "function": "TukeyHSD",
+      "file": "functions/hypothesis-tests/tukey-hsd.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "confLevel is outside [0, 1] or not finite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "(g.confLevel != null and (not isFinite(g.confLevel) or g.confLevel < 0 or g.confLevel > 1)) or (options.confLevel != null and (not isFinite(options.confLevel) or options.confLevel < 0 or options.confLevel > 1))",
+            "requires": [
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "residual degrees of freedom are zero (N equals the number of groups)",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "TukeyHSD condition 1 (residual degrees of freedom are zero (N equals the number of groups)): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 2,
+          "when": "residual degrees of freedom are exactly one",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "TukeyHSD condition 2 (residual degrees of freedom are exactly one): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 3,
+          "when": "fewer than two groups are supplied",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The recorded error trigger for TukeyHSD#3 evaluates false under `countDistinct(g) < 2`, so the expression misses the observed condition \"fewer than two groups are supplied\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
+          }
+        },
+        {
+          "index": 4,
+          "when": "the options object contains an unknown field",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "TukeyHSD accepts only its declared option fields; reject any unrecognised options key in the ordinary schema validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "tukeyTest",
+      "file": "functions/hypothesis-tests/tukey-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the residual degrees of freedom (number of values minus number of groups) are less than 2",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) - countDistinct(g) < 2",
+            "requires": [
+              "x",
+              "g"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "twoSampleMeanEquality",
+      "file": "functions/hypothesis-tests/two-sample-mean-equality.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "alpha is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "alpha <= 0 or alpha >= 1",
+            "requires": [
+              "alpha"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "beta is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "beta <= 0 or beta >= 1",
+            "requires": [
+              "beta"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "sigma is not positive and finite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(sigma) and sigma > 0)",
+            "requires": [
+              "sigma"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "k is not positive and finite (here NaN)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(k) and k > 0)",
+            "requires": [
+              "k"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "margin is not a finite number (here Infinity)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(margin)",
+            "requires": [
+              "margin"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "twoSampleMeanEquivalence",
+      "file": "functions/hypothesis-tests/two-sample-mean-equivalence.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "alpha is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "alpha <= 0 or alpha >= 1",
+            "requires": [
+              "alpha"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "beta is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "beta <= 0 or beta >= 1",
+            "requires": [
+              "beta"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "sigma is not positive and finite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(sigma) and sigma > 0)",
+            "requires": [
+              "sigma"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "k is not positive and finite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(k) and k > 0)",
+            "requires": [
+              "k"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "delta is NaN or infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(delta)",
+            "requires": [
+              "delta"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "margin is NaN or infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(margin)",
+            "requires": [
+              "margin"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "twoSampleMeanNis",
+      "file": "functions/hypothesis-tests/two-sample-mean-nis.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "alpha is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "alpha <= 0 or alpha >= 1",
+            "requires": [
+              "alpha"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "beta is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "beta <= 0 or beta >= 1",
+            "requires": [
+              "beta"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "sigma is not positive or is infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(sigma) and sigma > 0)",
+            "requires": [
+              "sigma"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "k is not positive or is infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(k) and k > 0)",
+            "requires": [
+              "k"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "delta is NaN or infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(delta)",
+            "requires": [
+              "delta"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "margin is NaN or infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(margin)",
+            "requires": [
+              "margin"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "twoSampleProportionEquality",
+      "file": "functions/hypothesis-tests/two-sample-proportion-equality.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "alpha is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "alpha <= 0 or alpha >= 1",
+            "requires": [
+              "alpha"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "beta is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "beta <= 0 or beta >= 1",
+            "requires": [
+              "beta"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "p1 is outside [0, 1]",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "p1 < 0 or p1 > 1",
+            "requires": [
+              "p1"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "p2 is outside [0, 1]",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "p2 < 0 or p2 > 1",
+            "requires": [
+              "p2"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "k is zero, negative, or not finite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(k) and k > 0)",
+            "requires": [
+              "k"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "twoSampleProportionEquivalence",
+      "file": "functions/hypothesis-tests/two-sample-proportion-equivalence.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "alpha is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "alpha <= 0 or alpha >= 1",
+            "requires": [
+              "alpha"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "beta is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "beta <= 0 or beta >= 1",
+            "requires": [
+              "beta"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "p1 is outside [0, 1]",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "p1 < 0 or p1 > 1",
+            "requires": [
+              "p1"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "p2 is outside [0, 1]",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "p2 < 0 or p2 > 1",
+            "requires": [
+              "p2"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "k is not positive",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "k <= 0",
+            "requires": [
+              "k"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "delta is NaN or infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(delta)",
+            "requires": [
+              "delta"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "margin is NaN or infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(margin)",
+            "requires": [
+              "margin"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "twoSampleProportionNis",
+      "file": "functions/hypothesis-tests/two-sample-proportion-nis.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "alpha is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "alpha <= 0 or alpha >= 1",
+            "requires": [
+              "alpha"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "beta is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "beta <= 0 or beta >= 1",
+            "requires": [
+              "beta"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "p1 is outside [0, 1]",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "p1 < 0 or p1 > 1",
+            "requires": [
+              "p1"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "p2 is outside [0, 1]",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "p2 < 0 or p2 > 1",
+            "requires": [
+              "p2"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "k is not positive and finite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(k) and k > 0)",
+            "requires": [
+              "k"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "delta is NaN or infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(delta)",
+            "requires": [
+              "delta"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "margin is NaN or infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(margin)",
+            "requires": [
+              "margin"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "twoSampleSurvivalEquality",
+      "file": "functions/hypothesis-tests/two-sample-survival-equality.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "alpha is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "alpha <= 0 or alpha >= 1",
+            "requires": [
+              "alpha"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "beta is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "beta <= 0 or beta >= 1",
+            "requires": [
+              "beta"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "lam1 is zero, negative, or not finite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(lam1) and lam1 > 0)",
+            "requires": [
+              "lam1"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "taccrual is greater than ttotal",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "taccrual > ttotal",
+            "requires": [
+              "taccrual",
+              "ttotal"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "k is zero, negative, or not finite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(k) and k > 0)",
+            "requires": [
+              "k"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "gamma is infinite or NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(gamma)",
+            "requires": [
+              "gamma"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "twoSampleSurvivalEquivalence",
+      "file": "functions/hypothesis-tests/two-sample-survival-equivalence.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "alpha is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "alpha <= 0 or alpha >= 1",
+            "requires": [
+              "alpha"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "beta is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "beta <= 0 or beta >= 1",
+            "requires": [
+              "beta"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "taccrual exceeds ttotal",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "taccrual > ttotal",
+            "requires": [
+              "taccrual",
+              "ttotal"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "lam1 is zero or negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "lam1 <= 0",
+            "requires": [
+              "lam1"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "k is zero or negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "k <= 0",
+            "requires": [
+              "k"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "margin is NaN",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition is NaN-specific for margin. isFinite rejects both NaN and Infinity, and the DSL has no NaN-only predicate; using not isFinite would conflate this condition with a distinct non-finite case."
+          }
+        },
+        {
+          "index": 6,
+          "when": "gamma is infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition is Infinity-specific for gamma. isFinite rejects both Infinity and NaN, and the DSL has no positive/negative-Infinity-only predicate; using not isFinite would also report NaN as this separate condition."
+          }
+        }
+      ]
+    },
+    {
+      "function": "twoSampleSurvivalNis",
+      "file": "functions/hypothesis-tests/two-sample-survival-nis.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "alpha is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "alpha <= 0 or alpha >= 1",
+            "requires": [
+              "alpha"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "beta is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "beta <= 0 or beta >= 1",
+            "requires": [
+              "beta"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "lam1 is not positive",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "lam1 <= 0",
+            "requires": [
+              "lam1"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "taccrual exceeds ttotal",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "taccrual > ttotal",
+            "requires": [
+              "taccrual",
+              "ttotal"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "gamma is NaN",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition is NaN-specific for gamma. isFinite rejects both NaN and Infinity, and the DSL has no NaN-only predicate; using not isFinite would conflate this condition with the separate Infinity case."
+          }
+        },
+        {
+          "index": 5,
+          "when": "margin is infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition is Infinity-specific for margin. isFinite rejects both Infinity and NaN, and the DSL has no Infinity-only predicate; using not isFinite would conflate this condition with the separate NaN case."
+          }
+        }
+      ]
+    },
+    {
+      "function": "varRoc",
+      "file": "functions/hypothesis-tests/var-roc.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the curve has fewer than 2 controls or fewer than 2 cases",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The check counts control and case observations from the curve's class labels; the DSL has no grouped value-count predicate for this curve object."
+          }
+        },
+        {
+          "index": 1,
+          "when": "an option name is not one of the known option names",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "varTest",
+      "file": "functions/hypothesis-tests/var-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "ratio is not a finite positive number",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "not (isFinite(options.ratio) and options.ratio > 0)",
+            "requires": [
+              "options.ratio"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "alternative is not one of the accepted names or unambiguous abbreviations",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "alternative must be one of the supported variance-test alternatives or an unambiguous abbreviation; validate it with the ordinary form-choice control."
+          }
+        },
+        {
+          "index": 2,
+          "when": "alternative is null",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "For varTest, alternative is null; reject this unsupported literal or option choice in the form validator before calling the library."
+          }
+        },
+        {
+          "index": 3,
+          "when": "confLevel is not a finite number strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "not (isFinite(options.confLevel) and options.confLevel > 0 and options.confLevel < 1)",
+            "requires": [
+              "options.confLevel"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "x has fewer than two non-NaN observations",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "varTest condition 4 (x has fewer than two non-NaN observations): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          }
+        },
+        {
+          "index": 5,
+          "when": "both samples have zero variance",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "varTest condition 5 (both samples have zero variance): a numerical result or data-derived quantity must first be computed."
+          }
+        },
+        {
+          "index": 6,
+          "when": "formula with naAction 'fail' and a missing value in a formula variable",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "varTest condition 6 (formula with naAction 'fail' and a missing value in a formula variable): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          }
+        }
+      ]
+    },
+    {
+      "function": "vcalc",
+      "file": "functions/hypothesis-tests/vcalc.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "rvars has fewer columns than the largest cluster has rows",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "vcalc condition 0 (rvars has fewer columns than the largest cluster has rows): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a sampling variance is negative",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "vcalc condition 1 (a sampling variance is negative): a numerical result or data-derived quantity must first be computed."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a correlation rho is outside [-1, 1]",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "`rho` may be either a scalar or a vector. A scalar range check is expressible, but the required vector-wide bound check is not; using a scalar comparison would be unsafe for the vector overload."
+          }
+        },
+        {
+          "index": 3,
+          "when": "grp1 is given without grp2",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.grp1 != null and options.grp2 == null",
+            "requires": [
+              "options"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "time2 is given without time1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.time2 != null and options.time1 == null",
+            "requires": [
+              "options"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "obs is given without rho",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.obs != null and options.rho == null",
+            "requires": [
+              "options"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "w1 does not have the same length as vi",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not sameLength(options.w1, vi)",
+            "requires": [
+              "options.w1",
+              "vi"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 7,
+          "when": "time1 is given without phi",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.time1 != null and options.phi == null",
+            "requires": [
+              "options"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "vcovCL",
+      "file": "functions/hypothesis-tests/vcov-cl.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fit is not the result of lm or glm",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "vcovCL condition 0 (fit is not the result of lm or glm): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 1,
+          "when": "cluster has a different number of labels than the observations used by the fit",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The cluster vector length must be compared with the number of observations retained by the fitted model; that fitted row count is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the clustering has fewer than two distinct clusters",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "countDistinct(options.cluster) < 2",
+            "requires": [
+              "options.cluster"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "type is HC1 and there are not more observations than coefficients",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "vcovCL condition 3 (type is HC1 and there are not more observations than coefficients): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 4,
+          "when": "type is not one of the listed choices",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        },
+        {
+          "index": 5,
+          "when": "cadjust is not true or false",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "cadjust is a boolean option; reject values other than true or false in the ordinary primitive-type validator."
+          }
+        },
+        {
+          "index": 6,
+          "when": "cluster is neither an array of labels nor an array of such arrays",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "vcovCL condition 6 (cluster is neither an array of labels nor an array of such arrays): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        }
+      ]
+    },
+    {
+      "function": "vcovHC",
+      "file": "functions/hypothesis-tests/vcov-hc.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "fit is not the result of lm or glm",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "vcovHC condition 0 (fit is not the result of lm or glm): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 1,
+          "when": "sandwich is not true or false",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "sandwich is a boolean option; reject values other than true or false in the ordinary primitive-type validator."
+          }
+        },
+        {
+          "index": 2,
+          "when": "omega is not an array or typed array",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "vcovHC condition 2 (omega is not an array or typed array): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 3,
+          "when": "omega has a length different from the number of observations",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "vcovHC condition 3 (omega has a length different from the number of observations): the check requires inspecting collection contents, dimensions, or row/column relationships."
+          }
+        },
+        {
+          "index": 4,
+          "when": "omega contains a non-finite value",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(options.omega)",
+            "requires": [
+              "options.omega"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "type is HC2 to HC5 and an observation has hat value 1 (the covariance is undefined)",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "vcovHC condition 5 (type is HC2 to HC5 and an observation has hat value 1 (the covariance is undefined)): a numerical result or data-derived quantity must first be computed."
+          }
+        },
+        {
+          "index": 6,
+          "when": "type is HC1 and the number of observations is not more than the number of coefficients",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "vcovHC condition 6 (type is HC1 and the number of observations is not more than the number of coefficients): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          }
+        },
+        {
+          "index": 7,
+          "when": "type is not one of the listed estimators or an unambiguous abbreviation of one",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "type is restricted to the documented HC estimators and unambiguous abbreviations; validate it with the ordinary form-choice control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "wilcoxTest",
+      "file": "functions/hypothesis-tests/wilcox-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "paired is true but y is omitted",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "wilcoxTest condition 0 (paired is true but y is omitted): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 1,
+          "when": "paired samples have different lengths",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The recorded error trigger for wilcoxTest#1 evaluates false under `not sameLength(x, y)`, so the expression misses the observed condition \"paired samples have different lengths\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
+          }
+        },
+        {
+          "index": 2,
+          "when": "paired is specified in formula form",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The formula-data-frame overload does not accept a paired option; hide or reject paired for that overload in the form/schema validator."
+          }
+        },
+        {
+          "index": 3,
+          "when": "correct is a number other than 0, 1, 2, or 3",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "For wilcoxTest, correct is a number other than 0, 1, 2, or 3; reject this unsupported literal or option choice in the form validator before calling the library."
+          }
+        },
+        {
+          "index": 4,
+          "when": "confLevel is outside [0, 1] or non-finite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for wilcoxTest#4 evaluates false under `not isFinite(options.confLevel) or options.confLevel < 0 or options.confLevel > 1`, so the expression misses the observed condition \"confLevel is outside [0, 1] or non-finite\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
+          }
+        },
+        {
+          "index": 5,
+          "when": "tolRoot is not positive and finite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for wilcoxTest#5 evaluates false under `not (isFinite(options.tolRoot) and options.tolRoot > 0)`, so the expression misses the observed condition \"tolRoot is not positive and finite\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
+          }
+        },
+        {
+          "index": 6,
+          "when": "an exact computation exceeds its work limit",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "wilcoxTest condition 6 (an exact computation exceeds its work limit): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 7,
+          "when": "naAction is not omit or fail",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "For wilcoxTest, naAction is not omit or fail; reject this unsupported literal or option choice in the form validator before calling the library."
+          }
+        },
+        {
+          "index": 8,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "For wilcoxTest, options contains an unknown key; reject this unsupported literal or option choice in the form validator before calling the library."
+          }
+        }
+      ]
+    },
+    {
+      "function": "wilcoxTOST",
+      "file": "functions/hypothesis-tests/wilcox-tost.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "alpha is not in (0, 0.5)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(options.alpha) and options.alpha > 0 and options.alpha < 0.5)",
+            "requires": [
+              "options.alpha"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "mu is not finite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.mu)",
+            "requires": [
+              "options.mu"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "paired is true but y is omitted",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.paired == true and y == null",
+            "requires": [
+              "options.paired"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "paired is not true or false",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "paired is a boolean option; reject values other than true or false in the ordinary primitive-type validator."
+          }
+        },
+        {
+          "index": 4,
+          "when": "hypothesis is not one of the listed choices",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        },
+        {
+          "index": 5,
+          "when": "ses is not one of the listed choices",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        },
+        {
+          "index": 6,
+          "when": "hypothesis is null",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "For wilcoxTOST, hypothesis is null; reject this unsupported literal or option choice in the form validator before calling the library."
+          }
+        }
+      ]
+    },
+    {
+      "function": "williamsTest",
+      "file": "functions/hypothesis-tests/williams-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a response value is positive or negative infinity",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition concerns any infinite response element. The available aggregate finite check also rejects NaN, and the missing-value check cannot isolate Infinity when both occur, so a safe exact guard is unavailable."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options.alternative is not one of the allowed choices",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        },
+        {
+          "index": 2,
+          "when": "options.alternative is null",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "For williamsTest, options.alternative is null; reject this unsupported literal or option choice in the form validator before calling the library."
+          }
+        },
+        {
+          "index": 3,
+          "when": "there are more than 10 dose levels (11 doses after the control)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "williamsTest condition 3 (there are more than 10 dose levels (11 doses after the control)): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          }
+        }
+      ]
+    },
+    {
+      "function": "wpCorrelation",
+      "file": "functions/hypothesis-tests/wp-correlation.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "not exactly one of n, r, power and alpha is left out or null",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The recorded error trigger for wpCorrelation#0 evaluates false under `(options.n == null and options.r != null and options.power != null and options.alpha != null) or (options.r == null and options.n != null and options.power != null and options.alpha != null) or (options.power == null and options.n != null and options.r != null and options.alpha != null) or (options.alpha == null and options.n != null and options.r != null and options.power != null)`, so the expression misses the observed condition \"not exactly one of n, r, power and alpha is left out or null\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
+          }
+        },
+        {
+          "index": 1,
+          "when": "p is negative or not an integer",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.p < 0 or not isInteger(options.p)",
+            "requires": [
+              "options.p"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "rho0 is not strictly between -1 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.rho0 <= -1 or options.rho0 >= 1",
+            "requires": [
+              "options.rho0"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "alpha is given but not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.alpha != null and (options.alpha <= 0 or options.alpha >= 1)",
+            "requires": [
+              "options.alpha"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "power is given but not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.power != null and (options.power <= 0 or options.power >= 1)",
+            "requires": [
+              "options.power"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "n is not at least 4 or does not exceed 3 + p",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.n != null and (options.n < 4 or options.n <= 3 + options.p)",
+            "requires": [
+              "options.n",
+              "options.p"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "r is outside [-1, 1]",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.r != null and (options.r < -1 or options.r > 1)",
+            "requires": [
+              "options.r"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 7,
+          "when": "alternative is not one of the listed choices",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition is an option-choice or primitive field validation already handled by the form validator."
+          }
+        }
+      ]
+    },
+    {
+      "function": "wpRmanova",
+      "file": "functions/hypothesis-tests/wp-rmanova.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "all three of n, f and power are given, so none is left out",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.n != null and options.f != null and options.power != null",
+            "requires": [
+              "options"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "the number of measurements nm is less than 2",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.nm < 2",
+            "requires": [
+              "options.nm"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "the between-effect test (type 0) is requested with only one group",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.type == 0 and options.ng == 1",
+            "requires": [
+              "options.type",
+              "options.ng"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "nscor lies below 1/(nm − 1)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.nm >= 2 and (options.nm - 1) * options.nscor < 1",
+            "requires": [
+              "options.nm",
+              "options.nscor"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "alpha is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.alpha <= 0 or options.alpha >= 1",
+            "requires": [
+              "options.alpha"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "the given sample size n does not exceed the number of groups ng",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.n != null and options.n <= options.ng",
+            "requires": [
+              "options.n",
+              "options.ng"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "the sample size is to be solved for but f is 0, so the power is alpha at every n",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.n == null and options.f == 0",
+            "requires": [
+              "options"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 7,
+          "when": "type is not 0, 1 or 2",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The type parameter is restricted to the three literal values 0, 1, and 2; this is finite-choice validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "zTest",
+      "file": "functions/hypothesis-tests/z-test.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "sigmaX is not given for a one-sample test",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "For a one-sample z-test, `sigmaX` is required; validate the required standard-deviation option after resolving whether the second positional argument is a sample or an options object."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a second sample is given without sigmaY",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "For a two-sample z-test, `sigmaY` is required when a second sample is supplied; validate this conditional option requirement after resolving the overloaded second argument."
+          }
+        },
+        {
+          "index": 2,
+          "when": "a known standard deviation is zero or negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "(y.sigmaX != null and y.sigmaX <= 0) or (y.sigmaY != null and y.sigmaY <= 0) or (options.sigmaX != null and options.sigmaX <= 0) or (options.sigmaY != null and options.sigmaY <= 0)",
+            "requires": [
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "mu is NaN",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "zTest condition 3 (mu is NaN): the needed value is not available through a stable, named input path in this overload."
+          }
+        },
+        {
+          "index": 4,
+          "when": "alternative is not one of the allowed names or unambiguous abbreviations",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "alternative must be one of the supported z-test alternatives or an unambiguous abbreviation; validate it with the ordinary form-choice control."
+          }
+        },
+        {
+          "index": 5,
+          "when": "confLevel lies outside the interval from 0 to 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "(y.confLevel != null and (not isFinite(y.confLevel) or y.confLevel < 0 or y.confLevel > 1)) or (options.confLevel != null and (not isFinite(options.confLevel) or options.confLevel < 0 or options.confLevel > 1))",
+            "requires": [
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "x has fewer than 3 non-missing values",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "zTest condition 6 (x has fewer than 3 non-missing values): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          }
+        },
+        {
+          "index": 7,
+          "when": "y has fewer than 3 non-missing values",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "zTest condition 7 (y has fewer than 3 non-missing values): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          }
+        }
+      ]
+    }
+  ]
+}

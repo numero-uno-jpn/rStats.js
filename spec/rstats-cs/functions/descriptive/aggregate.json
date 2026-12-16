@@ -74,9 +74,76 @@
             "pending": [
               "description"
             ]
+          },
+          {
+            "id": "options",
+            "position": 4,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "AggregateOptions | undefined",
+            "options": [
+              {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The levels of grouping columns in order, keyed by their names, as R's `factor(g, levels = ...)` (values matched by\ntheir text, so `1` and `\"1\"` are one value; the empty string is missing): the groups in this order (groups\nwithout rows left out, as R's aggregate). With `by`, every label must be listed (any other is an error); with a\nformula, a label not listed is missing, its row left out, as in R.",
+                "conditional": "always",
+                "constraints": [],
+                "keys": [
+                  {
+                    "keysFrom": "data",
+                    "appliesTo": "a grouping column",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered"
+                    },
+                    "role": "group",
+                    "provenance": "llm"
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript"
+                }
+              }
+            ],
+            "description": "See {@link AggregateOptions} (the order of the groups).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
           }
         ],
-        "tsSignature": "(formula: string, data: DataFrame, fun: (values: number[]) => AggregateValue): DataFrame",
+        "tsSignature": "(formula: string, data: DataFrame, fun: (values: number[]) => AggregateValue, options?: AggregateOptions): DataFrame",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "group",
+            "acceptedScales": [
+              "nominal",
+              "ordinal",
+              "binary"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -148,9 +215,60 @@
             "pending": [
               "description"
             ]
+          },
+          {
+            "id": "options",
+            "position": 4,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "AggregateOptions | undefined",
+            "options": [
+              {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The levels of grouping columns in order, keyed by their names, as R's `factor(g, levels = ...)` (values matched by\ntheir text, so `1` and `\"1\"` are one value; the empty string is missing): the groups in this order (groups\nwithout rows left out, as R's aggregate). With `by`, every label must be listed (any other is an error); with a\nformula, a label not listed is missing, its row left out, as in R.",
+                "conditional": "always",
+                "constraints": [],
+                "keys": [
+                  {
+                    "keysFrom": "by",
+                    "appliesTo": "a grouping entry of by",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered"
+                    }
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
           }
         ],
-        "tsSignature": "(x: DataFrame, by: Readonly<Record<string, GroupingLabels>>, fun: (values: number[]) => AggregateValue): DataFrame",
+        "tsSignature": "(x: DataFrame, by: Readonly<Record<string, GroupingLabels>>, fun: (values: number[]) => AggregateValue, options?: AggregateOptions): DataFrame",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -216,7 +334,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The formula overload requires formula to be a string; enforce the argument's primitive string type in the ordinary overload/schema validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the formula has no '~'",
@@ -245,7 +368,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid formula: missing '~'"
+        "observedMessage": "invalid formula: missing '~'",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "the formula has no '~': this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the left-hand side of the formula is not a variable, cbind(...) of variables, or '.'",
@@ -274,7 +402,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid formula: the left-hand side must be a variable, cbind(...) of variables or '.'"
+        "observedMessage": "invalid formula: the left-hand side must be a variable, cbind(...) of variables or '.'",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "the left-hand side of the formula is not a variable, cbind(...) of variables, or '.': this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the data argument of the formula form is not an object of columns",
@@ -294,7 +427,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the data must be an object of columns"
+        "observedMessage": "the data must be an object of columns",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The formula overload requires data to be an object of columns; enforce the data-frame/container type in the ordinary schema validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the data-frame form is given an x that is not an object",
@@ -319,7 +457,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "x must be a data frame"
+        "observedMessage": "x must be a data frame",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The data-frame overload requires x to be an object of columns; enforce the data-frame/container type in the ordinary schema validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the by argument names no grouping column",
@@ -344,7 +487,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'by' must name at least one grouping column"
+        "observedMessage": "'by' must name at least one grouping column",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "the by argument names no grouping column: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the variables of the formula have different lengths",
@@ -374,7 +522,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "variable lengths differ (found for 'y')"
+        "observedMessage": "variable lengths differ (found for 'y')",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "the variables of the formula have different lengths: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -493,6 +646,28 @@
           "widget": "scaffold"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 6,
+        "label": "Group level order",
+        "help": "The levels of grouping columns in order, keyed by their names, as R's `factor(g, levels = ...)` (values matched by\ntheir text, so `1` and `\"1\"` are one value; the empty string is missing): the groups in this order (groups\nwithout rows left out, as R's aggregate). With `by`, every label must be listed (any other is an error); with a\nformula, a label not listed is missing, its row left out, as in R.",
+        "localized": {
+          "ja": {
+            "label": "グループの水準順",
+            "help": "グループ化の列の水準を順に並べたもので、列の名前を鍵にします。R の `factor(g, levels = ...)` と同じです (値は\n文字で照合するので、`1` と `\"1\"` は同じ値です。空文字は欠測です)。群はこの順序に並びます (行のない群は\n除きます。R の aggregate と同じです)。`by` では、すべてのラベルを並べる必要があります (ほかの値はエラー)。\n式では、並べていないラベルは欠測で、その行を除きます。R と同じです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -537,7 +712,9 @@
       "test/fuzz1351-descriptive-tables.test.ts",
       "test/grouping.test.ts",
       "test/guide.test.ts",
-      "test/issue35.test.ts"
+      "test/issue35.test.ts",
+      "test/levels146Order.test.ts",
+      "test/levels146Same.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/descriptive.json",

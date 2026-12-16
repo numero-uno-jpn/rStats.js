@@ -1651,7 +1651,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "emmeans: 'nesting' is given when the grid is built from the fit (refGrid or emmeans of the fit), not with a grid"
+        "observedMessage": "emmeans: 'nesting' is given when the grid is built from the fit (refGrid or emmeans of the fit), not with a grid",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "emmeans condition 0 (nesting is given together with a grid instead of a fitted model): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a variable named in specs is not a variable of the grid",
@@ -1693,7 +1698,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "emmeans: 'z' is not a variable of the grid (g)"
+        "observedMessage": "emmeans: 'z' is not a variable of the grid (g)",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "emmeans condition 1 (a variable named in specs is not a variable of the grid): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a vector of weights is given while the factors are nested",
@@ -1754,7 +1764,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "emmeans: a vector of weights is not supported with nested factors"
+        "observedMessage": "emmeans: a vector of weights is not supported with nested factors",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "emmeans condition 2 (a vector of weights is given while the factors are nested): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -2609,6 +2624,7 @@
       "test/arrows135edge.test.ts",
       "test/check1351Fixes-emmixed.test.ts",
       "test/cs145Lib.test.ts",
+      "test/dataUsage146.test.ts",
       "test/debug144-emmeans.test.ts",
       "test/degenerate134b-emmeans.test.ts",
       "test/emmeans123.test.ts",
@@ -2616,6 +2632,7 @@
       "test/emmeans124.test.ts",
       "test/emmeans124edge.test.ts",
       "test/emmeans135.test.ts",
+      "test/emmeansLevels146.test.ts",
       "test/fitState.test.ts",
       "test/fix135-emmixed.test.ts",
       "test/format.test.ts",
@@ -2628,6 +2645,7 @@
       "test/guide04.test.ts",
       "test/guide05.test.ts",
       "test/guide13.test.ts",
+      "test/levels146Same.test.ts",
       "test/levelsOrder1451.test.ts",
       "test/meta127.test.ts",
       "test/mixfix135.test.ts",

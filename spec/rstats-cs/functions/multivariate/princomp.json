@@ -181,7 +181,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'princomp' can only be used with more units than variables"
+        "observedMessage": "'princomp' can only be used with more units than variables",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "princomp condition 0 (x has fewer rows than columns): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "covmat has a row whose length differs from the number of rows",
@@ -210,7 +215,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'covmat' is not a valid covariance matrix"
+        "observedMessage": "'covmat' is not a valid covariance matrix",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "princomp condition 1 (covmat has a row whose length differs from the number of rows): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "neither x nor covmat is supplied",
@@ -228,7 +238,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "princomp: give 'x' or 'covmat'"
+        "observedMessage": "princomp: give 'x' or 'covmat'",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The recorded error trigger for princomp#2 evaluates false under `x == null and options.covmat == null`, so the expression misses the observed condition \"neither x nor covmat is supplied\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "cor is true and a variable is constant",
@@ -262,7 +277,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "cannot use 'cor = TRUE' with a constant variable"
+        "observedMessage": "cannot use 'cor = TRUE' with a constant variable",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "princomp condition 3 (cor is true and a variable is constant): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the covariance matrix has a negative eigenvalue",
@@ -292,7 +312,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "covariance matrix is not non-negative definite"
+        "observedMessage": "covariance matrix is not non-negative definite",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "princomp condition 4 (the covariance matrix has a negative eigenvalue): a numerical result or data-derived quantity must first be computed.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

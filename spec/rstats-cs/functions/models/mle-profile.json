@@ -239,7 +239,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "mleProfile: not an mle fit"
+        "observedMessage": "mleProfile: not an mle fit",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "mleProfile condition 0 (fit is not the result of mle): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "which contains an index outside the free parameters",
@@ -272,7 +277,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The valid index range is determined by the fitted model's free-parameter vector; it is not a fixed scalar input and requires inspecting the fit's parameterization.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "zmax is NaN",
@@ -305,7 +315,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "anyMissing(options.zmax)",
+          "requires": [
+            "options.zmax"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alpha equals 1, so zmax = qnorm(0) is -Infinity",
@@ -336,7 +358,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.alpha == 1",
+          "requires": [
+            "options.alpha"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

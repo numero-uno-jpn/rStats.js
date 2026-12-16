@@ -241,7 +241,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "no data"
+        "observedMessage": "no data",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(data) == 0",
+          "requires": [
+            "data"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the first subgroup or matrix in the data has no elements",
@@ -261,7 +273,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "no data"
+        "observedMessage": "no data",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "the first subgroup or matrix in the data has no elements: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "type is \"T2\" but the data is not a list with one matrix per variable",
@@ -293,7 +310,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "a \"T2\" chart needs one matrix (groups x observations) per variable"
+        "observedMessage": "a \"T2\" chart needs one matrix (groups x observations) per variable",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "type is \"T2\" but the data is not a list with one matrix per variable: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the confidence level is not in the open interval (0, 1)",
@@ -334,7 +356,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isFinite(options.confidenceLevel) and options.confidenceLevel > 0 and options.confidenceLevel < 1)",
+          "requires": [
+            "options.confidenceLevel"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

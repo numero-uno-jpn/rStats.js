@@ -248,7 +248,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The recorded error trigger for processCapability#0 evaluates false under `chart.type != \"xbar\" and chart.type != \"xbar.one\"`, so the expression misses the observed condition \"the chart is not an xbar or xbar.one chart\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "specLimits does not have exactly two elements",
@@ -295,7 +300,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "specLimits must be [LSL, USL]"
+        "observedMessage": "specLimits must be [LSL, USL]",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(specLimits) != 2",
+          "requires": [
+            "specLimits"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "both specification limits are NaN",
@@ -345,7 +362,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid specification limits"
+        "observedMessage": "invalid specification limits",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "allMissing(specLimits)",
+          "requires": [
+            "specLimits"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "confidenceLevel is not strictly between 0 and 1",
@@ -394,7 +423,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the argument confidence.level must be a value between 0 and 1"
+        "observedMessage": "the argument confidence.level must be a value between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.confidenceLevel <= 0 or options.confidenceLevel >= 1",
+          "requires": [
+            "options.confidenceLevel"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

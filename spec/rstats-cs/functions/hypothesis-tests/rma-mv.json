@@ -647,7 +647,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -686,7 +699,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Unknown 'method' specified."
+        "observedMessage": "Unknown 'method' specified.",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "level is not between 0 and 100 (exclusive)",
@@ -716,7 +734,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "level must be between 0 and 100"
+        "observedMessage": "level must be between 0 and 100",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.level <= 0 or options.level >= 100",
+          "requires": [
+            "options.level"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "yi and V are vectors of different lengths",
@@ -742,7 +772,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Length of 'yi' and 'V' is not the same."
+        "observedMessage": "Length of 'yi' and 'V' is not the same.",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The rmaMv condition depends on the derived quantity yi, V, vectors, different after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"Length of 'yi' and 'V' is not the same.\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "there is only one estimate",
@@ -765,7 +800,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Processing terminated since k <= 1."
+        "observedMessage": "Processing terminated since k <= 1.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The rmaMv condition concerns there, one, estimate in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"Processing terminated since k <= 1.\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a sampling variance is negative",
@@ -790,7 +830,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Sampling variances must be non-negative."
+        "observedMessage": "Sampling variances must be non-negative.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The rmaMv condition depends on the derived quantity sampling, variance, negative after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"Sampling variances must be non-negative.\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "V is a matrix that is not symmetric",
@@ -821,7 +866,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'V' must be a symmetric matrix."
+        "observedMessage": "'V' must be a symmetric matrix.",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The rmaMv condition compares V, matrix, that, symmetric across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"'V' must be a symmetric matrix.\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the length of dfs differs from the number of model coefficients",
@@ -855,7 +905,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "Length of 'dfs' argument (2) does not match the number of model coefficient (1)."
+        "observedMessage": "Length of 'dfs' argument (2) does not match the number of model coefficient (1).",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The rmaMv check requires length, dfs, differs, number as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"Length of 'dfs' argument (2) does not match the number of model coefficient (1).\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "sparse is not true or false",
@@ -885,7 +940,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'sparse' must be true or false."
+        "observedMessage": "'sparse' must be true or false.",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

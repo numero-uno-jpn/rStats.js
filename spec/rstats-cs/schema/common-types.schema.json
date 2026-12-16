@@ -84,7 +84,8 @@
             "minLength": 1
           },
           "minItems": 1,
-          "uniqueItems": true
+          "uniqueItems": true,
+          "description": "Finite accepted values; data-role and data-scale enumerate the shared semantic vocabularies."
         },
         "length": {
           "type": "integer",
@@ -127,6 +128,42 @@
         "valueType": {
           "type": "string",
           "minLength": 1
+        },
+        "parameters": {
+          "type": "array",
+          "description": "Parameters that every use of the type states (a function contract's typeParameters, on the option or on an entry of its keys): their IDs, whether a use must state them, and for a finite domain its values.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "required",
+              "description"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-zA-Z0-9]*$"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "acceptedValues": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            }
+          },
+          "minItems": 1
         }
       },
       "allOf": [

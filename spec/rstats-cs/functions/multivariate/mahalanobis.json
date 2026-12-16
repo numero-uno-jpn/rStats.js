@@ -18,7 +18,7 @@
           {
             "id": "x",
             "position": 1,
-            "type": "numeric-vector-or-rows",
+            "type": "numeric-matrix-or-vector",
             "required": true,
             "tsType": "MatrixInput | Sample",
             "description": "Rows of observations; a vector is treated as one row.",
@@ -189,7 +189,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "mahalanobis: 'x', 'center' and 'cov' must have the same number of columns"
+        "observedMessage": "mahalanobis: 'x', 'center' and 'cov' must have the same number of columns",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "mahalanobis condition 0 (the number of columns of x, the length of center, or the dimensions of cov do not agree): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not recognised",
@@ -229,7 +234,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for mahalanobis (known: inverted)"
+        "observedMessage": "unknown option 'foo' for mahalanobis (known: inverted)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

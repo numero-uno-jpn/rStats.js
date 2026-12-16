@@ -1,0 +1,1245 @@
+[
+{
+"function": "asFactor",
+"file": "functions/io/as-factor.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(file: DataFileResult, options?: AsFactorOptions): AsFactorResult",
+"arguments": [
+{
+"id": "file",
+"type": "typescript-type",
+"tsType": "DataFileResult",
+"required": true,
+"description": "- a result of {@link readSav}, {@link readPor}, {@link readSas}, {@link readXpt} or {@link readDta}"
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "AsFactorOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "columns",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "The columns to turn into factors; by default every column with value labels (as haven's as_factor on a data frame)"
+},
+{
+"id": "levels",
+"type": "string",
+"tsType": "\"both\" | \"default\" | \"labels\" | \"values\"",
+"description": "The levels (haven's `levels`): `\"default\"` (the labels, and the values that have none; ordered by value),\n`\"labels\"` (only the labels, in the file's order; a value without a label is missing), `\"value…"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "excelSheets",
+"file": "functions/io/excel-sheets.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(bytes: FileBytes): string[]",
+"arguments": [
+{
+"id": "bytes",
+"type": "typescript-type",
+"tsType": "FileBytes",
+"required": true,
+"description": "- the file's bytes"
+}
+]
+}
+]
+},
+{
+"function": "readCsv",
+"file": "functions/io/read-csv.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(input: FileBytes | string, options?: ReadTableOptions): ReadTableResult",
+"arguments": [
+{
+"id": "input",
+"type": "typescript-type",
+"tsType": "FileBytes | string",
+"required": true,
+"description": "- the text, or the bytes of a file (UTF-8 or Shift_JIS, found automatically)"
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ReadTableOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "header",
+"type": "boolean",
+"tsType": "boolean",
+"description": "The first line holds the names (R's `header`); readTable's default false, readCsv's and readDelim's true"
+},
+{
+"id": "sep",
+"type": "string",
+"tsType": "string",
+"description": "The separator (R's `sep`): one character, or \"\" for runs of white space (readTable's default)"
+},
+{
+"id": "quote",
+"type": "string",
+"tsType": "string",
+"description": "The quoting characters (R's `quote`): readTable's default \"\\\"'\", readCsv's \"\\\"\"; \"\" for none"
+},
+{
+"id": "dec",
+"type": "string",
+"tsType": "string",
+"description": "The decimal mark (R's `dec`): \".\" (readCsv2 and readDelim2: \",\")"
+},
+{
+"id": "numerals",
+"type": "string",
+"tsType": "\"allow.loss\" | \"no.loss\" | \"warn.loss\"",
+"description": "Numbers with more digits than a double holds (R's `numerals`): \"allow.loss\" (default), \"warn.loss\", \"no.loss\" (kept as text)"
+},
+{
+"id": "rowNames",
+"type": "typescript-type",
+"tsType": "null | number | readonly string[] | string",
+"description": "The row names (R's `row.names`): a column given by its position from 1 or its name, or the names themselves; null\nfor none (numbered). By default a first column without a name in the header gives them"
+},
+{
+"id": "colNames",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "The column names (R's `col.names`); by default the header's, else \"V1\", \"V2\", ..."
+},
+{
+"id": "naStrings",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "The texts that are missing values (R's `na.strings`); default [\"NA\"]"
+},
+{
+"id": "colClasses",
+"type": "typescript-type",
+"tsType": "Readonly<Record<string, TableColClass>> | TableColClass | readonly TableColClass[]",
+"description": "The class of every column, or one per column, or by column name (R's `colClasses`); default by the values"
+},
+{
+"id": "nrows",
+"type": "number",
+"tsType": "number",
+"description": "The most rows to read (R's `nrows`); a negative number reads all"
+},
+{
+"id": "skip",
+"type": "number",
+"tsType": "number",
+"description": "The lines to skip before reading (R's `skip`)"
+},
+{
+"id": "checkNames",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Repair the names as make.names does, unique (R's `check.names`); default true"
+},
+{
+"id": "fill",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Fill short rows with missing values (R's `fill`); readTable's default false, readCsv's and readDelim's true"
+},
+{
+"id": "stripWhite",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Drop the blanks around unquoted fields (R's `strip.white`); default false"
+},
+{
+"id": "blankLinesSkip",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Skip blank lines (R's `blank.lines.skip`); default true"
+},
+{
+"id": "commentChar",
+"type": "string",
+"tsType": "string",
+"description": "The comment character (R's `comment.char`): readTable's default \"#\", readCsv's and readDelim's \"\"; \"\" for none"
+},
+{
+"id": "allowEscapes",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Read C-style escapes such as \\t and \\n in the fields (R's `allowEscapes`); default false"
+},
+{
+"id": "flush",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Ignore the fields after the last column (R's `flush`); default false"
+},
+{
+"id": "stringsAsFactors",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Text columns as factors (R's `stringsAsFactors`); default false"
+},
+{
+"id": "tryLogical",
+"type": "boolean",
+"tsType": "boolean",
+"description": "\"TRUE\"/\"FALSE\"/\"T\"/\"F\" columns as logical (R's `tryLogical`, R 4.3); default true"
+},
+{
+"id": "encoding",
+"type": "string",
+"tsType": "string",
+"description": "The encoding of bytes given (R's `fileEncoding`): R's and iconv's names (\"UTF-8\", \"CP932\", \"SJIS\", \"EUC-JP\",\n\"latin1\") or TextDecoder's, or \"auto\" (the default): UTF-8, Shift_JIS or EUC-JP, the one th…"
+},
+{
+"id": "strict",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Read broken text as R does (default false). By default, beyond R, broken text is read as far as it goes, with a\nwarning naming the lines: a quote that is never closed is a character (R loses the data …"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "readCsv2",
+"file": "functions/io/read-csv2.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(input: FileBytes | string, options?: ReadTableOptions): ReadTableResult",
+"arguments": [
+{
+"id": "input",
+"type": "typescript-type",
+"tsType": "FileBytes | string",
+"required": true,
+"description": "- the text, or the bytes of a file (UTF-8 or Shift_JIS, found automatically)"
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ReadTableOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "header",
+"type": "boolean",
+"tsType": "boolean",
+"description": "The first line holds the names (R's `header`); readTable's default false, readCsv's and readDelim's true"
+},
+{
+"id": "sep",
+"type": "string",
+"tsType": "string",
+"description": "The separator (R's `sep`): one character, or \"\" for runs of white space (readTable's default)"
+},
+{
+"id": "quote",
+"type": "string",
+"tsType": "string",
+"description": "The quoting characters (R's `quote`): readTable's default \"\\\"'\", readCsv's \"\\\"\"; \"\" for none"
+},
+{
+"id": "dec",
+"type": "string",
+"tsType": "string",
+"description": "The decimal mark (R's `dec`): \".\" (readCsv2 and readDelim2: \",\")"
+},
+{
+"id": "numerals",
+"type": "string",
+"tsType": "\"allow.loss\" | \"no.loss\" | \"warn.loss\"",
+"description": "Numbers with more digits than a double holds (R's `numerals`): \"allow.loss\" (default), \"warn.loss\", \"no.loss\" (kept as text)"
+},
+{
+"id": "rowNames",
+"type": "typescript-type",
+"tsType": "null | number | readonly string[] | string",
+"description": "The row names (R's `row.names`): a column given by its position from 1 or its name, or the names themselves; null\nfor none (numbered). By default a first column without a name in the header gives them"
+},
+{
+"id": "colNames",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "The column names (R's `col.names`); by default the header's, else \"V1\", \"V2\", ..."
+},
+{
+"id": "naStrings",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "The texts that are missing values (R's `na.strings`); default [\"NA\"]"
+},
+{
+"id": "colClasses",
+"type": "typescript-type",
+"tsType": "Readonly<Record<string, TableColClass>> | TableColClass | readonly TableColClass[]",
+"description": "The class of every column, or one per column, or by column name (R's `colClasses`); default by the values"
+},
+{
+"id": "nrows",
+"type": "number",
+"tsType": "number",
+"description": "The most rows to read (R's `nrows`); a negative number reads all"
+},
+{
+"id": "skip",
+"type": "number",
+"tsType": "number",
+"description": "The lines to skip before reading (R's `skip`)"
+},
+{
+"id": "checkNames",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Repair the names as make.names does, unique (R's `check.names`); default true"
+},
+{
+"id": "fill",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Fill short rows with missing values (R's `fill`); readTable's default false, readCsv's and readDelim's true"
+},
+{
+"id": "stripWhite",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Drop the blanks around unquoted fields (R's `strip.white`); default false"
+},
+{
+"id": "blankLinesSkip",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Skip blank lines (R's `blank.lines.skip`); default true"
+},
+{
+"id": "commentChar",
+"type": "string",
+"tsType": "string",
+"description": "The comment character (R's `comment.char`): readTable's default \"#\", readCsv's and readDelim's \"\"; \"\" for none"
+},
+{
+"id": "allowEscapes",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Read C-style escapes such as \\t and \\n in the fields (R's `allowEscapes`); default false"
+},
+{
+"id": "flush",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Ignore the fields after the last column (R's `flush`); default false"
+},
+{
+"id": "stringsAsFactors",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Text columns as factors (R's `stringsAsFactors`); default false"
+},
+{
+"id": "tryLogical",
+"type": "boolean",
+"tsType": "boolean",
+"description": "\"TRUE\"/\"FALSE\"/\"T\"/\"F\" columns as logical (R's `tryLogical`, R 4.3); default true"
+},
+{
+"id": "encoding",
+"type": "string",
+"tsType": "string",
+"description": "The encoding of bytes given (R's `fileEncoding`): R's and iconv's names (\"UTF-8\", \"CP932\", \"SJIS\", \"EUC-JP\",\n\"latin1\") or TextDecoder's, or \"auto\" (the default): UTF-8, Shift_JIS or EUC-JP, the one th…"
+},
+{
+"id": "strict",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Read broken text as R does (default false). By default, beyond R, broken text is read as far as it goes, with a\nwarning naming the lines: a quote that is never closed is a character (R loses the data …"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "readDelim",
+"file": "functions/io/read-delim.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(input: FileBytes | string, options?: ReadTableOptions): ReadTableResult",
+"arguments": [
+{
+"id": "input",
+"type": "typescript-type",
+"tsType": "FileBytes | string",
+"required": true,
+"description": "- the text, or the bytes of a file (UTF-8 or Shift_JIS, found automatically)"
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ReadTableOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "header",
+"type": "boolean",
+"tsType": "boolean",
+"description": "The first line holds the names (R's `header`); readTable's default false, readCsv's and readDelim's true"
+},
+{
+"id": "sep",
+"type": "string",
+"tsType": "string",
+"description": "The separator (R's `sep`): one character, or \"\" for runs of white space (readTable's default)"
+},
+{
+"id": "quote",
+"type": "string",
+"tsType": "string",
+"description": "The quoting characters (R's `quote`): readTable's default \"\\\"'\", readCsv's \"\\\"\"; \"\" for none"
+},
+{
+"id": "dec",
+"type": "string",
+"tsType": "string",
+"description": "The decimal mark (R's `dec`): \".\" (readCsv2 and readDelim2: \",\")"
+},
+{
+"id": "numerals",
+"type": "string",
+"tsType": "\"allow.loss\" | \"no.loss\" | \"warn.loss\"",
+"description": "Numbers with more digits than a double holds (R's `numerals`): \"allow.loss\" (default), \"warn.loss\", \"no.loss\" (kept as text)"
+},
+{
+"id": "rowNames",
+"type": "typescript-type",
+"tsType": "null | number | readonly string[] | string",
+"description": "The row names (R's `row.names`): a column given by its position from 1 or its name, or the names themselves; null\nfor none (numbered). By default a first column without a name in the header gives them"
+},
+{
+"id": "colNames",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "The column names (R's `col.names`); by default the header's, else \"V1\", \"V2\", ..."
+},
+{
+"id": "naStrings",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "The texts that are missing values (R's `na.strings`); default [\"NA\"]"
+},
+{
+"id": "colClasses",
+"type": "typescript-type",
+"tsType": "Readonly<Record<string, TableColClass>> | TableColClass | readonly TableColClass[]",
+"description": "The class of every column, or one per column, or by column name (R's `colClasses`); default by the values"
+},
+{
+"id": "nrows",
+"type": "number",
+"tsType": "number",
+"description": "The most rows to read (R's `nrows`); a negative number reads all"
+},
+{
+"id": "skip",
+"type": "number",
+"tsType": "number",
+"description": "The lines to skip before reading (R's `skip`)"
+},
+{
+"id": "checkNames",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Repair the names as make.names does, unique (R's `check.names`); default true"
+},
+{
+"id": "fill",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Fill short rows with missing values (R's `fill`); readTable's default false, readCsv's and readDelim's true"
+},
+{
+"id": "stripWhite",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Drop the blanks around unquoted fields (R's `strip.white`); default false"
+},
+{
+"id": "blankLinesSkip",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Skip blank lines (R's `blank.lines.skip`); default true"
+},
+{
+"id": "commentChar",
+"type": "string",
+"tsType": "string",
+"description": "The comment character (R's `comment.char`): readTable's default \"#\", readCsv's and readDelim's \"\"; \"\" for none"
+},
+{
+"id": "allowEscapes",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Read C-style escapes such as \\t and \\n in the fields (R's `allowEscapes`); default false"
+},
+{
+"id": "flush",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Ignore the fields after the last column (R's `flush`); default false"
+},
+{
+"id": "stringsAsFactors",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Text columns as factors (R's `stringsAsFactors`); default false"
+},
+{
+"id": "tryLogical",
+"type": "boolean",
+"tsType": "boolean",
+"description": "\"TRUE\"/\"FALSE\"/\"T\"/\"F\" columns as logical (R's `tryLogical`, R 4.3); default true"
+},
+{
+"id": "encoding",
+"type": "string",
+"tsType": "string",
+"description": "The encoding of bytes given (R's `fileEncoding`): R's and iconv's names (\"UTF-8\", \"CP932\", \"SJIS\", \"EUC-JP\",\n\"latin1\") or TextDecoder's, or \"auto\" (the default): UTF-8, Shift_JIS or EUC-JP, the one th…"
+},
+{
+"id": "strict",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Read broken text as R does (default false). By default, beyond R, broken text is read as far as it goes, with a\nwarning naming the lines: a quote that is never closed is a character (R loses the data …"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "readDelim2",
+"file": "functions/io/read-delim2.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(input: FileBytes | string, options?: ReadTableOptions): ReadTableResult",
+"arguments": [
+{
+"id": "input",
+"type": "typescript-type",
+"tsType": "FileBytes | string",
+"required": true,
+"description": "- the text, or the bytes of a file (UTF-8 or Shift_JIS, found automatically)"
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ReadTableOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "header",
+"type": "boolean",
+"tsType": "boolean",
+"description": "The first line holds the names (R's `header`); readTable's default false, readCsv's and readDelim's true"
+},
+{
+"id": "sep",
+"type": "string",
+"tsType": "string",
+"description": "The separator (R's `sep`): one character, or \"\" for runs of white space (readTable's default)"
+},
+{
+"id": "quote",
+"type": "string",
+"tsType": "string",
+"description": "The quoting characters (R's `quote`): readTable's default \"\\\"'\", readCsv's \"\\\"\"; \"\" for none"
+},
+{
+"id": "dec",
+"type": "string",
+"tsType": "string",
+"description": "The decimal mark (R's `dec`): \".\" (readCsv2 and readDelim2: \",\")"
+},
+{
+"id": "numerals",
+"type": "string",
+"tsType": "\"allow.loss\" | \"no.loss\" | \"warn.loss\"",
+"description": "Numbers with more digits than a double holds (R's `numerals`): \"allow.loss\" (default), \"warn.loss\", \"no.loss\" (kept as text)"
+},
+{
+"id": "rowNames",
+"type": "typescript-type",
+"tsType": "null | number | readonly string[] | string",
+"description": "The row names (R's `row.names`): a column given by its position from 1 or its name, or the names themselves; null\nfor none (numbered). By default a first column without a name in the header gives them"
+},
+{
+"id": "colNames",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "The column names (R's `col.names`); by default the header's, else \"V1\", \"V2\", ..."
+},
+{
+"id": "naStrings",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "The texts that are missing values (R's `na.strings`); default [\"NA\"]"
+},
+{
+"id": "colClasses",
+"type": "typescript-type",
+"tsType": "Readonly<Record<string, TableColClass>> | TableColClass | readonly TableColClass[]",
+"description": "The class of every column, or one per column, or by column name (R's `colClasses`); default by the values"
+},
+{
+"id": "nrows",
+"type": "number",
+"tsType": "number",
+"description": "The most rows to read (R's `nrows`); a negative number reads all"
+},
+{
+"id": "skip",
+"type": "number",
+"tsType": "number",
+"description": "The lines to skip before reading (R's `skip`)"
+},
+{
+"id": "checkNames",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Repair the names as make.names does, unique (R's `check.names`); default true"
+},
+{
+"id": "fill",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Fill short rows with missing values (R's `fill`); readTable's default false, readCsv's and readDelim's true"
+},
+{
+"id": "stripWhite",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Drop the blanks around unquoted fields (R's `strip.white`); default false"
+},
+{
+"id": "blankLinesSkip",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Skip blank lines (R's `blank.lines.skip`); default true"
+},
+{
+"id": "commentChar",
+"type": "string",
+"tsType": "string",
+"description": "The comment character (R's `comment.char`): readTable's default \"#\", readCsv's and readDelim's \"\"; \"\" for none"
+},
+{
+"id": "allowEscapes",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Read C-style escapes such as \\t and \\n in the fields (R's `allowEscapes`); default false"
+},
+{
+"id": "flush",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Ignore the fields after the last column (R's `flush`); default false"
+},
+{
+"id": "stringsAsFactors",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Text columns as factors (R's `stringsAsFactors`); default false"
+},
+{
+"id": "tryLogical",
+"type": "boolean",
+"tsType": "boolean",
+"description": "\"TRUE\"/\"FALSE\"/\"T\"/\"F\" columns as logical (R's `tryLogical`, R 4.3); default true"
+},
+{
+"id": "encoding",
+"type": "string",
+"tsType": "string",
+"description": "The encoding of bytes given (R's `fileEncoding`): R's and iconv's names (\"UTF-8\", \"CP932\", \"SJIS\", \"EUC-JP\",\n\"latin1\") or TextDecoder's, or \"auto\" (the default): UTF-8, Shift_JIS or EUC-JP, the one th…"
+},
+{
+"id": "strict",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Read broken text as R does (default false). By default, beyond R, broken text is read as far as it goes, with a\nwarning naming the lines: a quote that is never closed is a character (R loses the data …"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "readDta",
+"file": "functions/io/read-dta.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(bytes: FileBytes, options?: ReadDtaOptions): DataFileResult",
+"arguments": [
+{
+"id": "bytes",
+"type": "typescript-type",
+"tsType": "FileBytes",
+"required": true,
+"description": "- the file's bytes"
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ReadDtaOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "encoding",
+"type": "string",
+"tsType": "string",
+"description": "The character encoding of the strings (haven's `encoding`): R's and iconv's names (\"UTF-8\", \"CP932\", \"SJIS\",\n\"EUC-JP\", \"latin1\") or TextDecoder's (\"shift_jis\", \"windows-1252\", ...), or `\"auto\"`: UTF-8…"
+},
+{
+"id": "colSelect",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "The columns to read, by name (haven's `col_select` with names). The columns come in the file's order, as haven\ngives them. An unknown name is an error."
+},
+{
+"id": "skip",
+"type": "number",
+"tsType": "number",
+"description": "The number of rows to skip at the start (haven's `skip`; a negative number is 0, as in haven). Default 0"
+},
+{
+"id": "nMax",
+"type": "number",
+"tsType": "number",
+"description": "The most rows to read (haven's `n_max`; a negative number or Infinity reads all, as in haven). Default all"
+},
+{
+"id": "dates",
+"type": "string",
+"tsType": "\"iso\" | \"number\"",
+"description": "How dates, date-times and times are given: `\"number\"` (the default; days since 1970-01-01, seconds since\n1970-01-01 UTC, seconds, as R holds Date, POSIXct and hms) or `\"iso\"` (strings \"2026-12-07\",\n\"2…"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "readPor",
+"file": "functions/io/read-por.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(bytes: FileBytes, options?: ReadSpssOptions): DataFileResult",
+"arguments": [
+{
+"id": "bytes",
+"type": "typescript-type",
+"tsType": "FileBytes",
+"required": true,
+"description": "- the file's bytes"
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ReadSpssOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "userNa",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Keep the values that are user-defined missing values (haven's `user_na = TRUE`); by default (`false`) they are\nnull, as in haven. Either way the missing values are listed in the column's `userMissing`…"
+},
+{
+"id": "colSelect",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "The columns to read, by name (haven's `col_select` with names). The columns come in the file's order, as haven\ngives them. An unknown name is an error."
+},
+{
+"id": "skip",
+"type": "number",
+"tsType": "number",
+"description": "The number of rows to skip at the start (haven's `skip`; a negative number is 0, as in haven). Default 0"
+},
+{
+"id": "nMax",
+"type": "number",
+"tsType": "number",
+"description": "The most rows to read (haven's `n_max`; a negative number or Infinity reads all, as in haven). Default all"
+},
+{
+"id": "dates",
+"type": "string",
+"tsType": "\"iso\" | \"number\"",
+"description": "How dates, date-times and times are given: `\"number\"` (the default; days since 1970-01-01, seconds since\n1970-01-01 UTC, seconds, as R holds Date, POSIXct and hms) or `\"iso\"` (strings \"2026-12-07\",\n\"2…"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "readSas",
+"file": "functions/io/read-sas.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(bytes: FileBytes, options?: ReadSasOptions): DataFileResult",
+"arguments": [
+{
+"id": "bytes",
+"type": "typescript-type",
+"tsType": "FileBytes",
+"required": true,
+"description": "- the file's bytes"
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ReadSasOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "encoding",
+"type": "string",
+"tsType": "string",
+"description": "The character encoding of the strings (haven's `encoding` of read_sas; read_xpt has none): R's and iconv's names\n(\"UTF-8\", \"CP932\", \"SJIS\", \"EUC-JP\", \"latin1\") or TextDecoder's, or `\"auto\"`: UTF-8, Sh…"
+},
+{
+"id": "colSelect",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "The columns to read, by name (haven's `col_select` with names). The columns come in the file's order, as haven\ngives them. An unknown name is an error."
+},
+{
+"id": "skip",
+"type": "number",
+"tsType": "number",
+"description": "The number of rows to skip at the start (haven's `skip`; a negative number is 0, as in haven). Default 0"
+},
+{
+"id": "nMax",
+"type": "number",
+"tsType": "number",
+"description": "The most rows to read (haven's `n_max`; a negative number or Infinity reads all, as in haven). Default all"
+},
+{
+"id": "dates",
+"type": "string",
+"tsType": "\"iso\" | \"number\"",
+"description": "How dates, date-times and times are given: `\"number\"` (the default; days since 1970-01-01, seconds since\n1970-01-01 UTC, seconds, as R holds Date, POSIXct and hms) or `\"iso\"` (strings \"2026-12-07\",\n\"2…"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "readSav",
+"file": "functions/io/read-sav.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(bytes: FileBytes, options?: ReadSavOptions): DataFileResult",
+"arguments": [
+{
+"id": "bytes",
+"type": "typescript-type",
+"tsType": "FileBytes",
+"required": true,
+"description": "- the file's bytes"
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ReadSavOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "encoding",
+"type": "string",
+"tsType": "string",
+"description": "The character encoding of the strings (haven's `encoding`): R's and iconv's names (\"UTF-8\", \"CP932\", \"SJIS\",\n\"EUC-JP\", \"latin1\") or TextDecoder's (\"shift_jis\", \"windows-1252\", ...), or `\"auto\"`: UTF-8…"
+},
+{
+"id": "userNa",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Keep the values that are user-defined missing values (haven's `user_na = TRUE`); by default (`false`) they are\nnull, as in haven. Either way the missing values are listed in the column's `userMissing`…"
+},
+{
+"id": "colSelect",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "The columns to read, by name (haven's `col_select` with names). The columns come in the file's order, as haven\ngives them. An unknown name is an error."
+},
+{
+"id": "skip",
+"type": "number",
+"tsType": "number",
+"description": "The number of rows to skip at the start (haven's `skip`; a negative number is 0, as in haven). Default 0"
+},
+{
+"id": "nMax",
+"type": "number",
+"tsType": "number",
+"description": "The most rows to read (haven's `n_max`; a negative number or Infinity reads all, as in haven). Default all"
+},
+{
+"id": "dates",
+"type": "string",
+"tsType": "\"iso\" | \"number\"",
+"description": "How dates, date-times and times are given: `\"number\"` (the default; days since 1970-01-01, seconds since\n1970-01-01 UTC, seconds, as R holds Date, POSIXct and hms) or `\"iso\"` (strings \"2026-12-07\",\n\"2…"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "readTable",
+"file": "functions/io/read-table.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(input: FileBytes | string, options?: ReadTableOptions): ReadTableResult",
+"arguments": [
+{
+"id": "input",
+"type": "typescript-type",
+"tsType": "FileBytes | string",
+"required": true,
+"description": "- the text, or the bytes of a file"
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ReadTableOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "header",
+"type": "boolean",
+"tsType": "boolean",
+"description": "The first line holds the names (R's `header`); readTable's default false, readCsv's and readDelim's true"
+},
+{
+"id": "sep",
+"type": "string",
+"tsType": "string",
+"description": "The separator (R's `sep`): one character, or \"\" for runs of white space (readTable's default)"
+},
+{
+"id": "quote",
+"type": "string",
+"tsType": "string",
+"description": "The quoting characters (R's `quote`): readTable's default \"\\\"'\", readCsv's \"\\\"\"; \"\" for none"
+},
+{
+"id": "dec",
+"type": "string",
+"tsType": "string",
+"description": "The decimal mark (R's `dec`): \".\" (readCsv2 and readDelim2: \",\")"
+},
+{
+"id": "numerals",
+"type": "string",
+"tsType": "\"allow.loss\" | \"no.loss\" | \"warn.loss\"",
+"description": "Numbers with more digits than a double holds (R's `numerals`): \"allow.loss\" (default), \"warn.loss\", \"no.loss\" (kept as text)"
+},
+{
+"id": "rowNames",
+"type": "typescript-type",
+"tsType": "null | number | readonly string[] | string",
+"description": "The row names (R's `row.names`): a column given by its position from 1 or its name, or the names themselves; null\nfor none (numbered). By default a first column without a name in the header gives them"
+},
+{
+"id": "colNames",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "The column names (R's `col.names`); by default the header's, else \"V1\", \"V2\", ..."
+},
+{
+"id": "naStrings",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "The texts that are missing values (R's `na.strings`); default [\"NA\"]"
+},
+{
+"id": "colClasses",
+"type": "typescript-type",
+"tsType": "Readonly<Record<string, TableColClass>> | TableColClass | readonly TableColClass[]",
+"description": "The class of every column, or one per column, or by column name (R's `colClasses`); default by the values"
+},
+{
+"id": "nrows",
+"type": "number",
+"tsType": "number",
+"description": "The most rows to read (R's `nrows`); a negative number reads all"
+},
+{
+"id": "skip",
+"type": "number",
+"tsType": "number",
+"description": "The lines to skip before reading (R's `skip`)"
+},
+{
+"id": "checkNames",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Repair the names as make.names does, unique (R's `check.names`); default true"
+},
+{
+"id": "fill",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Fill short rows with missing values (R's `fill`); readTable's default false, readCsv's and readDelim's true"
+},
+{
+"id": "stripWhite",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Drop the blanks around unquoted fields (R's `strip.white`); default false"
+},
+{
+"id": "blankLinesSkip",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Skip blank lines (R's `blank.lines.skip`); default true"
+},
+{
+"id": "commentChar",
+"type": "string",
+"tsType": "string",
+"description": "The comment character (R's `comment.char`): readTable's default \"#\", readCsv's and readDelim's \"\"; \"\" for none"
+},
+{
+"id": "allowEscapes",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Read C-style escapes such as \\t and \\n in the fields (R's `allowEscapes`); default false"
+},
+{
+"id": "flush",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Ignore the fields after the last column (R's `flush`); default false"
+},
+{
+"id": "stringsAsFactors",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Text columns as factors (R's `stringsAsFactors`); default false"
+},
+{
+"id": "tryLogical",
+"type": "boolean",
+"tsType": "boolean",
+"description": "\"TRUE\"/\"FALSE\"/\"T\"/\"F\" columns as logical (R's `tryLogical`, R 4.3); default true"
+},
+{
+"id": "encoding",
+"type": "string",
+"tsType": "string",
+"description": "The encoding of bytes given (R's `fileEncoding`): R's and iconv's names (\"UTF-8\", \"CP932\", \"SJIS\", \"EUC-JP\",\n\"latin1\") or TextDecoder's, or \"auto\" (the default): UTF-8, Shift_JIS or EUC-JP, the one th…"
+},
+{
+"id": "strict",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Read broken text as R does (default false). By default, beyond R, broken text is read as far as it goes, with a\nwarning naming the lines: a quote that is never closed is a character (R loses the data …"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "readXlsx",
+"file": "functions/io/read-xlsx.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(bytes: FileBytes, options?: ReadXlsxOptions): ReadXlsxResult",
+"arguments": [
+{
+"id": "bytes",
+"type": "typescript-type",
+"tsType": "FileBytes",
+"required": true,
+"description": "- the file's bytes"
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ReadXlsxOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "sheet",
+"type": "string-or-number",
+"tsType": "number | string",
+"description": "The sheet: its name, or its position from 1 (readxl's `sheet`). Default the first, or the one `range` names"
+},
+{
+"id": "range",
+"type": "string",
+"tsType": "string",
+"description": "The cells to read, in A1 notation (readxl's `range`): \"B3:E6\", \"Sheet2!A1:C10\". It overrides `skip` and `nMax`;\nthe rows and columns are read as given, empty ones included."
+},
+{
+"id": "colNames",
+"type": "typescript-type",
+"tsType": "boolean | readonly string[]",
+"description": "`true` (the default): the first row holds the names; `false`: no names, the columns are \"...1\", \"...2\", ...;\nan array of strings: the names (one per column)"
+},
+{
+"id": "colTypes",
+"type": "string-scalar-or-vector",
+"tsType": "XlsxColType | readonly XlsxColType[]",
+"description": "The type of every column, or one per column (readxl's `col_types`). Default \"guess\""
+},
+{
+"id": "na",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "The texts that are missing values (readxl's `na`), compared with the cell's text as stored. Default [\"\"]"
+},
+{
+"id": "trimWs",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Drop the blanks around texts and names (readxl's `trim_ws`). Default true"
+},
+{
+"id": "skip",
+"type": "number",
+"tsType": "number",
+"description": "The rows to skip before the names (readxl's `skip`); empty rows after them are skipped too. Default 0"
+},
+{
+"id": "nMax",
+"type": "number",
+"tsType": "number",
+"description": "The most data rows to read (readxl's `n_max`). Default all"
+},
+{
+"id": "guessMax",
+"type": "number",
+"tsType": "number",
+"description": "The data rows the guess of the types looks at (readxl's `guess_max`). Default the smaller of 1000 and `nMax`"
+},
+{
+"id": "dates",
+"type": "string",
+"tsType": "\"iso\" | \"number\"",
+"description": "Date-times as numbers (`\"number\"`, the default: seconds since 1970-01-01 UTC) or strings (`\"iso\"`)"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "readXpt",
+"file": "functions/io/read-xpt.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(bytes: FileBytes, options?: ReadSasOptions): DataFileResult",
+"arguments": [
+{
+"id": "bytes",
+"type": "typescript-type",
+"tsType": "FileBytes",
+"required": true,
+"description": "- the file's bytes"
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ReadSasOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "encoding",
+"type": "string",
+"tsType": "string",
+"description": "The character encoding of the strings (haven's `encoding` of read_sas; read_xpt has none): R's and iconv's names\n(\"UTF-8\", \"CP932\", \"SJIS\", \"EUC-JP\", \"latin1\") or TextDecoder's, or `\"auto\"`: UTF-8, Sh…"
+},
+{
+"id": "colSelect",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "The columns to read, by name (haven's `col_select` with names). The columns come in the file's order, as haven\ngives them. An unknown name is an error."
+},
+{
+"id": "skip",
+"type": "number",
+"tsType": "number",
+"description": "The number of rows to skip at the start (haven's `skip`; a negative number is 0, as in haven). Default 0"
+},
+{
+"id": "nMax",
+"type": "number",
+"tsType": "number",
+"description": "The most rows to read (haven's `n_max`; a negative number or Infinity reads all, as in haven). Default all"
+},
+{
+"id": "dates",
+"type": "string",
+"tsType": "\"iso\" | \"number\"",
+"description": "How dates, date-times and times are given: `\"number\"` (the default; days since 1970-01-01, seconds since\n1970-01-01 UTC, seconds, as R holds Date, POSIXct and hms) or `\"iso\"` (strings \"2026-12-07\",\n\"2…"
+}
+]
+}
+]
+}
+]
+}
+]

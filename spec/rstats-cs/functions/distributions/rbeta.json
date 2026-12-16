@@ -168,7 +168,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for rbeta (known: ncp)"
+        "observedMessage": "unknown option 'foo' for rbeta (known: ncp)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "rbeta accepts only its declared option keys; reject unknown keys in the ordinary option-schema validator.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

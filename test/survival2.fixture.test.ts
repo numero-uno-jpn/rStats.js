@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { rmst2, survfit } from "../src/index.js";
+import "./helpers/ignoreDataUsage.js";
 
 type AnyRecord = Record<string, any>;
 const readFixture = (name: string): AnyRecord =>

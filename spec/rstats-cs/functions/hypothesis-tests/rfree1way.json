@@ -220,7 +220,16 @@
                 }
               }
             ],
+            "dataRole": "frequency",
+            "acceptedScales": [
+              "count"
+            ],
+            "notes": [
+              "Semantic evidence: See {@link Free1wayDesign}; specifies the group sizes and simulation design."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
+              "dataRole": "llm",
               "default": "typescript",
               "description": "tsdoc",
               "id": "typescript",
@@ -284,7 +293,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "rfree1way: 'n' must be a positive integer"
+        "observedMessage": "rfree1way: 'n' must be a positive integer",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The rfree1way condition depends on the derived quantity n, positive, integer after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"rfree1way: 'n' must be a positive integer\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a group size ratio (allocRatio) is negative",
@@ -305,7 +319,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "rfree1way: the group sizes n * strataRatio * allocRatio must not be negative"
+        "observedMessage": "rfree1way: the group sizes n * strataRatio * allocRatio must not be negative",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For rfree1way, group, size, ratio, allocRatio must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"rfree1way: the group sizes n * strataRatio * allocRatio must not be negative\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an unknown link name is given",
@@ -325,7 +344,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The rfree1way condition concerns unknown, link, name, given, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"unknown link\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not recognised",
@@ -346,7 +370,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for rfree1way (known: prob, allocRatio, blocks, strataRatio, delta, link)"
+        "observedMessage": "unknown option 'foo' for rfree1way (known: prob, allocRatio, blocks, strataRatio, delta, link)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

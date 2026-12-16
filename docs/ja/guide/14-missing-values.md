@@ -15,7 +15,7 @@ JavaScript には `NA` がありません。rStats.js はどこでも `NaN` を�
 
 ```js
 import { mean, tTest, kruskalTest, lm, lmRstandard, naResid } from "@numero-uno-jpn/rstats";
-import { format } from "@numero-uno-jpn/rstats/format";
+import { format, localeJa } from "@numero-uno-jpn/rstats/format";
 ```
 
 欠測値は `NaN` (`Number.NaN`) で書きます。`/io` でファイルから読んだ列や JSON から読んだ列には `null` が入ることがあり、
@@ -81,7 +81,7 @@ kruskalTest(aq.Temp, month);  // 統計量 71.747、自由度 4、p 9.7051e-15 (
 fit.coefficients;              // [-64.342, 0.059821, -3.3336, 1.6521]
 fit.naAction;                  // { type: "omit", omitted: [4, 5, 9, 10, 24, ...] (42 行), nInput: 153 }
 fit.residuals.length;          // 111: 使った行ごとに 1 つ
-format(fit);                   // ... "(42 observations deleted due to missingness)"
+format(fit);                   // ... "n = 111 (42 rows left out for missing values: ...)"
 
 naResid(fe, fe.residuals);     // 153 個: [7.9545, 1.0013, -12.823, -0.47523, NaN, NaN, -9.2614, 25.950, ...]
 lmRstandard(fe);               // [0.38373, 0.047848, -0.60997, -0.023289, NaN, NaN, -0.45255, 1.2542, ...]
@@ -113,3 +113,28 @@ tTest("Ozone ~ Month", mayAndAugust, { naAction: "fail" });  // エラー: "miss
 
 rStats.js と R で欠測値の扱いが違う所 (たとえば R が `NA` と表示する所が `NaN` になる) は、
 [R との違い](../differences-from-r.md) に一覧があります。
+
+## 7. 使った観測と除いた観測: `dataUsage`
+
+1.46.0 から、すべての検定と当てはめ、当てはめから作る結果は、どの観測を使いどの観測を除いたかを、フィールド `dataUsage`
+(R のオブジェクトではありません) で報告します。数える単位 (`unit`)、与えた単位の数 (`nInput`) と使った数 (`nUsed`)、
+除いた単位を理由と変数ごとに 0 始まりの行の番号つきで (`dropped`。標本や群ごとの数は `parts`) 持ちます。`format` は、
+R の行 "(42 observations deleted due to missingness)" の代わりに、最後の 1 行でこれを示します。
+
+| R | rStats.js |
+| --- | --- |
+| `nobs(fit)` | `fit.dataUsage.nUsed` |
+| `na.action(fit)` | `fit.dataUsage.dropped` (理由と変数ごと) |
+
+```js
+fit.dataUsage.nUsed;                    // 111 (R の nobs(fit))、nInput は 153
+fit.dataUsage.dropped;                  // 欠測: Ozone と Solar.R の 2 行、Solar.R だけの 5 行、Ozone だけの 35 行
+format(fit);                            // ... "n = 111 (42 rows left out for missing values: 2 rows in Ozone and Solar.R, 5 rows in Solar.R, 35 rows in Ozone)"
+format(fit, { locale: localeJa() });    // ... "n = 111 (欠測で 42 行を除外: Ozone・Solar.R 2 行、Solar.R 5 行、Ozone 35 行)"
+tTest(may, august).dataUsage;           // nInput 62、nUsed 52: x (5 月) の欠測 5、y (8 月) の欠測 5。parts は x と y
+kruskalTest(aq.Temp, month).dataUsage;  // 153 のうち nUsed 150: 群ラベルの欠測で 3 行 ("missingLabel")
+```
+
+単位はふつう行です。対応のある検定では対、Friedman と Quade の検定ではブロック、メタ分析では研究、度数の表ではセル、
+成功数と試行数の群 (`propTest`) では群です。重み 0 の行は、当てはめには残りますが、R の `nobs()` と同じく `nUsed` には
+数えません。Cox モデルの `nUsed` は使った行の数 (R の `fit$n`) で、事象の数である R の `nobs()` ではありません。

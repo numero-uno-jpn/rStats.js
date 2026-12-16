@@ -109,6 +109,7 @@ mean of x  0.75
 mean of y  2.33
 
 standard error  0.8491
+n = 20 (none left out)
 ```
 
 ## 5. ほかの言語で
@@ -132,6 +133,7 @@ x の平均  0.75
 y の平均  2.33
 
 標準誤差  0.8491
+n = 20 (除外なし)
 ```
 
 ほかの 6 言語は `@numero-uno-jpn/rstats/locales` にあります (1.40.0): `localeZh` (中国語、簡体字)、`localeKo` (韓国語)、
@@ -155,6 +157,7 @@ Mittelwert von x  0.75
 Mittelwert von y  2.33
 
 Standardfehler  0.8491
+n = 20 (keine Ausschlüsse)
 ```
 
 ## 6. 当てはめたモデル
@@ -180,6 +183,7 @@ R-squared                0.991
 adjusted R-squared       0.9903
 residual sum of squares  30.23
 observations             15
+n = 15 (none left out)
 ```
 
 R の `summary(lm(weight ~ height, women))` と比べると、数は同じです (R は桁が多く、p 値は「1.71e-09」「1.09e-14」に星が
@@ -200,6 +204,7 @@ format(TukeyHSD(weight, group));
 trt1-ctrl  2  1      -0.371   -1.062  0.3202            0.3909
 trt2-ctrl  3  1       0.494  -0.1972   1.185             0.198
 trt2-trt1  3  2       0.865   0.1738   1.556           0.01201
+n = 30 (none left out)
 ```
 
 見出しはプロパティの名前を言葉にしたものです (`pAdj` は「adjusted p-value」)。50 行を超える表は最初の 50 行と
@@ -230,6 +235,8 @@ t = -1.861, df = 17.78, p 値 = 0.07939
 - y の平均: 2.33
 
 - 標準誤差: 0.8491
+
+n = 20 (除外なし)
 ```
 
 ## 9. 独自の言語
@@ -259,6 +266,7 @@ mean of x  0.75
 mean of y  2.33
 
 standard error  0.8491
+n = 20 (none left out)
 ```
 
 ## 10. 独自の描画のためのブロック
@@ -318,6 +326,7 @@ html.join("\n");
 <h4>95 パーセント信頼区間:</h4><dl><dt></dt><dd>-3.365  0.2055</dd></dl>
 <h4>推定値:</h4><dl><dt>x の平均</dt><dd>0.75</dd><dt>y の平均</dt><dd>2.33</dd></dl>
 <dl><dt>標準誤差</dt><dd>0.8491</dd></dl>
+<p>n = 20 (除外なし)</p>
 ```
 
 ## 11. 説明
@@ -340,6 +349,7 @@ x の平均  0.75
 y の平均  2.33
 
 標準誤差  0.8491
+n = 20 (除外なし)
 説明:
 統計量      検定統計量の値です。
 パラメータ  統計量の帰無分布のパラメータです。自由度など。

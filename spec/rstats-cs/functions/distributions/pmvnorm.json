@@ -217,7 +217,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for pmvnorm (known: corr, sigma, abseps, maxpts)"
+        "observedMessage": "unknown option 'foo' for pmvnorm (known: corr, sigma, abseps, maxpts)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition is an option-choice or primitive field validation already handled by the form validator.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

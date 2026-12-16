@@ -43,8 +43,17 @@
             "description": "New predictor values, with the columns of `x` (no column of ones); for a fit from a formula, a data\nframe with the columns of the formula's variables, whose calls (`log(x)`, `poly(x, 2)`, `scale(x)`, `ns(x)`,\n`factor(g)`, ...) reuse what they learned in the fit (R's safe prediction) and whose `offset()` terms are added;\nrows with a missing value give NaN.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "predictor",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: New predictor values, with the columns of `x` (no column of ones); for a fit from a formula, a data\nframe with the columns of the formula's variables, whose calls (`log(x)`, `poly(x, 2)`, `scale(x)`, `ns(x)`,\n`factor(g)`, ...) reuse what they learned in the fit (R's safe prediction) and whose `offse…"
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -135,7 +144,7 @@
             }
           }
         ],
-        "tsSignature": "(fit: LmResult, newdata: DataFrame | MatrixInput | Sample, options?: PredictOptions): { fit: number[]; seFit: number[]; lwr?: number[]; upr?: number[]; nonEstimable?: number[]; warnings?: string[]; }",
+        "tsSignature": "(fit: LmResult, newdata: DataFrame | MatrixInput | Sample, options?: PredictOptions): { fit: number[]; seFit: number[]; lwr?: number[]; upr?: number[]; nonEstimable?: number[]; warnings?: string[]; dataUsage?: DataUsage; }",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -161,7 +170,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -212,7 +234,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "newdata as a data frame needs a fit from a formula"
+        "observedMessage": "newdata as a data frame needs a fit from a formula",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The predict check requires newdata, data, frame, but as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"newdata as a data frame needs a fit from a formula\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the formula fit has an offset term and newdata is not a data frame",
@@ -259,7 +286,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "newdata must be a data frame for a fit with an offset term"
+        "observedMessage": "newdata must be a data frame for a fit with an offset term",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The predict check requires formula, fit, offset, term as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"newdata must be a data frame for a fit with an offset term\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "newdata has a different number of columns than the fit has predictors",
@@ -301,7 +333,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "newdata must have one column per predictor of the fit"
+        "observedMessage": "newdata must have one column per predictor of the fit",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The predict check requires newdata, different, number, columns as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"newdata must have one column per predictor of the fit\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "interval is not one of none, confidence or prediction",
@@ -343,7 +380,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid 'interval': band"
+        "observedMessage": "invalid 'interval': band",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "level is not strictly between 0 and 1",
@@ -386,7 +428,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'level' must be between 0 and 1"
+        "observedMessage": "'level' must be between 0 and 1",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For predict, level, strictly, between must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"'level' must be between 0 and 1\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "newdata contains a factor level that was not in the fit",
@@ -432,7 +479,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "factor g has new level d"
+        "observedMessage": "factor g has new level d",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The predict check requires newdata, contains, factor, level as retained fit metadata (for example, model rows, coefficients, residual degrees of freedom, or fit-time flags). Those values are generated or retained by the fitting operation and are not exposed as stable caller-input paths; the observed fit error is \"factor g has new level d\".",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -614,6 +666,7 @@
   },
   "verification": {
     "tests": [
+      "test/dataUsage146.test.ts",
       "test/debug144.test.ts",
       "test/degenerate134-models.test.ts",
       "test/fitState.test.ts",
@@ -631,6 +684,7 @@
       "test/issue199.test.ts",
       "test/issue260.test.ts",
       "test/issue395.test.ts",
+      "test/levels146Same.test.ts",
       "test/lm.test.ts",
       "test/reviewModels14.test.ts",
       "test/scaleInvarianceModels.test.ts"

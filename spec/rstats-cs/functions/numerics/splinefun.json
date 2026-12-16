@@ -182,7 +182,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "zero non-NA points"
+        "observedMessage": "zero non-NA points",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The check counts jointly non-missing x/y pairs after pairwise deletion. Separate missingness predicates cannot establish whether any aligned pair remains.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "ties is \"ordered\" and x contains a repeated value",
@@ -212,7 +217,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "tied 'x' values kept by ties = \"ordered\": the spline is not defined at a repeated knot"
+        "observedMessage": "tied 'x' values kept by ties = \"ordered\": the spline is not defined at a repeated knot",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.ties == \"ordered\" and anyDuplicated(x)",
+          "requires": [
+            "options.ties",
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not one of the known splinefun options",
@@ -242,7 +260,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for splinefun (known: method, ties)"
+        "observedMessage": "unknown option 'foo' for splinefun (known: method, ties)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

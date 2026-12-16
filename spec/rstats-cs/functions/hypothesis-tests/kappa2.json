@@ -18,9 +18,9 @@
           {
             "id": "ratings",
             "position": 1,
-            "type": "matrix",
+            "type": "typescript-type",
             "required": true,
-            "tsType": "readonly (readonly number[])[]",
+            "tsType": "readonly (readonly (null | number | string)[])[]",
             "description": "- An n × 2 matrix (array of rows): the ratings of the two raters for each subject, with at least 2\ncomplete rows.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
@@ -75,6 +75,37 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The order of the rating categories, `{ ratings: [...] }` (values matched by their text, so `1` and `\"1\"` are one\nvalue; the empty string is missing): the order and the number of the categories of the weights, every listed\ncategory counted even without ratings; the ratings may then be labels (strings). Any value not listed is an error.\nWithout it, the categories are the ratings present sorted as text, as irr's (which ignores the levels of a factor:\na difference, differences/).",
+                "conditional": "always",
+                "constraints": [],
+                "keys": [
+                  {
+                    "key": "ratings",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered",
+                      "valuesFrom": "ratings"
+                    },
+                    "description": "The rating categories in order (the scale of the weights)."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript"
+                }
               }
             ],
             "provenance": {
@@ -89,7 +120,7 @@
             }
           }
         ],
-        "tsSignature": "(ratings: readonly (readonly number[])[], options?: Kappa2Options): Required<KappaResult>",
+        "tsSignature": "(ratings: readonly (readonly (null | number | string)[])[], options?: Kappa2Options): Required<KappaResult>",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -115,7 +146,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -152,7 +196,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'ratings' must be a matrix with two columns"
+        "observedMessage": "'ratings' must be a matrix with two columns",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The kappa2 condition compares row, ratings, does, exactly across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"'ratings' must be a matrix with two columns\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "every row contains a missing value, so no complete rating pair remains",
@@ -177,7 +226,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "no complete rating pairs"
+        "observedMessage": "no complete rating pairs",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The kappa2 condition compares every, row, contains, missing across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"no complete rating pairs\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "only one complete rating pair remains after dropping missing rows",
@@ -200,7 +254,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "at least 2 complete rating pairs are needed"
+        "observedMessage": "at least 2 complete rating pairs are needed",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The kappa2 condition compares one, complete, rating, pair across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"at least 2 complete rating pairs are needed\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the weight option is given as null",
@@ -229,7 +288,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The kappa2 condition concerns weight, option, given, whose presence is encoded by a positional union or a dotted literal key rather than a traversable input path. The DSL intentionally does not guess which union branch or key interpretation applies; ordinary input-shape validation must preserve the distinction behind \"'arg' must be NULL or a character vector\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the weight option is not one of the listed weight names or an unambiguous abbreviation of one",
@@ -259,7 +323,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'arg' should be one of “unweighted”, “equal”, “squared”"
+        "observedMessage": "'arg' should be one of “unweighted”, “equal”, “squared”",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -316,6 +385,28 @@
           "widget": "scaffold"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 3,
+        "label": "Rating category order",
+        "help": "The order of the rating categories, `{ ratings: [...] }` (values matched by their text, so `1` and `\"1\"` are one\nvalue; the empty string is missing): the order and the number of the categories of the weights, every listed\ncategory counted even without ratings; the ratings may then be labels (strings). Any value not listed is an error.\nWithout it, the categories are the ratings present sorted as text, as irr's (which ignores the levels of a factor:\na difference, differences/).",
+        "localized": {
+          "ja": {
+            "label": "評定カテゴリの順序",
+            "help": "評価のカテゴリの順序です。`{ ratings: [...] }` で与えます (値は文字で照合するので、`1` と `\"1\"` は同じ値です。\n空文字は欠測です)。重みに使うカテゴリの順序と数を決め、並べたカテゴリは評価がなくても数えます。このとき評価は\nラベル (文字列) でもかまいません。並べていない値はエラーです。\n与えないときは、現れた評価を文字として並べ替えたものがカテゴリです。irr と同じです (irr は因子の水準を無視します:\nR との違い、differences/)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -358,6 +449,8 @@
       "test/agreement.test.ts",
       "test/fuzz1351-tests-htestAagree.test.ts",
       "test/issue309.test.ts",
+      "test/levels146Order.test.ts",
+      "test/levels146Same.test.ts",
       "test/review48.test.ts"
     ],
     "fixtures": [

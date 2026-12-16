@@ -235,7 +235,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for ca (known: nd, suprow, supcol)"
+        "observedMessage": "unknown option 'foo' for ca (known: nd, suprow, supcol)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -374,6 +379,7 @@
       "test/ca-acf-sammon-numerics.test.ts",
       "test/ca.test.ts",
       "test/check1351Fixes-p2g.test.ts",
+      "test/formatB2146-stage1.test.ts",
       "test/fuzz1351-multivariate-ca.test.ts",
       "test/glm1443-deep-cacoord.test.ts",
       "test/resultWarnings134.test.ts",

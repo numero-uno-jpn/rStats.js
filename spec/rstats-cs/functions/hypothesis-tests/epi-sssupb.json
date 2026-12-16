@@ -198,9 +198,18 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "frequency",
+                "acceptedScales": [
+                  "count"
+                ],
+                "notes": [
+                  "Semantic evidence: `true`: the group sizes as computed, not rounded (fractional). Default `false`: whole group sizes, each rounded\nup (with `n` given, the control group's size rounded up and the rest of `n` the treatmen…"
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -356,7 +365,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for epiSssupb (known: n, power, r, type, nfractional, alpha, sidedTest)"
+        "observedMessage": "unknown option 'foo' for epiSssupb (known: n, power, r, type, nfractional, alpha, sidedTest)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "sidedTest is given a value other than 1 or 2",
@@ -379,7 +393,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'sidedTest' must be 1 or 2"
+        "observedMessage": "'sidedTest' must be 1 or 2",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The `sidedTest` option accepts only 1 or 2; validate this finite numeric choice with the ordinary form control.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

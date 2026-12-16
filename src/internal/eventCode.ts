@@ -11,6 +11,8 @@
 //
 // Written for rStats.js, no ported code.
 
+import { binaryLevels } from "./levels.js";
+
 /** R's warning for a status that no coding defines */
 export const INVALID_STATUS = "Invalid status value, converted to NA";
 
@@ -91,4 +93,13 @@ export function eventStatus(values: ArrayLike<unknown>, name: string, noun = "ev
   const r = readEvent(values, `'${name}' must contain numbers or booleans, one kind, coded ${codings}; found ${foundValues(values)}`);
   if (r.invalid) throw new RangeError(`'${name}' must be coded ${codings}; found ${foundValues(values)}`);
   return r.status;
+}
+
+/**
+ * The event indicator of an array form as 0/1 (NaN missing): coded by the `levels` option when it lists `name`
+ * ([the censored value, the event value], 1.46.0; any other value is an error), else by Surv()'s codings
+ * (eventStatus).
+ */
+export function eventStatusLevels(values: ArrayLike<unknown>, levels: unknown, fn: string, name = "status", noun = "event", survival = true): number[] {
+  return binaryLevels(values, levels, { fn, name, survival }) ?? eventStatus(values, name, noun);
 }

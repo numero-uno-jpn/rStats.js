@@ -271,7 +271,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'spline' requires n >= 1"
+        "observedMessage": "'spline' requires n >= 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.n <= 0",
+          "requires": [
+            "options.n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "n is not finite (for example Infinity)",
@@ -303,7 +315,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'length.out' must be a finite number"
+        "observedMessage": "'length.out' must be a finite number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(options.n)",
+          "requires": [
+            "options.n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "method is not one of the listed spline methods",
@@ -333,7 +357,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid spline method 'cubic'"
+        "observedMessage": "invalid spline method 'cubic'",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "ties is \"ordered\" and x contains a repeated value",
@@ -365,7 +394,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "tied 'x' values kept by ties = \"ordered\": the spline is not defined at a repeated knot"
+        "observedMessage": "tied 'x' values kept by ties = \"ordered\": the spline is not defined at a repeated knot",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.ties == \"ordered\" and anyDuplicated(x)",
+          "requires": [
+            "options.ties",
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "no pair of x and y is free of NA",
@@ -388,7 +430,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "zero non-NA points"
+        "observedMessage": "zero non-NA points",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The guard needs to know whether at least one x/y pair is jointly non-missing. The DSL cannot zip two vectors and count complete pairs.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

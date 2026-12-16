@@ -208,7 +208,110 @@ try {
     }
   };
 
+  // Parameterized shared types (level-list): the type itself, or the semantic variants that are, reachable from typeId.
+  const parameterizedTypesFor = (typeId, seen = new Set()) => {
+    const type = sharedTypeById.get(typeId);
+    if (!type || seen.has(typeId)) return [];
+    if (Array.isArray(type.parameters)) return [type];
+    if (type.kind !== "semantic") return [];
+    const nextSeen = new Set(seen).add(typeId);
+    return (type.variants ?? []).flatMap((variantId) => parameterizedTypesFor(variantId, nextSeen));
+  };
+  const mapTypesFor = (typeId, seen = new Set()) => {
+    const type = sharedTypeById.get(typeId);
+    if (!type || seen.has(typeId)) return [];
+    if (type.kind === "map") return [type];
+    if (type.kind !== "semantic") return [];
+    const nextSeen = new Set(seen).add(typeId);
+    return (type.variants ?? []).flatMap((variantId) => mapTypesFor(variantId, nextSeen));
+  };
+  /**
+   * Whether a dotted input path (an argument ID, then option or record-field IDs) names an input of the overload. A
+   * segment below an argument whose structure the contract does not describe (no options, no record fields) is taken
+   * as given.
+   */
+  const inputPathExists = (overload, path) => {
+    const [head, ...rest] = path.split(".");
+    const argument = (overload.arguments ?? []).find((arg) => arg.id === head);
+    if (!argument) return false;
+    let options = argument.options;
+    let typeId = argument.type;
+    for (const segment of rest) {
+      if (Array.isArray(options) && options.length > 0) {
+        const option = options.find((item) => item.id === segment);
+        if (!option) return false;
+        options = option.options;
+        typeId = option.type;
+        continue;
+      }
+      const records = recordDefinitionsFor(typeId).filter((type) => Array.isArray(type.fields));
+      if (records.length === 0) return true;
+      const field = records.flatMap((record) => record.fields).find((item) => item?.id === segment);
+      if (!field) return false;
+      options = undefined;
+      typeId = field.type;
+    }
+    return true;
+  };
+  const checkTypeParameters = (typeId, parameters, overload, context) => {
+    const declaring = parameterizedTypesFor(typeId);
+    if (declaring.length === 0) {
+      fail(`${context}: typeParameters given for type "${typeId}", which declares no parameters`);
+      return;
+    }
+    const declared = new Map(declaring.flatMap((type) => type.parameters.map((parameter) => [parameter.id, parameter])));
+    const names = declaring.map((type) => type.id).join("/");
+    for (const [id, value] of Object.entries(parameters ?? {})) {
+      const parameter = declared.get(id);
+      if (!parameter) fail(`${context}: typeParameters.${id} is not a parameter of "${names}"`);
+      else if (Array.isArray(parameter.acceptedValues) && !parameter.acceptedValues.includes(value)) {
+        fail(`${context}: typeParameters.${id} "${value}" is not one of ${parameter.acceptedValues.join(", ")}`);
+      }
+    }
+    for (const parameter of declared.values()) {
+      if (parameter.required && parameters?.[parameter.id] === undefined) fail(`${context}: typeParameters.${parameter.id} is required by "${names}"`);
+    }
+    // level-list: a binary coding lists exactly two values
+    if (parameters?.meaning === "binary" && parameters.count !== 2) fail(`${context}: a binary level list has count 2`);
+    if (typeof parameters?.valuesFrom === "string" && !inputPathExists(overload, parameters.valuesFrom)) {
+      fail(`${context}: typeParameters.valuesFrom names no input of overload "${overload.id}": ${parameters.valuesFrom}`);
+    }
+  };
+  /** typeParameters and keys of an option (or argument) whose type is, or holds, a parameterized type. */
+  const checkTypeUse = (node, overload, context) => {
+    if (node.typeParameters !== undefined) checkTypeParameters(node.type, node.typeParameters, overload, context);
+    else if (parameterizedTypesFor(node.type).length > 0) fail(`${context}: type "${node.type}" needs typeParameters`);
+    const maps = mapTypesFor(node.type);
+    if (node.keys === undefined) {
+      if (maps.some((map) => parameterizedTypesFor(map.valueType).length > 0)) fail(`${context}: a map of "${maps.map((map) => map.valueType).join("/")}" lists its keys`);
+      return;
+    }
+    if (maps.length === 0) {
+      fail(`${context}: keys given for type "${node.type}", which is not a map`);
+      return;
+    }
+    const seen = new Set();
+    for (const key of node.keys) {
+      const name = key.key ?? `keys from ${key.keysFrom}`;
+      const signature = `${name}|${key.appliesTo ?? ""}`;
+      if (seen.has(signature)) fail(`${context}: duplicate key ${name}${key.appliesTo ? ` (${key.appliesTo})` : ""}`);
+      seen.add(signature);
+      if (!maps.some((map) => map.valueType === key.type)) fail(`${context}: key ${name} has type "${key.type}", not the value type of "${maps.map((map) => map.id).join("/")}"`);
+      if (typeof key.keysFrom === "string" && !inputPathExists(overload, key.keysFrom)) fail(`${context}: keysFrom names no input of overload "${overload.id}": ${key.keysFrom}`);
+      if (key.typeParameters !== undefined) checkTypeParameters(key.type, key.typeParameters, overload, `${context} key ${name}`);
+      else if (parameterizedTypesFor(key.type).length > 0) fail(`${context} key ${name}: type "${key.type}" needs typeParameters`);
+    }
+  };
+
   for (const type of sharedTypes.types) {
+    if (Object.hasOwn(type, "parameters")) {
+      if (!Array.isArray(type.parameters) || type.parameters.length === 0 ||
+          type.parameters.some((parameter) => !parameter || typeof parameter.id !== "string" || typeof parameter.required !== "boolean")) {
+        fail(`shared type "${type.id}" parameters must be a non-empty list of { id, required, description }`);
+      } else if (new Set(type.parameters.map((parameter) => parameter.id)).size !== type.parameters.length) {
+        fail(`shared type "${type.id}" has duplicate parameter IDs`);
+      }
+    }
     if (Object.hasOwn(type, "acceptedValues") && type.kind !== "semantic") {
       fail(`shared type "${type.id}" may declare acceptedValues only when kind is semantic`);
     }
@@ -379,6 +482,7 @@ try {
         if (seenArgumentIds.has(arg.id)) fail(`${entry.spec}: duplicate argument ID ${arg.id} in overload ${index + 1}`);
         seenArgumentIds.add(arg.id);
         if (!typeIds.has(arg.type)) fail(`${entry.spec}: unknown argument type ID: ${arg.type}`);
+        else checkTypeUse(arg, overload, `${entry.spec}: overload "${overload.id}" argument "${arg.id}"`);
         if (Array.isArray(arg.options) && arg.options.length > 0) {
           checkOptionDescriptors(arg.type, arg.options, `${entry.spec}: overload "${overload.id}" argument "${arg.id}"`);
         }
@@ -389,6 +493,7 @@ try {
             if (optionIds.has(option.id)) fail(`${entry.spec}: duplicate option ID ${option.id} in ${scope}`);
             optionIds.add(option.id);
             if (!typeIds.has(option.type)) fail(`${entry.spec}: unknown option type ID: ${option.type}`);
+            else checkTypeUse(option, overload, `${entry.spec}: overload "${overload.id}" ${scope} option "${option.id}"`);
             validateDefault(option, `${entry.spec}: option "${option.id}"`);
             if (typeof option.requires === "string" && !argumentIds.has(option.requires)) {
               fail(`${entry.spec}: option "${option.id}" requires unknown argument "${option.requires}" in overload ${overload.id}`);
@@ -444,6 +549,45 @@ try {
       if (resultIds.has(field.id)) fail(`${entry.spec}: duplicate result field ID: ${field.id}`);
       resultIds.add(field.id);
       if (!typeIds.has(field.type)) fail(`${entry.spec}: unknown result field type ID: ${field.type}`);
+    }
+  }
+
+
+  const DATA_ROLES = new Set(["response","predictor","covariate","group","time","event","strata","subject","cluster","weight","offset","exposure","frequency","success-count","failure-count"]);
+  const DATA_SCALES = new Set(["continuous","ordinal","binary","count","nominal","survival-time"]);
+  const checkSemanticDescriptor = (node, context) => {
+    if (node.dataRole !== undefined && !DATA_ROLES.has(node.dataRole)) fail(`${context}: unknown dataRole ${node.dataRole}`);
+    if (node.acceptedScales !== undefined && (!Array.isArray(node.acceptedScales) || node.acceptedScales.length === 0 || new Set(node.acceptedScales).size !== node.acceptedScales.length || node.acceptedScales.some((value) => !DATA_SCALES.has(value)))) fail(`${context}: acceptedScales must be a non-empty unique list of known data-scale IDs`);
+    for (const option of node.options ?? []) checkSemanticDescriptor(option, context + "." + option.id);
+  };
+  for (const entry of catalog.catalog) {
+    const spec = await readJson(entry.spec);
+    for (const overload of spec.contract?.overloads ?? []) {
+      for (const arg of overload.arguments ?? []) checkSemanticDescriptor(arg, entry.spec + "/" + overload.id + "/" + arg.id);
+      const args = overload.arguments ?? [];
+      const hasFormulaIdWithDataFrame = args.some((arg) => arg.id === "formula") && args.some((arg) => arg.type === "data-frame");
+      const formulaArguments = args.filter((arg) => arg.type === "formula" || (arg.type === "string" && /formula/i.test(arg.description ?? "")) || (arg.id === "formula" && hasFormulaIdWithDataFrame));
+      if ((overload.columnRoles?.length ?? 0) > 0 && formulaArguments.length === 0) fail(`${entry.spec}/${overload.id}: columnRoles requires a formula argument`);
+      for (const role of overload.columnRoles ?? []) {
+        if (!DATA_ROLES.has(role.role)) fail(`${entry.spec}/${overload.id}: unknown column role ${role.role}`);
+        if (!Array.isArray(role.acceptedScales) || role.acceptedScales.length === 0 || new Set(role.acceptedScales).size !== role.acceptedScales.length || role.acceptedScales.some((scale) => !DATA_SCALES.has(scale))) fail(`${entry.spec}/${overload.id}: invalid column acceptedScales`);
+      }
+      const keyNodes = [];
+      const walk = (items) => { for (const item of items ?? []) { keyNodes.push(...(item.keys ?? [])); walk(item.options); } };
+      walk(overload.arguments);
+      for (const key of keyNodes) {
+        if (key.role !== undefined && key.keysFrom !== "data") fail(`${entry.spec}/${overload.id}: mapKey.role is allowed only with keysFrom=data`);
+        if (key.role !== undefined && !DATA_ROLES.has(key.role)) fail(`${entry.spec}/${overload.id}: unknown mapKey role ${key.role}`);
+        if (key.role !== undefined && !(overload.columnRoles ?? []).some((item) => item.role === key.role)) fail(`${entry.spec}/${overload.id}: mapKey role ${key.role} has no matching columnRoles entry`);
+      }
+    }
+    for (const [index, condition] of (spec.errors?.conditions ?? []).entries()) {
+      if (condition.preflight && condition.preflightUnsupported) fail(`${entry.spec}: condition ${index} has both preflight and preflightUnsupported`);
+      if (condition.preflight) {
+        const p = condition.preflight;
+        if (!Array.isArray(p.overloads) || p.overloads.length === 0 || p.overloads.some((id) => !(spec.contract?.overloads ?? []).some((item) => item.id === id))) fail(`${entry.spec}: condition ${index} references an unknown overload`);
+        for (const required of p.requires ?? []) if (!p.overloads.every((id) => { const target = spec.contract.overloads.find((item) => item.id === id); return target && inputPathExists(target, required); })) fail(`${entry.spec}: condition ${index} requires unknown input path ${required}`);
+      }
     }
   }
 

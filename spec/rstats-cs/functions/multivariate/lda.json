@@ -24,8 +24,17 @@
             "description": "Predictor matrix.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "predictor",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Predictor matrix."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -43,8 +52,18 @@
             "description": "Class labels.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "group",
+            "acceptedScales": [
+              "nominal",
+              "ordinal"
+            ],
+            "notes": [
+              "Semantic evidence: Class labels."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -191,7 +210,7 @@
                 "type": "typescript-type",
                 "required": false,
                 "tsType": "readonly GroupLabel[]",
-                "description": "Declared class levels, in their order; unused levels remain in `lev` and produce warnings. An observation whose\nclass is not among them is missing (its row is dropped, or an error with `naAction: \"fail\"`), as R's\n`factor(g, levels =)` makes it NA.",
+                "description": "Declared class levels, in their order; unused levels remain in `lev` and produce warnings. An observation whose\nclass is not among them is missing (its row is dropped, or an error with `naAction: \"fail\"`), as R's\n`factor(g, levels =)` makes it NA. Kept as another name of `levels` for the classes (1.46.0; not with them):\nprefer `levels`.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -207,21 +226,34 @@
               },
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list-map",
                 "required": false,
-                "tsType": "Record<string, readonly string[]>",
-                "description": "Explicit factor levels for formula variables.",
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"` are one\nvalue; the empty string is missing). Matrix form: `{ grouping: [...] }`, the order of the classes (that of `lev`,\nthe means and the posterior probabilities); every class must be listed (any other is an error), an unused one\nremains in `lev` with a warning. Formula form: keyed by columns, the response's the order of the classes (a value\nnot listed is missing, its row dropped, as in R) and the factors' the order of their levels.",
                 "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "keys": [
+                  {
+                    "key": "grouping",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered",
+                      "valuesFrom": "grouping"
+                    },
+                    "description": "The order of the classes."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               },
               {
@@ -285,8 +317,17 @@
             "description": "Predictor matrix or vector-or-matrix input.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "predictor",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Predictor matrix or vector-or-matrix input."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -304,8 +345,18 @@
             "description": "Class label for each observation.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "group",
+            "acceptedScales": [
+              "nominal",
+              "ordinal"
+            ],
+            "notes": [
+              "Semantic evidence: Class label for each observation."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -452,7 +503,7 @@
                 "type": "label-vector",
                 "required": false,
                 "tsType": "readonly GroupLabel[]",
-                "description": "Declared class levels, in their order; unused levels remain in `lev` and produce warnings. An observation whose\nclass is not among them is missing (its row is dropped, or an error with `naAction: \"fail\"`), as R's\n`factor(g, levels =)` makes it NA.",
+                "description": "Declared class levels, in their order; unused levels remain in `lev` and produce warnings. An observation whose\nclass is not among them is missing (its row is dropped, or an error with `naAction: \"fail\"`), as R's\n`factor(g, levels =)` makes it NA. Kept as another name of `levels` for the classes (1.46.0; not with them):\nprefer `levels`.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -468,21 +519,34 @@
               },
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list-map",
                 "required": false,
-                "tsType": "Record<string, readonly string[]>",
-                "description": "Explicit factor levels for formula variables.",
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"` are one\nvalue; the empty string is missing). Matrix form: `{ grouping: [...] }`, the order of the classes (that of `lev`,\nthe means and the posterior probabilities); every class must be listed (any other is an error), an unused one\nremains in `lev` with a warning. Formula form: keyed by columns, the response's the order of the classes (a value\nnot listed is missing, its row dropped, as in R) and the factors' the order of their levels.",
                 "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "keys": [
+                  {
+                    "key": "grouping",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered",
+                      "valuesFrom": "grouping"
+                    },
+                    "description": "The order of the classes."
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               },
               {
@@ -713,7 +777,7 @@
                 "type": "typescript-type",
                 "required": false,
                 "tsType": "readonly GroupLabel[]",
-                "description": "Declared class levels, in their order; unused levels remain in `lev` and produce warnings. An observation whose\nclass is not among them is missing (its row is dropped, or an error with `naAction: \"fail\"`), as R's\n`factor(g, levels =)` makes it NA.",
+                "description": "Declared class levels, in their order; unused levels remain in `lev` and produce warnings. An observation whose\nclass is not among them is missing (its row is dropped, or an error with `naAction: \"fail\"`), as R's\n`factor(g, levels =)` makes it NA. Kept as another name of `levels` for the classes (1.46.0; not with them):\nprefer `levels`.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -729,21 +793,50 @@
               },
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list-map",
                 "required": false,
-                "tsType": "Record<string, readonly string[]>",
-                "description": "Explicit factor levels for formula variables.",
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"` are one\nvalue; the empty string is missing). Matrix form: `{ grouping: [...] }`, the order of the classes (that of `lev`,\nthe means and the posterior probabilities); every class must be listed (any other is an error), an unused one\nremains in `lev` with a warning. Formula form: keyed by columns, the response's the order of the classes (a value\nnot listed is missing, its row dropped, as in R) and the factors' the order of their levels.",
                 "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "keys": [
+                  {
+                    "keysFrom": "data",
+                    "appliesTo": "the response",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered"
+                    },
+                    "description": "The order of the classes.",
+                    "role": "response",
+                    "provenance": "llm"
+                  },
+                  {
+                    "keysFrom": "data",
+                    "appliesTo": "a factor on the right-hand side",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "reference-first"
+                    },
+                    "description": "The first level is the reference (the baseline of treatment contrasts).",
+                    "role": "predictor",
+                    "provenance": "llm"
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               },
               {
@@ -786,6 +879,34 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: LdaOptions & { CV?: false; }): LdaFit",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "nominal",
+              "ordinal"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "predictor",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "nominal"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -974,7 +1095,7 @@
                 "type": "label-vector",
                 "required": false,
                 "tsType": "readonly GroupLabel[]",
-                "description": "Declared class levels, in their order; unused levels remain in `lev` and produce warnings. An observation whose\nclass is not among them is missing (its row is dropped, or an error with `naAction: \"fail\"`), as R's\n`factor(g, levels =)` makes it NA.",
+                "description": "Declared class levels, in their order; unused levels remain in `lev` and produce warnings. An observation whose\nclass is not among them is missing (its row is dropped, or an error with `naAction: \"fail\"`), as R's\n`factor(g, levels =)` makes it NA. Kept as another name of `levels` for the classes (1.46.0; not with them):\nprefer `levels`.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -990,21 +1111,50 @@
               },
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list-map",
                 "required": false,
-                "tsType": "Record<string, readonly string[]>",
-                "description": "Explicit factor levels for formula variables.",
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"` are one\nvalue; the empty string is missing). Matrix form: `{ grouping: [...] }`, the order of the classes (that of `lev`,\nthe means and the posterior probabilities); every class must be listed (any other is an error), an unused one\nremains in `lev` with a warning. Formula form: keyed by columns, the response's the order of the classes (a value\nnot listed is missing, its row dropped, as in R) and the factors' the order of their levels.",
                 "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "keys": [
+                  {
+                    "keysFrom": "data",
+                    "appliesTo": "the response",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered"
+                    },
+                    "description": "The order of the classes.",
+                    "role": "response",
+                    "provenance": "llm"
+                  },
+                  {
+                    "keysFrom": "data",
+                    "appliesTo": "a factor on the right-hand side",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "reference-first"
+                    },
+                    "description": "The first level is the reference (the baseline of treatment contrasts).",
+                    "role": "predictor",
+                    "provenance": "llm"
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               },
               {
@@ -1047,6 +1197,34 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options: LdaOptions & { CV: true; }): LdaCVResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "nominal",
+              "ordinal"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "predictor",
+            "acceptedScales": [
+              "continuous",
+              "ordinal",
+              "binary",
+              "nominal"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -1075,7 +1253,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -1124,7 +1315,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "only method = 'moment' is supported"
+        "observedMessage": "only method = 'moment' is supported",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The `method` option accepts only \"moment\"; validate this finite method choice with the ordinary form control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not recognised",
@@ -1164,7 +1360,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for lda (known: naAction, method, prior, tol, CV, xNames, groupLevels, levels)"
+        "observedMessage": "unknown option 'foo' for lda (known: naAction, method, prior, tol, CV, xNames, groupLevels, levels)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the predictor matrix contains an infinite value",
@@ -1203,7 +1404,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "infinite, NA or NaN values in 'x'"
+        "observedMessage": "infinite, NA or NaN values in 'x'",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "lda condition 2 (the predictor matrix contains an infinite value): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the formula response does not name a column of data",
@@ -1235,7 +1441,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "formula response must name a grouping column in data"
+        "observedMessage": "formula response must name a grouping column in data",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "lda condition 3 (the formula response does not name a column of data): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a grouping label is NaN",
@@ -1274,7 +1485,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "missing value where TRUE/FALSE needed"
+        "observedMessage": "missing value where TRUE/FALSE needed",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "lda condition 4 (a grouping label is NaN): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -1635,6 +1851,9 @@
       "test/fuzz1351-multivariate-models.test.ts",
       "test/glm1443-multivariate.test.ts",
       "test/lda.test.ts",
+      "test/levels146Order.test.ts",
+      "test/levels146Same.test.ts",
+      "test/levels146Widen.test.ts",
       "test/levelsOrder1451.test.ts",
       "test/naaction143review.test.ts",
       "test/resultWarnings134b.test.ts"

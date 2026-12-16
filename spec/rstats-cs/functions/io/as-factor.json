@@ -190,7 +190,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "levels must be \"default\", \"labels\", \"values\" or \"both\""
+        "observedMessage": "levels must be \"default\", \"labels\", \"values\" or \"both\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a name in options.columns is not a column of the file",
@@ -244,7 +249,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "columns: no column named \"income\""
+        "observedMessage": "columns: no column named \"income\"",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "The condition requires inspecting file contents, workbook metadata, or dynamically named data columns that are not represented as fixed scalar paths.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

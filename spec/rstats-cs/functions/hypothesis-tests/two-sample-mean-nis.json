@@ -211,7 +211,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "twoSampleMeanNis: 'alpha' must be strictly between 0 and 1"
+        "observedMessage": "twoSampleMeanNis: 'alpha' must be strictly between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "alpha <= 0 or alpha >= 1",
+          "requires": [
+            "alpha"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "beta is not strictly between 0 and 1",
@@ -234,7 +246,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "twoSampleMeanNis: 'beta' must be strictly between 0 and 1"
+        "observedMessage": "twoSampleMeanNis: 'beta' must be strictly between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "beta <= 0 or beta >= 1",
+          "requires": [
+            "beta"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "sigma is not positive or is infinite",
@@ -257,7 +281,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "twoSampleMeanNis: 'sigma' must be positive and finite"
+        "observedMessage": "twoSampleMeanNis: 'sigma' must be positive and finite",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isFinite(sigma) and sigma > 0)",
+          "requires": [
+            "sigma"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "k is not positive or is infinite",
@@ -280,7 +316,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "twoSampleMeanNis: 'k' must be positive and finite"
+        "observedMessage": "twoSampleMeanNis: 'k' must be positive and finite",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isFinite(k) and k > 0)",
+          "requires": [
+            "k"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "delta is NaN or infinite",
@@ -305,7 +353,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "twoSampleMeanNis: 'delta' must be a finite number"
+        "observedMessage": "twoSampleMeanNis: 'delta' must be a finite number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(delta)",
+          "requires": [
+            "delta"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "margin is NaN or infinite",
@@ -330,7 +390,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "twoSampleMeanNis: 'margin' must be a finite number"
+        "observedMessage": "twoSampleMeanNis: 'margin' must be a finite number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(margin)",
+          "requires": [
+            "margin"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

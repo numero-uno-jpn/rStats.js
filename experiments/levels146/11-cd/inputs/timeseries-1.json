@@ -1,0 +1,4507 @@
+[
+{
+"function": "accuracy",
+"file": "functions/timeseries/accuracy.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(training: AccuracyTraining, options?: AccuracyOptions): { training: AccuracyRow; test?: AccuracyRow; }",
+"arguments": [
+{
+"id": "training",
+"type": "typescript-type",
+"tsType": "AccuracyTraining",
+"required": true,
+"description": "Training observations and fitted values used to calculate in-sample accuracy measures."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "AccuracyOptions",
+"required": false,
+"description": "Seasonal period for MASE and an optional test set for out-of-sample accuracy.",
+"options": [
+{
+"id": "frequency",
+"type": "number",
+"tsType": "number",
+"description": "Seasonal period used when scaling the mean absolute scaled error (MASE)."
+},
+{
+"id": "test",
+"type": "typescript-type",
+"tsType": "AccuracyTestSet",
+"description": "Optional held-out observations and their forecasts."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "acf",
+"file": "functions/timeseries/acf.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(input: readonly (readonly number[])[] | readonly number[], options?: AcfOptions): AcfResult",
+"arguments": [
+{
+"id": "input",
+"type": "numeric-vector-or-rows",
+"tsType": "readonly (readonly number[])[] | readonly number[]",
+"required": true,
+"description": "Numeric time series (a vector or the matrix form accepted by the API)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "AcfOptions",
+"required": false,
+"description": "See {@link AcfOptions}; selects autocorrelation, autocovariance, lag, and missing-value handling.",
+"options": [
+{
+"id": "type",
+"type": "string",
+"tsType": "AcfType",
+"description": "Statistic to return: correlation, covariance or partial autocorrelation."
+},
+{
+"id": "lagMax",
+"type": "number",
+"tsType": "number",
+"description": "Maximum non-negative lag to return, in observation units. As R, limited to n - 1 and truncated toward zero; below 0\nafter that (below 1 for `type: \"partial\"`) is an error. Default floor(10 log10(n))."
+},
+{
+"id": "demean",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether to subtract the series mean before computing products."
+},
+{
+"id": "naAction",
+"type": "string",
+"tsType": "AcfNaAction",
+"description": "Whether missing values cause an error or are omitted pairwise (a lag without a complete pair is NaN, as R's NA;\ncorrelations are limited to [-1, 1], as R's, since the pairs' covariance over each serie…"
+},
+{
+"id": "ci",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level used for the white-noise bounds."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "acf2Ar",
+"file": "functions/timeseries/acf2-ar.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(acf: readonly number[]): number[][]",
+"arguments": [
+{
+"id": "acf",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "adfTest",
+"file": "functions/timeseries/adf-test.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], options?: AdfTestOptions): TseriesTest",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric observations of the time series."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "AdfTestOptions",
+"required": false,
+"description": "See {@link AdfTestOptions}.",
+"options": [
+{
+"id": "alternative",
+"type": "string",
+"tsType": "\"explosive\" | \"stationary\"",
+"description": "Alternative hypothesis: stationary (default) or explosive."
+},
+{
+"id": "k",
+"type": "number",
+"tsType": "number",
+"description": "Number of lagged differences; defaults to trunc((n - 1)^(1/3))."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "ar",
+"file": "functions/timeseries/ar.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], options?: ArOptions): ArResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Univariate time-series observations used to fit the autoregressive process."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ArOptions",
+"required": false,
+"description": "Estimation method, maximum candidate order, AIC selection, centering, and autocovariance convention.",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "\"burg\" | \"mle\" | \"ols\" | \"yule-walker\"",
+"description": "Estimation method: Yule-Walker, Burg, ordinary least squares, or maximum likelihood."
+},
+{
+"id": "orderMax",
+"type": "number",
+"tsType": "number",
+"description": "Largest autoregressive order considered when selecting by AIC."
+},
+{
+"id": "aic",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether to choose the order by AIC; false fits the maximum order."
+},
+{
+"id": "demean",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether to subtract the sample mean before estimating autoregressive coefficients."
+},
+{
+"id": "varMethod",
+"type": "number",
+"tsType": "1 | 2",
+"description": "Autocovariance denominator convention used by Yule-Walker estimation."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "arimaSim",
+"file": "functions/timeseries/arima-sim.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(model: ArimaSimModel, n: number, options?: ArimaSimOptions): number[]",
+"arguments": [
+{
+"id": "model",
+"type": "typescript-type",
+"tsType": "ArimaSimModel",
+"required": true,
+"description": "ARIMA orders and coefficients; `ar`, `ma`, and `d` specify the process."
+},
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of innovations to generate (before integration adds the initial differencing values)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ArimaSimOptions",
+"required": false,
+"description": "See {@link ArimaSimOptions}; controls burn-in and optional supplied innovations.",
+"options": [
+{
+"id": "randGen",
+"type": "typescript-type",
+"tsType": "(n: number) => number[]",
+"description": "The generator of innovations, given the number of values. Default: normal with standard deviation `sd`."
+},
+{
+"id": "sd",
+"type": "number",
+"tsType": "number",
+"description": "The standard deviation of the default generator. Default `1`."
+},
+{
+"id": "innov",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "The n innovations (the burn-in draws are still made, as R)."
+},
+{
+"id": "nStart",
+"type": "number",
+"tsType": "number",
+"description": "The length of the burn-in. Default `p + q + ceiling(6 / log(minroots))` (p + q without an AR part)."
+},
+{
+"id": "startInnov",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "The burn-in innovations (the first nStart are used)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "arima",
+"file": "functions/timeseries/arima.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(xIn: readonly number[], options?: ArimaOptions): ArimaResult",
+"arguments": [
+{
+"id": "xIn",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric time series; missing observations are represented by `NaN`."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ArimaOptions",
+"required": false,
+"description": "See {@link ArimaOptions}.",
+"options": [
+{
+"id": "order",
+"type": "typescript-type",
+"tsType": "readonly [number, number, number]",
+"description": "(p, d, q). Default [0, 0, 0]."
+},
+{
+"id": "seasonal",
+"type": "typescript-type",
+"tsType": "ArimaSeasonal | readonly [number, number, number]",
+"description": "The seasonal part (an order, or an order and a period; an object without `order` is an error, as R's)."
+},
+{
+"id": "frequency",
+"type": "number",
+"tsType": "number",
+"description": "The series' frequency (positive, as R's ts(); the seasonal period by default). Default 1."
+},
+{
+"id": "xreg",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"description": "Regressors: one array per regressor, each of the series' length."
+},
+{
+"id": "xregNames",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "Names of the regressors, one per column of `xreg` (an error otherwise). Default \"xreg1\", \"xreg2\", ... (or \"xreg\" for one)."
+},
+{
+"id": "includeMean",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Include a mean (ignored when differenced). Default true."
+},
+{
+"id": "transformPars",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Transform the AR parameters to stationarity during the ML optimisation. Default true."
+},
+{
+"id": "fixed",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Fixed values (NaN for the free ones), in the order of the coefficients."
+},
+{
+"id": "init",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Starting values (NaN filled by defaults)."
+},
+{
+"id": "method",
+"type": "string",
+"tsType": "\"CSS\" | \"CSS-ML\" | \"ML\"",
+"description": "\"CSS-ML\" (default), \"ML\" or \"CSS\"."
+},
+{
+"id": "nCond",
+"type": "number",
+"tsType": "number",
+"description": "Initial observations ignored by CSS (at least the AR lags)."
+},
+{
+"id": "kappa",
+"type": "number",
+"tsType": "number",
+"description": "Prior variance multiple of the presample values in a differenced model. Default 1e6."
+},
+{
+"id": "hessian",
+"type": "string",
+"tsType": "\"R\" | \"exact\"",
+"description": "\"R\" (default): the variance matrix from R's numerical Hessian (agrees with R); \"exact\": a converged Hessian."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "arima0",
+"file": "functions/timeseries/arima0.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], options?: Arima0Options): ArimaResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Time-series observations; missing values trigger the exact-likelihood fallback when the fast recursion is requested."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "Arima0Options",
+"required": false,
+"description": "Nonseasonal and seasonal orders, seasonal period, mean inclusion, and the fast-recursion threshold.",
+"options": [
+{
+"id": "order",
+"type": "typescript-type",
+"tsType": "readonly [number, number, number]",
+"description": "Nonseasonal ARIMA orders [p, d, q]."
+},
+{
+"id": "seasonal",
+"type": "typescript-type",
+"tsType": "readonly [number, number, number]",
+"description": "Seasonal ARIMA orders [P, D, Q]."
+},
+{
+"id": "frequency",
+"type": "number",
+"tsType": "number",
+"description": "Seasonal period of the time series."
+},
+{
+"id": "includeMean",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether to include a mean when no differencing is applied."
+},
+{
+"id": "delta",
+"type": "number",
+"tsType": "number",
+"description": "Prediction-variance convergence threshold; a negative value requests the exact likelihood."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "arimaorder",
+"file": "functions/timeseries/arimaorder.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: ArimaResult): Record<string, number>",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "ArimaResult",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "armaAcf",
+"file": "functions/timeseries/arma-acf.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(ar?: readonly number[], ma?: readonly number[], options?: ArmaAcfOptions): number[]",
+"arguments": [
+{
+"id": "ar",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": false,
+"description": "Autoregressive coefficients."
+},
+{
+"id": "ma",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": false,
+"description": "Moving-average coefficients."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ArmaAcfOptions",
+"required": false,
+"description": "See {@link ArmaAcfOptions}; selects the maximum lag and ACF versus PACF.",
+"options": [
+{
+"id": "lagMax",
+"type": "number",
+"tsType": "number",
+"description": "The largest lag. Default `max(p, q + 1)`."
+},
+{
+"id": "pacf",
+"type": "boolean",
+"tsType": "boolean",
+"description": "The partial autocorrelations at lags 1..lagMax instead. Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "armaToMa",
+"file": "functions/timeseries/arma-to-ma.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(ar: readonly number[] | undefined, ma: readonly number[] | undefined, lagMax: number): number[]",
+"arguments": [
+{
+"id": "ar",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": false,
+"description": "Autoregressive coefficients."
+},
+{
+"id": "ma",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": false,
+"description": "Moving-average coefficients."
+},
+{
+"id": "lagMax",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of MA-infinity weights to return."
+}
+]
+}
+]
+},
+{
+"function": "autoArima",
+"file": "functions/timeseries/auto-arima.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(y: readonly number[], options?: AutoArimaOptions): AutoArimaResult",
+"arguments": [
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric time series to model."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "AutoArimaOptions",
+"required": false,
+"description": "See {@link AutoArimaOptions}; controls differencing, seasonal terms, candidate search, and approximation.",
+"options": [
+{
+"id": "frequency",
+"type": "number",
+"tsType": "number",
+"description": "The seasonal period. Default 1."
+},
+{
+"id": "d",
+"type": "number",
+"tsType": "number",
+"description": "The order of non-seasonal differencing. Default: chosen by a unit-root test. A fraction above 1 is truncated (as\nR's differences); below 0, or between 0 and 1, it is an error (as R's)."
+},
+{
+"id": "D",
+"type": "number",
+"tsType": "number",
+"description": "The order of seasonal differencing. Default: chosen by a seasonal test. A fraction above 1 is truncated; between 0\nand 1 it is an error (as R's) unless the model is not seasonal (D is then ignored), a…"
+},
+{
+"id": "maxP",
+"type": "number",
+"tsType": "number",
+"description": "The largest non-seasonal AR order p (a negative one is 0, as in R). Default 5."
+},
+{
+"id": "maxQ",
+"type": "number",
+"tsType": "number",
+"description": "The largest non-seasonal MA order q (a negative one is 0, as in R). Default 5."
+},
+{
+"id": "maxSeasonalP",
+"type": "number",
+"tsType": "number",
+"description": "The largest seasonal AR order P (a negative one is 0, as in R). Default 2."
+},
+{
+"id": "maxSeasonalQ",
+"type": "number",
+"tsType": "number",
+"description": "The largest seasonal MA order Q (a negative one is 0, as in R). Default 2."
+},
+{
+"id": "maxOrder",
+"type": "number",
+"tsType": "number",
+"description": "The largest p + q + P + Q of the models tried. Default 5."
+},
+{
+"id": "maxD",
+"type": "number",
+"tsType": "number",
+"description": "The largest order of non-seasonal differencing. Default 2."
+},
+{
+"id": "maxSeasonalD",
+"type": "number",
+"tsType": "number",
+"description": "The largest order of seasonal differencing. Default 1."
+},
+{
+"id": "startP",
+"type": "number",
+"tsType": "number",
+"description": "The p of the model where the stepwise search starts. Default 2."
+},
+{
+"id": "startQ",
+"type": "number",
+"tsType": "number",
+"description": "The q of the model where the stepwise search starts. Default 2."
+},
+{
+"id": "startSeasonalP",
+"type": "number",
+"tsType": "number",
+"description": "The P of the model where the stepwise search starts. Default 1."
+},
+{
+"id": "startSeasonalQ",
+"type": "number",
+"tsType": "number",
+"description": "The Q of the model where the stepwise search starts. Default 1."
+},
+{
+"id": "stationary",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Restrict the search to stationary models (no differencing, also where `d` or `D` is given, as R's). Default `false`."
+},
+{
+"id": "seasonal",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Allow seasonal models (needs a frequency above 1). Default `true`."
+},
+{
+"id": "ic",
+"type": "string",
+"tsType": "\"aic\" | \"aicc\" | \"bic\"",
+"description": "The information criterion used to choose the model. Default `\"aicc\"`."
+},
+{
+"id": "stepwise",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Search stepwise rather than over all models. Default `true`."
+},
+{
+"id": "nmodels",
+"type": "number",
+"tsType": "number",
+"description": "The largest number of models fitted in the stepwise search (not negative). Default 94. Below the number of its\nstarting models (4 or 5) rStats.js fits the first `nmodels` of them; R fails there (\"subs…"
+},
+{
+"id": "approximation",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Rank the models by their CSS fits (default: n > 150 or frequency > 12), then refit the best without it."
+},
+{
+"id": "allowdrift",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Allow models with a drift term. Default `true`."
+},
+{
+"id": "allowmean",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Allow models with a mean. Default `true`."
+},
+{
+"id": "lambda",
+"type": "string-or-number",
+"tsType": "\"auto\" | number",
+"description": "A Box-Cox lambda, or \"auto\" to choose it (`boxCoxLambda` between -0.9 and 2, as R's). Default: no transformation."
+},
+{
+"id": "biasadj",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Adjust the back-transformed values for bias (with `lambda`). Default `false`."
+},
+{
+"id": "test",
+"type": "string",
+"tsType": "\"adf\" | \"kpss\" | \"pp\"",
+"description": "The unit-root test used to choose `d`. Default `\"kpss\"`."
+},
+{
+"id": "seasonalTest",
+"type": "string",
+"tsType": "\"ocsb\" | \"seas\"",
+"description": "The test used to choose `D`. Default `\"seas\"`."
+},
+{
+"id": "alpha",
+"type": "number",
+"tsType": "number",
+"description": "The significance level of the unit-root test, limited to [0.01, 0.1] with R's warning. Default 0.05."
+},
+{
+"id": "xreg",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"description": "The external regressors, one array per column."
+},
+{
+"id": "xregNames",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "The names of the regressors."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "bandwidthKernel",
+"file": "functions/timeseries/bandwidth-kernel.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(k: Kernel): number",
+"arguments": [
+{
+"id": "k",
+"type": "typescript-type",
+"tsType": "Kernel",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "bizdays",
+"file": "functions/timeseries/bizdays.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(options: BizdaysOptions): number[]",
+"arguments": [
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "BizdaysOptions",
+"required": true,
+"description": "See {@link BizdaysOptions}.",
+"options": [
+{
+"id": "startYear",
+"type": "number",
+"tsType": "number",
+"description": "First calendar year; required."
+},
+{
+"id": "startPeriod",
+"type": "number",
+"tsType": "number",
+"description": "First month (monthly data) or quarter (quarterly data). Default 1."
+},
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"description": "Number of months or quarters to return; required."
+},
+{
+"id": "frequency",
+"type": "number",
+"tsType": "12 | 4",
+"description": "Calendar frequency: 12 (monthly, default) or 4 (quarterly)."
+},
+{
+"id": "finCenter",
+"type": "string",
+"tsType": "\"London\" | \"NERC\" | \"New York\" | \"Toronto\" | \"Zurich\"",
+"description": "Financial centre whose public holidays are excluded. Default \"New York\"."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "boxCoxLambda",
+"file": "functions/timeseries/box-cox-lambda.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], options?: BoxCoxLambdaOptions): number",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Positive time-series observations to transform or use for lambda selection."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "BoxCoxLambdaOptions",
+"required": false,
+"description": "Selection method, lambda search bounds, and seasonal frequency.",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "\"guerrero\" | \"loglik\"",
+"description": "Selection method: Guerrero's coefficient-of-variation criterion or profile log-likelihood."
+},
+{
+"id": "lower",
+"type": "number",
+"tsType": "number",
+"description": "Lower bound of the lambda search interval."
+},
+{
+"id": "upper",
+"type": "number",
+"tsType": "number",
+"description": "Upper bound of the lambda search interval."
+},
+{
+"id": "frequency",
+"type": "number",
+"tsType": "number",
+"description": "Seasonal frequency used to form subseries for Guerrero's method."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "boxCox",
+"file": "functions/timeseries/box-cox.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], lambda: number): number[]",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric values to transform."
+},
+{
+"id": "lambda",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Box-Cox power parameter; zero selects the logarithm."
+}
+]
+}
+]
+},
+{
+"function": "boxTest",
+"file": "functions/timeseries/box-test.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], options?: BoxTestOptions): { statistic: number; parameter: number; pValue: number; method: string; warnings: string[]; dataUsage?: DataUsage; }",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric time-series observations."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "BoxTestOptions",
+"required": false,
+"description": "See {@link BoxTestOptions}.",
+"options": [
+{
+"id": "lag",
+"type": "number",
+"tsType": "number",
+"description": "Number of autocorrelation lags included. Default 1."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"Box-Pierce\" | \"Ljung-Box\"",
+"description": "Test statistic: Box-Pierce (default) or Ljung-Box."
+},
+{
+"id": "fitdf",
+"type": "number",
+"tsType": "number",
+"description": "Degrees of freedom consumed by fitted model parameters. Default 0."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "ccf",
+"file": "functions/timeseries/ccf.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(xInput: readonly (readonly number[])[] | readonly number[], yInput: readonly (readonly number[])[] | readonly number[], options?: CcfOptions): AcfResult",
+"arguments": [
+{
+"id": "xInput",
+"type": "numeric-vector-or-rows",
+"tsType": "readonly (readonly number[])[] | readonly number[]",
+"required": true,
+"description": "First numeric time series."
+},
+{
+"id": "yInput",
+"type": "numeric-vector-or-rows",
+"tsType": "readonly (readonly number[])[] | readonly number[]",
+"required": true,
+"description": "Second numeric time series, paired by observation index with `xInput`."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "CcfOptions",
+"required": false,
+"description": "See {@link CcfOptions}; controls the lag range and missing-value handling.",
+"options": [
+{
+"id": "type",
+"type": "string",
+"tsType": "\"correlation\" | \"covariance\"",
+"description": "Statistic to return: correlation or covariance."
+},
+{
+"id": "lagMax",
+"type": "number",
+"tsType": "number",
+"description": "Maximum absolute lag to return, in observation units. As R, limited to n - 1 and truncated toward zero; below 0 is\nan error. Default floor(10 log10(n / 2)), so one observation without lagMax is an err…"
+},
+{
+"id": "demean",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether to subtract each series mean before computing products."
+},
+{
+"id": "naAction",
+"type": "string",
+"tsType": "AcfNaAction",
+"description": "Whether missing values cause an error or are omitted pairwise (a lag without a complete pair is NaN, as R's NA;\ncorrelations are limited to [-1, 1], as R's, since the pairs' covariance over each serie…"
+},
+{
+"id": "ci",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level used for the white-noise bounds."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "checkresiduals",
+"file": "functions/timeseries/checkresiduals.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(residuals: readonly number[], options?: { frequency?: number; df?: number; }): { statistic: number; parameter: number; pValue: number; lag: number; warnings: string[]; dataUsage?: DataUsage; }",
+"arguments": [
+{
+"id": "residuals",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Model residuals or a numeric residual series."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ frequency?: number; df?: number; }",
+"required": false,
+"description": "Optional seasonal frequency and model degrees of freedom; see the Ljung-Box lag rule in this description.",
+"options": [
+{
+"id": "frequency",
+"type": "number",
+"tsType": "number",
+"description": ""
+},
+{
+"id": "df",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "convolve",
+"file": "functions/timeseries/convolve.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], y: readonly number[], options?: ConvolveOptions): number[]",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ConvolveOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "conj",
+"type": "boolean",
+"tsType": "boolean",
+"description": "R's conj: `true` (default) correlates (the second sequence conjugated in the frequency domain), `false` convolves."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"circular\" | \"filter\" | \"open\"",
+"description": "`\"circular\"` (default; equal lengths), `\"open\"` (length n + m - 1) or `\"filter\"` (the middle n - m + 1 values of open)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "cpgram",
+"file": "functions/timeseries/cpgram.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], options?: CpgramOptions): CpgramResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric time series for the cumulative periodogram."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "CpgramOptions",
+"required": false,
+"description": "See {@link CpgramOptions}; controls tapering and frequency.",
+"options": [
+{
+"id": "taper",
+"type": "number",
+"tsType": "number",
+"description": "The proportion tapered at each end. Default `0.1`."
+},
+{
+"id": "frequency",
+"type": "number",
+"tsType": "number",
+"description": "The number of observations per unit of time (positive, as R's ts()). Default `1`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "croston",
+"file": "functions/timeseries/croston.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(y: readonly number[], options?: CrostonOptions): { mean: number[]; fitted: number[]; method: string; warnings: string[]; }",
+"arguments": [
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric time-series observations."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "CrostonOptions",
+"required": false,
+"description": "See {@link CrostonOptions}.",
+"options": [
+{
+"id": "h",
+"type": "number",
+"tsType": "number",
+"description": "Number of future observations to forecast. Default 10."
+},
+{
+"id": "alpha",
+"type": "number",
+"tsType": "number",
+"description": "Smoothing parameter for non-zero demand sizes and inter-demand intervals. Default 0.1."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"croston\" | \"sba\" | \"sbj\"",
+"description": "Forecast variant: \"croston\" (default), bias-adjusted \"sba\", or \"sbj\"."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "cvLm",
+"file": "functions/timeseries/cv-lm.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly (readonly number[])[], y0: readonly number[]): { CV: number; AIC: number; AICc: number; BIC: number; AdjR2: number; }",
+"arguments": [
+{
+"id": "x",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"required": true,
+"description": "Numeric predictor matrix, one row per observation and one column per predictor."
+},
+{
+"id": "y0",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric response vector, one value per row of `x`."
+}
+]
+}
+]
+},
+{
+"function": "decompose",
+"file": "functions/timeseries/decompose.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], options: DecomposeOptions): DecomposeResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric seasonal time series with at least two complete periods."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "DecomposeOptions",
+"required": true,
+"description": "See {@link DecomposeOptions}.",
+"options": [
+{
+"id": "frequency",
+"type": "number",
+"tsType": "number",
+"description": "Seasonal period; required and must exceed 1."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"additive\" | \"multiplicative\"",
+"description": "Decomposition type: additive (default) or multiplicative."
+},
+{
+"id": "filter",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Symmetric moving-average filter; defaults to the classical frequency-dependent filter."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "dfKernel",
+"file": "functions/timeseries/df-kernel.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(k: Kernel): number",
+"arguments": [
+{
+"id": "k",
+"type": "typescript-type",
+"tsType": "Kernel",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "diffinv",
+"file": "functions/timeseries/diffinv.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], options?: DiffInvOptions): number[]",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Differenced time-series values."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "DiffInvOptions",
+"required": false,
+"description": "See {@link DiffInvOptions}.",
+"options": [
+{
+"id": "lag",
+"type": "number",
+"tsType": "number",
+"description": "Lag of the differencing operation. Default 1."
+},
+{
+"id": "differences",
+"type": "number",
+"tsType": "number",
+"description": "Number of times differencing was applied. Default 1."
+},
+{
+"id": "xi",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Initial values for the inverse operation; length must equal lag * differences. Default all zeros."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "dmTest",
+"file": "functions/timeseries/dm-test.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(e1: readonly number[], e2: readonly number[], options?: DmTestOptions): { statistic: number; parameter: number; pValue: number; warnings: string[]; dataUsage?: DataUsage; }",
+"arguments": [
+{
+"id": "e1",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Forecast errors from the first forecasting method, aligned by observation."
+},
+{
+"id": "e2",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Forecast errors from the second forecasting method, aligned with `e1`."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "DmTestOptions",
+"required": false,
+"description": "Alternative hypothesis, forecast horizon, and absolute-error power.",
+"options": [
+{
+"id": "alternative",
+"type": "alternative-hypothesis",
+"tsType": "\"greater\" | \"less\" | \"two.sided\"",
+"description": "Alternative hypothesis for the mean loss differential."
+},
+{
+"id": "h",
+"type": "number",
+"tsType": "number",
+"description": "Forecast horizon used in the long-run variance estimate."
+},
+{
+"id": "power",
+"type": "number",
+"tsType": "number",
+"description": "Power applied to absolute forecast errors before comparing losses."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "easterSunday",
+"file": "functions/timeseries/easter-sunday.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(Y: number): [number, number]",
+"arguments": [
+{
+"id": "Y",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Gregorian calendar year."
+}
+]
+}
+]
+},
+{
+"function": "easter",
+"file": "functions/timeseries/easter.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(options: EasterOptions): number[]",
+"arguments": [
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "EasterOptions",
+"required": true,
+"description": "See {@link EasterOptions}.",
+"options": [
+{
+"id": "startYear",
+"type": "number",
+"tsType": "number",
+"description": "First calendar year; required."
+},
+{
+"id": "startPeriod",
+"type": "number",
+"tsType": "number",
+"description": "First month (monthly data) or quarter (quarterly data). Default 1."
+},
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"description": "Number of months or quarters to return; required."
+},
+{
+"id": "frequency",
+"type": "number",
+"tsType": "12 | 4",
+"description": "Calendar frequency: 12 (monthly, default) or 4 (quarterly)."
+},
+{
+"id": "easterMon",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Include Easter Monday in addition to Good Friday through Easter Sunday. Default false."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "ets",
+"file": "functions/timeseries/ets.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(y: readonly number[], options?: EtsOptions): EtsResult",
+"arguments": [
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric time series; missing observations are represented by `NaN`."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "EtsOptions",
+"required": false,
+"description": "See {@link EtsOptions}.",
+"options": [
+{
+"id": "frequency",
+"type": "number",
+"tsType": "number",
+"description": "The seasonal period. Default 1."
+},
+{
+"id": "model",
+"type": "string",
+"tsType": "string",
+"description": "Three letters (error, trend, season) of A, M, N and Z (chosen); default \"ZZZ\"."
+},
+{
+"id": "damped",
+"type": "boolean",
+"tsType": "boolean",
+"description": "true / false, or undefined to try both (for a trend given by its letter too, as R's)."
+},
+{
+"id": "alpha",
+"type": "number",
+"tsType": "number",
+"description": "A fixed value of the level smoothing parameter. Estimated when undefined."
+},
+{
+"id": "beta",
+"type": "number",
+"tsType": "number",
+"description": "A fixed value of the trend smoothing parameter. Estimated when undefined."
+},
+{
+"id": "gamma",
+"type": "number",
+"tsType": "number",
+"description": "A fixed value of the seasonal smoothing parameter. Estimated when undefined."
+},
+{
+"id": "phi",
+"type": "number",
+"tsType": "number",
+"description": "A fixed value of the damping parameter. Estimated when undefined."
+},
+{
+"id": "additiveOnly",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Consider only additive models when a letter is \"Z\". Default `false`."
+},
+{
+"id": "allowMultiplicativeTrend",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Consider a multiplicative trend when the trend letter is \"Z\". Default `false`."
+},
+{
+"id": "restrict",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Skip the models with a multiplicative component and additive errors, and the M,M,A combination. Default `true`."
+},
+{
+"id": "ic",
+"type": "string",
+"tsType": "\"aic\" | \"aicc\" | \"bic\"",
+"description": "The information criterion used to choose among models. Default `\"aicc\"`."
+},
+{
+"id": "lambda",
+"type": "number",
+"tsType": "number",
+"description": "A Box-Cox lambda. Default: no transformation."
+},
+{
+"id": "biasadj",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Adjust the back-transformed values for bias (with `lambda`). Default `false`."
+},
+{
+"id": "nmse",
+"type": "number",
+"tsType": "number",
+"description": "The number of horizons averaged in `amse`. Default 3."
+},
+{
+"id": "optCrit",
+"type": "string",
+"tsType": "\"lik\" | \"mse\"",
+"description": "The estimation criterion: the likelihood (default) or the mean squared one-step error."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "fft",
+"file": "functions/timeseries/fft.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(z: ComplexVector | readonly number[], options?: FftOptions): ComplexVector",
+"arguments": [
+{
+"id": "z",
+"type": "typescript-type",
+"tsType": "ComplexVector | readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "FftOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "inverse",
+"type": "boolean",
+"tsType": "boolean",
+"description": "The unnormalised inverse transform (the sign +, not divided by the length). Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "findfrequency",
+"file": "functions/timeseries/findfrequency.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[]): number",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric time series, with missing observations allowed."
+}
+]
+}
+]
+},
+{
+"function": "forecastArima",
+"file": "functions/timeseries/forecast-arima.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(y: readonly number[], options?: ForecastArimaOptions): ForecastArimaResult",
+"arguments": [
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric time series to fit."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ForecastArimaOptions",
+"required": false,
+"description": "See {@link ForecastArimaOptions}; specifies ARIMA orders, seasonal orders, drift, and transformation settings.",
+"options": [
+{
+"id": "order",
+"type": "typescript-type",
+"tsType": "readonly [number, number, number]",
+"description": "The non-seasonal order (p, d, q). Default (0, 0, 0)."
+},
+{
+"id": "seasonal",
+"type": "typescript-type",
+"tsType": "readonly [number, number, number]",
+"description": "The seasonal order (P, D, Q); ignored at a frequency of 1 or below, as forecast's. Default (0, 0, 0)."
+},
+{
+"id": "frequency",
+"type": "number",
+"tsType": "number",
+"description": "The seasonal period. Default 1."
+},
+{
+"id": "xreg",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"description": "The external regressors, one array per column."
+},
+{
+"id": "xregNames",
+"type": "string-vector",
+"tsType": "readonly string[]",
+"description": "The names of the regressors. Default \"xreg\" or \"xreg1\", \"xreg2\", ..."
+},
+{
+"id": "includeMean",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Include a mean (only without differencing). Default `true`."
+},
+{
+"id": "includeDrift",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Include a drift term (with one order of differencing). Default `false`."
+},
+{
+"id": "includeConstant",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Include a constant: a mean without differencing, a drift with one difference; `false` drops both."
+},
+{
+"id": "lambda",
+"type": "string-or-number",
+"tsType": "\"auto\" | number",
+"description": "A Box-Cox lambda, or \"auto\" for {@link boxCoxLambda} between -0.9 and 2 (as R's)."
+},
+{
+"id": "biasadj",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Adjust the back-transformed forecasts for bias (with `lambda`). Default `false`."
+},
+{
+"id": "method",
+"type": "string",
+"tsType": "\"CSS\" | \"CSS-ML\" | \"ML\"",
+"description": "The fitting method. Default `\"CSS-ML\"`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "forecastEts",
+"file": "functions/timeseries/forecast-ets.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: EtsResult, options?: ForecastEtsOptions): EtsForecast",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "EtsResult",
+"required": true,
+"description": "Fitted exponential-smoothing model returned by {@link ets}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ForecastEtsOptions",
+"required": false,
+"description": "Forecast horizon, interval levels, simulation count and seed, and Box-Cox bias adjustment.",
+"options": [
+{
+"id": "h",
+"type": "number",
+"tsType": "number",
+"description": "Number of future observations to forecast."
+},
+{
+"id": "level",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Prediction-interval confidence levels, expressed as percentages."
+},
+{
+"id": "npaths",
+"type": "number",
+"tsType": "number",
+"description": "Number of simulated paths used when analytic forecast variances are unavailable."
+},
+{
+"id": "seed",
+"type": "number",
+"tsType": "number",
+"description": "Seed for reproducible simulation paths."
+},
+{
+"id": "biasadj",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether to bias-adjust the inverse Box-Cox transformation of the point forecast."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "forecastFromArima",
+"file": "functions/timeseries/forecast-from-arima.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: ForecastArimaResult, options?: ForecastFromArimaOptions): ForecastResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "ForecastArimaResult",
+"required": true,
+"description": "Fitted ARIMA result returned by {@link forecastArima}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ForecastFromArimaOptions",
+"required": false,
+"description": "Forecast horizon, interval levels, future external regressors, and Box-Cox bias adjustment.",
+"options": [
+{
+"id": "h",
+"type": "number",
+"tsType": "number",
+"description": "Number of future observations to forecast."
+},
+{
+"id": "level",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Prediction-interval confidence levels, expressed as percentages."
+},
+{
+"id": "xreg",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"description": "Future values for each external regressor used when fitting the model."
+},
+{
+"id": "biasadj",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether to bias-adjust the inverse Box-Cox transformation of the point forecast."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "forecastStlm",
+"file": "functions/timeseries/forecast-stlm.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: StlmResult, options?: ForecastStlmOptions): ForecastOutput",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "StlmResult",
+"required": true,
+"description": "An STL decomposition with a fitted seasonal-adjusted model, returned by {@link stlm}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ForecastStlmOptions",
+"required": false,
+"description": "See {@link ForecastStlmOptions}.",
+"options": [
+{
+"id": "h",
+"type": "number",
+"tsType": "number",
+"description": "Number of future observations to forecast. Default twice the fitted seasonal period."
+},
+{
+"id": "level",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Prediction-interval confidence levels, expressed as percentages. Default [80, 95]."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "forecast",
+"file": "functions/timeseries/forecast.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(object: ArResult | ArimaResult | EtsResult | ForecastArimaResult | HoltWintersResult | StlmResult | readonly number[], options?: ForecastOptions): ForecastOutput",
+"arguments": [
+{
+"id": "object",
+"type": "typescript-type",
+"tsType": "ArResult | ArimaResult | EtsResult | ForecastArimaResult | HoltWintersResult | StlmResult | readonly number[]",
+"required": true,
+"description": "Numeric time series or a supported fitted time-series model."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ForecastOptions",
+"required": false,
+"description": "See {@link ForecastOptions}.",
+"options": [
+{
+"id": "h",
+"type": "number",
+"tsType": "number",
+"description": "Number of future observations to forecast. Defaults to twice the seasonal period, or 10 for non-seasonal data."
+},
+{
+"id": "level",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Prediction-interval confidence levels, expressed as percentages. Default [80, 95]."
+},
+{
+"id": "frequency",
+"type": "number",
+"tsType": "number",
+"description": "Seasonal period when the input is a raw series. Default 1."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "fourier",
+"file": "functions/timeseries/fourier.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(options: FourierOptions): { names: string[]; columns: number[][]; }",
+"arguments": [
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "FourierOptions",
+"required": true,
+"description": "See {@link FourierOptions}.",
+"options": [
+{
+"id": "frequency",
+"type": "number",
+"tsType": "number",
+"description": "Seasonal period; required and must be positive."
+},
+{
+"id": "K",
+"type": "number",
+"tsType": "number",
+"description": "Number of Fourier harmonics; required and between 1 and frequency / 2."
+},
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"description": "Number of rows in the historical series; required."
+},
+{
+"id": "h",
+"type": "number",
+"tsType": "number",
+"description": "Number of future rows to generate instead of historical rows."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "holtWinters",
+"file": "functions/timeseries/holt-winters.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], options?: HoltWintersOptions): HoltWintersResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric time series to smooth."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "HoltWintersOptions",
+"required": false,
+"description": "See {@link HoltWintersOptions}; controls trend and seasonal components, initialization, and smoothing parameters.",
+"options": [
+{
+"id": "frequency",
+"type": "number",
+"tsType": "number",
+"description": "The seasonal period. Default 1 (no seasonal component)."
+},
+{
+"id": "alpha",
+"type": "number",
+"tsType": "number",
+"description": "Given, or estimated when undefined; `false` for beta / gamma leaves that component out."
+},
+{
+"id": "beta",
+"type": "typescript-type",
+"tsType": "false | number",
+"description": "The trend smoothing parameter, or `false` for no trend. Estimated when undefined."
+},
+{
+"id": "gamma",
+"type": "typescript-type",
+"tsType": "false | number",
+"description": "The seasonal smoothing parameter, or `false` for no seasonal component. Estimated when undefined."
+},
+{
+"id": "seasonal",
+"type": "string",
+"tsType": "\"additive\" | \"multiplicative\"",
+"description": "The kind of seasonal component. Default `\"additive\"`."
+},
+{
+"id": "startPeriods",
+"type": "number",
+"tsType": "number",
+"description": "The number of periods at the start used for the start values. Default 2."
+},
+{
+"id": "lStart",
+"type": "number",
+"tsType": "number",
+"description": "The start value of the level."
+},
+{
+"id": "bStart",
+"type": "number",
+"tsType": "number",
+"description": "The start value of the trend."
+},
+{
+"id": "sStart",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "The start values of the seasonal component, one per position in the period."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "holt",
+"file": "functions/timeseries/holt.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(y: readonly number[], options?: HoltOptions): SimpleForecast",
+"arguments": [
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Time-series observations used to estimate the level and trend components."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "HoltOptions",
+"required": false,
+"description": "Forecast horizon, interval levels, trend damping, trend form, and initialization method.",
+"options": [
+{
+"id": "h",
+"type": "number",
+"tsType": "number",
+"description": "Number of future observations to forecast."
+},
+{
+"id": "level",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Prediction-interval confidence levels, expressed as percentages."
+},
+{
+"id": "damped",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether to damp the trend component."
+},
+{
+"id": "exponential",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether to use an exponential rather than additive trend."
+},
+{
+"id": "initial",
+"type": "string",
+"tsType": "\"optimal\" | \"simple\"",
+"description": "Optimal or simple initialization of the level and trend states."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "hw",
+"file": "functions/timeseries/hw.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(y: readonly number[], options: HwOptions): SimpleForecast",
+"arguments": [
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Seasonal time-series observations used to estimate the level, trend, and seasonal components."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "HwOptions",
+"required": true,
+"description": "Seasonal period, forecast horizon, interval levels, seasonal form, trend damping, and initialization method.",
+"options": [
+{
+"id": "frequency",
+"type": "number",
+"tsType": "number",
+"description": "Seasonal period of the observed series."
+},
+{
+"id": "h",
+"type": "number",
+"tsType": "number",
+"description": "Number of future observations to forecast."
+},
+{
+"id": "level",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Prediction-interval confidence levels, expressed as percentages."
+},
+{
+"id": "seasonal",
+"type": "string",
+"tsType": "\"additive\" | \"multiplicative\"",
+"description": "Additive or multiplicative seasonal component."
+},
+{
+"id": "damped",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether to damp the trend component."
+},
+{
+"id": "initial",
+"type": "string",
+"tsType": "\"optimal\" | \"simple\"",
+"description": "Optimal or simple initialization of the level, trend, and seasonal states."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "invBoxCox",
+"file": "functions/timeseries/inv-box-cox.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(z: readonly number[], lambda: number, options?: InvBoxCoxOptions): number[]",
+"arguments": [
+{
+"id": "z",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Values on the Box-Cox transformed scale."
+},
+{
+"id": "lambda",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Box-Cox transformation parameter."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "InvBoxCoxOptions",
+"required": false,
+"description": "See {@link InvBoxCoxOptions}.",
+"options": [
+{
+"id": "biasadj",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Apply forecast bias adjustment. Default false; requires fvar when true."
+},
+{
+"id": "fvar",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "Forecast variance on the transformed scale, as one value or one per observation."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "jarqueBeraTest",
+"file": "functions/timeseries/jarque-bera-test.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[]): TseriesTest",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric time-series observations to test for normality."
+}
+]
+}
+]
+},
+{
+"function": "kalmanForecast",
+"file": "functions/timeseries/kalman-forecast.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(nAhead: number, mod: StateSpaceModel, options?: { update?: boolean; }): KalmanForecastResult",
+"arguments": [
+{
+"id": "nAhead",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Number of future observations to forecast."
+},
+{
+"id": "mod",
+"type": "typescript-type",
+"tsType": "StateSpaceModel",
+"required": true,
+"description": "State-space model containing the current filtered state and covariance."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ update?: boolean; }",
+"required": false,
+"description": "Set `update` to write the forecasted state back into the model.",
+"options": [
+{
+"id": "update",
+"type": "boolean",
+"tsType": "boolean",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "kalmanLike",
+"file": "functions/timeseries/kalman-like.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(y: readonly number[], mod: StateSpaceModel, options?: KalmanOptions): KalmanLikeResult",
+"arguments": [
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Observed time series; missing values are skipped by the filter."
+},
+{
+"id": "mod",
+"type": "typescript-type",
+"tsType": "StateSpaceModel",
+"required": true,
+"description": "State-space model containing transition, observation, and covariance matrices."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "KalmanOptions",
+"required": false,
+"description": "See {@link KalmanOptions}; controls the diffuse-initialization mode.",
+"options": [
+{
+"id": "nit",
+"type": "number",
+"tsType": "-1 | 0",
+"description": "-1 predicts before every observation (StructTS); 0 (default) uses the model's a and Pn for the first (arima)."
+},
+{
+"id": "update",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Also return the model advanced to the end of the series. Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "kalmanRun",
+"file": "functions/timeseries/kalman-run.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(y: readonly number[], mod: StateSpaceModel, options?: KalmanOptions): KalmanRunResult",
+"arguments": [
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Observed time series; missing values are skipped by the filter."
+},
+{
+"id": "mod",
+"type": "typescript-type",
+"tsType": "StateSpaceModel",
+"required": true,
+"description": "State-space model containing transition, observation, and covariance matrices."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "KalmanOptions",
+"required": false,
+"description": "See {@link KalmanOptions}; controls the diffuse-initialization mode.",
+"options": [
+{
+"id": "nit",
+"type": "number",
+"tsType": "-1 | 0",
+"description": "-1 predicts before every observation (StructTS); 0 (default) uses the model's a and Pn for the first (arima)."
+},
+{
+"id": "update",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Also return the model advanced to the end of the series. Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "kalmanSmooth",
+"file": "functions/timeseries/kalman-smooth.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(y: readonly number[], mod: StateSpaceModel, options?: { nit?: -1 | 0; }): KalmanSmoothResult",
+"arguments": [
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Observed time series to smooth."
+},
+{
+"id": "mod",
+"type": "typescript-type",
+"tsType": "StateSpaceModel",
+"required": true,
+"description": "State-space model with transition, observation, and covariance matrices."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ nit?: -1 | 0; }",
+"required": false,
+"description": "`nit` selects the initialization / iteration mode (-1 or 0).",
+"options": [
+{
+"id": "nit",
+"type": "number",
+"tsType": "-1 | 0",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "kernapply",
+"file": "functions/timeseries/kernapply.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], k: Kernel, options?: KernapplyOptions): number[]",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": ""
+},
+{
+"id": "k",
+"type": "typescript-type",
+"tsType": "Kernel",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "KernapplyOptions | undefined",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "circular",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Wrap around the ends (n values; default `false`: the n - 2m values whose windows lie inside)."
+}
+]
+}
+]
+},
+{
+"overload": "sig-02",
+"tsSignature": "(x: readonly (readonly number[])[], k: Kernel, options?: KernapplyOptions): number[][]",
+"arguments": [
+{
+"id": "x",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"required": true,
+"description": ""
+},
+{
+"id": "k",
+"type": "typescript-type",
+"tsType": "Kernel",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "KernapplyOptions | undefined",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "circular",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Wrap around the ends (n values; default `false`: the n - 2m values whose windows lie inside)."
+}
+]
+}
+]
+},
+{
+"overload": "sig-03",
+"tsSignature": "(x: Kernel, k: Kernel): Kernel",
+"arguments": [
+{
+"id": "x",
+"type": "typescript-type",
+"tsType": "Kernel",
+"required": true,
+"description": ""
+},
+{
+"id": "k",
+"type": "typescript-type",
+"tsType": "Kernel",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "kernelCoefficients",
+"file": "functions/timeseries/kernel-coefficients.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(k: Kernel): number[]",
+"arguments": [
+{
+"id": "k",
+"type": "typescript-type",
+"tsType": "Kernel",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "kernelValue",
+"file": "functions/timeseries/kernel-value.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(k: Kernel, i: number): number",
+"arguments": [
+{
+"id": "k",
+"type": "typescript-type",
+"tsType": "Kernel",
+"required": true,
+"description": ""
+},
+{
+"id": "i",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "kernel",
+"file": "functions/timeseries/kernel.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(coef: readonly number[] | string, options?: KernelOptions): Kernel",
+"arguments": [
+{
+"id": "coef",
+"type": "typescript-type",
+"tsType": "readonly number[] | string",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "KernelOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "m",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "The half-width (a vector convolves the kernels of its elements: Daniell and modified Daniell only). Default `2`."
+},
+{
+"id": "r",
+"type": "number",
+"tsType": "number",
+"description": "The order of the Dirichlet (at least 0) and Fejer (at least 1) kernels (required for them)."
+},
+{
+"id": "name",
+"type": "string",
+"tsType": "string",
+"description": "The name of a kernel given by its coefficients. Default `\"unknown\"`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "kpssPValue",
+"file": "functions/timeseries/kpss-p-value.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(stat: number, type: \"level\" | \"trend\"): number",
+"arguments": [
+{
+"id": "stat",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "KPSS test statistic."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"level\" | \"trend\"",
+"required": true,
+"description": "Deterministic component used for the level or trend critical-value table."
+}
+]
+}
+]
+},
+{
+"function": "kpssStatistic",
+"file": "functions/timeseries/kpss-statistic.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], type: \"level\" | \"trend\", lag: number): number",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Time-series observations."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"level\" | \"trend\"",
+"required": true,
+"description": "Deterministic component in the KPSS regression: level or level plus trend."
+},
+{
+"id": "lag",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Truncation lag used in the long-run variance estimate."
+}
+]
+}
+]
+},
+{
+"function": "kpssTest",
+"file": "functions/timeseries/kpss-test.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], options?: KpssTestOptions): TseriesTest",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric observations of the time series."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "KpssTestOptions",
+"required": false,
+"description": "See {@link KpssTestOptions}.",
+"options": [
+{
+"id": "null",
+"type": "string",
+"tsType": "\"Level\" | \"Trend\"",
+"description": "Null hypothesis: level stationarity (default) or trend stationarity."
+},
+{
+"id": "lshort",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the short truncation-lag rule. Default true."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "ma",
+"file": "functions/timeseries/ma.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], order: number, options?: { centre?: boolean; }): number[]",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric time series to smooth."
+},
+{
+"id": "order",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Moving-average window length."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ centre?: boolean; }",
+"required": false,
+"description": "Set `centre` to use a centered 2-by-order average for even orders.",
+"options": [
+{
+"id": "centre",
+"type": "boolean",
+"tsType": "boolean",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "makeArima",
+"file": "functions/timeseries/make-arima.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(phi: readonly number[], theta: readonly number[], delta: readonly number[], options?: MakeArimaOptions): StateSpaceModel",
+"arguments": [
+{
+"id": "phi",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Autoregressive coefficients."
+},
+{
+"id": "theta",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Moving-average coefficients."
+},
+{
+"id": "delta",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Differencing polynomial coefficients."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "MakeArimaOptions",
+"required": false,
+"description": "See {@link MakeArimaOptions}; includes the state initialization method and diffuse variance.",
+"options": [
+{
+"id": "kappa",
+"type": "number",
+"tsType": "number",
+"description": "The prior variance of the differencing states. Default `1e6`."
+},
+{
+"id": "ssInit",
+"type": "string",
+"tsType": "\"Gardner1980\" | \"Rossignol2011\"",
+"description": "The method for the stationary covariance: \"Gardner1980\" (default) or \"Rossignol2011\" (the same values here)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "meanf",
+"file": "functions/timeseries/meanf.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(y: readonly number[], options?: SimpleForecastOptions): SimpleForecast",
+"arguments": [
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric time-series observations."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "SimpleForecastOptions",
+"required": false,
+"description": "See {@link SimpleForecastOptions}.",
+"options": [
+{
+"id": "h",
+"type": "number",
+"tsType": "number",
+"description": "Number of future observations to forecast. Default 10."
+},
+{
+"id": "level",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Prediction-interval confidence levels, expressed as percentages. Default [80, 95]."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "minRootModulus",
+"file": "functions/timeseries/min-root-modulus.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(c: readonly number[]): number",
+"arguments": [
+{
+"id": "c",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Coefficients after the constant term of the polynomial `1 + c[0] z + c[1] z² + ...`."
+}
+]
+}
+]
+},
+{
+"function": "monthdays",
+"file": "functions/timeseries/monthdays.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(options: MonthdaysOptions): number[]",
+"arguments": [
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "MonthdaysOptions",
+"required": true,
+"description": "See {@link MonthdaysOptions}.",
+"options": [
+{
+"id": "startYear",
+"type": "number",
+"tsType": "number",
+"description": "First calendar year; required."
+},
+{
+"id": "startPeriod",
+"type": "number",
+"tsType": "number",
+"description": "First month (monthly data) or quarter (quarterly data). Default 1."
+},
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"description": "Number of months or quarters to return; required."
+},
+{
+"id": "frequency",
+"type": "number",
+"tsType": "12 | 4",
+"description": "Calendar frequency: 12 (monthly, default) or 4 (quarterly)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "mstl",
+"file": "functions/timeseries/mstl.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], options?: MstlOptions): MstlResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric time series to decompose."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "MstlOptions",
+"required": false,
+"description": "See {@link MstlOptions}.",
+"options": [
+{
+"id": "frequency",
+"type": "number",
+"tsType": "number",
+"description": "Seasonal period. Default 1 (no seasonal component)."
+},
+{
+"id": "sWindow",
+"type": "string-or-number",
+"tsType": "\"periodic\" | number",
+"description": "Seasonal LOESS window, or \"periodic\" for a fixed seasonal pattern."
+},
+{
+"id": "robust",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use robust STL fitting. Default false."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "mvfft",
+"file": "functions/timeseries/mvfft.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(columns: readonly (ComplexVector | readonly number[])[], options?: FftOptions): ComplexVector[]",
+"arguments": [
+{
+"id": "columns",
+"type": "typescript-type",
+"tsType": "readonly (ComplexVector | readonly number[])[]",
+"required": true,
+"description": ""
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "FftOptions",
+"required": false,
+"description": "",
+"options": [
+{
+"id": "inverse",
+"type": "boolean",
+"tsType": "boolean",
+"description": "The unnormalised inverse transform (the sign +, not divided by the length). Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "naInterp",
+"file": "functions/timeseries/na-interp.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], options?: { frequency?: number; }): number[]",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric time series in which missing values are to be interpolated."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ frequency?: number; }",
+"required": false,
+"description": "Optional seasonal frequency used for the seasonal adjustment before interpolation.",
+"options": [
+{
+"id": "frequency",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "naive",
+"file": "functions/timeseries/naive.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(y: readonly number[], options?: SimpleForecastOptions): SimpleForecast",
+"arguments": [
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric time-series observations."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "SimpleForecastOptions",
+"required": false,
+"description": "See {@link SimpleForecastOptions}.",
+"options": [
+{
+"id": "h",
+"type": "number",
+"tsType": "number",
+"description": "Number of future observations to forecast. Default 10."
+},
+{
+"id": "level",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Prediction-interval confidence levels, expressed as percentages. Default [80, 95]."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "ndiffs",
+"file": "functions/timeseries/ndiffs.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], options?: NdiffsOptions): number",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric time series to difference until the selected stationarity test no longer rejects."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "NdiffsOptions",
+"required": false,
+"description": "See {@link NdiffsOptions}.",
+"options": [
+{
+"id": "alpha",
+"type": "number",
+"tsType": "number",
+"description": "Significance level for the unit-root test. Default 0.05 (clamped to the supported table range)."
+},
+{
+"id": "test",
+"type": "string",
+"tsType": "\"adf\" | \"kpss\" | \"pp\"",
+"description": "Unit-root test: KPSS (default), ADF or Phillips-Perron."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"level\" | \"trend\"",
+"description": "Deterministic component used by the KPSS test: level (default) or trend."
+},
+{
+"id": "maxD",
+"type": "number",
+"tsType": "number",
+"description": "Maximum number of differences. Default 2."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "nextn",
+"file": "functions/timeseries/nextn.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(n: number, factors?: readonly number[]): number",
+"arguments": [
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": ""
+},
+{
+"id": "factors",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": false,
+"description": ""
+}
+]
+}
+]
+},
+{
+"function": "nsdiffs",
+"file": "functions/timeseries/nsdiffs.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], options: NsdiffsOptions): number",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric seasonal time series."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "NsdiffsOptions",
+"required": true,
+"description": "See {@link NsdiffsOptions}.",
+"options": [
+{
+"id": "frequency",
+"type": "number",
+"tsType": "number",
+"description": "Seasonal period; required and must exceed 1 for seasonal differencing."
+},
+{
+"id": "test",
+"type": "string",
+"tsType": "\"ocsb\" | \"seas\"",
+"description": "Seasonal differencing test: seasonal strength (default \"seas\") or OCSB."
+},
+{
+"id": "maxD",
+"type": "number",
+"tsType": "number",
+"description": "Maximum number of seasonal differences. Default 1."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "ocsbCritical",
+"file": "functions/timeseries/ocsb-critical.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(m: number): number",
+"arguments": [
+{
+"id": "m",
+"type": "number",
+"tsType": "number",
+"required": true,
+"description": "Seasonal period for which the 5% OCSB critical value is required."
+}
+]
+}
+]
+},
+{
+"function": "ocsbTest",
+"file": "functions/timeseries/ocsb-test.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], options: OcsbTestOptions): { statistic: number; critical: number; lagOrder: number; warnings: string[]; }",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric seasonal time series tested for a seasonal unit root."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "OcsbTestOptions",
+"required": true,
+"description": "See {@link OcsbTestOptions}.",
+"options": [
+{
+"id": "frequency",
+"type": "number",
+"tsType": "number",
+"description": "Seasonal period; required and must exceed 1."
+},
+{
+"id": "maxlag",
+"type": "number",
+"tsType": "number",
+"description": "Maximum autoregressive lag considered. Default 0."
+},
+{
+"id": "lagMethod",
+"type": "string",
+"tsType": "\"AIC\" | \"AICc\" | \"BIC\" | \"fixed\"",
+"description": "Lag selection: fixed (default), AIC, BIC or AICc."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "pacf",
+"file": "functions/timeseries/pacf.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(input: readonly (readonly number[])[] | readonly number[], options?: PacfOptions): AcfResult",
+"arguments": [
+{
+"id": "input",
+"type": "numeric-vector-or-rows",
+"tsType": "readonly (readonly number[])[] | readonly number[]",
+"required": true,
+"description": "Numeric time series (a vector or the matrix form accepted by the API)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "PacfOptions",
+"required": false,
+"description": "See {@link PacfOptions}; controls the lag range and missing-value handling.",
+"options": [
+{
+"id": "lagMax",
+"type": "number",
+"tsType": "number",
+"description": "Maximum positive lag to return, in observation units. As R, limited to n - 1 and truncated toward zero; below 1\nafter that (one observation, or 0.5) is an error."
+},
+{
+"id": "naAction",
+"type": "string",
+"tsType": "AcfNaAction",
+"description": "Whether missing values cause an error or are omitted pairwise (a lag without a complete pair is NaN, as R's NA;\ncorrelations are limited to [-1, 1], as R's, since the pairs' covariance over each serie…"
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "poTest",
+"file": "functions/timeseries/po-test.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly (readonly number[])[], options?: PoTestOptions): TseriesTest",
+"arguments": [
+{
+"id": "x",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"required": true,
+"description": "Multivariate time series as a matrix of observations by variables (2 to 6 columns)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "PoTestOptions",
+"required": false,
+"description": "See {@link PoTestOptions}.",
+"options": [
+{
+"id": "demean",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Include an intercept when regressing the first series on the remaining series. Default true."
+},
+{
+"id": "lshort",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the short lag-truncation rule (division by 100); false uses division by 30. Default true."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "ppTest",
+"file": "functions/timeseries/pp-test.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], options?: PpTestOptions): TseriesTest",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric observations of the time series."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "PpTestOptions",
+"required": false,
+"description": "See {@link PpTestOptions}.",
+"options": [
+{
+"id": "alternative",
+"type": "string",
+"tsType": "\"explosive\" | \"stationary\"",
+"description": "Alternative hypothesis: stationary (default) or explosive."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"Z(alpha)\" | \"Z(t_alpha)\"",
+"description": "Phillips-Perron statistic: Z(alpha) (default) or Z(t_alpha)."
+},
+{
+"id": "lshort",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use the short truncation-lag rule. Default true."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "predictAr",
+"file": "functions/timeseries/predict-ar.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: ArResult, nAhead?: number): { pred: number[]; se: number[]; }",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "ArResult",
+"required": true,
+"description": "Result returned by {@link ar}."
+},
+{
+"id": "nAhead",
+"type": "number",
+"tsType": "number",
+"required": false,
+"description": "Number of future observations to predict (default 1)."
+}
+]
+}
+]
+},
+{
+"function": "predictArima",
+"file": "functions/timeseries/predict-arima.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: ArimaResult, nAhead?: number, options?: { newxreg?: readonly (readonly number[])[]; sigma2?: number; }): PredictArimaResult",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "ArimaResult",
+"required": true,
+"description": "An ARIMA fit returned by {@link arima}."
+},
+{
+"id": "nAhead",
+"type": "number",
+"tsType": "number",
+"required": false,
+"description": "Number of steps to forecast (default `1`)."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ newxreg?: readonly (readonly number[])[]; sigma2?: number; }",
+"required": false,
+"description": "`newxreg` supplies future regressor values; `sigma2` overrides the innovation variance.",
+"options": [
+{
+"id": "newxreg",
+"type": "matrix",
+"tsType": "readonly (readonly number[])[]",
+"description": ""
+},
+{
+"id": "sigma2",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "predictHoltWinters",
+"file": "functions/timeseries/predict-holt-winters.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(fit: HoltWintersResult, options?: PredictHoltWintersOptions): { fit: number[]; upr?: number[]; lwr?: number[]; }",
+"arguments": [
+{
+"id": "fit",
+"type": "typescript-type",
+"tsType": "HoltWintersResult",
+"required": true,
+"description": "A fitted Holt-Winters model returned by {@link holtWinters}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "PredictHoltWintersOptions",
+"required": false,
+"description": "See {@link PredictHoltWintersOptions}.",
+"options": [
+{
+"id": "nAhead",
+"type": "number",
+"tsType": "number",
+"description": "Number of future observations to predict. Default 1."
+},
+{
+"id": "predictionInterval",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Include prediction intervals. Default false."
+},
+{
+"id": "level",
+"type": "number",
+"tsType": "number",
+"description": "Confidence level of the prediction intervals. Default 0.95."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "remainder",
+"file": "functions/timeseries/remainder.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(dec: MstlResult): number[]",
+"arguments": [
+{
+"id": "dec",
+"type": "typescript-type",
+"tsType": "MstlResult",
+"required": true,
+"description": "Result returned by {@link mstl }."
+}
+]
+}
+]
+},
+{
+"function": "runsTest",
+"file": "functions/timeseries/runs-test.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly (boolean | number | string)[], options?: { alternative?: \"greater\" | \"less\" | \"two.sided\"; }): TseriesTest",
+"arguments": [
+{
+"id": "x",
+"type": "typescript-type",
+"tsType": "readonly (boolean | number | string)[]",
+"required": true,
+"description": "Two-valued sequence (boolean, numeric, or string labels) whose runs are counted."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ alternative?: \"greater\" | \"less\" | \"two.sided\"; }",
+"required": false,
+"description": "Select the alternative hypothesis: two-sided (default), less, or greater.",
+"options": [
+{
+"id": "alternative",
+"type": "alternative-hypothesis",
+"tsType": "\"greater\" | \"less\" | \"two.sided\"",
+"description": ""
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "rwf",
+"file": "functions/timeseries/rwf.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(y: readonly number[], options?: RwfOptions): SimpleForecast",
+"arguments": [
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric time-series observations."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "RwfOptions",
+"required": false,
+"description": "See {@link RwfOptions}.",
+"options": [
+{
+"id": "h",
+"type": "number",
+"tsType": "number",
+"description": "Number of future observations to forecast. Default 10."
+},
+{
+"id": "drift",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Include a drift estimated from the observed steps. Default false."
+},
+{
+"id": "level",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Prediction-interval confidence levels, expressed as percentages. Default [80, 95]."
+},
+{
+"id": "lag",
+"type": "number",
+"tsType": "number",
+"description": "Seasonal lag used to find the previous value. Default 1."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "seasadj",
+"file": "functions/timeseries/seasadj.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(dec: MstlResult): number[]",
+"arguments": [
+{
+"id": "dec",
+"type": "typescript-type",
+"tsType": "MstlResult",
+"required": true,
+"description": "Seasonal decomposition returned by {@link mstl} or {@link stl}."
+}
+]
+}
+]
+},
+{
+"function": "seasonalComponent",
+"file": "functions/timeseries/seasonal-component.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(dec: MstlResult): number[]",
+"arguments": [
+{
+"id": "dec",
+"type": "typescript-type",
+"tsType": "MstlResult",
+"required": true,
+"description": "Result returned by {@link mstl }."
+}
+]
+}
+]
+},
+{
+"function": "seasonaldummy",
+"file": "functions/timeseries/seasonaldummy.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(options: SeasonalDummyOptions): number[][]",
+"arguments": [
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "SeasonalDummyOptions",
+"required": true,
+"description": "See {@link SeasonalDummyOptions}.",
+"options": [
+{
+"id": "frequency",
+"type": "number",
+"tsType": "number",
+"description": "Seasonal period; required and must exceed 1."
+},
+{
+"id": "n",
+"type": "number",
+"tsType": "number",
+"description": "Number of historical rows; required."
+},
+{
+"id": "start",
+"type": "number",
+"tsType": "number",
+"description": "Cycle position of the first row (1-based). Default 1."
+},
+{
+"id": "h",
+"type": "number",
+"tsType": "number",
+"description": "Number of future rows to generate instead of historical rows."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "ses",
+"file": "functions/timeseries/ses.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(y: readonly number[], options?: SesOptions): SimpleForecast",
+"arguments": [
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric time-series observations."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "SesOptions",
+"required": false,
+"description": "See {@link SesOptions}.",
+"options": [
+{
+"id": "h",
+"type": "number",
+"tsType": "number",
+"description": "Number of future observations to forecast. Default 10."
+},
+{
+"id": "level",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Prediction-interval confidence levels, expressed as percentages. Default [80, 95]."
+},
+{
+"id": "initial",
+"type": "string",
+"tsType": "\"optimal\" | \"simple\"",
+"description": "Initialization method: optimize the initial level (default) or start it at the first observation."
+},
+{
+"id": "alpha",
+"type": "number",
+"tsType": "number",
+"description": "Fixed smoothing parameter; estimated when omitted."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "snaive",
+"file": "functions/timeseries/snaive.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(y: readonly number[], options: SnaiveOptions): SimpleForecast",
+"arguments": [
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric time-series observations."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "SnaiveOptions",
+"required": true,
+"description": "See {@link SnaiveOptions}.",
+"options": [
+{
+"id": "frequency",
+"type": "number",
+"tsType": "number",
+"description": "Seasonal period; required."
+},
+{
+"id": "h",
+"type": "number",
+"tsType": "number",
+"description": "Number of future observations to forecast. Default twice the seasonal period."
+},
+{
+"id": "level",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Prediction-interval confidence levels, expressed as percentages. Default [80, 95]."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "specAr",
+"file": "functions/timeseries/spec-ar.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: ArResult | readonly number[], options?: SpecArOptions): SpecArResult",
+"arguments": [
+{
+"id": "x",
+"type": "typescript-type",
+"tsType": "ArResult | readonly number[]",
+"required": true,
+"description": "Numeric series or an autoregressive fit returned by {@link ar}."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "SpecArOptions",
+"required": false,
+"description": "See {@link SpecArOptions}; controls the spectral frequency grid and related settings.",
+"options": [
+{
+"id": "nFreq",
+"type": "number",
+"tsType": "number",
+"description": "The number of frequencies from 0 to 0.5 (cycles per observation; a fraction rounded up, as R). Default `500`."
+},
+{
+"id": "order",
+"type": "number",
+"tsType": "number",
+"description": "The order of the autoregression (truncated to an integer, as R; 0, the white noise, for the methods \"ols\" and\n\"mle\", an error for the others, as R). Default: chosen by AIC."
+},
+{
+"id": "method",
+"type": "string",
+"tsType": "\"burg\" | \"mle\" | \"ols\" | \"yule-walker\"",
+"description": "The fitting method of {@link ar}. Default `\"yule-walker\"`."
+},
+{
+"id": "frequency",
+"type": "number",
+"tsType": "number",
+"description": "The number of observations per unit of time (positive, as R's ts(); the frequencies are multiplied by it, the density divided). Default `1`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "specPgram",
+"file": "functions/timeseries/spec-pgram.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly (readonly number[])[] | readonly number[], options?: SpecPgramOptions): SpecResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector-or-rows",
+"tsType": "readonly (readonly number[])[] | readonly number[]",
+"required": true,
+"description": "Numeric series or a matrix of series, with observations in rows."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "SpecPgramOptions",
+"required": false,
+"description": "See {@link SpecPgramOptions}; controls tapering, padding, smoothing kernel, and spectral scaling.",
+"options": [
+{
+"id": "spans",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "The widths of modified Daniell smoothers (odd integers; `spans %/% 2` is the m of each). Wins over `kernel`."
+},
+{
+"id": "kernel",
+"type": "typescript-type",
+"tsType": "Kernel",
+"description": "A smoothing kernel. Default: none (the raw periodogram)."
+},
+{
+"id": "taper",
+"type": "number",
+"tsType": "number",
+"description": "The proportion tapered at each end (0 to 0.5). Default `0.1`."
+},
+{
+"id": "pad",
+"type": "number",
+"tsType": "number",
+"description": "The proportion of the length added as zeros. Default `0`."
+},
+{
+"id": "fast",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Pad further to a highly composite length (nextn). Default `true`."
+},
+{
+"id": "demean",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Subtract the mean (when not detrending). Default `false`."
+},
+{
+"id": "detrend",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Remove a linear trend. Default `true`."
+},
+{
+"id": "frequency",
+"type": "number",
+"tsType": "number",
+"description": "The number of observations per unit of time. Default `1`."
+},
+{
+"id": "naAction",
+"type": "string",
+"tsType": "SpecNaAction",
+"description": "Missing values (with {@link spectrum}'s method \"ar\", applied to the series before the fit, as R's spec.ar). Default `\"fail\"`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "specTaper",
+"file": "functions/timeseries/spec-taper.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], p?: number): number[]",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric time series to taper."
+},
+{
+"id": "p",
+"type": "number",
+"tsType": "number",
+"required": false,
+"description": "Proportion of observations tapered at each end (default 0.1)."
+}
+]
+}
+]
+},
+{
+"function": "spectrum",
+"file": "functions/timeseries/spectrum.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly (readonly number[])[] | readonly number[], options?: SpectrumOptions): SpecArResult | SpecResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector-or-rows",
+"tsType": "readonly (readonly number[])[] | readonly number[]",
+"required": true,
+"description": "Numeric series or a matrix of series, with observations in rows."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "SpectrumOptions",
+"required": false,
+"description": "See {@link SpectrumOptions}; selects the spectral method and its options.",
+"options": [
+{
+"id": "method",
+"type": "string",
+"tsType": "\"ar\" | \"pgram\"",
+"description": "`\"pgram\"` (default) or `\"ar\"`."
+},
+{
+"id": "nFreq",
+"type": "number",
+"tsType": "number",
+"description": "For `\"ar\"`: the number of frequencies."
+},
+{
+"id": "order",
+"type": "number",
+"tsType": "number",
+"description": "For `\"ar\"`: the order (default: chosen by AIC)."
+},
+{
+"id": "arMethod",
+"type": "string",
+"tsType": "\"burg\" | \"mle\" | \"ols\" | \"yule-walker\"",
+"description": "For `\"ar\"`: the fitting method."
+},
+{
+"id": "spans",
+"type": "numeric-scalar-or-vector",
+"tsType": "number | readonly number[]",
+"description": "The widths of modified Daniell smoothers (odd integers; `spans %/% 2` is the m of each). Wins over `kernel`."
+},
+{
+"id": "kernel",
+"type": "typescript-type",
+"tsType": "Kernel",
+"description": "A smoothing kernel. Default: none (the raw periodogram)."
+},
+{
+"id": "taper",
+"type": "number",
+"tsType": "number",
+"description": "The proportion tapered at each end (0 to 0.5). Default `0.1`."
+},
+{
+"id": "pad",
+"type": "number",
+"tsType": "number",
+"description": "The proportion of the length added as zeros. Default `0`."
+},
+{
+"id": "fast",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Pad further to a highly composite length (nextn). Default `true`."
+},
+{
+"id": "demean",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Subtract the mean (when not detrending). Default `false`."
+},
+{
+"id": "detrend",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Remove a linear trend. Default `true`."
+},
+{
+"id": "frequency",
+"type": "number",
+"tsType": "number",
+"description": "The number of observations per unit of time. Default `1`."
+},
+{
+"id": "naAction",
+"type": "string",
+"tsType": "SpecNaAction",
+"description": "Missing values (with {@link spectrum}'s method \"ar\", applied to the series before the fit, as R's spec.ar). Default `\"fail\"`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "stl",
+"file": "functions/timeseries/stl.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], options: StlOptions): StlResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric seasonal time series to decompose."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "StlOptions",
+"required": true,
+"description": "See {@link StlOptions}.",
+"options": [
+{
+"id": "frequency",
+"type": "number",
+"tsType": "number",
+"description": "The seasonal period (R's frequency)."
+},
+{
+"id": "sWindow",
+"type": "string-or-number",
+"tsType": "\"periodic\" | number",
+"description": "The seasonal loess span (odd, >= 7 recommended; below 1 is 1, as R) or \"periodic\". Required, as R."
+},
+{
+"id": "sDegree",
+"type": "number",
+"tsType": "0 | 1",
+"description": "The degree of the seasonal loess. Default 0 (and 0 with a periodic `sWindow`)."
+},
+{
+"id": "tWindow",
+"type": "number",
+"tsType": "number",
+"description": "The span of the trend loess (made odd; below 1 is 1, as R). Default: from the period and `sWindow`."
+},
+{
+"id": "tDegree",
+"type": "number",
+"tsType": "0 | 1",
+"description": "The degree of the trend loess. Default 1."
+},
+{
+"id": "lWindow",
+"type": "number",
+"tsType": "number",
+"description": "The span of the low-pass loess (made odd; below 1 is 1, as R). Default: the period."
+},
+{
+"id": "lDegree",
+"type": "number",
+"tsType": "0 | 1",
+"description": "The degree of the low-pass loess. Default: `tDegree`."
+},
+{
+"id": "sJump",
+"type": "number",
+"tsType": "number",
+"description": "The step between the points where the seasonal loess is evaluated (the rest are interpolated; below 1 is 1, as R). Default: a tenth of `sWindow`, rounded up."
+},
+{
+"id": "tJump",
+"type": "number",
+"tsType": "number",
+"description": "The step of the trend loess (below 1 is 1, as R). Default: a tenth of its span, rounded up."
+},
+{
+"id": "lJump",
+"type": "number",
+"tsType": "number",
+"description": "The step of the low-pass loess (below 1 is 1, as R). Default: a tenth of its span, rounded up."
+},
+{
+"id": "robust",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Use robustness iterations. Default `false`."
+},
+{
+"id": "inner",
+"type": "number",
+"tsType": "number",
+"description": "The number of inner (loess) iterations (truncated; below 1 leaves the components 0, as R). Default 1 with `robust`, otherwise 2."
+},
+{
+"id": "outer",
+"type": "number",
+"tsType": "number",
+"description": "The number of outer (robustness) iterations (truncated; below 0 is 0, as R). Default 15 with `robust`, otherwise 0."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "stlf",
+"file": "functions/timeseries/stlf.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(y: readonly number[], options: StlfOptions): SimpleForecast",
+"arguments": [
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric time-series observations."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "StlfOptions",
+"required": true,
+"description": "See {@link StlfOptions}.",
+"options": [
+{
+"id": "frequency",
+"type": "number",
+"tsType": "number",
+"description": "Seasonal period; must exceed 1."
+},
+{
+"id": "h",
+"type": "number",
+"tsType": "number",
+"description": "Number of future observations to forecast. Default twice the seasonal period."
+},
+{
+"id": "level",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Prediction-interval confidence levels, expressed as percentages. Default [80, 95]."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "stlm",
+"file": "functions/timeseries/stlm.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(y: readonly number[], options: StlmOptions): StlmResult",
+"arguments": [
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Seasonal time-series observations to decompose and model."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "StlmOptions",
+"required": true,
+"description": "Seasonal period and STL, ETS/ARIMA, and Box-Cox settings.",
+"options": [
+{
+"id": "frequency",
+"type": "number",
+"tsType": "number",
+"description": "Seasonal period of the input series; must exceed 1."
+},
+{
+"id": "method",
+"type": "string",
+"tsType": "\"arima\" | \"ets\"",
+"description": "Model used for the seasonally adjusted series."
+},
+{
+"id": "etsModel",
+"type": "string",
+"tsType": "string",
+"description": "ETS model specification when `method` is `ets`."
+},
+{
+"id": "sWindow",
+"type": "string-or-number",
+"tsType": "\"periodic\" | number",
+"description": "Seasonal smoothing window, or `\"periodic\"` for a fixed seasonal pattern."
+},
+{
+"id": "robust",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether robust STL decomposition is used."
+},
+{
+"id": "lambda",
+"type": "number",
+"tsType": "number",
+"description": "Box-Cox transformation parameter; omitted means no transformation."
+},
+{
+"id": "biasadj",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Whether to apply bias adjustment when back-transforming fitted values."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "structTS",
+"file": "functions/timeseries/struct-ts.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], options?: StructTSOptions): StructTSResult",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric time series to decompose into structural components."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "StructTSOptions",
+"required": false,
+"description": "See {@link StructTSOptions}; selects the structural model and optimization controls.",
+"options": [
+{
+"id": "type",
+"type": "string",
+"tsType": "\"BSM\" | \"level\" | \"trend\"",
+"description": "\"level\", \"trend\" or \"BSM\". Default: \"BSM\" when the frequency is above 1, else \"trend\"."
+},
+{
+"id": "frequency",
+"type": "number",
+"tsType": "number",
+"description": "The number of observations per unit of time (positive, as R's ts(); the seasonal period of \"BSM\"). Default `1`."
+},
+{
+"id": "init",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "The starting values of the variances (all of them, in the order of the coefficients; positive)."
+},
+{
+"id": "fixed",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Fixed variances, NaN for those to estimate (all of them, in the order of the coefficients)."
+},
+{
+"id": "optimControl",
+"type": "typescript-type",
+"tsType": "OptimControl",
+"description": "The control of {@link optim} (L-BFGS-B)."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "supsmu",
+"file": "functions/timeseries/supsmu.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], y: readonly number[], options?: SupsmuOptions): { x: number[]; y: number[]; }",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric predictor or time values."
+},
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric response values corresponding to `x`."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "SupsmuOptions",
+"required": false,
+"description": "See {@link SupsmuOptions}; controls the smoothing span and periodicity.",
+"options": [
+{
+"id": "span",
+"type": "string-or-number",
+"tsType": "\"cv\" | number",
+"description": "`\"cv\"` (default): the span chosen at each point by cross-validation; or a fixed span in [0, 1]."
+},
+{
+"id": "bass",
+"type": "number",
+"tsType": "number",
+"description": "Bass enhancement in [0, 10]: larger values give smoother curves (with span \"cv\"). Default `0`."
+},
+{
+"id": "wt",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Weights of the observations. Default: equal."
+},
+{
+"id": "periodic",
+"type": "boolean",
+"tsType": "boolean",
+"description": "x is periodic with period 1 (x must lie in [0, 1]). Default `false`."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "terasvirtaTest",
+"file": "functions/timeseries/terasvirta-test.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(x: readonly number[], options?: TerasvirtaTestOptions): TseriesTest",
+"arguments": [
+{
+"id": "x",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric univariate time series."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "TerasvirtaTestOptions",
+"required": false,
+"description": "See {@link TerasvirtaTestOptions}.",
+"options": [
+{
+"id": "lag",
+"type": "number",
+"tsType": "number",
+"description": "Number of autoregressive lags. Default 1."
+},
+{
+"id": "type",
+"type": "string",
+"tsType": "\"Chisq\" | \"F\"",
+"description": "Reference distribution for the test statistic: chi-squared (default) or F."
+},
+{
+"id": "scale",
+"type": "boolean",
+"tsType": "boolean",
+"description": "Center and scale the series before constructing lag products. Default true."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "thetaf",
+"file": "functions/timeseries/thetaf.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(y: readonly number[], options?: ThetafOptions): SimpleForecast",
+"arguments": [
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric time-series observations."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "ThetafOptions",
+"required": false,
+"description": "See {@link ThetafOptions}.",
+"options": [
+{
+"id": "frequency",
+"type": "number",
+"tsType": "number",
+"description": "Seasonal period. Default 1 (non-seasonal)."
+},
+{
+"id": "h",
+"type": "number",
+"tsType": "number",
+"description": "Number of future observations to forecast. Defaults to twice the period when seasonal, otherwise 10."
+},
+{
+"id": "level",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"description": "Prediction-interval confidence levels, expressed as percentages. Default [80, 95]."
+}
+]
+}
+]
+}
+]
+},
+{
+"function": "trendcycle",
+"file": "functions/timeseries/trendcycle.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(dec: MstlResult): number[]",
+"arguments": [
+{
+"id": "dec",
+"type": "typescript-type",
+"tsType": "MstlResult",
+"required": true,
+"description": "Result returned by {@link mstl }."
+}
+]
+}
+]
+},
+{
+"function": "tsCV",
+"file": "functions/timeseries/ts-cv.json",
+"overloads": [
+{
+"overload": "sig-01",
+"tsSignature": "(y: readonly number[], forecastFun: (y: number[], h: number) => readonly number[], options?: { h?: number; }): number[][]",
+"arguments": [
+{
+"id": "y",
+"type": "numeric-vector",
+"tsType": "readonly number[]",
+"required": true,
+"description": "Numeric time series to cross-validate."
+},
+{
+"id": "forecastFun",
+"type": "typescript-type",
+"tsType": "(y: number[], h: number) => readonly number[]",
+"required": true,
+"description": "Function that fits to a training prefix and returns the next h forecasts."
+},
+{
+"id": "options",
+"type": "typescript-type",
+"tsType": "{ h?: number; }",
+"required": false,
+"description": "Set `h` to the forecast horizon (default 1).",
+"options": [
+{
+"id": "h",
+"type": "number",
+"tsType": "number",
+"description": ""
+}
+]
+}
+]
+}
+]
+}
+]

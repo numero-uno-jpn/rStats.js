@@ -70,10 +70,46 @@
             "position": 3,
             "type": "typescript-type",
             "required": false,
-            "tsType": "MetaCommonOptions",
+            "tsType": "MetagenOptions",
             "default": {},
-            "description": "Common- and random-effects estimation, confidence-interval, and prediction settings.",
+            "description": "See {@link MetagenOptions}.",
             "options": [
+              {
+                "id": "sm",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "description": "The summary measure used for display and back-transformation (e.g. \"OR\"). It does not change the study estimates\nor the meta-analysis calculations.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "studlab",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "Optional study labels, one non-empty string per input study. Duplicate labels are allowed.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
               {
                 "id": "methodTau",
                 "type": "string",
@@ -254,7 +290,7 @@
             }
           }
         ],
-        "tsSignature": "(TE: readonly number[], seTE: readonly number[], options?: MetaCommonOptions): MetaResult",
+        "tsSignature": "(TE: readonly number[], seTE: readonly number[], options?: MetagenOptions): MetaResult",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -279,7 +315,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -312,7 +361,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "metagen: TE and seTE must have the same length"
+        "observedMessage": "metagen: TE and seTE must have the same length",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The metagen condition depends on the derived quantity TE, seTE, different, lengths after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"metagen: TE and seTE must have the same length\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "TE is empty",
@@ -331,7 +385,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "metagen: no studies"
+        "observedMessage": "metagen: no studies",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The metagen condition concerns TE, empty in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"metagen: no studies\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a TE value is not finite",
@@ -358,7 +417,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "metagen: TE must be finite and seTE finite and non-negative"
+        "observedMessage": "metagen: TE must be finite and seTE finite and non-negative",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(TE)",
+          "requires": [
+            "TE"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a seTE value is negative",
@@ -383,7 +454,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "metagen: TE must be finite and seTE finite and non-negative"
+        "observedMessage": "metagen: TE must be finite and seTE finite and non-negative",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allNonNegativeFinite(seTE)",
+          "requires": [
+            "seTE"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "every seTE is 0, so no study has a usable standard error",
@@ -408,7 +491,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "meta: no study with a finite estimate and standard error"
+        "observedMessage": "meta: no study with a finite estimate and standard error",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The metagen condition concerns every, seTE, so, no in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"meta: no study with a finite estimate and standard error\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -839,6 +927,9 @@
       "test/cs145Lib.test.ts",
       "test/fix135-meta.test.ts",
       "test/format.test.ts",
+      "test/formatB2146-stage2.test.ts",
+      "test/formatB2146-stage3.test.ts",
+      "test/formatB2146-stage4.test.ts",
       "test/fuzz135-meta.test.ts",
       "test/fuzz1351-tests-Cmeta.test.ts",
       "test/meta.test.ts",

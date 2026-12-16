@@ -12,6 +12,7 @@ Mittelwert von x  5.612
 Mittelwert von y  4.813
 
 Standardfehler  0.2404
+n = 16 (keine Ausschlüsse)
 
 Formel: weight ~ height
 Koeffizienten:
@@ -24,7 +25,8 @@ Residuenstandardfehler  1.525
 R-Quadrat               0.991
 adjustiertes R-Quadrat  0.9903
 Residuenquadratsumme    30.23
-Beobachtungen           15"
+Beobachtungen           15
+n = 15 (keine Ausschlüsse)"
 `;
 
 exports[`locale es > a test and a model in its words 1`] = `
@@ -39,6 +41,7 @@ media de x  5.612
 media de y  4.813
 
 error estándar  0.2404
+n = 16 (sin exclusiones)
 
 Fórmula: weight ~ height
 Coeficientes:
@@ -51,7 +54,8 @@ error estándar residual     1.525
 R cuadrado                  0.991
 R cuadrado ajustado         0.9903
 suma de cuadrados residual  30.23
-observaciones               15"
+observaciones               15
+n = 15 (sin exclusiones)"
 `;
 
 exports[`locale fr > a test and a model in its words 1`] = `
@@ -66,6 +70,7 @@ moyenne de x  5.612
 moyenne de y  4.813
 
 erreur standard  0.2404
+n = 16 (aucune exclusion)
 
 Formule : weight ~ height
 Coefficients :
@@ -78,7 +83,8 @@ erreur standard résiduelle   1.525
 R²                           0.991
 R² ajusté                    0.9903
 somme des carrés résiduelle  30.23
-observations                 15"
+observations                 15
+n = 15 (aucune exclusion)"
 `;
 
 exports[`locale ko > a test and a model in its words 1`] = `
@@ -93,6 +99,7 @@ x의 평균  5.612
 y의 평균  4.813
 
 표준오차  0.2404
+n = 16 (제외 없음)
 
 식: weight ~ height
 계수:
@@ -105,7 +112,8 @@ F 통계량: 1433, 자유도 1, 13, p 값: < 0.0001
 R²             0.991
 수정된 R²      0.9903
 잔차 제곱합    30.23
-관측값 수      15"
+관측값 수      15
+n = 15 (제외 없음)"
 `;
 
 exports[`locale pt-BR > a test and a model in its words 1`] = `
@@ -120,6 +128,7 @@ média de x  5.612
 média de y  4.813
 
 erro padrão  0.2404
+n = 16 (nenhuma exclusão)
 
 Fórmula: weight ~ height
 Coeficientes:
@@ -132,7 +141,8 @@ erro padrão residual             1.525
 R²                               0.991
 R² ajustado                      0.9903
 soma dos quadrados dos resíduos  30.23
-observações                      15"
+observações                      15
+n = 15 (nenhuma exclusão)"
 `;
 
 exports[`locale zh-Hans > a test and a model in its words 1`] = `
@@ -147,6 +157,7 @@ x 的均值  5.612
 y 的均值  4.813
 
 标准误  0.2404
+n = 16 (无排除)
 
 公式: weight ~ height
 系数:
@@ -159,5 +170,6 @@ F 统计量: 1433，自由度为 1 和 13，p 值: < 0.0001
 R²          0.991
 调整 R²     0.9903
 残差平方和  30.23
-观测数      15"
+观测数      15
+n = 15 (无排除)"
 `;

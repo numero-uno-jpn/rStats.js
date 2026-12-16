@@ -74,7 +74,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -133,7 +146,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "clmmAnova needs two or more fits"
+        "observedMessage": "clmmAnova needs two or more fits",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "For clmmAnova, the verifier could not establish that this guard stays false on valid input: the trigger-side result was false, but at least one baseline result was unknown. The expression `length(fits) < 2` has no demonstrated safe separation for \"fewer than two fits are passed\", so it is withdrawn to avoid an uncertain preflight warning.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -210,6 +228,7 @@
   },
   "verification": {
     "tests": [
+      "test/dataUsage146.test.ts",
       "test/degenerate134b-followups.test.ts",
       "test/ordinal125.test.ts"
     ],

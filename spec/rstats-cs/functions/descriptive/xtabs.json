@@ -125,21 +125,36 @@
               },
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list-map",
                 "required": false,
-                "tsType": "Record<string, readonly string[]>",
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
                 "description": "The levels of factors, by column (as `factor(x, levels = ...)`); values not among them are missing.",
                 "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "keys": [
+                  {
+                    "keysFrom": "data",
+                    "appliesTo": "a factor of the formula",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered"
+                    },
+                    "description": "The order of its rows, columns or layers.",
+                    "role": "group",
+                    "provenance": "llm"
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               }
             ],
@@ -156,6 +171,32 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: XtabsOptions): ContingencyTable",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "frequency",
+            "acceptedScales": [
+              "count"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "group",
+            "acceptedScales": [
+              "nominal",
+              "ordinal",
+              "binary"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -222,7 +263,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "xtabs: the formula must have the form 'y ~ a + b' or '~ a + b'"
+        "observedMessage": "xtabs: the formula must have the form 'y ~ a + b' or '~ a + b'",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "the formula has more than one '~' so it does not split into a left side and a right side: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the right-hand side has an empty term, such as two '+' signs in a row",
@@ -250,7 +296,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "xtabs: the right-hand side must be variables joined by '+'"
+        "observedMessage": "xtabs: the right-hand side must be variables joined by '+'",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "the right-hand side has an empty term, such as two '+' signs in a row: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the weights are given both as the left-hand side and as the `weights` option",
@@ -281,7 +332,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "xtabs: give the weights as the left-hand side or as 'weights', not both"
+        "observedMessage": "xtabs: give the weights as the left-hand side or as 'weights', not both",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "the weights are given both as the left-hand side and as the `weights` option: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a `weights` array does not have one value per row",
@@ -312,7 +368,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "xtabs: the weights must have one value per row"
+        "observedMessage": "xtabs: the weights must have one value per row",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "a `weights` array does not have one value per row: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a variable named in the formula is not a column of the data frame",
@@ -340,7 +401,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "xtabs: object 'y' not found"
+        "observedMessage": "xtabs: object 'y' not found",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "a variable named in the formula is not a column of the data frame: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the variables named in the formula have different lengths",
@@ -367,7 +433,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "xtabs: the variables must have the same length"
+        "observedMessage": "xtabs: the variables must have the same length",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "the variables named in the formula have different lengths: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -557,7 +628,9 @@
       "test/core129tables.test.ts",
       "test/format1442.test.ts",
       "test/fuzz1351-descriptive-tables.test.ts",
-      "test/guide07.test.ts"
+      "test/guide07.test.ts",
+      "test/levels146Same.test.ts",
+      "test/levels146Widen.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/descriptive.json",

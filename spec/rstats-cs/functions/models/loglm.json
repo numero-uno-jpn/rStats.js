@@ -138,21 +138,36 @@
               },
               {
                 "id": "levels",
-                "type": "typescript-type",
+                "type": "level-list-map",
                 "required": false,
-                "tsType": "Record<string, readonly string[]>",
-                "description": "The order of the levels of factors of a data frame (default: sorted).",
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The order of the levels of factors of a data frame (default: sorted, a column of numbers numerically).",
                 "conditional": "always",
-                "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "keys": [
+                  {
+                    "keysFrom": "data",
+                    "appliesTo": "a factor (a column of the data frame)",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": {
+                        "min": 1
+                      },
+                      "meaning": "ordered"
+                    },
+                    "description": "The order of its levels in the table.",
+                    "role": "group",
+                    "provenance": "llm"
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
-                  "tsType": "typescript",
-                  "type": "typescript"
+                  "tsType": "typescript"
                 }
               }
             ],
@@ -169,6 +184,21 @@
           }
         ],
         "tsSignature": "(formula: string, data: ArrayTable | DataFrame | NestedTable, options?: LoglmOptions): LoglmResult",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "group",
+            "acceptedScales": [
+              "nominal",
+              "ordinal",
+              "binary"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -193,7 +223,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -249,7 +292,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'start' and 'table' must be same length"
+        "observedMessage": "'start' and 'table' must be same length",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The expected number of table cells is the product of the entries in the table's dimension vector. The DSL has no vector reduction/product or indexed access to multiply all dimension entries.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a data frame is given and the formula has no left-hand side holding the frequencies",
@@ -281,7 +329,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "a data frame needs the frequencies on the left of the formula"
+        "observedMessage": "a data frame needs the frequencies on the left of the formula",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "loglm condition 1 (a data frame is given and the formula has no left-hand side holding the frequencies): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the frequency variable named on the left of the formula is not in the data frame",
@@ -309,7 +362,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "object 'z' not found"
+        "observedMessage": "object 'z' not found",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "loglm condition 2 (the frequency variable named on the left of the formula is not in the data frame): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a variable named in the formula is not in the data frame",
@@ -337,7 +395,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "object 'h' not found"
+        "observedMessage": "object 'h' not found",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "loglm condition 3 (a variable named in the formula is not in the data frame): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a frequency in the data frame is negative",
@@ -365,7 +428,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the counts must be non-negative numbers"
+        "observedMessage": "the counts must be non-negative numbers",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The frequency column is named by the formula's response term, so the relevant values are not available under a fixed data-frame path. The DSL cannot parse the formula and dynamically select that column.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a factor value is not among the levels given in options.levels",
@@ -400,7 +468,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "level of g not in 'levels'"
+        "observedMessage": "level of g not in 'levels'",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The factor values in formula-selected data columns must be checked for membership in options.levels. The DSL has no dynamic formula-column lookup or elementwise membership predicate.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not recognised by loglm",
@@ -443,7 +516,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for loglm (known: start, eps, iter, levels)"
+        "observedMessage": "unknown option 'foo' for loglm (known: start, eps, iter, levels)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -627,9 +705,12 @@
     "tests": [
       "test/check1351Fixes-p3b.test.ts",
       "test/cs145Lib.test.ts",
+      "test/dataUsage146.test.ts",
       "test/degenerate134-models2.test.ts",
       "test/edge116117Third.test.ts",
       "test/fuzz1351-regression-loglin.test.ts",
+      "test/levels146Same.test.ts",
+      "test/levels146Widen.test.ts",
       "test/levelsOrder1451.test.ts",
       "test/loglin.test.ts",
       "test/regression117Edge.test.ts",

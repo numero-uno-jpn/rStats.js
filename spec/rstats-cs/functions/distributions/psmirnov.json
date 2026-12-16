@@ -470,7 +470,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "psmirnov: 'sizes' must be two sample sizes"
+        "observedMessage": "psmirnov: 'sizes' must be two sample sizes",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "length(sizes) != 2",
+          "requires": [
+            "sizes"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a sample size is not a positive integer",
@@ -492,7 +505,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "psmirnov: the sample sizes must be positive integers"
+        "observedMessage": "psmirnov: the sample sizes must be positive integers",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allInteger(sizes) or not allNonNegativeFinite(sizes)",
+          "requires": [
+            "sizes"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a sample size is zero",
@@ -514,7 +539,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "psmirnov: the sample sizes must be positive integers"
+        "observedMessage": "psmirnov: the sample sizes must be positive integers",
+        "preflight": {
+          "overloads": [
+            "sig-01",
+            "sig-02"
+          ],
+          "expression": "length(sizes) == 2 and countNonZero(sizes) < 2",
+          "requires": [
+            "sizes"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alternative is not one of the three allowed strings",
@@ -539,7 +577,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "psmirnov: 'alternative' must be \"two.sided\", \"less\" or \"greater\""
+        "observedMessage": "psmirnov: 'alternative' must be \"two.sided\", \"less\" or \"greater\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "psmirnov condition 3 (alternative is not one of the three allowed strings): the alternative argument is a finite set of supported hypothesis labels and belongs in the ordinary form-choice validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "z is given but its length is not m + n",
@@ -568,7 +611,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "psmirnov: 'z' must have m + n values"
+        "observedMessage": "psmirnov: 'z' must have m + n values",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "z must have length m+n, but m and n are the two elements of the sizes vector. The DSL cannot index that vector or reduce its entries to calculate m+n.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "an option name is not recognised",
@@ -593,7 +641,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for psmirnov (known: z, alternative, exact, lowerTail, logP)"
+        "observedMessage": "unknown option 'foo' for psmirnov (known: z, alternative, exact, lowerTail, logP)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition is an option-choice or primitive field validation already handled by the form validator.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -279,7 +279,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'k' must be in {1, 2, ..  2}"
+        "observedMessage": "'k' must be in {1, 2, ..  2}",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The lower bound on k is scalar, but the upper bound depends on the number of objects represented by the distance object. That object count is not exposed as a stable scalar path.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "p is not finite or is not positive",
@@ -316,7 +321,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'p' must be positive"
+        "observedMessage": "'p' must be positive",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isFinite(options.p) and options.p > 0)",
+          "requires": [
+            "options.p"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "maxit is not an integer or is negative",
@@ -353,7 +370,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'maxit' must be non-negative"
+        "observedMessage": "'maxit' must be non-negative",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isInteger(options.maxit) or options.maxit < 0",
+          "requires": [
+            "options.maxit"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "tol is not finite or is not positive",
@@ -390,7 +419,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'tol' must be positive"
+        "observedMessage": "'tol' must be positive",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not (isFinite(options.tol) and options.tol > 0)",
+          "requires": [
+            "options.tol"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the dissimilarities contain NA or infinite values and no initial configuration options.y is given",
@@ -429,7 +470,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "isoMDS condition 4 (the dissimilarities contain NA or infinite values and no initial configuration options.y is given): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.y does not have n rows each with k columns",
@@ -470,7 +516,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "isoMDS condition 5 (options.y does not have n rows each with k columns): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.y contains a non-finite value",
@@ -521,7 +572,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not allFinite(options.y)",
+          "requires": [
+            "options.y"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -704,6 +767,7 @@
       "test/ca-acf-sammon-numerics.test.ts",
       "test/check1351Fixes-p2g.test.ts",
       "test/degenerate134-mvsmooth.test.ts",
+      "test/formatB2146-stage1.test.ts",
       "test/fuzz1351-multivariate-mds.test.ts",
       "test/isoMDS.test.ts",
       "test/resultWarnings134.test.ts"

@@ -223,7 +223,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -254,7 +267,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "incorrect length of 'x'"
+        "observedMessage": "incorrect length of 'x'",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(x) < 1 or length(x) > 2",
+          "requires": [
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a count in x is not a nonnegative integer",
@@ -272,7 +297,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' must be finite, nonnegative, and integer"
+        "observedMessage": "'x' must be finite, nonnegative, and integer",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The poissonTest condition depends on the derived quantity count, x, nonnegative, integer after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'x' must be finite, nonnegative, and integer\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "T has a different length from x",
@@ -298,7 +328,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'x' and 'T' have incompatible length"
+        "observedMessage": "'x' and 'T' have incompatible length",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The poissonTest condition depends on the derived quantity T, different, length, x after an analysis-specific transformation or numerical calculation. The fixed DSL has no operation for that derivation (including its boundary/rounding rule), so it cannot decide the guard that produced \"'x' and 'T' have incompatible length\" from the raw arguments alone.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a time base in T is zero or negative",
@@ -319,7 +354,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'T' must be positive"
+        "observedMessage": "'T' must be positive",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "options.T accepts either one number or a vector with one time base per count. The DSL's scalar comparison cannot test each vector element; allNonNegativeFinite also permits zero, while combining it with countNonZero would conflate this condition with non-finite values.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "r is negative",
@@ -340,7 +380,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'r' must be a single positive number"
+        "observedMessage": "'r' must be a single positive number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.r < 0",
+          "requires": [
+            "options.r"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alternative is a string that does not match exactly one option",
@@ -361,7 +413,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid alternative \"up\" (expected \"two.sided\", \"less\" or \"greater\")"
+        "observedMessage": "invalid alternative \"up\" (expected \"two.sided\", \"less\" or \"greater\")",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "alternative is a string that does not match exactly one option: this requires data-structure inspection or a computation outside the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alternative is null",
@@ -381,7 +438,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "poissonTest condition 6: alternative is explicitly null. Null is not one of the supported alternative labels, so the ordinary form-choice validator must reject it before the function is called.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
@@ -625,6 +687,7 @@
   },
   "verification": {
     "tests": [
+      "test/dataUsage146.test.ts",
       "test/degenerate134-htest.test.ts",
       "test/fuzz135-htest.test.ts",
       "test/htest-basic.test.ts",

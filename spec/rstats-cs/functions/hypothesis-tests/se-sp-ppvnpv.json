@@ -154,10 +154,22 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "covariate",
+                "acceptedScales": [
+                  "continuous",
+                  "ordinal",
+                  "binary",
+                  "nominal"
+                ],
+                "notes": [
+                  "Semantic evidence: Censoring weights: `\"marginal\"` (default, Kaplan-Meier), `\"cox\"` or `\"aalen\"` (models of the censoring with the\nmarker and `otherMarkers` as covariates)."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "acceptedValues": "typescript",
                   "conditional": "llm",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -175,9 +187,21 @@
                 "conditional": "weighting == \"cox\" or weighting == \"aalen\"",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "dataRole": "covariate",
+                "acceptedScales": [
+                  "continuous",
+                  "ordinal",
+                  "binary",
+                  "nominal"
+                ],
+                "notes": [
+                  "Semantic evidence: Further covariates of the censoring model (one row per subject), for `\"cox\"` and `\"aalen\"`."
+                ],
                 "provenance": {
+                  "acceptedScales": "llm",
                   "conditional": "verified",
                   "constraints": "llm",
+                  "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -243,7 +267,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -292,7 +329,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'cutpoint' must be a number"
+        "observedMessage": "'cutpoint' must be a number",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The seSpPPVNPV condition is based on the retained set after cutpoint, NaN, number are filtered or paired. A flat finite-count/missingness check cannot reproduce this function's row-wise omission and alignment rule without risking a false warning; the observed outcome is \"'cutpoint' must be a number\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "iid is true while weighting is not marginal",
@@ -349,7 +391,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "weighting must be marginal for computing the iid representation (as R)"
+        "observedMessage": "weighting must be marginal for computing the iid representation (as R)",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The seSpPPVNPV condition concerns iid, while, weighting, marginal in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"weighting must be marginal for computing the iid representation (as R)\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options contains a name that is not a known option",
@@ -388,7 +435,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for seSpPPVNPV (known: times, cause, weighting, otherMarkers, iid)"
+        "observedMessage": "unknown option 'foo' for seSpPPVNPV (known: times, cause, weighting, otherMarkers, iid)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

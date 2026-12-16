@@ -55,6 +55,30 @@
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame): Record<string, number>",
+        "columnRoles": [
+          {
+            "selector": {
+              "kind": "formula-side",
+              "side": "left"
+            },
+            "role": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "provenance": "llm"
+          },
+          {
+            "selector": {
+              "kind": "formula-term-column",
+              "side": "right"
+            },
+            "role": "predictor",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "provenance": "llm"
+          }
+        ],
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -120,7 +144,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "getInitial: the formula needs a self-starting model (SSlogis, SSmicmen, ...)"
+        "observedMessage": "getInitial: the formula needs a self-starting model (SSlogis, SSmicmen, ...)",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "getInitial condition 0 (the formula does not contain a self-starting model (an SS... call)): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the response y is constant over more than one row",
@@ -154,7 +183,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "getInitial: the response is constant: the parameters of the curve are not identified"
+        "observedMessage": "getInitial: the response is constant: the parameters of the curve are not identified",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "getInitial condition 1 (the response y is constant over more than one row): the check requires inspecting collection contents, dimensions, or row/column relationships.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

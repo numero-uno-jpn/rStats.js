@@ -24,8 +24,17 @@
             "description": "Observed time series; missing values are skipped by the filter.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Observed time series; missing values are skipped by the filter."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -225,7 +234,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "kalmanLike condition 0 (the model has inconsistent shapes (for example Z has a different length from the state dimension implied by T)): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.nit is neither -1 nor 0",
@@ -279,7 +293,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'nit' must be -1 or 0"
+        "observedMessage": "'nit' must be -1 or 0",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "kalmanLike condition 1 (options.nit is neither -1 nor 0): the check requires enumerating or validating dynamic object keys.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

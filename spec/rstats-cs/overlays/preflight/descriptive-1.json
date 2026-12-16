@@ -1,0 +1,2351 @@
+{
+  "formatVersion": "0.1.0",
+  "functions": [
+    {
+      "function": "addmargins",
+      "file": "functions/descriptive/addmargins.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an unknown key is present in the table argument",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "an unknown key is present in the table argument: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "an unknown option name is given in options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "an unknown option name is given in options: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "aggregate",
+      "file": "functions/descriptive/aggregate.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the formula argument is not a string",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The formula overload requires formula to be a string; enforce the argument's primitive string type in the ordinary overload/schema validator."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the formula has no '~'",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "the formula has no '~': this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the left-hand side of the formula is not a variable, cbind(...) of variables, or '.'",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "the left-hand side of the formula is not a variable, cbind(...) of variables, or '.': this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "the data argument of the formula form is not an object of columns",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The formula overload requires data to be an object of columns; enforce the data-frame/container type in the ordinary schema validator."
+          }
+        },
+        {
+          "index": 4,
+          "when": "the data-frame form is given an x that is not an object",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The data-frame overload requires x to be an object of columns; enforce the data-frame/container type in the ordinary schema validator."
+          }
+        },
+        {
+          "index": 5,
+          "when": "the by argument names no grouping column",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "the by argument names no grouping column: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 6,
+          "when": "the variables of the formula have different lengths",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "the variables of the formula have different lengths: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "boxplotStats",
+      "file": "functions/descriptive/boxplot-stats.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "coef is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.coef < 0",
+            "requires": [
+              "options.coef"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "coef is NaN (the check fails for NaN as well)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.coef)",
+            "requires": [
+              "options.coef"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "bwNrd",
+      "file": "functions/descriptive/bw-nrd.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the sample has fewer than 2 values",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) < 2",
+            "requires": [
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "the sample contains a missing value",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "the sample contains an infinite value",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "bwNrd0",
+      "file": "functions/descriptive/bw-nrd0.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x has fewer than 2 values",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) < 2",
+            "requires": [
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "x contains a missing value",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "x contains an infinite value",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "completeCases",
+      "file": "functions/descriptive/complete-cases.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "no argument is given, so the number of cases cannot be determined",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "For completeCases, the verifier could not establish that this guard stays false on valid input: the trigger-side result was false, but at least one baseline result was unknown. The expression `length(args) == 0` has no demonstrated safe separation for \"no argument is given, so the number of cases cannot be determined\", so it is withdrawn to avoid an uncertain preflight warning."
+          }
+        },
+        {
+          "index": 1,
+          "when": "two arguments have different numbers of rows",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "two arguments have different numbers of rows: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "cor",
+      "file": "functions/descriptive/cor.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x and y have incompatible numbers of observations",
+          "preflight": {
+            "overloads": [
+              "two-vectors"
+            ],
+            "expression": "not sameLength(x, y)",
+            "requires": [
+              "x",
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "a matrix-like input has rows with different lengths",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "a matrix-like input has rows with different lengths: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "method or use is invalid or an ambiguous abbreviation",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "method or use is invalid or an ambiguous abbreviation: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "use is all.obs and any input contains NaN",
+          "preflight": {
+            "overloads": [
+              "two-vectors"
+            ],
+            "expression": "options.use == \"all.obs\" and (anyMissing(x) or anyMissing(y))",
+            "requires": [
+              "x",
+              "y",
+              "options.use"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "use is complete.obs and no complete observations remain",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "use is complete.obs and no complete observations remain: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "options contains a key other than method or use",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        },
+        {
+          "index": 6,
+          "when": "x is a vector and y is omitted",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "When x is a vector, y is required; enforce this conditional required-argument rule in the ordinary overload validator (the matrix overload may omit y)."
+          }
+        }
+      ]
+    },
+    {
+      "function": "cov",
+      "file": "functions/descriptive/cov.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x and y have incompatible numbers of observations",
+          "preflight": {
+            "overloads": [
+              "two-vectors"
+            ],
+            "expression": "not sameLength(x, y)",
+            "requires": [
+              "x",
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "a matrix-like input has rows with different lengths",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "a matrix-like input has rows with different lengths: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "method or use is invalid or an ambiguous abbreviation",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "method or use is invalid or an ambiguous abbreviation: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "use is all.obs and any input contains NaN",
+          "preflight": {
+            "overloads": [
+              "two-vectors"
+            ],
+            "expression": "options.use == \"all.obs\" and (anyMissing(x) or anyMissing(y))",
+            "requires": [
+              "x",
+              "y",
+              "options.use"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "use is complete.obs and no complete observations remain",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "use is complete.obs and no complete observations remain: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "options contains a key other than method or use",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        },
+        {
+          "index": 6,
+          "when": "x is a vector and y is omitted",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "When x is a vector, y is required; enforce this conditional required-argument rule in the ordinary overload validator (the matrix overload may omit y)."
+          }
+        },
+        {
+          "index": 7,
+          "when": "use is pairwise.complete.obs and method is not pearson",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "cusum",
+      "file": "functions/descriptive/cusum.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "headStart is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.headStart < 0",
+            "requires": [
+              "options.headStart"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "headStart is not less than decisionInterval (default 5)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.headStart >= options.decisionInterval",
+            "requires": [
+              "options.headStart",
+              "options.decisionInterval"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "an unrecognised option name is given",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "an unrecognised option name is given: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "cut",
+      "file": "functions/descriptive/cut.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "breaks is a number of intervals less than 2",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "breaks < 2",
+            "requires": [
+              "breaks"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "fewer than 2 break points remain after NaN values are dropped",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "fewer than 2 break points remain after NaN values are dropped: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "break points contain a duplicate value",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyDuplicated(breaks)",
+            "requires": [
+              "breaks"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "the range of x is not finite when breaks is a number of intervals",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "cv",
+      "file": "functions/descriptive/cv.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not recognised by cv",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "density",
+      "file": "functions/descriptive/density.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x contains a missing value and naRm is false",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x) and options.naRm == false",
+            "requires": [
+              "x",
+              "options.naRm"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "fewer than 2 values are given and the bandwidth is automatic",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) < 2 and (options.bw == null or not isFinite(options.bw))",
+            "requires": [
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "bw is a number that is not positive",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.bw <= 0",
+            "requires": [
+              "options.bw"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "bw names an unsupported rule such as ucv",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "bw names an unsupported rule such as ucv: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "kernel is not a known kernel name or unique prefix",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "kernel is not a known kernel name or unique prefix: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "a weight is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "weights and x have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not sameLength(x, options.weights)",
+            "requires": [
+              "x",
+              "options.weights"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 7,
+          "when": "from is not finite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.from)",
+            "requires": [
+              "options.from"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "diff",
+      "file": "functions/descriptive/diff.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "lag or differences is not an integer greater than or equal to 1",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "lag and differences must be positive integers; enforce these numeric range/integer constraints in the ordinary argument validator rather than a preflight expression (the recorded condition has no verified trigger)."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options contains a key other than lag or differences",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "ecdf",
+      "file": "functions/descriptive/ecdf.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x has no non-missing values after NaN values are dropped (for example, an empty array)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "allMissing(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "ewmaSmooth",
+      "file": "functions/descriptive/ewma-smooth.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x and y have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) != length(y)",
+            "requires": [
+              "x",
+              "y"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "lambda is greater than 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.lambda > 1",
+            "requires": [
+              "options.lambda"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "lambda is less than 0",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.lambda < 0",
+            "requires": [
+              "options.lambda"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "lambda is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.lambda)",
+            "requires": [
+              "options.lambda"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "ewma",
+      "file": "functions/descriptive/ewma.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "lambda is greater than 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.lambda > 1",
+            "requires": [
+              "options.lambda"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "lambda is less than 0",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.lambda < 0",
+            "requires": [
+              "options.lambda"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "options contains a name that is not an ewma option",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "findInterval",
+      "file": "functions/descriptive/find-interval.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "vec is not sorted in non-decreasing order",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "vec is not sorted in non-decreasing order: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "vec contains a NaN element",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "anyMissing(vec)",
+            "requires": [
+              "vec"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "an unknown option name is given",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "an unknown option name is given: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "fromRows",
+      "file": "functions/descriptive/from-rows.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not recognised",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a row value is an object, array or other non-scalar value",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "a row value is an object, array or other non-scalar value: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "one column mixes numbers and strings",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "one column mixes numbers and strings: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "ftable",
+      "file": "functions/descriptive/ftable.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a dimension appears in both rowVars and colVars",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "a dimension appears in both rowVars and colVars: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options contains a key that ftable does not recognise",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "hist",
+      "file": "functions/descriptive/hist.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "breaks is an array with fewer than two break points",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(options.breaks) < 2",
+            "requires": [
+              "options.breaks"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "a numeric break point is NaN or infinite",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For hist, the verifier could not establish that this guard stays false on valid input: the trigger-side result was true, but at least one baseline result was unknown. The expression `options.breaks != null and not allFinite(options.breaks)` has no demonstrated safe separation for \"a numeric break point is NaN or infinite\", so it is withdrawn to avoid an uncertain preflight warning."
+          }
+        },
+        {
+          "index": 2,
+          "when": "breaks is a string that is not one of the supported rules",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 3,
+          "when": "the number of cells is less than 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.breaks < 1",
+            "requires": [
+              "options.breaks"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "some finite values of x fall outside the given break points",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "some finite values of x fall outside the given break points: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "IQR",
+      "file": "functions/descriptive/iqr.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "type is not an integer in 1..9",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The type option is a bounded method selector and is handled by the form's choice and range validation."
+          }
+        },
+        {
+          "index": 1,
+          "when": "x contains NaN and naRm is false",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for IQR#1 evaluates false under `options.naRm == false and anyMissing(x)`, so the expression misses the observed condition \"x contains NaN and naRm is false\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
+          }
+        },
+        {
+          "index": 2,
+          "when": "options contains a key other than type or naRm",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "kurtosis",
+      "file": "functions/descriptive/kurtosis.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.type is not 1, 2 or 3",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.type != 1 and options.type != 2 and options.type != 3",
+            "requires": [
+              "options.type"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "options.type is 2 and fewer than 4 complete observations remain",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "options.type is 2 and fewer than 4 complete observations remain: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "lowess",
+      "file": "functions/descriptive/lowess.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x and y have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) != length(y)",
+            "requires": [
+              "x",
+              "y"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "the input has no points",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) == 0 or length(y) == 0",
+            "requires": [
+              "x",
+              "y"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "the span f is not positive",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.f) or options.f <= 0",
+            "requires": [
+              "options.f"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "iter is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.iter) or options.iter < 0",
+            "requires": [
+              "options.iter"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "delta is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.delta) or options.delta < 0",
+            "requires": [
+              "options.delta"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "a value of y is missing (NaN)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(y)",
+            "requires": [
+              "y"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "a value of x is infinite",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x)",
+            "requires": [
+              "x"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "mad",
+      "file": "functions/descriptive/mad.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "both low and high are set to true",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.low == true and options.high == true",
+            "requires": [
+              "options.low",
+              "options.high"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "low is set for an even count and fewer than k non-missing deviations exist, here the x has a missing value with naRm not set so no deviations are non-missing",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "low is set for an even count and fewer than k non-missing deviations exist, here the x has a missing value with naRm not set so no deviations are non-missing: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "low is set for an empty sample so that k = 0",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) == 0 and options.low == true",
+            "requires": [
+              "x",
+              "options.low"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "mean",
+      "file": "functions/descriptive/mean.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "trim is NaN or is not a number",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The trim input's primitive numeric type and scalar shape are covered by ordinary form validation; no verified trigger is available for a separate expression."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options contains a key other than trim or naRm",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "medianChart",
+      "file": "functions/descriptive/median-chart.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "values and groups have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(values) != length(groups)",
+            "requires": [
+              "values",
+              "groups"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "subgroups have unequal sizes",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "subgroups have unequal sizes: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the subgroup size is 1 (below 2)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "the subgroup size is 1 (below 2): this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "the subgroup size is 11 (above 10)",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "the subgroup size is 11 (above 10): this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "median",
+      "file": "functions/descriptive/median.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "medpolish",
+      "file": "functions/descriptive/medpolish.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the rows of x do not all have the same length",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "the rows of x do not all have the same length: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "maxiter is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.maxiter < 0 or not isInteger(options.maxiter)",
+            "requires": [
+              "options.maxiter"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "x contains a missing value and naRm is false",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x) and options.naRm == false",
+            "requires": [
+              "x",
+              "options.naRm"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "x contains an infinite value and naRm is false",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(x) and options.naRm == false",
+            "requires": [
+              "x",
+              "options.naRm"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "merge",
+      "file": "functions/descriptive/merge.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "byX and byY have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(options.byX) != length(options.byY)",
+            "requires": [
+              "options.byX",
+              "options.byY"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "mqcc",
+      "file": "functions/descriptive/mqcc.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the data is an empty list",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(data) == 0",
+            "requires": [
+              "data"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "the first subgroup or matrix in the data has no elements",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "the first subgroup or matrix in the data has no elements: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "type is \"T2\" but the data is not a list with one matrix per variable",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "type is \"T2\" but the data is not a list with one matrix per variable: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "the confidence level is not in the open interval (0, 1)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(options.confidenceLevel) and options.confidenceLevel > 0 and options.confidenceLevel < 1)",
+            "requires": [
+              "options.confidenceLevel"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "ocCurves",
+      "file": "functions/descriptive/oc-curves.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the chart is an individual-measurements chart (xbar.one) or a g chart",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for ocCurves#0 evaluates false under `chart.type == \"xbar.one\" or chart.type == \"g\"`, so the expression misses the observed condition \"the chart is an individual-measurements chart (xbar.one) or a g chart\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the chart's group sizes are not all equal",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "the chart's group sizes are not all equal: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the grid of points for the curve would exceed 1e6 points because the chart's center is too large",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "the grid of points for the curve would exceed 1e6 points because the chart's center is too large: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pivotLonger",
+      "file": "functions/descriptive/pivot-longer.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "cols selects no column",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.cols != null and length(options.cols) == 0",
+            "requires": [
+              "options.cols"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "a selected column named in cols does not exist in data",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "a selected column named in cols does not exist in data: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "namesTo contains \".value\" more than once",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "namesTo contains \".value\" more than once: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "two pivoted columns give the same value column for one key",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "two pivoted columns give the same value column for one key: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "pivotWider",
+      "file": "functions/descriptive/pivot-wider.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "a column named in data is missing from the data frame",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "a column named in data is missing from the data frame: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "an idCols column is also a namesFrom column",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "an idCols column is also a namesFrom column: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "several rows fill the same cell and no valuesFn is given for that value column",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "several rows fill the same cell and no valuesFn is given for that value column: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "valuesFill is a string but the value column is numeric",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "valuesFill is a string but the value column is numeric: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "ppoints",
+      "file": "functions/descriptive/ppoints.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the count is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "n < 0",
+            "requires": [
+              "n"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "the count is not finite (NaN or infinite)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(n)",
+            "requires": [
+              "n"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "pretty",
+      "file": "functions/descriptive/pretty.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options.n is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.n)",
+            "requires": [
+              "options.n"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "options.n is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.n < 0",
+            "requires": [
+              "options.n"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "options.n is 2^31 or more in absolute value",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.n >= 2147483648 or options.n <= -2147483648",
+            "requires": [
+              "options.n"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "options.minN is greater than n (default 5)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.minN > options.n",
+            "requires": [
+              "options.minN",
+              "options.n"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "options.minN is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.minN)",
+            "requires": [
+              "options.minN"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 5,
+          "when": "options.shrinkSml is zero",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.shrinkSml == 0",
+            "requires": [
+              "options.shrinkSml"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 6,
+          "when": "options.highUBias is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.highUBias < 0",
+            "requires": [
+              "options.highUBias"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 7,
+          "when": "options.u5Bias is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.u5Bias < 0",
+            "requires": [
+              "options.u5Bias"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "processCapability",
+      "file": "functions/descriptive/process-capability.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the chart is not an xbar or xbar.one chart",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for processCapability#0 evaluates false under `chart.type != \"xbar\" and chart.type != \"xbar.one\"`, so the expression misses the observed condition \"the chart is not an xbar or xbar.one chart\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
+          }
+        },
+        {
+          "index": 1,
+          "when": "specLimits does not have exactly two elements",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(specLimits) != 2",
+            "requires": [
+              "specLimits"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "both specification limits are NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "allMissing(specLimits)",
+            "requires": [
+              "specLimits"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "confidenceLevel is not strictly between 0 and 1",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.confidenceLevel <= 0 or options.confidenceLevel >= 1",
+            "requires": [
+              "options.confidenceLevel"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "qccGroups",
+      "file": "functions/descriptive/qcc-groups.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "data and sample have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(data) != length(sample)",
+            "requires": [
+              "data",
+              "sample"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "qcc",
+      "file": "functions/descriptive/qcc.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the chart type is not one of the listed types",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "an xbar, R or S chart is given data that is not a matrix (one row per group)",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "an xbar, R or S chart is given data that is not a matrix (one row per group): this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "sizes are not given for a p chart",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "sizes are not given for a p chart: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a c chart is given group sizes that are not all equal",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.type == \"c\" and countDistinct(options.sizes) > 1",
+            "requires": [
+              "options.type",
+              "options.sizes"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 4,
+          "when": "newdata does not have the same form (matrix or vector) as data",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "newdata does not have the same form (matrix or vector) as data: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "newdata is given for a p chart without newsizes",
+          "preflightUnsupported": {
+            "code": "requires-fit",
+            "description": "newdata is given for a p chart without newsizes: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 6,
+          "when": "confidenceLevel is not in the open interval (0, 1)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.confidenceLevel <= 0 or options.confidenceLevel >= 1",
+            "requires": [
+              "options.confidenceLevel"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 7,
+          "when": "nsigmas is not positive and neither confidenceLevel nor limits is given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "nsigmas is not positive and neither confidenceLevel nor limits is given: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qqline",
+      "file": "functions/descriptive/qqline.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "y contains no value that is not missing",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "allMissing(y)",
+            "requires": [
+              "y"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "probs has a length other than two",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(options.probs) != 2",
+            "requires": [
+              "options.probs"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "a probability in probs lies outside [0, 1]",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "a probability in probs lies outside [0, 1]: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "qqnorm",
+      "file": "functions/descriptive/qqnorm.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "y contains no value that is not missing, for example when every element is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "allMissing(y)",
+            "requires": [
+              "y"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "y is an empty sample",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(y) == 0",
+            "requires": [
+              "y"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "quantile",
+      "file": "functions/descriptive/quantile.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "type is not an integer in 1..9",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The type option is a bounded method selector and is handled by the form's choice and range validation."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a probability is outside [0, 1] by more than 100 machine epsilons",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "The recorded error trigger for quantile#1 evaluates false under `probs < -0.00000000000002220446049250313 or probs > 1.00000000000002220446049250313`, so the expression misses the observed condition \"a probability is outside [0, 1] by more than 100 machine epsilons\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
+          }
+        },
+        {
+          "index": 2,
+          "when": "x contains NaN and naRm is false",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for quantile#2 evaluates false under `options.naRm == false and anyMissing(x)`, so the expression misses the observed condition \"x contains NaN and naRm is false\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
+          }
+        },
+        {
+          "index": 3,
+          "when": "options contains a key other than type or naRm",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "range",
+      "file": "functions/descriptive/range.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "rank",
+      "file": "functions/descriptive/rank.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "tiesMethod is not a supported value or an unambiguous prefix",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "tiesMethod is not a supported value or an unambiguous prefix: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options contains a key other than tiesMethod or naLast",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "scale",
+      "file": "functions/descriptive/scale.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the rows of the matrix do not all have the same length",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "the rows of the matrix do not all have the same length: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options.center is an array whose length differs from the number of columns of x",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The expected length is the number of columns in matrix x, which is the length of each nested row; the DSL cannot index a row or inspect all row lengths to derive that column count."
+          }
+        },
+        {
+          "index": 2,
+          "when": "options.scale is an array whose length differs from the number of columns of x",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The expected length is the number of columns in matrix x, which is the length of each nested row; the DSL cannot index a row or inspect all row lengths to derive that column count."
+          }
+        }
+      ]
+    },
+    {
+      "function": "sd",
+      "file": "functions/descriptive/sd.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "shewhartRules",
+      "file": "functions/descriptive/shewhart-rules.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "runLength is not a positive integer (zero here)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.runLength < 1 or not isInteger(options.runLength)",
+            "requires": [
+              "options.runLength"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "runLength is not an integer (fractional here)",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isInteger(options.runLength)",
+            "requires": [
+              "options.runLength"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 2,
+          "when": "runLength is NaN",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.runLength)",
+            "requires": [
+              "options.runLength"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "the limits argument contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "the limits argument contains an unknown key: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "skewness",
+      "file": "functions/descriptive/skewness.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "type is not 1, 2 or 3",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.type != 1 and options.type != 2 and options.type != 3",
+            "requires": [
+              "options.type"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "type is 2 and fewer than 3 complete observations remain",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "type is 2 and fewer than 3 complete observations remain: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "options contains a name that is not a known option",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "split",
+      "file": "functions/descriptive/split.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x is neither an array nor a data frame (a non-object or null value)",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "with several factors, two combinations of levels join to the same group name with the separator",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "with several factors, two combinations of levels join to the same group name with the separator: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "subset",
+      "file": "functions/descriptive/subset.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "keep is a mask whose length differs from the number of rows in data",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The mask length must be compared with the row count of a data-frame object. The DSL has no data-frame row-count accessor, and length(data) would count columns rather than rows."
+          }
+        },
+        {
+          "index": 1,
+          "when": "options.select names a column that is not in data",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "options.select names a column that is not in data: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "sum",
+      "file": "functions/descriptive/sum.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "table",
+      "file": "functions/descriptive/table.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "useNA is given as null",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "useNA cannot be null; validate it as one of the documented literals no, ifany, or always in the ordinary form-choice control."
+          }
+        },
+        {
+          "index": 1,
+          "when": "useNA is a string other than \"no\", \"ifany\" or \"always\"",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "useNA must be one of the documented literals no, ifany, or always; validate it with the ordinary form-choice control."
+          }
+        }
+      ]
+    },
+    {
+      "function": "tabulate",
+      "file": "functions/descriptive/tabulate.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "nbins is null",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for tabulate#0 evaluates false under `nbins == null`, so the expression misses the observed condition \"nbins is null\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
+          }
+        },
+        {
+          "index": 1,
+          "when": "nbins is NaN",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "nbins must be a finite nonnegative integer; enforce the numeric type/range/integer constraint in the ordinary argument validator rather than conflating NaN with Infinity."
+          }
+        },
+        {
+          "index": 2,
+          "when": "nbins truncated towards 0 is negative",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "nbins <= -1",
+            "requires": [
+              "nbins"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 3,
+          "when": "nbins is 2^31 or larger",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "nbins >= 2147483648",
+            "requires": [
+              "nbins"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        }
+      ]
+    },
+    {
+      "function": "variance",
+      "file": "functions/descriptive/variance.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "options contains an unknown key",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "weightedMean",
+      "file": "functions/descriptive/weighted-mean.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "x and w have different lengths",
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(x) != length(w)",
+            "requires": [
+              "x",
+              "w"
+            ],
+            "status": "verified",
+            "certainty": "deterministic"
+          }
+        },
+        {
+          "index": 1,
+          "when": "an option name is not recognised",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+          }
+        }
+      ]
+    },
+    {
+      "function": "xtabs",
+      "file": "functions/descriptive/xtabs.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the formula has more than one '~' so it does not split into a left side and a right side",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "the formula has more than one '~' so it does not split into a left side and a right side: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the right-hand side has an empty term, such as two '+' signs in a row",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "the right-hand side has an empty term, such as two '+' signs in a row: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "the weights are given both as the left-hand side and as the `weights` option",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "the weights are given both as the left-hand side and as the `weights` option: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "a `weights` array does not have one value per row",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "a `weights` array does not have one value per row: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 4,
+          "when": "a variable named in the formula is not a column of the data frame",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "a variable named in the formula is not a column of the data frame: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        },
+        {
+          "index": 5,
+          "when": "the variables named in the formula have different lengths",
+          "preflightUnsupported": {
+            "code": "requires-computation",
+            "description": "the variables named in the formula have different lengths: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL."
+          }
+        }
+      ]
+    }
+  ]
+}

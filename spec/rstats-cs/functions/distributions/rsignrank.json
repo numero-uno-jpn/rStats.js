@@ -128,7 +128,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "n must be less than 2^27 (134217728)"
+        "observedMessage": "n must be less than 2^27 (134217728)",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "n >= 134217728",
+          "requires": [
+            "n"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

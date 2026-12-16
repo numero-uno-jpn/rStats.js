@@ -179,7 +179,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -226,7 +239,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "fit must be a result returned by glmer"
+        "observedMessage": "fit must be a result returned by glmer",
+        "preflightUnsupported": {
+          "code": "requires-fit",
+          "description": "The input must be a fitted glmer result; determining the fit class and required model components requires inspecting the fitted object.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

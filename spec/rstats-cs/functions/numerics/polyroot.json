@@ -92,7 +92,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid polynomial coefficient"
+        "observedMessage": "invalid polynomial coefficient",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "anyMissing(z)",
+          "requires": [
+            "z"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a coefficient is infinite",
@@ -115,7 +127,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid polynomial coefficient"
+        "observedMessage": "invalid polynomial coefficient",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "polyroot condition 1 concerns an infinite polynomial coefficient. The available aggregate finite check also rejects NaN; the missing-value check cannot isolate Infinity when both occur in the coefficient vector, so a safe exact guard is unavailable.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

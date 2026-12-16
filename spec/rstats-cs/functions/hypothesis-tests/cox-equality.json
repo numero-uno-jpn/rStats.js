@@ -200,7 +200,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "coxEquality: 'alpha' must be strictly between 0 and 1"
+        "observedMessage": "coxEquality: 'alpha' must be strictly between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "alpha <= 0 or alpha >= 1",
+          "requires": [
+            "alpha"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "beta is not strictly between 0 and 1",
@@ -222,7 +234,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "coxEquality: 'beta' must be strictly between 0 and 1"
+        "observedMessage": "coxEquality: 'beta' must be strictly between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "beta <= 0 or beta >= 1",
+          "requires": [
+            "beta"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "loghr is not a finite number (NaN or infinite)",
@@ -246,7 +270,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "coxEquality: 'loghr' must be a finite number"
+        "observedMessage": "coxEquality: 'loghr' must be a finite number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(loghr)",
+          "requires": [
+            "loghr"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "p1 is not strictly between 0 and 1",
@@ -268,7 +304,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "coxEquality: 'p1' must be strictly between 0 and 1"
+        "observedMessage": "coxEquality: 'p1' must be strictly between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "p1 <= 0 or p1 >= 1",
+          "requires": [
+            "p1"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "d is 0 (not a probability in (0, 1])",
@@ -290,7 +338,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "coxEquality: 'd' must be a probability in (0, 1]"
+        "observedMessage": "coxEquality: 'd' must be a probability in (0, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "d <= 0",
+          "requires": [
+            "d"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "d is greater than 1",
@@ -312,7 +372,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "coxEquality: 'd' must be a probability in (0, 1]"
+        "observedMessage": "coxEquality: 'd' must be a probability in (0, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "d > 1",
+          "requires": [
+            "d"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

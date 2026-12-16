@@ -80,7 +80,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -131,7 +144,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'tol' for rlmSummary (known: )"
+        "observedMessage": "unknown option 'tol' for rlmSummary (known: )",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The `rlmSummary` options object contains an undeclared key; validate option names against the function's declared option set before invocation.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

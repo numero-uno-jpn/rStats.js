@@ -24,8 +24,17 @@
             "description": "First sample, or the response values for a one-sample / paired test.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: First sample, or the response values for a one-sample / paired test."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -361,7 +370,20 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
@@ -392,7 +414,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "sigmaX (the known standard deviation of x) is required"
+        "observedMessage": "sigmaX (the known standard deviation of x) is required",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "For a one-sample z-test, `sigmaX` is required; validate the required standard-deviation option after resolving whether the second positional argument is a sample or an options object.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a second sample is given without sigmaY",
@@ -422,7 +449,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "sigmaX and sigmaY are both required for two samples"
+        "observedMessage": "sigmaX and sigmaY are both required for two samples",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "For a two-sample z-test, `sigmaY` is required when a second sample is supplied; validate this conditional option requirement after resolving the overloaded second argument.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a known standard deviation is zero or negative",
@@ -450,7 +482,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "sigmaX and sigmaY must be positive finite numbers"
+        "observedMessage": "sigmaX and sigmaY must be positive finite numbers",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "(y.sigmaX != null and y.sigmaX <= 0) or (y.sigmaY != null and y.sigmaY <= 0) or (options.sigmaX != null and options.sigmaX <= 0) or (options.sigmaY != null and options.sigmaY <= 0)",
+          "requires": [
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "mu is NaN",
@@ -480,7 +524,12 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflightUnsupported": {
+          "code": "data-unavailable",
+          "description": "zTest condition 3 (mu is NaN): the needed value is not available through a stable, named input path in this overload.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "alternative is not one of the allowed names or unambiguous abbreviations",
@@ -509,7 +558,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid alternative \"up\" (expected \"two.sided\", \"less\" or \"greater\")"
+        "observedMessage": "invalid alternative \"up\" (expected \"two.sided\", \"less\" or \"greater\")",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "alternative must be one of the supported z-test alternatives or an unambiguous abbreviation; validate it with the ordinary form-choice control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "confLevel lies outside the interval from 0 to 1",
@@ -538,7 +592,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "confLevel must be between 0 and 1"
+        "observedMessage": "confLevel must be between 0 and 1",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "(y.confLevel != null and (not isFinite(y.confLevel) or y.confLevel < 0 or y.confLevel > 1)) or (options.confLevel != null and (not isFinite(options.confLevel) or options.confLevel < 0 or options.confLevel > 1))",
+          "requires": [
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x has fewer than 3 non-missing values",
@@ -565,7 +631,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "x needs at least 3 non-missing values"
+        "observedMessage": "x needs at least 3 non-missing values",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "zTest condition 6 (x has fewer than 3 non-missing values): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "y has fewer than 3 non-missing values",
@@ -595,7 +666,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "y needs at least 3 non-missing values"
+        "observedMessage": "y needs at least 3 non-missing values",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "zTest condition 7 (y has fewer than 3 non-missing values): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

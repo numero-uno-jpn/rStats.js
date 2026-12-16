@@ -190,7 +190,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'k' must be positive"
+        "observedMessage": "'k' must be positive",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "k < 0",
+          "requires": [
+            "k"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a missing value is present and naAction is \"fail\"",
@@ -218,7 +230,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "runmed(x, .., na.action=\"na.fail\"): have NAs starting at x[2]"
+        "observedMessage": "runmed(x, .., na.action=\"na.fail\"): have NAs starting at x[2]",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "runmed condition 1 (a missing value is present and naAction is \"fail\"): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "k is NaN",
@@ -243,7 +260,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'k' must be a number"
+        "observedMessage": "'k' must be a number",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "runmed condition 2 (k is NaN): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "endrule is not \"median\", \"keep\" or \"constant\"",
@@ -269,7 +291,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'endrule' must be \"median\", \"keep\" or \"constant\""
+        "observedMessage": "'endrule' must be \"median\", \"keep\" or \"constant\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The `endrule` option accepts only \"median\", \"keep\", or \"constant\"; validate this finite choice set with the ordinary form control.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "naAction is not one of the four listed values",
@@ -295,7 +322,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown 'naAction' \"zap\""
+        "observedMessage": "unknown 'naAction' \"zap\"",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

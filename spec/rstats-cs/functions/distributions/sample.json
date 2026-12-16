@@ -176,7 +176,21 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "cannot take a sample larger than the population when replace is false"
+        "observedMessage": "cannot take a sample larger than the population when replace is false",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.replace == false and options.size > length(x)",
+          "requires": [
+            "options.replace",
+            "options.size",
+            "x"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.size is negative (at or below -1)",
@@ -201,7 +215,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "size must be a non-negative number"
+        "observedMessage": "size must be a non-negative number",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.size <= -1",
+          "requires": [
+            "options.size"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.size is not a finite number",
@@ -227,7 +253,19 @@
           "trigger": "llm",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not isFinite(options.size)",
+          "requires": [
+            "options.size"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.replace is null",
@@ -252,7 +290,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "invalid 'replace' argument"
+        "observedMessage": "invalid 'replace' argument",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition is an option-choice or primitive field validation already handled by the form validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.prob has a different length from x",
@@ -281,7 +324,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "prob must have length n"
+        "observedMessage": "prob must have length n",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "not sameLength(x, options.prob)",
+          "requires": [
+            "x",
+            "options.prob"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "x is empty and a positive sample size is requested",
@@ -302,7 +358,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "cannot take a sample from an empty population"
+        "observedMessage": "cannot take a sample from an empty population",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(x) == 0 and options.size > 0",
+          "requires": [
+            "x",
+            "options.size"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.size is 2^31 or more while options.prob is given",
@@ -333,7 +402,20 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "size must be less than 2^31 with prob"
+        "observedMessage": "size must be less than 2^31 with prob",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.size >= 2147483648 and options.prob != null",
+          "requires": [
+            "options.size",
+            "options.prob"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -24,8 +24,17 @@
             "description": "Numeric sample used to calculate the reference line.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: Numeric sample used to calculate the reference line."
+            ],
             "provenance": {
+              "acceptedScales": "llm",
               "constraints": "llm",
+              "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -213,7 +222,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "y is empty or has only NAs"
+        "observedMessage": "y is empty or has only NAs",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "allMissing(y)",
+          "requires": [
+            "y"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "probs has a length other than two",
@@ -240,7 +261,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'probs' must be two probabilities in [0, 1]"
+        "observedMessage": "'probs' must be two probabilities in [0, 1]",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "length(options.probs) != 2",
+          "requires": [
+            "options.probs"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a probability in probs lies outside [0, 1]",
@@ -268,7 +301,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'probs' must be two probabilities in [0, 1]"
+        "observedMessage": "'probs' must be two probabilities in [0, 1]",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "a probability in probs lies outside [0, 1]: this requires data-shape inspection, dynamic column lookup, or computation not supported by the restricted preflight DSL.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

@@ -169,7 +169,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown option 'foo' for rgamma (known: rate, scale)"
+        "observedMessage": "unknown option 'foo' for rgamma (known: rate, scale)",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "rgamma accepts only rate and scale option keys; reject every other key in the ordinary option-schema validator.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],

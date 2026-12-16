@@ -242,7 +242,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "neither 'x' nor 'covmat' supplied"
+        "observedMessage": "neither 'x' nor 'covmat' supplied",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The factanal condition compares neither, data, matrix, nor across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"neither 'x' nor 'covmat' supplied\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the analysis has fewer than three variables",
@@ -273,7 +278,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "factor analysis requires at least three variables"
+        "observedMessage": "factor analysis requires at least three variables",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "For factanal, analysis, fewer, three, variables must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"factor analysis requires at least three variables\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the number of factors is not a positive integer",
@@ -311,7 +321,19 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'factors' must be a positive integer"
+        "observedMessage": "'factors' must be a positive integer",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "factors < 1 or not isInteger(factors)",
+          "requires": [
+            "factors"
+          ],
+          "status": "pending",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        }
       },
       {
         "when": "the requested number of factors leaves negative degrees of freedom",
@@ -349,7 +371,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "3 factors are too many for 3 variables"
+        "observedMessage": "3 factors are too many for 3 variables",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For factanal, requested, number, factors, leaves must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"3 factors are too many for 3 variables\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "factor scores are requested together with covmat instead of x",
@@ -388,7 +415,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "requested scores without an 'x' matrix"
+        "observedMessage": "requested scores without an 'x' matrix",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "For factanal, factor, scores, requested, together must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"requested scores without an 'x' matrix\".",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.covmat is not symmetric",
@@ -426,7 +458,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "'covmat' must be symmetric"
+        "observedMessage": "'covmat' must be symmetric",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The factanal condition compares options.covmat, symmetric across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"'covmat' must be symmetric\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "a diagonal element of options.covmat is not positive",
@@ -464,7 +501,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "the diagonal of 'covmat' must be positive"
+        "observedMessage": "the diagonal of 'covmat' must be positive",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The factanal condition compares diagonal, element, options.covmat, positive across nested rows, columns, or corresponding cells. The permitted predicates can inspect aggregate values but cannot iterate over row shapes or pairwise matrix coordinates; the structural failure \"the diagonal of 'covmat' must be positive\" therefore remains in the function validator.",
+          "provenance": "llm"
+        }
       },
       {
         "when": "options.rotation is not one of the allowed rotations",
@@ -503,7 +545,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5",
-        "observedMessage": "unknown rotation 'oblimin'"
+        "observedMessage": "unknown rotation 'oblimin'",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
+          "provenance": "llm"
+        }
       }
     ],
     "warnings": [],
