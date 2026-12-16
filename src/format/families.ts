@@ -479,4 +479,67 @@ const medpolish: Family = {
   },
 };
 
-export const FAMILIES: readonly Family[] = [power, htest, mixed, coxph, survfit, survdiff, rma, emmGrid, emmSummary, arima, prcomp, rArray, medpolish, model];
+// ---------------------------------------------------------------------------------------------------------------
+// GLM summaries: named coefficient rows; covariance matrices remain available through full output
+
+const glmSummary: Family = {
+  name: "glmSummary",
+  test: (x) => isStrArray(x.coefNames) && isNumArray(x.estimate) && isNumArray(x.stdError) &&
+    isNumArray(x.statistic) && isNumArray(x.pValue) &&
+    [x.estimate, x.stdError, x.statistic, x.pValue].every((v) => (v as ArrayLike<number>).length === (x.coefNames as string[]).length),
+  layout(x, ctx) {
+    const names = x.coefNames as string[];
+    const estimate = x.estimate as ArrayLike<number>;
+    const se = x.stdError as ArrayLike<number>;
+    const statistic = x.statistic as ArrayLike<number>;
+    const p = x.pValue as ArrayLike<number>;
+    const statisticName = typeof x.statisticName === "string" ? x.statisticName : "statistic";
+    return {
+      head: [{
+        type: "table",
+        title: msg("coefficients"),
+        columns: [{ label: "estimate" }, { label: "stdError" }, { term: statisticName }, { label: "pValue" }],
+        rowNames: [...names],
+        cells: names.map((_, i) => [ctx.num(estimate[i]!), ctx.num(se[i]!), ctx.num(statistic[i]!), ctx.pval(p[i]!)]),
+      }],
+      // The covariance matrices are intentionally not consumed: the generic walk keeps them out of the brief
+      // display but makes them available with { full: true }.
+      used: new Set(["coefNames", "estimate", "stdError", "statistic", "pValue", "statisticName"]),
+    };
+  },
+};
+
+// ---------------------------------------------------------------------------------------------------------------
+// Forecasts: point forecasts and the lower/upper interval for each requested level
+
+const forecast: Family = {
+  name: "forecast",
+  test: (x) => isNumArray(x.mean) && isMatrix(x.lower) && isMatrix(x.upper) && isNumArray(x.level) &&
+    x.lower.length === x.mean.length && x.upper.length === x.mean.length &&
+    x.lower.every((r) => r.length === x.level.length) && x.upper.every((r) => r.length === x.level.length),
+  layout(x, ctx) {
+    const mean = x.mean as ArrayLike<number>;
+    const lower = x.lower as ArrayLike<number>[];
+    const upper = x.upper as ArrayLike<number>[];
+    const levels = Array.from(x.level as ArrayLike<number>);
+    const index = isNumArray(x.time) && x.time.length === mean.length ? Array.from(x.time, String) :
+      isNumArray(x.index) && x.index.length === mean.length ? Array.from(x.index, String) :
+      Array.from({ length: mean.length }, (_, i) => String(i + 1));
+    const columns: Text[] = [{ msg: "forecastPoint" }];
+    for (const level of levels) {
+      const label = String(level);
+      columns.push({ msg: "forecastLower", params: { level: label } }, { msg: "forecastUpper", params: { level: label } });
+    }
+    return {
+      head: [{
+        type: "table",
+        columns,
+        rowNames: index,
+        cells: Array.from(mean, (v, i) => [ctx.num(v), ...levels.flatMap((_, j) => [ctx.num(lower[i]![j]!), ctx.num(upper[i]![j]!)])]),
+      }],
+      used: new Set(["mean", "lower", "upper", "level", "time", "index"]),
+    };
+  },
+};
+
+export const FAMILIES: readonly Family[] = [power, htest, glmSummary, forecast, mixed, coxph, survfit, survdiff, rma, emmGrid, emmSummary, arima, prcomp, rArray, medpolish, model];
