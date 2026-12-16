@@ -309,17 +309,31 @@
         {
           "index": 0,
           "when": "frequency is zero or negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.frequency <= 0",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "frequency is NaN",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.frequency)",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -530,9 +544,16 @@
         {
           "index": 1,
           "when": "lag is NaN, so the check that lag is at least 0 fails",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.lag)",
+            "requires": [
+              "options.lag"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -712,9 +733,16 @@
         {
           "index": 1,
           "when": "options.frequency is zero, negative or NaN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not (isFinite(options.frequency) and options.frequency > 0)",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1112,9 +1140,16 @@
         {
           "index": 1,
           "when": "the horizon h is NaN",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.h)",
+            "requires": [
+              "options.h"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1252,9 +1287,17 @@
         {
           "index": 4,
           "when": "K is greater than frequency / 2",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.K > options.frequency / 2",
+            "requires": [
+              "options.K",
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1400,9 +1443,16 @@
         {
           "index": 1,
           "when": "nAhead is NaN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(nAhead)",
+            "requires": [
+              "nAhead"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1424,9 +1474,16 @@
         {
           "index": 4,
           "when": "h is NaN",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(mod.h)",
+            "requires": [
+              "mod.h"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -1608,25 +1665,46 @@
         {
           "index": 0,
           "when": "lag is NaN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(lag)",
+            "requires": [
+              "lag"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "lag is negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "lag < 0",
+            "requires": [
+              "lag"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 2,
           "when": "lag is not an integer",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isInteger(lag)",
+            "requires": [
+              "lag"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -1638,9 +1716,16 @@
         {
           "index": 0,
           "when": "order is NaN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(order)",
+            "requires": [
+              "order"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1676,9 +1761,17 @@
         {
           "index": 3,
           "when": "order is longer than the time series",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "order > length(x)",
+            "requires": [
+              "order",
+              "x"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -1896,17 +1989,31 @@
         {
           "index": 0,
           "when": "frequency is zero or negative (or NaN)",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.frequency <= 0 or not isFinite(options.frequency)",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "frequency is exactly 1",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.frequency == 1",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -1997,17 +2104,31 @@
         {
           "index": 0,
           "when": "nAhead is NaN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(nAhead)",
+            "requires": [
+              "nAhead"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "nAhead is null (NA), which is not documented as nullable",
-          "preflightUnsupported": {
-            "code": "choice-validation",
-            "description": "The condition is a finite option-choice or primitive field validation handled by ordinary form validation."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "nAhead == null",
+            "requires": [
+              "nAhead"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -2019,9 +2140,16 @@
         {
           "index": 0,
           "when": "nAhead is NaN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(nAhead)",
+            "requires": [
+              "nAhead"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2056,9 +2184,16 @@
         {
           "index": 1,
           "when": "nAhead is NaN, which fails the check that it is at least 1",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "No verified trigger invocation is available to ground a deterministic expression for this condition."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.nAhead)",
+            "requires": [
+              "options.nAhead"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2160,9 +2295,16 @@
         {
           "index": 0,
           "when": "frequency is 1 or less, or NaN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.frequency <= 1 or not isFinite(options.frequency)",
+            "requires": [
+              "options.frequency"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2375,9 +2517,16 @@
         {
           "index": 2,
           "when": "p is NaN",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(p)",
+            "requires": [
+              "p"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -2584,9 +2733,16 @@
         {
           "index": 0,
           "when": "span is a string other than \"cv\", or a number outside [0, 1]",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific semantic or structural inspection not safely expressible by the restricted DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.span != \"cv\" and not (isFinite(options.span) and options.span >= 0 and options.span <= 1)",
+            "requires": [
+              "options.span"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
