@@ -4,7 +4,7 @@
  * boolean operators, parentheses, and a fixed set of aggregate predicates.
  */
 const TOKEN = /\s*(?:([+-]?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(<=|>=|==|!=|<|>)|([A-Za-z_$][A-Za-z0-9_$]*(?:\.[A-Za-z_$][A-Za-z0-9_$]*)*)|(\()|(\))|(,))/gy;
-const FUNCTIONS = new Set(["length","isFinite","allFinite","allNonNegativeFinite","isInteger","allInteger"]);
+const FUNCTIONS = new Set(["length","isFinite","allFinite","allNonNegativeFinite","isInteger","allInteger","sameLength","allLess","countDistinct","allMissing","anyDuplicated"]);
 export function parsePreflightExpression(source) {
   if (typeof source !== "string" || !source.trim()) throw new SyntaxError("Expression must be a non-empty string");
   const sourceText = source.trim();
@@ -43,8 +43,9 @@ export function parsePreflightExpression(source) {
       if (!FUNCTIONS.has(token.value)) throw new SyntaxError("Unsupported predicate: " + token.value);
       const args = [];
       if (!accept("right")) { args.push(disjunction()); while (accept("comma")) args.push(disjunction()); expect("right"); }
-      if (args.length !== 1) throw new SyntaxError(token.value + " expects one argument");
-      return { kind: "call", name: token.value, argument: args[0] };
+      const expected = ["sameLength", "allLess"].includes(token.value) ? 2 : 1;
+      if (args.length !== expected) throw new SyntaxError(token.value + " expects " + expected + " argument(s)");
+      return { kind: "call", name: token.value, arguments: args };
     }
     if (token.value.split(".").some((part) => ["__proto__","prototype","constructor"].includes(part))) throw new SyntaxError("Unsafe input path");
     return { kind: "path", path: token.value };
@@ -80,23 +81,36 @@ function evaluateNode(node, context) {
   if (node.kind === "or") return triOr(evaluateNode(node.left, context), evaluateNode(node.right, context));
   if (node.kind === "compare") {
     const a = evaluateNode(node.left, context), b = evaluateNode(node.right, context);
-    if (a === undefined || b === undefined || a === null || b === null) return undefined;
+    if (a === undefined || b === undefined) return undefined;
+    if (a === null || b === null) {
+      if (node.operator === "==") return a === b;
+      if (node.operator === "!=") return a !== b;
+      return undefined;
+    }
     switch (node.operator) {
       case "<": return a < b; case "<=": return a <= b; case ">": return a > b; case ">=": return a >= b;
       case "==": return Object.is(a, b); case "!=": return !Object.is(a, b); default: return undefined;
     }
   }
   if (node.kind === "call") {
-    const value = evaluateNode(node.argument, context);
-    if (value === undefined || value === null) return undefined;
+    const values = node.arguments.map((argument) => evaluateNode(argument, context));
+    const value = values[0];
+    if (value === undefined) return undefined;
     const list = Array.isArray(value) || ArrayBuffer.isView(value) ? Array.from(value) : null;
+    const second = values[1];
+    const secondList = Array.isArray(second) || ArrayBuffer.isView(second) ? Array.from(second) : null;
     switch (node.name) {
-      case "length": return typeof value === "string" || list ? value.length : undefined;
+      case "length": return value === null ? undefined : typeof value === "string" || list ? value.length : (typeof value === "number" || typeof value === "boolean" ? 1 : undefined);
       case "isFinite": return typeof value === "number" ? Number.isFinite(value) : undefined;
-      case "allFinite": return list ? list.every((item) => typeof item === "number" && Number.isFinite(item)) : undefined;
+      case "allFinite": return list ? list.every((item) => Array.isArray(item) || ArrayBuffer.isView(item) ? evaluateNode({ kind: "call", name: "allFinite", arguments: [{ kind: "literal", value: item }] }, context) === true : typeof item === "number" && Number.isFinite(item)) : undefined;
       case "allNonNegativeFinite": return list ? list.every((item) => typeof item === "number" && Number.isFinite(item) && item >= 0) : undefined;
       case "isInteger": return typeof value === "number" ? Number.isInteger(value) : undefined;
       case "allInteger": return list ? list.every((item) => typeof item === "number" && Number.isInteger(item)) : undefined;
+      case "sameLength": return list && secondList ? list.length === secondList.length : undefined;
+      case "allLess": return list && secondList && list.length === secondList.length ? list.every((item, index) => typeof item === "number" && typeof secondList[index] === "number" && item < secondList[index]) : undefined;
+      case "countDistinct": return list ? new Set(list).size : undefined;
+      case "allMissing": return list ? list.every((item) => item === null || item === undefined || (typeof item === "number" && Number.isNaN(item))) : undefined;
+      case "anyDuplicated": return list ? list.some((item, index) => list.findIndex((candidate) => Object.is(candidate, item) || (typeof candidate === "number" && Number.isNaN(candidate) && typeof item === "number" && Number.isNaN(item))) !== index) : undefined;
       default: return undefined;
     }
   }
@@ -113,6 +127,6 @@ function hasPath(context, path) {
 export function evaluatePreflightExpression(expression, context = {}, options = {}) {
   const ast = typeof expression === "string" ? parsePreflightExpression(expression) : expression;
   // An omitted optional input means its condition cannot apply; an explicitly present but unreadable value stays unknown.
-  if ((options.requires ?? []).some((path) => !hasPath(context, path))) return false;
+  if ((options.requires ?? []).some((path) => !hasPath(context, path) || readPath(context, path) === undefined)) return false;
   return evaluateNode(ast, context);
 }

@@ -564,7 +564,9 @@ try {
     const spec = await readJson(entry.spec);
     for (const overload of spec.contract?.overloads ?? []) {
       for (const arg of overload.arguments ?? []) checkSemanticDescriptor(arg, entry.spec + "/" + overload.id + "/" + arg.id);
-      const formulaArguments = (overload.arguments ?? []).filter((arg) => arg.type === "formula" || (arg.type === "string" && /formula/i.test(arg.description ?? "")));
+      const args = overload.arguments ?? [];
+      const hasFormulaIdWithDataFrame = args.some((arg) => arg.id === "formula") && args.some((arg) => arg.type === "data-frame");
+      const formulaArguments = args.filter((arg) => arg.type === "formula" || (arg.type === "string" && /formula/i.test(arg.description ?? "")) || (arg.id === "formula" && hasFormulaIdWithDataFrame));
       if ((overload.columnRoles?.length ?? 0) > 0 && formulaArguments.length === 0) fail(`${entry.spec}/${overload.id}: columnRoles requires a formula argument`);
       for (const role of overload.columnRoles ?? []) {
         if (!DATA_ROLES.has(role.role)) fail(`${entry.spec}/${overload.id}: unknown column role ${role.role}`);

@@ -13,4 +13,13 @@ assert.equal(evaluatePreflightExpression("not allFinite(options.weights)", { opt
 assert.throws(() => parsePreflightExpression("process.exit()"), SyntaxError);
 assert.throws(() => parsePreflightExpression("value.constructor"), SyntaxError);
 assert.throws(() => parsePreflightExpression("unknownPredicate(value)"), /Unsupported predicate/);
+assert.equal(evaluatePreflightExpression("not sameLength(a, b)", { a: [1, 2], b: [1] }), true);
+assert.equal(evaluatePreflightExpression("sameLength(a, b)", { a: [1], b: [2] }), true);
+assert.equal(evaluatePreflightExpression("allLess(a, b)", { a: [1, 2], b: [2, 3] }), true);
+assert.equal(evaluatePreflightExpression("countDistinct(x) == 2", { x: ["a", "b", "a"] }), true);
+assert.equal(evaluatePreflightExpression("allMissing(x)", { x: [NaN, null] }), true);
+assert.equal(evaluatePreflightExpression("anyDuplicated(x)", { x: [1, 2, 1] }), true);
+assert.equal(evaluatePreflightExpression("options.x != null", { options: { x: null } }), false);
+assert.equal(evaluatePreflightExpression("length(x) == 1", { x: 2 }), true);
+assert.equal(evaluatePreflightExpression("n < 1", { n: undefined }, { requires: ["n"] }), false);
 console.log("preflight expression self-tests passed");
