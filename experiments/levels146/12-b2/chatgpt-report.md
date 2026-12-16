@@ -43,3 +43,5 @@
 
 - 補完: trimfill・meta・metainf/metacum の見出しを英語・日本語・簡体字に追加。studlab の行名を pooled/individual/leave-one-out/cumulative/filled の表示に反映。
 - クリーンルーム補足: 公開ヘルプを検索した際、検索結果に別パッケージのソースコード抜粋が混入したため、その抜粋は読まず、実装根拠にも使用していない。
+
+- 見直し: 研究ラベルの入力は trimfill・metapropGlmm にも対応。trimfill は元データのうち実際に採用した研究だけを補完後の配列に対応させる。metaSubgroup・metainf・metacum の共通オプションも長さを検査する。側の語は8言語のラベルで表示。
