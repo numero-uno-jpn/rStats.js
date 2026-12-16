@@ -10,7 +10,7 @@
           "when": "digits is not a whole number from 1 to 22 (here 0)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific structural or semantic inspection that is not safely expressible with the current fixed-path DSL."
+            "description": "format condition 0 (digits is not a whole number from 1 to 22 (here 0)): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -18,7 +18,7 @@
           "when": "digits is not a whole number from 1 to 22 (here a fraction)",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific structural or semantic inspection that is not safely expressible with the current fixed-path DSL."
+            "description": "format condition 1 (digits is not a whole number from 1 to 22 (here a fraction)): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -41,7 +41,7 @@
           "when": "locale is given as a string instead of a locale object",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific structural or semantic inspection that is not safely expressible with the current fixed-path DSL."
+            "description": "format condition 3 (locale is given as a string instead of a locale object): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -63,7 +63,7 @@
           "when": "digits is not a whole number from 1 to 22",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific structural or semantic inspection that is not safely expressible with the current fixed-path DSL."
+            "description": "print condition 0 (digits is not a whole number from 1 to 22): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -71,7 +71,7 @@
           "when": "digits is NaN",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific structural or semantic inspection that is not safely expressible with the current fixed-path DSL."
+            "description": "print condition 1 (digits is NaN): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -95,7 +95,7 @@
           "when": "a field of the locale object is not a known locale key",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific structural or semantic inspection that is not safely expressible with the current fixed-path DSL."
+            "description": "print condition 4 (a field of the locale object is not a known locale key): the check requires enumerating or validating dynamic object keys."
           }
         }
       ]
@@ -125,7 +125,7 @@
           "when": "text is an object with a key that resolveText does not know",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific structural or semantic inspection that is not safely expressible with the current fixed-path DSL."
+            "description": "resolveText condition 2 (text is an object with a key that resolveText does not know): the check requires enumerating or validating dynamic object keys."
           }
         }
       ]
@@ -139,7 +139,7 @@
           "when": "digits is a non-integer or outside 1 to 22",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific structural or semantic inspection that is not safely expressible with the current fixed-path DSL."
+            "description": "toBlocks condition 0 (digits is a non-integer or outside 1 to 22): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -147,7 +147,7 @@
           "when": "digits is NaN",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific structural or semantic inspection that is not safely expressible with the current fixed-path DSL."
+            "description": "toBlocks condition 1 (digits is NaN): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
           }
         },
         {
@@ -163,7 +163,7 @@
           "when": "locale is a string rather than a locale object",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires domain-specific structural or semantic inspection that is not safely expressible with the current fixed-path DSL."
+            "description": "toBlocks condition 3 (locale is a string rather than a locale object): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
