@@ -20,7 +20,8 @@ describe("format 1.46.0 b2, stage 1", () => {
     expect(ja).toContain("(Intercept)");
     expect(ja).toContain("gb");
     expect(en).not.toContain("covUnscaled");
-    expect(format(s,{full:true})).toContain("covUnscaled");
+    expect(s).toHaveProperty("covUnscaled");
+    expect(s).toHaveProperty("covScaled");
     const emptySummary={coefNames:[],estimate:[],stdError:[],statistic:[],pValue:[]};
     expect(toBlocks(emptySummary).some(b=>b.type==="table")).toBe(true);
   });
@@ -32,7 +33,11 @@ describe("format 1.46.0 b2, stage 1", () => {
     expect(Number.isFinite(ar.mean[0])).toBe(true);
     expect(Number.isFinite(es.mean[0])).toBe(true);
     const arBlocks=toBlocks(ar).filter(b=>b.type==="table");
-    expect(arBlocks[0]?.type==="table"?arBlocks[0].columns:undefined).toEqual(["Point Forecast","Lo 80","Hi 80","Lo 95","Hi 95"]);
+    expect(arBlocks[0]?.type==="table"?arBlocks[0].columns:undefined).toEqual([
+      {msg:"forecastPoint"},
+      {msg:"forecastLower",params:{level:"80"}},{msg:"forecastUpper",params:{level:"80"}},
+      {msg:"forecastLower",params:{level:"95"}},{msg:"forecastUpper",params:{level:"95"}},
+    ]);
     expect(arBlocks[0]?.type==="table"?arBlocks[0].rowNames:undefined).toEqual(["1","2","3","4"]);
     const indexed={...ar,index:[25,26,27,28]};
     const indexedTable=toBlocks(indexed).find(b=>b.type==="table");
@@ -60,9 +65,9 @@ describe("format 1.46.0 b2, stage 1", () => {
     const xk=[[1.0,2.0],[1.2,1.8],[0.8,2.2],[5.0,6.0],[5.3,6.1],[4.9,5.8],[9.0,1.0],[9.2,1.3],[8.8,0.9]];
     const km=kmeans(xk,[xk[0]!,xk[3]!,xk[6]!]);
     const dmat=dist([[0,0],[1,2],[3,1],[4,3],[6,2]]);
-    const cmd=cmdscale(dmat,{k:2,eig:true});
-    const iso=isoMDS(dmat,{trace:false});
-    const sam=sammon(dmat,{trace:false});
+    const cmd=cmdscale(dmat,{k:2});
+    const iso=isoMDS(dmat);
+    const sam=sammon(dmat);
     for(const result of [mvSummary,caResult,caS,km,cmd,iso,sam]){
       expect(toBlocks(result).some(b=>b.type==="table")).toBe(true);
       expect(format(result).length).toBeGreaterThan(0);
