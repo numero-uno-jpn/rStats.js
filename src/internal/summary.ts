@@ -29,6 +29,7 @@
 
 import { ddAdd, ddDivNum, ddMul, ddSub, prodErrScaled, SPLITTER, type DD } from "../special/dd.js";
 import { isDoubleDouble } from "../special/dd.js";
+import type { DataDropReason, Usage } from "./dataUsage.js";
 
 /** Values read by the sums: an array, or the Float64Array of scaled values that a centering makes (1.37.1) */
 export type Values = readonly number[] | Float64Array;
@@ -1305,13 +1306,26 @@ export function tieCounts(x: readonly number[]): number[] {
   return out;
 }
 
-/** Array with NaN removed (R's x[!is.na(x)]) */
-export function dropNaN(x: readonly number[]): number[] {
+/**
+ * Array with NaN removed (R's x[!is.na(x)]). The positions removed are recorded in `sink` (dataUsage, 1.46.0) as
+ * missing values of `variable`.
+ */
+export function dropNaN(x: readonly number[], sink?: Usage, variable?: string): number[] {
+  if (sink !== undefined) x.forEach((v, i) => { if (Number.isNaN(v)) sink.drop(i, "missing", variable); });
   return x.filter((v) => !Number.isNaN(v));
 }
 
-/** Keep only the pairs where neither x nor y is NaN (R's complete.cases) */
-export function completePairs(x: readonly number[], y: readonly number[]): [number[], number[]] {
+/**
+ * Keep only the pairs where neither x nor y is NaN (R's complete.cases). The pairs removed are recorded in `sink`
+ * (dataUsage, 1.46.0) for `reason` (the variables `names`, the member missing)
+ */
+export function completePairs(
+  x: readonly number[],
+  y: readonly number[],
+  sink?: Usage,
+  reason: DataDropReason = "incompletePair",
+  names: readonly [string, string] = ["x", "y"],
+): [number[], number[]] {
   if (x.length !== y.length) throw new TypeError("x and y must have the same length");
   const a: number[] = [];
   const b: number[] = [];
@@ -1319,6 +1333,9 @@ export function completePairs(x: readonly number[], y: readonly number[]): [numb
     if (!Number.isNaN(x[i]!) && !Number.isNaN(y[i]!)) {
       a.push(x[i]!);
       b.push(y[i]!);
+    } else if (sink !== undefined) {
+      if (Number.isNaN(x[i]!)) sink.drop(i, reason, names[0]);
+      if (Number.isNaN(y[i]!)) sink.drop(i, reason, names[1]);
     }
   }
   return [a, b];

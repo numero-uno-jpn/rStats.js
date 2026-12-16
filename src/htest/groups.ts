@@ -9,6 +9,7 @@ import { checkLevelsKeys, levelComparator, levelText, numberLevels, orderedLevel
 import { compareCodePoints } from "../models/modelFrame.js";
 import type { Sample } from "./types.js";
 import { midpoint } from "../internal/extremes.js";
+import { Usage } from "../internal/dataUsage.js";
 
 /**
  * Group label: a number or a string. A missing label (NaN, or from JavaScript `null` or `undefined`) drops its
@@ -81,11 +82,19 @@ export function labelledGroups(
   g?: readonly GroupLabel[],
   emptyGroups: "drop" | "error" = "drop",
   order?: readonly string[],
-): LabelledGroups {
+): LabelledGroups & { usage: Usage } {
   if (g === undefined) {
     const list = x as readonly Sample[];
     if (list.length > 0 && typeof list[0] === "number") throw new TypeError("'g' is required when 'x' is a single sample");
-    const all = list.map((s) => Array.from(s).filter((v) => !Number.isNaN(v)));
+    // (dataUsage, 1.46.0: one part per sample of the list, named by its position, with its own row numbers)
+    const usage = Usage.ofSamples("row", Object.fromEntries(list.map((s, i) => [String(i + 1), s.length])));
+    const all = list.map((s, i) => {
+      const part = usage.sample(String(i + 1))!;
+      return Array.from(s).filter((v, j) => {
+        if (Number.isNaN(v)) part.drop(j, "missing", String(i + 1));
+        return !Number.isNaN(v);
+      });
+    });
     if (emptyGroups === "error" && all.some((s) => s.length === 0)) throw new RangeError("all groups must contain data");
     const labels: string[] = [];
     const groups: number[][] = [];
@@ -94,23 +103,40 @@ export function labelledGroups(
       labels.push(String(i + 1));
       groups.push(s);
     });
-    return { labels, groups };
+    return { labels, groups, usage };
   }
   const xs = Array.from(x as Sample);
   if (xs.length !== g.length) throw new RangeError("'x' and 'g' must have the same length");
   const gs = factorLabels(g);
   const byLabel = new Map<GroupLabel, number[]>();
+  // (dataUsage, 1.46.0: the input rows, and one part per group with the rows of its label)
+  const usage = new Usage("row", xs.length);
+  const rowsOf = new Map<GroupLabel, number[]>();
   for (let i = 0; i < xs.length; i++) {
     const v = xs[i]!;
     const l = gs[i]!;
-    if (Number.isNaN(v) || (typeof l === "number" && Number.isNaN(l))) continue;
+    const noLabel = typeof l === "number" && Number.isNaN(l);
+    if (Number.isNaN(v)) usage.drop(i, "missing", "x");
+    if (noLabel) usage.drop(i, "missingLabel", "g");
+    else {
+      let r = rowsOf.get(l);
+      if (r === undefined) rowsOf.set(l, (r = []));
+      r.push(i);
+    }
+    if (Number.isNaN(v) || noLabel) continue;
     let arr = byLabel.get(l);
     if (arr === undefined) byLabel.set(l, (arr = []));
     arr.push(v);
   }
   // (in the order of the levels given, 1.46.0, else sorted)
   const labels = Array.from(byLabel.keys()).sort(levelComparator(order, compareLabels));
-  return { labels: labels.map(levelText), groups: labels.map((l) => byLabel.get(l)!) };
+  // a label whose values are all missing has no group (nor part): its rows are counted at the top
+  for (const l of labels) {
+    const rows = rowsOf.get(l)!;
+    const part = usage.part(levelText(l), "row", rows.length);
+    for (const i of rows) if (Number.isNaN(xs[i]!)) part.drop(i, "missing", "x");
+  }
+  return { labels: labels.map(levelText), groups: labels.map((l) => byLabel.get(l)!), usage };
 }
 
 /** Normalise the two input forms to an array of non-empty groups with NaN removed (see {@link labelledGroups}) */
@@ -129,10 +155,14 @@ export function median(x: readonly number[]): number {
   return n % 2 === 1 ? s[(n - 1) / 2]! : midpoint(s[n / 2 - 1]!, s[n / 2]!);
 }
 
-/** Rows of a blocks x treatments table with any NaN dropped (R's complete.cases) */
-export function completeRows(y: readonly (readonly number[])[]): number[][] {
+/**
+ * Rows of a blocks x treatments table with any NaN dropped (R's complete.cases). The blocks dropped are recorded in
+ * `sink` (dataUsage, 1.46.0, unit "block") as incomplete blocks
+ */
+export function completeRows(y: readonly (readonly number[])[], sink?: Usage): number[][] {
   if (y.length === 0) throw new RangeError("'y' must have at least one row");
   const k = y[0]!.length;
   if (y.some((r) => r.length !== k)) throw new RangeError("all rows of 'y' must have the same length");
+  if (sink !== undefined) y.forEach((r, i) => { if (r.some((v) => Number.isNaN(v))) sink.drop(i, "incompleteBlock"); });
   return y.filter((r) => r.every((v) => !Number.isNaN(v))).map((r) => Array.from(r));
 }

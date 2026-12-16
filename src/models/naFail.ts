@@ -7,7 +7,8 @@
 
 import { dotColumns, parseFormula, type FormulaNode } from "./formula.js";
 import { exprVariables, type Expr } from "./formulaExpr.js";
-import { naActionOption } from "./naAction.js";
+import { frameRows, naActionOption } from "./naAction.js";
+import { Usage, withUsage, type DataUsage } from "../internal/dataUsage.js";
 
 /**
  * The option naAction of a test's formula form: checked, and with "fail" an error when a column of the data named in
@@ -70,4 +71,25 @@ function formulaColumns(formula: string, columns: readonly string[]): string[] {
   };
   walk(parsed.rhs);
   return columns.filter((c) => out.has(c));
+}
+
+/**
+ * Runs the data helper of a test's formula form (twoSampleData, kSampleData, ...) with a sink of dataUsage for the
+ * rows of the data (1.46.0), after the check of naAction "fail" on the columns. With "fail" a row left out for another
+ * reason is an error too: a value not among the levels given (R's factor() makes it NA, and na.fail stops) or a call
+ * whose value is missing (log of a negative number).
+ */
+export function testFormulaData<T>(formula: string, data: object, naAction: unknown, fn: string, f: () => T): { value: T; usage: Usage } {
+  testNaFail(formula, data, naAction, fn);
+  const usage = new Usage("row", -1);
+  const value = withUsage(usage, f);
+  if (usage.nInput < 0) usage.nInput = frameRows(data) ?? 0;
+  if (naActionOption(naAction, fn, false) === "fail" && usage.count > 0) throw new RangeError("missing values in object");
+  return { value, usage };
+}
+
+/** The counts of the rows of a paired test's formula form as pairs (each row a pair; a missing member: an incomplete pair) */
+export function asPairs(usage: Usage): DataUsage {
+  const u = usage.build();
+  return { ...u, unit: "pair", dropped: u.dropped.map((d) => (d.reason === "missing" ? { ...d, reason: "incompletePair" } : d)) };
 }

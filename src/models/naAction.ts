@@ -8,7 +8,7 @@
 // Provenance: written for rStats.js (1.43.0), from R's outputs (experiments/na143-probe1.R, na143-probe2.R) and the
 // help pages' text; no R source read. 1.46.0: the same rows give the fit's dataUsage (src/internal/dataUsage.ts).
 
-import { attachUsage, currentUsage, fitUsage, fullUsage, Usage, withUsage } from "../internal/dataUsage.js";
+import { attachUsage, currentUsage, fitUsage, fullUsage, Usage, withUsage, type DataUsageResult } from "../internal/dataUsage.js";
 
 
 /**
@@ -68,7 +68,7 @@ export interface TestNaActionOptions {
  *
  * @category Linear models and ANOVA
  */
-export interface NaActionResult {
+export interface NaActionResult extends DataUsageResult {
   /** The input rows left out for a missing value and the action (absent when none was left out). R's `na.action`. */
   naAction?: NaActionInfo;
 }

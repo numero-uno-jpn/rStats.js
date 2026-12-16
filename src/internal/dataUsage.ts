@@ -118,11 +118,30 @@ export class Usage {
   private readonly left = new Map<number, Left>();
   /** The parts (samples, groups, fits, subjects), by name, in order */
   readonly parts = new Map<string, Usage | DataUsage>();
+  /**
+   * Whether the input is the parts together (samples given apart: x and y, a list of samples), each part with its own
+   * row numbers: the counts are then the sums of the parts' and `dropped` lists the parts' (each with its variable)
+   */
+  private combined = false;
 
   constructor(
     readonly unit: DataUsageUnit,
     public nInput: number,
   ) {}
+
+  /** The counts of samples given apart (x and y, a list): one part per sample, named, with its own row numbers */
+  static ofSamples(unit: DataUsageUnit, samples: Readonly<Record<string, number>>): Usage {
+    const u = new Usage(unit, 0);
+    u.combined = true;
+    for (const [name, n] of Object.entries(samples)) u.part(name, unit, n);
+    return u;
+  }
+
+  /** The part named `name` made by part or ofSamples (undefined when there is none) */
+  sample(name: string): Usage | undefined {
+    const p = this.parts.get(name);
+    return p instanceof Usage ? p : undefined;
+  }
 
   /** Records that unit `row` (0-based) was left out for `reason`, by `variable` when known */
   drop(row: number, reason: DataDropReason, variable?: string): void {
@@ -155,6 +174,13 @@ export class Usage {
 
   /** The counts as a result's field */
   build(): DataUsage {
+    if (this.combined) {
+      const parts = Object.fromEntries([...this.parts].map(([k, p]) => [k, p instanceof Usage ? p.build() : p]));
+      const all = Object.entries(parts);
+      const dropped = all.flatMap(([k, p]) => p.dropped.map((d) => (d.variable === undefined ? { reason: d.reason, variable: k, count: d.count, rows: d.rows } : d)));
+      const sum = (f: (p: DataUsage) => number): number => all.reduce((a, [, p]) => a + f(p), 0);
+      return { unit: this.unit, nInput: sum((p) => p.nInput), nUsed: sum((p) => p.nUsed), dropped, parts };
+    }
     const rows = [...this.left.keys()].sort((a, b) => a - b);
     const groups = new Map<string, { left: Left; rows: number[] }>();
     for (const r of rows) {
