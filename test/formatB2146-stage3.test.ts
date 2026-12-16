@@ -33,6 +33,10 @@ describe("format 1.46.0 b2, stage 3", () => {
 
   it("back-transforms the reference OR by default and labels the log scale when disabled", () => {
     const m=metagen(TE,seTE,{sm:"OR",studlab});
+    expect(m.sm).toBe("OR");
+    const withoutMeasure=metagen(TE,seTE);
+    expect(withoutMeasure.sm).toBeUndefined();
+    expect(m["TE.common"]).toBe(withoutMeasure["TE.common"]);
     expect(format(m)).toContain(String(Number(Math.exp(m["TE.common"]).toFixed(4))));
     expect(format(m)).toContain("Heterogeneity");
     expect(format(m)).toContain("Test of heterogeneity");
