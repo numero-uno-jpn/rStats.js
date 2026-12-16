@@ -353,9 +353,9 @@ export function lda(formula: string, data: DataFrame, options?: LdaOptions & { C
  */
 export function lda(formula: string, data: DataFrame, options: LdaOptions & { CV: true }): LdaCVResult;
 export function lda(x: VectorOrMatrix | string, grouping: readonly GroupLabel[] | DataFrame, options: LdaOptions = {}): LdaFit | LdaCVResult {
+  checkOptions(options, LDA_KEYS, "lda"); // generated: option-keys.mjs
   // (dataUsage, 1.46.0: the rows of the data or the matrix, also for the leave-one-out classes)
   let ldaUsage: Usage | DataUsage | undefined;
-  checkOptions(options, LDA_KEYS, "lda"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["prior"]); // generated: na-normalize.mjs
   if (options.method !== undefined && options.method !== "moment") throw new RangeError("only method = 'moment' is supported");
