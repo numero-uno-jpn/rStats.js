@@ -739,6 +739,7 @@ const messages: Record<string, string> = {
   rmaFixed: "Modelo de efectos fijos (k = {k})",
   rmaRandom: "Modelo de efectos aleatorios (k = {k}; estimador de tau²: {method})",
   heterogeneityTest: "Prueba de heterogeneidad: Q(gl = {df}) = {value}, p = {p}",
+  metaHeterogeneityTest: "Prueba de heterogeneidad: Q(gl = {df}) = {value}, p = {p}",
   moderatorsTest: "Prueba de moderadores: QM(gl = {df}) = {value}, p = {p}",
   modelResults: "Resultados del modelo:",
   arimaFit: "sigma² = {sigma2}, logaritmo de verosimilitud = {loglik}, AIC = {aic}",
