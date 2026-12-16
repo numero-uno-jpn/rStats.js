@@ -888,7 +888,7 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "anyInfinite(options.tol)",
+            "expression": "not isFinite(options.tol) and not anyMissing(options.tol)",
             "requires": [
               "options.tol"
             ],

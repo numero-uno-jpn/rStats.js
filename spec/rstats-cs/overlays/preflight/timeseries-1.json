@@ -2923,16 +2923,9 @@
         {
           "index": 4,
           "when": "the series contains an infinite value",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "anyInfinite(x)",
-            "requires": [
-              "x"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "structTS condition 4 concerns an infinite series observation. The available aggregate finite check also rejects NaN; the missing-value check cannot isolate Infinity when both occur in the series, so a safe exact guard is unavailable."
           }
         },
         {

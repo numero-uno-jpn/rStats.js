@@ -155,16 +155,9 @@
         {
           "index": 3,
           "when": "the sum of y is infinite because y contains an infinite value",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "anyInfinite(y)",
-            "requires": [
-              "y"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "isoreg condition 3 concerns an infinite response value. The available aggregate finite check also rejects NaN; the missing-value check cannot isolate Infinity when both occur in y, so a safe exact guard is unavailable."
           }
         }
       ]

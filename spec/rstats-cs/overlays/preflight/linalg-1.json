@@ -229,16 +229,9 @@
         {
           "index": 3,
           "when": "x contains an infinite entry",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "anyInfinite(x)",
-            "requires": [
-              "x"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "eigen condition 3 examines whether the matrix contains an infinite entry. The available aggregate finite check also rejects NaN; the missing-value check cannot isolate Infinity when both occur in the matrix, so a safe exact guard is unavailable."
           }
         }
       ]
@@ -466,17 +459,9 @@
         {
           "index": 2,
           "when": "type is \"2\" and the matrix contains an infinite element",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "options.type == \"2\" and anyInfinite(x)",
-            "requires": [
-              "options.type",
-              "x"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "norm condition 2 applies only to type \"2\" and an infinite matrix entry. The available aggregate finite check also rejects NaN; the missing-value check cannot isolate Infinity when both occur, so a safe exact guard is unavailable."
           }
         }
       ]
@@ -713,7 +698,7 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "anyInfinite(options.tol)",
+            "expression": "not isFinite(options.tol) and not anyMissing(options.tol)",
             "requires": [
               "options.tol"
             ],
@@ -805,16 +790,9 @@
         {
           "index": 3,
           "when": "an entry is infinite",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "anyInfinite(x)",
-            "requires": [
-              "x"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "schur condition 3 is specific to an infinite matrix entry. The available aggregate finite check also rejects NaN; the missing-value check cannot isolate Infinity when both occur in the matrix, so a safe exact guard is unavailable."
           }
         }
       ]
@@ -854,7 +832,7 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "anyInfinite(from)",
+            "expression": "not isFinite(from) and not anyMissing(from)",
             "requires": [
               "from"
             ],
@@ -869,7 +847,7 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "anyInfinite(to) and options.by != null",
+            "expression": "not isFinite(to) and not anyMissing(to) and options.by != null",
             "requires": [
               "to",
               "options.by"
@@ -988,16 +966,9 @@
         {
           "index": 1,
           "when": "a matrix element is infinite",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "anyInfinite(x)",
-            "requires": [
-              "x"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "svd condition 1 is specific to an infinite matrix entry. The available aggregate finite check also rejects NaN; the missing-value check cannot isolate Infinity when both occur in the matrix, so a safe exact guard is unavailable."
           }
         },
         {

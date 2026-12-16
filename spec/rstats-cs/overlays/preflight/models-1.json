@@ -2288,16 +2288,9 @@
         {
           "index": 6,
           "when": "an offset value is infinite",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "anyInfinite(options.offset)",
-            "requires": [
-              "options.offset"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "polr condition 6 concerns an infinite offset value. The available aggregate finite check also rejects NaN; the missing-value check cannot isolate Infinity when both occur in the offset vector, so a safe exact guard is unavailable."
           }
         },
         {

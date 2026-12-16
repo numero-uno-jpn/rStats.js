@@ -44,7 +44,7 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "anyInfinite(options.n)",
+            "expression": "not isFinite(options.n) and not anyMissing(options.n)",
             "requires": [
               "options.n"
             ],
@@ -634,16 +634,9 @@
         {
           "index": 6,
           "when": "method Brent is used with an infinite lower or upper bound",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "options.method == \"Brent\" and (options.lower == null or anyInfinite(options.lower) or options.upper == null or anyInfinite(options.upper))",
-            "requires": [
-              "options.method"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "For the Brent method, either bound may be a scalar or a vector. The condition is specifically about infinite elements in either representation; the restricted DSL has no single predicate that safely tests Infinity across both scalar and vector inputs without conflating missing values."
           }
         },
         {
@@ -760,16 +753,9 @@
         {
           "index": 1,
           "when": "a coefficient is infinite",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "anyInfinite(z)",
-            "requires": [
-              "z"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "polyroot condition 1 concerns an infinite polynomial coefficient. The available aggregate finite check also rejects NaN; the missing-value check cannot isolate Infinity when both occur in the coefficient vector, so a safe exact guard is unavailable."
           }
         }
       ]
@@ -984,7 +970,7 @@
             "overloads": [
               "sig-01"
             ],
-            "expression": "anyInfinite(lower)",
+            "expression": "not isFinite(lower) and not anyMissing(lower)",
             "requires": [
               "lower"
             ],

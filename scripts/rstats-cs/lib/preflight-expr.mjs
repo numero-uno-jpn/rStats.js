@@ -6,7 +6,7 @@ export const PREFLIGHT_UNKNOWN = Symbol("PREFLIGHT_UNKNOWN");
  * boolean operators, parentheses, and a fixed set of aggregate predicates.
  */
 const TOKEN = /\s*(?:(\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(<=|>=|==|!=|<|>|[+*/-])|([A-Za-z_$][A-Za-z0-9_$]*(?:\.[A-Za-z_$][A-Za-z0-9_$]*)*)|(\()|(\))|(,))/gy;
-const FUNCTIONS = new Set(["length","isFinite","allFinite","allNonNegativeFinite","isInteger","allInteger","sameLength","countDistinct","allMissing","anyMissing","anyInfinite","anyDuplicated","countNonZero"]);
+const FUNCTIONS = new Set(["length","isFinite","allFinite","allNonNegativeFinite","isInteger","allInteger","sameLength","countDistinct","allMissing","anyMissing","anyDuplicated","countNonZero"]);
 export function parsePreflightExpression(source) {
   if (typeof source !== "string" || !source.trim()) throw new SyntaxError("Expression must be a non-empty string");
   const sourceText = source.trim();
@@ -102,15 +102,7 @@ function anyMissingValue(value) {
   }
   return typeof value === "number" ? false : undefined;
 }
-function anyInfiniteValue(value) {
-  if (typeof value === "number") return value === Infinity || value === -Infinity;
-  if (Array.isArray(value) || ArrayBuffer.isView(value)) {
-    let unknown = false;
-    for (const item of value) { const result = anyInfiniteValue(item); if (result === true) return true; if (result === undefined) unknown = true; }
-    return unknown ? undefined : false;
-  }
-  return undefined;
-}
+
 function triAnd(a, b) { if (a === false || b === false) return false; if (a === undefined || b === undefined) return undefined; return Boolean(a && b); }
 function triOr(a, b) { if (a === true || b === true) return true; if (a === undefined || b === undefined) return undefined; return Boolean(a || b); }
 function evaluateNode(node, context) {
@@ -166,7 +158,6 @@ function evaluateNode(node, context) {
       case "countNonZero": return typeof value === "number" ? (!Number.isNaN(value) && value !== 0 ? 1 : 0) : list && list.every((item) => item === null || item === undefined || (typeof item === "number")) ? list.filter((item) => typeof item === "number" && !Number.isNaN(item) && item !== 0).length : undefined;
       case "allMissing": return list ? list.every((item) => item === null || item === undefined || (typeof item === "number" && Number.isNaN(item))) : undefined;
       case "anyMissing": return anyMissingValue(value);
-      case "anyInfinite": return anyInfiniteValue(value);
       case "anyDuplicated": {
         if (!list) return undefined;
         const seen = new Set();
