@@ -568,7 +568,7 @@ const cuminc: Family = {
         cells: curves.map((c) => { const at = new Map(Array.from(c.time as ArrayLike<number>, (t,i) => [t,i]));
           return times.map((t) => { const i=at.get(t); return i===undefined ? "" : ctx.num((c[key] as ArrayLike<number>)[i]!); }); }) });
     }
-    return { head, used: new Set(["curves","tests","warnings"]) };
+    return { head, tail: warningBlocks(x), used: new Set(["curves","tests","warnings"]) };
   },
 };
 
@@ -582,9 +582,14 @@ const metaSubgroup: Family = {
     const levels=x.levels as string[];
     const make=(keys:string[], title:string):Block=>({type:"table",title:msg(title),columns:keys.map(k=>({label:k})),
       rowNames:[...levels],cells:levels.map((_,i)=>keys.map(k=>ctx.num((x[k] as ArrayLike<number>)[i]!)))});
+    const ratio=ctx.o.backtransf && ["OR","RR","HR","IRR","ROM"].includes(String(x.sm));
+    const trans=(v:number)=>ratio?Math.exp(v):v;
+    const common=make(["k.w","TE.common.w","seTE.common.w","Q.w"],"subgroupCommon");
+    const random=make(["k.w","TE.random.w","seTE.random.w","tau2.w"],"subgroupRandom");
+    for(const block of [common,random]) if(block.type==="table") block.cells=block.cells.map((row)=>row.map((v,j)=>j===1 && typeof v==="string" ? ctx.num(trans(Number(v))) : v));
     return { head:[
-      make(["k.w","TE.common.w","seTE.common.w","Q.w"],"subgroupCommon"),
-      make(["k.w","TE.random.w","seTE.random.w","tau2.w"],"subgroupRandom"),
+      common,
+      random,
       {type:"table",title:msg("subgroupTests"),columns:[{label:"statistic"},{label:"df"},{label:"pValue"}],
        rowNames:["common","random"],cells:[
         [ctx.num(x["Q.b.common"] as number),ctx.num(x["df.Q.b"] as number),ctx.pval(x["pval.Q.b.common"] as number)],
@@ -593,6 +598,11 @@ const metaSubgroup: Family = {
   },
 };
 
+
+function warningBlocks(x: Obj): Block[] {
+  const warnings=Array.isArray(x.warnings)?x.warnings.filter((w):w is string=>typeof w==="string" && w!==""):[];
+  return warnings.length?[{type:"list",title:{label:"warnings"},items:warnings}]:[];
+}
 
 function metaSummary(x: Obj, ctx: Ctx): Block[] {
   const ratio = ["OR", "RR", "HR", "IRR", "ROM"].includes(String(x.sm));
@@ -624,7 +634,7 @@ const meta: Family = {
   test: (x) => num0(x.k) && isNumArray(x.TE) && isNumArray(x.seTE) &&
     num0(x["TE.common"]) && num0(x["TE.random"]) && num0(x["lower.common"]) && num0(x["upper.common"]),
   layout(x, ctx) {
-    return { head: metaSummary(x, ctx), used: new Set(Object.keys(x)) };
+    return { head: metaSummary(x, ctx), tail: warningBlocks(x), used: new Set(Object.keys(x)) };
   },
 };
 
@@ -639,7 +649,7 @@ const metaInfluence: Family = {
     return { head:[{type:"table",columns:[{label:"estimate"},{label:"stdError"},{label:"confInt"},{label:"pValue"}],
       rowNames:[...names],cells:names.map((_,i)=>[ctx.num(trans((x.TE as ArrayLike<number>)[i]!)),ctx.num((x.seTE as ArrayLike<number>)[i]!),
         `[${ctx.num(trans((x.lower as ArrayLike<number>)[i]!))}; ${ctx.num(trans((x.upper as ArrayLike<number>)[i]!))}]`,ctx.pval((x.pval as ArrayLike<number>)[i]!)])}],
-      used:new Set(Object.keys(x))};
+      tail:warningBlocks(x),used:new Set(Object.keys(x))};
   },
 };
 

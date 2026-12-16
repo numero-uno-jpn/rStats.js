@@ -57,3 +57,5 @@
 - クリーンルーム確認: R・R パッケージ・GPL ソースは閲覧・参照・再現していない。公開ヘルプの記述のみ確認し、検索結果に混入した他パッケージのソースコード抜粋は使用していない。
 
 - API JSON 追記: `meta-analysis.json` に MetaCommonOptions/MetaResult/MetaInfluenceResult/TrimfillResult の新規プロパティを追加し、`output.json` に FormatOptions.backtransf を追加。英語要約の hash を SHA-256 の先頭12桁で照合。
+
+- 最終レビュー補足: meta/cuminc/trimfill/subgroup の warning を専用の末尾リストとして残す。metaSubgroup の比尺度も backtransf の設定に従う。

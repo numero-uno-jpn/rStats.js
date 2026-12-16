@@ -62,6 +62,8 @@ export interface MetaSubgroupResult extends DataUsageResult {
    * standard error) is kept with k.w 0 and NaN values, as in meta (before 1.34.0 it was left out).
    */
   levels: string[];
+  /** Summary measure inherited from the overall meta-analysis, when present. */
+  sm?: string;
   /** The common-effect estimate of each subgroup. */
   "TE.common.w": number[];
   /** The standard error of the common-effect estimate of each subgroup. */
@@ -163,7 +165,7 @@ export function metaSubgroup(overall: MetaResult, subgroup: readonly (string | n
     "pval.Q.b.common": pchisq(qbC, df, { lowerTail: false }) as number, "pval.Q.b.random": pchisq(qbR, df, { lowerTail: false }) as number,
     tau2: overallR.tau2, "TE.random": overallR.te, "seTE.random": overallR.se,
     ...(tau2Common !== undefined ? { "Q.w.random": sum(withStudies.map((f) => f.Q as number)) } : {}),
-    warnings: warnings.list,
+    warnings: warnings.list, ...(overall.sm !== undefined ? { sm: overall.sm } : {}),
   }, [labelledOverall]), labelledOverall);
 }
 
