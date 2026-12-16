@@ -59,3 +59,5 @@
 - API JSON 追記: `meta-analysis.json` に MetaCommonOptions/MetaResult/MetaInfluenceResult/TrimfillResult の新規プロパティを追加し、`output.json` に FormatOptions.backtransf を追加。英語要約の hash を SHA-256 の先頭12桁で照合。
 
 - 最終レビュー補足: meta/cuminc/trimfill/subgroup の warning を専用の末尾リストとして残す。metaSubgroup の比尺度も backtransf の設定に従う。
+
+- 重大な静的レビュー修正: metaother の option-key 配列を全関数について再構成し、studlab を各 Set/配列の内側に配置。metaSubgroup の指数変換は丸め済み文字列でなく元の数値に対して行う。
