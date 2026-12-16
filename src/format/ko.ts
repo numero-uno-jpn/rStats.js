@@ -739,6 +739,7 @@ const messages: Record<string, string> = {
   rmaFixed: "고정효과 모형 (k = {k})",
   rmaRandom: "변량효과 모형 (k = {k}; tau² 추정법: {method})",
   heterogeneityTest: "이질성 검정: Q(자유도 {df}) = {value}, p = {p}",
+  metaHeterogeneityTest: "이질성 검정: Q(자유도 {df}) = {value}, p = {p}",
   moderatorsTest: "조절변수 검정: QM(자유도 {df}) = {value}, p = {p}",
   modelResults: "모형 결과:",
   arimaFit: "sigma² = {sigma2}, 로그우도 = {loglik}, AIC = {aic}",
