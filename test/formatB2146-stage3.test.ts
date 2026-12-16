@@ -23,6 +23,8 @@ describe("format 1.46.0 b2, stage 3", () => {
     expect(cumulative.studlab).toEqual(studlab);
     expect(cumulative.action).toBe("add");
     expect(format(influence)).toContain("Omitting Smith 2001");
+    const influenceTable=toBlocks(influence).find(b=>b.type==="table");
+    expect(influenceTable?.type==="table"?influenceTable.columns.length:0).toBe(7);
     expect(format(cumulative)).toContain("Adding Smith 2001 (k=1)");
     const unlabeled=metagen(TE,seTE,{sm:"OR"});
     expect(metainf(unlabeled).studlab).toEqual(["1","2","3","4","5"]);
@@ -32,6 +34,8 @@ describe("format 1.46.0 b2, stage 3", () => {
   it("back-transforms the reference OR by default and labels the log scale when disabled", () => {
     const m=metagen(TE,seTE,{sm:"OR",studlab});
     expect(format(m)).toContain("0.7829");
+    expect(format(m)).toContain("Heterogeneity");
+    expect(format(m)).toContain("Test of heterogeneity");
     const logOutput=format(m,{backtransf:false});
     expect(logOutput).toContain("lnOR");
     expect(logOutput).toContain("-0.244");
