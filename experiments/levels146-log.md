@@ -895,3 +895,5 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
   分散が消える。R の survfit(coxph) が robust の分散を使うかは確かめていない。id が一意か 1 人 1 回のイベントなら今までどおり。
 - 範囲外 (直していない): survfit の式の形で id の欠測の行は dataUsage の dropped に variable が付かない (reason "missing" だけ)。
   coxph の式の形の "(id)" とは書き方が違う。
+- 差異の DB: D1493 (unsupported、1.46.0) に U29・U30 の 2 つの組み合わせ (id と frailty()・tt()、id で robust の fit への
+  survfitCoxph) を足した。式の形の id そのものは R と同じなので差異ではない。配列の形の (D) は誤りの台帳 (段階 5) に。

@@ -25,7 +25,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (223)
 - [意図的な違い](#design-choice) (637)
 - [R に合わせた挙動](#matched) (51)
-- [対応していないもの](#unsupported) (34)
+- [対応していないもの](#unsupported) (35)
 - [補足](#note) (33)
 - [付録 A: 補足と参照](#appendix-a)
 - [付録 B: 例](#appendix-b)
@@ -2303,6 +2303,7 @@ rStats.js にない R の機能。
 | D0621 |  | `coxph` | `coxph`: `ties = "exact"`、マルチンゲール・逸脱度・Schoenfeld・partial の残差 (スコア・dfbeta・dfbetas の残差は 1.35.0 から `coxphResiduals` にあります)、concordance。 (計数過程のデータ、`tt()` の項、1.34.1 からは式の `offset()` に対応しています。`offset()` 項のある当てはめへの `survfitCoxph` と、`offset()` と frailty・`tt()` 項の組み合わせはエラーです。曲線には各プロファイルの offset が要るためです。) |  |
 | D1007 | 1.34.1 | `id` つきの `survfit` | R の要約表は `n.max` の代わりに `n.id` (対象者の数) を持ちます。rStats.js の表は `n.max` (リスク集合の最大の大きさ) のままで、`n.id` はありません (1.34.1)。 | R: survival |
 | D1017 | 1.34.1 | `offset()` 項のある当てはめへの `survfitCoxph` | エラーです (曲線には各プロファイルの offset が要ります)。`coxph` で `offset()` と frailty・`tt()` 項を一緒に使うこともエラーです (1.34.1。それまでは offset を無視していました)。 | R: survival |
+| D1493 | 1.46.0 | frailty() や tt() の項と一緒の coxph の `id`、`id` でクラスター化した fit への `survfitCoxph` | : `coxph` の式の形は survival の `coxph(..., id = id)` と同じく `id` を受けます (`nId` と、使った行の中で 2 つ以上のイベントを持つ id があるときの id ごとのロバスト分散。experiments/levels146/09-fixes/02-coxph-id.txt・03-coxph-id-rule.txt)。ただし frailty() やtt() の項とは一緒に使えず、`survfitCoxph` は id でロバスト分散になった fit を、クラスターと同じく受けません (D0834)。どちらもエラーで知らせます。R はどちらも当てはめます (照合していません)。 | R: survival |
 
 <a id="unsupported-meta-analysis"></a>
 

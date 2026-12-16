@@ -1302,6 +1302,62 @@
       ]
     },
     {
+      "id": "D1493",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.46.0",
+      "text": {
+        "en": "- **coxph's `id` with a frailty() or tt() term, and `survfitCoxph` on a fit clustered by `id`** (1.46.0): the formula\n  form of `coxph` takes `id` as survival's `coxph(..., id = id)` does (`nId`, and the robust variance clustered by id\n  when an id has more than one event among the rows used; experiments/levels146/09-fixes/02-coxph-id.txt,\n  03-coxph-id-rule.txt), but not together with a frailty() or tt() term, and `survfitCoxph` refuses a fit whose\n  variance the ids made robust, as it refuses clusters (D0834): an error says so. R fits them (not compared).",
+        "ja": "- **frailty() や tt() の項と一緒の coxph の `id`、`id` でクラスター化した fit への `survfitCoxph`** (1.46.0): `coxph` の\n  式の形は survival の `coxph(..., id = id)` と同じく `id` を受けます (`nId` と、使った行の中で 2 つ以上のイベントを持つ id が\n  あるときの id ごとのロバスト分散。experiments/levels146/09-fixes/02-coxph-id.txt・03-coxph-id-rule.txt)。ただし frailty() や\n  tt() の項とは一緒に使えず、`survfitCoxph` は id でロバスト分散になった fit を、クラスターと同じく受けません (D0834)。どちらも\n  エラーで知らせます。R はどちらも当てはめます (照合していません)。"
+      },
+      "functions": [
+        "coxph",
+        "survfitCoxph"
+      ],
+      "rFunctions": [
+        "coxph"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/levels146/09-fixes/02-coxph-id.txt",
+        "experiments/levels146/09-fixes/03-coxph-id-rule.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-16"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival",
+        "topic:interface"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:interface"
+        ]
+      }
+    },
+    {
       "id": "D1088",
       "kind": "item",
       "section": {

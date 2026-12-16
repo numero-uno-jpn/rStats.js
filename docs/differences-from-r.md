@@ -24,7 +24,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (223)
 - [Deliberate differences](#design-choice) (637)
 - [Behaviour matched to R](#matched) (51)
-- [Not supported](#unsupported) (34)
+- [Not supported](#unsupported) (35)
 - [Notes](#note) (33)
 - [Appendix A: notes and references](#appendix-a)
 - [Appendix B: examples](#appendix-b)
@@ -2302,6 +2302,7 @@ Features of R that rStats.js does not offer.
 | D0621 |  | `coxph` | `coxph`: `ties = "exact"`, the martingale, deviance, Schoenfeld and partial residuals (the score, dfbeta and dfbetas residuals are `coxphResiduals`, from 1.35.0); concordance. (Counting-process data, `tt()` terms and, from 1.34.1, the formula's `offset()` are supported; `survfitCoxph` on a fit with an `offset()` term, and `offset()` together with a frailty or `tt()` term, are errors: the curves would need the offset of each profile.) |  |
 | D1007 | 1.34.1 | `survfit` with `id` | R's summary table has `n.id` (the number of subjects) in place of `n.max`; rStats.js's table keeps `n.max` (the largest number at risk) and has no `n.id` (1.34.1). | R: survival |
 | D1017 | 1.34.1 | `survfitCoxph` on a fit with an `offset()` term | an error (the curves would need the offset of each profile); also `offset()` together with a frailty or `tt()` term in `coxph` (1.34.1; before, the offset was ignored). | R: survival |
+| D1493 | 1.46.0 | coxph's `id` with a frailty() or tt() term, and `survfitCoxph` on a fit clustered by `id` | : the formula form of `coxph` takes `id` as survival's `coxph(..., id = id)` does (`nId`, and the robust variance clustered by id when an id has more than one event among the rows used; experiments/levels146/09-fixes/02-coxph-id.txt, 03-coxph-id-rule.txt), but not together with a frailty() or tt() term, and `survfitCoxph` refuses a fit whose variance the ids made robust, as it refuses clusters (D0834): an error says so. R fits them (not compared). | R: survival |
 
 <a id="unsupported-meta-analysis"></a>
 
