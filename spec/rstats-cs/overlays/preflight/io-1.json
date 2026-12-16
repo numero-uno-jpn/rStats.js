@@ -1,0 +1,247 @@
+{
+  "formatVersion": "0.1.0",
+  "functions": [
+    {
+      "function": "asFactor",
+      "file": "functions/io/as-factor.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "levels is not one of default, labels, values or both",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires inspecting a collection, matrix shape, row-wise relationship, or dynamic grouping structure not yet expressible by the restricted DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "a name in options.columns is not a column of the file",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition requires inspecting file contents, workbook metadata, or dynamically named data columns that are not represented as fixed scalar paths."
+          }
+        }
+      ]
+    },
+    {
+      "function": "readCsv",
+      "file": "functions/io/read-csv.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known readCsv options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "readCsv2",
+      "file": "functions/io/read-csv2.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known options of readCsv2",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "readDelim",
+      "file": "functions/io/read-delim.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known readDelim options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "readDelim2",
+      "file": "functions/io/read-delim2.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not one of the known options",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "readDta",
+      "file": "functions/io/read-dta.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "an option name is not known to readDta",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation."
+          }
+        },
+        {
+          "index": 1,
+          "when": "the file is not given as an ArrayBuffer or a typed array",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "readPor",
+      "file": "functions/io/read-por.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "bytes is not an ArrayBuffer or a typed array of bytes",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "readSas",
+      "file": "functions/io/read-sas.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the bytes argument is not an ArrayBuffer or a typed array",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation."
+          }
+        },
+        {
+          "index": 1,
+          "when": "an option name is not a known option of readSas",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "readSav",
+      "file": "functions/io/read-sav.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "bytes is not an ArrayBuffer or a typed array",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation."
+          }
+        }
+      ]
+    },
+    {
+      "function": "readXlsx",
+      "file": "functions/io/read-xlsx.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "skip is negative, fractional, or Infinity",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific structural or semantic inspection that is not safely expressible with the current fixed-path DSL."
+          }
+        },
+        {
+          "index": 1,
+          "when": "nMax is negative or fractional",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific structural or semantic inspection that is not safely expressible with the current fixed-path DSL."
+          }
+        },
+        {
+          "index": 2,
+          "when": "guessMax is negative or fractional",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific structural or semantic inspection that is not safely expressible with the current fixed-path DSL."
+          }
+        },
+        {
+          "index": 3,
+          "when": "sheet is a number outside 1 to the number of sheets",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition requires inspecting file contents, workbook metadata, or dynamically named data columns that are not represented as fixed scalar paths."
+          }
+        },
+        {
+          "index": 4,
+          "when": "sheet is a name that the workbook does not contain",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition requires inspecting file contents, workbook metadata, or dynamically named data columns that are not represented as fixed scalar paths."
+          }
+        },
+        {
+          "index": 5,
+          "when": "colNames has a different number of names than the sheet has columns",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition requires inspecting file contents, workbook metadata, or dynamically named data columns that are not represented as fixed scalar paths."
+          }
+        },
+        {
+          "index": 6,
+          "when": "colTypes has a different number of types than the sheet has columns",
+          "preflightUnsupported": {
+            "code": "data-unavailable",
+            "description": "The condition requires inspecting file contents, workbook metadata, or dynamically named data columns that are not represented as fixed scalar paths."
+          }
+        },
+        {
+          "index": 7,
+          "when": "the cells to read exceed 2^27 cells and no smaller range is given",
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The condition requires domain-specific structural or semantic inspection that is not safely expressible with the current fixed-path DSL."
+          }
+        }
+      ]
+    },
+    {
+      "function": "readXpt",
+      "file": "functions/io/read-xpt.json",
+      "conditions": [
+        {
+          "index": 0,
+          "when": "the file argument is not an ArrayBuffer or a typed array",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation."
+          }
+        },
+        {
+          "index": 1,
+          "when": "an option name is not known to readXpt",
+          "preflightUnsupported": {
+            "code": "choice-validation",
+            "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation."
+          }
+        }
+      ]
+    }
+  ]
+}
