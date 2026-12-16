@@ -109,17 +109,9 @@
         {
           "index": 3,
           "when": "B is not a positive integer when simulation is enabled",
-          "preflight": {
-            "overloads": [
-              "contingency-table"
-            ],
-            "expression": "options.simulatePValue == true and not (isInteger(options.B) and options.B > 0)",
-            "requires": [
-              "options.simulatePValue",
-              "options.B"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for fisherTest#3 evaluates false under `options.simulatePValue == true and not (isInteger(options.B) and options.B > 0)`, so the expression misses the observed condition \"B is not a positive integer when simulation is enabled\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         },
         {
@@ -2074,16 +2066,9 @@
         {
           "index": 1,
           "when": "a count in x is negative or not finite",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "not allNonNegativeFinite(x)",
-            "requires": [
-              "x"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The expression `not allNonNegativeFinite(x)` also evaluates true for a recorded valid mcnemarTest call. It therefore violates the required false-on-valid-input property for \"a count in x is negative or not finite\"; the available input context does not support a narrower safe guard, so this condition remains a function-level validation."
           }
         },
         {
@@ -2824,16 +2809,9 @@
         {
           "index": 6,
           "when": "tau2 is negative",
-          "preflight": {
-            "overloads": [
-              "sig-01"
-            ],
-            "expression": "tau2 < 0",
-            "requires": [
-              "tau2"
-            ],
-            "status": "pending",
-            "certainty": "deterministic"
+          "preflightUnsupported": {
+            "code": "unsupported-structure",
+            "description": "The recorded error trigger for netmeta#6 evaluates false under `tau2 < 0`, so the expression misses the observed condition \"tau2 is negative\". Its path/value mapping is not reliable in the verifier context; withdraw it rather than retain a false-negative preflight rule."
           }
         },
         {
