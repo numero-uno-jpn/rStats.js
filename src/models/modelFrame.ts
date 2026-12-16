@@ -10,6 +10,7 @@
 // a variable use the levels present (`presentLevels`).
 
 import type { Sample } from "../htest/types.js";
+import { currentUsage } from "../internal/dataUsage.js";
 import { levelKey, type LevelValue } from "../internal/levels.js";
 
 /**
@@ -77,7 +78,7 @@ function convert(
   name: string,
   col: Raw,
   levels: readonly LevelValue[] | undefined,
-): { v: FrameVariable; missing: boolean[]; source?: LevelSource } {
+): { v: FrameVariable; missing: boolean[]; source?: LevelSource; notInLevels?: boolean[] } {
   if (col instanceof Float64Array && levels === undefined) {
     const values = Array.from(col);
     return { v: { kind: "numeric", values }, missing: values.map((x) => Number.isNaN(x)) };
@@ -115,11 +116,12 @@ function convert(
   else if (kind === "boolean") lev = ["FALSE", "TRUE"];
   else lev = [...new Set(labels.filter((x): x is string => x !== null))].sort(compareCodePoints);
   const pos = new Map(lev.map((l, i) => [l, i]));
-  // a value not among the given levels is missing, as in R (its row is dropped)
-  // TODO(1.46.0 b): dataUsage notInLevels
+  // a value not among the given levels is missing, as in R (its row is dropped; dataUsage gives the reason
+  // "notInLevels", and naAction "fail" is an error as R's na.fail of the NA that factor() makes)
   const codes = labels.map((l) => (l === null ? -1 : (pos.get(l) ?? -1)));
   const source: LevelSource = levels !== undefined ? "given" : kind === "boolean" ? "logical" : "values";
-  return { v: { kind: "factor", levels: lev, codes }, missing: codes.map((c) => c < 0), source };
+  const notInLevels = levels === undefined ? undefined : labels.map((l, i) => l !== null && codes[i]! < 0);
+  return { v: { kind: "factor", levels: lev, codes }, missing: codes.map((c) => c < 0), source, ...(notInLevels === undefined ? {} : { notInLevels }) };
 }
 
 /** A factor restricted to its levels that occur in `codes` (their order kept) */
@@ -191,8 +193,26 @@ export function modelFrame(data: DataFrame, names: readonly string[], options: M
     });
   }
   const rows: number[] = [];
+  // the rows left out, with the variables that leave them out, go to the sink of dataUsage (1.46.0) when one is set
+  // for an input of these rows (a frame of other data, such as a prediction's, records nothing)
+  // (a sink made before the number of rows was known, nInput < 0, takes the first frame's)
+  const sink = currentUsage();
+  const record = sink !== undefined && (sink.nInput === n || sink.nInput < 0) ? sink : undefined;
+  if (record !== undefined && record.nInput < 0) record.nInput = n;
+  // (the weights are the variable "(weights)" whether given as a column's name or as values, as in R's model frame)
+  const weightName = "(weights)";
   for (let i = 0; i < n; i++) {
-    if (conv.some((c) => c.missing[i]) || (weights !== undefined && Number.isNaN(weights[i]!))) continue;
+    const out = conv.some((c) => c.missing[i]) || (weights !== undefined && Number.isNaN(weights[i]!));
+    if (record !== undefined) {
+      conv.forEach((c, j) => {
+        // (the weights given to some fits as a variable of the frame, "(weights)", are missing weights)
+        if (c.missing[i]) record.drop(i, (c as { notInLevels?: boolean[] }).notInLevels?.[i] ? "notInLevels" : names[j] === "(weights)" ? "missingWeight" : "missing", names[j]!);
+      });
+      if (weights !== undefined && Number.isNaN(weights[i]!)) record.drop(i, "missingWeight", weightName);
+      // a weight of 0 keeps the row in the frame (and in the fit's rows) but it is not counted as used
+      else if (!out && weights?.[i] === 0) record.drop(i, "zeroWeight", weightName);
+    }
+    if (out) continue;
     rows.push(i);
   }
   const variables = conv.map(({ v, source }): FrameVariable => {

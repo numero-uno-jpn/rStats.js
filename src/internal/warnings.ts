@@ -13,6 +13,8 @@
 // lines from 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API
 // documentation, made from R's output and the reports, not from R's source.
 
+import { inheritUsage, withUsage } from "./dataUsage.js";
+
 /**
  * A function that receives R's warnings: the warning's text and the name of the function that gave it, once per
  * distinct warning of a call, after the call has computed its result.
@@ -89,12 +91,12 @@ export function reportWarnings(source: string, warnings: readonly string[]): voi
 /**
  * Passes the warnings of a result to the handler (reportWarnings) and returns the result. The warnings of `given` (the
  * fits or tables the function was given, whose warnings the result keeps) are left out: they were passed by the call
- * that made them.
+ * that made them. A result without counts of its own gets those of `given` (its `dataUsage`, 1.46.0: inheritUsage).
  */
 export function reported<T extends { readonly warnings?: readonly string[] }>(source: string, result: T, ...given: readonly unknown[]): T {
   const old = new Set(given.flatMap((g) => warningsOf(g)));
   reportWarnings(source, (result.warnings ?? []).filter((w) => !old.has(w)));
-  return result;
+  return given.length === 0 ? result : inheritUsage(result, given);
 }
 
 /** The `warnings` of an object given to a function (a fit or a table), or none */
@@ -103,11 +105,14 @@ function warningsOf(g: unknown): readonly string[] {
   return Array.isArray(w) ? w.filter((m): m is string => typeof m === "string") : [];
 }
 
-/** Runs a call of a public function inside another one: its warnings are not passed to the handler */
+/**
+ * Runs a call of a public function inside another one: its warnings are not passed to the handler, and the rows it
+ * leaves out are not recorded in the outer function's sink of dataUsage (they are rows of the inner call's input)
+ */
 export function unreported<T>(f: () => T): T {
   depth++;
   try {
-    return f();
+    return withUsage(undefined, f);
   } finally {
     depth--;
   }

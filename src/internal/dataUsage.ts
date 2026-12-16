@@ -1,0 +1,296 @@
+// The report of the observations a test or a fit used and left out (1.46.0, the field `dataUsage`; the design:
+// briefs/levels/design-b-datausage.ja.md). Not an R object: R has nobs(), naprint(na.action) and the like, each for
+// some functions, with different meanings; dataUsage gives the same counts for every test and fit.
+//
+// How the counts are collected, as the warnings are (src/internal/warnings.ts): a function makes a sink (`Usage`)
+// for its input and gives it to the functions that leave out rows (dropNaN, completePairs, labelledGroups,
+// completeRows take it as an argument); code far from the function's body (modelFrame inside design) records into
+// the sink set by `withUsage`, as `warn` into the sink of `withWarnings`. The function puts the sink's counts in its
+// result at its end (`attachUsage`, or recordNaAction for a fit, whose rows used decide what was left out). A public
+// function called inside another one through `unreported` records nothing into the outer sink (its rows are not the
+// outer function's input rows), as its warnings are not passed to the handler. A result made from a fit or a test it
+// was given (`reported(source, result, fit)`: summary, anova, confint, predict, emmeans, ...) gets the given object's
+// dataUsage, or one part per object when it was given several (a comparison of fits).
+//
+// Written for rStats.js (1.46.0), no ported code.
+
+/**
+ * What a result's {@link DataUsage} counts: input rows (`"row"`), pairs of a paired test (`"pair"`), blocks of a
+ * blocked design (`"block"`), studies of a meta-analysis (`"study"`), subjects (`"subject"`: those of a survival fit
+ * in the counting process form, the groups of a mixed model's grouping factor), or series (`"series"`).
+ *
+ * @category Hypothesis tests
+ */
+export type DataUsageUnit = "row" | "pair" | "block" | "study" | "subject" | "series";
+
+/**
+ * Why units were left out of a computation:
+ * - `"missing"`: a missing value (NaN, or `null` / `undefined` in a data frame) in a variable;
+ * - `"missingWeight"`: a missing weight;
+ * - `"zeroWeight"`: a weight of 0 (the row stays in a fit's rows and per-row outputs, as in R, but is not counted as
+ *   used: R's `nobs()` and degrees of freedom leave it out);
+ * - `"nonFinite"`: an infinite value where only finite values are used;
+ * - `"missingLabel"`: a missing group label;
+ * - `"notInLevels"`: a value that is not among the levels given by the option `levels` (R's `factor(x, levels)`
+ *   makes it NA);
+ * - `"incompletePair"`: a pair with a missing value in either member;
+ * - `"incompleteBlock"`: a block with a missing value in one of its cells;
+ * - `"emptyGroup"`: the unit's group was left out as a whole;
+ * - `"invalidValue"`: a value outside the range the computation takes.
+ *
+ * @category Hypothesis tests
+ */
+export type DataDropReason =
+  | "missing"
+  | "missingWeight"
+  | "zeroWeight"
+  | "nonFinite"
+  | "missingLabel"
+  | "notInLevels"
+  | "incompletePair"
+  | "incompleteBlock"
+  | "emptyGroup"
+  | "invalidValue";
+
+/**
+ * Units left out for one reason (and one set of variables), in {@link DataUsage}'s `dropped`.
+ *
+ * @category Hypothesis tests
+ */
+export interface DataDrop {
+  /** Why the units were left out. */
+  reason: DataDropReason;
+  /** The variable whose value left them out, when known (the first one when several). */
+  variable?: string;
+  /** All the variables whose values left them out, when there are more than one. */
+  variables?: string[];
+  /** How many units were left out. */
+  count: number;
+  /** The 0-based indices of the units left out, in the input (the rows of the data, the elements of a sample). */
+  rows: number[];
+}
+
+/**
+ * The observations a test or a fit used and left out (1.46.0; not an R object). `nInput` is `nUsed` plus the sum of
+ * the counts of `dropped` (the rows of weight 0 included). Present on every test and fit and on the results made from
+ * a fit, also when nothing was left out (`dropped` is then `[]`); a summary that returns a number (`mean` with `naRm`)
+ * cannot carry it.
+ *
+ * @category Hypothesis tests
+ */
+export interface DataUsage {
+  /** What is counted. */
+  unit: DataUsageUnit;
+  /** The number of units in the input. */
+  nInput: number;
+  /** The number of units the computation used. */
+  nUsed: number;
+  /** The units left out, by reason (`[]` when none was). */
+  dropped: DataDrop[];
+  /**
+   * The counts of each sample (`x` and `y` of a two-sample test), each group (by its label), each fit of a comparison
+   * (by its position, `"1"`, `"2"`, ...), or of the subjects or groups of a fit (`"subject"`, a grouping factor's name).
+   */
+  parts?: Record<string, DataUsage>;
+}
+
+/**
+ * The field of a result that reports the observations used and left out.
+ *
+ * @category Hypothesis tests
+ */
+export interface DataUsageResult {
+  /** The observations used and left out (1.46.0). */
+  dataUsage?: DataUsage;
+}
+
+/** A unit left out: its first reason and the variables that left it out */
+interface Left {
+  reason: DataDropReason;
+  variables: string[];
+}
+
+/**
+ * The sink of the units a function leaves out of its input (`nInput` units of `unit`). A unit left out for several
+ * variables keeps its first reason and lists every variable.
+ */
+export class Usage {
+  private readonly left = new Map<number, Left>();
+  /** The parts (samples, groups, fits, subjects), by name, in order */
+  readonly parts = new Map<string, Usage | DataUsage>();
+
+  constructor(
+    readonly unit: DataUsageUnit,
+    public nInput: number,
+  ) {}
+
+  /** Records that unit `row` (0-based) was left out for `reason`, by `variable` when known */
+  drop(row: number, reason: DataDropReason, variable?: string): void {
+    const had = this.left.get(row);
+    if (had === undefined) this.left.set(row, { reason, variables: variable === undefined ? [] : [variable] });
+    else if (variable !== undefined && !had.variables.includes(variable)) had.variables.push(variable);
+  }
+
+  /** Whether unit `row` was left out */
+  has(row: number): boolean {
+    return this.left.has(row);
+  }
+
+  /** The reason unit `row` was left out (undefined when it was not) */
+  reasonOf(row: number): Left | undefined {
+    return this.left.get(row);
+  }
+
+  /** The number of units left out */
+  get count(): number {
+    return this.left.size;
+  }
+
+  /** A new part (a sample, a group), kept in order */
+  part(name: string, unit: DataUsageUnit, nInput: number): Usage {
+    const p = new Usage(unit, nInput);
+    this.parts.set(name, p);
+    return p;
+  }
+
+  /** The counts as a result's field */
+  build(): DataUsage {
+    const rows = [...this.left.keys()].sort((a, b) => a - b);
+    const groups = new Map<string, { left: Left; rows: number[] }>();
+    for (const r of rows) {
+      const left = this.left.get(r)!;
+      const key = [left.reason, ...left.variables].join("\u0000");
+      let g = groups.get(key);
+      if (g === undefined) groups.set(key, (g = { left, rows: [] }));
+      g.rows.push(r);
+    }
+    const dropped = [...groups.values()].map(({ left: { reason, variables }, rows: r }): DataDrop => ({
+      reason,
+      ...(variables.length > 0 ? { variable: variables[0]! } : {}),
+      ...(variables.length > 1 ? { variables: [...variables] } : {}),
+      count: r.length,
+      rows: r,
+    }));
+    const out: DataUsage = { unit: this.unit, nInput: this.nInput, nUsed: this.nInput - rows.length, dropped };
+    if (this.parts.size > 0) out.parts = Object.fromEntries([...this.parts].map(([k, p]) => [k, p instanceof Usage ? p.build() : p]));
+    return out;
+  }
+}
+
+/**
+ * A sink for the rows of vectors or a matrix given without a data frame: row `i` (of `n`) is left out for the first of
+ * `variables` that is missing there (`missing(i)`), then for a missing weight; a row kept with a weight of 0 is
+ * recorded as such.
+ */
+export function rowUsage(
+  n: number,
+  variables: readonly { name: string; missing: (i: number) => boolean; reason?: DataDropReason }[],
+  weights?: ArrayLike<number>,
+  weightName = "(weights)",
+): Usage {
+  const u = new Usage("row", n);
+  for (let i = 0; i < n; i++) {
+    for (const v of variables) if (v.missing(i)) u.drop(i, v.reason ?? "missing", v.name);
+    if (weights === undefined) continue;
+    if (Number.isNaN(weights[i]!)) u.drop(i, "missingWeight", weightName);
+    else if (!u.has(i) && weights[i] === 0) u.drop(i, "zeroWeight", weightName);
+  }
+  return u;
+}
+
+/** The counts of an input of `n` units of which none was left out */
+export function fullUsage(n: number, unit: DataUsageUnit = "row"): DataUsage {
+  return { unit, nInput: n, nUsed: n, dropped: [] };
+}
+
+/**
+ * Puts the counts in a result's field `dataUsage` (replacing any: the counts of an inner call on the rows kept are
+ * not the input's) and returns the result. `usage` is a sink, the counts, or the number of input units (none left
+ * out).
+ */
+export function attachUsage<T extends object>(result: T, usage: Usage | DataUsage | number, unit: DataUsageUnit = "row"): T {
+  const u = typeof usage === "number" ? fullUsage(usage, unit) : usage instanceof Usage ? usage.build() : usage;
+  (result as DataUsageResult).dataUsage = u;
+  return result;
+}
+
+/** The dataUsage of an object (a fit or a test given to a function), or undefined */
+export function usageOf(x: unknown): DataUsage | undefined {
+  if (typeof x !== "object" || x === null || Array.isArray(x)) return undefined;
+  const u = (x as DataUsageResult).dataUsage;
+  return typeof u === "object" && u !== null ? u : undefined;
+}
+
+/**
+ * The counts of a result made from the objects it was given (fits, tests): the one object's, or, for several, the
+ * first one's with one part per object (`"1"`, `"2"`, ...). Undefined when none has counts.
+ */
+export function usageFromGiven(given: readonly unknown[]): DataUsage | undefined {
+  const all = given.map(usageOf);
+  const some = all.filter((u): u is DataUsage => u !== undefined);
+  if (some.length === 0) return undefined;
+  if (some.length === 1) return some[0];
+  const parts: Record<string, DataUsage> = {};
+  all.forEach((u, i) => {
+    if (u !== undefined) parts[String(i + 1)] = u;
+  });
+  const { parts: _, ...first } = some[0]!;
+  return { ...first, parts };
+}
+
+/**
+ * Gives a result the counts of the objects it was made from (usageFromGiven), unless it has counts of its own or is
+ * not a plain object (an array of values, a number). Returns the result.
+ */
+export function inheritUsage<T>(result: T, given: readonly unknown[]): T {
+  if (typeof result !== "object" || result === null || Array.isArray(result) || ArrayBuffer.isView(result)) return result;
+  if (Object.hasOwn(result, "dataUsage") || Object.isFrozen(result)) return result;
+  const u = usageFromGiven(given);
+  if (u !== undefined) (result as DataUsageResult).dataUsage = u;
+  return result;
+}
+
+/**
+ * The counts of a fit: the rows of the input (`nInput`) not among `rows` (the 0-based input rows the fit used) were
+ * left out, for the reasons recorded in `sink` (a row without one: `"missing"`); the rows of `rows` that the sink
+ * records with a weight of 0 (or listed in `zeroWeightRows`) are kept in the fit but not counted as used. `naAction`
+ * (R's na.action) lists the same rows left out, so that the two cannot disagree.
+ */
+export function fitUsage(rows: readonly number[], nInput: number, given?: Usage, zeroWeightRows?: readonly number[]): DataUsage {
+  // (a sink of another input, such as an outer call's, says nothing of these rows)
+  const sink = given?.nInput === nInput ? given : undefined;
+  const u = new Usage("row", nInput);
+  const used = new Set(rows);
+  for (let i = 0; i < nInput; i++) {
+    const why = sink?.reasonOf(i);
+    if (!used.has(i)) {
+      if (why === undefined || why.reason === "zeroWeight") u.drop(i, "missing");
+      else for (const v of why.variables.length === 0 ? [undefined] : why.variables) u.drop(i, why.reason, v);
+    } else if (why?.reason === "zeroWeight") u.drop(i, "zeroWeight", why.variables[0]);
+  }
+  for (const i of zeroWeightRows ?? []) if (used.has(i) && !u.has(i)) u.drop(i, "zeroWeight", "(weights)");
+  if (sink !== undefined) for (const [k, p] of sink.parts) u.parts.set(k, p);
+  return u.build();
+}
+
+/** The sink of the code running under withUsage (none outside it) */
+let current: Usage | undefined;
+
+/**
+ * Runs f with `sink` as the sink of the units left out by code far from the function's body (modelFrame), as
+ * withWarnings sets the sink of `warn`. `undefined` runs f with no sink (an inner public call, `unreported`).
+ */
+export function withUsage<T>(sink: Usage | undefined, f: () => T): T {
+  const saved = current;
+  current = sink;
+  try {
+    return f();
+  } finally {
+    current = saved;
+  }
+}
+
+/** The sink set by withUsage, or undefined */
+export function currentUsage(): Usage | undefined {
+  return current;
+}

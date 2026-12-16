@@ -33,7 +33,8 @@ import { ldexp, ldexpWide, scaleToUnit } from "../internal/summary.js";
 import { NON_ESTIMABLE_WARNING, nonEstimableRows } from "./estimable.js";
 import { checkDot, checkedDot } from "../linalg/dot.js";
 import { dataRowCount, setInputRowCount } from "./inputRows.js";
-import { naActionOption, naFail, padPrediction, recordNaAction, type NaActionOptions, type NaActionResult } from "./naAction.js";
+import { frameUsage, naActionOption, naFail, padPrediction, recordNaAction, type NaActionOptions, type NaActionResult } from "./naAction.js";
+import { rowUsage, type Usage } from "../internal/dataUsage.js";
 import { setFitOptions } from "./fitOptions.js";
 import { parseFormula } from "./formula.js";
 import { design, type ModelMatrixOptions } from "./modelMatrix.js";
@@ -750,7 +751,19 @@ export function glm(x: string | MatrixInput | Sample, y: DataFrame | Sample | Ma
   const na = naActionOption((options as GlmOptions).naAction, "glm");
   const r = glmMatrix(x, y as Sample | MatrixInput, options as GlmOptions);
   const nInput = (y as ArrayLike<unknown>).length;
-  return recordNaAction(reported("glm", setInputRowCount(r, nInput)), na, r.model.rows, nInput);
+  return recordNaAction(reported("glm", setInputRowCount(r, nInput)), na, r.model.rows, nInput, matrixUsage(x, y as Sample | MatrixInput, options as GlmOptions));
+}
+
+/** The rows of glm's matrix form left out (a missing response, predictor, offset or weight) and of weight 0 (1.46.0) */
+function matrixUsage(x: MatrixInput | Sample, y: Sample | MatrixInput, options: GlmOptions): Usage {
+  const xr = toRows(x);
+  const isNa = (v: unknown): boolean => (Array.isArray(v) || ArrayBuffer.isView(v) ? Array.from(v as ArrayLike<number>).some(Number.isNaN) : Number.isNaN(v));
+  const offset = options.offset === undefined ? undefined : Array.from(options.offset);
+  return rowUsage(y.length, [
+    { name: "y", missing: (i) => isNa(y[i]) },
+    { name: "x", missing: (i) => xr[i]?.some(Number.isNaN) ?? false },
+    { name: "(offset)", missing: (i) => offset !== undefined && Number.isNaN(offset[i]!) },
+  ], options.weights === undefined ? undefined : Array.from(options.weights));
 }
 
 /**
@@ -862,15 +875,17 @@ function glmFormula(formula: string, data: DataFrame, options: GlmFormulaOptions
   const { contrasts, levels } = options;
   // `intercept` applied as lm's formula form does (experiments/debug144-log.md M5)
   const interceptGiven = (options as { intercept?: boolean }).intercept;
-  const d = design(parsed, data, {
+  const { value: d, sink } = frameUsage(() => design(parsed, data, {
     ...(contrasts === undefined ? {} : { contrasts }),
     ...(levels === undefined ? {} : { levels }),
     ...(Object.keys(extra).length === 0 ? {} : { matrices: extra, extraVariables: Object.keys(extra) }),
     ...(interceptGiven === undefined ? {} : { intercept: interceptGiven }),
     dropUnusedLevels: true,
     anyResponse: true,
-  });
+  }));
   const rows = d.frame.rows;
+  // the rows of weight 0 are kept in the fit but not counted as used (R's nobs; 1.46.0)
+  if (weightsAll !== undefined) for (const i of rows) if (weightsAll[i] === 0) sink.drop(i, "zeroWeight", "(weights)");
   const na = naActionOption(options.naAction, "glm");
   naFail(na, rows.length, nAll);
   const familyName = typeof options.family === "object" ? options.family.family : (options.family ?? "gaussian");
@@ -923,7 +938,7 @@ function glmFormula(formula: string, data: DataFrame, options: GlmFormulaOptions
   withUsedRows(fit.usedRows, out);
   const info = formulaModelInfo(parsed, d, data, contrasts);
   if (typeof options.offset === "string") info.offsetColumn = options.offset;
-  return attachFormulaInfo(recordNaAction(reported("glm", setInputRowCount(out, nAll)), na, rows, nAll), info);
+  return attachFormulaInfo(recordNaAction(reported("glm", setInputRowCount(out, nAll)), na, rows, nAll, sink), info);
 }
 
 /** The fit of a model (the part of glm after its checks); `etastart`: starting linear predictors (glmNb's alternation) */
