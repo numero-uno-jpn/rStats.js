@@ -24,9 +24,16 @@
         {
           "index": 2,
           "when": "digits is above 22",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "The condition requires domain-specific structural or semantic inspection that is not safely expressible with the current fixed-path DSL."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.digits > 22",
+            "requires": [
+              "options.digits"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -42,7 +49,7 @@
           "when": "an option name is not known to format",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         }
       ]
@@ -80,7 +87,7 @@
           "when": "an option name is not one of the known print options",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "The input is a finite choice, required value, or primitive/container type check handled by ordinary form validation."
+            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
           }
         },
         {
