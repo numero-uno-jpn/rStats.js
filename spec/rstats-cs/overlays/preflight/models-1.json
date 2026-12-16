@@ -534,9 +534,17 @@
         {
           "index": 1,
           "when": "family is binomial and the factor y has three classes",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "cvGlmnet condition 1 (family is binomial and the factor y has three classes): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          "preflight": {
+            "overloads": [
+              "sig-02"
+            ],
+            "expression": "options.family == \"binomial\" and countDistinct(y) > 2",
+            "requires": [
+              "options.family",
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -567,9 +575,17 @@
         {
           "index": 4,
           "when": "foldid defines fewer than three folds",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "cvGlmnet condition 4 (foldid defines fewer than three folds): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02"
+            ],
+            "expression": "countDistinct(options.foldid) < 3",
+            "requires": [
+              "options.foldid"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -684,8 +700,8 @@
           "index": 1,
           "when": "the family is negative.binomial",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "geeglm condition 1 (the family is negative.binomial): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "The selected family is the unsupported negative-binomial family for geeglm; constrain the family selector to the families this function supports."
           }
         },
         {
@@ -912,8 +928,8 @@
           "index": 2,
           "when": "The selected family and link combination is unsupported",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "glm condition 2 (The selected family and link combination is unsupported): the needed value is not available through a stable, named input path in this overload."
+            "code": "choice-validation",
+            "description": "The selected family/link pair is outside the supported combinations; validate the family and link together in the ordinary form-choice/schema validator."
           }
         },
         {
@@ -1015,9 +1031,16 @@
         {
           "index": 10,
           "when": "The number of weights or offsets differs from the number of response rows",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "glm condition 10 (The number of weights or offsets differs from the number of response rows): the needed value is not available through a stable, named input path in this overload."
+          "preflight": {
+            "overloads": [
+              "matrix"
+            ],
+            "expression": "(options.weights != null and not sameLength(options.weights, y)) or (options.offset != null and not sameLength(options.offset, y))",
+            "requires": [
+              "y"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -1331,9 +1354,16 @@
         {
           "index": 0,
           "when": "no fits are given",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "loglmAnova condition 0 (no fits are given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(fits) < 2",
+            "requires": [
+              "fits"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -1504,9 +1534,16 @@
         {
           "index": 3,
           "when": "`nobs` is not a whole number",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "mle condition 3 (`nobs` is not a whole number): the needed value is not available through a stable, named input path in this overload."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isInteger(options.nobs)",
+            "requires": [
+              "options.nobs"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -1548,9 +1585,16 @@
         {
           "index": 0,
           "when": "fewer than two fits are given",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "multinomAnova condition 0 (fewer than two fits are given): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(fits) < 2",
+            "requires": [
+              "fits"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -1894,9 +1938,16 @@
         {
           "index": 5,
           "when": "lower or upper bounds are given with the default algorithm",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "nls condition 5 (lower or upper bounds are given with the default algorithm): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.algorithm == \"default\" and (options.lower != null or options.upper != null)",
+            "requires": [
+              "options"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -2500,8 +2551,8 @@
           "index": 1,
           "when": "type is \"percentile\"",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "rqPredictInterval condition 1 (type is \"percentile\"): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+            "code": "choice-validation",
+            "description": "type is restricted to the supported interval methods; percentile is not a supported method for rqPredictInterval, so reject it with the ordinary form-choice validator."
           }
         },
         {
