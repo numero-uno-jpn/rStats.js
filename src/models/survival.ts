@@ -235,7 +235,7 @@ function prepare(
   statusIn: readonly (number | string | boolean | null)[],
   group: readonly (GroupLabel | null)[] | undefined,
   levels: LevelsOption | undefined,
-): { obs: Obs[]; labels: string[] } {
+): { obs: Obs[]; labels: string[]; keep: number[] } {
   if (time.length !== statusIn.length) throw new RangeError("'time' and 'status' must have the same length");
   if (group !== undefined && group.length !== time.length) throw new RangeError("'group' must have the same length as 'time'");
   checkLevelsKeys(levels, ["status", "group"], "survdiff");
@@ -276,7 +276,7 @@ function prepare(
     group: group === undefined ? 0 : index.get(group[i] as GroupLabel)!,
   }));
   obs.sort((a, b) => a.time - b.time);
-  return { obs, labels: labels.map((l) => `group=${levelText(l)}`) };
+  return { obs, labels: labels.map((l) => `group=${levelText(l)}`), keep };
 }
 
 /**
@@ -311,7 +311,7 @@ export function survdiff(
   time = naNumbers(time); // generated: na-normalize.mjs
   const { rho = 0 } = options;
   if (!Number.isFinite(rho)) throw new RangeError("'rho' must be a finite number");
-  const { obs, labels } = prepare(time, status, group, options.levels);
+  const { obs, labels, keep } = prepare(time, status, group, options.levels);
   const k = labels.length;
   if (k < 2) throw new RangeError("there is only 1 group");
   const n = new Array<number>(k).fill(0);
@@ -379,7 +379,9 @@ export function survdiff(
   const pvalue = df === 0 ? NaN : pchisq(chisq, df, { lowerTail: false });
   // no events at all: R's p-value is NaN with its warning (1.34.0, experiments/check134-X3-log.md)
   const warnings = used.length === 0 ? ["NaNs produced"] : [];
-  return reported("survdiff", { n, groups: labels, obs: observed, exp: expected, var: V, chisq, df, pvalue, pValue: pvalue, warnings });
+  // (dataUsage, 1.46.0: the rows left out by variable)
+  const usage = keptUsage(time.length, keep, [{ name: "time", values: time }, { name: "status", values: status }, { name: "group", values: group, reason: "missingLabel" }]);
+  return reported("survdiff", attachUsage({ n, groups: labels, obs: observed, exp: expected, var: V, chisq, df, pvalue, pValue: pvalue, warnings }, usage));
 }
 
 /**
