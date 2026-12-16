@@ -10,7 +10,7 @@
           "when": "the first argument is not a grid from emmeans or refGrid",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "The condition depends on fitted-model terms or reference-grid metadata not available from fixed input paths."
+            "description": "contrast condition 0 (the first argument is not a grid from emmeans or refGrid): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
           }
         },
         {
@@ -18,7 +18,7 @@
           "when": "ref is a position outside the levels of the grid",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "The condition depends on fitted-model terms or reference-grid metadata not available from fixed input paths."
+            "description": "contrast condition 1 (ref is a position outside the levels of the grid): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
           }
         },
         {
@@ -26,7 +26,7 @@
           "when": "the reference level is excluded from the contrasts",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires parsing formula-like variable lists, interactions, nested factors, or dynamic reference-grid structure outside the restricted DSL."
+            "description": "contrast condition 2 (the reference level is excluded from the contrasts): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
           }
         },
         {
@@ -34,7 +34,7 @@
           "when": "exclude or include is given together with interaction",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires parsing formula-like variable lists, interactions, nested factors, or dynamic reference-grid structure outside the restricted DSL."
+            "description": "contrast condition 3 (exclude or include is given together with interaction): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -42,7 +42,7 @@
           "when": "exclude is given with the \"poly\" method",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires parsing formula-like variable lists, interactions, nested factors, or dynamic reference-grid structure outside the restricted DSL."
+            "description": "contrast condition 4 (exclude is given with the \"poly\" method): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
           }
         },
         {
@@ -50,7 +50,7 @@
           "when": "interaction gives a number of methods different from the number of variables",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires parsing formula-like variable lists, interactions, nested factors, or dynamic reference-grid structure outside the restricted DSL."
+            "description": "contrast condition 5 (interaction gives a number of methods different from the number of variables): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
           }
         },
         {
@@ -58,7 +58,7 @@
           "when": "a by variable is not a variable of the grid",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "The condition depends on fitted-model terms or reference-grid metadata not available from fixed input paths."
+            "description": "contrast condition 6 (a by variable is not a variable of the grid): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
           }
         },
         {
@@ -66,7 +66,7 @@
           "when": "exclude leaves fewer levels than the method needs",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires parsing formula-like variable lists, interactions, nested factors, or dynamic reference-grid structure outside the restricted DSL."
+            "description": "contrast condition 7 (exclude leaves fewer levels than the method needs): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
           }
         }
       ]
@@ -122,7 +122,7 @@
           "when": "nesting is given together with a grid instead of a fitted model",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "The condition depends on fitted-model terms or reference-grid metadata not available from fixed input paths."
+            "description": "emmeans condition 0 (nesting is given together with a grid instead of a fitted model): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
           }
         },
         {
@@ -130,7 +130,7 @@
           "when": "a variable named in specs is not a variable of the grid",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "The condition depends on fitted-model terms or reference-grid metadata not available from fixed input paths."
+            "description": "emmeans condition 1 (a variable named in specs is not a variable of the grid): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
           }
         },
         {
@@ -138,7 +138,7 @@
           "when": "a vector of weights is given while the factors are nested",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires parsing formula-like variable lists, interactions, nested factors, or dynamic reference-grid structure outside the restricted DSL."
+            "description": "emmeans condition 2 (a vector of weights is given while the factors are nested): the check requires inspecting collection contents, dimensions, or row/column relationships."
           }
         }
       ]
@@ -152,7 +152,7 @@
           "when": "options contains a key that is not an emmprep option",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires parsing formula-like variable lists, interactions, nested factors, or dynamic reference-grid structure outside the restricted DSL."
+            "description": "emmprep condition 0 (options contains a key that is not an emmprep option): the check requires enumerating or validating dynamic object keys."
           }
         }
       ]
@@ -174,7 +174,7 @@
           "when": "options.var involves more than one variable",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires parsing formula-like variable lists, interactions, nested factors, or dynamic reference-grid structure outside the restricted DSL."
+            "description": "emtrends condition 1 (options.var involves more than one variable): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
           }
         },
         {
@@ -182,7 +182,7 @@
           "when": "options.var is not a variable of the model",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "The condition depends on fitted-model terms or reference-grid metadata not available from fixed input paths."
+            "description": "emtrends condition 2 (options.var is not a variable of the model): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
           }
         },
         {
@@ -190,7 +190,7 @@
           "when": "options.var is a non-numeric variable of the model",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "The condition depends on fitted-model terms or reference-grid metadata not available from fixed input paths."
+            "description": "emtrends condition 3 (options.var is a non-numeric variable of the model): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
           }
         },
         {
@@ -198,7 +198,7 @@
           "when": "options.deltaVar is zero",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires parsing formula-like variable lists, interactions, nested factors, or dynamic reference-grid structure outside the restricted DSL."
+            "description": "emtrends condition 4 (options.deltaVar is zero): the check requires enumerating or validating dynamic object keys."
           }
         },
         {
@@ -206,7 +206,7 @@
           "when": "options.maxDegree is outside the integers 1 to 5",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires parsing formula-like variable lists, interactions, nested factors, or dynamic reference-grid structure outside the restricted DSL."
+            "description": "emtrends condition 5 (options.maxDegree is outside the integers 1 to 5): the check requires enumerating or validating dynamic object keys."
           }
         },
         {
@@ -222,7 +222,7 @@
           "when": "options.counterfactuals is given",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires parsing formula-like variable lists, interactions, nested factors, or dynamic reference-grid structure outside the restricted DSL."
+            "description": "emtrends condition 7 (options.counterfactuals is given): the check requires enumerating or validating dynamic object keys."
           }
         }
       ]
@@ -236,7 +236,7 @@
           "when": "a nesting option is given together with a grid rather than a fitted model or emmprep result",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "The condition depends on fitted-model terms or reference-grid metadata not available from fixed input paths."
+            "description": "jointTests condition 0 (a nesting option is given together with a grid rather than a fitted model or emmprep result): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
           }
         },
         {
@@ -244,7 +244,7 @@
           "when": "a by variable is nested or groups a nested factor",
           "preflightUnsupported": {
             "code": "unsupported-structure",
-            "description": "The condition requires parsing formula-like variable lists, interactions, nested factors, or dynamic reference-grid structure outside the restricted DSL."
+            "description": "jointTests condition 1 (a by variable is nested or groups a nested factor): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
           }
         }
       ]
@@ -258,7 +258,7 @@
           "when": "the first argument is not an EmmGrid",
           "preflightUnsupported": {
             "code": "requires-fit",
-            "description": "The condition depends on fitted-model terms or reference-grid metadata not available from fixed input paths."
+            "description": "regrid condition 0 (the first argument is not an EmmGrid): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
           }
         },
         {
