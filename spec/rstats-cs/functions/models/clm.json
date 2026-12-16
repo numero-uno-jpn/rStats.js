@@ -1186,6 +1186,7 @@
     "tests": [
       "test/check1351Fixes-p3b.test.ts",
       "test/clmIterationLimit134.test.ts",
+      "test/dataUsage146.test.ts",
       "test/debug144-emmeans.test.ts",
       "test/degenerate134-models2.test.ts",
       "test/degenerate134b-followups.test.ts",

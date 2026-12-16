@@ -1135,6 +1135,7 @@
   "verification": {
     "tests": [
       "test/check1351Fixes-mclmm.test.ts",
+      "test/dataUsage146.test.ts",
       "test/debug144-emmeans.test.ts",
       "test/degenerate134b-followups.test.ts",
       "test/guide03.test.ts",

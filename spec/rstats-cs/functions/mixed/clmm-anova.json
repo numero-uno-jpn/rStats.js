@@ -223,6 +223,7 @@
   },
   "verification": {
     "tests": [
+      "test/dataUsage146.test.ts",
       "test/degenerate134b-followups.test.ts",
       "test/ordinal125.test.ts"
     ],
