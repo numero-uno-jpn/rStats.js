@@ -24,7 +24,7 @@
           "when": "an option name is not one of the known bootMerLmer options",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+            "description": "bootMerLmer accepts only its declared option keys; reject unknown keys in the ordinary schema validator."
           }
         }
       ]
@@ -36,9 +36,16 @@
         {
           "index": 0,
           "when": "fewer than two fits are passed",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "clmmAnova condition 0 (fewer than two fits are passed): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(fits) < 2",
+            "requires": [
+              "fits"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -68,7 +75,7 @@
           "when": "options contains a key that clmmPredict does not know",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+            "description": "clmmPredict accepts only its declared option keys; reject unknown keys in the ordinary schema validator."
           }
         }
       ]
@@ -80,9 +87,16 @@
         {
           "index": 0,
           "when": "nAGQ is -1 after rounding",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "clmm condition 0 (nAGQ is -1 after rounding): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.nAGQ >= -1.5 and options.nAGQ < -0.5",
+            "requires": [
+              "options.nAGQ"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -90,7 +104,7 @@
           "when": "link is not one of the supported links",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+            "description": "nAGQ must be one of the supported quadrature settings; validate the allowed integer choices in the ordinary form/schema validator."
           }
         },
         {
@@ -98,15 +112,22 @@
           "when": "threshold is not one of the supported structures",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+            "description": "Hessian method is restricted to the documented finite set of methods; validate it with the ordinary form-choice control."
           }
         },
         {
           "index": 3,
           "when": "a case weight is negative",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "clmm condition 3 (a case weight is negative): the check depends on the condition-specific relationship or structure described here, which the restricted fixed-path DSL cannot inspect."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "allFinite(options.weights) and not allNonNegativeFinite(options.weights)",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -137,8 +158,8 @@
           "index": 7,
           "when": "data is not an object of columns",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "clmm condition 7 (data is not an object of columns): the needed value is not available through a stable, named input path in this overload."
+            "code": "choice-validation",
+            "description": "data must be a data-frame/object of columns; enforce the data argument's primitive/container type in the ordinary schema validator."
           }
         }
       ]
@@ -150,9 +171,16 @@
         {
           "index": 0,
           "when": "level is not a number",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "confintGlmer condition 0 (level is not a number): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.level)",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -160,7 +188,7 @@
           "when": "method is not one of \"profile\", \"Wald\", \"boot\"",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+            "description": "method is restricted to the documented confidence-interval methods; validate it with the ordinary form-choice control."
           }
         },
         {
@@ -176,7 +204,7 @@
           "when": "options contains a name that is not a known option",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+            "description": "bootType is restricted to the documented bootstrap interval types; validate it with the ordinary form-choice control."
           }
         }
       ]
@@ -188,17 +216,24 @@
         {
           "index": 0,
           "when": "level is not a number",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "confintLmer condition 0 (level is not a number): the check depends on formula, factor-level, grid, or term metadata rather than a direct scalar field."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not isFinite(options.level)",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "method is not \"profile\", \"Wald\" or \"boot\"",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "confintLmer condition 1 (method is not \"profile\", \"Wald\" or \"boot\"): the needed value is not available through a stable, named input path in this overload."
+            "code": "choice-validation",
+            "description": "method is restricted to profile, Wald, or boot; validate it with the ordinary form-choice control."
           }
         },
         {
@@ -218,9 +253,16 @@
         {
           "index": 0,
           "when": "no fit is given",
-          "preflightUnsupported": {
-            "code": "requires-fit",
-            "description": "coxmeAnova condition 0 (no fit is given): the stored fit class, fitted coefficients, residual state, or compatibility between fitted models is not exposed as a fixed scalar input."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "length(fits) == 0",
+            "requires": [
+              "fits"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -255,8 +297,8 @@
           "index": 0,
           "when": "data is not an object of columns",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "coxme condition 0 (data is not an object of columns): the needed value is not available through a stable, named input path in this overload."
+            "code": "choice-validation",
+            "description": "data must be a data-frame/object of columns; enforce the data argument's primitive/container type in the ordinary schema validator."
           }
         },
         {
@@ -280,15 +322,22 @@
           "when": "ties is neither 'efron' nor 'breslow'",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+            "description": "ties is restricted to the documented tie-handling methods; validate it with the ordinary form-choice control."
           }
         },
         {
           "index": 4,
           "when": "a case weight is zero, negative, or not finite",
-          "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "coxme condition 4 (a case weight is zero, negative, or not finite): the condition's missing/non-finite semantics are not safely reducible to the available fixed-path predicate for this input type."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "not allFinite(options.weights) or not allNonNegativeFinite(options.weights) or countNonZero(options.weights) < length(options.weights)",
+            "requires": [
+              "options.weights"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -302,9 +351,16 @@
         {
           "index": 6,
           "when": "sparse is neither false nor a pair of non-negative numbers",
-          "preflightUnsupported": {
-            "code": "choice-validation",
-            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.sparse == null or (options.sparse != false and (isFinite(options.sparse) or not (length(options.sparse) == 2 and allFinite(options.sparse) and allNonNegativeFinite(options.sparse))))",
+            "requires": [
+              "options.sparse"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
@@ -501,40 +557,48 @@
           "index": 0,
           "when": "options is not a plain object (here an array)",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "lmerAnova condition 0 (options is not a plain object (here an array)): the needed value is not available through a stable, named input path in this overload."
+            "code": "choice-validation",
+            "description": "options must be a plain options object or an array of fit objects; reject other container types in the ordinary schema validator."
           }
         },
         {
           "index": 1,
           "when": "an unknown option name is given",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "lmerAnova condition 1 (an unknown option name is given): the needed value is not available through a stable, named input path in this overload."
+            "code": "choice-validation",
+            "description": "lmerAnova accepts only its declared option keys; reject unknown keys in the ordinary schema validator."
           }
         },
         {
           "index": 2,
           "when": "the unsupported option ddf is given",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "lmerAnova condition 2 (the unsupported option ddf is given): the needed value is not available through a stable, named input path in this overload."
+            "code": "choice-validation",
+            "description": "ddf is restricted to the documented finite set of denominator-degrees-of-freedom methods; validate it with the ordinary form-choice control."
           }
         },
         {
           "index": 3,
           "when": "the unsupported option modelNames (or model.names) is given",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "lmerAnova condition 3 (the unsupported option modelNames (or model.names) is given): the needed value is not available through a stable, named input path in this overload."
+            "code": "choice-validation",
+            "description": "modelNames is restricted to the documented finite set of naming modes; validate it with the ordinary form-choice control."
           }
         },
         {
           "index": 4,
           "when": "refit is null when an array of fits is compared",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "lmerAnova condition 4 (refit is null when an array of fits is compared): the needed value is not available through a stable, named input path in this overload."
+          "preflight": {
+            "overloads": [
+              "sig-02"
+            ],
+            "expression": "length(fits) > 1 and options.refit == null",
+            "requires": [
+              "fits",
+              "options.refit"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         }
       ]
@@ -546,33 +610,61 @@
         {
           "index": 0,
           "when": "level is not a number strictly between 0 and 1",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "lmerContest condition 0 (level is not a number strictly between 0 and 1): the needed value is not available through a stable, named input path in this overload."
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02",
+              "sig-03"
+            ],
+            "expression": "not (isFinite(options.level) and options.level > 0 and options.level < 1)",
+            "requires": [
+              "options.level"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 1,
           "when": "rhs has a number of values different from the number of rows of L",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "lmerContest condition 1 (rhs has a number of values different from the number of rows of L): the needed value is not available through a stable, named input path in this overload."
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02",
+              "sig-03"
+            ],
+            "expression": "not sameLength(options.rhs, L)",
+            "requires": [
+              "options.rhs",
+              "L"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 2,
           "when": "rhs contains NaN or an infinite value",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "lmerContest condition 2 (rhs contains NaN or an infinite value): the needed value is not available through a stable, named input path in this overload."
+          "preflight": {
+            "overloads": [
+              "sig-01",
+              "sig-02",
+              "sig-03"
+            ],
+            "expression": "not allFinite(options.rhs)",
+            "requires": [
+              "options.rhs"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 3,
           "when": "options is not a plain object (for example null)",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "lmerContest condition 3 (options is not a plain object (for example null)): the needed value is not available through a stable, named input path in this overload."
+            "code": "choice-validation",
+            "description": "options must be a plain object; reject null, arrays, and other container types in the ordinary schema validator."
           }
         }
       ]
@@ -585,8 +677,8 @@
           "index": 0,
           "when": "options is not a plain object (for example a string)",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "lmerPredict condition 0 (options is not a plain object (for example a string)): the check requires enumerating or validating dynamic object keys."
+            "code": "choice-validation",
+            "description": "options must be a plain object; reject null, arrays, and other container types in the ordinary schema validator."
           }
         },
         {
@@ -616,23 +708,30 @@
           "when": "ddf is neither \"Satterthwaite\" nor \"lme4\"",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control."
+            "description": "ddf is restricted to the documented denominator-degrees-of-freedom methods; validate it with the ordinary form-choice control."
           }
         },
         {
           "index": 1,
           "when": "ddf is null",
-          "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "lmerSummary condition 1 (ddf is null): the needed value is not available through a stable, named input path in this overload."
+          "preflight": {
+            "overloads": [
+              "sig-01"
+            ],
+            "expression": "options.ddf == null",
+            "requires": [
+              "options.ddf"
+            ],
+            "status": "pending",
+            "certainty": "deterministic"
           }
         },
         {
           "index": 2,
           "when": "options is not a plain object (here an array)",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "lmerSummary condition 2 (options is not a plain object (here an array)): the check requires inspecting collection contents, dimensions, or row/column relationships."
+            "code": "choice-validation",
+            "description": "options must be a plain object; reject null, arrays, and other container types in the ordinary schema validator."
           }
         },
         {
@@ -640,7 +739,7 @@
           "when": "options contains a key that is not a known option of lmerSummary",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+            "description": "lmerSummary accepts only its declared option keys; reject unknown keys in the ordinary schema validator."
           }
         }
       ]
@@ -653,8 +752,8 @@
           "index": 0,
           "when": "options is not an object (an array is rejected too)",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "lmer condition 0 (options is not an object (an array is rejected too)): the check requires inspecting collection contents, dimensions, or row/column relationships."
+            "code": "choice-validation",
+            "description": "options must be a plain object; reject null, arrays, and other container types in the ordinary schema validator."
           }
         },
         {
@@ -662,7 +761,7 @@
           "when": "options contains a name that lmer does not know",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+            "description": "lmer accepts only its declared option keys; reject unknown keys in the ordinary schema validator."
           }
         },
         {
@@ -707,8 +806,8 @@
           "index": 1,
           "when": "options.newparams contains a key other than theta, beta and sigma",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "simulateGlmer condition 1 (options.newparams contains a key other than theta, beta and sigma): the check requires enumerating or validating dynamic object keys."
+            "code": "choice-validation",
+            "description": "newparams accepts only the documented random-effects parameter names; validate the supplied keys against the fitted model's random-effects schema."
           }
         }
       ]
@@ -730,23 +829,23 @@
           "when": "options contains a field name that simulateLmer does not know",
           "preflightUnsupported": {
             "code": "choice-validation",
-            "description": "The condition rejects an unrecognised option key; validate supplied option names against this function's declared option set."
+            "description": "simulateLmer accepts only its declared option keys; reject unknown keys in the ordinary schema validator."
           }
         },
         {
           "index": 2,
           "when": "options.newparams contains a field name that is not theta, beta or sigma",
           "preflightUnsupported": {
-            "code": "unsupported-structure",
-            "description": "simulateLmer condition 2 (options.newparams contains a field name that is not theta, beta or sigma): the check requires enumerating or validating dynamic object keys."
+            "code": "choice-validation",
+            "description": "newparams accepts only the documented random-effects parameter names; validate the supplied keys against the fitted model's random-effects schema."
           }
         },
         {
           "index": 3,
           "when": "useU and reForm are both given",
           "preflightUnsupported": {
-            "code": "data-unavailable",
-            "description": "simulateLmer condition 3 (useU and reForm are both given): the needed value is not available through a stable, named input path in this overload."
+            "code": "unsupported-structure",
+            "description": "The condition depends on whether both optional properties useU and reForm were explicitly supplied. The DSL has no object-key-presence predicate, and reading an omitted property yields the same unavailable value as an explicitly null reForm; a null comparison would miss non-null reForm values."
           }
         },
         {
