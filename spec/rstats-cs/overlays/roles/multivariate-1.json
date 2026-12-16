@@ -80,6 +80,153 @@
               "evidence": "Class label for each observation."
             }
           }
+        },
+        {
+          "overload": "sig-03",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "Formula."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "predictor",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "Formula."
+            }
+          ],
+          "keys": {
+            "options.levels": [
+              {
+                "appliesTo": "the response",
+                "role": "response"
+              },
+              {
+                "appliesTo": "a factor on the right-hand side",
+                "role": "predictor"
+              }
+            ]
+          }
+        },
+        {
+          "overload": "sig-04",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "nominal",
+                "ordinal"
+              ],
+              "evidence": "Formula with the class variable on the left and predictors on the right."
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "predictor",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "Formula with the class variable on the left and predictors on the right."
+            }
+          ],
+          "keys": {
+            "options.levels": [
+              {
+                "appliesTo": "the response",
+                "role": "response"
+              },
+              {
+                "appliesTo": "a factor on the right-hand side",
+                "role": "predictor"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "function": "manova",
+      "file": "functions/multivariate/manova.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "predictor",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "Multivariate formula, e.g. `\"cbind(y1, y2, y3) ~ group + covariate\"`."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "function": "naiveBayes",
+      "file": "functions/multivariate/naive-bayes.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "columnRoles": [
+            {
+              "selector": {
+                "kind": "formula-side",
+                "side": "left"
+              },
+              "role": "response",
+              "acceptedScales": [
+                "nominal"
+              ],
+              "evidence": "`\"y ~ .\"` or `\"y ~ x1 + x2\"` (no transformations)"
+            },
+            {
+              "selector": {
+                "kind": "formula-term-column",
+                "side": "right"
+              },
+              "role": "predictor",
+              "acceptedScales": [
+                "continuous",
+                "ordinal",
+                "binary",
+                "nominal"
+              ],
+              "evidence": "`\"y ~ .\"` or `\"y ~ x1 + x2\"` (no transformations)"
+            }
+          ]
         }
       ]
     }
