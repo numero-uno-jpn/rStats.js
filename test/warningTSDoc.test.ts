@@ -2,14 +2,14 @@ import { spawnSync } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
 import { relative, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import * as ts from "@typescript/typescript6";
+import ts from "@typescript/typescript6";
 
 const auditPath = process.env.RSTATS_WARNING_AUDIT_PATH;
 const root = process.cwd();
 const sourceRoot = resolve(root, "src");
 
 const worker = String.raw`
-import * as ts from "@typescript/typescript6";
+import ts from "@typescript/typescript6";
 import { appendFileSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
