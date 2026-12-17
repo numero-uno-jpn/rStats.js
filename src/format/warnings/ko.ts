@@ -347,4 +347,11 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "htest.conover.ties-quantiles-corrected": "동률이 있습니다. 동률에 대해 분위수를 보정했습니다.",
   "htest.nemenyi.ties-pvalues-uncorrected": "동률이 있으며 p 값은 보정되지 않았습니다.",
   "htest.nemenyi.ties-chisq-corrected": "동률이 있습니다. 카이제곱 통계량을 동률에 대해 보정했습니다.",
+  "htest.mcreg.resampling-x-identical": "하위 표본의 모든 x 좌표가 동일하여 {method} 회귀 계수를 결정할 수 없습니다",
+  "htest.mcreg.resampling-x-or-y-identical": "하위 표본의 모든 데이터 점에서 x 또는 y 좌표가 동일하여 {method} 회귀 계수를 결정할 수 없습니다",
+  "htest.mcreg.analytical-intercept-undefined": "서로 다른 데이터 점이나 기울기가 너무 적어 절편의 분석적 구간을 정의할 수 없습니다 (한계는 -Inf 및 Inf입니다)",
+  "htest.mcreg.analytical-slope-undefined": "서로 다른 데이터 점이나 기울기가 너무 적어 기울기의 분석적 구간을 정의할 수 없습니다 (한계는 -Inf 및 Inf입니다)",
+  "htest.tost.standardized-difference-undefined": "x 또는 y가 상수이면 쌍의 상관이 정의되지 않으므로 표준화 차이의 표준오차와 구간은 NaN입니다",
+  "models.loglin.nonconvergence": "알고리즘이 수렴하지 않았습니다",
+  "htest.multiple-comparisons.ties-z-quantiles-corrected": "동률이 있습니다. 동률에 대해 z 분위수를 보정했습니다.",
 };
