@@ -134,6 +134,10 @@ const runtimeAuditWarningIds = new Set([
   "linalg.matrix.length-dimensions",
   "linalg.bind.rows-length-mismatch",
   "linalg.bind.columns-length-mismatch",
+  "models.contrasts.variable-absent",
+  "models.warning.prefixed",
+  "models.clm.gradient-nonconvergence",
+  "models.clm.degenerate-hessian",
 ]);
 const warningTemplatesById: Readonly<Record<string, string>> = warningTemplates;
 
@@ -200,7 +204,7 @@ describe("warning inventory baseline (WA6)", () => {
   });
 
   it("registers the first WA6 runtime-audit warning families", () => {
-    expect(runtimeAuditWarningIds.size).toBe(14);
+    expect(runtimeAuditWarningIds.size).toBe(18);
     for (const id of runtimeAuditWarningIds) expect(warningTemplateIds.has(id)).toBe(true);
     expect(warningTemplates["models.levels.unknown-key"]).toContain("'{parameter}'");
     expect(warningTemplates["models.clm.scale-gradient-nonconvergence"]).toContain("{value}");
