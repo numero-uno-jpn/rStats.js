@@ -16,9 +16,9 @@ const locales: FormatLocale[] = [
 ];
 
 function intentionalEnglish(source: string, message: string): boolean {
-  // CLM's optimiser message is arbitrary external text; the wrapper is deliberately not translated.
-  // The (-1) prefix is retained with the arbitrary optimiser message by its registered typed template.
-  return source === "clm" && (message.startsWith("(-1) ") || /^[^:]+: .+/.test(message));
+  // clm.ts prefixes an arbitrary exception message with the model term; this wrapper is deliberately passthrough.
+  // Its iteration warning is catalogued separately and must not be exempted from translation checks.
+  return source === "clm" && /^[^:\\r\\n]+:\\s+\\S[\\s\\S]*$/.test(message);
 }
 
 describe("runtime warning audit", () => {
