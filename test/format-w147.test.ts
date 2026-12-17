@@ -4,23 +4,46 @@ import { glm } from "../src/index.js";
 import { glmSummary } from "../src/models/glm.js";
 import { metagen } from "../src/meta/metagen.js";
 import { metacum } from "../src/meta/metaextra.js";
+import { cuminc, timepoints } from "../src/models/competingRisks.js";
 
 describe("1.47.0 format display additions", () => {
-  it("prints timepoints as two named tables and confines NA conversion to those cells", () => {
+  it("prints the 4-by-4 reference timepoints as separate estimate and variance tables", () => {
     const x = {
-      curveNames: ["A 1", "B 1"], times: [2, 5, 20],
-      est: [[0.1, 0.2, NaN], [0.2, 0.3, NaN]],
-      var: [[0.01, 0.02, NaN], [0.02, 0.03, NaN]],
+      curveNames: ["A 1", "B 1", "A 2", "B 2"], times: [2, 5, 10, 20],
+      est: [[0.1428571, 0.3142857, 0.3142857, NaN], [0, 0.1428571, 0.4285714, NaN],
+        [0, 0, 0.2285714, NaN], [0.1428571, 0.1428571, 0.2857143, NaN]],
+      var: [[0.02040816, 0.04244898, 0.04244898, NaN], [0, 0.02097506, 0.04702948, NaN],
+        [0, 0, 0.05696145, NaN], [0.02040816, 0.02040816, 0.03539683, NaN]],
       warnings: ["retained warning"],
     };
     const en = format(x);
     const ja = format(x, { locale: localeJa() });
     expect(en).toContain("Estimates:");
     expect(en).toContain("Variances:");
-    expect(en.match(/NA/g)).toHaveLength(4);
+    expect(en.match(/NA/g)).toHaveLength(8);
+    expect(en).toContain("A 1");
+    expect(en).toContain("0.1429");
     expect(en).toContain("retained warning");
     expect(ja).toContain("推定値:");
     expect(ja).toContain("分散:");
+  });
+
+  it("keeps timepoints result dimensions and sorted unique times from cuminc", () => {
+    const fit = cuminc([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      [1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0],
+      { group: ["A", "A", "A", "B", "B", "B", "A", "A", "A", "B", "B", "B"] });
+    const result = timepoints(fit, [20, 5, 2, 10, 5, NaN]);
+    expect(result.times).toEqual([2, 5, 10, 20]);
+    expect(result.curveNames).toEqual(["A 1", "B 1", "A 2", "B 2"]);
+    expect(result.est).toHaveLength(4);
+    expect(result.var).toHaveLength(4);
+    expect(result.est.every((row) => row.length === 4)).toBe(true);
+    expect(result.var.every((row) => row.length === 4)).toBe(true);
+    expect(result.est.every((row) => Number.isNaN(row[3]!))).toBe(true);
+    expect(format(result).match(/NA/g)).toHaveLength(8);
+    const empty = timepoints(fit, []);
+    expect(empty.times).toEqual([]);
+    expect(format(empty)).toContain("Estimates:");
   });
 
   it("shows actual cumulative study counts and dots for heterogeneity with fewer than two studies", () => {
@@ -54,9 +77,9 @@ describe("1.47.0 format display additions", () => {
   });
 
   it("uses the refitted usable-study count for cumulative meta-analysis labels", () => {
-    const fit = metagen([0.1, 0.2, NaN], [0.1, 0.2, 0.3]);
+    const fit = metagen([0.1, 0.2, 0.3], [0.1, 0.2, 0.3]);
     const cumulative = metacum(fit);
-    expect(cumulative.k).toEqual([1, 2, 2]);
+    expect(cumulative.k).toEqual([1, 2, 3]);
     const out = format(cumulative);
     expect(out).toContain("(k=1)");
     expect(out).toContain("(k=2)");
