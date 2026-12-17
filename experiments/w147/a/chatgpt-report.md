@@ -366,3 +366,14 @@
 - カタログは265 ID。固定文、template literal 84 distinct、連結式由来5 distinctの分類・翻訳実装に区切りを付けた。ただし variable 由来88箇所、365位置全体の重複・分類 ledger、runtime/TSDoc collector の確認は未完了。A 完了とは扱わない。
 - tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、pattern の重複・優先順位、辞書キー、翻訳試験を確認する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、対象 TypeScript の警告生成箇所、既存辞書とテストのみ。
+
+
+### 区切り A-37: 変数経由で伝播する定数警告のカタログ化
+
+- variable inventory の source call site を追跡し、直接の文面生成ではなく定数を warnings 配列へ追加する箇所を確認した。RANK_DEFICIENT、WRONG_UTF8、COARSE、NO_SIGMA、RECYCLE、PERFECT_FIT、WEIGHTED_PREDICTION_WARNING、EXTREME_ORDER_WARNING、NO_OVERDISPERSION、TRUNCATED_AT_ZERO、glmer の最適化 / singular / VCOV fallback / separation、glmnet の grouped / few-in-class、effectsize の NA / 2値、trend test の ties / normal approximation、qcc の geometric、TOST の SMD、survival の infinite rmean、WeightIt の all-same と method 別 nonconvergence などを登録した。
+- 重複文面は既存 ID に統合（EXTREME_ORDER_WARNING は mixed bootstrap / TOST 共通、INVALID_STATUS は既存の survival status ID、スプライン左境界も既存 IDを再利用）し、warningIds の英語原文重複を解消した。
+- `tooMany(n)`、glmnet の pmax path warning、Williams の比率警告は整数 / 数値文字列 placeholder として追加した。
+- 8 locale の辞書・pattern と formatWarnings.test.ts を更新し、定数警告と動的値保持の試験を追加した。
+- カタログは294 ID。variable inventory の残りは、他の警告生成関数からの受け渡し・集約経路の分類と、未確認の定数参照の照合である。365位置の ledger と runtime/TSDoc collector も未完了。A 完了とは扱わない。
+- tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、辞書キー、pattern の曖昧一致、全試験を確認する。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、TypeScript の定数定義と警告集約経路、既存辞書とテストのみ。
