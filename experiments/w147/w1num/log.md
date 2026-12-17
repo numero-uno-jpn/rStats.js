@@ -147,3 +147,17 @@ Branch dev/w147-num (worktree .claude/worktrees/w147num), from dd0b8ce94. Scratc
 - stirf now wholly in double-double (ddExp of the exponent, a double-double sqrt(2 pi n), ddMul) and the reflection
   pi / (q |sin pi z| Gamma(q)) in double-double: x > 33: 409 of 410 exact, 1 at 1 ulp; x < -33: at most 2 ulp
   (sinpi's own rounding). Cost: 1.3 us a call (ddExp's series). Tests: test/special.test.ts (13 points, 1 or 2 ulp).
+
+### (c) Bessel functions at large orders
+- Timings (c6-bessel.mts, c6-bessel2.mts): I and K fast everywhere; J and Y slow (time ∝ nu) just below the turning
+  point where the results are out of range (besselY(0.9e8, 1e8) 2.1 s, besselJ 0.5 s; nu 1e6: 21 ms, 5 ms) and
+  above it where x - nu is large (the continued fraction: x = 2e6, nu = 1e6: 168 ms; x = 1e7: 1.5 s; documented in
+  besselJ's TSDoc).
+- Fixed the first: largeOrder decides below the turning point with Kapteyn's inequality J <= exp(-v (a - tanh a))
+  (J = 0 when that exponent exceeds 746) and Debye's leading term for Y (log > 711 and v a^3 > 1000): those cases now
+  take microseconds. c6-bessel3.mts: the same output before and after at 28 points around the switch (nu 1500 to 1e6,
+  v (a - tanh a) from 700 to 800, J, Y and the reflected orders).
+- Not done: the oscillatory region x > nu at large nu (would need Debye's expansion with the phase nu (tan b - b) in
+  double-double and an Airy-type expansion near the turning point; documented, R-like results already) and values
+  just below the turning point that are representable (besselY(0.9997e8, 1e8): 2.1 s, a recurrence of nu steps).
+  besselY's TSDoc updated.
