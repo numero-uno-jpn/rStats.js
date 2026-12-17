@@ -1,0 +1,18 @@
+export const messages = {
+  period: ".",
+  comma: ", ",
+  pEqual: "p = ",
+  pLess: "p < .001",
+  ci: "{level}% CI [{lower}, {upper}]",
+  meanDiffCiNoLevel:"CI for mean difference [{lower}, {upper}]", meanDiffCi: "{level}% CI for mean difference [{lower}, {upper}]",
+  ciNoLevel: "CI [{lower}, {upper}]",
+  forTerm: "For {term}, ",
+  welch: "Welch's {symbol}",
+  logrank: "Log-rank test: ",
+  d: "{name} = {value}",
+  se: "SE = {value}",
+  effectCiNoLevel:"CI for {name} [{lower}, {upper}]", effectCi: "{level}% CI for {name} [{lower}, {upper}]",
+  unsupported: "The result shape is not supported by report().",
+  pooledRequired: "report(): pooled must be specified as common or random for a meta-analysis result.",
+  regression: "For {term}, ",
+};

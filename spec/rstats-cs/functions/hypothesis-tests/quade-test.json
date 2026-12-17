@@ -502,6 +502,7 @@
       "test/formulaTests.test.ts",
       "test/fuzz135-htest.test.ts",
       "test/htest-basic.test.ts",
+      "test/report-w147.test.ts",
       "test/review59.test.ts",
       "test/tests1443.test.ts"
     ],

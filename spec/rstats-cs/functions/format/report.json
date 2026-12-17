@@ -1,0 +1,320 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.format.report",
+    "name": "report",
+    "area": "format",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "result",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "unknown",
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "ReportOptions",
+            "default": {},
+            "options": [
+              {
+                "id": "style",
+                "type": "string",
+                "required": false,
+                "tsType": "\"apa\"",
+                "default": "apa",
+                "description": "APA 7 result wording and number conventions. Default \"apa\".",
+                "acceptedValues": [
+                  "apa"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "locale",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "FormatLocale",
+                "description": "One of the eight bundled locales. Other locale tags use English report wording. Default English.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "as",
+                "type": "string",
+                "required": false,
+                "tsType": "\"markdown\" | \"text\"",
+                "description": "Plain text (default) or Markdown with statistical symbols italicized.",
+                "acceptedValues": [
+                  "text",
+                  "markdown"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "digits",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 2,
+                "description": "Decimal places for statistics, estimates and confidence limits (1–8; default 2).",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "pDigits",
+                "type": "number",
+                "required": false,
+                "tsType": "2 | 3",
+                "default": 3,
+                "description": "Decimal places for exact p-values (2 or 3; default 3).",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "pooled",
+                "type": "string",
+                "required": false,
+                "tsType": "\"common\" | \"random\"",
+                "description": "Required for MetaResult: choose the common- or random-effects estimate.",
+                "acceptedValues": [
+                  "common",
+                  "random"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "effectSize",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "ReportEffectSize",
+                "description": "An effect-size result explicitly associated by the caller with the primary result.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "exponentiate",
+                "type": "string",
+                "required": false,
+                "tsType": "\"always\" | \"auto\" | \"never\"",
+                "description": "Exponentiation of meta-analysis TE and confidence limits. Default auto.",
+                "acceptedValues": [
+                  "auto",
+                  "always",
+                  "never"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(result: unknown, options?: ReportOptions): string",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Turn a supported statistical result into an APA-style sentence. This function formats stored results only; it never\ninfers an effect size from a test estimate or recomputes a statistic.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "string",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "report",
+      "source": "src/format/report.ts",
+      "subpaths": [
+        "./format"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Output"
+      ],
+      "throws": [
+        "RangeError for invalid options or a meta-analysis without an explicit pooled model.",
+        "TypeError when the result shape is unsupported or lacks the fields needed for a truthful report."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/report-w147.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": [],
+    "provenance": {
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -1044,6 +1044,7 @@
       "test/plotstats.test.ts",
       "test/plotting.test.ts",
       "test/regression1443b.test.ts",
+      "test/report-w147.test.ts",
       "test/rest133aov.test.ts",
       "test/resultWarnings134.test.ts",
       "test/resultWarnings134b.test.ts",

@@ -1,0 +1,10 @@
+src/format/locale.ts(727,3): error TS1117: An object literal cannot have multiple properties with the same name.
+src/format/locale.ts(820,3): error TS1117: An object literal cannot have multiple properties with the same name.
+src/format/locale.ts(821,3): error TS1117: An object literal cannot have multiple properties with the same name.
+src/format/locale.ts(822,3): error TS1117: An object literal cannot have multiple properties with the same name.
+src/format/report.ts(224,49): error TS7053: Element implicitly has an 'any' type because expression of type 'number' can't be used to index type '{}'.
+  No index signature with a parameter of type 'number' was found on type '{}'.
+test/report-w147.test.ts(103,31): error TS2322: Type '{ tag: string | undefined; labels: {}; messages: {}; terms: {}; }' is not assignable to type 'FormatLocale'.
+  Types of property 'tag' are incompatible.
+    Type 'string | undefined' is not assignable to type 'string'.
+      Type 'undefined' is not assignable to type 'string'.

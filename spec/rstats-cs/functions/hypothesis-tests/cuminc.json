@@ -789,6 +789,7 @@
     "tests": [
       "test/check1351Fixes-p3u.test.ts",
       "test/competingRisks.test.ts",
+      "test/format-w147.test.ts",
       "test/formatB2146-stage2.test.ts",
       "test/fuzz1351-tests-Csurv.test.ts",
       "test/levels146Order.test.ts",

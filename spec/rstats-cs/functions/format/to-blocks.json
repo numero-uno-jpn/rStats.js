@@ -175,14 +175,18 @@
                 }
               },
               {
-                "id": "backtransf",
-                "type": "boolean",
+                "id": "exponentiate",
+                "type": "string",
                 "required": false,
-                "tsType": "boolean",
-                "default": true,
-                "description": "Keep logarithmic effect measures on their original scale instead of exponentiating ratio measures. Default `true`.",
+                "tsType": "\"always\" | \"auto\" | \"never\"",
+                "description": "Meta-analysis effect scale: auto exponentiates known ratio measures only; always exponentiates all TE and CI; never keeps the original scale. Default auto.",
+                "acceptedValues": [
+                  "auto",
+                  "always",
+                  "never"
+                ],
                 "provenance": {
-                  "default": "typescript",
+                  "acceptedValues": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -192,6 +196,23 @@
                 "pending": [
                   "conditional",
                   "constraints"
+                ]
+              },
+              {
+                "id": "backtransf",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "provenance": {
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints",
+                  "description"
                 ]
               }
             ],
@@ -587,6 +608,7 @@
   },
   "verification": {
     "tests": [
+      "test/format-w147.test.ts",
       "test/format.test.ts",
       "test/formatAll.test.ts",
       "test/formatAnova1451.test.ts",

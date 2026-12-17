@@ -1,0 +1,12 @@
+{
+  "ReportEffectSize#summary": {
+    "hash": "73d5204d6434",
+    "en": "An explicitly supplied effect-size result; never inferred from the primary test.",
+    "ja": "明示的に指定された効果量の結果です。主検定の結果から推測することはありません。"
+  },
+  "ReportStyle#summary": {
+    "hash": "034e8092f1ad",
+    "en": "The citation style used to format statistical results.",
+    "ja": "統計結果の整形に使用する引用形式です。"
+  }
+}

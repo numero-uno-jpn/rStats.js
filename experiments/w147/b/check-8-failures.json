@@ -1,0 +1,6 @@
+[
+ {
+  "test": "test/report-w147.test.ts > 1.47.0 APA report formats actual ANOVA effect-size result columns from all three public functions",
+  "message": "AssertionError: expected 'Omega2' to be 'Omega2_partial' // Object.is equality"
+ }
+]

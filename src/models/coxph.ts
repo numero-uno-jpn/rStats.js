@@ -220,6 +220,8 @@ export interface CoxphResult extends NaActionResult {
   lower: number[];
   /** Upper confidence limits of exp(coef) (from `robustSe` when `usedRobust`) */
   upper: number[];
+  /** Confidence level of `lower` and `upper`, copied from the fit option (default 0.95). */
+  confLevel?: number;
   /** Likelihood ratio test */
   logtest: CoxphTest;
   /** Score (log-rank) test */
@@ -872,6 +874,7 @@ export function coxph(
   options = fitOptions;
   const fitted = fitCoxph(time, events, x as readonly (readonly number[])[], options);
   const fit = fitted.result;
+  fit.confLevel = options.confLevel ?? 0.95;
   // (dataUsage, 1.46.0: the rows left out by variable, and with id the subjects, as R's n.id)
   attachUsage(fit, keptUsage(time.length, fitted.keep, [
     { name: "time", values: time }, { name: "status", values: events }, { name: "x", values: x as readonly (readonly number[])[] },
@@ -1124,6 +1127,7 @@ function expandForTt(f: SurvFrame, ttCols: readonly { cols: number[]; fn: TimeTr
 function coxphFormula(formula: string, data: DataFrame, options: CoxphFormulaOptions): CoxphFormulaResult {
   failBeforeFit(formula, data, options, "coxph");
   const fit = withNaAction(() => coxphFormulaFit(formula, data, withoutNaAction(options)), options, data, "coxph", undefined, (u) => formulaMissing(formula, data, u, options.weights));
+  fit.confLevel = options.confLevel ?? 0.95;
   // (dataUsage, 1.46.0: with id and counting process data the subjects too, as the matrix form, R's n.id)
   const { id } = options;
   if (id === undefined || fit.residualInputs?.options.start === undefined) return fit;

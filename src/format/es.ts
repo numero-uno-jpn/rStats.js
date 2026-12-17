@@ -718,6 +718,13 @@ const messages: Record<string, string> = {
   confInt: "intervalo de confianza al {level} por ciento:",
   estimates: "estimaciones muestrales:",
   coefficients: "Coeficientes:",
+  glmDispersionFixed: "Parámetro de dispersión para la familia {family}: {value}",
+  glmDispersionEstimated: "Parámetro de dispersión estimado para la familia {family}: {value}",
+  glmDispersionGiven: "Parámetro de dispersión para la familia {family}: {value}",
+  glmDeviance: "Desviación nula: {null} con {nullDf} gl; desviación residual: {residual} con {residualDf} gl",
+  glmAicIterations: "AIC: {aic}; iteraciones de Fisher scoring: {iter}",
+  timepointsEstimates: "Estimaciones:",
+  timepointsVariances: "Varianzas:",
   fStatistic: "estadístico F: {value} con {numdf} y {dendf} gl, valor p: {p}",
   formula: "Fórmula: {formula}",
   naDeleted: "({n} observaciones eliminadas por valores faltantes)",
@@ -805,6 +812,7 @@ const messages: Record<string, string> = {
   subgroupBetweenRandom: "Entre grupos (efectos aleatorios)",
   omittingStudy: "Se omite {study}",
   addingStudy: "Se añade {study} (k={k})",
+  addingStudyNoK: "Se añade {study}",
   heterogeneity: "Heterogeneidad",
 };
 

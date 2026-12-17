@@ -6461,6 +6461,13 @@
       "area": "timeseries",
       "spec": "functions/timeseries/white-test.json",
       "status": "scaffold"
+    },
+    {
+      "id": "rstats.format.report",
+      "name": "report",
+      "area": "format",
+      "spec": "functions/format/report.json",
+      "status": "scaffold"
     }
   ]
 }

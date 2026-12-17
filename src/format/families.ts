@@ -9,6 +9,7 @@ import { columnsBlock, matrixBlock, objectTable } from "./generic.js";
 import { formatNumber, P_FLOOR } from "./number.js";
 import { type Ctx, type Obj, columnTable, isBoolArray, isMatrix, isNumArray, isObj, isPName, isStrArray, namedMatrix, scalarText } from "./shape.js";
 import { rowsCovariance } from "../models/emmeans.js";
+import { exponentiatedMeasureLabel, shouldExponentiate } from "./exponentiation.js";
 
 export interface Layout {
   /** Blocks before the generic rest */
@@ -497,17 +498,36 @@ const glmSummary: Family = {
     const statistic = x.statistic as ArrayLike<number>;
     const p = x.pValue as ArrayLike<number>;
     const statisticName = typeof x.statisticName === "string" ? x.statisticName : "statistic";
+    const head: Block[] = [{
+      type: "table",
+      title: msg("coefficients"),
+      columns: [{ label: "estimate" }, { label: "stdError" }, { term: statisticName }, { label: "pValue" }],
+      rowNames: [...names],
+      cells: names.map((_, i) => [ctx.num(estimate[i]!), ctx.num(se[i]!), ctx.num(statistic[i]!), ctx.pval(p[i]!)]),
+    }];
+    // Older serialized GlmSummary values do not carry the fit metadata added in 1.47.0.
+    if (typeof x.family === "string" && typeof x.dispersion === "number" &&
+        typeof x.nullDeviance === "number" && typeof x.dfNull === "number" &&
+        typeof x.deviance === "number" && typeof x.dfResidual === "number" &&
+        typeof x.aic === "number" && typeof x.iter === "number") {
+      const dispersionMessage = statisticName === "t value" ? "glmDispersionEstimated" :
+        (x.family === "binomial" || x.family === "poisson") ? "glmDispersionFixed" : "glmDispersionGiven";
+      head.push(
+        line(msg(dispersionMessage, { family: String(x.family), value: ctx.num(x.dispersion) })),
+        line(msg("glmDeviance", {
+          null: ctx.num(x.nullDeviance), nullDf: ctx.num(x.dfNull),
+          residual: ctx.num(x.deviance), residualDf: ctx.num(x.dfResidual),
+        })),
+        line(msg("glmAicIterations", {
+          aic: Number.isNaN(x.aic) ? "NA" : ctx.num(x.aic), iter: ctx.num(x.iter),
+        })),
+      );
+    }
     return {
-      head: [{
-        type: "table",
-        title: msg("coefficients"),
-        columns: [{ label: "estimate" }, { label: "stdError" }, { term: statisticName }, { label: "pValue" }],
-        rowNames: [...names],
-        cells: names.map((_, i) => [ctx.num(estimate[i]!), ctx.num(se[i]!), ctx.num(statistic[i]!), ctx.pval(p[i]!)]),
-      }],
+      head,
       // The covariance matrices are intentionally not consumed: the generic walk keeps them out of the brief
       // display but makes them available with { full: true }.
-      used: new Set(["coefNames", "estimate", "stdError", "statistic", "pValue", "statisticName"]),
+      used: new Set(["family", "nullDeviance", "dfNull", "deviance", "aic", "iter", "dispersion", "coefNames", "estimate", "stdError", "statistic", "pValue", "statisticName", "dfResidual"]),
     };
   },
 };
@@ -548,6 +568,32 @@ const forecast: Family = {
   },
 };
 
+
+// ---------------------------------------------------------------------------------------------------------------
+// Cumulative-incidence estimates at requested times (timepoints)
+
+const timepoints: Family = {
+  name: "timepoints",
+  test: (x) => {
+    if (!Array.isArray(x.curveNames) || !x.curveNames.every((v) => typeof v === "string") || !isNumArray(x.times) || !Array.isArray(x.est) || !Array.isArray(x.var)) return false;
+    const rows = x.curveNames.length, cols = x.times.length;
+    const matrix = (v: unknown): v is number[][] => Array.isArray(v) && v.length === rows && v.every((r) => isNumArray(r) && r.length === cols);
+    return matrix(x.est) && matrix(x.var);
+  },
+  layout(x, ctx) {
+    const names = x.curveNames as string[];
+    const times = x.times as number[];
+    const table = (key: "est" | "var", title: string): Block => ({
+      type: "table", title: msg(title), columns: times.map(String), rowNames: [...names],
+      cells: (x[key] as number[][]).map((row) => row.map((v) => Number.isNaN(v) ? "NA" : ctx.num(v))),
+    });
+    return {
+      head: [table("est", "timepointsEstimates"), table("var", "timepointsVariances")],
+      tail: warningBlocks(x),
+      used: new Set(["curveNames", "times", "est", "var", "warnings"]),
+    };
+  },
+};
 
 const cuminc: Family = {
   name: "cuminc",
@@ -618,13 +664,11 @@ const metaSubgroup: Family = {
   },
 };
 
-const RATIO_MEASURES = new Set(["OR","RR","HR","IRR","ROM"]);
 function measureLabel(x: Obj, ctx: Ctx): string {
-  const sm=typeof x.sm==="string"?x.sm:"TE";
-  return !ctx.o.backtransf && RATIO_MEASURES.has(sm)?`ln${sm}`:sm;
+  return exponentiatedMeasureLabel(typeof x.sm === "string" ? x.sm : undefined, ctx.o.exponentiate);
 }
 function backtransforms(x: Obj, ctx: Ctx): boolean {
-  return ctx.o.backtransf && typeof x.sm==="string" && RATIO_MEASURES.has(x.sm);
+  return shouldExponentiate(typeof x.sm === "string" ? x.sm : undefined, ctx.o.exponentiate);
 }
 
 function warningBlocks(x: Obj): Block[] {
@@ -726,13 +770,15 @@ const metaInfluence: Family = {
   },
   layout(x, ctx) {
     const names=x.studlab as string[];
+    const hasK=isNumArray(x.k) && (x.k as ArrayLike<number>).length===names.length &&
+      Array.from(x.k as ArrayLike<number>).every((v)=>Number.isInteger(v)&&v>=0);
     const measure=measureLabel(x,ctx);
     const ratio=backtransforms(x,ctx);
     const trans=(v:number)=>ratio?Math.exp(v):v;
     return { head:[{type:"table",columns:[{term:measure},{label:"stdError"},{label:"confInt"},{label:"pValue"},{label:"tau2"},{label:"tau"},{label:"I2"}],
-      rowNames:names.map((name,i)=>x.action==="omit"?msg("omittingStudy",{study:name}):msg("addingStudy",{study:name,k:String(i+1)})),
-      cells:names.map((_,i)=>{const tau2=(x.tau2 as ArrayLike<number>)[i]!,i2=(x.I2 as ArrayLike<number>)[i]!;return [ctx.num(trans((x.TE as ArrayLike<number>)[i]!)),ctx.num((x.seTE as ArrayLike<number>)[i]!),
-        `[${ctx.num(trans((x.lower as ArrayLike<number>)[i]!))}; ${ctx.num(trans((x.upper as ArrayLike<number>)[i]!))}]`,ctx.pval((x.pval as ArrayLike<number>)[i]!),ctx.num(tau2),ctx.num(Math.sqrt(tau2)),`${ctx.num(100*i2)}%`];})}],
+      rowNames:names.map((name,i)=>x.action==="omit"?msg("omittingStudy",{study:name}):hasK?msg("addingStudy",{study:name,k:ctx.num((x.k as ArrayLike<number>)[i]!)}):msg("addingStudyNoK",{study:name})),
+      cells:names.map((_,i)=>{const tau2=(x.tau2 as ArrayLike<number>)[i]!,i2=(x.I2 as ArrayLike<number>)[i]!;const k=hasK?(x.k as ArrayLike<number>)[i]:undefined;const showHet=typeof k==="number"&&k>=2;return [ctx.num(trans((x.TE as ArrayLike<number>)[i]!)),ctx.num((x.seTE as ArrayLike<number>)[i]!),
+        `[${ctx.num(trans((x.lower as ArrayLike<number>)[i]!))}; ${ctx.num(trans((x.upper as ArrayLike<number>)[i]!))}]`,ctx.pval((x.pval as ArrayLike<number>)[i]!),showHet?ctx.num(tau2):".",showHet?ctx.num(Math.sqrt(tau2)):".",showHet?`${ctx.num(100*i2)}%`:"." ];})}],
       tail:warningBlocks(x),used:new Set(Object.keys(x))};
   },
 };
@@ -750,4 +796,4 @@ const trimfill: Family = {
   },
 };
 
-export const FAMILIES: readonly Family[] = [power, htest, glmSummary, forecast, cuminc, metaSubgroup, trimfill, metaInfluence, meta, mixed, coxph, survfit, survdiff, rma, emmGrid, emmSummary, arima, prcomp, rArray, medpolish, model];
+export const FAMILIES: readonly Family[] = [power, htest, glmSummary, forecast, timepoints, cuminc, metaSubgroup, trimfill, metaInfluence, meta, mixed, coxph, survfit, survdiff, rma, emmGrid, emmSummary, arima, prcomp, rArray, medpolish, model];

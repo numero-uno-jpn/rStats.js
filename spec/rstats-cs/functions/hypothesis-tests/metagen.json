@@ -926,6 +926,7 @@
       "test/check1351Fixes-p3u.test.ts",
       "test/cs145Lib.test.ts",
       "test/fix135-meta.test.ts",
+      "test/format-w147.test.ts",
       "test/format.test.ts",
       "test/formatB2146-stage2.test.ts",
       "test/formatB2146-stage3.test.ts",

@@ -716,6 +716,11 @@ const messages: Record<string, string> = {
   confInt: "{level} パーセント信頼区間:",
   estimates: "推定値:",
   coefficients: "係数:",
+  glmDispersionFixed: "{family} 分布族の分散パラメータ: {value}",
+  glmDispersionEstimated: "{family} 分布族の推定分散パラメータ: {value}",
+  glmDispersionGiven: "{family} 分布族の分散パラメータ: {value}",
+  glmDeviance: "帰無逸脱度: {null} (自由度 {nullDf})、残差逸脱度: {residual} (自由度 {residualDf})",
+  glmAicIterations: "AIC: {aic}、Fisher scoring の反復回数: {iter}",
   fStatistic: "F 統計量: {value} (自由度 {numdf} と {dendf})、p 値: {p}",
   formula: "式: {formula}",
   naDeleted: "(欠測値のため {n} 個の観測を除外)",
@@ -803,6 +808,9 @@ const messages: Record<string, string> = {
   subgroupBetweenRandom: "群間 (変量効果)",
   omittingStudy: "除外: {study}",
   addingStudy: "追加: {study} (k={k})",
+  addingStudyNoK: "追加: {study}",
+  timepointsEstimates: "推定値:",
+  timepointsVariances: "分散:",
   heterogeneity: "異質性",
 };
 

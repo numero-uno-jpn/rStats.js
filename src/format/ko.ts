@@ -718,6 +718,13 @@ const messages: Record<string, string> = {
   confInt: "{level}% 신뢰구간:",
   estimates: "표본 추정값:",
   coefficients: "계수:",
+  glmDispersionFixed: "{family} 분포의 분산 모수: {value}",
+  glmDispersionEstimated: "{family} 분포의 추정 분산 모수: {value}",
+  glmDispersionGiven: "{family} 분포의 분산 모수: {value}",
+  glmDeviance: "귀무 이탈도: {null} (자유도 {nullDf}); 잔차 이탈도: {residual} (자유도 {residualDf})",
+  glmAicIterations: "AIC: {aic}; Fisher scoring 반복 횟수: {iter}",
+  timepointsEstimates: "추정값:",
+  timepointsVariances: "분산:",
   fStatistic: "F 통계량: {value}, 자유도 {numdf}, {dendf}, p 값: {p}",
   formula: "식: {formula}",
   naDeleted: "(결측값으로 인해 관측치 {n}개 제외)",
@@ -805,6 +812,7 @@ const messages: Record<string, string> = {
   subgroupBetweenRandom: "그룹 간 (무작위 효과)",
   omittingStudy: "제외: {study}",
   addingStudy: "추가: {study} (k={k})",
+  addingStudyNoK: "추가: {study}",
   heterogeneity: "이질성",
 };
 

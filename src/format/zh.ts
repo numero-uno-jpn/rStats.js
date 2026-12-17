@@ -718,6 +718,13 @@ const messages: Record<string, string> = {
   confInt: "{level}% 置信区间:",
   estimates: "样本估计值:",
   coefficients: "系数:",
+  glmDispersionFixed: "{family} 分布族的离散参数：{value}",
+  glmDispersionEstimated: "{family} 分布族的估计离散参数：{value}",
+  glmDispersionGiven: "{family} 分布族的离散参数：{value}",
+  glmDeviance: "零偏差：{null}（自由度 {nullDf}）；残差偏差：{residual}（自由度 {residualDf}）",
+  glmAicIterations: "AIC：{aic}；Fisher scoring 迭代次数：{iter}",
+  timepointsEstimates: "估计值：",
+  timepointsVariances: "方差：",
   fStatistic: "F 统计量: {value}，自由度为 {numdf} 和 {dendf}，p 值: {p}",
   formula: "公式: {formula}",
   naDeleted: "(因缺失值删除了 {n} 个观测)",
@@ -805,6 +812,7 @@ const messages: Record<string, string> = {
   subgroupBetweenRandom: "组间（随机效应）",
   omittingStudy: "排除：{study}",
   addingStudy: "加入：{study}（k={k}）",
+  addingStudyNoK: "加入：{study}",
   heterogeneity: "异质性",
 };
 
