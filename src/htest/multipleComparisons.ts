@@ -240,6 +240,7 @@ export function checkPooledVariance(df: number, ssWithin: number): void {
   if (ssWithin === 0) throw new RangeError("the pooled within-group variance is 0");
 }
 
+
 /**
  * Dunn's all-pairs test of mean ranks with adjusted p-values. Equivalent to `PMCMRplus::kwAllPairsDunnTest()` in R.
  *

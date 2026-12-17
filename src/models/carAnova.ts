@@ -62,6 +62,7 @@ function addedSS(fit: LmFormulaResult, base: number[], added: number[], k: numbe
   return { ss: ss[0], df };
 }
 
+
 /**
  * Type II or type III tests of the terms of a linear model. Equivalent to `car::Anova()` in R. As
  * `car::Anova(fit, type = 2)` or `type = 3` for an `lm` fit: columns `Sum Sq`, `Df`, `F value`, `Pr(>F)`; rows the terms (type III: `(Intercept)` first when the

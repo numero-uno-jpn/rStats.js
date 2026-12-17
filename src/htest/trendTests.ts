@@ -286,6 +286,7 @@ function tiedVariance(groupSizes: readonly number[], all: readonly number[]): nu
   return first + second + third;
 }
 
+
 /**
  * Jonckheere-Terpstra test of equal distributions against ordered alternatives. Equivalent to
  * `DescTools::JonckheereTerpstraTest()` in R. Computes `JonckheereTerpstraTest(x, g, alternative, exact)` (with `g`
