@@ -60,4 +60,11 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "meta.rma-mv.nonpositive-sampling-variance": "標本分散が 0 以下のアウトカムがあります。",
   "meta.rma-mv.inner-factor-single-level": "内側因子の水準が1つだけのため、rho を 0 に固定しました。",
   "meta.rma-robust.levels-ignored": "当てはめ値の取得時には 'tau2.levels' と 'gamma2.levels' の指定を無視します。",
+  "optim.glm.irls-step-divergence": "発散したため、ステップ幅を縮小しました",
+  "optim.glm.irls-step-out-of-bounds": "範囲外になったため、ステップ幅を縮小しました",
+  "optim.glm.irls-step-increasing-deviance": "逸脱度が増加したため、ステップ幅を縮小しました",
+  "optim.glm.irls-inner-loop-3": "内部ループ 3 でステップ幅を補正できません",
+  "optim.glm.separation-at-convergence": "glm.fit: 収束時にも線形予測子が変化していました。データが完全分離している可能性があります（有限の最尤推定値が存在しません）",
+  "optim.glm.boundary-stop": "glm.fit: アルゴリズムが境界値で停止しました",
+  "optim.glm.null-deviance-nonconvergence": "帰無逸脱度を計算するための当てはめが収束しませんでした。'maxit' を増やしてください。",
 };
