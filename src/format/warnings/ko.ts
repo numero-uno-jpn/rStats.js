@@ -358,4 +358,6 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "linalg.matrix.nonempty-zero-extent": "크기가 0인 행렬에 비어 있지 않은 데이터가 지정되었습니다",
   "models.aov-ez.singular-error-ssp": "오차 SSP 행렬 {term}은 {value}입니다 (또는 데이터 반올림 수준입니다). 구형성 보정을 하지 않습니다 (p 값은 보정되지 않음)",
   "timeseries.holt.damped-requires-optimal-init": "감쇠 Holt 방법에는 최적 초기화가 필요합니다",
+  "linalg.kappa.norm-fallback": "여기서는 norm=\"{norm}\"을 사용할 수 없습니다. norm=\"1\"을 사용합니다",
+  "models.aov-ez.multiple-observations-aggregated": "설계 셀마다 관측값이 여러 개이므로 fun_aggregate = mean을 사용하여 데이터를 집계합니다.\n이 경고를 끄려면 fun_aggregate = mean을 명시적으로 전달하십시오.",
 };
