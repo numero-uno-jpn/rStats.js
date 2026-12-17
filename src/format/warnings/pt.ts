@@ -211,4 +211,10 @@ export const ptWarnings: Readonly<Record<string, string>> = {
   "io.stata.alias-variable-singular": "Variável alias ({names}): os links do Stata 18 para uma variável em outro frame não contêm seus valores no arquivo; lida como ausente",
   "io.stata.alias-variables-plural": "{count} variáveis alias ({names}): os links do Stata 18 para uma variável em outro frame não contêm seus valores no arquivo; lidas como ausentes",
   "io.stata.strl-format-release": "As referências strL foram gravadas no formato 118 (2 + 6 bytes, como o haven 2.5.5 grava o formato {release}), e não como diz a documentação do Stata para {release} (3 + 5); lidas dessa forma.",
+  "io.haven.shift-jis-undeclared": "O arquivo não declara sua codificação; as cadeias foram lidas como Shift_JIS (não são UTF-8 válido)",
+  "io.haven.shift-jis-declared": "As cadeias foram lidas como Shift_JIS (não são UTF-8 válido)",
+  "io.haven.euc-jp-undeclared": "O arquivo não declara sua codificação; as cadeias foram lidas como EUC-JP (não são UTF-8 nem Shift_JIS válidos)",
+  "io.haven.euc-jp-declared": "As cadeias foram lidas como EUC-JP (não são UTF-8 nem Shift_JIS válidos)",
+  "io.haven.invalid-sequence-singular": "As cadeias foram lidas como {encoding}, a codificação mais adequada; há 1 sequência inválida, lida como \"�\".",
+  "io.haven.invalid-sequences-plural": "As cadeias foram lidas como {encoding}, a codificação mais adequada; há {count} sequências inválidas, lidas como \"�\".",
 };
