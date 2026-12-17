@@ -74,3 +74,13 @@
 - **残作業を明記:** inventory の literal 166 distinct / template 84 distinct の全件登録はまだ終わっていない。現カタログは既存12 ID + 今回9 ID。テンプレートの型付き placeholder 照合、variable 由来の完成文41件の登録、365 record 全件の一意分類、全 Vitest/TSDoc runtime collector は未完了。したがって A および WA6 は未完了であり、完了とは報告しない。
 - この環境では Vitest / tsc を実行できていない。check-5 は今回の変更前の基準結果であり、今回の変更後に合格したとは主張しない。次の check で型・辞書・翻訳試験を再実行する必要がある。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、設計書、TypeScript の警告生成箇所と既存テストのみ。
+
+
+### 区切り A-6: 入出力警告の固定文を追加
+
+- inventory の src/io/delim.ts から固定文4件（ISO-2022-JP 判定、不完全な最終行、引用文字列内 EOF、header と col.names の長さ不一致）を登録した。
+- en/ja/zh-Hans/ko/es/de/fr/pt-BR の全辞書に同じ4 IDを追加。source warning は変更せず、表示境界での既存完全一致照合を利用する。
+- test/formatWarnings.test.ts に4文 × 7非英語 locale の翻訳照合と、英語原文維持の試験を追加。
+- warningCatalog.ts の欠落カンマは直前の修正コミットで補った。今回の追加を含む tsc / Vitest は未実行であり、次の check で確認する。
+- 進捗: カタログ36 ID。365 inventory の全件分類、全固定文・テンプレート、variable 由来の完成文、型付き placeholder、runtime/TSDoc collector は未完了。A 完了とは扱わない。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、設計書、TypeScript の警告生成箇所、既存辞書とテストのみ。
