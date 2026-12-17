@@ -264,6 +264,13 @@ export const warningTemplates = {
   "io.delim.wide-record-many": "{lines} have more fields than the {columns} columns: the columns {added} were added",
   "io.delim.short-record-one": "{lines} has fewer than {columns} fields: the others were read as missing (as fill does)",
   "io.delim.short-record-many": "{lines} have fewer than {columns} fields: the others were read as missing (as fill does)",
+  "io.delim.bad-column-value-one": "column {column}: 1 value is not {type} ({lines}): read as NA",
+  "io.delim.bad-column-values-many": "column {column}: {count} values are not {type} ({lines}): read as NA",
+  "io.delim.missing-row-names": "the row names of {lines} are missing: read as \"NA\"",
+  "io.delim.repeated-row-names-no-more": "row names are repeated: made unique ({changes})",
+  "io.delim.repeated-row-names-more": "row names are repeated: made unique ({changes}, and {more} more)",
+  "io.delim.unicode-twin-column-names": "column names that look the same differ in their Unicode form (NFC and NFD): {names}; they are kept apart",
+  "io.delim.unicode-twin-column-values": "column '{column}': values that look the same differ in their Unicode form (NFC and NFD): {values}; they are kept apart",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
