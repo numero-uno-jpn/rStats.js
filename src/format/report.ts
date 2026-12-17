@@ -68,7 +68,7 @@ function number(v: number, digits: number, omitZero = false): string {
 }
 function dfNumber(v: number): string { return Number.isInteger(v) ? String(v) : number(v, 2); }
 function percent(level: number): string {
-  return (level * 100).toFixed(10).replace(/\\.?0+$/, "");
+  return (level * 100).toFixed(10).replace(/\.?0+$/, "");
 }
 function pText(p: number, digits: number, d: Dict, markdown = false): string {
   const prefix = (v: string): string => markdown ? v.replace(/^p/, "*p*") : v;
@@ -132,7 +132,7 @@ function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
       isNum(x.estimate) && isPValue(x.pValue)) {
     let s = "OR = " + number(x.estimate, digits);
     s = withP(s, x.pValue, pDigits, d, markdown);
-    if (isNums(x.confInt) && x.confInt.length === 2 && !Number.isNaN(x.confInt[0]!) && !Number.isNaN(x.confInt[1]!)) s += d.comma + ciText(x.confInt[0]!, x.confInt[1]!, get(x, "confLevel"), digits, d, true);
+    if (isNums(x.confInt) && x.confInt.length === 2 && !Number.isNaN(x.confInt[0]!) && !Number.isNaN(x.confInt[1]!)) s += d.comma + ciText(x.confInt[0]!, x.confInt[1]!, get(x, "confLevel"), digits, d);
     return finish(s, d);
   }
   if (!isNum(x.statistic) || !Number.isFinite(x.statistic) || typeof x.statisticName !== "string" || !isPValue(x.pValue)) throw new TypeError(d.unsupported);
@@ -144,7 +144,7 @@ function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
     let s = statName(symbol, markdown) + ((corrName === "cor" || corrName === "correlation") && x.parameterName === "df" && isNum(x.parameter) ? "(" + dfNumber(x.parameter) + ")" : "") +
       " = " + number(x.estimate as number, digits, true);
     s = withP(s, x.pValue, pDigits, d, markdown);
-    if (isNums(x.confInt) && x.confInt.length === 2 && !Number.isNaN(x.confInt[0]!) && !Number.isNaN(x.confInt[1]!)) s += d.comma + ciText(x.confInt[0]!, x.confInt[1]!, get(x, "confLevel"), digits, d);
+    if (isNums(x.confInt) && x.confInt.length === 2 && !Number.isNaN(x.confInt[0]!) && !Number.isNaN(x.confInt[1]!)) s += d.comma + ciText(x.confInt[0]!, x.confInt[1]!, get(x, "confLevel"), digits, d, true);
     return finish(s, d);
   }
   const symbol = statName(x.statisticName, markdown);
@@ -154,7 +154,7 @@ function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
     rawNames.every((name) => typeof name === "string" && /^(df|df1|df2|num df|denom df|numerator df|denominator df)$/i.test(name));
   const dfs = parametersAreDfs ? "(" + rawParameters.map(dfNumber).join(", ") + ")" : "";
   const method = typeof x.method === "string" && /welch/i.test(x.method) ? d.welch.replace("{symbol}", symbol) : "";
-  let sentence = method + symbol + dfs + " = " + number(x.statistic, digits);
+  let sentence = (method || symbol) + dfs + " = " + number(x.statistic, digits);
   sentence = withP(sentence, x.pValue, pDigits, d, markdown);
   if (isNums(x.confInt) && x.confInt.length === 2 && !Number.isNaN(x.confInt[0]!) && !Number.isNaN(x.confInt[1]!)) {
     const paired = typeof x.method === "string" && /paired/i.test(x.method);
