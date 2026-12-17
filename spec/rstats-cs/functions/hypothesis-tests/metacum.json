@@ -796,6 +796,7 @@
   "verification": {
     "tests": [
       "test/fitState.test.ts",
+      "test/format-w147.test.ts",
       "test/formatB2146-stage3.test.ts",
       "test/formatB2146-stage4.test.ts",
       "test/fuzz135-meta.test.ts",

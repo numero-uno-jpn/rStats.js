@@ -99,6 +99,7 @@
   },
   "verification": {
     "tests": [
+      "test/format-w147.test.ts",
       "test/format.test.ts",
       "test/format1442.test.ts",
       "test/formatAll.test.ts",
@@ -111,7 +112,8 @@
       "test/formatDictionaries.test.ts",
       "test/formatLocales.test.ts",
       "test/guide12.test.ts",
-      "test/guide14.test.ts"
+      "test/guide14.test.ts",
+      "test/report-w147.test.ts"
     ],
     "fixtures": [],
     "oracle": [],

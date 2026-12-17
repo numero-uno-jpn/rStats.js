@@ -265,6 +265,7 @@
       "test/dataUsage146.test.ts",
       "test/degenerate134-models.test.ts",
       "test/fix135-models.test.ts",
+      "test/format-w147.test.ts",
       "test/formatB2146-stage1.test.ts",
       "test/fuzz135-models.test.ts",
       "test/fuzz1351-regression-glmfam.test.ts",

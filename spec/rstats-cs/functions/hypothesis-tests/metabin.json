@@ -1498,6 +1498,7 @@
       "test/degenerate134-mixmeta.test.ts",
       "test/fitState.test.ts",
       "test/fix135-meta.test.ts",
+      "test/formatB2146-stage3.test.ts",
       "test/fuzz135-meta.test.ts",
       "test/meta.test.ts",
       "test/meta127.test.ts",
