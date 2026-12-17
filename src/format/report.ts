@@ -116,7 +116,7 @@ function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
   return finish(sentence, d);
 }
 
-function anova(x: Obj, d: Dict, digits: number, pDigits: number, markdown: boolean): string {
+function anova(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: number, markdown: boolean): string {
   if (!isStrings(x.colNames) || !isStrings(x.rowNames) || !Array.isArray(x.table)) throw new TypeError(d.unsupported);
   const cols = x.colNames as string[], rows = x.rowNames as string[], table = x.table as unknown[];
   const dfCol = cols.indexOf("Df"), fCol = cols.indexOf("F value"), pCol = cols.indexOf("Pr(>F)");
@@ -130,6 +130,18 @@ function anova(x: Obj, d: Dict, digits: number, pDigits: number, markdown: boole
     if (![df1, df2, f, p].every(isNum) || !Number.isFinite(f) || !Number.isFinite(p)) return;
     let s = d.forTerm.replace("{term}", term) + "F(" + number(df1!, 2) + ", " + number(df2, 2) + ") = " + number(f!, digits);
     s = withP(s, p!, pDigits, d);
+    if (o.effectSize !== undefined && isObj(o.effectSize) && isStrings(o.effectSize.colNames) &&
+        isStrings(o.effectSize.rowNames) && Array.isArray(o.effectSize.table)) {
+      const effect = o.effectSize as unknown as { colNames: string[]; rowNames: string[]; table: number[][] };
+      const matches = effect.rowNames.map((v, j) => v === term ? j : -1).filter((j) => j >= 0);
+      if (matches.length === 1) {
+        const row = effect.table[matches[0]!]!;
+        for (const pair of [["Eta2_partial", "η²p"], ["Eta2", "η²"], ["Omega2", "ω²"], ["Epsilon2", "ε²"]] as const) {
+          const k = effect.colNames.indexOf(pair[0]);
+          if (k >= 0 && isNum(row[k])) s += d.comma + pair[1] + " = " + number(row[k]!, digits, true);
+        }
+      }
+    }
     sentences.push(finish(s, d));
   });
   if (!sentences.length) throw new TypeError(d.unsupported);
@@ -213,7 +225,7 @@ export function report(result: unknown, options: ReportOptions = {}): string {
   const locale = options.locale ?? localeEn();
   const d = dictionaries[locale.tag.split("-")[0]!] ?? en;
   if (typeof result.method === "string" && isNum(result.statistic) && isNum(result.pValue)) return htest(result, options, d, digits, pDigits, markdown);
-  if (isStrings(result.colNames) && isStrings(result.rowNames) && Array.isArray(result.table)) return anova(result, d, digits, pDigits, markdown);
+  if (isStrings(result.colNames) && isStrings(result.rowNames) && Array.isArray(result.table)) return anova(result, options, d, digits, pDigits, markdown);
   if (isNum(result.chisq) && isNum(result.df) && (isNum(result.pValue) || isNum(result.pvalue))) return survival(result, d, digits, pDigits, markdown);
   if (isNum(result["TE.common"]) || isNum(result["TE.random"])) return meta(result, options, d, digits, pDigits, markdown);
   if (isNums(result.coefficients) && isNums(result.lower) && isNums(result.upper)) return cox(result, d, digits, pDigits, markdown);
