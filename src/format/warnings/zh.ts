@@ -31,4 +31,13 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "io.readxl.impossible-1900-leap-day": "1900-02-29 是无效日期时间，已插入 NA",
   "io.readxl.date-out-of-range": "日期超出日期时间的表示范围，已插入 NA",
   "io.haven.windows1252-fallback": "这些字符串在 UTF-8、Shift_JIS 和 EUC-JP 中均有过多无效字节，因此按 windows-1252 读取",
+  "multivariate.ckmeans.min-exceeds-unique": "最小聚类数大于输入向量中不同元素的数量；已将 k.min 和 k.max 均设为输入值的不同个数。\n",
+  "multivariate.ckmeans.max-exceeds-unique": "最大聚类数大于输入向量中不同元素的数量；已将 k.max 设为输入值的不同个数。\n",
+  "multivariate.ckmeans.min-at-bound": "已使用最小聚类数。请考虑减小 k！\n",
+  "multivariate.ckmeans.max-at-bound": "已使用最大聚类数。请考虑增大 k！\n",
+  "multivariate.class-intervals.missing-values": "var 含有缺失值，已在确定分组时予以省略",
+  "multivariate.class-intervals.n-exceeds-distinct": "n 大于不同有限值的数量\\nn 已重设为不同有限值的数量",
+  "multivariate.class-intervals.n-equals-distinct": "n 等于不同有限值的数量\\n每个不同的有限值单独构成一组",
+  "multivariate.class-intervals.range-exceeds-breaks": "变量范围超出 fixedBreaks",
+  "multivariate.class-intervals.large-n-sampling": "N 很大，某些方法运行会非常缓慢；已强制采用抽样",
 };
