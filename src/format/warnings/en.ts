@@ -314,4 +314,9 @@ export const enWarnings: Readonly<Record<string, string>> = {
   "linalg.lu.exact-singular-matrix": "LAPACK routine '{method}': matrix is exactly singular, U[i,i]={value}, i={iteration}",
   "models.warning.counted": "{count} warning(s): {message}",
   "models.mixed.predictor-scale-warning": "Some predictor variables are on very different scales: consider rescaling. \nYou may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability.",
+  "linalg.matrix.length-rows": "data length [{value}] is not a sub-multiple or multiple of the number of rows [{count}]",
+  "linalg.matrix.length-columns": "data length [{value}] is not a sub-multiple or multiple of the number of columns [{count}]",
+  "linalg.matrix.length-dimensions": "data length differs from size of matrix: [{value} != {count} x {total}]",
+  "linalg.bind.rows-length-mismatch": "number of rows of result is not a multiple of vector length (arg {iteration})",
+  "linalg.bind.columns-length-mismatch": "number of columns of result is not a multiple of vector length (arg {iteration})",
 };
