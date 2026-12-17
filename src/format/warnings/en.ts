@@ -325,4 +325,6 @@ export const enWarnings: Readonly<Record<string, string>> = {
   "models.clm.degenerate-hessian": "Model failed to converge: degenerate Hessian with negative eigenvalues",
   "models.sandwich.hc-singular-hat-values": "{type} covariances become (close to) singular if hat values are (close to) {value} as for observation(s) {observations}",
   "models.sandwich.hc-unstable-hat-values": "{type} covariances are numerically unstable for hat values close to {value} (and undefined if exactly {value}) as for observation(s) {observations}",
+  "models.lmer.zero-eigenvalues": "Model may not have converged with {count} eigenvalues close to zero: {message}",
+  "models.lmer.zero-eigenvalue": "Model may not have converged with {count} eigenvalue close to zero: {message}",
 };
