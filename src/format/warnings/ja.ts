@@ -383,4 +383,5 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "meta.rma.redundant-predictors-dropped": "モデルから冗長な説明変数を削除しました",
   "meta.rma.intercept-coerced": "モデルには切片および/またはモデレーターを含める必要があります。\n切片をモデルに追加しました。",
   "htest.cronbach.items-negatively-correlated": "一部の項目は第1主成分と負に相関しているため、逆転させることを推奨します。\nこれを行うには、'check.keys=TRUE' オプションを指定して関数を再実行してください",
+  "htest.logtost.equivalence-interval-excludes-one": "同等性区間は 1 を含みません",
 };
