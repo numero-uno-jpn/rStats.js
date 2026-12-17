@@ -1003,3 +1003,15 @@
 - TypeScript / Vitest は未実施。累計89 IDを登録し、残り26 shape・138種類は未登録。A は未完了。
 - 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
 - クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/numerics/integrate.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-106: 残存の動的警告を型付き pattern に一般化
+
+- 監査 shape の可変値を原文保持するため、corr / sigma の3引数名、polyserial の水準数、princomp の引数名、RLM の引数名と閾値、rmaGlmm の argument / measure、rma.mv の行列名をそれぞれ placeholder 化した。既存の代表例だけに固定されない。
+- structTS の optim method 名を可変化し、code と optimizer message を保持する。`medpolish`・integrate の singular iteration と nsdiffs の frequency 下限も件数・閾値を保持する pattern に変更した。
+- `src/numerics/interp.ts` の `interpWarnings` (行 108) を確認し、spline / splinefun の y index (`1` / `1L`) を保持する `smoothing.spline.endpoint-y-mismatch` を追加した。
+- `test/warningInventory.test.ts` に各 placeholder の代表値を追加し、runtime audit IDs は90件。warning template 394件、8 locale 各394 key、重複 template ID 0、locale の不足・余剰0、pattern ID の重複0を静的照合した。
+- `test/formatWarnings.test.ts` に可変引数名・method 名・code・iteration・frequency・spline index の保持試験を追加した。TypeScript / Vitest は未実施。
+- 累計90 IDを登録し、残り25 shape・137種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/format/warningCatalog.ts`、各 locale、`src/numerics/interp.ts`、各警告発生元のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
