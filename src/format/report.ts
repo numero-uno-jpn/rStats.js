@@ -45,7 +45,7 @@ function number(v: number, digits: number, omitZero = false): string {
   if (Number.isNaN(v)) return "NA";
   if (v === Infinity) return "∞";
   if (v === -Infinity) return "−∞";
-  let s = v.toFixed(digits).replace(/(?:\.0+|(?:(\.\d*?)0+))$/, "$1");
+  let s = v.toFixed(digits);
   if (omitZero && s.startsWith("0.")) s = s.slice(1);
   if (omitZero && s.startsWith("-0.")) s = "-" + s.slice(2);
   return s;
