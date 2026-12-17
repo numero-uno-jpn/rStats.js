@@ -397,4 +397,8 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "models.lm.complete-loss-accuracy-modulus": "perte probablement complète de précision du module",
   "htest.diagnostic.no-nonmissing-max": "aucun argument non manquant pour max ; -Inf est renvoyé",
   "tests.some-test.single-letter-token": "{token}",
+  "linalg.cov2cor.nonfinite-diagonal": "diag(V) contient des valeurs non positives ou NA ; le résultat non fini peut être douteux",
+  "htest.equivalence.true-difference-null-side": "la différence vraie se trouve du côté de l’hypothèse nulle : aucune taille d’échantillon n’atteint la puissance",
+  "meta.escalc.large-smd": "Une ou plusieurs valeurs SMD sont inhabituellement grandes (abs(yi) > {value}).\nDes erreurs-types ont peut-être été utilisées à la place des écarts-types pour les calculer.",
+  "htest.kendallw.coefficient-ties": "Le coefficient peut être incorrect en raison des ex æquo",
 };
