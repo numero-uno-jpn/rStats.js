@@ -242,6 +242,18 @@ describe("translateWarning", () => {
     }
   });
 
+  it("translates audited agreement, ICC, and inference warnings in every built-in locale", () => {
+    const messages = ["confidence intervals are unavailable for an exact fit","more than half of the observations lie exactly on the fitted line; scale and inference are undefined","Item =  had no variance and was deleted but still is counted in the score","the standard deviation of the differences is not positive at some of the means: the limits cross there","the between-subject variance of the differences is negative: set to 0","cannot compute simulated p-value with zero marginals","ci.coords() of a ROC curve with AUC == 1 is always a null interval and can be misleading.","essentially perfect fit for ‘1’: summary may be unreliable","the Passing-Bablok interval is not defined for so few points: its limits are -Inf and Inf","p-value is smaller than 7.37e-10, cannot be computed more accurately"];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        expect(translated.length).toBeGreaterThan(0);
+      }
+    }
+  });
+
   it("translates a catalogued warning in every built-in locale", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
