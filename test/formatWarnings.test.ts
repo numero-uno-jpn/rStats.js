@@ -317,6 +317,26 @@ describe("translateWarning", () => {
     }
   });
 
+  it("translates multivariate meta-analysis term and omission-count warnings", () => {
+    const messages = [
+      "There are rows/columns in the 'R' matrix for 'study-group' for which there are no data.",
+      "Single-level factor(s) found in 'random' argument. Corresponding 'sigma2' value(s) fixed to 0.",
+      "1 row with NAs omitted from model fitting.",
+      "3 rows with NAs omitted from model fitting.",
+      "1 study with NAs omitted from model fitting.",
+      "4 studies with NAs omitted from model fitting.",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        if (message.includes("study-group")) expect(translated).toContain("study-group");
+        if (message.startsWith("3 rows") || message.startsWith("4 studies")) expect(translated).toContain(message[0]);
+      }
+    }
+  });
+
   it("translates a catalogued warning in every built-in locale", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
