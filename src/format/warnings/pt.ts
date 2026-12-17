@@ -397,4 +397,8 @@ export const ptWarnings: Readonly<Record<string, string>> = {
   "models.lm.complete-loss-accuracy-modulus": "provável perda completa de precisão no módulo",
   "htest.diagnostic.no-nonmissing-max": "não há argumentos não omissos para max; retorna -Inf",
   "tests.some-test.single-letter-token": "{token}",
+  "linalg.cov2cor.nonfinite-diagonal": "diag(V) contém valores não positivos ou NA; o resultado não finito pode ser duvidoso",
+  "htest.equivalence.true-difference-null-side": "a diferença verdadeira está do lado da hipótese nula: nenhum tamanho amostral atinge a potência",
+  "meta.escalc.large-smd": "Um ou mais valores SMD são invulgarmente grandes (abs(yi) > {value}).\nÉ possível que tenham sido utilizados erros padrão em vez de desvios padrão no cálculo.",
+  "htest.kendallw.coefficient-ties": "O coeficiente pode estar incorreto devido aos empates",
 };
