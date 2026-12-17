@@ -302,6 +302,21 @@ describe("translateWarning", () => {
     }
   });
 
+  it("translates automatic text-encoding selection warnings", () => {
+    const messages = [
+      "the text was read as UTF-16LE (its byte-order mark)",
+      "the text was read as UTF-16BE (its byte-order mark)",
+      'the text was read as Shift_JIS (it is not valid UTF-8); if the text is not Japanese (Chinese or Korean, say), give its encoding ("GB18030", "Big5", "EUC-KR")',
+      'the text was read as EUC-JP (it is not valid UTF-8, and EUC-JP fits it better than Shift_JIS); if the text is not Japanese (Chinese or Korean, say), give its encoding ("GB18030", "Big5", "EUC-KR")',
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        expect(translateWarning(message, locale)).not.toBe(message);
+      }
+    }
+  });
+
   it("translates a catalogued warning in every built-in locale", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
