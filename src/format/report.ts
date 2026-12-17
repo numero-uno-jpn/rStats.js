@@ -193,7 +193,11 @@ function regression(x: Obj, d: Dict, digits: number, pDigits: number, markdown: 
   const kind = x.statisticName === "z value" || Array.isArray(x.z) ? "z" : "t";
   const df0 = get(x, "dfResidual");
   const df = df0 !== undefined && Number.isFinite(df0) ? df0 : undefined;
-  return names.map((name, i) => {
+  const valid = names.map((_, i) => i).filter((i) => Number.isFinite(estimates[i]!) &&
+    Number.isFinite(ses[i]!) && Number.isFinite(stats[i]!) && isPValue(ps[i]!));
+  if (!valid.length) throw new TypeError(d.unsupported);
+  return valid.map((i) => {
+    const name = names[i]!;
     let s = d.regression.replace("{term}", name) + italic("b", markdown) + " = " + number(estimates[i]!, digits) +
       d.comma + "SE = " + number(ses[i]!, digits) + d.comma +
       statName(kind, markdown) + (kind === "t" && df !== undefined ? "(" + dfNumber(df) + ")" : "") + " = " + number(stats[i]!, digits);
