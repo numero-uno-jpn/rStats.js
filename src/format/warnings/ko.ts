@@ -166,4 +166,11 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "htest.wilcox.conf-level-unachievable": "요청한 conf.level을 달성할 수 없습니다",
   "htest.williams.two-sided-for-lookup": "alternative가 'two.sided'이므로 method를 'boot'으로 설정했습니다.",
   "htest.williams.two-sided-for-bootstrap": "method가 'boot'이므로 alternative를 'two.sided'로 설정했습니다.",
+  "io.readxl.coerce-boolean-to-numeric": "셀 {cell}의 불리언 값을 숫자로 변환하고 있습니다",
+  "io.readxl.expect-numeric-date": "셀 {cell}에는 숫자가 필요하지만 날짜가 입력되었습니다",
+  "io.readxl.expect-numeric-other": "셀 {cell}에는 숫자가 필요하지만 {value}이(가) 입력되었습니다",
+  "io.readxl.coerce-text-to-numeric": "셀 {cell}의 텍스트 '{text}'를 숫자로 변환하고 있습니다",
+  "io.readxl.coerce-numeric-to-date": "셀 {cell}의 숫자를 날짜로 변환하고 있습니다",
+  "io.readxl.expect-date-other": "셀 {cell}에는 날짜가 필요하지만 {value}이(가) 입력되었습니다",
+  "io.readxl.expect-logical-other": "셀 {cell}에는 논리값이 필요하지만 {value}이(가) 입력되었습니다",
 };
