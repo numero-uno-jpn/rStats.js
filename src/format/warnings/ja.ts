@@ -401,4 +401,6 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "htest.equivalence.true-difference-null-side": "真の差が帰無仮説側にあるため、検出力を達成できる標本サイズはありません",
   "meta.escalc.large-smd": "1つ以上の SMD 値が大きすぎます (abs(yi) > {value})。\nSE を SD の代わりに使用して計算した可能性があります",
   "htest.kendallw.coefficient-ties": "同順位があるため、係数が正しくない可能性があります",
+  "models.anova.perfect-fit-unreliable": "適合がほぼ完全な場合、ANOVA の F 検定は信頼できません",
+  "smoothing.supsmu.nonfinite-observations-deleted": "NA、NaN、または Inf を含む観測値を {count} 件削除しました",
 };
