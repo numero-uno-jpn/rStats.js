@@ -17,4 +17,8 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "timeseries.auto-arima.excessive-differences": "差分操作が3回以上になることは推奨されません。差分の合計回数を減らしてください。",
   "timeseries.auto-arima.alpha-below-minimum": "指定されたalphaが最小値を下回ったため、alpha=0.01に設定しました。",
   "timeseries.auto-arima.alpha-above-maximum": "指定されたalphaが最大値を上回ったため、alpha=0.1に設定しました。",
+  "causal.match.unequal-treated-control": "replace==FALSE ですが、（重み付き）処置群の観測数が対照群より多いため、一部の処置群はマッチされません。代わりにATCを推定することを検討してください。",
+  "causal.match.unequal-control-treated": "replace==FALSE ですが、（重み付き）対照群の観測数が処置群より多いため、一部の対照群はマッチされません。代わりにATTを推定することを検討してください。",
+  "causal.match.no-valid-matches": "有効なマッチがありません（caliper または exact オプションが原因の可能性があります）。",
+  "causal.mediate.robust-se-ignored": "ノンパラメトリック・ブートストラップでは 'robustSE' は無視されます。",
 };
