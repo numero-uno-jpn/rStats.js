@@ -34,7 +34,7 @@ const modules = await Promise.all(modulePaths.map((path) => import(pathToFileURL
 const api = Object.assign(Object.create(null), ...modules);
 const warningsModule = await import(pathToFileURL(resolve(root, "dist/internal/warnings.js")).href);
 warningsModule.setWarningAuditCollector((message, source) => {
-  appendFileSync(auditPath, JSON.stringify({ message, source }) + "\n", "utf8");
+  appendFileSync(`${auditPath}.${process.pid}.jsonl`, JSON.stringify({ message, source }) + "\n", "utf8");
 });
 
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
@@ -50,12 +50,13 @@ function commentText(comment) {
 }
 
 function codeBlocks(comment) {
-  const clean = comment.replace(/^\s*\* ?/gm, "");
-  const blocks = [];
-  const pattern = /```([A-Za-z0-9_-]*)[^\S\r\n]*[^\r\n]*\r?\n([\s\S]*?)\r?\n[ \t]*```/g;
+  const clean = comment.replace(/^\\s*\\* ?/gm, "");
+  const supported = [];
+  const unsupported = [];
+  const pattern = /```([A-Za-z0-9_-]*)[^\\S\\r\\n]*[^\\r\\n]*\\r?\\n([\\s\\S]*?)\\r?\\n[ \\t]*```/g;
   for (const match of clean.matchAll(pattern)) {
     const language = (match[1] ?? "").toLowerCase();
-    if (supportedLanguages.has(language)) supported.push(match[2]);
+    if (supportedLanguages.has(language)) supported.push(match[2] ?? "");
     else unsupported.push(language || "(unspecified)");
   }
   return { supported, unsupported };
@@ -124,11 +125,16 @@ for (const file of sourceFiles(sourceRoot)) {
     for (const tag of ts.getJSDocTags(node)) {
       if (tag.tagName.text !== "example") continue;
       const blocks = codeBlocks(commentText(tag.comment));
-      if (!blocks.length) continue;
-      exampleCount++;
       const line = parsed.getLineAndCharacterOfPosition(tag.pos).line + 1;
-      const code = blocks.join("\n\n");
-      codeBlockCount += blocks.length;
+      const label = relative(root, file).replaceAll("\\\\", "/");
+      if (blocks.unsupported.length) failures.push({ file: label, line, message: `Unsupported @example fenced language(s): ${blocks.unsupported.join(", ")}`, excerpt: "" });
+      if (!blocks.supported.length) {
+        failures.push({ file: label, line, message: "@example has no executable TypeScript/JavaScript fenced block", excerpt: commentText(tag.comment).slice(0, 240) });
+        continue;
+      }
+      exampleCount++;
+      const code = blocks.supported.join("\\n\\n");
+      codeBlockCount += blocks.supported.length;
       try {
         await runExample(code, file, line);
       } catch (error) {
