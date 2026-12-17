@@ -917,3 +917,12 @@
 - TypeScript / Vitest は未実施。累計57 IDを登録し、残り58 shape・170種類は未登録。A は未完了。
 - 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
 - クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/optim/nlminb.ts`、`src/timeseries/structTS.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-97: omega の診断警告を追加
+
+- `src/descriptive/omega.ts` の omega 計算で、ultra-Heywood case と1因子時の Omega_h / Omega_asymptotic の2警告を確認した。
+- `descriptive.omega.ultra-heywood` / `descriptive.omega.one-factor-not-meaningful` を8辞書に追加し、`test/formatWarnings.test.ts` に両方の固定文試験を追加した。runtime 監査由来 ID は59件。
+- TypeScript / Vitest は未実施。累計59 IDを登録し、残り56 shape・168種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/descriptive/omega.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
