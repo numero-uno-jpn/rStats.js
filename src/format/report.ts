@@ -98,7 +98,6 @@ function effectText(effect: unknown, digits: number, markdown: boolean, d: Dict)
     }
     return out;
   }
-  if (isStrings(effect.colNames) && isStrings(effect.rowNames) && Array.isArray(effect.table)) return [];
   throw new TypeError("report(): effectSize must be a CohensDResult or AnovaEffectSizeTable");
 }
 
@@ -122,6 +121,7 @@ function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
   let sentence = method + symbol + dfs + " = " + number(x.statistic, digits);
   sentence = withP(sentence, x.pValue, pDigits, d, markdown);
   if (isNums(x.confInt) && x.confInt.length === 2) sentence += d.comma + ciText(x.confInt[0]!, x.confInt[1]!, get(x, "confLevel"), digits, d);
+  if (o.effectSize !== undefined && (!isObj(o.effectSize) || (o.effectSize.name !== "Cohens_d" && o.effectSize.name !== "Hedges_g"))) throw new TypeError("report(): an HTest requires a CohensDResult as effectSize");
   const effects = o.effectSize === undefined ? [] : effectText(o.effectSize, digits, markdown, d);
   if (effects.length) sentence += d.comma + effects.join(d.comma);
   return finish(sentence, d);
@@ -129,6 +129,7 @@ function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
 
 function anova(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: number, markdown: boolean): string {
   if (!isStrings(x.colNames) || !isStrings(x.rowNames) || !Array.isArray(x.table)) throw new TypeError(d.unsupported);
+  if (o.effectSize !== undefined && (!isObj(o.effectSize) || !isStrings(o.effectSize.colNames) || !isStrings(o.effectSize.rowNames) || !Array.isArray(o.effectSize.table))) throw new TypeError("report(): an ANOVA result requires an AnovaEffectSizeTable as effectSize");
   const cols = x.colNames as string[], rows = x.rowNames as string[], table = x.table as unknown[];
   const dfCol = cols.indexOf("Df"), fCol = cols.indexOf("F value"), pCol = cols.indexOf("Pr(>F)");
   const residual = rows.findIndex((r) => r.toLowerCase() === "residuals");
@@ -138,7 +139,7 @@ function anova(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
   rows.forEach((term, i) => {
     if (i === residual || !Array.isArray(table[i])) return;
     const row = table[i] as number[], df1 = row[dfCol], f = row[fCol], p = row[pCol];
-    if (![df1, df2, f, p].every(isNum) || !Number.isFinite(f) || !Number.isFinite(p)) return;
+    if (![df1, df2, f, p].every(isNum) || ![df1, df2, f, p].every((v) => Number.isFinite(v))) return;
     let s = d.forTerm.replace("{term}", term) + statName("F", markdown) + "(" + dfNumber(df1!) + ", " + dfNumber(df2) + ") = " + number(f!, digits);
     s = withP(s, p!, pDigits, d, markdown);
     if (o.effectSize !== undefined && isObj(o.effectSize) && isStrings(o.effectSize.colNames) &&
@@ -174,7 +175,8 @@ function regression(x: Obj, d: Dict, digits: number, pDigits: number, markdown: 
   const ps = isNums(x.pValue) ? x.pValue : isNums(table?.pValue) ? table.pValue : isNums(x.p) ? x.p : undefined;
   if (!names || !estimates || !ses || !stats || !ps || ![estimates, ses, stats, ps].every((a) => a.length === names.length)) throw new TypeError(d.unsupported);
   const kind = x.statisticName === "z value" || Array.isArray(x.z) ? "z" : "t";
-  const df = get(x, "dfResidual");
+  const df0 = get(x, "dfResidual");
+  const df = df0 !== undefined && Number.isFinite(df0) ? df0 : undefined;
   return names.map((name, i) => {
     let s = d.regression.replace("{term}", name) + italic("b", markdown) + " = " + number(estimates[i]!, digits) +
       d.comma + "SE = " + number(ses[i]!, digits) + d.comma +
