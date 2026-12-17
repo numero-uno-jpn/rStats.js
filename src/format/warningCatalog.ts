@@ -7,6 +7,7 @@ import { esWarnings } from "./warnings/es.js";
 import { deWarnings } from "./warnings/de.js";
 import { frWarnings } from "./warnings/fr.js";
 import { ptWarnings } from "./warnings/pt.js";
+import type { FormatLocale } from "./locale.js";
 
 export const warningTemplates = {
   "timeseries.arima.fixed-parameters": "some AR parameters were fixed: setting transform.pars = FALSE",
@@ -52,7 +53,7 @@ const dictionaries: Readonly<Record<string, Readonly<Record<string, string>>>> =
  * @returns The translated warning, or the original message when it is not catalogued.
  * @category Output
  */
-export function translateWarning(message: string, locale?: { readonly tag: string }): string {
+export function translateWarning(message: string, locale?: FormatLocale): string {
   if (typeof message !== "string" || message.length === 0) return message;
   const id = warningIds.get(message);
   if (id === undefined) return message;
