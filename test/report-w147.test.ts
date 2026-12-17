@@ -4,7 +4,7 @@ import { lm } from "../src/index.js";
 
 describe("1.47.0 APA report", () => {
   it("formats a Welch test and keeps the exact p-value threshold", () => {
-    const x = { method: "Welch Two Sample t-test", statistic: 2.74, statisticName: "t", parameter: 10.42,
+    const x = { method: "Welch Two Sample t-test", statistic: 2.74, statisticName: "t", parameter: 10.42, parameterName: "df",
       pValue: 0.021, confInt: [0.12, 1.63], confLevel: 0.95, warnings: [] };
     expect(report(x)).toBe("Welch's t(10.42) = 2.74, p = .021, 95% CI [0.12, 1.63].");
     expect(report({ ...x, pValue: 0.0009 })).toContain("p < .001");
@@ -16,14 +16,14 @@ describe("1.47.0 APA report", () => {
     const fisher = { method: "Fisher's Exact Test for Count Data", statistic: 0, statisticName: "odds ratio",
       estimate: 2.31, estimateNames: "odds ratio", pValue: 0.041, confInt: [1.02, 5.22], confLevel: 0.95 };
     expect(report(fisher)).toBe("OR = 2.31, p = .041, 95% CI [1.02, 5.22].");
-    const paired = { method: "Paired t-test", statistic: 2.74, statisticName: "t", parameter: 9,
+    const paired = { method: "Paired t-test", statistic: 2.74, statisticName: "t", parameter: 9, parameterName: "df",
       pValue: 0.022, confInt: [0.12, 1.63], confLevel: 0.95 };
     expect(report(paired)).toContain("95% CI for mean difference [0.12, 1.63]");
   });
 
   it("reports a correlation estimate rather than mistaking its t statistic for r", () => {
     const x = { method: "Pearson's product-moment correlation", statistic: 2.5, statisticName: "t",
-      parameter: 28, pValue: 0.024, estimate: 0.42, estimateNames: "cor", confInt: [0.08, 0.67], confLevel: 0.95 };
+      parameter: 28, parameterName: "df", pValue: 0.024, estimate: 0.42, estimateNames: "cor", confInt: [0.08, 0.67], confLevel: 0.95 };
     expect(report(x)).toContain("r(28) = .42, p = .024");
   });
 
