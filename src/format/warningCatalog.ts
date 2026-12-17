@@ -940,6 +940,7 @@ function translatePattern(message: string, dictionary: Readonly<Record<string, s
     const placeholder = pattern.placeholders[i]!;
     const value = match[i + 1]!;
     if (placeholder.kind === "integer" && !/^\d+$/.test(value)) return message;
+    if (placeholder.kind === "numeric-text" && !/^[ \t]*[+-]?(?:(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|Inf(?:inity)?|NaN)[ \t]*$/.test(value)) return message;
     if ((placeholder.kind === "identifier" || placeholder.kind === "cell-location" || placeholder.kind === "cell-content" || placeholder.kind === "text" || placeholder.kind === "list" || placeholder.kind === "encoding") && value.length === 0) return message;
     translated = translated.split(`{${placeholder.name}}`).join(value);
   }
