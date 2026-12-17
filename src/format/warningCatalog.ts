@@ -31,6 +31,10 @@ export const warningTemplates = {
   "causal.match.unequal-control-treated": "replace==FALSE, but there are more (weighted) control obs than treated obs.  Some control obs will not be matched.  You may want to estimate ATT instead.",
   "causal.match.no-valid-matches": "'Match' object contains no valid matches (probably because of the caliper or the exact option).",
   "causal.mediate.robust-se-ignored": "'robustSE' is ignored for nonparametric bootstrap",
+  "io.delim.iso2022jp": "the text was read as ISO-2022-JP (its escape sequences)",
+  "io.delim.incomplete-final-line": "incomplete final line found",
+  "io.delim.eof-in-quoted-string": "EOF within quoted string",
+  "io.delim.header-colnames-length": "header and 'col.names' are of different lengths",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
