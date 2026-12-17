@@ -226,4 +226,12 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "models.formula.term-no-columns": "Problem mit Term {term} in model.matrix: Es sind keine Spalten zugewiesen",
   "models.formula-expr.df-too-small": "'df' war zu klein; {df} wurde verwendet",
   "models.glm-family.noninteger-poisson-response": "x ist keine ganze Zahl: {value}",
+  "htest.multiclass-roc.missing-decision-values": "Für folgende Klassen wurden keine Entscheidungswerte angegeben: {classes}.",
+  "htest.multiclass-roc.unknown-response-classes": "Folgende Klassen wurden in 'response' nicht gefunden: {classes}.",
+  "htest.roc-var.bootstrap-na-count": "{count} während des Bootstraps erzeugte NA-Werte wurden ignoriert.",
+  "htest.roc-var.ignored-arguments": "Folgende Argumente wurden ignoriert: {arguments}",
+  "htest.sample-size.optimal-near-nmax": "  Die optimale Stichprobengröße liegt zu nahe an nmax.\n  Erhöhen Sie nmax (aktueller Wert = {nmax})\n",
+  "htest.sample-size.too-few-designs": "Es gibt nur {count} Designs mit n höchstens {nmax}",
+  "descriptive.pivot.extra-pieces-discarded": "{count} Teile wurden erwartet. Zusätzliche Teile wurden in {rows} verworfen.",
+  "descriptive.pivot.missing-pieces-filled": "{count} Teile wurden erwartet. Fehlende Teile wurden in {rows} mit `NA` aufgefüllt.",
 };
