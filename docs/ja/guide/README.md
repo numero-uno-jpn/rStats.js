@@ -30,7 +30,7 @@ R の分析の書き方に慣れていない場合は、[JavaScript の開発者
     直線、射影追跡回帰。
 12. [結果の表示](12-printing-results.md): どの結果も `format`・`print`・`toBlocks` で読みやすく。R の print と違う点 (R から
     来た方は先に読んでください): どの関数を使うか、R の書き方との対応、R と同じにしなかった理由、選択肢、英語・日本語・
-    ほかの言語、Markdown、独自の描画のためのブロック (出力は `test/guide12.test.ts` が確かめています)。
+    ほかの言語、Markdown、独自の描画のためのブロック、警告をほかの言語で、`report` の論文の書式の 1 文 (出力は `test/guide12.test.ts` が確かめています)。
 13. [計数データ: 過分散と負の二項回帰](13-counts-negative-binomial.md): Poisson モデルの過分散、準ポアソン、theta を推定する
     MASS の `glm.nb`、率比とその区間、項の尤度比検定、emmeans による率、theta の推定。
 14. [欠測値と naAction](14-missing-values.md): R の NA に当たる NaN、`naRm`、欠測値のある検定と群ラベル、`naAction` の
