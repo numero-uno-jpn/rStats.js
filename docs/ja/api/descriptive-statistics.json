@@ -1912,7 +1912,8 @@
   "ewma#summary": {
     "hash": "dd9f93982179",
     "en": "An EWMA chart: the exponentially weighted moving average of the group means or individual values, started at the\ncenter. The limits are `center +- nsigmas sigma_i` with `sigma_i = sd / sqrt(n_i) sqrt(lambda / (2 - lambda)\n(1 - (1 - lambda)^(2 i)))`, qcc's form, with each point's own size also when the sizes differ.\n\nEquivalent to `qcc::ewma()` in R.",
-    "ja": "EWMA 管理図です: 群の平均または個別値の指数重み付き移動平均で、中心線から始めます。管理限界は `center +- nsigmas sigma_i` で、`sigma_i = sd / sqrt(n_i) sqrt(lambda / (2 - lambda) (1 - (1 - lambda)^(2 i)))` という qcc の形です。群の大きさが異なるときも、各点自身の大きさを用います。\n\nR の `qcc::ewma()` と同等です。"
+    "ja": "EWMA 管理図です: 群の平均または個別値の指数重み付き移動平均で、中心線から始めます。管理限界は `center +- nsigmas sigma_i` で、`sigma_i = sd / sqrt(n_i) sqrt(lambda / (2 - lambda)
+(1 - (1 - lambda)^(2 i)))` という qcc の形です。群の大きさが異なるときも、各点自身の大きさを用います。\n\nR の `qcc::ewma()` と同等です。"
   },
   "ewmaSmooth#@param options": {
     "hash": "5fc73868fe02",
