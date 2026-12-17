@@ -297,7 +297,7 @@ describe("warning inventory baseline (WA6)", () => {
   it("translates every catalog entry in all eight locales and preserves every placeholder value", () => {
     for (const [id, template] of Object.entries(warningTemplates)) {
       const values: string[] = [];
-      const sample = template.replace(/\\{([A-Za-z][A-Za-z0-9]*)\\}/g, (_match, name: string) => {
+      const sample = template.replace(/\{([A-Za-z][A-Za-z0-9]*)\}/g, (_match, name: string) => {
         const value = name === "encoding" ? "UTF-16LE" : "2";
         values.push(value);
         return value;
