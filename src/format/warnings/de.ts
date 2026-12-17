@@ -285,7 +285,6 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "htest.trend.ties": "Stichprobendaten mit Bindungen\np-Wert basiert auf der Normalapproximation. Für einen Permutations-p-Wert geben Sie nperm an.",
   "descriptive.qcc.geometric-skew": "Die geometrische Verteilung ist stark schief. Setzen Sie conf besser auf das gewünschte Konfidenzniveau (0 < conf < 1) statt auf ein Vielfaches von sigma.",
   "htest.tost.smd-bound-warning": "Warnung: Die Einstellung des Grenztyps auf SMD führt zu verzerrten Ergebnissen!",
-  "htest.tost.extreme-order-statistics": "Extreme Ordnungsstatistiken wurden als Endpunkte verwendet",
   "models.survival.infinite-restricted-mean": "Der eingeschränkte Mittelwert ist NaN: Die größte Zeit ist unendlich (geben Sie ein endliches 'rmean' an)",
   "internal.event.invalid-status": "Ungültiger Statuswert, in NA umgewandelt",
   "causal.weightit.all-same-weights": "Alle Gewichte sind gleich und werden nicht getrimmt.",
