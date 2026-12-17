@@ -119,6 +119,7 @@ const warningAuditDictionaries: Readonly<Record<string, string>>[] = [
 ];
 
 const warningTemplateIds: ReadonlySet<string> = new Set(Object.keys(warningTemplates));
+const warningTemplatesById: Readonly<Record<string, string>> = warningTemplates;
 
 const warningSampleValues: Readonly<Record<string, string>> = {
   value: "-1.25", iterations: "7", parameter: "parameter_x", cell: "A1", text: "text_x",
@@ -151,8 +152,16 @@ describe("warning inventory baseline (WA6)", () => {
       "profile confidence limit could not be found for '{parameter}'",
       "'rlm' failed to converge in {iterations} steps",
     ]);
+    const literalRecords = sourceClassification.records.filter((item) => item.classification === "catalogued-literal");
+    for (const item of literalRecords) {
+      const sourceMessage = decodeSourceLiteral(item.text);
+      expect(item.targetWarningIds.length).toBeGreaterThan(0);
+      for (const id of item.targetWarningIds) expect(warningTemplatesById[id]).toBe(sourceMessage);
+    }
     const auditedSourceIds = new Set([
-      ...sourceClassification.records.flatMap((item) => item.targetWarningIds),
+      ...sourceClassification.records
+        .filter((item) => item.kind !== "literal" || item.classification === "concatenated-source-fragment")
+        .flatMap((item) => item.targetWarningIds),
       ...warningSupplement.records.flatMap((item) => item.targetWarningIds),
     ]);
     expect(Object.entries(warningTemplates).every(([id, message]) =>
