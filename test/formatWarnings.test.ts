@@ -656,4 +656,14 @@ describe("translateWarning", () => {
     const blocks = toBlocks({ messages: [warning], note: warning }, { locale: localeJa() });
     expect(JSON.stringify(blocks)).toContain(warning);
   });
+  it("translates the CLM invalid-threshold warning in every built-in locale", () => {
+    const message = "Not all thresholds are increasing: fit is invalid";
+    expect(translateWarning(message)).toBe(message);
+    for (const locale of locales) {
+      const translated = translateWarning(message, locale);
+      expect(translated).not.toBe(message);
+      expect(translated.length).toBeGreaterThan(0);
+    }
+  });
+
 });
