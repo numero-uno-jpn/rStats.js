@@ -307,9 +307,14 @@ function validateForecastInput(fit: ForecastInput): void {
   if (!Number.isFinite(fit.sigma2) || fit.sigma2 < 0) throw new RangeError("forecastFromArima: sigma2 must be finite and non-negative");
   const m = fit.model;
   if (!m || !Array.isArray(m.phi) || !Array.isArray(m.theta) || !Array.isArray(m.delta) ||
-      !Array.isArray(m.a) || !Array.isArray(m.P) || m.a.length === 0 || m.P.length !== m.a.length ||
-      m.P.some((row) => !Array.isArray(row) || row.length !== m.a.length)) {
+      !Array.isArray(m.a) || !Array.isArray(m.P)) {
     throw new TypeError("forecastFromArima: invalid ARIMA state-space dimensions");
+  }
+  const stateSize = Math.max(m.phi.length, m.theta.length + 1) + m.delta.length;
+  if (m.a.length !== stateSize || m.P.length !== stateSize ||
+      m.P.some((row) => !Array.isArray(row) || row.length !== stateSize) ||
+      [...m.phi, ...m.theta, ...m.delta, ...m.a, ...m.P.flat()].some((v) => !Number.isFinite(v))) {
+    throw new TypeError("forecastFromArima: invalid ARIMA state-space dimensions or values");
   }
 }
 
@@ -384,6 +389,9 @@ export function forecastFromArima(given: ForecastArimaResult | ArimaResult, opti
     if (suppliedXreg[i]!.length !== h) {
       throw new RangeError(`forecastFromArima: xreg column ${i + 1} must have length h (${h})`);
     }
+  }
+  if (suppliedXreg.some((column) => column.some((value) => !Number.isFinite(value)))) {
+    throw new RangeError("forecastFromArima: future xreg values must be finite");
   }
   const newx = suppliedXreg.map((c) => c.slice());
   if (fit.drift) newx.unshift(Array.from({ length: h }, (_, i) => fit.series.length + i + 1));
