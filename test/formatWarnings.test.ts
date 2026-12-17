@@ -365,30 +365,28 @@ describe("translateWarning", () => {
   });
 
   it("translates multinomial, model-selection, causal, clustering, and smoothing templates", () => {
-    const messages = [
-      "group ‘case’ is empty",
-      "group ‘control’ has only rows of weight 0: its coefficients are not identified",
-      "design appears to be rank-deficient, so dropping some coefs: beta2, beta3",
-      "using the 42/50 rows from a combined fit",
-      "F test assumes 'quasiPoisson' family",
-      "F test assumes quasiBinomial family",
-      "`stabilize` cannot be used with CBPS and will be ignored.",
-      "All weights are 1.25, possibly indicating an estimation failure.",
-      "Quick-TRANSfer stage steps exceeded maximum (= 100)",
-      "did not converge in 1 iteration",
-      "did not converge in 12 iterations",
-      "Type mismatch between training and new data for variable 'age'. Did you use factors with numeric labels for training, and numeric values for new data?",
-      "'k' must be odd!  Changing 'k' to 5",
-      "'k' is bigger than 'n'!  Changing 'k' to 7",
+    const cases: readonly [string, readonly string[]][] = [
+      ["group ‘case’ is empty", ["case"]],
+      ["group ‘control’ has only rows of weight 0: its coefficients are not identified", ["control"]],
+      ["design appears to be rank-deficient, so dropping some coefs: beta2, beta3", ["beta2", "beta3"]],
+      ["using the 42/50 rows from a combined fit", ["42", "50"]],
+      ["F test assumes 'quasiPoisson' family", ["Poisson"]],
+      ["F test assumes quasiBinomial family", ["Binomial"]],
+      ["`stabilize` cannot be used with CBPS and will be ignored.", ["CBPS"]],
+      ["All weights are 1.25, possibly indicating an estimation failure.", ["1.25"]],
+      ["Quick-TRANSfer stage steps exceeded maximum (= 100)", ["100"]],
+      ["did not converge in 1 iteration", ["1"]],
+      ["did not converge in 12 iterations", ["12"]],
+      ["Type mismatch between training and new data for variable 'age'. Did you use factors with numeric labels for training, and numeric values for new data?", ["age"]],
+      ["'k' must be odd!  Changing 'k' to 5", ["5"]],
+      ["'k' is bigger than 'n'!  Changing 'k' to 7", ["7"]],
     ];
-    for (const message of messages) {
+    for (const [message, preservedValues] of cases) {
       expect(translateWarning(message)).toBe(message);
       for (const locale of locales) {
         const translated = translateWarning(message, locale);
         expect(translated).not.toBe(message);
-        for (const value of ["case", "control", "beta2", "42", "50", "Poisson", "Binomial", "CBPS", "1.25", "100", "12", "age", "5", "7"]) {
-          if (message.includes(value)) expect(translated).toContain(value);
-        }
+        for (const value of preservedValues) expect(translated).toContain(value);
       }
     }
   });
