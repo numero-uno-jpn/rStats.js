@@ -271,6 +271,8 @@ export const warningTemplates = {
   "io.delim.repeated-row-names-more": "row names are repeated: made unique ({changes}, and {more} more)",
   "io.delim.unicode-twin-column-names": "column names that look the same differ in their Unicode form (NFC and NFD): {names}; they are kept apart",
   "io.delim.unicode-twin-column-values": "column '{column}': values that look the same differ in their Unicode form (NFC and NFD): {values}; they are kept apart",
+  "models.splines.interior-knots-left-boundary": "all interior knots match left boundary knot",
+  "models.splines.interior-knots-right-boundary": "all interior knots match right boundary knot",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
