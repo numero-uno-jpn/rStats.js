@@ -319,4 +319,8 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "linalg.matrix.length-dimensions": "数据长度与矩阵大小不一致：[{value} != {count} x {total}]",
   "linalg.bind.rows-length-mismatch": "结果行数不是向量长度的倍数 (参数 {iteration})",
   "linalg.bind.columns-length-mismatch": "结果列数不是向量长度的倍数 (参数 {iteration})",
+  "models.contrasts.variable-absent": "变量 '{parameter}' 不存在，其对比将被忽略",
+  "models.warning.prefixed": "{term}: {message}",
+  "models.clm.gradient-nonconvergence": "模型未能收敛 (最大 |grad| = {value}, 容差 = {ratio})",
+  "models.clm.degenerate-hessian": "模型未能收敛：Hessian 矩阵退化且具有负特征值",
 };
