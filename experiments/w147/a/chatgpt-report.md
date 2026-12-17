@@ -579,11 +579,12 @@
 - クリーンルーム確認: 根拠は本リポジトリの設計書、TSDoc、dist の公開 API、warning collector と既存 runner のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
 
 
-### 区切り A-59: TSDoc example の subprocess 隔離単位を修正
+### 区切り A-59: Vitest 内 TSDoc example 監査の subprocess 隔離単位を修正
 
-- A-47 / A-49 で追加した TSDoc runner の構成を再点検した。`test/warningTSDoc.test.ts` は各 `@example` tag の複数 code fence を連結して1つの Node subprocess で実行しており、設計書 5.7 の「1例ずつ隔離」と一致していなかった。
+- A-47 / A-49 で追加した TSDoc runner の構成を再点検した。Vitest 側の `test/warningTSDoc.test.ts` は各 `@example` tag の複数 code fence を連結して1つの Node subprocess で実行しており、設計書 5.7 の「1例ずつ隔離」と一致していなかった。
 - 各 supported code fence を独立した `spawnSync` 呼び出しで実行するように変更した。ある example がグローバル状態・登録 handler・モジュール状態を変更しても、同じ `@example` 内の次の code fence に波及しない。失敗報告には source file、行番号、example 内の block 番号を含める。
-- 対応外 fence language は引き続き黙って skip せず失敗として記録する。対応言語の block は失敗の有無にかかわらず個別に実行し、実行不能な例を見落とさない。
+- 対応外 fence language は黙って skip せず失敗として記録する。対応言語の block は失敗の有無にかかわらず個別に実行する。
 - 現在の branch HEAD `4b59bfbbb3006b2ff9bb154a3aba4b2ccb4c8f62` で、check-6 の型エラーに記載された5 IDは catalog と8辞書すべてに存在し、カタログ305 IDと8辞書305 keyの集合が一致することを静的に再照合した。これは tsc 実行の代替ではない。
-- `check-6` は土台 `979480a6b` の結果であり、現在の HEAD とは異なる。現行 HEAD に対する tsc / Vitest / runtime audit / TSDoc runner の実行結果はまだない。実行環境がないため、合格を主張しない。`scripts/` と `package.json` は指示書 0 節の書込禁止を守り変更していない。A / WA6 は未完了。
+- **重要な制約:** `npm run warning:audit` が最後に呼ぶ `scripts/warnings/collect-tsdoc.mjs` は、複数 code fence を同一 process で実行し、対応外 fence language を無視する旧実装のままである。指示書 0 節で `scripts/` と `package.json` は書込禁止のため、ここは変更していない。Vitest 側の隔離試験は audit 環境変数がある場合に実行されるが、後段の旧 runner を置き換えるものではない。したがって、設計書 5.7 / WA6 の TSDoc 実行要件はまだ満たしたと判定できない。
+- `check-6` は土台 `979480a6b` の結果であり、現在の HEAD とは異なる。現行 HEAD に対する tsc / Vitest / runtime audit / TSDoc runner の実行結果はまだない。実行合格を主張しない。A / WA6 は未完了。
 - クリーンルーム確認: 根拠は本リポジトリの設計書、TSDoc runner、warning collector、catalog と locale 辞書のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
