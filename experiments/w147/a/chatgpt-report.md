@@ -527,3 +527,11 @@
 - 静的監査結果: catalog 305 ID、8辞書のキー集合一致、108 pattern、英語原文重複0、pattern の代表文の複数一致・capture 数不整合0、main ledger 365件、supplement 13件、未参照 catalog ID 0、未知 ID 参照0。supplement の13 source line はすべて現行ソース行と一致した。
 - これは静的監査であり tsc / Vitest / runtime collector の実行結果ではない。A / WA6 は未完了。
 - クリーンルーム確認: 根拠は本リポジトリの警告生成コード、result/messages の型、warning catalog、source ledger とテストのみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
+
+
+### 区切り A-54: 空のセル内容を placeholder として保持
+
+- readxl の text-to-numeric warning pattern はセル内容を `([\\s\\S]*)` で捕捉し、空文字も文型として許している一方、共通 placeholder 検証が `cell-content` の空文字を拒否していた。これは pattern と validator の矛盾なので、cell-content だけは空文字を許し、cell location 等の必須値の空文字拒否は維持した。
+- `test/formatWarnings.test.ts` に `Coercing text to numeric in A1: ''` の全7 locale 翻訳と引用符の保持を検査する試験を追加した。
+- tsc / Vitest は未実行。A / WA6 は未完了。
+- クリーンルーム確認: 根拠は本リポジトリの readxl warning pattern、placeholder 定義と既存試験のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
