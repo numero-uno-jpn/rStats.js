@@ -27,6 +27,16 @@ function intentionalEnglish(source: string, message: string): boolean {
 }
 
 describe("runtime warning audit", () => {
+  it("exempts only the two intentional CLM passthrough forms", () => {
+    expect(intentionalEnglish("clm", "(-1) arbitrary optimizer text")).toBe(true);
+    expect(intentionalEnglish("clm", "(-1) optimizer text\\nIn addition: iteration limit reached")).toBe(false);
+    expect(intentionalEnglish("clmNominalTest", "x: refit failed")).toBe(true);
+    expect(intentionalEnglish("clmScaleTest", "scale: refit failed")).toBe(true);
+    expect(intentionalEnglish("clm", "x: refit failed")).toBe(false);
+    expect(intentionalEnglish("clmNominalTest", "unwrapped refit failure")).toBe(false);
+    expect(intentionalEnglish("glm", "x: refit failed")).toBe(false);
+  });
+
   it.skipIf(!shouldValidate)("translates and displays every warning emitted by the full Vitest run", () => {
     if (auditPath === undefined) throw new Error("RSTATS_WARNING_AUDIT_PATH is required");
     const records = readFileSync(auditPath, "utf8").split(/\r?\n/).filter(Boolean).map((line) => JSON.parse(line) as RuntimeWarning);
