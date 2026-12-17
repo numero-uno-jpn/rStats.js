@@ -314,4 +314,9 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "linalg.lu.exact-singular-matrix": "La rutina LAPACK '{method}' encontró una matriz exactamente singular: U[i,i]={value}, i={iteration}",
   "models.warning.counted": "{count} advertencia(s): {message}",
   "models.mixed.predictor-scale-warning": "Algunas variables predictoras tienen escalas muy diferentes: considere reescalarlas.\nTambién puede usar (g)lmerControl(autoscale = TRUE) para mejorar la estabilidad numérica.",
+  "linalg.matrix.length-rows": "la longitud de los datos [{value}] no es submúltiplo ni múltiplo del número de filas [{count}]",
+  "linalg.matrix.length-columns": "la longitud de los datos [{value}] no es submúltiplo ni múltiplo del número de columnas [{count}]",
+  "linalg.matrix.length-dimensions": "la longitud de los datos no coincide con el tamaño de la matriz: [{value} != {count} x {total}]",
+  "linalg.bind.rows-length-mismatch": "el número de filas del resultado no es múltiplo de la longitud del vector (argumento {iteration})",
+  "linalg.bind.columns-length-mismatch": "el número de columnas del resultado no es múltiplo de la longitud del vector (argumento {iteration})",
 };
