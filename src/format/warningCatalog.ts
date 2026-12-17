@@ -394,6 +394,9 @@ export const warningTemplates = {
   "meta.rma.intercept-coerced": "Must either include an intercept and/or moderators in the model.\nCoerced an intercept into the model.",
   "htest.cronbach.items-negatively-correlated": "Some items were negatively correlated with the first principal component and probably \nshould be reversed.  \nTo do this, run the function again with the 'check.keys=TRUE' option",
   "htest.logtost.equivalence-interval-excludes-one": "Equivalence interval does not include 1.",
+  "timeseries.arima.na-delta-disabled": "NAs present: setting 'delta' to -1",
+  "timeseries.nsdiffs.frequency-too-low": "I can't handle data with frequency less than 1. Seasonality will be ignored.",
+  "smoothing.supsmu.nonfinite-observation-deleted": "1 observation with NA, NaN or Inf deleted",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
