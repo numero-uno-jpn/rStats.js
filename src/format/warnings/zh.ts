@@ -387,4 +387,6 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "timeseries.arima.na-delta-disabled": "存在 NA；将 'delta' 设为 -1",
   "timeseries.nsdiffs.frequency-too-low": "无法处理频率小于 1 的数据。将忽略季节性。",
   "smoothing.supsmu.nonfinite-observation-deleted": "删除了 1 个含 NA、NaN 或 Inf 的观测值",
+  "multivariate.cmdscale.insufficient-positive-eigenvalues": "前 {total} 个特征值中，只有 {count} 个大于 {value}",
+  "meta.discomb.components-not-identifiable": "以下组件无法被唯一识别：{names}",
 };
