@@ -285,7 +285,6 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "htest.trend.ties": "Données de l’échantillon avec ex æquo\nLa valeur p repose sur l’approximation normale. Indiquez nperm pour une valeur p par permutation.",
   "descriptive.qcc.geometric-skew": "La loi géométrique est très asymétrique ; il vaut mieux définir conf au niveau de confiance requis (0 < conf < 1) plutôt qu’en multiple de sigma.",
   "htest.tost.smd-bound-warning": "Avertissement : définir le type de borne sur SMD produit des résultats biaisés !",
-  "htest.tost.extreme-order-statistics": "Des statistiques d’ordre extrêmes ont été utilisées comme bornes",
   "models.survival.infinite-restricted-mean": "La moyenne restreinte vaut NaN : le temps maximal est infini (indiquez un 'rmean' fini)",
   "internal.event.invalid-status": "Valeur de statut invalide, convertie en NA",
   "causal.weightit.all-same-weights": "Tous les poids sont identiques et ne seront pas tronqués.",
