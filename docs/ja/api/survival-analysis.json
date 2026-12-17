@@ -522,7 +522,7 @@
   "CoxphResult.confLevel#summary": {
     "hash": "51ffcbdce82d",
     "en": "Confidence level of `lower` and `upper`, copied from the fit option (default 0.95).",
-    "ja": ""
+    "ja": "`lower` と `upper` の信頼水準です。当てはめオプションからコピーされます (既定は 0.95)。"
   },
   "CoxphResult.coxZphData#summary": {
     "hash": "3af32e5cd03c",
