@@ -1,5 +1,19 @@
 # 担当① 実装報告
 
+## A: 警告の多言語化
+
+### 区切り A-1: 表示境界と初期カタログ
+
+- check: C4 の check-2 は型検査 0、関連試験 274 件成功。仕様検査の5件は依頼者側で扱うため変更しない。日本語 API の未訳 `forecastFromArima#@param fit` を翻訳し、stale なし。
+- 公開 API: `translateWarning(message, locale?)` を追加。`src/entries/format.ts` から公開し、既存の `FormatLocale` を受け取る。locale 省略時は英語。カタログにない文は原文のまま返す。
+- 表示境界: `toBlocks` が `warnings` list の項目だけを翻訳する。`messages` / `notes`、通常のフィールド文字列は変更しない。`format` / `print` は既存の `toBlocks` 経路を共有する。結果オブジェクトの `warnings` と `setWarningHandler` のメッセージは変更しない。
+- 新規ファイル: `src/format/warningCatalog.ts` と `src/format/warnings/{en,ja,zh,ko,es,de,fr,pt}.ts`。固定文 12 件を安定 ID で登録し、8 locale すべての辞書キーが完全一致すること、英語辞書が原文テンプレートと一致することを module initialization で検証する。重複する英文テンプレートも起動時エラーにする。
+- 試験: `test/formatWarnings.test.ts`。8 locale の訳、未知文の原文 fallback、空文字、`toBlocks` / `format` の警告 list のみの翻訳、messages への非適用、元オブジェクト非変更を確認する。
+- **進捗の範囲:** これは A の最初の実装区切りであり、A 完了ではない。inventory の literal 166 distinct + template 84 distinct のうち、現時点のカタログは固定文 12 件。残りの固定文・全 template・variable 由来の完成文、365 record の台帳分類、全 Vitest/TSDoc runtime coverage は次区切りで追加する。未登録文は安全側に倒して原文表示する。
+- Choice WA1/WA2/WA3/WA4/WA5/WA7: 推奨どおり独立カタログ・完全一致・未知文原文 fallback・handler 英語維持・8 locale の辞書を採用。現段階で8辞書は同一12 ID集合。WA6 の静的/runtime 網羅は未完了であり、完了と報告しない。
+- 表示例: English `glm.fit: algorithm did not converge`; 日本語 `glm.fit: アルゴリズムが収束しませんでした`。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠はリポジトリの警告 inventory、TypeScript の表示経路、既存 locale の構造と設計書のみ。
+
 ## C4: stats の arima fit からの予測
 
 - check-2: **合格**。型検査 0 件、関連試験 274 件すべて成功、日本語 API は翻訳 1 件を除き stale 0。仕様検査の5件の fail/error は依頼者側で扱うため変更しない。
