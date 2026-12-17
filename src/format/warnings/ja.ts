@@ -347,4 +347,11 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "htest.conover.ties-quantiles-corrected": "同順位があります。分位点を同順位に対して補正しました",
   "htest.nemenyi.ties-pvalues-uncorrected": "同順位があります。p 値は補正されていません",
   "htest.nemenyi.ties-chisq-corrected": "同順位があります。カイ二乗統計量を同順位に対して補正しました",
+  "htest.mcreg.resampling-x-identical": "サブサンプル内のすべての x 座標が同一であるため、{method} 回帰の回帰係数を決定できません",
+  "htest.mcreg.resampling-x-or-y-identical": "サブサンプル内のすべてのデータ点で x 座標または y 座標が同一であるため、{method} 回帰の回帰係数を決定できません",
+  "htest.mcreg.analytical-intercept-undefined": "データ点または傾きの種類が少なすぎるため、切片の解析的な信頼区間は定義されません (限界値は -Inf と Inf です)",
+  "htest.mcreg.analytical-slope-undefined": "データ点または傾きの種類が少なすぎるため、傾きの解析的な信頼区間は定義されません (限界値は -Inf と Inf です)",
+  "htest.tost.standardized-difference-undefined": "x または y が定数の場合、ペアの相関は定義されないため、標準化差の標準誤差と信頼区間は NaN です",
+  "models.loglin.nonconvergence": "アルゴリズムが収束しませんでした",
+  "htest.multiple-comparisons.ties-z-quantiles-corrected": "同順位があります。z 分位点を同順位に対して補正しました",
 };
