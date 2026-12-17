@@ -18,7 +18,7 @@ const locales: FormatLocale[] = [
 function intentionalEnglish(source: string, message: string): boolean {
   // clm.ts prefixes an arbitrary exception message with the model term; this wrapper is deliberately passthrough.
   // Its iteration warning is catalogued separately and must not be exempted from translation checks.
-  return source === "clm" && /^[^:\\r\\n]+:\\s+\\S[\\s\\S]*$/.test(message);
+  return source === "clm" && /^[^:\r\n]+:\s+\S[\s\S]*$/.test(message);
 }
 
 describe("runtime warning audit", () => {
