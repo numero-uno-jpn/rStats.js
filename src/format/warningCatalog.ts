@@ -179,10 +179,66 @@ for (const id of expectedIds as WarningId[]) {
  * @returns The translated warning, or the original message when it is not catalogued.
  * @category Output
  */
+type WarningPlaceholderKind = "numeric-text" | "integer" | "identifier";
+type WarningPattern = {
+  id: WarningId;
+  expression: RegExp;
+  placeholders: readonly { name: string; kind: WarningPlaceholderKind }[];
+};
+
+// These patterns cover warnings assembled from string concatenation rather than a template literal.
+// Captures are preserved verbatim; numeric-text is deliberately not parsed or reformatted.
+const warningPatterns: readonly WarningPattern[] = [
+  {
+    id: "io.delim.lossy-numeric-conversion",
+    expression: /^accuracy loss in conversion from "([^"]+)" to numeric$/,
+    placeholders: [{ name: "value", kind: "numeric-text" }],
+  },
+  {
+    id: "models.gee.nonconvergence-iterations",
+    expression: /^geeglm did not converge in (\d+) iterations$/,
+    placeholders: [{ name: "iterations", kind: "integer" }],
+  },
+  {
+    id: "models.nls.profile-limits-unavailable",
+    expression: /^profile confidence limits are unavailable for parameter '([^']+)'$/,
+    placeholders: [{ name: "parameter", kind: "identifier" }],
+  },
+  {
+    id: "models.nls.profile-limit-not-found",
+    expression: /^profile confidence limit could not be found for '([^']+)'$/,
+    placeholders: [{ name: "parameter", kind: "identifier" }],
+  },
+  {
+    id: "models.rlm.nonconvergence-steps",
+    expression: /^'rlm' failed to converge in (\d+) steps$/,
+    placeholders: [{ name: "iterations", kind: "integer" }],
+  },
+];
+
+function translatePattern(message: string, dictionary: Readonly<Record<string, string>> | undefined): string {
+  if (dictionary === undefined) return message;
+  for (const pattern of warningPatterns) {
+    const match = pattern.expression.exec(message);
+    if (match === null) continue;
+    let translated = dictionary[pattern.id];
+    if (translated === undefined) return message;
+    for (let i = 0; i < pattern.placeholders.length; i++) {
+      const placeholder = pattern.placeholders[i]!;
+      const value = match[i + 1]!;
+      if (placeholder.kind === "integer" && !/^\d+$/.test(value)) return message;
+      if (placeholder.kind === "identifier" && value.length === 0) return message;
+      translated = translated.split(`{${placeholder.name}}`).join(value);
+    }
+    return translated;
+  }
+  return message;
+}
+
 export function translateWarning(message: string, locale?: FormatLocale): string {
   if (typeof message !== "string" || message.length === 0) return message;
-  const id = warningIds.get(message);
-  if (id === undefined) return message;
   const dictionary = dictionaries[locale?.tag ?? "en"];
-  return dictionary?.[id] ?? message;
+  const id = warningIds.get(message);
+  if (id !== undefined) return dictionary?.[id] ?? message;
+  return translatePattern(message, dictionary);
 }
