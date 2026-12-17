@@ -378,4 +378,6 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "meta.rma-glmm.model-not-relevant": "对于此结局指标，参数 'model' 不适用。",
   "meta.rma-glmm.experimental-measure": "'measure' 的使用仍属实验性质；请谨慎解读结果。",
   "meta.rma-mv.nonpositive-sampling-variance": "存在抽样方差非正的结局。",
+  "descriptive.medpolish.nonconvergence-one-iteration": "medpolish() 在 1 次迭代内未能收敛",
+  "descriptive.medpolish.nonconvergence-iterations": "medpolish() 在 {count} 次迭代内未能收敛",
 };
