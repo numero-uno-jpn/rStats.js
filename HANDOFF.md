@@ -5,6 +5,15 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
+## 次の版: 1.47.0 (2026-12-17 に決定、作業中)
+
+1.47.0 = A 警告の多言語化 + B 論文の書式の結果文 + C rStats Studio の 1.46.0 の確認結果 5 件 (briefs/w147/studio-feedback-1.46.0.ja.md:
+C1 glmSummary の逸脱度・AIC・反復、C2 timepoints の表、C3 metacum の k = 1 の NaN、**C4 forecastFromArima(arima(...)) が黙って NaN**、C5 sm なしの
+指数変換)。計画 ~/.claude/plans/refactored-bouncing-cook.md (承認済み): **Claude の token を節約するため、設計・実装・訳・レビューは ChatGPT
+(会話 3 つ)、Claude は道具と検査と取り込みと公開だけ**。作業ブランチ dev/w-1.47 (worktree `.claude/worktrees/w147`、土台 e1827b90)。
+道具: experiments/w147/tools/check-branch.sh (ChatGPT のブランチを検査し、check-N.md を push、要約 1 行だけ読む)、warning-inventory.py
+(警告の一覧 experiments/w147/warnings-inventory.json)。C の R の手本 experiments/w147/c-studio/print-reference.{R,txt}。
+
 ## 今の状態 (2026-12-17、セッション 86 の終わり: 1.46.0・rstats-ui 0.2.0 公開済み)
 
 **1.46.0 を 2026-12-17 に公開** (main 6c927d8b、タグ v1.46.0、npm 承認済み (staged 9fad5e0c))。main の push はユーザーが `!` で、タグは私。
@@ -22,7 +31,7 @@ purge した: 公開の確認は承認の後に)、メタデータは rStats.js 
 1. Studio への返事 (~/.claude/plans/levels-146/reply-to-studio-format.ja.md) はユーザーが渡す。
 2. 一時ブランチ: rStats.js の chatgpt/levels-146-{design,review,review2,spec,b2,review-b2}、rstats-ui の chatgpt/{ui-146,ui-146-review}、
    手元の dev/levels-1.46 (worktree levels146)・rstats-ui の release/0.2.0。消すかはユーザーに聞く (archive は push 済み)。
-3. rstats-ui の zh-Hans 28・fr 33 のメッセージ (levels の説明文) は英語のまま (機械訳がインラインのコードの確かめに通らない)。
+3. rstats-ui の zh-Hans・fr の levels の説明文は 0.2.1 (2026-12-17、main 63e613f) で訳した (translate-locales.mjs --mask-code)。
 4. 範囲外の小さな所見 (levels146-log.md の 3 体目の節の 5 件) は未決。1.46.0 の後の候補は ROADMAP と計画
    (~/.claude/plans/expressive-splashing-quilt.md の「残りの提案」: 警告の多言語化・R のコードの生成・解析の保存・Web Worker・論文の書式・
    前処理・検定の案内)。
