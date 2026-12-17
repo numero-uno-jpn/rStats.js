@@ -387,4 +387,6 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "timeseries.arima.na-delta-disabled": "NA が存在するため、'delta' を -1 に設定します",
   "timeseries.nsdiffs.frequency-too-low": "frequency が 1 未満のデータは扱えません。季節性を無視します",
   "smoothing.supsmu.nonfinite-observation-deleted": "NA、NaN、または Inf を含む観測値を1件削除しました",
+  "multivariate.cmdscale.insufficient-positive-eigenvalues": "最初の {total} 個の固有値のうち、{value} より大きいものは {count} 個だけです",
+  "meta.discomb.components-not-identifiable": "次のコンポーネントは一意に識別できません: {names}",
 };
