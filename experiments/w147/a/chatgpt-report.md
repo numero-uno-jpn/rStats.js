@@ -778,3 +778,14 @@
 - 静的照合では catalog 310 ID、8辞書それぞれ310 key、今回追加した5 ID の存在を確認した。TypeScript / Vitest はこの環境で実行していない。WA6 の残り110 shape・222種類は未登録であり、A は未完了。
 - 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。禁止された `scripts/`、`package.json`、`spec/` は変更していない。
 - クリーンルーム確認: 根拠は指定ブランチの監査 JSON、`src/internal/levels.ts`、`src/htest/chisqTest.ts`、`src/htest/fisherTest.ts`、既存の `warningCatalog.ts` と用語集のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-84: bootstrap 失敗数と LAPACK 特異行列警告を追加
+
+- `src/models/mixedBoot.ts` の `bootstrap` は失敗数と反復数を `some bootstrap runs failed (${failures}/${nsim})` として出力する。`models.mixed.bootstrap-runs-failed` を追加し、2つの整数を別々に捕捉して原文のまま戻す。
+- `src/linalg/lu.ts` の `lu` は `LAPACK routine 'dgetrf': matrix is exactly singular, U[i,i]=0, i=...` を出力する。`linalg.lu.exact-singular-matrix` を追加し、ルーチン名、対角要素値、位置をそれぞれ保持する。
+- 2 ID を8辞書に追加し、`test/formatWarnings.test.ts` に全 locale の具体例と保持値の試験を追加した。`test/warningInventory.test.ts` の runtime 監査由来 ID を7件に更新した。
+- 静的照合では warning template 312件、8辞書すべて312 key、catalog と辞書の不足・余剰0を確認した。新規2 pattern の capture 数は placeholder 数と一致する定義であることを確認した。TypeScript / Vitest の実行は未実施。
+- ここまでの登録は累計7 ID / 115 shape 中の残り108 shape。227種類中、監査で確認された警告文のうち今回の7型のみが翻訳対象として登録済みであり、A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/models/mixedBoot.ts`、`src/linalg/lu.ts`、既存 catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
