@@ -1070,4 +1070,16 @@ describe("translateWarning", () => {
     }
   });
 
+
+  it("translates medpolish nonconvergence warnings", () => {
+    const messages = [
+      "medpolish() did not converge in 1 iteration",
+      "medpolish() did not converge in 10 iterations",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) expect(translateWarning(message, locale)).not.toBe(message);
+    }
+  });
+
 });
