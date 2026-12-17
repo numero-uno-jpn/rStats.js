@@ -1,0 +1,11 @@
+[
+  {"kind":"typescript","diagnostic":"TS1117","file":"src/format/locale.ts","count":4,"resolution":"Removed duplicate object-literal message keys."},
+  {"kind":"typescript","diagnostic":"TS7053","file":"src/format/report.ts","count":1,"resolution":"Narrowed coefficients to a number array before callback indexing."},
+  {"kind":"typescript","diagnostic":"TS2322","file":"test/report-w147.test.ts","count":1,"resolution":"Typed locale cases as Array<[string, string]>."},
+  {"kind":"test","test":"test/format-w147.test.ts > keeps timepoints result dimensions and sorted unique times from cuminc","resolution":"Compare rendered NA count with actual missing cells in both matrices."},
+  {"kind":"test","test":"test/report-w147.test.ts > formats a Welch test and keeps the exact p-value threshold","resolution":"Expect the Unicode mathematical minus sign for negative infinity."},
+  {"kind":"test","test":"test/report-w147.test.ts > formats Fisher odds ratios and labels paired intervals as mean differences","resolution":"Expect the Unicode mathematical minus sign for negative infinity."},
+  {"kind":"test","test":"test/report-w147.test.ts > formats ANOVA terms and explicitly associated effect-size columns","resolution":"Convert the stored CI proportion to a percentage in the report."},
+  {"kind":"test","test":"test/report-w147.test.ts > attaches only an explicitly supplied standardized effect size","resolution":"Expect the Unicode mathematical minus sign for negative infinity."},
+  {"kind":"test","test":"test/report-w147.test.ts > uses the dedicated dictionaries for all eight locales without changing decimal points","resolution":"Expect APA p-value formatting without a leading zero (.021)."}
+]
