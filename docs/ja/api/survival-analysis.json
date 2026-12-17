@@ -519,6 +519,11 @@
     "en": "Coefficients (NaN for R's NA: an aliased column or one whose information fell below the tolerance)",
     "ja": "係数 (R の NA に対応する NaN: 縮退した列、または情報量が許容誤差を下回った列)"
   },
+  "CoxphResult.confLevel#summary": {
+    "hash": "51ffcbdce82d",
+    "en": "Confidence level of `lower` and `upper`, copied from the fit option (default 0.95).",
+    "ja": ""
+  },
   "CoxphResult.coxZphData#summary": {
     "hash": "3af32e5cd03c",
     "en": "The processed data that {@link coxZph} uses (plain data: a copy of the fit works). R has no such element.",

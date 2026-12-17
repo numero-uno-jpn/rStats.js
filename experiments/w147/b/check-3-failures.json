@@ -1,0 +1,6 @@
+[
+ {
+  "test": "test/report-w147.test.ts > 1.47.0 APA report attaches only an explicitly supplied standardized effect size and italicizes APA symbols in Markdown",
+  "message": "AssertionError: expected '*t* = 2.74, *p* = .022, 95% CI for me…' to contain '*t*(9) = 2.74, *p* = .022'"
+ }
+]

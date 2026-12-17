@@ -1,0 +1,12 @@
+{
+  "ReportEffectSize#summary": {
+    "hash": "73d5204d6434",
+    "en": "An explicitly supplied effect-size result; never inferred from the primary test.",
+    "ja": ""
+  },
+  "ReportStyle#summary": {
+    "hash": "034e8092f1ad",
+    "en": "The citation style used to format statistical results.",
+    "ja": ""
+  }
+}

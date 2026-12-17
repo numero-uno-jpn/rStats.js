@@ -44,10 +44,10 @@
     "en": "`\"text\"` (default, for a console or a `<pre>`) or `\"markdown\"`.",
     "ja": "`\"text\"` (既定。コンソールや `<pre>` 向け) または `\"markdown\"`。"
   },
-  "FormatOptions.backtransf#summary": {
-    "hash": "45a4fbccb845",
-    "en": "Keep logarithmic effect measures on their original scale instead of exponentiating ratio measures. Default `true`.",
-    "ja": "対数尺度の効果量を指数変換せず、元の尺度で表示します。既定は `true` です。"
+  "FormatOptions.backtransf#@deprecated": {
+    "hash": "2b15decc6ac8",
+    "en": "Alias: true means auto, false means never. Cannot be combined with exponentiate.",
+    "ja": ""
   },
   "FormatOptions.digits#summary": {
     "hash": "fadfad5338ed",
@@ -59,6 +59,11 @@
     "en": "Add explanations of what is shown (where the locale has them). Default `false`.",
     "ja": "表示したものの説明を足す (言語の辞書にあるとき)。既定は `false`。"
   },
+  "FormatOptions.exponentiate#summary": {
+    "hash": "67541a4f464a",
+    "en": "Meta-analysis effect scale: auto exponentiates known ratio measures only; always exponentiates all TE and CI; never keeps the original scale. Default auto.",
+    "ja": ""
+  },
   "FormatOptions.full#summary": {
     "hash": "0896df866d9b",
     "en": "Show long vectors and nested objects too. Default `false` (they are listed by name).",
@@ -68,6 +73,51 @@
     "hash": "2c7377eb235b",
     "en": "The words to use: English by default, `localeJa()`, or a locale of your own.",
     "ja": "使う語: 既定は英語。`localeJa()` または独自の言語の辞書。"
+  },
+  "ReportOptions#summary": {
+    "hash": "fd09000faa13",
+    "en": "Options of {@link report}.",
+    "ja": ""
+  },
+  "ReportOptions.as#summary": {
+    "hash": "6be3e1c4688c",
+    "en": "Plain text (default) or Markdown with statistical symbols italicized.",
+    "ja": ""
+  },
+  "ReportOptions.digits#summary": {
+    "hash": "a82420e59e64",
+    "en": "Decimal places for statistics, estimates and confidence limits (1–8; default 2).",
+    "ja": ""
+  },
+  "ReportOptions.effectSize#summary": {
+    "hash": "6c29b386a0ec",
+    "en": "An effect-size result explicitly associated by the caller with the primary result.",
+    "ja": ""
+  },
+  "ReportOptions.exponentiate#summary": {
+    "hash": "af051f17358c",
+    "en": "Exponentiation of meta-analysis TE and confidence limits. Default auto.",
+    "ja": ""
+  },
+  "ReportOptions.locale#summary": {
+    "hash": "249be9347367",
+    "en": "One of the eight bundled locales. Other locale tags use English report wording. Default English.",
+    "ja": ""
+  },
+  "ReportOptions.pDigits#summary": {
+    "hash": "cd6b2a032739",
+    "en": "Decimal places for exact p-values (2 or 3; default 3).",
+    "ja": ""
+  },
+  "ReportOptions.pooled#summary": {
+    "hash": "c2e2f2036281",
+    "en": "Required for MetaResult: choose the common- or random-effects estimate.",
+    "ja": ""
+  },
+  "ReportOptions.style#summary": {
+    "hash": "33f352de5165",
+    "en": "APA 7 result wording and number conventions. Default \"apa\".",
+    "ja": ""
   },
   "Text#summary": {
     "hash": "68316416d5cf",
@@ -168,6 +218,21 @@
     "hash": "2986739c0829",
     "en": "Writes {@link format}'s text to the console, then the hints for the programmer in English (the properties not\nshown and how to show them), which are not part of the text.\nNot an R function. It is the counterpart of print in R.\nHow to use it and how its text differs from R's print: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).",
     "ja": "{@link format} の文字をコンソールに書き、その後に、プログラムを書く人への案内 (表示していない項目とその出し方) を英語で書きます。案内は文字には含まれません。\nR の関数ではありません。R の print にあたります。\n使い方と、表示の文字が R の print と違う点: 分析の手引きの 12 章 (docs/ja/guide/12-printing-results.md)。"
+  },
+  "report#@throws[0]": {
+    "hash": "79dda6b432c4",
+    "en": "RangeError for invalid options or a meta-analysis without an explicit pooled model.",
+    "ja": ""
+  },
+  "report#@throws[1]": {
+    "hash": "717678f9fcb4",
+    "en": "TypeError when the result shape is unsupported or lacks the fields needed for a truthful report.",
+    "ja": ""
+  },
+  "report#summary": {
+    "hash": "3587757bcd5e",
+    "en": "Turn a supported statistical result into an APA-style sentence. This function formats stored results only; it never\ninfers an effect size from a test estimate or recomputes a statistic.",
+    "ja": ""
   },
   "resolveText#@example": {
     "hash": "f2167be5edf2",

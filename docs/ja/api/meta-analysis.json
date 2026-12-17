@@ -309,6 +309,11 @@
     "en": "The operation represented by each row: omit one study or add one study.",
     "ja": "各行が表す操作です。研究を1件除外するか、1件追加します。"
   },
+  "MetaInfluenceResult.k#summary": {
+    "hash": "6182beb12a5b",
+    "en": "Number of studies with usable data in each refitted step.",
+    "ja": ""
+  },
   "MetaInfluenceResult.lower#summary": {
     "hash": "7f9f7039c003",
     "en": "The lower bound of the pooled interval of each step.",
