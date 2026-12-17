@@ -80,3 +80,11 @@ Branch dev/w147-num (worktree .claude/worktrees/w147num), from dd0b8ce94. Scratc
 - Fix: a given errorRatio that is not positive and finite (NaN, null included) is an error with every method.
   The agree fuzz test's KNOWN reason rewritten (the cases: R's value, rStats.js's error). test/mcreg.test.ts: every
   method. D1364 rewritten (design-choice, D0401's rule).
+
+## 5. The "rStats.js's limitation" differences
+
+### D1000 (lmer, a response nearly fitted by the random effects)
+- Already fitted since 1.35.1 (check1351Fixes-emmixed: theta in (1800, 1850)); degenerate134b still listed lmer.near
+  as "rStats.js's minimiser fails". Without the KNOWN entry: theta 1825.66349 vs R 1825.66787, no warnings vs R's
+  two convergence warnings. c5-near.mts: the REML criterion at ours -28.56107810861318, at R's -28.561078108593506
+  (ours 2e-11 lower: R stopped short). KNOWN reason and D1000 rewritten (r-inaccurate).
