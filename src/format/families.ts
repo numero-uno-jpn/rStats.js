@@ -776,13 +776,15 @@ const metaInfluence: Family = {
   },
   layout(x, ctx) {
     const names=x.studlab as string[];
+    const hasK=isNumArray(x.k) && (x.k as ArrayLike<number>).length===names.length &&
+      Array.from(x.k as ArrayLike<number>).every((v)=>Number.isInteger(v)&&v>=1);
     const measure=measureLabel(x,ctx);
     const ratio=backtransforms(x,ctx);
     const trans=(v:number)=>ratio?Math.exp(v):v;
     return { head:[{type:"table",columns:[{term:measure},{label:"stdError"},{label:"confInt"},{label:"pValue"},{label:"tau2"},{label:"tau"},{label:"I2"}],
-      rowNames:names.map((name,i)=>x.action==="omit"?msg("omittingStudy",{study:name}):isNumArray(x.k)?msg("addingStudy",{study:name,k:ctx.num((x.k as ArrayLike<number>)[i]!)}):msg("addingStudyNoK",{study:name})),
-      cells:names.map((_,i)=>{const tau2=(x.tau2 as ArrayLike<number>)[i]!,i2=(x.I2 as ArrayLike<number>)[i]!;const k=isNumArray(x.k)?(x.k as ArrayLike<number>)[i]:undefined;const showHet=typeof k==="number"&&k>=2;return [ctx.num(trans((x.TE as ArrayLike<number>)[i]!)),ctx.num((x.seTE as ArrayLike<number>)[i]!),
-        `[${ctx.num(trans((x.lower as ArrayLike<number>)[i]!))}; ${ctx.num(trans((x.upper as ArrayLike<number>)[i]!))}]`,ctx.pval((x.pval as ArrayLike<number>)[i]!),showHet?ctx.num(tau2):".",showHet?ctx.num(Math.sqrt(tau2)):" . ".trim(),showHet?`${ctx.num(100*i2)}%`:"." ];})}],
+      rowNames:names.map((name,i)=>x.action==="omit"?msg("omittingStudy",{study:name}):hasK?msg("addingStudy",{study:name,k:ctx.num((x.k as ArrayLike<number>)[i]!)}):msg("addingStudyNoK",{study:name})),
+      cells:names.map((_,i)=>{const tau2=(x.tau2 as ArrayLike<number>)[i]!,i2=(x.I2 as ArrayLike<number>)[i]!;const k=hasK?(x.k as ArrayLike<number>)[i]:undefined;const showHet=typeof k==="number"&&k>=2;return [ctx.num(trans((x.TE as ArrayLike<number>)[i]!)),ctx.num((x.seTE as ArrayLike<number>)[i]!),
+        `[${ctx.num(trans((x.lower as ArrayLike<number>)[i]!))}; ${ctx.num(trans((x.upper as ArrayLike<number>)[i]!))}]`,ctx.pval((x.pval as ArrayLike<number>)[i]!),showHet?ctx.num(tau2):".",showHet?ctx.num(Math.sqrt(tau2)):".",showHet?`${ctx.num(100*i2)}%`:"." ];})}],
       tail:warningBlocks(x),used:new Set(Object.keys(x))};
   },
 };
