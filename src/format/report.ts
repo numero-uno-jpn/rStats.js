@@ -68,9 +68,11 @@ function pText(p: number, digits: number, d: Dict, markdown = false): string {
 }
 function ciText(lo: number, hi: number, level: number | undefined, digits: number, d: Dict): string {
   const lower = number(lo, digits), upper = number(hi, digits);
-  const interval = (lo === -Infinity ? "(" : "[") + lower + ", " + upper + (hi === Infinity ? ")" : "]");
-  return level === undefined ? d.ciNoLevel.replace("{lower}", lower).replace("{upper}", upper) :
-    d.ci.replace("{level}", number(level * 100, 0)).replace("{lower}", lower).replace("{upper}", upper);
+  const left = lo === -Infinity ? "(" : "[";
+  const right = hi === Infinity ? ")" : "]";
+  return level === undefined
+    ? d.ciNoLevel.replace("[", left).replace("]", right).replace("{lower}", lower).replace("{upper}", upper)
+    : d.ci.replace("{level}", number(level * 100, 0)).replace("[", left).replace("]", right).replace("{lower}", lower).replace("{upper}", upper);
 }
 function statName(raw: string, markdown: boolean): string {
   const names: Record<string, string> = { "X-squared": "χ²", "Chi-squared": "χ²", F: "F", t: "t", z: "z", W: "W", V: "V", U: "U", Q: "Q", rho: "ρ", tau: "τ", r: "r" };
