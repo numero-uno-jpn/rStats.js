@@ -891,4 +891,28 @@ describe("translateWarning", () => {
     }
   });
 
+
+  it("translates fixed linalg, multivariate, meta, and ETS warnings", () => {
+    const messages = [
+      "the matrix is either rank-deficient or not positive definite",
+      "jittering in bclust",
+      "Comparison with missing TE / seTE or zero seTE not considered in network meta-analysis.",
+      "NAs introduced by coercion",
+      "I can't handle data with frequency greater than 24. Seasonality will be ignored. Try stlf() if you need seasonal forecasts.",
+      "Not enough data to use damping",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        if (message.includes("24")) expect(translated).toContain("24");
+        if (message.includes("TE / seTE")) {
+          expect(translated).toContain("TE");
+          expect(translated).toContain("seTE");
+        }
+      }
+    }
+  });
+
 });
