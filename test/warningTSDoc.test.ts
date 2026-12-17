@@ -2,14 +2,14 @@ import { spawnSync } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
 import { relative, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import * as ts from "typescript";
+import * as ts from "@typescript/typescript6";
 
 const auditPath = process.env.RSTATS_WARNING_AUDIT_PATH;
 const root = process.cwd();
 const sourceRoot = resolve(root, "src");
 
 const worker = String.raw`
-import * as ts from "typescript";
+import * as ts from "@typescript/typescript6";
 import { appendFileSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -106,7 +106,7 @@ function codeBlocks(comment: string): { supported: string[]; unsupported: string
   const pattern = /```([A-Za-z0-9_-]*)[^\S\r\n]*[^\r\n]*\r?\n([\s\S]*?)\r?\n[ \t]*```/g;
   for (const match of clean.matchAll(pattern)) {
     const language = (match[1] ?? "").toLowerCase();
-    if (supportedLanguages.has(language)) supported.push(match[2]);
+    if (supportedLanguages.has(language)) supported.push(match[2] ?? "");
     else unsupported.push(language || "(unspecified)");
   }
   return { supported, unsupported };
