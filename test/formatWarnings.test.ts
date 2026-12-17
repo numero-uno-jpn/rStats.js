@@ -666,4 +666,19 @@ describe("translateWarning", () => {
     }
   });
 
+
+  it("validates numeric-text warning placeholders without changing their source text", () => {
+    const validValues = ["1.234567890123456789e+12", "-Inf", "NaN", " 1.25 "];
+    const invalid = 'accuracy loss in conversion from "not numeric" to numeric';
+    for (const value of validValues) {
+      const message = `accuracy loss in conversion from "${value}" to numeric`;
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        expect(translated).toContain(value);
+      }
+    }
+    for (const locale of locales) expect(translateWarning(invalid, locale)).toBe(invalid);
+  });
+
 });
