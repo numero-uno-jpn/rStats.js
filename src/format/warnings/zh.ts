@@ -21,4 +21,8 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "causal.match.unequal-control-treated": "replace==FALSE，但（加权）对照组观测数多于处理组。部分对照组将无法匹配。您可以考虑改为估计 ATT。",
   "causal.match.no-valid-matches": "“Match”对象不包含有效匹配（可能是 caliper 或 exact 选项所致）。",
   "causal.mediate.robust-se-ignored": "非参数 bootstrap 中忽略 'robustSE'。",
+  "io.delim.iso2022jp": "文本根据转义序列按 ISO-2022-JP 编码读取",
+  "io.delim.incomplete-final-line": "发现不完整的末尾行",
+  "io.delim.eof-in-quoted-string": "文件在带引号的字符串中途结束",
+  "io.delim.header-colnames-length": "表头与 'col.names' 的长度不同",
 };
