@@ -372,6 +372,8 @@ export const warningTemplates = {
   "models.aov-ez.multiple-observations-aggregated": "More than one observation per design cell, aggregating data using `fun_aggregate = mean`.\nTo turn off this warning, pass `fun_aggregate = mean` explicitly.",
   "optim.nlminb.na-function-evaluation": "NA/NaN function evaluation",
   "timeseries.structts.optim-convergence-problem": "possible convergence problem: 'optim' gave code = {code} and message ‘{message}’",
+  "descriptive.omega.ultra-heywood": "An ultra-Heywood case was detected.  Examine the results carefully",
+  "descriptive.omega.one-factor-not-meaningful": "Omega_h and Omega_asymptotic are not meaningful with one factor",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
