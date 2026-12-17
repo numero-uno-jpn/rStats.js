@@ -40,4 +40,11 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "multivariate.class-intervals.n-equals-distinct": "n이 서로 다른 유한값의 개수와 같습니다\\n서로 다른 각 유한값을 별도 구간으로 처리합니다",
   "multivariate.class-intervals.range-exceeds-breaks": "변수 범위가 fixedBreaks보다 큽니다",
   "multivariate.class-intervals.large-n-sampling": "N이 커서 일부 방식은 매우 느리게 실행됩니다. 표본 추출을 적용했습니다",
+  "smoothing.loess.span-and-enp-target": "'span'과 'enp.target'이 모두 지정되어 'span'을 사용합니다",
+  "smoothing.spline.cv-nonunique-x": "'x' 값이 고유하지 않아 교차 검증 결과가 의심스럽습니다",
+  "optim.nlm.gradient-ignored": "제공된 gradient의 길이 또는 형식이 올바르지 않아 무시했습니다",
+  "optim.optim.bounds-method": "bounds는 L-BFGS-B(또는 Brent) 방법에서만 사용할 수 있습니다",
+  "optim.optim.nelder-mead-1d": "1차원 Nelder-Mead 최적화는 신뢰하기 어렵습니다.\n\"Brent\"를 사용하거나 optimize()를 직접 호출하세요",
+  "optim.optim.lbfgsb-control-ignored": "L-BFGS-B 방법은 'reltol' 및 'abstol' 대신 'factr'(및 'pgtol')를 사용합니다",
+  "optim.optim.integer-range-na": "정수 범위로 변환하는 과정에서 NA가 생성되었습니다",
 };
