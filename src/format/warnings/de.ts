@@ -201,6 +201,7 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "models.step.add1-quasi-family": "Der F-Test setzt die Familie quasi{family} voraus",
   "causal.weightit.stabilize-unsupported-method": "`stabilize` kann nicht mit {method} verwendet werden und wird ignoriert.",
   "causal.weightit.constant-weights": "Alle Gewichte sind {weight}; dies könnte auf einen Schätzfehler hinweisen.",
+  "causal.weightit.too-many-trim-focal-units": "`at` doit être inférieur à {count}, le nombre d’unités dont la valeur du traitement n’est pas {focal}. Les poids ne seront pas tronqués.",
   "multivariate.kmeans.quick-transfer-limit": "Die Schrittzahl der Quick-TRANSfer-Phase überschritt das Maximum (= {steps})",
   "multivariate.kmeans.nonconvergence-one": "Konvergierte nicht innerhalb von 1 Iteration",
   "multivariate.kmeans.nonconvergence-many": "Konvergierte nicht innerhalb von {iterations} Iterationen",
