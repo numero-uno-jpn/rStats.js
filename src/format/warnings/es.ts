@@ -40,4 +40,11 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "multivariate.class-intervals.n-equals-distinct": "n es igual al número de valores finitos distintos\\nCada valor finito distinto forma una clase separada",
   "multivariate.class-intervals.range-exceeds-breaks": "El rango de la variable supera fixedBreaks",
   "multivariate.class-intervals.large-n-sampling": "N es grande y algunos métodos serían muy lentos; se aplicó muestreo",
+  "smoothing.loess.span-and-enp-target": "Se especificaron tanto 'span' como 'enp.target'; se utilizará 'span'",
+  "smoothing.spline.cv-nonunique-x": "La validación cruzada parece dudosa porque hay valores 'x' repetidos",
+  "optim.nlm.gradient-ignored": "El gradiente proporcionado tiene una longitud o modo incorrectos y se ignoró",
+  "optim.optim.bounds-method": "bounds solo se puede utilizar con el método L-BFGS-B (o Brent)",
+  "optim.optim.nelder-mead-1d": "La optimización unidimensional de Nelder-Mead no es fiable:\nuse \"Brent\" o llame directamente a optimize()",
+  "optim.optim.lbfgsb-control-ignored": "El método L-BFGS-B utiliza 'factr' (y 'pgtol') en lugar de 'reltol' y 'abstol'",
+  "optim.optim.integer-range-na": "Se generaron NA al convertir al rango de enteros",
 };
