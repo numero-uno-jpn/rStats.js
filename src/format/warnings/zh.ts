@@ -185,4 +185,13 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "meta.rma-mv.rows-na-omitted": "已从模型拟合中省略 {count} 行含 NA 的数据。",
   "meta.rma-mh.one-study-na-omitted": "已从模型拟合中省略 1 项含 NA 的研究。",
   "meta.rma-mh.studies-na-omitted": "已从模型拟合中省略 {count} 项含 NA 的研究。",
+  "models.aov-ez.missing-ids": "分析前已删除 {count} 个含缺失值的 ID：\n{ids}",
+  "models.aov-ez.hf-epsilon-undefined": "{term} 的 Huynh-Feldt epsilon 未定义（d - p GG <= 0）",
+  "models.aov-ez.hf-epsilon-undefined-corrected": "{term} 的 Huynh-Feldt epsilon 未定义（d - p GG <= 0），已使用 GG 校正",
+  "models.aov-ez.error-ssp-singular": "{term} 的误差 SSP 矩阵为奇异矩阵：不执行 Mauchly 检验（epsilon 仍有定义）",
+  "models.aov-tables.non-factors-ignored": "已忽略非因子变量：{variables}",
+  "models.clm.iteration-warning": "(-1) {message}",
+  "models.clm.iteration-limit-warning": "(-1) {message}\n附加信息：已达到迭代上限",
+  "models.clm.profile-upper-limit": "{term} 的剖面未达到上限",
+  "models.clm.profile-lower-limit": "{term} 的剖面未达到下限",
 };
