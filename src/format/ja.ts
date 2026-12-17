@@ -718,6 +718,7 @@ const messages: Record<string, string> = {
   coefficients: "係数:",
   glmDispersionFixed: "{family} 分布族の分散パラメータ: {value}",
   glmDispersionEstimated: "{family} 分布族の推定分散パラメータ: {value}",
+  glmDispersionGiven: "{family} 分布族の分散パラメータ: {value}",
   glmDeviance: "帰無逸脱度: {null} (自由度 {nullDf})、残差逸脱度: {residual} (自由度 {residualDf})",
   glmAicIterations: "AIC: {aic}、Fisher scoring の反復回数: {iter}",
   fStatistic: "F 統計量: {value} (自由度 {numdf} と {dendf})、p 値: {p}",
