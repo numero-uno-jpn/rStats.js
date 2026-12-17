@@ -354,4 +354,8 @@ export const ptWarnings: Readonly<Record<string, string>> = {
   "htest.tost.standardized-difference-undefined": "o erro padrão e o intervalo da diferença padronizada são NaN: a correlação dos pares não está definida quando x ou y é constante",
   "models.loglin.nonconvergence": "o algoritmo não convergiu",
   "htest.multiple-comparisons.ties-z-quantiles-corrected": "Existem empates. Os quantis z foram corrigidos para os empates.",
+  "multivariate.lda.empty-group": "o grupo {group} está vazio",
+  "linalg.matrix.nonempty-zero-extent": "foram fornecidos dados não vazios para uma matriz de dimensão zero",
+  "models.aov-ez.singular-error-ssp": "a matriz SSP do erro de {term} é {value} (ou está ao nível de arredondamento dos dados): não há correções de esfericidade (os valores p não são corrigidos)",
+  "timeseries.holt.damped-requires-optimal-init": "O método Holt amortecido requer inicialização ótima",
 };
