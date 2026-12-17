@@ -9,6 +9,7 @@ import { columnsBlock, matrixBlock, objectTable } from "./generic.js";
 import { formatNumber, P_FLOOR } from "./number.js";
 import { type Ctx, type Obj, columnTable, isBoolArray, isMatrix, isNumArray, isObj, isPName, isStrArray, namedMatrix, scalarText } from "./shape.js";
 import { rowsCovariance } from "../models/emmeans.js";
+import { exponentiatedMeasureLabel, shouldExponentiate } from "./exponentiation.js";
 
 export interface Layout {
   /** Blocks before the generic rest */
@@ -663,18 +664,11 @@ const metaSubgroup: Family = {
   },
 };
 
-const RATIO_MEASURES = new Set(["OR","RR","HR","IRR","ROM"]);
-const KNOWN_NON_RATIO_MEASURES = new Set(["MD", "SMD", "RD", "PLOGIT", "PAS", "PFT", "IR", "PR", "MRAW", "MLN"]);
 function measureLabel(x: Obj, ctx: Ctx): string {
-  const sm = typeof x.sm === "string" ? x.sm : undefined;
-  if (ctx.o.exponentiate === "never") return sm !== undefined && RATIO_MEASURES.has(sm) ? "ln" + sm : sm ?? "TE";
-  if (ctx.o.exponentiate === "always" && (sm === undefined || !RATIO_MEASURES.has(sm))) return sm !== undefined && KNOWN_NON_RATIO_MEASURES.has(sm) ? "exp(" + sm + ")" : "exp(TE)";
-  return sm ?? "TE";
+  return exponentiatedMeasureLabel(typeof x.sm === "string" ? x.sm : undefined, ctx.o.exponentiate);
 }
 function backtransforms(x: Obj, ctx: Ctx): boolean {
-  if (ctx.o.exponentiate === "never") return false;
-  if (typeof x.sm !== "string") return ctx.o.exponentiate === "always";
-  return RATIO_MEASURES.has(x.sm) || ctx.o.exponentiate === "always";
+  return shouldExponentiate(typeof x.sm === "string" ? x.sm : undefined, ctx.o.exponentiate);
 }
 
 function warningBlocks(x: Obj): Block[] {
