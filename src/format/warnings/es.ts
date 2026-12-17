@@ -358,4 +358,6 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "linalg.matrix.nonempty-zero-extent": "se proporcionaron datos no vacíos para una matriz de extensión cero",
   "models.aov-ez.singular-error-ssp": "la matriz SSP del error de {term} es {value} (o está al nivel de redondeo de los datos): no se aplican correcciones de esfericidad (los valores p no están corregidos)",
   "timeseries.holt.damped-requires-optimal-init": "El método Holt amortiguado requiere una inicialización óptima",
+  "linalg.kappa.norm-fallback": "norm=\"{norm}\" no está disponible aquí; se usa norm=\"1\"",
+  "models.aov-ez.multiple-observations-aggregated": "Hay más de una observación por celda de diseño; se agregan los datos usando fun_aggregate = mean.\nPara desactivar esta advertencia, pase fun_aggregate = mean explícitamente.",
 };
