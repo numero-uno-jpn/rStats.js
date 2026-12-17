@@ -170,3 +170,13 @@
 - カタログは110 ID。残る literal / template / variable の全件分類、型付き placeholder 照合、runtime/TSDoc collector は未完了。A 完了とは扱わない。
 - tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、辞書キー、翻訳試験を確認する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、設計書、TypeScript の警告生成箇所、既存辞書とテストのみ。
+
+
+### 区切り A-16: inventory のソース表記と実行時警告文の区別
+
+- warning-inventory.py を確認したところ、literal の text は TypeScript の文字列リテラル本体を引用符だけ除いて保存しており、JavaScript のエスケープを実行時文字列へ復号していない。したがって inventory の "\\n" と実行時の改行、"\\\\n" と実行時の文字どおりの backslash+n は異なる。単純な文字列一致では coverage を誤判定する。
+- test/warningInventory.test.ts にソースリテラルの escape decoder を追加し、改行とエスケープされた backslash+n を区別する試験を追加した。
+- 現在の登録済み固定警告は、ソース literal の escape を復号して比較すると 110 distinct。raw text のまま比較したときに漏れに見えた ckmeans の4文も、実行時メッセージとしてはカタログに登録済みである。
+- これは inventory の件数を変える変更ではなく、coverage 判定の基準を正しくするための補正。template / variable の分類・照合は引き続き別工程とする。
+- tsc / Vitest はこの環境で実行できないため、試験合格は主張しない。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory 生成スクリプト、TypeScript の警告生成箇所、既存テストのみ。
