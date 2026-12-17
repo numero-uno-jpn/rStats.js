@@ -57,6 +57,8 @@ PY
 rm -f "$out-vitest.json"
 read total failed < "$out-counts.txt"; rm -f "$out-counts.txt"
 apija=$(n node scripts/api-ja-extract.mjs 2>&1 | awk '/^total/ {print "untranslated " $3 ", stale " $4}')
+# the contracts follow the TypeScript (Claude's part; ChatGPT does not write spec/): scaffold, then validate
+n npm run -s spec:ui-metadata > /dev/null 2>&1; n node scripts/rstats-cs/scaffold.mjs > /dev/null 2>&1
 n npm run -s spec:validate > "$out-spec.txt" 2>&1; specExit=$?
 specFails=$(grep -ciE "fail|error" "$out-spec.txt")
 cat > "$out.md" <<MD
@@ -73,6 +75,6 @@ Claude がこのブランチの先端で流した検査の結果です (experime
 
 失敗があれば、それぞれのファイルを読んで直し、push してください。直す必要のない失敗 (試験の期待が古いなど) は、報告に理由を書いてください。
 MD
-git add -A "$dir" docs/ja/api src > /dev/null 2>&1
+git add -A "$dir" docs/ja/api src spec > /dev/null 2>&1
 git commit -q -m "check-$k: tsc $tscErrors, tests $failed of $total failed, api-ja ${apija:-?}, spec:validate $specExit" && git push -q origin "HEAD:refs/heads/$branch" 2>&1 | grep -v '^remote:'
 echo "check-$k on $branch@$head: tsc $tscErrors, tests $failed/$total failed, api-ja ${apija:-?}, spec $specExit -> pushed $(git rev-parse --short HEAD)"
