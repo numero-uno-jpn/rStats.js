@@ -370,6 +370,8 @@ export const warningTemplates = {
   "timeseries.holt.damped-requires-optimal-init": "Damped Holt's method requires optimal initialization",
   "linalg.kappa.norm-fallback": "norm=\"{norm}\" not available here; using norm=\"1\"",
   "models.aov-ez.multiple-observations-aggregated": "More than one observation per design cell, aggregating data using `fun_aggregate = mean`.\nTo turn off this warning, pass `fun_aggregate = mean` explicitly.",
+  "optim.nlminb.na-function-evaluation": "NA/NaN function evaluation",
+  "timeseries.structts.optim-convergence-problem": "possible convergence problem: 'optim' gave code = {code} and message ‘{message}’",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
@@ -1000,6 +1002,7 @@ const warningPatterns: readonly WarningPattern[] = [
   { id: "multivariate.lda.empty-group", expression: /^group (.+) is empty$/, placeholders: [{ name: "group", kind: "identifier" }] },
   { id: "models.aov-ez.singular-error-ssp", expression: /^The error SSP matrix of (.+) is (.+) \(or at the rounding level of the data\): no sphericity corrections \(the p-values are uncorrected\)$/, placeholders: [{ name: "term", kind: "text" }, { name: "value", kind: "numeric-text" }] },
   { id: "linalg.kappa.norm-fallback", expression: /^norm="([^"]+)" not available here; using norm="1"$/, placeholders: [{ name: "norm", kind: "identifier" }] },
+  { id: "timeseries.structts.optim-convergence-problem", expression: /^possible convergence problem: 'optim' gave code = (\d+) and message ‘(.+)’$/, placeholders: [{ name: "code", kind: "integer" }, { name: "message", kind: "text" }] },
 ];
 
 export function warningPatternMatchCountForTest(message: string): number {
