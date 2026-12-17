@@ -25,4 +25,10 @@ export const ptWarnings: Readonly<Record<string, string>> = {
   "io.delim.incomplete-final-line": "Foi encontrada uma linha final incompleta",
   "io.delim.eof-in-quoted-string": "Fim do arquivo dentro de uma cadeia entre aspas",
   "io.delim.header-colnames-length": "O cabeçalho e 'col.names' têm comprimentos diferentes",
+  "io.delim.windows1252-fallback": "O texto contém bytes inválidos em excesso em UTF-8, Shift_JIS e EUC-JP; foi lido como windows-1252",
+  "io.delim.incomplete-header-line": "readTableHeader encontrou uma linha final incompleta",
+  "io.readxl.date-before-1900": "Foi inserido NA para uma data não suportada anterior a 1900",
+  "io.readxl.impossible-1900-leap-day": "Foi inserido NA para a data e hora impossível 1900-02-29",
+  "io.readxl.date-out-of-range": "Foi inserido NA para uma data fora do intervalo representável de datas e horas",
+  "io.haven.windows1252-fallback": "As cadeias contêm bytes inválidos em excesso em UTF-8, Shift_JIS e EUC-JP; foram lidas como windows-1252",
 };
