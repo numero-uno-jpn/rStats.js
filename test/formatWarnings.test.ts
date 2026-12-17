@@ -21,6 +21,24 @@ describe("translateWarning", () => {
     expect(translateWarning("", localeJa())).toBe("");
   });
 
+  it("translates the auto-ARIMA warnings in every built-in locale", () => {
+    const messages = [
+      "Guerrero's method for selecting a Box-Cox parameter (lambda) is given for strictly positive data.",
+      "Having more than one seasonal differences is not recommended. Please consider using only one seasonal difference.",
+      "Having 3 or more differencing operations is not recommended. Please consider reducing the total number of differences.",
+      "Specified alpha value is less than the minimum, setting alpha=0.01",
+      "Specified alpha value is larger than the maximum, setting alpha=0.1",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        expect(translated.length).toBeGreaterThan(0);
+      }
+    }
+  });
+
   it("translates a catalogued warning in every built-in locale", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
