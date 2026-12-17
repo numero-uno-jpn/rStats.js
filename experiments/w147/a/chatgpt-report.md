@@ -1015,3 +1015,27 @@
 - 累計90 IDを登録し、残り25 shape・137種類は未登録。A は未完了。
 - 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
 - クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/format/warningCatalog.ts`、各 locale、`src/numerics/interp.ts`、各警告発生元のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-107: lm / 診断検査 / 不透明な短い token を追加
+
+- src/models/lm.ts の lm 警告 probable complete loss of accuracy in modulus と、src/htest/diagnosticTests.ts の seSpPPVNPV で発生する max の空入力警告を追加した。
+- someTest 由来の a / b / c は変数名・token と判断し、単一文字だけを受ける限定 pattern {token} として登録した。各 locale でも token 自体は変更しない。
+- 3 ID を8辞書に登録し、test/formatWarnings.test.ts に固定文2件と a/b/c の保持試験を追加した。runtime audit IDs は93件。
+- TypeScript / Vitest は未実施。クリーンルーム確認: 根拠は監査 JSON と指定ブランチの lm / diagnostic source、collector が捕捉した someTest の出力、および warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+### 区切り A-108: cov2cor / equivalence / escalc / Kendall 警告を追加
+
+- cov2cor の diag(V) 非正値・NA 警告、equivalence 系の真の差が帰無仮説側にある警告、escalc の SMD 過大警告、kendallW の同順位による係数注意を追加した。
+- escalc の abs(yi) > … は閾値を numeric-text placeholder とし、改行・式・SE / SD の区別を保持する。
+- 4 ID を8辞書に登録し、test/formatWarnings.test.ts に4例と式・閾値保持試験を追加した。runtime audit IDs は97件。
+- TypeScript / Vitest は未実施。クリーンルーム確認: 根拠は監査 JSON、指定ブランチの関連関数・呼出箇所、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+### 区切り A-109: ANOVA / supsmu を追加し、WA6 監査一覧との照合を完了
+
+- anova の essentially-perfect-fit 警告を固定文として追加した。supsmu の複数観測削除警告は件数を integer placeholder とし、既存の単数形警告と分けた。
+- 2 ID を8辞書に登録し、test/formatWarnings.test.ts に ANOVA 固定文と複数観測数の試験を追加した。runtime audit IDs は99件。
+- audit-untranslated.json の全115 groups / 全メッセージを catalog の固定文または pattern に照合し、nested counted / prefix / Fisher wrapper は内側も再帰照合した。未照合0、複数 pattern 同時一致0。warning template 403件、8 locale 各403 key、重複 ID 0、locale の不足・余剰0、47 pattern の代表値・placeholder・pattern 一意性チェックも静的に通過した。
+- これは静的照合であり、TypeScript / Vitest は未実施。最終の WA6 collector 監査は依頼者側で再実行してもらう。今回の登録は99 runtime IDs / 115 groups の全形状をカバーしたが、実行環境での最終確認はまだである。
+- 書込範囲は src/format/warningCatalog.ts、src/format/warnings/*.ts、警告試験2ファイル、experiments/w147/a/chatgpt-report.md のみ。scripts/、package.json、spec/ および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は指定ブランチのソース、audit JSON、collector 出力、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
