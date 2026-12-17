@@ -390,6 +390,24 @@ describe("translateWarning", () => {
     }
   });
 
+  it("translates Stata import warnings with alias and release placeholders", () => {
+    const messages = [
+      "an alias variable (weight_alias): Stata 18's links to a variable in another frame, whose values are not in the file; read as missing",
+      "2 alias variables (weight_alias, id_alias): Stata 18's links to a variable in another frame, whose values are not in the file; read as missing",
+      "the strL references are written as in format 118 (2 + 6 bytes, as haven 2.5.5 writes format 118), not as Stata's documentation of 118 says (3 + 5); read that way",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        if (message.includes("weight_alias")) expect(translated).toContain("weight_alias");
+        if (message.includes("id_alias")) expect(translated).toContain("id_alias");
+        if (message.includes("118")) expect(translated).toContain("118");
+      }
+    }
+  });
+
   it("translates a catalogued warning in every built-in locale", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
