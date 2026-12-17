@@ -138,7 +138,6 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "models.coxme.integrated-likelihood-nonconvergence": "積分尤度の最大化が収束しませんでした",
   "models.formula.response-dropped": "応答変数が式の右辺に現れたため、除外しました",
   "models.glm-anova.theta-not-reestimated": "'theta' を再推定せずに検定を行いました",
-  "models.glmnb.alternation-limit": "交互反復の上限に達しました",
   "models.lmer-test.rank-deficient-contrast": "コントラストがランク欠損しており、検定に影響する可能性があります",
   "models.mixed-simulate.parameters-unspecified": "setParams() で一部のパラメータが指定されていません",
   "models.mle.start-outside-constraints": "開始値が制約条件を満たしていません",
@@ -305,7 +304,6 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "htest.polycor.inadmissible-negative-correlation": "許容範囲外の相関を -0.9999 に設定しました",
   "models.clm.singular-hessian": "(1) ヘッセ行列が数値的に特異です。パラメータを一意に決定できません。",
   "models.clm.singular-hessian-relative-not-met": "(1) ヘッセ行列が数値的に特異です。パラメータを一意に決定できません。\n追加情報: 絶対収束基準は満たしましたが、相対基準は満たしていません",
-  "models.glm.null-deviance-no-convergence": "帰無逸脱度を計算する当てはめが収束しませんでした。'maxit' を増やしてください。",
   "models.glm-nb.alternation-limit": "交互反復の上限に達しました",
   "models.clm.non-increasing-thresholds": "すべての閾値が増加していません。適合結果は無効です。",
 };
