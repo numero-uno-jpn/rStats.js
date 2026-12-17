@@ -1912,54 +1912,54 @@
    "ja": "format と print が、分散分析と模型の比較の表の欠けたセルを NaN や NA と表示した (複数の当てはめの lmerAnova・glmerAnova、nlsAnova、polrAnova、drop1、add1、step、glmNbAnova、multinomAnova、clmAnova、anovaLoess、coxmeAnova、loglmAnova)が、R の print.anova は空欄にする (lm と glm の anova では rStats.js もすでにそうしていた)。今は空欄"
   },
   {
-   "id": "EM1",
-   "since": "1.23.0",
-   "fixed": "1.46.0",
-   "severity": "medium",
-   "foundBy": "test",
-   "area": "emmeans",
-   "en": "emmeans (and the reference grid) of an lm or glm fit whose numeric column the formula's levels option had made a factor took the column as a covariate, reduced it to its mean and stopped on \"factor dose has new level 5.33333333333333\"; R's emmeans of the same fit (the column a factor with those levels) gives the levels in their order. The grid now reads the fit's factors and keeps the order of levels",
-   "ja": "式の levels で数の列を因子にした lm・glm の fit に emmeans (参照グリッド) を使うと、列を共変量として平均にまとめ、\"factor dose has new level 5.33333333333333\" で止まった。R の emmeans は同じ fit (列をその levels の因子にしたもの) で水準を並びの順に返す。今はグリッドが fit の因子を読み、levels の順を保つ"
+    "id": "EM1",
+    "since": "1.23.0",
+    "fixed": "1.46.0",
+    "severity": "medium",
+    "foundBy": "test",
+    "area": "emmeans",
+    "en": "emmeans (and the reference grid) of an lm or glm fit whose numeric column the formula's levels option had made a factor took the column as a covariate, reduced it to its mean and stopped on \"factor dose has new level 5.33333333333333\"; R's emmeans of the same fit (the column a factor with those levels) gives the levels in their order. The grid now reads the fit's factors and keeps the order of levels",
+    "ja": "式の levels で数の列を因子にした lm・glm の fit に emmeans (参照グリッド) を使うと、列を共変量として平均にまとめ、\"factor dose has new level 5.33333333333333\" で止まった。R の emmeans は同じ fit (列をその levels の因子にしたもの) で水準を並びの順に返す。今はグリッドが fit の因子を読み、levels の順を保つ"
   },
   {
-   "id": "DU1",
-   "since": "1.43.0",
-   "fixed": "1.46.0",
-   "severity": "low",
-   "foundBy": "review",
-   "area": "meta",
-   "en": "metamean left out a study with a missing (NaN) mean without a word (its TE NaN, dropped from the pooling and from k), where 1.43.0 made a missing study value an error in the other meta functions (D1425, as rma, D1335); a missing sd or n was already an error. A missing or infinite mean is now the error \"metamean: means must be finite\", as metacont's",
-   "ja": "metamean は平均が欠測 (NaN) の研究を何も知らせずに除いていた (TE が NaN になり、統合と k から落ちる)。1.43.0 でほかの meta の関数は研究の値の欠測をエラーにしていた (D1425、rma と同じ、D1335)。sd・n の欠測はすでにエラーだった。今は平均の欠測と無限大を、metacont と同じくエラー \"metamean: means must be finite\" にする"
+    "id": "DU1",
+    "since": "1.43.0",
+    "fixed": "1.46.0",
+    "severity": "low",
+    "foundBy": "review",
+    "area": "meta",
+    "en": "metamean left out a study with a missing (NaN) mean without a word (its TE NaN, dropped from the pooling and from k), where 1.43.0 made a missing study value an error in the other meta functions (D1425, as rma, D1335); a missing sd or n was already an error. A missing or infinite mean is now the error \"metamean: means must be finite\", as metacont's",
+    "ja": "metamean は平均が欠測 (NaN) の研究を何も知らせずに除いていた (TE が NaN になり、統合と k から落ちる)。1.43.0 でほかの meta の関数は研究の値の欠測をエラーにしていた (D1425、rma と同じ、D1335)。sd・n の欠測はすでにエラーだった。今は平均の欠測と無限大を、metacont と同じくエラー \"metamean: means must be finite\" にする"
   },
   {
-   "id": "DU2",
-   "since": null,
-   "fixed": "1.46.0",
-   "severity": "medium",
-   "foundBy": "test",
-   "area": "survival",
-   "en": "coxph with id and right-censored data (no start) gave the model-based variance when an id had more than one event, and robust: true clustered by row, not by id; survival's coxph makes the variance robust and clusters it by id with or without start (rStats.js did so only with start). Found by the R probes of the formula form's new id (experiments/levels146/09-fixes/02-03); the rule now holds with or without start",
-   "ja": "右側打ち切りのデータ (start なし) の coxph に id を与えると、2 回以上のイベントを持つ id があってもモデルに基づく分散を返し、robust: true のクラスターも id でなく行だった。survival の coxph は start の有無によらず分散をロバストにし、id ごとにクラスター化する (rStats.js は start があるときだけそうしていた)。式の形の新しい id の R の probe で見つけた (experiments/levels146/09-fixes/02〜03)。今は start の有無によらず同じ規則"
+    "id": "DU2",
+    "since": null,
+    "fixed": "1.46.0",
+    "severity": "medium",
+    "foundBy": "test",
+    "area": "survival",
+    "en": "coxph with id and right-censored data (no start) gave the model-based variance when an id had more than one event, and robust: true clustered by row, not by id; survival's coxph makes the variance robust and clusters it by id with or without start (rStats.js did so only with start). Found by the R probes of the formula form's new id (experiments/levels146/09-fixes/02-03); the rule now holds with or without start",
+    "ja": "右側打ち切りのデータ (start なし) の coxph に id を与えると、2 回以上のイベントを持つ id があってもモデルに基づく分散を返し、robust: true のクラスターも id でなく行だった。survival の coxph は start の有無によらず分散をロバストにし、id ごとにクラスター化する (rStats.js は start があるときだけそうしていた)。式の形の新しい id の R の probe で見つけた (experiments/levels146/09-fixes/02〜03)。今は start の有無によらず同じ規則"
   },
   {
-   "id": "DU3",
-   "since": "1.44.1",
-   "fixed": "1.46.0",
-   "severity": "low",
-   "foundBy": "contract",
-   "area": "descriptive",
-   "en": "qccGroups counted an observation whose sample id was NaN in a group of its own (\"NaN\"), while a null id left it out: the two ways of writing a missing id gave different groups (the contract audit's null-vs-nan, 10 cases). R's qcc.groups leaves out an NA id and makes only R's NaN a group; a NaN id is now missing, as null (D1494)",
-   "ja": "qccGroups は、サンプルの id が NaN の観測値を 1 つの群 (\"NaN\") に数え、null の id は除いていた。欠測の id の 2 つの書き方で群が違った (契約の監査の null-vs-nan、10 件)。R の qcc.groups は NA の id を除き、R の NaN だけを群にする。今は NaN の id も null と同じく欠測 (D1494)"
+    "id": "DU3",
+    "since": "1.44.1",
+    "fixed": "1.46.0",
+    "severity": "low",
+    "foundBy": "contract",
+    "area": "descriptive",
+    "en": "qccGroups counted an observation whose sample id was NaN in a group of its own (\"NaN\"), while a null id left it out: the two ways of writing a missing id gave different groups (the contract audit's null-vs-nan, 10 cases). R's qcc.groups leaves out an NA id and makes only R's NaN a group; a NaN id is now missing, as null (D1494)",
+    "ja": "qccGroups は、サンプルの id が NaN の観測値を 1 つの群 (\"NaN\") に数え、null の id は除いていた。欠測の id の 2 つの書き方で群が違った (契約の監査の null-vs-nan、10 件)。R の qcc.groups は NA の id を除き、R の NaN だけを群にする。今は NaN の id も null と同じく欠測 (D1494)"
   },
   {
-   "id": "TS1",
-   "since": null,
-   "fixed": "1.47.0",
-   "severity": "medium",
-   "foundBy": "review",
-   "area": "timeseries",
-   "en": "forecastFromArima accepted only forecastArima fits; passing a stats arima fit left lambda undefined, entered the inverse Box-Cox path and returned NaN forecasts silently. It now accepts stats arima fits with no transformation or drift, shares the adapter with forecast(), and checks future regressor dimensions",
-   "ja": "forecastFromArima が forecastArima の fit だけを受け、stats の arima の fit を渡すと lambda が undefined のまま逆 Box-Cox 変換に入り、予測値が黙って NaN になった。今は stats の arima の fit も変換・drift なしとして受け、forecast() と adapter を共有し、将来の回帰変数の次元を検査する"
+    "id": "TS1",
+    "since": null,
+    "fixed": "1.47.0",
+    "severity": "medium",
+    "foundBy": "review",
+    "area": "timeseries",
+    "en": "forecastFromArima accepted only forecastArima fits; passing a stats arima fit left lambda undefined, entered the inverse Box-Cox path and returned NaN forecasts silently. It now accepts stats arima fits with no transformation or drift, shares the adapter with forecast(), and checks future regressor dimensions",
+    "ja": "forecastFromArima が forecastArima の fit だけを受け、stats の arima の fit を渡すと lambda が undefined のまま逆 Box-Cox 変換に入り、予測値が黙って NaN になった。今は stats の arima の fit も変換・drift なしとして受け、forecast() と adapter を共有し、将来の回帰変数の次元を検査する"
   }
  ]
 }
