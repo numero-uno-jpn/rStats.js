@@ -208,4 +208,7 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "multivariate.naive-bayes.type-mismatch": "変数 '{variable}' の学習データと新しいデータの型が一致しません。学習時に数値ラベルの因子を使い、新しいデータには数値を指定しましたか？",
   "smoothing.runmed.k-made-odd": "'k' は奇数である必要があります。'k' を {k} に変更します",
   "smoothing.runmed.k-larger-than-n": "'k' が 'n' より大きいため、'k' を {k} に変更します",
+  "io.stata.alias-variable-singular": "エイリアス変数 ({names}): Stata 18 の別フレーム内変数へのリンクですが、値はファイルに含まれないため欠損値として読み込みました",
+  "io.stata.alias-variables-plural": "エイリアス変数が {count} 個あります ({names}): Stata 18 の別フレーム内変数へのリンクですが、値はファイルに含まれないため欠損値として読み込みました",
+  "io.stata.strl-format-release": "strL 参照は format 118（haven 2.5.5 が format {release} を 2 + 6 バイトで書き込む形式）で記録されています。Stata の文書にある {release} の形式（3 + 5 バイト）ではなく、その形式で読み込みました。",
 };
