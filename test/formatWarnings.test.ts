@@ -1225,4 +1225,20 @@ describe("translateWarning", () => {
     }
   });
 
+
+  it("translates ANOVA perfect-fit and plural supsmu deletion warnings", () => {
+    const messages = [
+      "ANOVA F-tests on an essentially perfect fit are unreliable",
+      "2 observations with NAs, NaNs and/or Infs deleted",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        if (message.includes("2")) expect(translated).toContain("2");
+      }
+    }
+  });
+
 });
