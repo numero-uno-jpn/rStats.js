@@ -320,7 +320,7 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "linalg.bind.rows-length-mismatch": "결과 행 수가 벡터 길이의 배수가 아닙니다 (인수 {iteration})",
   "linalg.bind.columns-length-mismatch": "결과 열 수가 벡터 길이의 배수가 아닙니다 (인수 {iteration})",
   "models.contrasts.variable-absent": "변수 '{parameter}'가 없어 해당 대비를 무시합니다",
-  "models.warning.prefixed": "{term}: {message}",
+  "models.warning.prefixed": "{variable}: {message}",
   "models.clm.gradient-nonconvergence": "모델이 수렴하지 않았습니다 (최대 |grad| = {value}, 허용값 = {ratio})",
   "models.clm.degenerate-hessian": "헤세 행렬이 퇴화하고 음의 고유값을 가져 모델이 수렴하지 않았습니다",
   "models.sandwich.hc-singular-hat-values": "{type} 공분산 행렬은 햇값이 {value}에 가까워 (거의) 특이합니다 (관측 번호: {observations})",
