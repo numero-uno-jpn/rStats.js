@@ -211,4 +211,10 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "io.stata.alias-variable-singular": "Variable alias ({names}) : les liens de Stata 18 vers une variable d’un autre cadre ne contiennent pas ses valeurs dans le fichier ; lecture comme valeur manquante",
   "io.stata.alias-variables-plural": "{count} variables alias ({names}) : les liens de Stata 18 vers une variable d’un autre cadre ne contiennent pas ses valeurs dans le fichier ; lecture comme valeur manquante",
   "io.stata.strl-format-release": "Les références strL sont écrites au format 118 (2 + 6 octets, comme haven 2.5.5 écrit le format {release}), et non selon la documentation Stata pour {release} (3 + 5) ; lecture effectuée selon ce format.",
+  "io.haven.shift-jis-undeclared": "Le fichier ne déclare pas son encodage ; les chaînes ont été lues en Shift_JIS (elles ne sont pas valides en UTF-8)",
+  "io.haven.shift-jis-declared": "Les chaînes ont été lues en Shift_JIS (elles ne sont pas valides en UTF-8)",
+  "io.haven.euc-jp-undeclared": "Le fichier ne déclare pas son encodage ; les chaînes ont été lues en EUC-JP (ni valides en UTF-8 ni en Shift_JIS)",
+  "io.haven.euc-jp-declared": "Les chaînes ont été lues en EUC-JP (elles ne sont valides ni en UTF-8 ni en Shift_JIS)",
+  "io.haven.invalid-sequence-singular": "Les chaînes ont été lues en {encoding}, l’encodage le mieux adapté ; 1 séquence y est invalide et a été lue comme \"�\".",
+  "io.haven.invalid-sequences-plural": "Les chaînes ont été lues en {encoding}, l’encodage le mieux adapté ; {count} séquences y sont invalides et ont été lues comme \"�\".",
 };
