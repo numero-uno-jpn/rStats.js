@@ -60,4 +60,11 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "meta.rma-mv.nonpositive-sampling-variance": "Es gibt Ergebnisse mit nicht positiven Stichprobenvarianzen.",
   "meta.rma-mv.inner-factor-single-level": "Der innere Faktor hat nur eine Stufe; daher wurde rho auf 0 fixiert.",
   "meta.rma-robust.levels-ignored": "Die Argumente 'tau2.levels' und 'gamma2.levels' werden beim Abrufen der angepassten Werte ignoriert.",
+  "optim.glm.irls-step-divergence": "Die Schrittweite wurde wegen Divergenz verkleinert",
+  "optim.glm.irls-step-out-of-bounds": "Die Schrittweite wurde verkleinert: außerhalb des zulässigen Bereichs",
+  "optim.glm.irls-step-increasing-deviance": "Die Schrittweite wurde wegen steigender Devianz verkleinert",
+  "optim.glm.irls-inner-loop-3": "Innere Schleife 3: Schrittweite kann nicht korrigiert werden",
+  "optim.glm.separation-at-convergence": "glm.fit: Der lineare Prädiktor änderte sich bei Konvergenz weiterhin; die Daten könnten separiert sein (keine endlichen Maximum-Likelihood-Schätzungen)",
+  "optim.glm.boundary-stop": "glm.fit: Der Algorithmus wurde an einem Randwert angehalten",
+  "optim.glm.null-deviance-nonconvergence": "Die Anpassung zur Berechnung der Null-Devianz konvergierte nicht – erhöhen Sie 'maxit'.",
 };
