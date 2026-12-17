@@ -186,6 +186,13 @@ const runtimeAuditWarningIds = new Set([
   "models.polr.rank-deficient-design",
   "meta.rma.mv.v-not-positive-definite",
   "models.survreg.exponential-fixed-scale",
+  "distributions.multivariate.corr-and-sigma",
+  "htest.polyserial.y-fewer-than-two-levels",
+  "io.sasxpt.trailing-blanks-padding",
+  "models.rlm.minimum-c",
+  "meta.rma-glmm.model-not-relevant",
+  "meta.rma-glmm.experimental-measure",
+  "meta.rma-mv.nonpositive-sampling-variance",
 ]);
 const warningTemplatesById: Readonly<Record<string, string>> = warningTemplates;
 
@@ -252,7 +259,7 @@ describe("warning inventory baseline (WA6)", () => {
   });
 
   it("registers the first WA6 runtime-audit warning families", () => {
-    expect(runtimeAuditWarningIds.size).toBe(66);
+    expect(runtimeAuditWarningIds.size).toBe(73);
     for (const id of runtimeAuditWarningIds) expect(warningTemplateIds.has(id)).toBe(true);
     expect(warningTemplates["models.levels.unknown-key"]).toContain("'{parameter}'");
     expect(warningTemplates["models.clm.scale-gradient-nonconvergence"]).toContain("{value}");
