@@ -40,7 +40,8 @@ describe("1.47.0 format display additions", () => {
     expect(result.est.every((row) => row.length === 4)).toBe(true);
     expect(result.var.every((row) => row.length === 4)).toBe(true);
     expect(result.est.every((row) => Number.isNaN(row[3]!))).toBe(true);
-    expect(format(result).match(/NA/g)).toHaveLength(8);
+    const expectedNa = [...result.est, ...result.var].flat().filter(Number.isNaN).length;
+    expect(format(result).match(/NA/g)).toHaveLength(expectedNa);
     const empty = timepoints(fit, []);
     expect(empty.times).toEqual([]);
     expect(format(empty)).toContain("Estimates:");
