@@ -37,6 +37,7 @@ type Obj = Record<string, unknown>;
 const dictionaries: Record<string, Dict> = { en, ja, zh, ko, es, de, fr, pt };
 const isObj = (x: unknown): x is Obj => typeof x === "object" && x !== null && !Array.isArray(x);
 const isNum = (x: unknown): x is number => typeof x === "number";
+const isPValue = (x: unknown): x is number => isNum(x) && Number.isFinite(x) && x >= 0 && x <= 1;
 const isNums = (x: unknown): x is number[] => Array.isArray(x) && x.every(isNum);
 const isStrings = (x: unknown): x is string[] => Array.isArray(x) && x.every((v) => typeof v === "string");
 const get = (x: Obj, key: string): number | undefined => isNum(x[key]) ? x[key] as number : undefined;
@@ -105,13 +106,13 @@ function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
   const estimateName = Array.isArray(x.estimateNames) ? x.estimateNames.join(" ") :
     typeof x.estimateNames === "string" ? x.estimateNames : "";
   if (typeof x.method === "string" && /fisher/i.test(x.method) && /odds ratio/i.test(estimateName) &&
-      isNum(x.estimate) && isNum(x.pValue)) {
+      isNum(x.estimate) && isPValue(x.pValue)) {
     let s = "OR = " + number(x.estimate, digits);
     s = withP(s, x.pValue, pDigits, d, markdown);
     if (isNums(x.confInt) && x.confInt.length === 2) s += d.comma + ciText(x.confInt[0]!, x.confInt[1]!, get(x, "confLevel"), digits, d);
     return finish(s, d);
   }
-  if (!isNum(x.statistic) || typeof x.statisticName !== "string" || !isNum(x.pValue)) throw new TypeError(d.unsupported);
+  if (!isNum(x.statistic) || !Number.isFinite(x.statistic) || typeof x.statisticName !== "string" || !isPValue(x.pValue)) throw new TypeError(d.unsupported);
   const corrName = typeof x.estimateNames === "string" ? x.estimateNames : "";
   const correlation = typeof x.method === "string" && /correlation/i.test(x.method) &&
     isNum(x.estimate) && ["cor", "correlation", "rho", "tau"].includes(corrName);
@@ -154,7 +155,7 @@ function anova(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
   rows.forEach((term, i) => {
     if (i === residual || !Array.isArray(table[i])) return;
     const row = table[i] as number[], df1 = row[dfCol], f = row[fCol], p = row[pCol];
-    if (![df1, df2, f, p].every(isNum) || ![df1, df2, f, p].every((v) => Number.isFinite(v))) return;
+    if (![df1, df2, f, p].every(isNum) || ![df1, df2, f].every((v) => Number.isFinite(v)) || !isPValue(p)) return;
     let s = d.forTerm.replace("{term}", term) + statName("F", markdown) + "(" + dfNumber(df1!) + ", " + dfNumber(df2) + ") = " + number(f!, digits);
     s = withP(s, p!, pDigits, d, markdown);
     if (o.effectSize !== undefined && isObj(o.effectSize) && isStrings(o.effectSize.colNames) &&
@@ -211,7 +212,7 @@ function meta(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: number
     sm && ratio.has(sm) ? "ln" + sm : sm ?? "TE";
   const te = get(x, "TE." + p), se = get(x, "seTE." + p), lo = get(x, "lower." + p), hi = get(x, "upper." + p);
   const statistic = get(x, "statistic." + p), pv = get(x, "pval." + p);
-  if ([te, se, lo, hi, statistic, pv].some((v) => v === undefined)) throw new TypeError(d.unsupported);
+  if ([te, se, lo, hi, statistic, pv].some((v) => v === undefined) || !Number.isFinite(te!) || !Number.isFinite(se!) || !Number.isFinite(statistic!) || !isPValue(pv)) throw new TypeError(d.unsupported);
   const conv = (v: number): number => transform ? Math.exp(v) : v;
   const df = p === "random" ? x["df.random"] : null;
   const stat = p === "random" && isNum(df) ? "t(" + dfNumber(df) + ")" : "z";
@@ -224,19 +225,22 @@ function meta(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: number
 }
 
 function survival(x: Obj, d: Dict, digits: number, pDigits: number, markdown: boolean): string {
-  if (![x.chisq, x.df, x.pValue ?? x.pvalue].every(isNum)) throw new TypeError(d.unsupported);
+  if (!isNum(x.chisq) || !Number.isFinite(x.chisq) || !isNum(x.df) || !Number.isFinite(x.df) || !isPValue(x.pValue ?? x.pvalue)) throw new TypeError(d.unsupported);
   return finish(d.logrank + statName("X-squared", markdown) + "(" + number(x.df as number, 2) + ") = " + number(x.chisq as number, digits) +
     d.comma + pText((x.pValue ?? x.pvalue) as number, pDigits, d, markdown), d);
 }
 
 function cox(x: Obj, d: Dict, digits: number, pDigits: number, markdown: boolean): string {
-  const names = isStrings(x.coefNames) ? x.coefNames : isStrings(x.names) ? x.names : undefined;
   const coef = isNums(x.coefficients) ? x.coefficients : undefined;
+  const names = isStrings(x.coefNames) ? x.coefNames : isStrings(x.names) ? x.names : coef?.map((_, i) => "coefficient " + (i + 1));
   const se = isNums(x.robustSe) ? x.robustSe : isNums(x.se) ? x.se : undefined;
   const z = isNums(x.z) ? x.z : undefined, p = isNums(x.p) ? x.p : undefined;
   const lo = isNums(x.lower) ? x.lower : undefined, hi = isNums(x.upper) ? x.upper : undefined;
   if (!names || !coef || !se || !z || !p || !lo || !hi || ![se,z,p,lo,hi].every((a) => a.length === names.length)) throw new TypeError(d.unsupported);
-  return names.map((name, i) => {
+  const valid = names.map((_, i) => i).filter((i) => Number.isFinite(coef[i]!) && Number.isFinite(se[i]!) && Number.isFinite(z[i]!) && isPValue(p[i]!));
+  if (!valid.length) throw new TypeError(d.unsupported);
+  return valid.map((i) => {
+    const name = names[i]!;
     let s = d.regression.replace("{term}", name) + "HR = " + number(Math.exp(coef[i]!), digits);
     if (isNum(x.confLevel)) s += d.comma + ciText(lo[i]!, hi[i]!, x.confLevel, digits, d);
     s += d.comma + statName("z", markdown) + " = " + number(z[i]!, digits);
