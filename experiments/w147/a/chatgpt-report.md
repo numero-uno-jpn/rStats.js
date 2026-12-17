@@ -113,3 +113,12 @@
 - カタログは47 ID。残る literal / template / variable の全件分類、動的テンプレート照合、runtime/TSDoc collector は未完了。A 完了とは扱わない。
 - tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、全辞書キー、翻訳試験を確認する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、設計書、TypeScript の警告生成箇所、既存辞書とテストのみ。
+
+
+### 区切り A-10: 因果推論・メタ解析の固定警告
+
+- inventory の src/causal/match.ts と src/meta/{metabin,metaother,rmaGlmm,rmaMh,rmaMv,rmaRobust}.ts の生成箇所を確認し、固定警告13 distinct を追加した。対照群過多での未マッチ除外、Q.Cochrane / Peto の注意、標準偏差による研究除外、NA を含む研究の除外、UM.RS の nAGQ 制約、飽和モデル不成立、yi/vi の NA、R と random の不整合、非正の標本分散、内側因子の単一水準、予測時に無視される引数を含む。
+- 8 locale の辞書と formatWarnings.test.ts を更新し、13文の完全一致と非英語 locale 翻訳を試験対象に加えた。
+- カタログは60 ID。inventory 全体の literal/template/variable の一意分類、動的テンプレートの型付き照合、runtime/TSDoc collector は未完了。A 完了とは扱わない。
+- tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、辞書キー、翻訳試験を確認する。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、設計書、TypeScript の警告生成箇所、既存辞書とテストのみ。
