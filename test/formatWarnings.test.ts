@@ -37,7 +37,7 @@ describe("translateWarning", () => {
 
   it("translates only warning lists in toBlocks and format, without mutating the result", () => {
     const result = { warnings: [warning, unknown, ""] };
-    const before = structuredClone(result);
+    const before = { warnings: result.warnings.slice() };
     const blocks = toBlocks(result, { locale: localeJa() });
     const list = blocks.find((block) => block.type === "list" && typeof block.title === "object" && "label" in block.title && block.title.label === "warnings");
     expect(list?.type).toBe("list");
