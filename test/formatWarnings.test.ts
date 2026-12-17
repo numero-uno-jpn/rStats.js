@@ -1001,4 +1001,21 @@ describe("translateWarning", () => {
     }
   });
 
+
+  it("translates nlminb and structural time-series optimizer warnings", () => {
+    const messages = [
+      "NA/NaN function evaluation",
+      "possible convergence problem: 'optim' gave code = 52 and message ‘ERROR: ABNORMAL_TERMINATION_IN_LNSRCH’",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        if (message.includes("52")) expect(translated).toContain("52");
+        if (message.includes("ABNORMAL_TERMINATION_IN_LNSRCH")) expect(translated).toContain("ABNORMAL_TERMINATION_IN_LNSRCH");
+      }
+    }
+  });
+
 });
