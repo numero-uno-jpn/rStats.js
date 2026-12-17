@@ -53,3 +53,4 @@
   RA4 は単一 worker にせず worker ごとのファイル (公開前の全試験を遅くしない)、RC4-1 は試験の名前とコメントだけ (手本の係数が 4 桁なので厳しい照合は
   しない)。chatgpt/w147-a の verified.md を差し替え (0d916643)、① への依頼文を更新。
 - RA2 (fbe540eb): ja の 305 件を用語集の規則に。check-9 (3bc0fd65): tsc 0・試験 0/1188 失敗。
+- RA3・RA4・RC4-1 (a280e460)。check-10 (136aaa84): tsc 7 (warningTSDoc.test.ts 36 行、外側のテンプレート文字列の中に `${…}` を書いて壊れた)・試験 9/1291 失敗 (その試験の読み込み 1 と、fence をつけた 9 個の例が formatDictionaries の試験で流れるようになり、emmprep などの format の辞書の項目が 8 言語で足りない 8)。① に返した。
