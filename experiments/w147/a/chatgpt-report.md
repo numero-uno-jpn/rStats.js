@@ -687,3 +687,13 @@
 - pattern の各 ID は catalog の同じ ID の翻訳辞書を参照する。参照先の欠落・ID の別名混同は見つからなかった。
 - これは静的な定義検査であり、TypeScript / Vitest 実行結果ではない。A / WA6 は未完了。
 - クリーンルーム確認: 根拠は本リポジトリの warningCatalog.ts と locale 辞書のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
+
+### 区切り A-75: check-6 の旧土台を現HEADと照合
+
+- 現HEAD `bf88c7c989525257c3f8b95e1fa0c9dc32a5dc67` のブランチ内容を確認した。experiments/w147/a には check-1〜check-6 までしかなく、check-7 以降の新しい検査結果は存在しない。
+- check-6 の土台SHAは `979480a6b` であり、現HEADとは異なる。したがって check-6 の tsc 5件・Vitest 14件・spec検査結果を現HEADの検査結果として扱わない。
+- tsc 5件で指摘された warning ID は、現HEADの `warningTemplates` にすべて存在する。これは旧検査時点の型エラーが現HEADにも残ることを示さないが、現HEADで tsc を実行した証明にもならない。
+- Vitest 14件はすべて英語辞書のcatalog key集合不足という同一メッセージだった。現HEADでは warning catalog 本体が305 ID、8 locale辞書が各305 keyであることを静的に確認した。従って当該失敗原因は現HEADのソース上では解消している。ただしVitestを実行して確認したわけではない。
+- 現HEADの GitHub Actions は CI workflow が main への push / pull request / workflow_dispatch を対象としており、このブランチへの push は対象外。現HEAD SHAに対応する push workflow run と commit status はいずれも0件。利用可能な GitHub 操作にも workflow_dispatch 実行機能がないため、ここからCIを起動できない。PRは作成していない。
+- 現時点で確認できたことは、旧check-6の失敗原因が現HEADの静的なソース上では解消していることまで。現HEADの TypeScript / Vitest / build / runtime warning audit / TSDoc実行結果は未確認であり、A / WA6 は未完了。
+- クリーンルーム確認: 根拠は本リポジトリの warning catalog、8 locale辞書、check-6記録、GitHub Actions workflow定義と commit metadata のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
