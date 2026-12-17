@@ -17,4 +17,8 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "timeseries.auto-arima.excessive-differences": "不建议进行 3 次或更多差分操作。请考虑减少差分总次数。",
   "timeseries.auto-arima.alpha-below-minimum": "指定的 alpha 小于最小值，已将 alpha 设置为 0.01。",
   "timeseries.auto-arima.alpha-above-maximum": "指定的 alpha 大于最大值，已将 alpha 设置为 0.1。",
+  "causal.match.unequal-treated-control": "replace==FALSE，但（加权）处理组观测数多于对照组。部分处理组将无法匹配。您可以考虑改为估计 ATC。",
+  "causal.match.unequal-control-treated": "replace==FALSE，但（加权）对照组观测数多于处理组。部分对照组将无法匹配。您可以考虑改为估计 ATT。",
+  "causal.match.no-valid-matches": "“Match”对象不包含有效匹配（可能是 caliper 或 exact 选项所致）。",
+  "causal.mediate.robust-se-ignored": "非参数 bootstrap 中忽略 'robustSE'。",
 };
