@@ -1119,4 +1119,24 @@ describe("translateWarning", () => {
     }
   });
 
+
+  it("translates cmdscale eigenvalue and discomb component warnings", () => {
+    const messages = [
+      "only 0 of the first 2 eigenvalues are > 0",
+      "only 2 of the first 3 eigenvalues are > 0",
+      "The following components are not uniquely identifiable: 'A', 'P'",
+      "The following components are not uniquely identifiable: 'C', 'D'",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        for (const value of ["0", "2", "3", "'A'", "'P'", "'C'", "'D'"]) {
+          if (message.includes(value)) expect(translated).toContain(value);
+        }
+      }
+    }
+  });
+
 });
