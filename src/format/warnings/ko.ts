@@ -218,7 +218,7 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "io.haven.invalid-sequence-singular": "문자열을 가장 적합한 {encoding}으로 읽었습니다. 유효하지 않은 시퀀스가 1개 있어 \"�\"로 읽었습니다.",
   "io.haven.invalid-sequences-plural": "문자열을 가장 적합한 {encoding}으로 읽었습니다. 유효하지 않은 시퀀스가 {count}개 있어 \"�\"로 읽었습니다.",
   "models.coxph.infinite-coefficient-list": "로그 우도가 변수 {variables} 이전에 수렴했습니다. 계수가 무한대일 수 있습니다.",
-  "models.coxph.infinite-coefficient-kind": "로그 우도가 변수 {variables} 이전에 수렴했습니다. {what}이 무한대일 수 있습니다.",
+  "models.coxph.infinite-coefficient-kind": "로그 우도가 변수 {variables} 이전에 수렴했습니다. beta가 무한대일 수 있습니다.",
   "models.glm.no-informative-observations": "{iteration}회 반복에서 정보가 있는 관측치가 없습니다",
   "models.glm.nonfinite-coefficients-iteration": "{iteration}회 반복에서 계수가 유한하지 않습니다",
   "models.glm-anova.model-nonconvergence": "모형 {model}이 수렴하지 않았습니다. 편차가 최대우도 적합의 편차가 아닙니다",
