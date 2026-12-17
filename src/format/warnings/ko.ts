@@ -138,7 +138,6 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "models.coxme.integrated-likelihood-nonconvergence": "적분 우도 최대화가 수렴하지 않았습니다",
   "models.formula.response-dropped": "반응 변수가 수식의 우변에 나타나 제외했습니다",
   "models.glm-anova.theta-not-reestimated": "'theta'를 재추정하지 않고 검정을 수행했습니다",
-  "models.glmnb.alternation-limit": "교대 반복 한도에 도달했습니다",
   "models.lmer-test.rank-deficient-contrast": "대비 행렬의 랭크가 부족하여 검정에 영향을 줄 수 있습니다",
   "models.mixed-simulate.parameters-unspecified": "setParams()에서 일부 모수가 지정되지 않았습니다",
   "models.mle.start-outside-constraints": "시작값이 제약 조건을 충족하지 않습니다",
@@ -305,7 +304,6 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "htest.polycor.inadmissible-negative-correlation": "허용되지 않는 상관을 -0.9999로 설정했습니다",
   "models.clm.singular-hessian": "(1) 헤시안이 수치적으로 특이합니다. 모수를 유일하게 결정할 수 없습니다.",
   "models.clm.singular-hessian-relative-not-met": "(1) 헤시안이 수치적으로 특이합니다. 모수를 유일하게 결정할 수 없습니다.\n추가 정보: 절대 수렴 기준은 충족했지만 상대 기준은 충족하지 못했습니다",
-  "models.glm.null-deviance-no-convergence": "귀무 편차를 계산하기 위한 적합이 수렴하지 않았습니다. 'maxit'을 늘리세요?",
   "models.glm-nb.alternation-limit": "교대 반복 한도에 도달했습니다",
   "models.clm.non-increasing-thresholds": "모든 임계값이 증가하는 것은 아닙니다. 적합 결과가 유효하지 않습니다.",
 };
