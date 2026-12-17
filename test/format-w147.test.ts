@@ -151,16 +151,24 @@ describe("1.47.0 format display additions", () => {
     expect(format({ ...meta, sm: "OR" }, { backtransf: false })).toContain("lnOR");
     const influence = { sm: "MD", studlab: ["one"], action: "add", k: [2], TE: [0.2], seTE: [0.1],
       lower: [0.0], upper: [0.4], pval: [0.04], tau2: [0.01], I2: [0.2], warnings: [] };
-    expect(format(influence, { exponentiate: "always" })).toContain("exp(MD)");
+    const influenceAlways = format(influence, { exponentiate: "always", digits: 6 });
+    expect(influenceAlways).toContain("exp(MD)");
+    expect(influenceAlways).toContain("1.2214");
+    expect(format(influence, { exponentiate: "never" })).toContain("0.2");
     const subgroup = { sm: "MD", levels: ["A"], k: 2, "k.w": [2], "TE.common.w": [0.2], "seTE.common.w": [0.1],
       "lower.common.w": [0.0], "upper.common.w": [0.4], "TE.random.w": [0.2], "seTE.random.w": [0.1],
       "lower.random.w": [0.0], "upper.random.w": [0.4], "Q.w": [1], "I2.w": [0.2], "tau2.w": [0.01],
       "Q.b.common": 1, "Q.b.random": 1, "Q.w.common": 1, "df.Q.b": 1, "df.Q.w": 1,
       "pval.Q.b.common": 0.3, "pval.Q.b.random": 0.3, "pval.Q.w.common": 0.3, warnings: [] };
-    expect(format(subgroup, { exponentiate: "always" })).toContain("exp(MD)");
+    const subgroupAlways = format(subgroup, { exponentiate: "always", digits: 6 });
+    expect(subgroupAlways).toContain("exp(MD)");
+    expect(subgroupAlways).toContain("1.2214");
+    expect(format(subgroup, { exponentiate: "never" })).toContain("0.2");
     const trimfill = { k0: 1, side: "left", TE: [0.2], seTE: [0.1], filled: [false], meta,
       warnings: [] };
-    expect(format(trimfill, { exponentiate: "always" })).toContain("exp(MD)");
+    const trimfillAlways = format(trimfill, { exponentiate: "always", digits: 6 });
+    expect(trimfillAlways).toContain("exp(MD)");
+    expect(trimfillAlways).toContain("1.16183");
     expect(() => format(meta, { exponentiate: "auto", backtransf: true })).toThrow(RangeError);
   });
 });
