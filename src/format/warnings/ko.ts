@@ -384,4 +384,7 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "meta.rma.intercept-coerced": "모델에는 절편 및/또는 조절 변수가 포함되어야 합니다.\n절편을 모델에 강제로 추가했습니다.",
   "htest.cronbach.items-negatively-correlated": "일부 항목은 첫 번째 주성분과 음의 상관을 보이므로 역채점해야 할 수 있습니다.\n이렇게 하려면 'check.keys=TRUE' 옵션으로 함수를 다시 실행하십시오",
   "htest.logtost.equivalence-interval-excludes-one": "동등성 구간에 1이 포함되지 않습니다",
+  "timeseries.arima.na-delta-disabled": "NA가 있어 'delta'를 -1로 설정합니다",
+  "timeseries.nsdiffs.frequency-too-low": "빈도가 1보다 작은 데이터는 처리할 수 없습니다. 계절성을 무시합니다",
+  "smoothing.supsmu.nonfinite-observation-deleted": "NA, NaN 또는 Inf가 있는 관측값 1개를 삭제했습니다",
 };
