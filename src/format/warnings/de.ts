@@ -319,4 +319,8 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "linalg.matrix.length-dimensions": "Die Datenlänge stimmt nicht mit der Matrixgröße überein: [{value} != {count} x {total}]",
   "linalg.bind.rows-length-mismatch": "Die Zeilenzahl des Ergebnisses ist kein Vielfaches der Vektorlänge (Argument {iteration})",
   "linalg.bind.columns-length-mismatch": "Die Spaltenzahl des Ergebnisses ist kein Vielfaches der Vektorlänge (Argument {iteration})",
+  "models.contrasts.variable-absent": "Die Variable '{parameter}' fehlt; ihr Kontrast wird ignoriert",
+  "models.warning.prefixed": "{term}: {message}",
+  "models.clm.gradient-nonconvergence": "Das Modell ist nicht konvergiert (maximales |grad| = {value}, Toleranz = {ratio})",
+  "models.clm.degenerate-hessian": "Das Modell ist nicht konvergiert, da die Hesse-Matrix entartet ist und negative Eigenwerte aufweist",
 };
