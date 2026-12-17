@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { format, localeJa } from "../src/entries/format.js";
+import { format, localeJa, toBlocks } from "../src/entries/format.js";
 import { glm } from "../src/index.js";
 import { glmSummary } from "../src/models/glm.js";
 import { metagen } from "../src/meta/metagen.js";
@@ -40,8 +40,19 @@ describe("1.47.0 format display additions", () => {
     expect(result.est.every((row) => row.length === 4)).toBe(true);
     expect(result.var.every((row) => row.length === 4)).toBe(true);
     expect(result.est.every((row) => Number.isNaN(row[3]!))).toBe(true);
+    expect(result.var.every((row) => Number.isNaN(row[3]!))).toBe(true);
+    expect(result.est.every((row) => Number.isNaN(row[0]!) === false)).toBe(true);
     const expectedNa = [...result.est, ...result.var].flat().filter(Number.isNaN).length;
+    expect(expectedNa).toBe(8);
     expect(format(result).match(/NA/g)).toHaveLength(expectedNa);
+    const tables = toBlocks(result).filter((block) => block.type === "table");
+    expect(tables).toHaveLength(2);
+    for (const table of tables) {
+      if (table.type !== "table") continue;
+      expect(table.columns).toEqual(["2", "5", "10", "20"]);
+      expect(table.cells).toHaveLength(4);
+      expect(table.cells.every((row) => row[3] === "NA")).toBe(true);
+    }
     const empty = timepoints(fit, []);
     expect(empty.times).toEqual([]);
     expect(format(empty)).toContain("Estimates:");
@@ -56,8 +67,13 @@ describe("1.47.0 format display additions", () => {
     const out = format(x);
     expect(out).toContain("Adding study A (k=1)");
     expect(out).toContain("Adding study B (k=2)");
-    expect(out).toContain(".");
     expect(out).toContain("0.02");
+    const table = toBlocks(x).find((block) => block.type === "table");
+    expect(table?.type).toBe("table");
+    if (table?.type === "table") {
+      expect(table.cells[0]?.slice(4)).toEqual([".", ".", "."]);
+      expect(table.cells[1]?.slice(4)).toEqual(["0.02", "0.1414", "25%"]);
+    }
     const legacy = { ...x, k: undefined };
     expect(format(legacy)).toContain("Adding study A");
   });
@@ -118,11 +134,21 @@ describe("1.47.0 format display additions", () => {
       "seTE.predict": NaN, "lower.predict": NaN, "upper.predict": NaN,
       warnings: [],
     };
-    expect(format(meta, { exponentiate: "always" })).toContain("exp(MD)");
+    const autoMd = format(meta);
+    expect(autoMd).toContain("MD");
+    expect(autoMd).toContain("0.15");
+    const alwaysMd = format(meta, { exponentiate: "always", digits: 6 });
+    expect(alwaysMd).toContain("exp(MD)");
+    expect(alwaysMd).toContain("1.16183");
+    expect(format({ ...meta, sm: "OR" }, { exponentiate: "auto", digits: 6 })).toContain("1.16183");
+    const neverOr = format({ ...meta, sm: "OR" }, { exponentiate: "never" });
+    expect(neverOr).toContain("lnOR");
+    expect(neverOr).toContain("0.15");
     expect(format({ ...meta, sm: "unrecognized" }, { exponentiate: "always" })).toContain("exp(TE)");
-    expect(format({ ...meta, sm: "OR" }, { exponentiate: "never" })).toContain("lnOR");
-    expect(format({ ...meta, sm: "OR" }, { backtransf: false })).toContain("lnOR");
     expect(format({ ...meta, sm: undefined }, { exponentiate: "always" })).toContain("exp(TE)");
+    expect(format(meta, { backtransf: true })).toContain("0.15");
+    expect(format({ ...meta, sm: "OR" }, { backtransf: true, digits: 6 })).toContain("1.16183");
+    expect(format({ ...meta, sm: "OR" }, { backtransf: false })).toContain("lnOR");
     const influence = { sm: "MD", studlab: ["one"], action: "add", k: [2], TE: [0.2], seTE: [0.1],
       lower: [0.0], upper: [0.4], pval: [0.04], tau2: [0.01], I2: [0.2], warnings: [] };
     expect(format(influence, { exponentiate: "always" })).toContain("exp(MD)");
