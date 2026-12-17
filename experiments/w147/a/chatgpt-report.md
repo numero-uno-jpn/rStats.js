@@ -551,3 +551,11 @@
 - これらは警告ではないことを確認する専用試験へ移し、`translateWarning` が全 locale で原文を維持することを検査する。GLMER の実際の separated-data / vcov warning は引き続き警告翻訳試験に残した。
 - tsc / Vitest は未実行。A / WA6 は未完了。
 - クリーンルーム確認: 根拠は本リポジトリの GLMER result 型、failure property、messages / warnings の生成箇所と試験のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
+
+
+### 区切り A-57: 静的監査の再実行チェックポイント
+
+- A-53〜A-56 の変更後に再度静的照合した。カタログ305 ID、8 locale のキー集合・placeholder 名集合は完全一致、108 pattern、全動的 template は自身の ID に一意一致、capture 数と一意 placeholder 名数は一致、英語原文の重複0、未参照 ID 0、未知 ID 参照0を確認した。
+- 7つの非英語辞書で英語原文と同一の値は、意図的 passthrough の `models.clm.iteration-warning` だけである。365件の main ledger と13件の supplement の source mapping も静的に照合済み。
+- この結果はソースとデータの静的検査であり、TypeScript compiler / Vitest / runtime collector の実行合格を意味しない。次の実行 check を待たずに A 完了とは判定しない。A / WA6 は未完了。
+- クリーンルーム確認: 根拠は本リポジトリ内の catalog、8辞書、inventory、classification ledger、supplement と試験のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
