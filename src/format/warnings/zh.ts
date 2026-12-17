@@ -226,4 +226,12 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "models.formula.term-no-columns": "model.matrix 中的项 {term} 有问题：未分配任何列",
   "models.formula-expr.df-too-small": "'df' 太小；已使用 {df}",
   "models.glm-family.noninteger-poisson-response": "x 不是整数：{value}",
+  "htest.multiclass-roc.missing-decision-values": "未提供以下类别的判定值：{classes}。",
+  "htest.multiclass-roc.unknown-response-classes": "在 'response' 中未找到以下类别：{classes}。",
+  "htest.roc-var.bootstrap-na-count": "已忽略 bootstrap 过程中产生的 {count} 个 NA 值。",
+  "htest.roc-var.ignored-arguments": "已忽略以下参数：{arguments}",
+  "htest.sample-size.optimal-near-nmax": "  最优样本量过于接近 nmax。\n  请尝试增大 nmax（当前值 = {nmax}）\n",
+  "htest.sample-size.too-few-designs": "n 不超过 {nmax} 的设计只有 {count} 个",
+  "descriptive.pivot.extra-pieces-discarded": "预期 {count} 个部分。在 {rows} 中丢弃了多余部分。",
+  "descriptive.pivot.missing-pieces-filled": "预期 {count} 个部分。在 {rows} 中用 `NA` 填补了缺失部分。",
 };
