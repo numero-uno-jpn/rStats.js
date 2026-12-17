@@ -524,7 +524,7 @@
 - 実際の警告だが既存 inventory に位置がないものを確認した。`predict` の weighted prediction variance、`thetaMl` / increasing-root の truncated-at-zero、glmnet の few-in-class、WeightIt の all-same / groupwise all-same / trim-limit である。これらの生成・参照箇所13件を `experiments/w147/a/warning-catalog-supplement.json` に追加し、source line と rationale をテストで照合するようにした。
 - 区切りテキストの同一 source line が自動判定・手動指定の両方で警告を生成することを確認し、既存 ledger の line 222 に manual singular/plural の2 IDも対応づけた。
 - WeightIt の focal group 用 trim-limit 文は既存の一般用 pattern に一致しない別文型だったため、専用 ID `causal.weightit.too-many-trim-focal-units` と8言語の翻訳・型付き pattern を追加した。一般用 pattern と重ならないことも照合対象にした。
-- 静的監査結果: catalog 305 ID、8辞書のキー集合一致、108 pattern、英語原文重複0、pattern の代表文の複数一致・capture 数不整合0、main ledger 365件、supplement 13件、未参照 catalog ID 0、未知 ID 参照0。supplement の13 source line はすべて現行ソース行と一致した。
+- 静的監査結果: catalog 305 ID、8辞書のキー集合一致、108 pattern、英語原文重複0、pattern の代表文は各自の ID に一意一致し、複数一致・capture 数不整合0、main ledger 365件、supplement 13件、未参照 catalog ID 0、未知 ID 参照0。supplement の13 source line はすべて現行ソース行と一致した。
 - これは静的監査であり tsc / Vitest / runtime collector の実行結果ではない。A / WA6 は未完了。
 - クリーンルーム確認: 根拠は本リポジトリの警告生成コード、result/messages の型、warning catalog、source ledger とテストのみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
 
