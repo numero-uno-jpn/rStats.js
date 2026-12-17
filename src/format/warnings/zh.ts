@@ -389,4 +389,9 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "smoothing.supsmu.nonfinite-observation-deleted": "删除了 1 个含 NA、NaN 或 Inf 的观测值",
   "multivariate.cmdscale.insufficient-positive-eigenvalues": "前 {total} 个特征值中，只有 {count} 个大于 {value}",
   "meta.discomb.components-not-identifiable": "以下组件无法被唯一识别：{names}",
+  "numerics.integrate.nan-replaced-positive": "NA/NaN 已替换为最大正值",
+  "numerics.integrate.inf-replaced-positive": "Inf 已替换为最大正值",
+  "numerics.integrate.neg-inf-replaced-negative": "-Inf 已替换为最大负值",
+  "numerics.integrate.not-converged-one-iteration": "_NOT_ 在 1 次迭代内未能收敛",
+  "numerics.integrate.not-converged-iterations": "_NOT_ 在 {count} 次迭代内未能收敛",
 };
