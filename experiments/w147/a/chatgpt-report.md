@@ -414,3 +414,12 @@
 - `test/warningInventory.test.ts` に、variable 88位置が重複なく全件分類され、分類種別・参照 ID・理由が欠落しないことを検査する試験を追加した。
 - この変更後の tsc / Vitest は未実行。WA6 の全 runtime collector、全 Vitest / TSDoc 例の網羅照合はまだ未完了。A 完了とは扱わない。
 - クリーンルーム確認: 根拠は本リポジトリの inventory、警告生成・集約コード、warning catalog と辞書のみ。
+
+
+### 区切り A-42: 166 distinct literal の逆方向網羅検査
+
+- inventory の 166 distinct literal をカタログ値と逆方向に照合した。160件は warningTemplates の完全一致値として登録され、残る6件は実際の警告文ではなく、連結式の一部として使われるソース断片であることを確認した。
+- 6断片を明示的な例外集合として固定し、`test/warningInventory.test.ts` に「inventory の全 literal はカタログ値またはこの6断片のいずれかである」ことを検査する逆方向網羅試験を追加した。例外集合自体も inventory に存在することを検査する。
+- 既存の順方向検査（カタログ値が inventory / 既知連結文に由来すること）と合わせ、literal の過不足を双方向で検出できる。
+- この変更後の tsc / Vitest は未実行。template 84 distinct の個別対応、pattern の曖昧性、runtime/TSDoc collector は引き続き未完了。A / WA6 完了とは扱わない。
+- クリーンルーム確認: 根拠は repository 内の inventory、warningCatalog.ts、警告生成元と既存テストのみ。
