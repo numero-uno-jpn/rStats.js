@@ -387,4 +387,6 @@ export const enWarnings: Readonly<Record<string, string>> = {
   "timeseries.arima.na-delta-disabled": "NAs present: setting 'delta' to -1",
   "timeseries.nsdiffs.frequency-too-low": "I can't handle data with frequency less than 1. Seasonality will be ignored.",
   "smoothing.supsmu.nonfinite-observation-deleted": "1 observation with NA, NaN or Inf deleted",
+  "multivariate.cmdscale.insufficient-positive-eigenvalues": "only {count} of the first {total} eigenvalues are > {value}",
+  "meta.discomb.components-not-identifiable": "The following components are not uniquely identifiable: {names}",
 };
