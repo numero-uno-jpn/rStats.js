@@ -336,8 +336,10 @@ function finish(fit: Omit<RmaMhResult, "zval" | "pval" | "ci.lb" | "ci.ub" | "QE
  * @param options The tables (or counts and person-times), the measure, the continuity corrections and the level.
  * @returns The pooled estimate (on the log scale for ratios), its test and interval, Q, I², H² and the tests.
  * @example
+ * ```ts
  * const f = rmaMh({ measure: "OR", ai: [4, 6, 3], bi: [119, 300, 228], ci: [11, 29, 11], di: [128, 274, 209] });
  * Math.exp(f.beta); // the pooled odds ratio
+ * ```
  * @category Meta-analysis
  */
 export function rmaMh(options: RmaMhOptions): RmaMhResult {
@@ -446,8 +448,10 @@ export function rmaMh(options: RmaMhOptions): RmaMhResult {
  * @param options The 2x2 tables, the continuity corrections and the level.
  * @returns The pooled log odds ratio, its test and interval, and the test of heterogeneity.
  * @example
+ * ```ts
  * const f = rmaPeto({ ai: [4, 6, 3], bi: [119, 300, 228], ci: [11, 29, 11], di: [128, 274, 209] });
  * Math.exp(f.beta); // Peto's pooled odds ratio
+ * ```
  * @category Meta-analysis
  */
 export function rmaPeto(options: RmaPetoOptions): RmaMhResult {
