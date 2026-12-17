@@ -166,4 +166,11 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "htest.wilcox.conf-level-unachievable": "无法达到请求的 conf.level",
   "htest.williams.two-sided-for-lookup": "由于 alternative 为 'two.sided'，已将 method 设为 'boot'。",
   "htest.williams.two-sided-for-bootstrap": "由于 method 为 'boot'，已将 alternative 设为 'two.sided'。",
+  "io.readxl.coerce-boolean-to-numeric": "正在将单元格 {cell} 中的布尔值转换为数值",
+  "io.readxl.expect-numeric-date": "单元格 {cell} 预期为数值，但得到日期",
+  "io.readxl.expect-numeric-other": "单元格 {cell} 预期为数值，但得到 {value}",
+  "io.readxl.coerce-text-to-numeric": "正在将单元格 {cell} 中的文本 '{text}' 转换为数值",
+  "io.readxl.coerce-numeric-to-date": "正在将单元格 {cell} 中的数值转换为日期",
+  "io.readxl.expect-date-other": "单元格 {cell} 预期为日期，但得到 {value}",
+  "io.readxl.expect-logical-other": "单元格 {cell} 预期为逻辑值，但得到 {value}",
 };
