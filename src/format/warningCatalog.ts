@@ -218,7 +218,7 @@ for (const id of expectedIds as WarningId[]) {
   }
 }
 
-type WarningPlaceholderKind = "numeric-text" | "integer" | "identifier";
+type WarningPlaceholderKind = "numeric-text" | "integer" | "identifier" | "cell-location" | "cell-content" | "text";
 type WarningPattern = {
   id: WarningId;
   expression: RegExp;
@@ -253,6 +253,41 @@ const warningPatterns: readonly WarningPattern[] = [
     expression: /^'rlm' failed to converge in (\d+) steps$/,
     placeholders: [{ name: "iterations", kind: "integer" }],
   },
+  {
+    id: "io.readxl.coerce-boolean-to-numeric",
+    expression: /^Coercing boolean to numeric in (.+)$/,
+    placeholders: [{ name: "cell", kind: "cell-location" }],
+  },
+  {
+    id: "io.readxl.expect-numeric-date",
+    expression: /^Expecting numeric in (.+): got a date$/,
+    placeholders: [{ name: "cell", kind: "cell-location" }],
+  },
+  {
+    id: "io.readxl.expect-numeric-other",
+    expression: /^Expecting numeric in (.+): got (.+)$/,
+    placeholders: [{ name: "cell", kind: "cell-location" }, { name: "value", kind: "cell-content" }],
+  },
+  {
+    id: "io.readxl.coerce-text-to-numeric",
+    expression: /^Coercing text to numeric in (.+): '([\s\S]*)'$/,
+    placeholders: [{ name: "cell", kind: "cell-location" }, { name: "text", kind: "text" }],
+  },
+  {
+    id: "io.readxl.coerce-numeric-to-date",
+    expression: /^Coercing numeric to date in (.+)$/,
+    placeholders: [{ name: "cell", kind: "cell-location" }],
+  },
+  {
+    id: "io.readxl.expect-date-other",
+    expression: /^Expecting date in (.+): got (.+)$/,
+    placeholders: [{ name: "cell", kind: "cell-location" }, { name: "value", kind: "cell-content" }],
+  },
+  {
+    id: "io.readxl.expect-logical-other",
+    expression: /^Expecting logical in (.+): got (.+)$/,
+    placeholders: [{ name: "cell", kind: "cell-location" }, { name: "value", kind: "cell-content" }],
+  },
 ];
 
 function translatePattern(message: string, dictionary: Readonly<Record<string, string>> | undefined): string {
@@ -266,7 +301,7 @@ function translatePattern(message: string, dictionary: Readonly<Record<string, s
       const placeholder = pattern.placeholders[i]!;
       const value = match[i + 1]!;
       if (placeholder.kind === "integer" && !/^\d+$/.test(value)) return message;
-      if (placeholder.kind === "identifier" && value.length === 0) return message;
+      if ((placeholder.kind === "identifier" || placeholder.kind === "cell-location" || placeholder.kind === "cell-content" || placeholder.kind === "text") && value.length === 0) return message;
       translated = translated.split(`{${placeholder.name}}`).join(value);
     }
     return translated;
