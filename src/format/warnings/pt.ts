@@ -226,4 +226,12 @@ export const ptWarnings: Readonly<Record<string, string>> = {
   "models.formula.term-no-columns": "Problema com o termo {term} em model.matrix: nenhuma coluna foi atribuída",
   "models.formula-expr.df-too-small": "'df' era muito pequeno; foi usado {df}",
   "models.glm-family.noninteger-poisson-response": "x não é inteiro: {value}",
+  "htest.multiclass-roc.missing-decision-values": "Você não forneceu valores de decisão para as seguintes classes: {classes}.",
+  "htest.multiclass-roc.unknown-response-classes": "As seguintes classes não foram encontradas em 'response': {classes}.",
+  "htest.roc-var.bootstrap-na-count": "Foram ignorados {count} valores NA produzidos durante o bootstrap.",
+  "htest.roc-var.ignored-arguments": "Os seguintes argumentos foram ignorados: {arguments}",
+  "htest.sample-size.optimal-near-nmax": "  O tamanho amostral ideal está muito próximo de nmax.\n  Tente aumentar nmax (valor atual = {nmax})\n",
+  "htest.sample-size.too-few-designs": "há apenas {count} delineamentos com n no máximo {nmax}",
+  "descriptive.pivot.extra-pieces-discarded": "Eram esperadas {count} partes. Partes adicionais foram descartadas em {rows}.",
+  "descriptive.pivot.missing-pieces-filled": "Eram esperadas {count} partes. As partes ausentes foram preenchidas com `NA` em {rows}.",
 };
