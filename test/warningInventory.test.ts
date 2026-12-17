@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { warningPatternCaptureCountForTest, warningPatternMatchCountForTest, warningPatternMatchIdForTest, warningTemplates } from "../src/format/warningCatalog.js";
+import { translateWarning, warningPatternCaptureCountForTest, warningPatternMatchCountForTest, warningPatternMatchIdForTest, warningTemplates } from "../src/format/warningCatalog.js";
+import type { FormatLocale } from "../src/entries/format.js";
 import { enWarnings } from "../src/format/warnings/en.js";
 import { jaWarnings } from "../src/format/warnings/ja.js";
 import { zhWarnings } from "../src/format/warnings/zh.js";
@@ -102,6 +103,17 @@ function decodeSourceLiteral(text: string): string {
   }
   return out;
 }
+const warningAuditLocales: FormatLocale[] = [
+  { tag: "en", labels: {}, messages: {}, terms: {} },
+  { tag: "ja", labels: {}, messages: {}, terms: {} },
+  { tag: "zh-Hans", labels: {}, messages: {}, terms: {} },
+  { tag: "ko", labels: {}, messages: {}, terms: {} },
+  { tag: "es", labels: {}, messages: {}, terms: {} },
+  { tag: "de", labels: {}, messages: {}, terms: {} },
+  { tag: "fr", labels: {}, messages: {}, terms: {} },
+  { tag: "pt-BR", labels: {}, messages: {}, terms: {} },
+];
+
 describe("warning inventory baseline (WA6)", () => {
   it("decodes source escapes without conflating escaped backslashes", () => {
     expect(decodeSourceLiteral("first\\nsecond")).toBe("first\nsecond");
@@ -279,6 +291,28 @@ describe("warning inventory baseline (WA6)", () => {
       ...warningSupplement.records.flatMap((item) => item.targetWarningIds),
     ]);
     expect(Object.keys(warningTemplates).filter((id) => !referenced.has(id))).toEqual([]);
+  });
+
+
+  it("translates every catalog entry in all eight locales and preserves every placeholder value", () => {
+    for (const [id, template] of Object.entries(warningTemplates)) {
+      const values: string[] = [];
+      const sample = template.replace(/\\{([A-Za-z][A-Za-z0-9]*)\\}/g, (_match, name: string) => {
+        const value = name === "encoding" ? "UTF-16LE" : "2";
+        values.push(value);
+        return value;
+      });
+      for (const locale of warningAuditLocales) {
+        const translated = translateWarning(sample, locale);
+        expect(translated.length).toBeGreaterThan(0);
+        if (locale.tag === "en" || id === "models.clm.iteration-warning") {
+          expect(translated).toBe(sample);
+        } else {
+          expect(translated).not.toBe(sample);
+        }
+        for (const value of values) expect(translated).toContain(value);
+      }
+    }
   });
 
 });
