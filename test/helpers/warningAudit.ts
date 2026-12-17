@@ -6,6 +6,6 @@ import { setWarningAuditCollector } from "../../src/internal/warnings.js";
 const path = process.env.RSTATS_WARNING_AUDIT_PATH;
 if (path !== undefined && path.length > 0) {
   setWarningAuditCollector((message, source) => {
-    appendFileSync(path, JSON.stringify({ message, source }) + "\n", "utf8");
+    appendFileSync(`${path}.${process.pid}.jsonl`, JSON.stringify({ message, source }) + "\n", "utf8");
   });
 }
