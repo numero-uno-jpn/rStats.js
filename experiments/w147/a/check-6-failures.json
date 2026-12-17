@@ -1,0 +1,58 @@
+[
+ {
+  "test": "test/format.test.ts",
+  "message": "Warning dictionary \"en\" does not have the complete catalogue key set"
+ },
+ {
+  "test": "test/format1442.test.ts",
+  "message": "Warning dictionary \"en\" does not have the complete catalogue key set"
+ },
+ {
+  "test": "test/formatAll.test.ts",
+  "message": "Warning dictionary \"en\" does not have the complete catalogue key set"
+ },
+ {
+  "test": "test/formatAnova1451.test.ts",
+  "message": "Warning dictionary \"en\" does not have the complete catalogue key set"
+ },
+ {
+  "test": "test/formatB2146-stage1.test.ts",
+  "message": "Warning dictionary \"en\" does not have the complete catalogue key set"
+ },
+ {
+  "test": "test/formatB2146-stage2.test.ts",
+  "message": "Warning dictionary \"en\" does not have the complete catalogue key set"
+ },
+ {
+  "test": "test/formatB2146-stage3.test.ts",
+  "message": "Warning dictionary \"en\" does not have the complete catalogue key set"
+ },
+ {
+  "test": "test/formatB2146-stage4.test.ts",
+  "message": "Warning dictionary \"en\" does not have the complete catalogue key set"
+ },
+ {
+  "test": "test/formatData.test.ts",
+  "message": "Warning dictionary \"en\" does not have the complete catalogue key set"
+ },
+ {
+  "test": "test/formatDataUsage146.test.ts",
+  "message": "Warning dictionary \"en\" does not have the complete catalogue key set"
+ },
+ {
+  "test": "test/formatDictionaries.test.ts",
+  "message": "Warning dictionary \"en\" does not have the complete catalogue key set"
+ },
+ {
+  "test": "test/formatLocales.test.ts",
+  "message": "Warning dictionary \"en\" does not have the complete catalogue key set"
+ },
+ {
+  "test": "test/formatWarnings.test.ts",
+  "message": "Warning dictionary \"en\" does not have the complete catalogue key set"
+ },
+ {
+  "test": "test/warningInventory.test.ts",
+  "message": "Warning dictionary \"en\" does not have the complete catalogue key set"
+ }
+]
