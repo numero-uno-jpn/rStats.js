@@ -3210,9 +3210,9 @@
     "ja": "残差平方和が厳密に 0 かどうかです。"
   },
   "NlsModel.fitted#summary": {
-    "hash": "c8a6fdfb4aa5",
-    "en": "Fitted response values.",
-    "ja": "当てはめ値です。"
+    "hash": "7dd246a76315",
+    "en": "Fitted response values, one per row of `rows` (the rows of weight 0 included, as R's).",
+    "ja": "当てはめ値で、`rows` の行ごとに 1 つです (R と同じく重み 0 の行を含みます)。"
   },
   "NlsModel.formula#summary": {
     "hash": "fa221b20354f",
@@ -3235,9 +3235,9 @@
     "ja": "係数の順序に対応するパラメータ名です。"
   },
   "NlsModel.residuals#summary": {
-    "hash": "10143a09ccbe",
-    "en": "Observed minus fitted response values.",
-    "ja": "観測応答値から当てはめ応答値を引いた値です。"
+    "hash": "1eb2b53face7",
+    "en": "Observed minus fitted response values, one per row of `rows` (the rows of weight 0 included, as R's).",
+    "ja": "観測応答値から当てはめ応答値を引いた値で、`rows` の行ごとに 1 つです (R と同じく重み 0 の行を含みます)。"
   },
   "NlsModel.response#summary": {
     "hash": "3fae14b744b4",
@@ -3260,14 +3260,14 @@
     "ja": "当てはめ中に発生した警告です。"
   },
   "NlsModel.weights#summary": {
-    "hash": "85e3f2a193fb",
-    "en": "Observation weights used in fitting.",
-    "ja": "当てはめに使用した観測値の重みです。"
+    "hash": "545c8f4529bd",
+    "en": "Observation weights, one per row of `rows` (0 for the rows left out of the estimation).",
+    "ja": "観測値の重みで、`rows` の行ごとに 1 つです (推定から除いた行は 0)。"
   },
   "NlsModel.y#summary": {
-    "hash": "ba019fc2d709",
-    "en": "Response values used in fitting.",
-    "ja": "当てはめに使用した応答値です。"
+    "hash": "95c1c54c5d15",
+    "en": "Response values, one per row of `rows`.",
+    "ja": "応答値で、`rows` の行ごとに 1 つです。"
   },
   "NlsOptions#summary": {
     "hash": "54e6bec3184f",

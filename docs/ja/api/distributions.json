@@ -1775,9 +1775,9 @@
     "ja": "確率と推定された誤差。"
   },
   "pmvt#summary": {
-    "hash": "244a3304cad9",
-    "en": "The multivariate t probability of a rectangle, P(lower ≤ T ≤ upper) for T with `df` degrees of freedom and\ncorrelation `corr` (or scale matrix `sigma`), as mvtnorm's `pmvt(lower, upper, df = df, corr = corr)` (central, no\n`delta`). Infinite limits are allowed; a singular matrix is allowed. The result is deterministic (a randomised\nlattice rule with fixed shifts) and has an absolute error below `abseps` (estimated). Equivalent to `mvtnorm::pmvt()` in R.",
-    "ja": "多変量 t 分布の長方形上の確率です。自由度 `df`、相関 `corr` (または尺度行列 `sigma`) の T について P(lower ≤ T ≤ upper) を求めます。mvtnorm の `pmvt(lower, upper, df = df, corr = corr)` と同じです (中心分布。`delta` は使いません)。無限大の限界も、特異な行列も許されます。結果は決定的です (固定のシフトを用いる乱数化された格子則)。絶対誤差は (推定値で) `abseps` を下回ります。R の `mvtnorm::pmvt()` と同等です。"
+    "hash": "a240e4f79241",
+    "en": "The multivariate t probability of a rectangle, P(lower ≤ T ≤ upper) for T with `df` degrees of freedom and\ncorrelation `corr` (or scale matrix `sigma`), as mvtnorm's `pmvt(lower, upper, df = df, corr = corr)` (central, no\n`delta`). Infinite limits are allowed; a singular matrix is allowed. The result is deterministic (a randomised\nlattice rule with fixed shifts) and has an absolute error below `abseps` (estimated); in two dimensions (a\ncorrelation inside (−1, 1)) it is a one-dimensional quadrature accurate to about 1e-13 relative, whatever `abseps`\nand `maxpts`. Equivalent to `mvtnorm::pmvt()` in R.",
+    "ja": "多変量 t 分布の長方形上の確率です。自由度 `df`、相関 `corr` (または尺度行列 `sigma`) の T について P(lower ≤ T ≤ upper) を求めます。mvtnorm の `pmvt(lower, upper, df = df, corr = corr)` と同じです (中心分布。`delta` は使いません)。無限大の限界も、特異な行列も許されます。結果は決定的です (固定のシフトを用いる乱数化された格子則)。絶対誤差は (推定値で) `abseps` を下回ります。2 次元 (相関が (−1, 1) の中) では 1 次元の数値積分で、`abseps` と `maxpts` によらず相対で約 1e-13 の精度です。R の `mvtnorm::pmvt()` と同等です。"
   },
   "pnbinom#@example": {
     "hash": "f2167be5edf2",
