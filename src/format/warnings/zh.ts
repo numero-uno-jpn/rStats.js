@@ -401,4 +401,6 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "htest.equivalence.true-difference-null-side": "真实差异位于零假设一侧：没有任何样本量能够达到所需检验效能",
   "meta.escalc.large-smd": "一个或多个 SMD 值异常大 (abs(yi) > {value})。\n计算时可能误将 SE 用作 SD。",
   "htest.kendallw.coefficient-ties": "存在并列值，系数可能不正确",
+  "models.anova.perfect-fit-unreliable": "对于几乎完美的拟合，ANOVA F 检验不可靠",
+  "smoothing.supsmu.nonfinite-observations-deleted": "删除了 {count} 个含 NA、NaN 或 Inf 的观测值",
 };
