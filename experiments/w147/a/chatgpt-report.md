@@ -955,3 +955,13 @@
 - TypeScript / Vitest は未実施。累計75 IDを登録し、残り40 shape・152種類は未登録。A は未完了。
 - 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
 - クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/models/tukeyEda.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-101: meta の冗長予測子・切片補完と Cronbach 警告を追加
+
+- `src/models/metaAnalysis.ts` (行 799・882–883) の冗長予測子除去と切片の自動追加警告を確認し、固定文2件を登録した。切片追加の警告は原文の改行を維持した。
+- `src/htest/agreement.ts` (行 483) の Cronbach 系項目が第1主成分と負に相関する警告を追加した。改行と `check.keys=TRUE` オプション名を保持する。
+- 3 ID を8辞書に追加し、`test/formatWarnings.test.ts` に3例と `check.keys=TRUE` の保持試験を追加した。runtime 監査由来 ID は78件。
+- TypeScript / Vitest は未実施。累計78 IDを登録し、残り37 shape・149種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/models/metaAnalysis.ts`、`src/htest/agreement.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
