@@ -208,4 +208,7 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "multivariate.naive-bayes.type-mismatch": "变量 '{variable}' 的训练数据与新数据类型不匹配。训练时是否使用了带数字标签的因子，而新数据使用了数值？",
   "smoothing.runmed.k-made-odd": "'k' 必须为奇数！将 'k' 改为 {k}",
   "smoothing.runmed.k-larger-than-n": "'k' 大于 'n'！将 'k' 改为 {k}",
+  "io.stata.alias-variable-singular": "别名变量 ({names})：Stata 18 链接到另一数据框中的变量，但文件中不包含其值；按缺失值读取",
+  "io.stata.alias-variables-plural": "有 {count} 个别名变量 ({names})：Stata 18 链接到另一数据框中的变量，但文件中不包含其值；按缺失值读取",
+  "io.stata.strl-format-release": "strL 引用按 format 118（haven 2.5.5 将 format {release} 写为 2 + 6 字节）写入，而非 Stata 文档所述的 {release} 格式（3 + 5）；已按该格式读取",
 };
