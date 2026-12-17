@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.47.0 - Unreleased
+
+### Changed
+
+- `glmSummary` retains the fitted family, null and residual deviances, their degrees of freedom, AIC and iteration count; `format()` prints these fit statistics after the coefficient table.
+
+
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
