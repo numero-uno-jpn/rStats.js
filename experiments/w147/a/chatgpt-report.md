@@ -189,3 +189,12 @@
 - カタログは118 ID。literal inventory の未登録分、84 distinct template の型付き照合、variable 由来完成文、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
 - tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、辞書キー、翻訳試験を確認する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、設計書、TypeScript の警告生成箇所、既存辞書とテストのみ。
+
+
+### 区切り A-18: 密度推定・品質管理図の固定警告
+
+- inventory と src/descriptive/density.ts、qccTools.ts、qcc.ts の発生箇所を確認し、固定警告7 distinct を追加した。重みの合計と密度の関係、重みを使わない帯域幅選択、x の重複値の統合、二項 / Poisson の離散性による ARL 値への注意、規格限界外の目標値、チャート種別の既定値を含む。
+- 8 locale の辞書と formatWarnings.test.ts を更新し、7文の原文照合と非英語 locale 翻訳を追加した。
+- カタログは125 ID。残る固定文・テンプレート・variable 由来完成文の全件分類と照合、runtime/TSDoc collector は未完了。A 完了とは扱わない。
+- tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、辞書キー、翻訳試験を確認する。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、設計書、TypeScript の警告生成箇所、既存辞書とテストのみ。
