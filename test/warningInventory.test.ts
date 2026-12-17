@@ -129,11 +129,16 @@ const runtimeAuditWarningIds = new Set([
   "linalg.lu.exact-singular-matrix",
   "models.warning.counted",
   "models.mixed.predictor-scale-warning",
+  "linalg.matrix.length-rows",
+  "linalg.matrix.length-columns",
+  "linalg.matrix.length-dimensions",
+  "linalg.bind.rows-length-mismatch",
+  "linalg.bind.columns-length-mismatch",
 ]);
 const warningTemplatesById: Readonly<Record<string, string>> = warningTemplates;
 
 const warningSampleValues: Readonly<Record<string, string>> = {
-  value: "-1.25", iterations: "7", parameter: "parameter_x", cell: "A1", text: "text_x",
+  value: "37", iterations: "7", parameter: "parameter_x", cell: "A1", text: "text_x",
   cluster: "cluster_x", arguments: "arg_a, arg_b", encoding: "UTF-16LE", term: "23", count: "13",
   ids: "id_a, id_b", variables: "var_a, var_b", message: "message_x", group: "group_x",
   coefficients: "coef_a, coef_b", complete: "17", total: "19", family: "family_x", method: "method_x",
@@ -195,7 +200,7 @@ describe("warning inventory baseline (WA6)", () => {
   });
 
   it("registers the first WA6 runtime-audit warning families", () => {
-    expect(runtimeAuditWarningIds.size).toBe(9);
+    expect(runtimeAuditWarningIds.size).toBe(14);
     for (const id of runtimeAuditWarningIds) expect(warningTemplateIds.has(id)).toBe(true);
     expect(warningTemplates["models.levels.unknown-key"]).toContain("'{parameter}'");
     expect(warningTemplates["models.clm.scale-gradient-nonconvergence"]).toContain("{value}");
