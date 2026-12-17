@@ -53,3 +53,13 @@
 - 変更ファイル: `src/format/locale.ts`、`src/format/{ja,zh,ko,es,de,fr,pt}.ts`、`src/format/generic.ts`、`docs/ja/api/output.json`。
 - check-4 の型検査は失敗 0 件。今回の修正後の Vitest / tsc はこの実行環境から起動できないため未再実行。原因に対応する修正を行ったが、合格は次の check で確認すること。仕様検査の fail/error は依頼どおり変更していない。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠はリポジトリ内の結果型、formatter、辞書、テスト、check-4 の出力のみ。
+
+### 区切り A-4: WA6 の静的 inventory 基準を固定
+
+- check-5: **合格**。型検査 0 件、対象試験 1130 件すべて成功、日本語 API untranslated/stale とも 0、仕様検査終了コード 0。これを次の実装の基準 HEAD とした。
+- 設計書の inventory を再集計し、365 source-position records (literal 189 / template 88 / variable 88)、distinct literal 166 / template 84 を確認した。「約250型」は固定文とテンプレートの distinct 合計であり、variable 37 identifier は別途生成元追跡が必要。
+- WA6 の最初の自動検査として `test/warningInventory.test.ts` を追加。基準レコード数、kind 別件数、distinct 数、同一位置・同一内容の重複レコードがないことを固定する。inventory の縮退・意図しない再生成を検出するための基礎試験であり、**カタログとの全件対応や runtime/TSDoc coverage を証明する試験ではない**。
+- 現時点のカタログは固定文 12 ID のまま。残る literal/template と variable 由来の完成文の登録・8 locale 翻訳、365 records の catalog/upstream/non-message の一意分類、全 Vitest と TSDoc example の collector は未完了。A 完了とは扱わない。
+- 変更ファイル: `test/warningInventory.test.ts`。
+- 表示境界・警告発生条件・handler の契約は変更していない。テストはこの実行環境では実行していない。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠はこのリポジトリの inventory、設計書、実装のみ。
