@@ -358,4 +358,6 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "linalg.matrix.nonempty-zero-extent": "要素数 0 の行列に空でないデータが指定されています",
   "models.aov-ez.singular-error-ssp": "誤差 SSP 行列 {term} は {value} です (またはデータの丸め誤差の範囲内です)。球面性補正は行われません (p 値は未補正です)",
   "timeseries.holt.damped-requires-optimal-init": "減衰 Holt 法には最適な初期化が必要です",
+  "linalg.kappa.norm-fallback": "norm=\"{norm}\" はここでは使用できません。norm=\"1\" を使用します",
+  "models.aov-ez.multiple-observations-aggregated": "設計セルに複数の観測値があるため、fun_aggregate = mean を使用して集約します。\nこの警告を無効にするには、fun_aggregate = mean を明示的に指定してください。",
 };
