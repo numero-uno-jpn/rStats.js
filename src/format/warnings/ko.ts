@@ -21,4 +21,8 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "causal.match.unequal-control-treated": "replace==FALSE이지만 (가중)대조 관측치가 처리 관측치보다 많습니다. 일부 대조 관측치는 매칭되지 않습니다. 대신 ATT 추정을 고려할 수 있습니다.",
   "causal.match.no-valid-matches": "유효한 매칭이 없습니다(caliper 또는 exact 옵션 때문일 수 있습니다).",
   "causal.mediate.robust-se-ignored": "비모수 부트스트랩에서는 'robustSE'를 무시합니다.",
+  "io.delim.iso2022jp": "이스케이프 시퀀스를 기준으로 텍스트를 ISO-2022-JP로 읽었습니다",
+  "io.delim.incomplete-final-line": "불완전한 마지막 행이 발견되었습니다",
+  "io.delim.eof-in-quoted-string": "따옴표로 묶인 문자열 안에서 파일 끝에 도달했습니다",
+  "io.delim.header-colnames-length": "헤더와 'col.names'의 길이가 다릅니다",
 };
