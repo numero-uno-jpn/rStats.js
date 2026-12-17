@@ -965,3 +965,12 @@
 - TypeScript / Vitest は未実施。累計78 IDを登録し、残り37 shape・149種類は未登録。A は未完了。
 - 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
 - クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/models/metaAnalysis.ts`、`src/htest/agreement.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-102: logTOST の同等性区間警告を追加
+
+- `src/htest/tostExtra.ts` の `logTOST` (行 206–208) は、内側の `Equivalence interval does not include zero.` を `Equivalence interval does not include 1.` に置き換えて返す。後者を独立した固定文 ID として追加した。
+- 1 ID を8辞書に追加し、`test/formatWarnings.test.ts` に固定文の全 locale 試験を追加した。runtime 監査由来 ID は79件。
+- TypeScript / Vitest は未実施。累計79 IDを登録し、残り36 shape・148種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/htest/tostExtra.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
