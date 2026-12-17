@@ -330,4 +330,10 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "models.rq.non-positive-fis": "非正の fis が {count} 個あります",
   "models.rlm.deterministic-search-incomplete": "決定論的 S 探索では {fields}/{total} 個の要素部分集合を調べましたが、高い破綻点を持つ初期値は保証されません",
   "meta.observations-dropped-missing": "欠損値のため {count} 件の観測値を除外しました",
+  "linalg.chol.rank-deficient-not-positive": "行列のランクが不足しているか、正定値ではありません",
+  "multivariate.class-intervals.jittering": "bclust でジッターを追加しています",
+  "meta.netmeta.missing-te": "TE / seTE が欠損している比較、または seTE が 0 の比較は、ネットワークメタ分析で考慮されません",
+  "multivariate.dist.na-coercion": "型変換により NA が導入されました",
+  "timeseries.ets.frequency-too-high": "frequency が {count} を超えるデータは扱えません。季節性を無視します。季節予測には stlf() を試してください",
+  "timeseries.ets.not-enough-data-for-damping": "減衰を使用するにはデータが不足しています",
 };
