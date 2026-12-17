@@ -297,7 +297,7 @@ type ForecastInput = ArimaResult & {
 };
 
 /** Normalises stats::arima fits without inventing forecast-only fit statistics. */
-export function asForecastInput(fit: ForecastArimaResult | ArimaResult): ForecastInput {
+function asForecastInput(fit: ForecastArimaResult | ArimaResult): ForecastInput {
   if ("lambda" in fit) return fit;
   return { ...fit, series: fit.x.slice(), lambda: null, biasadj: false, drift: false };
 }
