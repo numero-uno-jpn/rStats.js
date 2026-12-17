@@ -752,3 +752,14 @@
 - 新規 `test/warningJapaneseSpacing.test.ts` は 305 件すべてについて、全角括弧の残存、和文と英数字の隣接、括弧周辺の空白違反を検査する。
 - この区切りでは RA3・RA4・RC4-1 は未変更。変更後の tsc / Vitest は未実行であり、次の check で確認を受ける。
 - クリーンルーム確認: 根拠は本リポジトリの `ja.ts`、`api-glossary.md`、テストのみ。R・R パッケージ・GPL ソースを参照・想起・転記していない。
+
+
+### 区切り A-82: RA3・RA4・RC4-1 の対応
+
+- RA1: `numeric-text` が `Inf` を許す点は、観測のない水準で生成される Williams 警告を保持するための意図した契約差として、設計書 6 節との相違を記録する (コード変更なし)。
+- RA3: 指摘された9件の fence のない TSDoc `@example` に ` ```ts ` fence を追加し、例の本文は変更していない。TSDoc collector と Vitest 試験の双方で、TypeScript/JavaScript block を持たない `@example` および未対応言語 block を、ファイル・行付きの失敗として扱う。collector 単独でも黙って除外しない。
+- RA4: Vitest を単一 worker に固定せず並列性を維持する。runtime setup と TSDoc worker は `<audit path>.<process.pid>.jsonl` に個別追記し、runtime collector が全 worker ファイルを回収して `(source, message)` で重複排除し、source/message 順に整列した単一 JSONL を生成する。これは WA6 の単一 worker 指定からの意図した変更であり、共有ファイルへの並行 append と順序依存を避けつつ全試験の並列実行を保つ。
+- RC4-1: 17桁の参照値に対する試験名を「stats arima の手本と当てはめ許容差内で一致」に変更し、許容差が予測計算誤差ではなく最尤当てはめの停止差を含むこと、予測経路は既存 ARIMA forecast 経路と共通であることをコメントに記した。4桁の ARIMA(2,1,1) 区間値を係数固定の厳密試験として扱わない。
+- 変更ファイル: 上記9件の TSDoc を含む8つの `src` ファイル、`scripts/warnings/collect-tsdoc.mjs`、`scripts/warnings/collect-runtime.mjs`、`test/warningTSDoc.test.ts`、`test/helpers/warningAudit.ts`、`test/forecastFromArimaStats.test.ts`。
+- 実行検査: この編集環境では npm / tsc / Vitest を起動できていない。check-9 は変更前の基準結果であり、今回の変更後の合格とは扱わない。次の check で tsc、関連試験、runtime audit を必ず実行して確認する。
+- クリーンルーム確認: 根拠は本リポジトリのレビュー報告・確認記録・設計書・TSDoc・warning collector と既存試験のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
