@@ -347,4 +347,11 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "htest.conover.ties-quantiles-corrected": "存在并列值。已对分位数进行并列值校正。",
   "htest.nemenyi.ties-pvalues-uncorrected": "存在并列值，p 值未作校正。",
   "htest.nemenyi.ties-chisq-corrected": "存在并列值。卡方统计量已针对并列值进行校正。",
+  "htest.mcreg.resampling-x-identical": "子样本中的所有 x 坐标都相同，无法确定 {method} 回归系数",
+  "htest.mcreg.resampling-x-or-y-identical": "子样本中所有数据点的 x 或 y 坐标都相同，无法确定 {method} 回归系数",
+  "htest.mcreg.analytical-intercept-undefined": "数据中不同点或斜率过少，截距的解析区间未定义 (其上下限为 -Inf 和 Inf)",
+  "htest.mcreg.analytical-slope-undefined": "数据中不同点或斜率过少，斜率的解析区间未定义 (其上下限为 -Inf 和 Inf)",
+  "htest.tost.standardized-difference-undefined": "当 x 或 y 为常数时，配对相关性未定义，因此标准化差异的标准误和区间为 NaN",
+  "models.loglin.nonconvergence": "算法未能收敛",
+  "htest.multiple-comparisons.ties-z-quantiles-corrected": "存在并列值。已针对并列值校正 z 分位数。",
 };
