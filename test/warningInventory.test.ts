@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { warningTemplates } from "../src/format/warningCatalog.js";
 
 type InventoryRecord = {
   file: string;
@@ -60,6 +61,11 @@ describe("warning inventory baseline (WA6)", () => {
   it("decodes source escapes without conflating escaped backslashes", () => {
     expect(decodeSourceLiteral("first\\nsecond")).toBe("first\nsecond");
     expect(decodeSourceLiteral("first\\\\nsecond")).toBe("first\\nsecond");
+  });
+
+  it("maps every catalogued warning to a decoded inventory literal", () => {
+    const sourceMessages = new Set(inventory.filter((item) => item.kind === "literal").map((item) => decodeSourceLiteral(item.text)));
+    expect(Object.values(warningTemplates).every((message) => sourceMessages.has(message))).toBe(true);
   });
 
   it("keeps the audited source-position inventory complete and internally consistent", () => {
