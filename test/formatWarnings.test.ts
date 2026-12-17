@@ -209,6 +209,7 @@ describe("translateWarning", () => {
       ["'rlm' failed to converge in 80 steps", "80"],
     ] as const;
     for (const [message, value] of cases) {
+      expect(translateWarning(message)).toBe(message);
       for (const locale of locales) {
         const translated = translateWarning(message, locale);
         expect(translated).not.toBe(message);
@@ -227,6 +228,17 @@ describe("translateWarning", () => {
         expect(translated).not.toBe(message);
         expect(translated.length).toBeGreaterThan(0);
       }
+    }
+  });
+
+  it("translates the complete WeightIt separation warning in every built-in locale", () => {
+    const message = "Propensity scores numerically equal to 0 or 1 were estimated, indicating perfect separation. These may yield problems with inference. See `?method_glm` (`?WeightIt::method_glm()`) for details.";
+    expect(translateWarning(message)).toBe(message);
+    for (const locale of locales) {
+      const translated = translateWarning(message, locale);
+      expect(translated).not.toBe(message);
+      expect(translated).toContain("0");
+      expect(translated).toContain("1");
     }
   });
 
