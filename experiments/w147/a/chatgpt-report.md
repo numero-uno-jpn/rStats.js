@@ -297,3 +297,13 @@
 - カタログは208 ID。template literal 84 distinct のうち36 distinct と連結式由来5 distinctを処理した。残る template literal 48 distinct、variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
 - tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、pattern の重複・優先順位、辞書キー、翻訳試験を確認する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、各 TypeScript の警告生成箇所、既存辞書とテストのみ。
+
+
+### 区切り A-29: Stata の alias / strL 形式テンプレート
+
+- src/io/stata-dta.ts の alias 変数（単数・複数）と strL 参照形式の警告3 distinct を追加した。alias 件数・変数名一覧、release 番号を保持する。
+- 単数と複数を別 pattern とし、件数は整数、変数名一覧は list、release は識別子として照合する。
+- 8 locale の辞書・pattern と formatWarnings.test.ts を更新し、alias 名・件数・release 番号の保持を試験対象に加えた。
+- カタログは211 ID。template literal 84 distinct のうち39 distinct と連結式由来5 distinctを処理した。残る template literal 45 distinct、variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
+- tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、pattern の優先順位、辞書キー、翻訳試験を確認する。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、src/io/stata-dta.ts、既存辞書とテストのみ。
