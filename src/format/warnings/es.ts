@@ -211,4 +211,10 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "io.stata.alias-variable-singular": "Variable alias ({names}): los enlaces de Stata 18 a una variable de otro marco no contienen sus valores en el archivo; se leyó como ausente",
   "io.stata.alias-variables-plural": "{count} variables alias ({names}): los enlaces de Stata 18 a una variable de otro marco no contienen sus valores en el archivo; se leyó como ausente",
   "io.stata.strl-format-release": "Las referencias strL están escritas en el formato 118 (2 + 6 bytes, como haven 2.5.5 escribe el formato {release}), no como indica la documentación de Stata para {release} (3 + 5); se leyeron de esa forma.",
+  "io.haven.shift-jis-undeclared": "El archivo no declara su codificación; las cadenas se leyeron como Shift_JIS (no son UTF-8 válido)",
+  "io.haven.shift-jis-declared": "Las cadenas se leyeron como Shift_JIS (no son UTF-8 válido)",
+  "io.haven.euc-jp-undeclared": "El archivo no declara su codificación; las cadenas se leyeron como EUC-JP (no son UTF-8 ni Shift_JIS válidos)",
+  "io.haven.euc-jp-declared": "Las cadenas se leyeron como EUC-JP (no son UTF-8 ni Shift_JIS válidos)",
+  "io.haven.invalid-sequence-singular": "Las cadenas se leyeron como {encoding}, la codificación que mejor encaja; hay 1 secuencia no válida, leída como \"�\".",
+  "io.haven.invalid-sequences-plural": "Las cadenas se leyeron como {encoding}, la codificación que mejor encaja; hay {count} secuencias no válidas, leídas como \"�\".",
 };
