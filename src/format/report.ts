@@ -159,15 +159,21 @@ function anova(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
   if (o.effectSize !== undefined && (!isObj(o.effectSize) || !isStrings(o.effectSize.colNames) || !isStrings(o.effectSize.rowNames) || !Array.isArray(o.effectSize.table))) throw new TypeError("report(): an ANOVA result requires an AnovaEffectSizeTable as effectSize");
   const cols = x.colNames as string[], rows = x.rowNames as string[], table = x.table as unknown[];
   const dfCol = cols.indexOf("Df"), fCol = cols.indexOf("F value"), pCol = cols.indexOf("Pr(>F)");
+  const numeratorCol = cols.findIndex((v) => /^(num( numerator)?|numerator) ?df$/i.test(v));
+  const denominatorCol = cols.findIndex((v) => /^(den( denominator)?|denominator) ?df$/i.test(v));
   const residual = rows.findIndex((r) => r.toLowerCase() === "residuals");
-  if (dfCol < 0 || fCol < 0 || pCol < 0 || residual < 0 || !Array.isArray(table[residual])) throw new TypeError(d.unsupported);
-  const df2 = (table[residual] as number[])[dfCol]!;
+  if (fCol < 0 || pCol < 0 || (dfCol < 0 && (numeratorCol < 0 || denominatorCol < 0)) ||
+      (residual < 0 && denominatorCol < 0) || (residual >= 0 && !Array.isArray(table[residual]))) throw new TypeError(d.unsupported);
+  const residualDf = residual >= 0 && dfCol >= 0 ? (table[residual] as number[])[dfCol] : undefined;
   const sentences: string[] = [];
   rows.forEach((term, i) => {
     if (i === residual || !Array.isArray(table[i])) return;
-    const row = table[i] as number[], df1 = row[dfCol], f = row[fCol], p = row[pCol];
-    if (![df1, df2, f, p].every(isNum) || ![df1, df2, f].every((v) => Number.isFinite(v)) || !isPValue(p)) return;
-    let s = d.forTerm.replace("{term}", term) + statName("F", markdown) + "(" + dfNumber(df1!) + ", " + dfNumber(df2) + ") = " + number(f!, digits);
+    const row = table[i] as number[];
+    const df1 = dfCol >= 0 ? row[dfCol] : numeratorCol >= 0 ? row[numeratorCol] : undefined;
+    const df2 = residualDf ?? (denominatorCol >= 0 ? row[denominatorCol] : undefined);
+    const f = row[fCol], p = row[pCol];
+    if (![df1, df2, f].every((v) => isNum(v) && Number.isFinite(v)) || !isPValue(p)) return;
+    let s = d.forTerm.replace("{term}", term) + statName("F", markdown) + "(" + dfNumber(df1!) + ", " + dfNumber(df2!) + ") = " + number(f!, digits);
     s = withP(s, p!, pDigits, d, markdown);
     if (o.effectSize !== undefined && isObj(o.effectSize) && isStrings(o.effectSize.colNames) &&
         isStrings(o.effectSize.rowNames) && Array.isArray(o.effectSize.table)) {
@@ -232,7 +238,9 @@ function meta(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: number
   const df = p === "random" ? x["df.random"] : null;
   const stat = p === "random" && isNum(df) && Number.isFinite(df) ? "t(" + dfNumber(df) + ")" : "z";
   const level = get(x, "levelMa");
-  let s = label + " = " + number(conv(te!), digits) + d.comma + "SE = " + number(se!, digits) +
+  const k = get(x, "k");
+  if (k === undefined || !Number.isInteger(k) || k < 1) throw new TypeError(d.unsupported);
+  let s = label + " = " + number(conv(te!), digits) + d.comma + "SE = " + number(se!, digits) + d.comma + "k = " + number(k, 0) +
     d.comma + statName(stat, markdown) + " = " + number(statistic!, digits);
   s = withP(s, pv!, pDigits, d, markdown);
   s += d.comma + ciText(conv(lo!), conv(hi!), level, digits, d);
