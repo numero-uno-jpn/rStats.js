@@ -374,7 +374,7 @@ export const ptWarnings: Readonly<Record<string, string>> = {
   "distributions.multivariate.corr-and-sigma": "foram especificados '{first}' e '{second}': '{ignored}' será ignorado",
   "htest.polyserial.y-fewer-than-two-levels": "y tem menos de {count} níveis",
   "io.sasxpt.trailing-blanks-padding": "os espaços no fim do ficheiro podiam ser preenchimento ou linhas de cadeias vazias; foram lidos como preenchimento",
-  "models.rlm.minimum-c": "' {argument}' tem de ser pelo menos {value}; o valor especificado foi ignorado",
+  "models.rlm.minimum-c": "'{argument}' tem de ser pelo menos {value}; o valor especificado foi ignorado",
   "meta.rma-glmm.model-not-relevant": "O argumento '{argument}' não é relevante para esta medida de resultado.",
   "meta.rma-glmm.experimental-measure": "A utilização de '{measure}' é experimental; interprete os resultados com cautela.",
   "meta.rma-mv.nonpositive-sampling-variance": "Existem resultados com variâncias amostrais não positivas.",
