@@ -341,4 +341,6 @@ describe("warning inventory baseline (WA6)", () => {
         for (const value of Object.values(values)) expect(translated).toContain(value);
       }
     }
-  });});
+  });
+
+});
