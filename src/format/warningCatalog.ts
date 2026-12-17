@@ -658,6 +658,51 @@ const warningPatterns: readonly WarningPattern[] = [
     expression: /^Expected (\d+) pieces\. Missing pieces filled with \x60NA\x60 in (.+)\.$/,
     placeholders: [{ name: "count", kind: "integer" }, { name: "rows", kind: "text" }],
   },
+  {
+    id: "timeseries.arima.optim-code",
+    expression: /^possible convergence problem: optim gave code = (\d+)$/,
+    placeholders: [{ name: "code", kind: "integer" }],
+  },
+  {
+    id: "plot.emmeans.comparison-discrepancy",
+    expression: /^Comparison discrepancy in group "([^"]+)", (.+?) - (.+?):\n    Target overlap = (.+?), overlap on graph = (.+)$/,
+    placeholders: [{ name: "group", kind: "identifier" }, { name: "first", kind: "text" }, { name: "second", kind: "text" }, { name: "target", kind: "numeric-text" }, { name: "graph", kind: "numeric-text" }],
+  },
+  {
+    id: "smoothing.spline.invalid-df",
+    expression: /^not using invalid df; must have 1 < df <= n := #\{unique x\} = (\d+)$/,
+    placeholders: [{ name: "n", kind: "integer" }],
+  },
+  {
+    id: "models.anova-sequential.removed-responses",
+    expression: /^models with response (.+) removed because response differs from model 1$/,
+    placeholders: [{ name: "responses", kind: "list" }],
+  },
+  {
+    id: "models.competing-risks.omitted-cases",
+    expression: /^(\d+) cases omitted due to missing values$/,
+    placeholders: [{ name: "count", kind: "integer" }],
+  },
+  {
+    id: "models.mixed-confint.nothing-selected",
+    expression: /^Nothing selected by 'which="(.+)"'$/,
+    placeholders: [{ name: "which", kind: "text" }],
+  },
+  {
+    id: "htest.fisher.rounded-counts",
+    expression: /^'x' has been rounded to integer: (.+)$/,
+    placeholders: [{ name: "rounding", kind: "text" }],
+  },
+  {
+    id: "htest.polycor.initial-correlation-bounded",
+    expression: /^initial correlation inadmissible, (.+), set to (.+)$/,
+    placeholders: [{ name: "initial", kind: "numeric-text" }, { name: "bounded", kind: "numeric-text" }],
+  },
+  {
+    id: "htest.tost-extra.bootstrap-no-statistic",
+    expression: /^(\d+) of the (\d+) replicates have no statistic \(a resample with no spread at the observed difference\): left out of the p-values$/,
+    placeholders: [{ name: "omitted", kind: "integer" }, { name: "total", kind: "integer" }],
+  },
 ];
 
 function translatePattern(message: string, dictionary: Readonly<Record<string, string>> | undefined): string {
