@@ -498,16 +498,32 @@ const glmSummary: Family = {
     const p = x.pValue as ArrayLike<number>;
     const statisticName = typeof x.statisticName === "string" ? x.statisticName : "statistic";
     return {
-      head: [{
-        type: "table",
-        title: msg("coefficients"),
-        columns: [{ label: "estimate" }, { label: "stdError" }, { term: statisticName }, { label: "pValue" }],
-        rowNames: [...names],
-        cells: names.map((_, i) => [ctx.num(estimate[i]!), ctx.num(se[i]!), ctx.num(statistic[i]!), ctx.pval(p[i]!)]),
-      }],
+      head: [
+        {
+          type: "table",
+          title: msg("coefficients"),
+          columns: [{ label: "estimate" }, { label: "stdError" }, { term: statisticName }, { label: "pValue" }],
+          rowNames: [...names],
+          cells: names.map((_, i) => [ctx.num(estimate[i]!), ctx.num(se[i]!), ctx.num(statistic[i]!), ctx.pval(p[i]!)]),
+        },
+        line(msg(x.statisticName === "t value" ? "glmDispersionEstimated" : "glmDispersionFixed", {
+          family: String(x.family),
+          value: ctx.num(x.dispersion as number),
+        })),
+        line(msg("glmDeviance", {
+          null: ctx.num(x.nullDeviance as number),
+          nullDf: ctx.num(x.dfNull as number),
+          residual: ctx.num(x.deviance as number),
+          residualDf: ctx.num(x.dfResidual as number),
+        })),
+        line(msg("glmAicIterations", {
+          aic: Number.isNaN(x.aic as number) ? "NA" : ctx.num(x.aic as number),
+          iter: ctx.num(x.iter as number),
+        })),
+      ],
       // The covariance matrices are intentionally not consumed: the generic walk keeps them out of the brief
       // display but makes them available with { full: true }.
-      used: new Set(["coefNames", "estimate", "stdError", "statistic", "pValue", "statisticName"]),
+      used: new Set(["family", "nullDeviance", "dfNull", "deviance", "aic", "iter", "dispersion", "coefNames", "estimate", "stdError", "statistic", "pValue", "statisticName", "dfResidual"]),
     };
   },
 };
