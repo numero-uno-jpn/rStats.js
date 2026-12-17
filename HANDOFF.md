@@ -5,33 +5,34 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態: 1.47.0 作業中 (2026-12-17、セッション 86 の終わり。次のセッションはここから)
+## 今の状態: 1.47.0 作業中 (2026-12-18、セッション 87 の終わり。次のセッションはここから)
 
 1.47.0 = A 警告の多言語化 + B 論文の書式の結果文 (report) + C rStats Studio の 1.46.0 の確認結果 5 件 (briefs/w147/studio-feedback-1.46.0.ja.md)。
 計画 ~/.claude/plans/refactored-bouncing-cook.md (承認済み)。**Claude の token 節約が最優先: 設計・実装・訳・レビューは ChatGPT、Claude は検査と取り込みと公開だけ。**
-作業ブランチ dev/w-1.47 (手元、worktree `.claude/worktrees/w147`)。記録 **experiments/w147-log.md**。設計 briefs/w147/design-{a-warnings,b-report,c-studio}.ja.md
-(Choices WA1〜WA7・WB1〜WB10・WC1〜WC7 はすべて推奨どおりに決定)。実装の指示書 briefs/w147/chatgpt-impl.ja.md、依頼文 experiments/w147/request-*.ja.md。
+作業ブランチ dev/w-1.47 (手元だけ、worktree `.claude/worktrees/w147`)。記録 **experiments/w147-log.md** (セッション 87 の節に詳しく)。
+設計 briefs/w147/design-{a-warnings,b-report,c-studio}.ja.md (Choices はすべて推奨どおり)。
 
-**ChatGPT の一時ブランチと状態:**
-- `chatgpt/w147-a` (会話 ①): C4 (forecastFromArima が stats の arima の当てはめで黙って NaN) は完了。**A は途中** (カタログは 20 件ほど、約 250 の型のうち一部。
-  WA6 の網羅の試験も未)。① が続けている。check-5 (全部通過) の後もコミットを足している。
-- `chatgpt/w147-b` (会話 ②): **完了** (C1 glmSummary の逸脱度・AIC・反復、C2 timepoints の表と NA、C3 metacum の k < 2 は "."、C5 exponentiate、B report、CHANGELOG)。
-  最後の check-7 の 1 件 (timepoints の試験の期待 NA 8 → 12) は私が直した (d3e9c6f7)。**取り込むとき、CHANGELOG の 1.47.0 の項がファイルの見出しより上に入っているのを直す。**
-- `chatgpt/w147-review-b` (dcd0e66b): B と C の独立レビューの指示書と差分 (briefs/w147/chatgpt-review-b.ja.md)。**① が A を終えたら ① に渡す** (相互レビュー:
-  ① → B、② → A。3 つ目の会話はない)。A のレビューの指示書とブランチは、① の完成の時点で作る (同じ形)。
-- `chatgpt/w147-design` (598be61f): 設計の依頼。取り込み済み、消してよい (ユーザーに聞く)。
+**済んだこと (セッション 87):**
+- B・C (② の実装) と A・C4 (① の実装) を、別の ChatGPT の会話の独立レビューの後に dev/w-1.47 に merge (B 76eb5dea、A 094294ba)。
+  レビューの所見 RB1〜RB9・RA2〜RA4・RC4-1 は確かめて直した (決定は experiments/w147/{a,b}/review-*-verified.md)。
+- 監査 (npm run warning:audit) の 1 回目で見つかったものを直した: C4 の入力の検査が 2^1000 倍の端のケースを拒む (tsEdge120)、report・translateWarning の
+  台帳 (categories・rNames・comparisons・対応表・デモの例 2 つと R の値)、vcalc の例の値、TSDoc の監査の道具 (TypeScript 6 の API、`(not run: …)` の除外)。
+- 手引き 12 章 (英日) に警告の多言語化・report・exponentiate。Studio への返事の文案 ~/.claude/plans/w147/reply-to-studio.ja.md。
+- ブランチの整理 (ユーザーの指示): chatgpt/w147-design・-review-a・-review-b・dev/check-1.35.1 (リモート)、archive/check-1.35・features-1.35 (手元) を削除。
 
-**検査のしかた:** `zsh experiments/w147/tools/check-branch.sh chatgpt/w147-<a|b> experiments/w147/<a|b> <試験ファイル…>`。試験は
-`git diff --name-only 5e54e7f45 origin/chatgpt/w147-<x> -- test` の .test.ts と、関係する既存の試験 (a: arima|forecast|warning|format、b: format|glm|cuminc|meta|timepoint)。
-道具は一時 worktree `$CLAUDE_JOB_DIR/tmp/cb-<ブランチ>` を作り、型・試験・日本語の API (新しい項目を入れる)・scaffold と spec:validate・選択肢の鍵の生成を流して、
-check-N.md をそのブランチに push する。読むのは最後の 1 行だけ。ChatGPT への返事は定型の 1 行。セッションが変わって `$CLAUDE_JOB_DIR` が変わったら、
-古い一時 worktree の登録は `git worktree prune` で消す (道具は新しく作り直す)。
+**次にやること:**
+1. **① に、訳されない警告の登録を頼む。** 監査で捕まえた 2921 種類のうち 227 種類 (型 115) がカタログにない (一覧
+   experiments/w147/a/audit-untranslated.json)。依頼文 experiments/w147/request-audit-a.ja.md の `{BASE}` を、作業ブランチ
+   **chatgpt/w147-a2 (dev/w-1.47 の先端から作って push する。まだ push していない)** の SHA に置き換えてユーザーに渡す。
+2. ① の区切りごとに検査 (`zsh experiments/w147/tools/check-branch.sh chatgpt/w147-a2 experiments/w147/a <試験…>`)。終わったら dev/w-1.47 に
+   取り込み、監査をもう一度 (`fnm exec --using=v24.19.0 -- npm run warning:audit -- <出力>`。全試験と TSDoc の例、約 25 分。照合の試験が 0 件の未登録で通ること)。
+3. 全体の試験 Node 22、関係するファイルを Linux (`sh scripts/linux-test.sh 22|24 <files>`)、公開の手順 (下の「公開の手順」の 1〜7)。
+   CHANGELOG の見出しは今 "## 1.47.0 - Unreleased"。
+4. 公開の後: Studio への返事 (文案) をユーザーが渡す。chatgpt/w147-a・-b・-a2 は archive の push の後に消してよいか聞く。briefs/fit-state-fields
+   (1.41.0 の指示書、中身はこのブランチにしかない) を残すか聞く。rstats-ui での警告の表示は 0.3.0。
+5. 範囲外の小さな所見: format の日本語の対立仮説 "真の{name}は" が英字の name で「真のrhoは」と詰まる (前からある)。
 
-**この後:** ① の A の完成 → 相互レビュー (① → B、② → A) → 本物の所見の確認 (実行して) → 2 本を dev/w-1.47 に merge → scaffold・option-keys・
-fuzz-coverage の免除 (新しい選択肢: exponentiate など、1.46.0 と同じく理由つき) → 全体の試験 (Node 24・22、後ろで) → Linux → 版上げ・公開 (main の push と npm の承認は
-ユーザー、タグは私) → Studio への返事の文案 (C の 5 件への対応、C5 の答えを決定として)。rstats-ui での警告の表示は後の 0.3.0。
-
-## 今の状態 (2026-12-17、セッション 86 の終わり: 1.46.0・rstats-ui 0.2.0 公開済み)
+## 前の状態 (2026-12-17、セッション 86 の終わり: 1.46.0・rstats-ui 0.2.0 公開済み)
 
 **1.46.0 を 2026-12-17 に公開** (main 6c927d8b、タグ v1.46.0、npm 承認済み (staged 9fad5e0c))。main の push はユーザーが `!` で、タグは私。
 CI 緑 (Node 24・22・browser)。公開後の確認: npm の latest 1.46.0、jsDelivr の入口 18 + 読まれるファイル 442、ブラウザ向けの入口 19 と
@@ -46,8 +47,8 @@ purge した: 公開の確認は承認の後に)、メタデータは rStats.js 
 
 **残したこと:**
 1. Studio への返事 (~/.claude/plans/levels-146/reply-to-studio-format.ja.md) はユーザーが渡す。
-2. 一時ブランチ: rStats.js の chatgpt/levels-146-{design,review,review2,spec,b2,review-b2}、rstats-ui の chatgpt/{ui-146,ui-146-review}、
-   手元の dev/levels-1.46 (worktree levels146)・rstats-ui の release/0.2.0。消すかはユーザーに聞く (archive は push 済み)。
+2. 一時ブランチ: rStats.js の chatgpt/levels-146-*、rstats-ui の chatgpt/ui-146*、手元の dev/levels-1.46・rstats-ui の release/0.2.0 は、
+   2026-12-18 の時点ですでにない (archive/levels-1.46・archive/ui-0.2.0 は残っている)。
 3. rstats-ui の zh-Hans・fr の levels の説明文は 0.2.1 (2026-12-17、main 63e613f) で訳した (translate-locales.mjs --mask-code)。
 4. 範囲外の小さな所見 (levels146-log.md の 3 体目の節の 5 件) は未決。1.46.0 の後の候補は ROADMAP と計画
    (~/.claude/plans/expressive-splashing-quilt.md の「残りの提案」: 警告の多言語化・R のコードの生成・解析の保存・Web Worker・論文の書式・
