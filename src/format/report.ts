@@ -129,7 +129,7 @@ function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
     let s = statName(symbol, markdown) + ((corrName === "cor" || corrName === "correlation") && x.parameterName === "df" && isNum(x.parameter) ? "(" + dfNumber(x.parameter) + ")" : "") +
       " = " + number(x.estimate as number, digits, true);
     s = withP(s, x.pValue, pDigits, d, markdown);
-    if (isNums(x.confInt) && x.confInt.length === 2) s += d.comma + ciText(x.confInt[0]!, x.confInt[1]!, get(x, "confLevel"), digits, d);
+    if (isNums(x.confInt) && x.confInt.length === 2 && !Number.isNaN(x.confInt[0]!) && !Number.isNaN(x.confInt[1]!)) s += d.comma + ciText(x.confInt[0]!, x.confInt[1]!, get(x, "confLevel"), digits, d);
     return finish(s, d);
   }
   const symbol = statName(x.statisticName, markdown);
@@ -257,7 +257,7 @@ function cox(x: Obj, d: Dict, digits: number, pDigits: number, markdown: boolean
   return valid.map((i) => {
     const name = names[i]!;
     let s = d.regression.replace("{term}", name) + "HR = " + number(Math.exp(coef[i]!), digits);
-    if (isNum(x.confLevel) && !Number.isNaN(lo[i]!) && !Number.isNaN(hi[i]!)) s += d.comma + ciText(lo[i]!, hi[i]!, x.confLevel, digits, d);
+    if (!Number.isNaN(lo[i]!) && !Number.isNaN(hi[i]!)) s += d.comma + ciText(lo[i]!, hi[i]!, get(x, "confLevel"), digits, d);
     s += d.comma + statName("z", markdown) + " = " + number(z[i]!, digits);
     return finish(withP(s, p[i]!, pDigits, d, markdown), d);
   }).join(" ");
