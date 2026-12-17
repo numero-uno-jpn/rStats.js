@@ -907,3 +907,13 @@
 - TypeScript / Vitest は未実施。累計55 IDを登録し、残り60 shape・172種類は未登録。A は未完了。
 - 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
 - クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/linalg/kappa.ts`、`src/models/aovEz.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-96: optimizer / structTS 警告を追加
+
+- `src/optim/nlminb.ts` の開始時および最適化中の NA/NaN objective 警告を確認し、`optim.nlminb.na-function-evaluation` を追加した。
+- `src/timeseries/structTS.ts` (行 212) は optim の convergence code と message を含む警告を生成する。`timeseries.structts.optim-convergence-problem` は code を integer、message を text として捕捉し、`NEW_X` / `ERROR: ...` 等の値をそのまま戻す。
+- 2 ID を8辞書に追加し、`test/formatWarnings.test.ts` に NA/NaN と L-BFGS-B の具体例、code と optimizer message の保持試験を追加した。runtime 監査由来 ID は57件。
+- TypeScript / Vitest は未実施。累計57 IDを登録し、残り58 shape・170種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/optim/nlminb.ts`、`src/timeseries/structTS.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
