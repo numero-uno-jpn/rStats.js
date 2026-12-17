@@ -271,8 +271,6 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "models.mixed-bootstrap.extreme-order-statistics": "極端な順序統計量を端点として使用しました",
   "models.glm-nb.no-overdispersion": "過分散はありません。尤度は Poisson の極限まで増加し、theta の推定値は無限大です",
   "models.glm-nb.truncated-at-zero": "推定値を 0 で打ち切りました",
-  "models.glmer.optimisation-failed": "glmer: 逸脱度の最小化が収束しませんでした",
-  "models.glmer.singular-fit": "境界（特異）当てはめです。help('isSingular') を参照してください",
   "models.glmer.vcov-fallback": "有限差分ヘッセ行列から計算した分散共分散行列が\n正定値でないか NA を含むため、RX から推定した分散共分散行列に切り替えます",
   "models.glmer.separation-warning": "glmer: 当てはめ平均が数値的に 0 または 1 となりました。データが分離している可能性があります（有限の最尤推定値はありません）",
   "models.glmnet.grouped-enforced": "各 fold の観測数が 3 未満のため、cv.glmnet で grouped=FALSE を強制しました",
