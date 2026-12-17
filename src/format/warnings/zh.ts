@@ -176,4 +176,7 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "meta.vcalc.nonpositive-definite-cluster": "群集 {cluster} 的方差-协方差矩阵似乎不是正定的。",
   "meta.vcalc.rvars-ignored-arguments": "指定了 'rvars'，因此忽略参数 '{arguments}'。",
   "meta.vcalc.missing-rvals-cluster": "群集 {cluster} 的 'rvals' 中存在缺失值。",
+  "io.delim.utf16-bom-encoding": "根据字节顺序标记，文本已按 {encoding} 读取",
+  "io.delim.shift-jis-read-auto": "文本已按 Shift_JIS 读取（不是有效的 UTF-8）；如果文本不是日文（例如中文或韩文），请指定其编码（\"GB18030\"、\"Big5\"、\"EUC-KR\"）",
+  "io.delim.euc-jp-read-auto": "文本已按 EUC-JP 读取（不是有效的 UTF-8，且比 Shift_JIS 更符合 EUC-JP）；如果文本不是日文（例如中文或韩文），请指定其编码（\"GB18030\"、\"Big5\"、\"EUC-KR\"）",
 };
