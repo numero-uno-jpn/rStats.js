@@ -575,7 +575,8 @@
 - 1つの `@example` に含まれる対応 fence は同一 child 内で実行する。未対応 fence language は黙って無視せず、テスト失敗として場所と language を報告する。各 child は最大60秒、テスト全体は最大600秒とした。通常の `npm test` では環境変数がないため skip する。
 - check-6 は土台 `979480a6b17d0ca6945cdb177ef0dac155625151` の結果で、5つの pattern ID が当時の `warningTemplates` の型に存在せず、同じ5 ID が英語辞書にも不足していたため、tsc 5件・辞書初期化由来の試験14件が失敗していた。
 - 現行 HEAD では当該5 ID が `warningTemplates` に存在し、305 catalog ID と8辞書のキー集合はすべて一致することを静的に再確認した。これは check-6 の失敗原因が現行ソースでは解消されていることの確認であり、現行 HEAD の tsc / Vitest 合格を意味しない。
-- check-6 の日本語 API 検査は不明だったため、現行 HEAD の `docs/ja/api/` にある25 JSONを走査した。空の `ja` と `stale: true` は0件で、現行ファイルに追加翻訳が必要な項目はない。これは `api-ja-extract.mjs` の実行結果ではない。\n- runtime audit / TSDoc runner の実行結果はまだない。新しい subprocess 試験を含め、次の check で tsc・全 Vitest・warning audit を確認する。A / WA6 は未完了。
+- check-6 の日本語 API 検査は不明だったため、現行 HEAD の `docs/ja/api/` にある25 JSONを走査した。空の `ja` と `stale: true` は0件で、現行ファイルに追加翻訳が必要な項目はない。これは `api-ja-extract.mjs` の実行結果ではない。
+- runtime audit / TSDoc runner の実行結果はまだない。新しい subprocess 試験を含め、次の check で tsc・全 Vitest・warning audit を確認する。A / WA6 は未完了。
 - クリーンルーム確認: 根拠は本リポジトリの設計書、TSDoc、dist の公開 API、warning collector と既存 runner のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
 
 
@@ -584,7 +585,7 @@
 - A-47 / A-49 で追加した TSDoc runner の構成を再点検した。Vitest 側の `test/warningTSDoc.test.ts` は各 `@example` tag の複数 code fence を連結して1つの Node subprocess で実行しており、設計書 5.7 の「1例ずつ隔離」と一致していなかった。
 - 各 supported code fence を独立した `spawnSync` 呼び出しで実行するように変更した。ある example がグローバル状態・登録 handler・モジュール状態を変更しても、同じ `@example` 内の次の code fence に波及しない。失敗報告には source file、行番号、example 内の block 番号を含める。
 - 対応外 fence language は黙って skip せず失敗として記録する。対応言語の block は失敗の有無にかかわらず個別に実行する。
-- 現在の branch HEAD `4b59bfbbb3006b2ff9bb154a3aba4b2ccb4c8f62` で、check-6 の型エラーに記載された5 IDは catalog と8辞書すべてに存在し、カタログ305 IDと8辞書305 keyの集合が一致することを静的に再照合した。これは tsc 実行の代替ではない。
+- この区切り時点の HEAD `4b59bfbbb3006b2ff9bb154a3aba4b2ccb4c8f62` で、check-6 の型エラーに記載された5 IDは catalog と8辞書すべてに存在し、カタログ305 IDと8辞書305 keyの集合が一致することを静的に再照合した。これは tsc 実行の代替ではない。
 - **重要な制約:** `npm run warning:audit` が最後に呼ぶ `scripts/warnings/collect-tsdoc.mjs` は、複数 code fence を同一 process で実行し、対応外 fence language を無視する旧実装のままである。指示書 0 節で `scripts/` と `package.json` は書込禁止のため、ここは変更していない。Vitest 側の隔離試験は audit 環境変数がある場合に実行されるが、後段の旧 runner を置き換えるものではない。したがって、設計書 5.7 / WA6 の TSDoc 実行要件はまだ満たしたと判定できない。
 - `check-6` は土台 `979480a6b` の結果であり、現在の HEAD とは異なる。現行 HEAD に対する tsc / Vitest / runtime audit / TSDoc runner の実行結果はまだない。実行合格を主張しない。A / WA6 は未完了。
 - クリーンルーム確認: 根拠は本リポジトリの設計書、TSDoc runner、warning collector、catalog と locale 辞書のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
