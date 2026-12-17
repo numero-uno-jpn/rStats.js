@@ -125,4 +125,10 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "descriptive.qcc.poisson-rounded-arl": "Algunos valores calculados del error de tipo II se redondearon debido a la discreción de la distribución de Poisson. Por ello, algunos valores de ARL pueden carecer de significado.",
   "descriptive.qcc.target-outside-specification": "El valor objetivo no está dentro de los límites de especificación...",
   "descriptive.qcc.default-chart-type": "No se especificó 'type' del gráfico; se supone \"xbar\"",
+  "causal.weightit.perfect-separation": "Se estimaron puntuaciones de propensión numéricamente iguales a 0 o 1, lo que indica separación perfecta. Esto puede causar problemas en la inferencia. Consulte `?method_glm` (`?WeightIt::method_glm()`) para más detalles.",
+  "io.delim.lossy-numeric-conversion": "Se pierde precisión al convertir \"{value}\" a numérico",
+  "models.gee.nonconvergence-iterations": "geeglm no convergió en {iterations} iteraciones",
+  "models.nls.profile-limits-unavailable": "Los límites de confianza del perfil no están disponibles para el parámetro '{parameter}'",
+  "models.nls.profile-limit-not-found": "No se pudo encontrar el límite de confianza del perfil para '{parameter}'",
+  "models.rlm.nonconvergence-steps": "'rlm' no convergió en {iterations} pasos",
 };
