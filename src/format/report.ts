@@ -241,7 +241,7 @@ function meta(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: number
 
 function survival(x: Obj, d: Dict, digits: number, pDigits: number, markdown: boolean): string {
   if (!isNum(x.chisq) || !Number.isFinite(x.chisq) || !isNum(x.df) || !Number.isFinite(x.df) || !isPValue(x.pValue ?? x.pvalue)) throw new TypeError(d.unsupported);
-  return finish(d.logrank + statName("X-squared", markdown) + "(" + number(x.df as number, 2) + ") = " + number(x.chisq as number, digits) +
+  return finish(d.logrank + statName("X-squared", markdown) + "(" + dfNumber(x.df as number) + ") = " + number(x.chisq as number, digits) +
     d.comma + pText((x.pValue ?? x.pvalue) as number, pDigits, d, markdown), d);
 }
 
