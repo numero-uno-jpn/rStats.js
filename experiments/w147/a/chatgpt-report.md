@@ -644,3 +644,9 @@
 - 静的に placeholder 名60種類すべてが代表値表に存在し、139 placeholder occurrence の値が各 kind の validator の文法を満たすことを再確認した。これは test runner の実行結果ではない。
 - 変更後の tsc / Vitest は未実行。A / WA6 は未完了。
 - クリーンルーム確認: 根拠は本リポジトリの warning pattern、placeholder 定義、8 locale 辞書と試験のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
+### 区切り A-68: 全件翻訳試験のブロック終端を修正
+
+- A-67 の試験を再読した際、関数置換時に末尾の `it` と `describe` の閉じ括弧が連結して `});});` になっている構文エラーを発見した。
+- `test/warningInventory.test.ts` の末尾を `it` と `describe` が別々に閉じる形へ修正した。これはコードの目視再確認で発見したもので、TypeScript compiler の実行確認ではない。
+- 変更後の tsc / Vitest は未実行。次の check で必ず確認する。A / WA6 は未完了。
+- クリーンルーム確認: 根拠は本リポジトリの warningInventory.test.ts のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
