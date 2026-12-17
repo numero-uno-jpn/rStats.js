@@ -261,4 +261,6 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "io.delim.repeated-row-names-more": "Los nombres de fila están repetidos: se hicieron únicos ({changes} y {more} más)",
   "io.delim.unicode-twin-column-names": "Los nombres de columna que parecen iguales difieren en su forma Unicode (NFC y NFD): {names}; se mantienen separados",
   "io.delim.unicode-twin-column-values": "columna '{column}': los valores que parecen iguales difieren en su forma Unicode (NFC y NFD): {values}; se mantienen separados",
+  "models.splines.interior-knots-left-boundary": "Todos los nudos interiores coinciden con el nudo del límite izquierdo",
+  "models.splines.interior-knots-right-boundary": "Todos los nudos interiores coinciden con el nudo del límite derecho",
 };
