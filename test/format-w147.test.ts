@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { format, localeJa, toBlocks } from "../src/entries/format.js";
+import { resolve } from "../src/format/render.js";
 import { glm } from "../src/index.js";
 import { glmSummary } from "../src/models/glm.js";
 import { metagen } from "../src/meta/metagen.js";
@@ -7,6 +8,17 @@ import { metacum, metainf } from "../src/meta/metaextra.js";
 import { cuminc, timepoints } from "../src/models/competingRisks.js";
 
 describe("1.47.0 format display additions", () => {
+  it("spaces ASCII hypothesis names on either side in Japanese only", () => {
+    const locale = localeJa();
+    const message = { msg: "alternative.two.sided", params: { name: "rho", value: "0" } };
+    expect(resolve(message, locale)).toBe("対立仮説: 真の rho は 0 と等しくない");
+    expect(resolve({ ...message, params: { name: "平均の差", value: "0" } }, locale))
+      .toBe("対立仮説: 真の平均の差は 0 と等しくない");
+    expect(resolve(message, { ...locale, tag: "en" })).toBe("alternative: true rho is not equal to 0");
+    expect(resolve({ ...message, params: { name: "rho の平均", value: "0" } }, locale))
+      .toBe("対立仮説: 真の rho の平均は 0 と等しくない");
+  });
+
   it("prints the 4-by-4 reference timepoints as separate estimate and variance tables", () => {
     const x = {
       curveNames: ["A 1", "B 1", "A 2", "B 2"], times: [2, 5, 10, 20],
