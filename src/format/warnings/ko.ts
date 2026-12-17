@@ -314,4 +314,9 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "linalg.lu.exact-singular-matrix": "LAPACK 루틴 '{method}'에서 행렬이 정확히 특이합니다. U[i,i]={value}, i={iteration}",
   "models.warning.counted": "경고 {count}개: {message}",
   "models.mixed.predictor-scale-warning": "일부 예측 변수의 척도 차이가 매우 큽니다. 재조정을 고려하십시오.\n수치적 안정성을 높이려면 (g)lmerControl(autoscale = TRUE)를 사용할 수도 있습니다.",
+  "linalg.matrix.length-rows": "데이터 길이 [{value}]는 행 수 [{count}]의 약수도 배수도 아닙니다",
+  "linalg.matrix.length-columns": "데이터 길이 [{value}]는 열 수 [{count}]의 약수도 배수도 아닙니다",
+  "linalg.matrix.length-dimensions": "데이터 길이가 행렬 크기와 일치하지 않습니다: [{value} != {count} x {total}]",
+  "linalg.bind.rows-length-mismatch": "결과 행 수가 벡터 길이의 배수가 아닙니다 (인수 {iteration})",
+  "linalg.bind.columns-length-mismatch": "결과 열 수가 벡터 길이의 배수가 아닙니다 (인수 {iteration})",
 };
