@@ -201,6 +201,7 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "models.step.add1-quasi-family": "La prueba F supone la familia quasi{family}",
   "causal.weightit.stabilize-unsupported-method": "`stabilize` no se puede usar con {method} y se ignorará.",
   "causal.weightit.constant-weights": "Todos los pesos son {weight}, lo que posiblemente indica un fallo de estimación.",
+  "causal.weightit.too-many-trim-focal-units": "`at` muss kleiner als {count} sein, der Anzahl der Einheiten, deren Behandlungswert nicht {focal} ist. Die Gewichte werden nicht gekürzt.",
   "multivariate.kmeans.quick-transfer-limit": "Los pasos de la etapa Quick-TRANSfer superaron el máximo (= {steps})",
   "multivariate.kmeans.nonconvergence-one": "No convergió en 1 iteración",
   "multivariate.kmeans.nonconvergence-many": "No convergió en {iterations} iteraciones",
