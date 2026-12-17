@@ -9,7 +9,7 @@
 - 試験 `test/forecastFromArimaStats.test.ts`: `experiments/w147/c-studio/print-reference.R` と同じ y を使用。ARIMA(1,0,0) の mean/lower/upper を17桁の基準値と比較し、ARIMA(2,1,1) の mean と80/95%区間を比較。さらに h=1・単一level、forecast() との一致、xregの列数/長さ/NaN、警告伝播、不正状態、fit非変更、極端スケールを検査する。
 - 試験はこの環境では実行していない。17桁の一致は試験コードに固定したが、実際の合格は check-1 の結果で確認する。
 - 表示例: `forecastFromArima(arima(y, { order: [1, 0, 0] }), { h: 3, level: [95] })`。英語 method は `ARIMA(1,0,0) with non-zero mean`。予測 API 自体は locale 依存の表示文を生成しない。
-- 誤りの台帳: `reliability/bugs.json` の TS1。CHANGELOG の 1.47.0 Unreleased に記録。
+- 誤りの台帳: 指示書 2 節は `reliability/bugs.json` への追記を求める一方、0 節の書込許可リストには同ファイルがありません。ユーザーの「0節にある所だけ」という明示制約を優先し、同ファイルへの変更は取り消しました。CHANGELOG の 1.47.0 Unreleased には記録済み。許可リストの矛盾は check-1 の取り込み前に依頼者側で解消が必要です。
 - Choice WC4: 推奨どおり直接受け付け、`forecast()` と正規化を共有。明示拒否案は、必要状態が stats fit にあり、既存 dispatch も adapter していたため採らない。
 - Choice WC7: stats fit は Box-Cox 変換なしとして扱い、fit の sigma2 と状態を使用。lambda は null とし、逆 Box-Cox 経路に入れない。
 
