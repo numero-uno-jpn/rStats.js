@@ -322,6 +322,12 @@ describe("warning inventory baseline (WA6)", () => {
         values[name] = value!;
         return value!;
       });
+      const patternMatches = warningPatternMatchCountForTest(sample);
+      if (Object.keys(values).length > 0 || patternMatches > 0) {
+        expect(patternMatches).toBe(1);
+        expect(warningPatternMatchIdForTest(sample)).toBe(id);
+        expect(warningPatternCaptureCountForTest(sample)).toBe(Object.keys(values).length);
+      }
       for (let localeIndex = 0; localeIndex < warningAuditLocales.length; localeIndex++) {
         const locale = warningAuditLocales[localeIndex]!;
         const dictionary = warningAuditDictionaries[localeIndex]!;
