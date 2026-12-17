@@ -223,7 +223,7 @@ describe("warning inventory baseline (WA6)", () => {
     const typedTemplates = Object.values(warningTemplates).filter((message) => /\{[A-Za-z][A-Za-z0-9]*\}/.test(message));
     expect(typedTemplates.length).toBeGreaterThan(0);
     for (const template of typedTemplates) {
-      const sample = template.replace(/\{[A-Za-z][A-Za-z0-9]*\}/g, "2");
+      const sample = template.replace(/\{([A-Za-z][A-Za-z0-9]*)\}/g, (_match, name: string) => name === "encoding" ? "UTF-16LE" : name === "what" ? "beta" : "2");
       expect(warningPatternMatchCountForTest(sample)).toBe(1);
     }
   });
