@@ -35,7 +35,7 @@ type VariableClassification = {
 };
 const variableClassification = JSON.parse(
   readFileSync(new URL("../experiments/w147/a/warning-variable-classification.json", import.meta.url), "utf8"),
-) as { recordCount: number; records: VariableClassification[] };
+) as { recordCount: number; classificationCounts: Record<string, number>; records: VariableClassification[] };
 
 type SourceClassificationRecord = InventoryRecord & {
   classification: string;
@@ -193,6 +193,13 @@ describe("warning inventory baseline (WA6)", () => {
   it("classifies every variable-origin inventory position exactly once", () => {
     const expected = inventory.filter((item) => item.kind === "variable");
     const actual = variableClassification.records;
+    const actualCounts = Object.fromEntries(
+      [...new Set(actual.map((item) => item.classification))].sort().map((classification) => [
+        classification,
+        actual.filter((item) => item.classification === classification).length,
+      ]),
+    );
+    expect(actualCounts).toEqual(variableClassification.classificationCounts);
     expect(variableClassification.recordCount).toBe(expected.length);
     expect(actual).toHaveLength(expected.length);
     const key = (item: { file: string; line: number; function: string | null; text: string }) =>
@@ -219,6 +226,13 @@ describe("warning inventory baseline (WA6)", () => {
 
   it("classifies all 365 warning inventory source positions exactly once", () => {
     const actual = sourceClassification.records;
+    const actualCounts = Object.fromEntries(
+      [...new Set(actual.map((item) => item.classification))].sort().map((classification) => [
+        classification,
+        actual.filter((item) => item.classification === classification).length,
+      ]),
+    );
+    expect(actualCounts).toEqual(sourceClassification.classificationCounts);
     expect(sourceClassification.recordCount).toBe(365);
     expect(actual).toHaveLength(365);
     expect(sourceClassification.kindCounts).toEqual({ literal: 189, template: 88, variable: 88 });
