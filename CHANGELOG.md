@@ -11,7 +11,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 ### Added
 
-- **Warning translation at the display boundary.** `translateWarning()` translates exact catalogued warning messages in the eight built-in locales; `format()`, `print()` and `toBlocks()` translate only warning lists. Unknown messages and all source result/handler warnings remain unchanged. The initial catalogue is being expanded against the 1.47.0 warning inventory.
+- **Warning translation at the display boundary.** `translateWarning()` translates exact catalogued warning messages in the eight built-in locales; `format()`, `print()` and `toBlocks()` translate only warning lists. Unknown messages and all source result/handler warnings remain unchanged.
 
 ### Fixed
 
