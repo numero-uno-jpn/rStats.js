@@ -650,3 +650,9 @@
 - `test/warningInventory.test.ts` の末尾を `it` と `describe` が別々に閉じる形へ修正した。これはコードの目視再確認で発見したもので、TypeScript compiler の実行確認ではない。
 - 変更後の tsc / Vitest は未実行。次の check で必ず確認する。A / WA6 は未完了。
 - クリーンルーム確認: 根拠は本リポジトリの warningInventory.test.ts のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
+### 区切り A-69: 型付き代表文・8辞書の静的再照合
+
+- 現行 HEAD の catalog と pattern を読み取り、全305 template の placeholder 名に代表値を代入した完成文を108 pattern と照合した。動的文はすべて自身の ID の pattern にちょうど1件だけ一致し、capture 数も placeholder 数と一致した。誤一致・未一致は0件。
+- 8 locale 辞書を再集計し、すべて305 key、catalog との不足・余剰0、空訳0、placeholder 名集合の不一致0を確認した。英語辞書305件はすべて正規 template と完全一致した。
+- これは GitHub 上のソースを対象とした静的照合であり、TypeScript compiler / Vitest の実行ではない。全件翻訳試験を含む現行 HEAD の tsc / Vitest / runtime audit は未実行。A / WA6 は未完了。
+- クリーンルーム確認: 根拠は本リポジトリの warning catalog、pattern、8 locale 辞書と試験のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
