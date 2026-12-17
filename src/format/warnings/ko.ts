@@ -305,4 +305,9 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "models.clm.singular-hessian-relative-not-met": "(1) 헤시안이 수치적으로 특이합니다. 모수를 유일하게 결정할 수 없습니다.\n추가 정보: 절대 수렴 기준은 충족했지만 상대 기준은 충족하지 못했습니다",
   "models.glm-nb.alternation-limit": "교대 반복 한도에 도달했습니다",
   "models.clm.non-increasing-thresholds": "모든 임계값이 증가하는 것은 아닙니다. 적합 결과가 유효하지 않습니다.",
+  "models.clm.scale-gradient-nonconvergence": "{term}: 모델이 수렴하지 않았습니다 (최대 |grad| = {value}, 허용값 = {ratio})",
+  "models.levels.unknown-key": "levels의 키 '{parameter}'는 데이터 열도 수식 변수도 아니므로 사용되지 않습니다",
+  "htest.chisq.approximation-may-be-incorrect": "카이제곱 근사가 부정확할 수 있습니다",
+  "htest.fisher.mean-relative-difference": "평균 상대 차이: {value}",
+  "htest.fisher.mean-absolute-difference": "평균 절대 차이: {value}",
 };
