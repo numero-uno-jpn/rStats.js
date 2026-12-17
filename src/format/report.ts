@@ -102,9 +102,8 @@ function effectText(effect: unknown, digits: number, markdown: boolean, d: Dict)
     if (isNum(effect.ciLow) && isNum(effect.ciHigh)) {
       const level = get(effect, "ci");
       const lower = number(effect.ciLow, digits), upper = number(effect.ciHigh, digits);
-      out.push(level === undefined
-        ? d.ciNoLevel.replace("{lower}", lower).replace("{upper}", upper) + " for " + name
-        : d.effectCi.replace("{name}", name).replace("{level}", number(level * 100, 0)).replace("{lower}", lower).replace("{upper}", upper));
+      out.push((level === undefined ? d.effectCiNoLevel : d.effectCi).replace("{name}", name)
+        .replace("{level}", number((level ?? 0) * 100, 0)).replace("{lower}", lower).replace("{upper}", upper));
     }
     return out;
   }
@@ -122,7 +121,7 @@ function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
     return finish(s, d);
   }
   if (!isNum(x.statistic) || !Number.isFinite(x.statistic) || typeof x.statisticName !== "string" || !isPValue(x.pValue)) throw new TypeError(d.unsupported);
-  const corrName = typeof x.estimateNames === "string" ? x.estimateNames : "";
+  const corrName = estimateName;
   const correlation = typeof x.method === "string" && /correlation/i.test(x.method) &&
     isNum(x.estimate) && ["cor", "correlation", "rho", "tau"].includes(corrName);
   if (correlation) {
@@ -145,8 +144,8 @@ function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
   if (isNums(x.confInt) && x.confInt.length === 2) {
     const paired = typeof x.method === "string" && /paired/i.test(x.method);
     const meanDifference = paired || /difference/i.test(estimateName);
-    sentence += d.comma + (meanDifference && get(x, "confLevel") !== undefined
-      ? d.meanDiffCi.replace("{level}", number(get(x, "confLevel")! * 100, 0)).replace("{lower}", number(x.confInt[0]!, digits)).replace("{upper}", number(x.confInt[1]!, digits))
+    sentence += d.comma + (meanDifference
+      ? (get(x, "confLevel") === undefined ? d.meanDiffCiNoLevel : d.meanDiffCi).replace("{level}", number((get(x, "confLevel") ?? 0) * 100, 0)).replace("{lower}", number(x.confInt[0]!, digits)).replace("{upper}", number(x.confInt[1]!, digits))
       : ciText(x.confInt[0]!, x.confInt[1]!, get(x, "confLevel"), digits, d));
   }
   if (o.effectSize !== undefined && (!isObj(o.effectSize) || (o.effectSize.name !== "Cohens_d" && o.effectSize.name !== "Hedges_g"))) throw new TypeError("report(): an HTest requires a CohensDResult as effectSize");
@@ -182,7 +181,7 @@ function anova(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
             s += d.comma + pair[1] + " = " + number(row[k]!, digits, true);
             const levelCol = effect.colNames.indexOf("CI"), lowCol = effect.colNames.indexOf("CI_low"), highCol = effect.colNames.indexOf("CI_high");
             if (levelCol >= 0 && lowCol >= 0 && highCol >= 0 && isNum(row[levelCol]) && isNum(row[lowCol]) && isNum(row[highCol])) {
-              s += d.comma + ciText(row[lowCol]!, row[highCol]!, row[levelCol]!, digits, d) + " for " + pair[1];
+              s += d.comma + d.effectCi.replace("{name}", pair[1]).replace("{level}", number(row[levelCol]!, 0)).replace("{lower}", number(row[lowCol]!, digits)).replace("{upper}", number(row[highCol]!, digits));
             }
           }
         }
@@ -231,7 +230,7 @@ function meta(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: number
   if ([te, se, lo, hi, statistic, pv].some((v) => v === undefined) || !Number.isFinite(te!) || !Number.isFinite(se!) || !Number.isFinite(statistic!) || !isPValue(pv)) throw new TypeError(d.unsupported);
   const conv = (v: number): number => transform ? Math.exp(v) : v;
   const df = p === "random" ? x["df.random"] : null;
-  const stat = p === "random" && isNum(df) ? "t(" + dfNumber(df) + ")" : "z";
+  const stat = p === "random" && isNum(df) && Number.isFinite(df) ? "t(" + dfNumber(df) + ")" : "z";
   const level = get(x, "levelMa");
   let s = label + " = " + number(conv(te!), digits) + d.comma + "SE = " + number(se!, digits) +
     d.comma + statName(stat, markdown) + " = " + number(statistic!, digits);
