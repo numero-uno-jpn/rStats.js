@@ -856,3 +856,13 @@
 - TypeScript / Vitest は未実施。累計25 IDを登録し、残り90 shape・202種類は未登録。A は未完了。
 - 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
 - クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/models/rq.ts`、`src/models/rlm.ts`、`src/meta/metaextra.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-91: linalg / multivariate / meta / ETS の警告を追加
+
+- `src/linalg/chol.ts` の Cholesky 分解でランク不足・非正定値警告、`src/multivariate/classIntervals.ts` の bclust で jittering 警告、`src/meta/netmeta.ts` の netmeta / discomb で TE・seTE 欠損警告、`src/multivariate/dist.ts` の型変換で NA 導入警告を確認し、4つの固定文 ID を追加した。
+- `src/timeseries/ets.ts` の ETS で frequency 上限と damping に関する2警告を確認した。上限値は整数 placeholder とし、原文の `24` を保持する。
+- 6 ID を8辞書に追加し、`test/formatWarnings.test.ts` に6実例、frequency 値と TE / seTE の保持試験を追加した。runtime 監査由来 ID は31件。
+- TypeScript / Vitest は未実施。累計31 IDを登録し、残り84 shape・196種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/linalg/chol.ts`、`src/multivariate/classIntervals.ts`、`src/meta/netmeta.ts`、`src/multivariate/dist.ts`、`src/timeseries/ets.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
