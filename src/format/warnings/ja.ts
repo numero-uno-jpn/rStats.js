@@ -179,4 +179,10 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "io.delim.utf16-bom-encoding": "テキストはバイト順マークに基づき {encoding} として読み込みました",
   "io.delim.shift-jis-read-auto": "テキストは Shift_JIS として読み込みました（UTF-8 としては無効です）。日本語以外（中国語や韓国語など）の場合は、エンコーディング（\"GB18030\"、\"Big5\"、\"EUC-KR\"）を指定してください。",
   "io.delim.euc-jp-read-auto": "テキストは EUC-JP として読み込みました（UTF-8 としては無効で、Shift_JIS より EUC-JP に適合します）。日本語以外（中国語や韓国語など）の場合は、エンコーディング（\"GB18030\"、\"Big5\"、\"EUC-KR\"）を指定してください。",
+  "meta.rma-mv.r-matrix-extra-levels": "'R' 行列の '{term}' に対応するデータがありません。",
+  "meta.rma-mv.single-level-random-factor": "'random' 引数に水準が1つだけの因子があります。対応する 'sigma2' の値を 0 に固定しました。",
+  "meta.rma-mv.one-row-na-omitted": "NA を含む 1 行をモデルの当てはめから除外しました。",
+  "meta.rma-mv.rows-na-omitted": "NA を含む {count} 行をモデルの当てはめから除外しました。",
+  "meta.rma-mh.one-study-na-omitted": "NA を含む 1 件の研究をモデルの当てはめから除外しました。",
+  "meta.rma-mh.studies-na-omitted": "NA を含む {count} 件の研究をモデルの当てはめから除外しました。",
 };
