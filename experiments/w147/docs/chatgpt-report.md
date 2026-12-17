@@ -16,3 +16,48 @@
 - Check: awaiting the user's `experiments/ui-147/check-<番号>.md`; tests were not run here.
 - Clean-room confirmation: no R, R package, or GPL source was read, recalled, copied, displayed, or quoted. Only repository files and the supplied project instructions were used.
 
+## W2-2: Printing guide correction
+
+- Updated both English and Japanese tables: an aliased coefficient is printed as `NA`, not `NaN`, in rStats.js (since 1.44.2).
+- No executable code changed; documentation only.
+- Check: documentation reviewed against the requested 1.44.2 behavior; automated checks not run here.
+- Clean-room confirmation: no R, R package, or GPL source was read, recalled, copied, displayed, or quoted.
+
+## W2-3: Japanese API inline-code parity
+
+- Audited the exact inline-code contents, including embedded line breaks, for `ewma`, `qcc`, `ScheffePostHocResult.names`, and `mleConfint`.
+- Restored the two formula line breaks in `ewma` and `qcc`; removed the two Japanese-only code spans in `ScheffePostHocResult.names`; restored the line break inside `method:\n"spline"` for `mleConfint`.
+- Parsed the three edited JSON files and compared the ordered inline-code sequences: all four entries now match English exactly.
+- Check: JSON parsing and inline-code parity verified; the API translation test suite was not run here.
+- Clean-room confirmation: only repository JSON and the supplied translation rules were used; no R or GPL source was read, recalled, copied, displayed, or quoted.
+
+## W2-4: API glossary candidates
+
+- Added 85 consolidated entries to `docs/ja/api-glossary.md`; repeated candidates were merged and existing terms were not duplicated.
+- Marked 7 decisions `(要確認)`: person-time, inactive component, inactive treatments, transition (width, midpoint), wave (column), matched set, and training prefix.
+- Did not add candidates already covered by the glossary or an existing equivalent: coincident birthdays, distribution mode, trend (use the existing slope translation), heterogeneity, the repeated person-time and dissimilarity candidates, support (already 台), transition (merged), and seasonal frequency (merged with seasonal period).
+- Check: candidate count and glossary table were reviewed; no automated translation test was run here.
+- Clean-room confirmation: no R, R package, or GPL source was read, recalled, copied, displayed, or quoted.
+
+## W2-5: Format dictionaries and untranslated fixture
+
+- Translated `npar` in all six additional locales and changed Chinese `df` to 自由度; translated Spanish and Portuguese `offset` and `taper`.
+- Added the 18 requested terms to the seven non-English format dictionaries; the shared English dictionary remains the fallback. Added the six remaining labels (`rating`, `treatment`, `kept`, `internal`, `pivot`, `spec`) to the shared English labels and all seven non-English dictionaries.
+- Removed those 18 terms and 6 labels from `format-untranslated.json`. Static audit confirmed all requested keys exist in each locale and none remain in the fixture.
+- Kept Spanish `variables`, `control`, `singular`, `total` and Portuguese `singular`, `total` in their existing forms because these are valid standard cognates in those languages; German `df` remains the customary abbreviation.
+- Check: static key/fixture audit completed; format dictionary tests were not run here.
+- Clean-room confirmation: only this repository's dictionaries, fixtures, and glossary were used; no R or GPL source was read, recalled, copied, displayed, or quoted.
+
+## W2-6: Accuracy tolerances by area
+
+- Replaced the catch-all row with separate rows for GLM, other regression models, mixed models, survival, meta-analysis, multivariate analysis, time series, smoothing, and estimated marginal means.
+- Recorded the test-specific ranges and named exceptions from the corresponding tests (including NLS/MLE stopping differences, Paule-Mandel/EB, ill-conditioned cmdscale, Sammon, ARIMA forecasts, and transformed emmeans).
+- Check: tolerance values were cross-checked against the named test sources; tests were not run here.
+- Clean-room confirmation: only repository documentation and test files were inspected; no R, R package, or GPL source was read, recalled, copied, displayed, or quoted.
+
+## W6-8 and W6-9: rstats-ui follow-up
+
+- W6-9: added Simplified-Chinese punctuation normalization in `src/i18n.ts`: full-width parentheses and colon become half-width, while inline-code spans are preserved. Added a regression test in `test/ui-i18n.test.ts`.
+- W6-8 remains blocked: a recursive listing of the complete `chatgpt/ui-147` tree contains no `prop.mjs`. The log describes the `cohenES` sig-02 round-trip, but without the script or its exact assertion it is not safe to guess whether the intended correction is in the probe or the argument/default semantics.
+- Check: W6-9 source and test were reviewed statically; tests were not run here. W6-8 has not been changed.
+- Clean-room confirmation: only the rstats-ui repository and its committed log were used; no R or GPL source was read, recalled, copied, displayed, or quoted.
