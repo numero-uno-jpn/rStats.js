@@ -266,6 +266,26 @@ describe("translateWarning", () => {
     }
   });
 
+  it("translates readxl cell warnings with typed cell and content placeholders", () => {
+    const cases = [
+      ["Coercing boolean to numeric in B4 / R4C2", "B4 / R4C2"],
+      ["Expecting numeric in C7 / R7C3: got a date", "C7 / R7C3"],
+      ["Expecting numeric in D2 / R2C4: got 'not numeric'", "D2 / R2C4"],
+      ["Coercing text to numeric in E9 / R9C5: '123.45'", "E9 / R9C5"],
+      ["Coercing numeric to date in F3 / R3C6", "F3 / R3C6"],
+      ["Expecting date in G8 / R8C7: got boolean", "G8 / R8C7"],
+      ["Expecting logical in H5 / R5C8: got 'unknown'", "H5 / R5C8"],
+    ] as const;
+    for (const [message, cell] of cases) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        expect(translated).toContain(cell);
+      }
+    }
+  });
+
   it("translates a catalogued warning in every built-in locale", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
