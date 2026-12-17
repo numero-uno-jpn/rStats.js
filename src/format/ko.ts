@@ -7,6 +7,12 @@ import type { FormatLocale } from "./locale.js";
 import { copyLocale } from "./locale.js";
 
 const labels: Record<string, string> = {
+  rating: "평가",
+  treatment: "처치",
+  kept: "유지",
+  internal: "내부",
+  pivot: "피벗",
+  spec: "사양",
   pValue: "p 값",
   pvalue: "p 값",
   pval: "p 값",
