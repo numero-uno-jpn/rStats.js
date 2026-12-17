@@ -305,4 +305,9 @@ export const enWarnings: Readonly<Record<string, string>> = {
   "models.clm.singular-hessian-relative-not-met": "(1) Hessian is numerically singular: parameters are not uniquely determined \nIn addition: Absolute convergence criterion was met, but relative criterion was not met",
   "models.glm-nb.alternation-limit": "alternation limit reached",
   "models.clm.non-increasing-thresholds": "Not all thresholds are increasing: fit is invalid",
+  "models.clm.scale-gradient-nonconvergence": "{term}: Model failed to converge with max|grad| = {value} (tol = {ratio})",
+  "models.levels.unknown-key": "levels has the key '{parameter}', which is not a column of the data (nor a variable of the formula): it is not used",
+  "htest.chisq.approximation-may-be-incorrect": "Chi-squared approximation may be incorrect",
+  "htest.fisher.mean-relative-difference": "Mean relative difference: {value}",
+  "htest.fisher.mean-absolute-difference": "Mean absolute difference: {value}",
 };
