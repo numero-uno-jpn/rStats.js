@@ -220,11 +220,11 @@ describe("warning inventory baseline (WA6)", () => {
 
 
   it("requires every typed warning template to match exactly one pattern", () => {
-    const typedTemplates = Object.values(warningTemplates).filter((message) => /\{[A-Za-z][A-Za-z0-9]*\}/.test(message));
-    expect(typedTemplates.length).toBeGreaterThan(0);
-    for (const template of typedTemplates) {
+    for (const template of Object.values(warningTemplates)) {
+      const hasPlaceholders = /\{[A-Za-z][A-Za-z0-9]*\}/.test(template);
       const sample = template.replace(/\{([A-Za-z][A-Za-z0-9]*)\}/g, (_match, name: string) => name === "encoding" ? "UTF-16LE" : name === "what" ? "beta" : "2");
-      expect(warningPatternMatchCountForTest(sample)).toBe(1);
+      const matches = warningPatternMatchCountForTest(sample);
+      if (hasPlaceholders || matches > 0) expect(matches).toBe(1);
     }
   });
 
