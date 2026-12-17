@@ -25,4 +25,10 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "io.delim.incomplete-final-line": "发现不完整的末尾行",
   "io.delim.eof-in-quoted-string": "文件在带引号的字符串中途结束",
   "io.delim.header-colnames-length": "表头与 'col.names' 的长度不同",
+  "io.delim.windows1252-fallback": "文本在 UTF-8、Shift_JIS 和 EUC-JP 中均有过多无效字节，因此按 windows-1252 读取",
+  "io.delim.incomplete-header-line": "readTableHeader 检测到不完整的末尾行",
+  "io.readxl.date-before-1900": "不支持 1900 年之前的日期，已插入 NA",
+  "io.readxl.impossible-1900-leap-day": "1900-02-29 是无效日期时间，已插入 NA",
+  "io.readxl.date-out-of-range": "日期超出日期时间的表示范围，已插入 NA",
+  "io.haven.windows1252-fallback": "这些字符串在 UTF-8、Shift_JIS 和 EUC-JP 中均有过多无效字节，因此按 windows-1252 读取",
 };
