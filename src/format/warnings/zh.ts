@@ -138,7 +138,6 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "models.coxme.integrated-likelihood-nonconvergence": "积分似然最大化未能收敛",
   "models.formula.response-dropped": "响应变量出现在公式右侧，已将其删除",
   "models.glm-anova.theta-not-reestimated": "检验时未重新估计 'theta'",
-  "models.glmnb.alternation-limit": "已达到交替迭代上限",
   "models.lmer-test.rank-deficient-contrast": "对比矩阵秩亏，检验结果可能受到影响",
   "models.mixed-simulate.parameters-unspecified": "setParams() 中有些参数未指定",
   "models.mle.start-outside-constraints": "起始值不满足约束条件",
@@ -305,7 +304,6 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "htest.polycor.inadmissible-negative-correlation": "不允许的相关系数已设为 -0.9999",
   "models.clm.singular-hessian": "(1) Hessian 在数值上是奇异的：参数无法唯一确定",
   "models.clm.singular-hessian-relative-not-met": "(1) Hessian 在数值上是奇异的：参数无法唯一确定\n附加信息：满足了绝对收敛标准，但未满足相对标准",
-  "models.glm.null-deviance-no-convergence": "用于计算零偏差的拟合未能收敛——请增大 'maxit'？",
   "models.glm-nb.alternation-limit": "已达到交替迭代上限",
   "models.clm.non-increasing-thresholds": "并非所有阈值都递增：拟合结果无效。",
 };
