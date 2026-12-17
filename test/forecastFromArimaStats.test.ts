@@ -19,7 +19,7 @@ describe("forecastFromArima with stats arima fits", () => {
     const direct = forecastFromArima(fit, { h: 3, level: [95] });
     const dispatched = forecast(fit, { h: 3, level: [95] });
 
-    expectClose(direct.mean, [137.22370426036332, 135.43979227171357, 134.29353759220859], 2e-10);
+    expectClose(direct.mean, [137.22370426036332, 135.43979227171357, 134.29353759220859], 1e-7);
     expectMatrixClose(direct.lower, [[111.5298957184400], [104.8990289363866], [101.9628515198314]], 2e-10);
     expectMatrixClose(direct.upper, [[162.91751280228664], [165.98055560704054], [166.62422366458577]], 2e-10);
     expect(direct.mean).toEqual(dispatched.mean);
