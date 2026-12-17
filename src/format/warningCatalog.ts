@@ -922,8 +922,8 @@ const warningPatterns: readonly WarningPattern[] = [
     expression: /^(\d+) of the (\d+) replicates have no statistic \(a resample with no spread at the observed difference\): left out of the p-values$/,
     placeholders: [{ name: "omitted", kind: "integer" }, { name: "total", kind: "integer" }],
   },
-  { id: "models.clm.scale-gradient-nonconvergence", expression: /^([^:]+): Model failed to converge with max\\|grad\\| = ([^ ]+) \\(tol = ([^)]+)\\)$/, placeholders: [{ name: "term", kind: "identifier" }, { name: "value", kind: "numeric-text" }, { name: "ratio", kind: "numeric-text" }] },
-  { id: "models.levels.unknown-key", expression: /^levels has the key '([^']+)', which is not a column of the data \\(nor a variable of the formula\\): it is not used$/, placeholders: [{ name: "parameter", kind: "identifier" }] },
+  { id: "models.clm.scale-gradient-nonconvergence", expression: /^([^:]+): Model failed to converge with max\|grad\| = ([^ ]+) \(tol = ([^)]+)\)$/, placeholders: [{ name: "term", kind: "identifier" }, { name: "value", kind: "numeric-text" }, { name: "ratio", kind: "numeric-text" }] },
+  { id: "models.levels.unknown-key", expression: /^levels has the key '([^']+)', which is not a column of the data \(nor a variable of the formula\): it is not used$/, placeholders: [{ name: "parameter", kind: "identifier" }] },
   { id: "htest.fisher.mean-relative-difference", expression: /^Mean relative difference: (.+)$/, placeholders: [{ name: "value", kind: "numeric-text" }] },
   { id: "htest.fisher.mean-absolute-difference", expression: /^Mean absolute difference: (.+)$/, placeholders: [{ name: "value", kind: "numeric-text" }] },
 ];
