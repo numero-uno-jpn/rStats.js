@@ -103,3 +103,13 @@
 - カタログは40 ID。残る literal / template / variable の全件分類と、動的テンプレート照合、runtime/TSDoc collector は未完了。A 完了とは扱わない。
 - tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、全辞書キー、翻訳試験を確認する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、設計書、TypeScript の警告生成箇所、既存辞書とテストのみ。
+
+
+### 区切り A-9: 平滑化・最適化の固定警告
+
+- inventory と src/smoothing/{loess,smoothSpline}.ts、src/optim/{nlm,optim}.ts の発生箇所を確認し、固定警告7 distinct を追加した。span/enp.target の競合、重複 x を用いた交差検証、gradient の不整合、最適化手法と bounds/control の制約、整数範囲への変換警告を含む。
+- Nelder-Mead の1次元警告は改行と引用符を保持し、全8 locale で関数名・手法名・引数名を保持した。
+- 8 locale の辞書と formatWarnings.test.ts を更新し、7文すべての原文照合と非英語 locale 翻訳を追加した。
+- カタログは47 ID。残る literal / template / variable の全件分類、動的テンプレート照合、runtime/TSDoc collector は未完了。A 完了とは扱わない。
+- tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、全辞書キー、翻訳試験を確認する。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、設計書、TypeScript の警告生成箇所、既存辞書とテストのみ。
