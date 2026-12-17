@@ -354,4 +354,8 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "htest.tost.standardized-difference-undefined": "当 x 或 y 为常数时，配对相关性未定义，因此标准化差异的标准误和区间为 NaN",
   "models.loglin.nonconvergence": "算法未能收敛",
   "htest.multiple-comparisons.ties-z-quantiles-corrected": "存在并列值。已针对并列值校正 z 分位数。",
+  "multivariate.lda.empty-group": "组 {group} 为空",
+  "linalg.matrix.nonempty-zero-extent": "为零维矩阵提供了非空数据",
+  "models.aov-ez.singular-error-ssp": "误差 SSP 矩阵 {term} 为 {value} (或处于数据舍入误差范围内)：不进行球形校正 (p 值未校正)",
+  "timeseries.holt.damped-requires-optimal-init": "阻尼 Holt 方法需要最优初始化",
 };
