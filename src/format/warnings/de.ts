@@ -354,4 +354,8 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "htest.tost.standardized-difference-undefined": "Standardfehler und Intervall der standardisierten Differenz sind NaN: Die Korrelation der Paare ist undefiniert, wenn x oder y konstant ist",
   "models.loglin.nonconvergence": "Der Algorithmus ist nicht konvergiert",
   "htest.multiple-comparisons.ties-z-quantiles-corrected": "Bindungen sind vorhanden. Die z-Quantile wurden für Bindungen korrigiert.",
+  "multivariate.lda.empty-group": "Gruppe {group} ist leer",
+  "linalg.matrix.nonempty-zero-extent": "Nichtleere Daten für eine Matrix mit Ausdehnung null",
+  "models.aov-ez.singular-error-ssp": "Die Fehler-SSP-Matrix von {term} ist {value} (oder liegt auf dem Rundungsniveau der Daten): keine Sphärizitätskorrekturen (die p-Werte sind unkorrigiert)",
+  "timeseries.holt.damped-requires-optimal-init": "Die gedämpfte Holt-Methode erfordert eine optimale Initialisierung",
 };
