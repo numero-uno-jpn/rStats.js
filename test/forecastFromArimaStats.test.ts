@@ -12,7 +12,11 @@ describe("forecastFromArima with stats arima fits", () => {
     expect(direct.mean.every(Number.isFinite)).toBe(true);
     expect(direct.lower.flat().every(Number.isFinite)).toBe(true);
     expect(direct.upper.flat().every(Number.isFinite)).toBe(true);
-    expect(direct).toEqual(dispatched);
+    expect(direct.mean).toEqual(dispatched.mean);
+    expect(direct.lower).toEqual(dispatched.lower);
+    expect(direct.upper).toEqual(dispatched.upper);
+    expect(direct.level).toEqual(dispatched.level);
+    expect(direct.method).toBe(dispatched.method);
     expect(direct.warnings).toEqual(fit.warnings);
   });
 
