@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { warningPatternMatchCountForTest, warningTemplates } from "../src/format/warningCatalog.js";
+import { warningPatternCaptureCountForTest, warningPatternMatchCountForTest, warningTemplates } from "../src/format/warningCatalog.js";
 import { enWarnings } from "../src/format/warnings/en.js";
 import { jaWarnings } from "../src/format/warnings/ja.js";
 import { zhWarnings } from "../src/format/warnings/zh.js";
@@ -219,12 +219,15 @@ describe("warning inventory baseline (WA6)", () => {
   });
 
 
-  it("requires every typed warning template to match exactly one pattern", () => {
+  it("requires every typed warning template to match exactly one pattern with one capture per placeholder", () => {
     for (const template of Object.values(warningTemplates)) {
-      const hasPlaceholders = /\{[A-Za-z][A-Za-z0-9]*\}/.test(template);
+      const placeholderNames = [...new Set([...template.matchAll(/\{([A-Za-z][A-Za-z0-9]*)\}/g)].map((match) => match[1]!))];
       const sample = template.replace(/\{([A-Za-z][A-Za-z0-9]*)\}/g, (_match, name: string) => name === "encoding" ? "UTF-16LE" : name === "what" ? "beta" : "2");
       const matches = warningPatternMatchCountForTest(sample);
-      if (hasPlaceholders || matches > 0) expect(matches).toBe(1);
+      if (placeholderNames.length > 0 || matches > 0) {
+        expect(matches).toBe(1);
+        expect(warningPatternCaptureCountForTest(sample)).toBe(placeholderNames.length);
+      }
     }
   });
 
