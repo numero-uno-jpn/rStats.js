@@ -21,6 +21,23 @@ describe("translateWarning", () => {
     expect(translateWarning("", localeJa())).toBe("");
   });
 
+  it("translates matching and mediation warnings in every built-in locale", () => {
+    const messages = [
+      "replace==FALSE, but there are more (weighted) treated obs than control obs.  Some treated obs will not be matched.  You may want to estimate ATC instead.",
+      "replace==FALSE, but there are more (weighted) control obs than treated obs.  Some control obs will not be matched.  You may want to estimate ATT instead.",
+      "'Match' object contains no valid matches (probably because of the caliper or the exact option).",
+      "'robustSE' is ignored for nonparametric bootstrap",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        expect(translated.length).toBeGreaterThan(0);
+      }
+    }
+  });
+
   it("translates the auto-ARIMA warnings in every built-in locale", () => {
     const messages = [
       "Guerrero's method for selecting a Box-Cox parameter (lambda) is given for strictly positive data.",
