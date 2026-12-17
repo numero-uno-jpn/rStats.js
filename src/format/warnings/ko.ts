@@ -310,4 +310,6 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "htest.chisq.approximation-may-be-incorrect": "카이제곱 근사가 부정확할 수 있습니다",
   "htest.fisher.mean-relative-difference": "평균 상대 차이: {value}",
   "htest.fisher.mean-absolute-difference": "평균 절대 차이: {value}",
+  "models.mixed.bootstrap-runs-failed": "부트스트랩 실행에 실패했습니다 ({count}/{total})",
+  "linalg.lu.exact-singular-matrix": "LAPACK 루틴 '{method}'에서 행렬이 정확히 특이합니다. U[i,i]={value}, i={iteration}",
 };
