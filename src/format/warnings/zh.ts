@@ -358,4 +358,6 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "linalg.matrix.nonempty-zero-extent": "为零维矩阵提供了非空数据",
   "models.aov-ez.singular-error-ssp": "误差 SSP 矩阵 {term} 为 {value} (或处于数据舍入误差范围内)：不进行球形校正 (p 值未校正)",
   "timeseries.holt.damped-requires-optimal-init": "阻尼 Holt 方法需要最优初始化",
+  "linalg.kappa.norm-fallback": "此处不支持 norm=\"{norm}\"；将使用 norm=\"1\"",
+  "models.aov-ez.multiple-observations-aggregated": "每个设计单元有多个观测值，使用 fun_aggregate = mean 聚合数据。\n如需关闭此警告，请显式传入 fun_aggregate = mean。",
 };
