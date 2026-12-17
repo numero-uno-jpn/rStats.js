@@ -2,6 +2,10 @@
 
 ## 1.47.0 - Unreleased
 
+### Added
+
+- `format()`, `toBlocks()` and `print()` accept `exponentiate: "auto" | "always" | "never"` for meta-analysis effect estimates and confidence limits. The deprecated `backtransf` option remains an alias; specifying both is an error.
+
 ### Changed
 
 - `glmSummary` retains the fitted family, null and residual deviances, their degrees of freedom, AIC and iteration count; `format()` prints these fit statistics after the coefficient table.
