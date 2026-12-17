@@ -9,6 +9,10 @@ describe("1.47.0 APA report", () => {
     expect(report(x)).toBe("Welch's t(10.42) = 2.74, p = .021, 95% CI [0.12, 1.63].");
     expect(report({ ...x, pValue: 0.0009 })).toContain("p < .001");
     expect(report({ ...x, pValue: 0.001 })).toContain("p = .001");
+    expect(report({ ...x, pValue: 0.0095 }, { pDigits: 2 })).toContain("p = .01");
+    expect(report({ ...x, pValue: 0.0009 }, { pDigits: 2 })).toContain("p < .001");
+    expect(report({ ...x, confLevel: undefined })).toContain("CI [0.12, 1.63]");
+    expect(report({ ...x, confLevel: undefined })).not.toContain("95%");
     expect(report(x, { locale: localeJa() })).toContain("Welch の t(10.42)");
   });
 
@@ -32,6 +36,7 @@ describe("1.47.0 APA report", () => {
       rowNames: ["group", "Residuals"], table: [[2, 20, 10, 4.31, 0.03], [18, 42, 2.33, NaN, NaN]] };
     const es = { colNames: ["Eta2_partial", "CI", "CI_low", "CI_high"], rowNames: ["group"], table: [[0.32, 0.95, 0.10, 0.55]], warnings: [] };
     expect(report(x, { effectSize: es })).toContain("F(2, 18) = 4.31, p = .030, η²p = .32");
+    expect(report(x, { effectSize: es })).toContain("95% CI for η²p [0.10, 0.55]");
   });
 
   it("attaches only an explicitly supplied standardized effect size and italicizes APA symbols in Markdown", () => {
@@ -73,6 +78,21 @@ describe("1.47.0 APA report", () => {
       lower: [1.02], upper: [1.75], confLevel: 0.9 };
     expect(report(x)).toContain("HR = 1.34");
     expect(report(x)).toContain("90% CI [1.02, 1.75]");
+    expect(report({ ...x, confLevel: undefined })).toContain("CI [1.02, 1.75]");
+    expect(report({ ...x, confLevel: undefined })).not.toContain("95%");
+  });
+
+  it("uses the dedicated dictionaries for all eight locales without changing decimal points", () => {
+    const x = { method: "Welch Two Sample t-test", statistic: 2.74, statisticName: "t", parameter: 10.42,
+      parameterName: "df", pValue: 0.021, confInt: [0.12, 1.63], confLevel: 0.95 };
+    const cases = [["zh", "置信区间"], ["ko", "신뢰구간"], ["es", "IC"], ["de", "KI"], ["fr", "IC"], ["pt", "IC"]];
+    for (const [tag, phrase] of cases) {
+      const locale = { tag, labels: {}, messages: {}, terms: {} };
+      const out = report(x, { locale });
+      expect(out).toContain(phrase);
+      expect(out).toContain("0.12");
+      expect(out).toContain("0.021");
+    }
   });
 
   it("rejects unsupported shapes and invalid precision options", () => {
