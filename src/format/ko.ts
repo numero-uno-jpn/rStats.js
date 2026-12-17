@@ -129,6 +129,7 @@ const labels: Record<string, string> = {
   nrow: "행",
   cols: "열",
   columns: "열",
+  colNames: "열 이름",
   linearPredictors: "선형 예측자",
   linearPredictor: "선형 예측자",
   sigma2: "sigma²",
