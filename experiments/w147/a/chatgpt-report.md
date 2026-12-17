@@ -63,3 +63,14 @@
 - 変更ファイル: `test/warningInventory.test.ts`。
 - 表示境界・警告発生条件・handler の契約は変更していない。テストはこの実行環境では実行していない。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠はこのリポジトリの inventory、設計書、実装のみ。
+
+### 区切り A-5: inventory 由来の追加警告と8言語辞書
+
+- カタログに autoArima の固定警告 5 件を追加: Guerrero/Box-Cox の正値条件、季節差分の重複、過剰な差分回数、alpha の下限・上限補正。
+- causal.match / causal.mediate から固定警告 4 件を追加: treated/control の不均衡による未マッチ (2型)、有効な Match がない場合、ノンパラメトリック bootstrap で robustSE を無視する場合。
+- 追加した9 IDは en/ja/zh-Hans/ko/es/de/fr/pt-BR の全辞書に同じキーで登録。既存の完全一致 lookup による照合を使い、警告生成元や handler は変更していない。
+- `test/formatWarnings.test.ts` に9件の全 locale 翻訳・英語原文維持のテストを追加。既存の8 locale の辞書キー一致チェックも全件適用される。
+- 変更ファイル: `src/format/warningCatalog.ts`、`src/format/warnings/{en,ja,zh,ko,es,de,fr,pt}.ts`、`test/formatWarnings.test.ts`。
+- **残作業を明記:** inventory の literal 166 distinct / template 84 distinct の全件登録はまだ終わっていない。現カタログは既存12 ID + 今回9 ID。テンプレートの型付き placeholder 照合、variable 由来の完成文41件の登録、365 record 全件の一意分類、全 Vitest/TSDoc runtime collector は未完了。したがって A および WA6 は未完了であり、完了とは報告しない。
+- この環境では Vitest / tsc を実行できていない。check-5 は今回の変更前の基準結果であり、今回の変更後に合格したとは主張しない。次の check で型・辞書・翻訳試験を再実行する必要がある。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、設計書、TypeScript の警告生成箇所と既存テストのみ。
