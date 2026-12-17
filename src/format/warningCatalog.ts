@@ -973,6 +973,8 @@ function translatePatternWithPatterns(
   patterns: readonly WarningPattern[],
 ): string {
   if (dictionary === undefined) return message;
+  const exactId = warningIds.get(message);
+  if (exactId !== undefined) return dictionary[exactId] ?? message;
   const matches = patterns.filter((pattern) => pattern.expression.test(message));
   if (matches.length !== 1) return message;
   const pattern = matches[0]!;
