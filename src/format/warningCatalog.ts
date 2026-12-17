@@ -44,6 +44,19 @@ const dictionaries: Readonly<Record<string, Readonly<Record<string, string>>>> =
   "pt-BR": ptWarnings,
 };
 
+const expectedIds = Object.keys(warningTemplates).sort();
+for (const [tag, dictionary] of Object.entries(dictionaries)) {
+  const actualIds = Object.keys(dictionary).sort();
+  if (actualIds.length !== expectedIds.length || actualIds.some((id, i) => id !== expectedIds[i])) {
+    throw new Error(`Warning dictionary "${tag}" does not have the complete catalogue key set`);
+  }
+}
+for (const id of expectedIds as WarningId[]) {
+  if (dictionaries.en[id] !== warningTemplates[id]) {
+    throw new Error(`English warning dictionary differs from template for "${id}"`);
+  }
+}
+
 /**
  * Translates a complete warning from the built-in catalogue. Unknown or ambiguous text is returned unchanged.
  * The warning passed to this function is not modified in the result or in the warning handler.
