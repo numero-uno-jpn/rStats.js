@@ -63,8 +63,8 @@
     },
     {
       "file": "src/causal/weightit.ts",
-      "line": 468,
-      "function": "trimWeights",
+      "line": 469,
+      "function": null,
       "kind": "template",
       "text": "`at` must be less than ${n}, the number of units. Weights will not be trimmed.",
       "classification": "typed-template",
@@ -123,7 +123,7 @@
     },
     {
       "file": "src/causal/weightit.ts",
-      "line": 516,
+      "line": 517,
       "function": "trimWeights",
       "kind": "template",
       "text": "`at` must be less than ${rows.length}, the number of units for which treat is not ${fit.focal}. Weights will not be trimmed.",
