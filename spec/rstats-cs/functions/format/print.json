@@ -607,6 +607,7 @@
   "verification": {
     "tests": [
       "test/format.test.ts",
+      "test/formatWarnings.test.ts",
       "test/warningAudit.validate.test.ts"
     ],
     "fixtures": [],
