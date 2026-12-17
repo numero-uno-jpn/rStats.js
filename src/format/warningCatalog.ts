@@ -317,6 +317,7 @@ export const warningTemplates = {
   "models.clm.singular-hessian-relative-not-met": "(1) Hessian is numerically singular: parameters are not uniquely determined \nIn addition: Absolute convergence criterion was met, but relative criterion was not met",
   "models.glm.null-deviance-no-convergence": "fitting to calculate the null deviance did not converge -- increase 'maxit'?",
   "models.glm-nb.alternation-limit": "alternation limit reached",
+  "models.clm.non-increasing-thresholds": "Not all thresholds are increasing: fit is invalid",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
