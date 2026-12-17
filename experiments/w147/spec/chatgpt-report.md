@@ -16,3 +16,4 @@
 - `aovSummary` の各 overload に要約を追加した。ほか、一覧が要約不足としている一部 overload は、ソース上ですでに対応する TSDoc が宣言直前にあるため重複追加せず、check の結果で判断する。
 - check: 依頼者による `check-1.md` はまだ未受領。型・試験・日本語 API・仕様検査は実行していない。次の作業は check-1 のコミット上から開始する。
 - クリーンルーム確認: このリポジトリ内の TypeScript、TSDoc、一覧・指示書のみを参照した。R、R パッケージ、GPL ソースは閲覧・想起・引用していない。ウェブ検索も行っていない。
+- 追加の自己点検: `manyOneUTest` の `@param options` が別関数用の options 型を参照していたため、実際の公開シグネチャ `ManyOneTestOptions` に修正した。
