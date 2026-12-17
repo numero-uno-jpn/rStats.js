@@ -254,4 +254,11 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "io.delim.wide-record-many": "{lines}에 {columns}개 열보다 많은 필드가 있어 {added} 열을 추가했습니다",
   "io.delim.short-record-one": "{lines}의 필드가 {columns}개보다 적어 나머지를 결측값으로 읽었습니다(fill과 동일).",
   "io.delim.short-record-many": "{lines}의 필드가 {columns}개보다 적어 나머지를 결측값으로 읽었습니다(fill과 동일).",
+  "io.delim.bad-column-value-one": "열 {column}: {lines}의 값 1개가 {type}이 아니어서 NA로 읽었습니다",
+  "io.delim.bad-column-values-many": "열 {column}: {lines}의 값 {count}개가 {type}이 아니어서 NA로 읽었습니다",
+  "io.delim.missing-row-names": "{lines}의 행 이름이 누락되어 \"NA\"로 읽었습니다",
+  "io.delim.repeated-row-names-no-more": "행 이름이 중복되어 고유하게 변경했습니다({changes})",
+  "io.delim.repeated-row-names-more": "행 이름이 중복되어 고유하게 변경했습니다({changes}, 그 외 {more}개)",
+  "io.delim.unicode-twin-column-names": "모양이 같은 열 이름의 유니코드 형식(NFC 및 NFD)이 다릅니다: {names}. 별도로 유지합니다.",
+  "io.delim.unicode-twin-column-values": "열 '{column}': 모양이 같은 값의 유니코드 형식(NFC 및 NFD)이 다릅니다: {values}. 별도로 유지합니다.",
 };
