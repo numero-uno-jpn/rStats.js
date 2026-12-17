@@ -812,3 +812,15 @@
 - TypeScript / Vitest は未実行。累計14 IDを登録し、残り101 shape・213種類は未登録。A は未完了。
 - 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
 - クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/linalg/ops.ts`、既存 catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-87: contrast 警告と変数名付き警告を追加
+
+- `src/models/modelMatrix.ts` の `modelMatrix` (行 334–346) が、formula に存在しない contrast 名を `variable '…' is absent, its contrast will be ignored` として出力することを確認し、`models.contrasts.variable-absent` を追加した。変数名は identifier として保持する。
+- 監査 group 38–41 の `g:` / `x1:` prefix は、既存の閾値警告または今回追加した degenerate Hessian 警告の前置きである。`models.warning.prefixed` を追加し、prefix を保持しながら内側の警告を再翻訳する。既存の gradient pattern は特定形を優先し、prefix pattern との二重一致を避ける。
+- `models.clm.gradient-nonconvergence` は gradient / tolerance を保持する内側 pattern、`models.clm.degenerate-hessian` は固定文として登録した。既存の `models.clm.non-increasing-thresholds` はそのまま再利用する。
+- 再帰翻訳 helper は、内側の文が動的 pattern だけでなく固定文カタログにある場合も翻訳するよう修正した。これにより counted wrapper と variable prefix の双方で、固定文の内側も翻訳される。
+- 4 ID を8辞書に追加し、`test/formatWarnings.test.ts` に変数名付き警告3例の試験を追加した。runtime 監査由来 ID は18件。
+- TypeScript / Vitest は未実施。累計18 IDを登録し、残り97 shape・209種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/models/modelMatrix.ts`、`src/models/clm.ts` の警告形式、既存の閾値警告、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
