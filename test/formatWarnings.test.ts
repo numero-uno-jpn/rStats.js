@@ -697,4 +697,14 @@ describe("translateWarning", () => {
     }
   });
 
+
+  it("translates readxl text warnings when the captured cell content is empty", () => {
+    const message = "Coercing text to numeric in A1: ''";
+    for (const locale of locales) {
+      const translated = translateWarning(message, locale);
+      expect(translated).not.toBe(message);
+      expect(translated).toContain("''");
+    }
+  });
+
 });
