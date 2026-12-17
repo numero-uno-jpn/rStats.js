@@ -25,4 +25,10 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "io.delim.incomplete-final-line": "불완전한 마지막 행이 발견되었습니다",
   "io.delim.eof-in-quoted-string": "따옴표로 묶인 문자열 안에서 파일 끝에 도달했습니다",
   "io.delim.header-colnames-length": "헤더와 'col.names'의 길이가 다릅니다",
+  "io.delim.windows1252-fallback": "텍스트는 UTF-8, Shift_JIS, EUC-JP 모두에서 유효하지 않은 바이트가 너무 많아 windows-1252로 읽었습니다",
+  "io.delim.incomplete-header-line": "readTableHeader에서 불완전한 마지막 행이 발견되었습니다",
+  "io.readxl.date-before-1900": "1900년 이전의 지원되지 않는 날짜를 NA로 대체했습니다",
+  "io.readxl.impossible-1900-leap-day": "존재할 수 없는 1900-02-29 날짜/시간을 NA로 대체했습니다",
+  "io.readxl.date-out-of-range": "날짜/시간 표현 범위를 벗어난 날짜를 NA로 대체했습니다",
+  "io.haven.windows1252-fallback": "문자열은 UTF-8, Shift_JIS, EUC-JP 모두에서 유효하지 않은 바이트가 너무 많아 windows-1252로 읽었습니다",
 };
