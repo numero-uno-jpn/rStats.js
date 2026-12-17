@@ -118,4 +118,11 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "models.lmer-anova.mixed-reml": "일부 모형은 REML = TRUE로 적합되었고 일부는 그렇지 않습니다",
   "models.multinom.separation-no-maximum": "적합 확률이 수치상 0 또는 1입니다. 데이터가 분리되어 우도의 최댓값이 존재하지 않습니다.",
   "models.multinom.newton-nonconvergence": "Newton 반복이 수렴하지 않았습니다. 데이터가 분리되어 우도의 최댓값이 존재하지 않을 수 있습니다.",
+  "descriptive.density.weights-not-normalized": "sum(weights) != 1  -- 실제 밀도를 얻을 수 없습니다",
+  "descriptive.density.bandwidth-ignores-weights": "대역폭 선택에 'weights'를 사용하지 않습니다",
+  "descriptive.density.collapse-duplicate-grid": "중복된 'x' 값을 고유한 값으로 통합합니다",
+  "descriptive.qcc.binomial-rounded-arl": "이항분포의 이산성으로 인해 제2종 오류의 일부 계산값을 반올림했습니다. 따라서 일부 ARL 값은 의미가 없을 수 있습니다.",
+  "descriptive.qcc.poisson-rounded-arl": "포아송 분포의 이산성으로 인해 제2종 오류의 일부 계산값을 반올림했습니다. 따라서 일부 ARL 값은 의미가 없을 수 있습니다.",
+  "descriptive.qcc.target-outside-specification": "목표값이 규격 한계 내에 있지 않습니다...",
+  "descriptive.qcc.default-chart-type": "차트 'type'이 지정되지 않아 \"xbar\"로 가정합니다",
 };
