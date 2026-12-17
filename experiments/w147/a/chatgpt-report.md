@@ -396,3 +396,11 @@
 - `test/formatWarnings.test.ts` に全 locale の照合試験を追加した。辞書キー完全一致の初期化検査も適用される。
 - この変更後の tsc / Vitest は未実行。次の check で構文・型・辞書キー・翻訳試験を確認する。WA6 および A は未完了。
 - クリーンルーム確認: 根拠は本リポジトリの inventory、`src/models/clm.ts`、既存辞書とテストのみ。
+
+
+### 区切り A-40: trend test の改行後インデントを原文と一致
+
+- `src/htest/trendTests.ts` の `NOT_EXACT` と `TIES` は改行後に半角スペースを含む。既存の warningTemplates / 英語辞書 / テスト入力はその空白を落としていたため、実際の警告文字列は完全一致 lookup に一致せず翻訳されない状態だった。
+- warningTemplates と en / ja / zh-Hans / ko / es / de / fr / pt-BR の辞書で、改行後の先頭空白を原文構造に合わせて保持した。テスト入力も実際の生成文字列と同じに修正した。
+- 変更後の tsc / Vitest は未実行。次の check で型・辞書キー・翻訳試験を確認する。A / WA6 は未完了。
+- クリーンルーム確認: 根拠は本リポジトリの `src/htest/trendTests.ts`、warning catalog、locale 辞書とテストのみ。
