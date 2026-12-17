@@ -68,6 +68,18 @@ describe("translateWarning", () => {
     }
   });
 
+  it("translates audited encoding and spreadsheet date warnings in every built-in locale", () => {
+    const messages = ["the text is not UTF-8, Shift_JIS or EUC-JP (too many bytes invalid in each); it was read as windows-1252","incomplete final line found by readTableHeader","NA inserted for an unsupported date prior to 1900","NA inserted for impossible 1900-02-29 datetime","NA inserted for a date beyond the range of date-times","the strings are not UTF-8, Shift_JIS or EUC-JP (too many bytes invalid in each); they were read as windows-1252"];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        expect(translated.length).toBeGreaterThan(0);
+      }
+    }
+  });
+
   it("translates a catalogued warning in every built-in locale", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
