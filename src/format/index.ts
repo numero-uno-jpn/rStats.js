@@ -22,6 +22,7 @@ export type { Block, Text } from "./ir.js";
 export type { FormatLocale } from "./locale.js";
 export { localeJa } from "./ja.js";
 export { localeEn } from "./locale.js";
+export { report, type ReportOptions, type ReportStyle, type ReportEffectSize } from "./report.js";
 
 /**
  * Options of {@link format} and {@link print}.
