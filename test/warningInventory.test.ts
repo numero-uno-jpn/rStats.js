@@ -177,7 +177,7 @@ describe("warning inventory baseline (WA6)", () => {
       "'rlm' failed to converge in ",
     ]);
     const unclassifiedLiterals = [...sourceMessages].filter(
-      (message) => !Object.values(warningTemplates).includes(message) && !sourceFragments.has(message),
+      (message) => !(Object.values(warningTemplates) as readonly string[]).includes(message) && !sourceFragments.has(message),
     );
     expect(unclassifiedLiterals).toEqual([]);
     expect([...sourceFragments].filter((message) => !sourceMessages.has(message))).toEqual([]);
