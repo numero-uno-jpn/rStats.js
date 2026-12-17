@@ -1,0 +1,64 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it, vi } from "vitest";
+import { format, localeJa, print, toBlocks, translateWarning, type FormatLocale } from "../src/entries/format.js";
+
+type RuntimeWarning = { message: string; source: string };
+const auditPath = process.env.RSTATS_WARNING_AUDIT_PATH;
+const shouldValidate = process.env.RSTATS_WARNING_AUDIT_VALIDATE === "1";
+const locales: FormatLocale[] = [
+  localeJa(),
+  { tag: "zh-Hans", labels: {}, messages: {}, terms: {} },
+  { tag: "ko", labels: {}, messages: {}, terms: {} },
+  { tag: "es", labels: {}, messages: {}, terms: {} },
+  { tag: "de", labels: {}, messages: {}, terms: {} },
+  { tag: "fr", labels: {}, messages: {}, terms: {} },
+  { tag: "pt-BR", labels: {}, messages: {}, terms: {} },
+];
+
+function intentionalEnglish(source: string, message: string): boolean {
+  // CLM's optimiser message is arbitrary external text; the wrapper is deliberately not translated.
+  // The (-1) prefix is retained with the arbitrary optimiser message by its registered typed template.
+  return source === "clm" && (message.startsWith("(-1) ") || /^[^:]+: .+/.test(message));
+}
+
+describe("runtime warning audit", () => {
+  it.skipIf(!shouldValidate)("translates and displays every warning emitted by the full Vitest run", () => {
+    if (auditPath === undefined) throw new Error("RSTATS_WARNING_AUDIT_PATH is required");
+    const records = readFileSync(auditPath, "utf8").split(/\r?\n/).filter(Boolean).map((line) => JSON.parse(line) as RuntimeWarning);
+    expect(records.length).toBeGreaterThan(0);
+    const unique = [...new Map(records.map((r) => [JSON.stringify([r.source, r.message]), r])).values()];
+    const untranslated: string[] = [];
+    const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
+    try {
+      for (const { source, message } of unique) {
+        expect(message.length).toBeGreaterThan(0);
+        for (const locale of locales) {
+          const translated = translateWarning(message, locale);
+          expect(typeof translated).toBe("string");
+          expect(translated.length).toBeGreaterThan(0);
+          if (translated === message && !intentionalEnglish(source, message)) {
+            untranslated.push(`${source}: ${message}`);
+          }
+
+          const blocks = toBlocks({ warnings: [message] }, { locale });
+          const warningList = blocks.find((block) =>
+            block.type === "list" && typeof block.title === "object" &&
+            "label" in block.title && block.title.label === "warnings",
+          );
+          expect(warningList?.type).toBe("list");
+          if (warningList?.type === "list") expect(warningList.items).toEqual([translated]);
+
+          const formatted = format({ warnings: [message] }, { locale });
+          expect(formatted).toContain(translated);
+          log.mockClear();
+          print({ warnings: [message] }, { locale });
+          expect(log).toHaveBeenCalledTimes(1);
+          expect(log).toHaveBeenCalledWith(formatted);
+        }
+      }
+    } finally {
+      log.mockRestore();
+    }
+    expect(untranslated).toEqual([]);
+  });
+});
