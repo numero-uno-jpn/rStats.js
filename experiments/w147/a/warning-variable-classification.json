@@ -1,0 +1,994 @@
+{
+  "schemaVersion": 1,
+  "sourceInventory": "experiments/w147/warnings-inventory.json",
+  "recordCount": 88,
+  "classificationCounts": {
+    "forwarded-warning": 44,
+    "constant-warning-reference": 30,
+    "non-warning-documentation": 1,
+    "non-warning-api-parameter": 1,
+    "branch-selector": 1,
+    "variable-held-fixed-warning": 1,
+    "dynamic-warning-reference": 10
+  },
+  "records": [
+    {
+      "file": "src/causal/mediate.ts",
+      "line": 412,
+      "function": "mediate",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/causal/mediate.ts",
+      "line": 514,
+      "function": "aligned",
+      "kind": "variable",
+      "text": "RANK_DEFICIENT",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "causal.mediate.rank-deficient-prediction"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/causal/weightit.ts",
+      "line": 405,
+      "function": "weightit",
+      "kind": "variable",
+      "text": "NOT_CONVERGED",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "causal.weightit.not-converged-glm",
+        "causal.weightit.not-converged-cbps",
+        "causal.weightit.not-converged-ipt",
+        "causal.weightit.not-converged-ebal"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/multivariate/classIntervals.ts",
+      "line": 444,
+      "function": "dpihWidth",
+      "kind": "variable",
+      "text": "COARSE",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "multivariate.class-intervals.coarse-grid"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/multivariate/lda.ts",
+      "line": 399,
+      "function": "lda",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/io/haven.ts",
+      "line": 483,
+      "function": "readSas",
+      "kind": "variable",
+      "text": "WRONG_UTF8",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "io.haven.declared-utf8-invalid"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/io/haven.ts",
+      "line": 610,
+      "function": "readSav",
+      "kind": "variable",
+      "text": "WRONG_UTF8",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "io.haven.declared-utf8-invalid"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/io/haven.ts",
+      "line": 733,
+      "function": "readDta",
+      "kind": "variable",
+      "text": "WRONG_UTF8",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "io.haven.declared-utf8-invalid"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/internal/warnings.ts",
+      "line": 49,
+      "function": "currentHandler",
+      "kind": "variable",
+      "text": "source",
+      "classification": "non-warning-documentation",
+      "targetWarningIds": [],
+      "rationale": "JSDoc example token naming the handler source argument; no warning value is emitted here."
+    },
+    {
+      "file": "src/internal/warnings.ts",
+      "line": 146,
+      "function": "warn",
+      "kind": "variable",
+      "text": "message",
+      "classification": "non-warning-api-parameter",
+      "targetWarningIds": [],
+      "rationale": "The message parameter of warn(); this token is not a warning value."
+    },
+    {
+      "file": "src/optim/constrOptim.ts",
+      "line": 139,
+      "function": "constrOptim",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/optim/optim.ts",
+      "line": 747,
+      "function": "optim",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/meta/metaextra.ts",
+      "line": 172,
+      "function": "metaSubgroup",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/meta/rmaGlmm.ts",
+      "line": 237,
+      "function": "prepare",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/meta/rmaGlmm.ts",
+      "line": 242,
+      "function": "prepare",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/meta/rmaGlmm.ts",
+      "line": 445,
+      "function": "rmaGlmm",
+      "kind": "variable",
+      "text": "m",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/meta/rmaGlmm.ts",
+      "line": 477,
+      "function": "rmaGlmm",
+      "kind": "variable",
+      "text": "m",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/meta/rmaGlmm.ts",
+      "line": 509,
+      "function": "rmaGlmm",
+      "kind": "variable",
+      "text": "m",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/meta/rmaMh.ts",
+      "line": 235,
+      "function": "prepare",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/meta/rmaMv.ts",
+      "line": 1033,
+      "function": "rmaMv",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/bradleyterry.ts",
+      "line": 316,
+      "function": "btm",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/bradleyterry.ts",
+      "line": 349,
+      "function": "btm",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/clm.ts",
+      "line": 618,
+      "function": "clmFit",
+      "kind": "variable",
+      "text": "relativeNotMet",
+      "classification": "branch-selector",
+      "targetWarningIds": [
+        "models.clm.singular-hessian",
+        "models.clm.singular-hessian-relative-not-met"
+      ],
+      "rationale": "Boolean selector chooses one of two fixed warning strings; it is not displayed."
+    },
+    {
+      "file": "src/models/clm.ts",
+      "line": 661,
+      "function": "clmFit",
+      "kind": "variable",
+      "text": "message",
+      "classification": "variable-held-fixed-warning",
+      "targetWarningIds": [
+        "models.clm.non-increasing-thresholds"
+      ],
+      "rationale": "Variable holds a fixed warning emitted when thresholds are not increasing."
+    },
+    {
+      "file": "src/models/coxme.ts",
+      "line": 808,
+      "function": "fitCoxme",
+      "kind": "variable",
+      "text": "wm",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/emmeans.ts",
+      "line": 1380,
+      "function": "biasOf",
+      "kind": "variable",
+      "text": "NO_SIGMA",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.emmeans.no-valid-sigma"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/models/emmeans.ts",
+      "line": 1385,
+      "function": "biasOf",
+      "kind": "variable",
+      "text": "RECYCLE",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.emmeans.recycle-length"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/models/formulaExpr.ts",
+      "line": 262,
+      "function": "exprVariables",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/gee.ts",
+      "line": 839,
+      "function": "geeglmFit",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/gee.ts",
+      "line": 841,
+      "function": "geeglmFit",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/glm.ts",
+      "line": 951,
+      "function": "fitModel",
+      "kind": "variable",
+      "text": "m",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/glm.ts",
+      "line": 964,
+      "function": "fitModel",
+      "kind": "variable",
+      "text": "m",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/glmAnova.ts",
+      "line": 88,
+      "function": "rowOf",
+      "kind": "variable",
+      "text": "m",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/glmAnova.ts",
+      "line": 261,
+      "function": "glmAnovaScaled",
+      "kind": "variable",
+      "text": "m",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/glmNb.ts",
+      "line": 794,
+      "function": "glmNb",
+      "kind": "variable",
+      "text": "m",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/glmNb.ts",
+      "line": 796,
+      "function": "glmNb",
+      "kind": "variable",
+      "text": "NO_OVERDISPERSION",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.glm-nb.no-overdispersion"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/models/glmer.ts",
+      "line": 698,
+      "function": "fitGlmer",
+      "kind": "variable",
+      "text": "m",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/glmer.ts",
+      "line": 699,
+      "function": "fitGlmer",
+      "kind": "variable",
+      "text": "m",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/glmer.ts",
+      "line": 708,
+      "function": "fitGlmer",
+      "kind": "variable",
+      "text": "SEPARATION_WARNING",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.glmer.separation-warning"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/models/glmer.ts",
+      "line": 716,
+      "function": "fitGlmer",
+      "kind": "variable",
+      "text": "VCOV_FALLBACK",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.glmer.vcov-fallback"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/models/glmerStructure.ts",
+      "line": 162,
+      "function": "glmerStructure",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/glmnet.ts",
+      "line": 771,
+      "function": "glmnetScalar",
+      "kind": "variable",
+      "text": "pastPmax",
+      "classification": "dynamic-warning-reference",
+      "targetWarningIds": [
+        "models.glmnet.pmax-exceeded"
+      ],
+      "rationale": "Helper/variable constructs the warning text; target IDs identify exact or typed-pattern translations."
+    },
+    {
+      "file": "src/models/glmnet.ts",
+      "line": 1157,
+      "function": "glmnetMultinomial",
+      "kind": "variable",
+      "text": "pastPmax",
+      "classification": "dynamic-warning-reference",
+      "targetWarningIds": [
+        "models.glmnet.pmax-exceeded"
+      ],
+      "rationale": "Helper/variable constructs the warning text; target IDs identify exact or typed-pattern translations."
+    },
+    {
+      "file": "src/models/glmnet.ts",
+      "line": 1361,
+      "function": "cvGlmnetMultinomial",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/glmnet.ts",
+      "line": 1374,
+      "function": "cvGlmnetMultinomial",
+      "kind": "variable",
+      "text": "GROUPED_ENFORCED",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.glmnet.grouped-enforced"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/models/glmnet.ts",
+      "line": 1500,
+      "function": "cvGlmnet",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/glmnet.ts",
+      "line": 1523,
+      "function": "cvGlmnet",
+      "kind": "variable",
+      "text": "GROUPED_ENFORCED",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.glmnet.grouped-enforced"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/models/lm.ts",
+      "line": 214,
+      "function": "lmFormulaFit",
+      "kind": "variable",
+      "text": "PERFECT_FIT",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.lm.perfect-fit"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/models/lmerAnova.ts",
+      "line": 159,
+      "function": "anovaOfFit",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/lmerTest.ts",
+      "line": 566,
+      "function": "lmerContest",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/mixedBoot.ts",
+      "line": 338,
+      "function": "bootInterval",
+      "kind": "variable",
+      "text": "EXTREME_ORDER_WARNING",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.mixed-bootstrap.extreme-order-statistics"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/models/mixedConfint.ts",
+      "line": 635,
+      "function": "confintLmerImpl",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/mixedConfint.ts",
+      "line": 762,
+      "function": "confintGlmer",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/mixedPredict.ts",
+      "line": 466,
+      "function": "predictModel",
+      "kind": "variable",
+      "text": "SE_WARNING",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.mixed-predict.se-approximation"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/models/mle.ts",
+      "line": 152,
+      "function": "mle",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/modelMatrix.ts",
+      "line": 420,
+      "function": "design",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/modelMatrix.ts",
+      "line": 421,
+      "function": "design",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/rmst2.ts",
+      "line": 467,
+      "function": "rmst2",
+      "kind": "variable",
+      "text": "INVALID_STATUS",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.survreg.invalid-status-na"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/models/rq.ts",
+      "line": 761,
+      "function": "rqFit",
+      "kind": "variable",
+      "text": "NONUNIQUE",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.rq.nonunique-solution"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/models/step.ts",
+      "line": 409,
+      "function": "addWarnings",
+      "kind": "variable",
+      "text": "m",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/step.ts",
+      "line": 478,
+      "function": "dropRows",
+      "kind": "variable",
+      "text": "m",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/survival.ts",
+      "line": 843,
+      "function": "survfitArrays",
+      "kind": "variable",
+      "text": "INFINITE_RMEAN",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.survival.infinite-restricted-mean"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/models/survivalFormula.ts",
+      "line": 136,
+      "function": "survValues",
+      "kind": "variable",
+      "text": "INVALID_STATUS",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.survreg.invalid-status-na"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/htest/effectSize.ts",
+      "line": 118,
+      "function": "standardizedDifference",
+      "kind": "variable",
+      "text": "TWO_VALUES_WARNING",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "htest.effect-size.two-unique-values"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/htest/effectSize.ts",
+      "line": 119,
+      "function": "standardizedDifference",
+      "kind": "variable",
+      "text": "NA_WARNING",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "htest.effect-size.missing-values"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/htest/mcreg.ts",
+      "line": 1152,
+      "function": "mcreg",
+      "kind": "variable",
+      "text": "noConvergence",
+      "classification": "dynamic-warning-reference",
+      "targetWarningIds": [
+        "htest.mcreg.nonconvergence-iterations"
+      ],
+      "rationale": "Helper/variable constructs the warning text; target IDs identify exact or typed-pattern translations."
+    },
+    {
+      "file": "src/htest/mcreg.ts",
+      "line": 1196,
+      "function": "mcreg",
+      "kind": "variable",
+      "text": "noConvergence",
+      "classification": "dynamic-warning-reference",
+      "targetWarningIds": [
+        "htest.mcreg.nonconvergence-iterations"
+      ],
+      "rationale": "Helper/variable constructs the warning text; target IDs identify exact or typed-pattern translations."
+    },
+    {
+      "file": "src/htest/multiclassRoc.ts",
+      "line": 142,
+      "function": "multiclassRoc",
+      "kind": "variable",
+      "text": "m",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/htest/pairwise.ts",
+      "line": 247,
+      "function": "pairwiseWilcoxTest",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/htest/pairwise.ts",
+      "line": 312,
+      "function": "pairwisePropTest",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/htest/polycor.ts",
+      "line": 517,
+      "function": "polychor",
+      "kind": "variable",
+      "text": "removedWarning",
+      "classification": "dynamic-warning-reference",
+      "targetWarningIds": [
+        "htest.polycor.one-row-zero-marginal",
+        "htest.polycor.rows-zero-marginals",
+        "htest.polycor.one-column-zero-marginal",
+        "htest.polycor.columns-zero-marginals"
+      ],
+      "rationale": "Helper/variable constructs the warning text; target IDs identify exact or typed-pattern translations."
+    },
+    {
+      "file": "src/htest/polycor.ts",
+      "line": 523,
+      "function": "polychor",
+      "kind": "variable",
+      "text": "removedWarning",
+      "classification": "dynamic-warning-reference",
+      "targetWarningIds": [
+        "htest.polycor.one-row-zero-marginal",
+        "htest.polycor.rows-zero-marginals",
+        "htest.polycor.one-column-zero-marginal",
+        "htest.polycor.columns-zero-marginals"
+      ],
+      "rationale": "Helper/variable constructs the warning text; target IDs identify exact or typed-pattern translations."
+    },
+    {
+      "file": "src/htest/polycor.ts",
+      "line": 560,
+      "function": "polychor",
+      "kind": "variable",
+      "text": "inadmissibleWarning",
+      "classification": "dynamic-warning-reference",
+      "targetWarningIds": [
+        "htest.polycor.inadmissible-positive-correlation",
+        "htest.polycor.inadmissible-negative-correlation",
+        "htest.polycor.initial-correlation-bounded"
+      ],
+      "rationale": "Helper/variable constructs the warning text; target IDs identify exact or typed-pattern translations."
+    },
+    {
+      "file": "src/htest/polycor.ts",
+      "line": 685,
+      "function": "polyserial",
+      "kind": "variable",
+      "text": "inadmissibleWarning",
+      "classification": "dynamic-warning-reference",
+      "targetWarningIds": [
+        "htest.polycor.inadmissible-positive-correlation",
+        "htest.polycor.inadmissible-negative-correlation",
+        "htest.polycor.initial-correlation-bounded"
+      ],
+      "rationale": "Helper/variable constructs the warning text; target IDs identify exact or typed-pattern translations."
+    },
+    {
+      "file": "src/htest/rocTest.ts",
+      "line": 505,
+      "function": "rocTest",
+      "kind": "variable",
+      "text": "m",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/htest/rocVar.ts",
+      "line": 673,
+      "function": "twoCurves",
+      "kind": "variable",
+      "text": "m",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/htest/tTOST.ts",
+      "line": 448,
+      "function": "tostCore",
+      "kind": "variable",
+      "text": "SMD_NOTE",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "htest.tost.smd-bound-warning"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/htest/tTOST.ts",
+      "line": 449,
+      "function": "tostCore",
+      "kind": "variable",
+      "text": "ZERO_NOTE",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "htest.tost.equivalence-interval-excludes-zero"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/htest/tTOST.ts",
+      "line": 471,
+      "function": "tostCore",
+      "kind": "variable",
+      "text": "MET_NOTE",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "htest.tost.met-higher-error-rate"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/htest/testFormula.ts",
+      "line": 53,
+      "function": "plainTerms",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/htest/tostExtra.ts",
+      "line": 210,
+      "function": "logTOST",
+      "kind": "variable",
+      "text": "metNote",
+      "classification": "dynamic-warning-reference",
+      "targetWarningIds": [
+        "htest.tost.met-higher-error-rate"
+      ],
+      "rationale": "Helper/variable constructs the warning text; target IDs identify exact or typed-pattern translations."
+    },
+    {
+      "file": "src/htest/tostExtra.ts",
+      "line": 488,
+      "function": "wilcoxTOST",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/htest/tostExtra.ts",
+      "line": 872,
+      "function": "bootTTOSTCore",
+      "kind": "variable",
+      "text": "MET_NOTE",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "htest.tost.met-higher-error-rate"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/htest/tostExtra.ts",
+      "line": 876,
+      "function": "bootTTOSTCore",
+      "kind": "variable",
+      "text": "EXTREME_NOTE",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.mixed-bootstrap.extreme-order-statistics"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/htest/trendTests.ts",
+      "line": 345,
+      "function": "jonckheereTest",
+      "kind": "variable",
+      "text": "TIES",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "htest.trend.ties"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/htest/trendTests.ts",
+      "line": 347,
+      "function": "jonckheereTest",
+      "kind": "variable",
+      "text": "NOT_EXACT",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "htest.trend.not-exact"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/htest/williams.ts",
+      "line": 245,
+      "function": "williamsTest",
+      "kind": "variable",
+      "text": "ratioWarning",
+      "classification": "dynamic-warning-reference",
+      "targetWarningIds": [
+        "htest.williams.ratio-outside-range"
+      ],
+      "rationale": "Helper/variable constructs the warning text; target IDs identify exact or typed-pattern translations."
+    },
+    {
+      "file": "src/descriptive/qcc.ts",
+      "line": 578,
+      "function": "fitQcc",
+      "kind": "variable",
+      "text": "GEOM_WARNING",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "descriptive.qcc.geometric-skew"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    }
+  ]
+}
