@@ -21,7 +21,7 @@ export const warningTemplates = {
   "numerics.non-finite-as-na": "treating non-finite values as NA",
   "meta.nan-produced": "NaNs produced",
   "statistics.zero-standard-deviation": "the standard deviation is zero",
-  "timeseries.dm.negative-variance": "Variance is negative. Try varestimator = bartlett. Proceeding with horizon h=1."
+  "timeseries.dm.negative-variance": "Variance is negative. Try varestimator = bartlett. Proceeding with horizon h=1.",
   "timeseries.auto-arima.guerrero-positive": "Guerrero's method for selecting a Box-Cox parameter (lambda) is given for strictly positive data.",
   "timeseries.auto-arima.multiple-seasonal-differences": "Having more than one seasonal differences is not recommended. Please consider using only one seasonal difference.",
   "timeseries.auto-arima.excessive-differences": "Having 3 or more differencing operations is not recommended. Please consider reducing the total number of differences.",
