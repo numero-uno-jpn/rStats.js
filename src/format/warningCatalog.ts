@@ -41,6 +41,15 @@ export const warningTemplates = {
   "io.readxl.impossible-1900-leap-day": "NA inserted for impossible 1900-02-29 datetime",
   "io.readxl.date-out-of-range": "NA inserted for a date beyond the range of date-times",
   "io.haven.windows1252-fallback": "the strings are not UTF-8, Shift_JIS or EUC-JP (too many bytes invalid in each); they were read as windows-1252",
+  "multivariate.ckmeans.min-exceeds-unique": "Min number of clusters is greater than the unique number of elements in\nthe input vector, both k.min and k.max are set to the number of\nunique number of input values.\n",
+  "multivariate.ckmeans.max-exceeds-unique": "Max number of clusters is greater than the unique number of\nelements in the input vector, and k.max is set to the number of\nunique number of input values.\n",
+  "multivariate.ckmeans.min-at-bound": "Min number of clusters used. Consider decreasing k!\n",
+  "multivariate.ckmeans.max-at-bound": "Max number of clusters used. Consider increasing k!\n",
+  "multivariate.class-intervals.missing-values": "var has missing values, omitted in finding classes",
+  "multivariate.class-intervals.n-exceeds-distinct": "n greater than number of different finite values\\nn reset to number of different finite values",
+  "multivariate.class-intervals.n-equals-distinct": "n same as number of different finite values\\neach different finite value is a separate class",
+  "multivariate.class-intervals.range-exceeds-breaks": "variable range greater than fixedBreaks",
+  "multivariate.class-intervals.large-n-sampling": "N is large, and some styles will run very slowly; sampling imposed",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
