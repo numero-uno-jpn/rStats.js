@@ -354,4 +354,8 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "htest.tost.standardized-difference-undefined": "x または y が定数の場合、ペアの相関は定義されないため、標準化差の標準誤差と信頼区間は NaN です",
   "models.loglin.nonconvergence": "アルゴリズムが収束しませんでした",
   "htest.multiple-comparisons.ties-z-quantiles-corrected": "同順位があります。z 分位点を同順位に対して補正しました",
+  "multivariate.lda.empty-group": "グループ {group} は空です",
+  "linalg.matrix.nonempty-zero-extent": "要素数 0 の行列に空でないデータが指定されています",
+  "models.aov-ez.singular-error-ssp": "誤差 SSP 行列 {term} は {value} です (またはデータの丸め誤差の範囲内です)。球面性補正は行われません (p 値は未補正です)",
+  "timeseries.holt.damped-requires-optimal-init": "減衰 Holt 法には最適な初期化が必要です",
 };
