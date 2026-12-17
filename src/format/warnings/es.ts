@@ -285,7 +285,6 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "htest.trend.ties": "Los datos de la muestra contienen empates.\nEl valor p se basa en la aproximación normal. Especifique nperm para obtener un valor p por permutación.",
   "descriptive.qcc.geometric-skew": "La distribución geométrica está bastante sesgada; es mejor establecer conf en el nivel de confianza requerido (0 < conf < 1) en lugar de usar un múltiplo de sigma.",
   "htest.tost.smd-bound-warning": "Advertencia: establecer el tipo de límite en SMD produce resultados sesgados.",
-  "htest.tost.extreme-order-statistics": "Se utilizaron estadísticos de orden extremos como extremos",
   "models.survival.infinite-restricted-mean": "La media restringida es NaN: el mayor tiempo es infinito (indique un 'rmean' finito)",
   "internal.event.invalid-status": "Valor de estado no válido; se convirtió a NA",
   "causal.weightit.all-same-weights": "Todos los pesos son iguales y no se recortarán.",
