@@ -40,4 +40,11 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "multivariate.class-intervals.n-equals-distinct": "n 等于不同有限值的数量\\n每个不同的有限值单独构成一组",
   "multivariate.class-intervals.range-exceeds-breaks": "变量范围超出 fixedBreaks",
   "multivariate.class-intervals.large-n-sampling": "N 很大，某些方法运行会非常缓慢；已强制采用抽样",
+  "smoothing.loess.span-and-enp-target": "同时指定了 'span' 和 'enp.target'；将使用 'span'",
+  "smoothing.spline.cv-nonunique-x": "'x' 值不唯一，交叉验证可能不可靠",
+  "optim.nlm.gradient-ignored": "提供的 gradient 长度或模式不正确，因此已忽略",
+  "optim.optim.bounds-method": "bounds 只能与 L-BFGS-B（或 Brent）方法一起使用",
+  "optim.optim.nelder-mead-1d": "一维 Nelder-Mead 优化不可靠：\n请改用 \"Brent\" 或直接调用 optimize()",
+  "optim.optim.lbfgsb-control-ignored": "L-BFGS-B 方法使用 'factr'（和 'pgtol'）而不是 'reltol' 和 'abstol'",
+  "optim.optim.integer-range-na": "转换为整数范围时产生了 NA",
 };
