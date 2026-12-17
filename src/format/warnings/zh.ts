@@ -377,7 +377,6 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "models.rlm.minimum-c": "'{argument}' 必须至少为 {value}；已忽略指定值",
   "meta.rma-glmm.model-not-relevant": "参数 '{argument}' 与此结局指标无关。",
   "meta.rma-glmm.experimental-measure": "'{measure}' 的使用仍属实验性质；请谨慎解读结果。",
-  "meta.rma-mv.nonpositive-sampling-variance": "存在抽样方差非正的结局。",
   "descriptive.medpolish.nonconvergence-one-iteration": "medpolish() 在 {count} 次迭代内未能收敛",
   "descriptive.medpolish.nonconvergence-iterations": "medpolish() 在 {count} 次迭代内未能收敛",
   "meta.rma.redundant-predictors-dropped": "已从模型中删除冗余预测变量。",
