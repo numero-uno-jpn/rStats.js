@@ -389,4 +389,9 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "smoothing.supsmu.nonfinite-observation-deleted": "1 Beobachtung mit NA, NaN oder Inf wurde entfernt",
   "multivariate.cmdscale.insufficient-positive-eigenvalues": "Nur {count} der ersten {total} Eigenwerte sind größer als {value}",
   "meta.discomb.components-not-identifiable": "Die folgenden Komponenten sind nicht eindeutig identifizierbar: {names}",
+  "numerics.integrate.nan-replaced-positive": "NA/NaN wurde durch den maximalen positiven Wert ersetzt",
+  "numerics.integrate.inf-replaced-positive": "Inf wurde durch den maximalen positiven Wert ersetzt",
+  "numerics.integrate.neg-inf-replaced-negative": "-Inf wurde durch den maximalen negativen Wert ersetzt",
+  "numerics.integrate.not-converged-one-iteration": "_NOT_ ist nach 1 Iteration nicht konvergiert",
+  "numerics.integrate.not-converged-iterations": "_NOT_ ist nach {count} Iterationen nicht konvergiert",
 };
