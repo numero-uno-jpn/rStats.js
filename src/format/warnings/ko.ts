@@ -12,4 +12,9 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "meta.nan-produced": "NaN이 생성되었습니다",
   "statistics.zero-standard-deviation": "표준편차가 0입니다",
   "timeseries.dm.negative-variance": "분산이 음수입니다. varestimator = bartlett을 시도하세요. 예측 구간 h=1로 계속합니다",
+  "timeseries.auto-arima.guerrero-positive": "Guerrero 방법으로 Box-Cox 매개변수(lambda)를 선택하려면 데이터가 모두 양수여야 합니다.",
+  "timeseries.auto-arima.multiple-seasonal-differences": "계절 차분을 두 번 이상 수행하는 것은 권장되지 않습니다. 계절 차분은 한 번만 수행하는 것이 좋습니다.",
+  "timeseries.auto-arima.excessive-differences": "차분을 3회 이상 수행하는 것은 권장되지 않습니다. 전체 차분 횟수를 줄이세요.",
+  "timeseries.auto-arima.alpha-below-minimum": "지정한 alpha가 최솟값보다 작아 alpha=0.01로 설정했습니다.",
+  "timeseries.auto-arima.alpha-above-maximum": "지정한 alpha가 최댓값보다 커 alpha=0.1로 설정했습니다.",
 };
