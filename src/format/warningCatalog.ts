@@ -496,6 +496,21 @@ const warningPatterns: readonly WarningPattern[] = [
     expression: /^'k' is bigger than 'n'!  Changing 'k' to (\d+)$/,
     placeholders: [{ name: "k", kind: "integer" }],
   },
+  {
+    id: "io.stata.alias-variable-singular",
+    expression: /^an alias variable \((.+)\): Stata 18's links to a variable in another frame, whose values are not in the file; read as missing$/,
+    placeholders: [{ name: "names", kind: "list" }],
+  },
+  {
+    id: "io.stata.alias-variables-plural",
+    expression: /^(\d+) alias variables \((.+)\): Stata 18's links to a variable in another frame, whose values are not in the file; read as missing$/,
+    placeholders: [{ name: "count", kind: "integer" }, { name: "names", kind: "list" }],
+  },
+  {
+    id: "io.stata.strl-format-release",
+    expression: /^the strL references are written as in format 118 \(2 \+ 6 bytes, as haven 2\.5\.5 writes format (.+)\), not as Stata's documentation of (.+) says \(3 \+ 5\); read that way$/,
+    placeholders: [{ name: "release", kind: "identifier" }, { name: "release", kind: "identifier" }],
+  },
 ];
 
 function translatePattern(message: string, dictionary: Readonly<Record<string, string>> | undefined): string {
