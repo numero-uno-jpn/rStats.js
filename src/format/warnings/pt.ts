@@ -218,7 +218,7 @@ export const ptWarnings: Readonly<Record<string, string>> = {
   "io.haven.invalid-sequence-singular": "As cadeias foram lidas como {encoding}, a codificação mais adequada; há 1 sequência inválida, lida como \"�\".",
   "io.haven.invalid-sequences-plural": "As cadeias foram lidas como {encoding}, a codificação mais adequada; há {count} sequências inválidas, lidas como \"�\".",
   "models.coxph.infinite-coefficient-list": "A log-verossimilhança convergiu antes da variável {variables}; o coeficiente pode ser infinito.",
-  "models.coxph.infinite-coefficient-kind": "A log-verossimilhança convergiu antes da variável {variables}; {what} pode ser infinito.",
+  "models.coxph.infinite-coefficient-kind": "A log-verossimilhança convergiu antes da variável {variables}; beta pode ser infinito.",
   "models.glm.no-informative-observations": "Não há observações informativas na iteração {iteration}",
   "models.glm.nonfinite-coefficients-iteration": "Coeficientes não finitos na iteração {iteration}",
   "models.glm-anova.model-nonconvergence": "O modelo {model} não convergiu: sua deviance não é a do ajuste de máxima verossimilhança",
