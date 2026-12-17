@@ -3,10 +3,11 @@
 // rewritten (test/fixtures/precleanroom-bits.json), and those of the new code once the differences are decided
 // against high-precision references (the group is then "settled"; experiments/precleanroom-<group>-differences.txt).
 // This test keeps them bit for bit, except the cases listed in `decided`.
-// The record is of one platform (the last bits of Math.log, Math.pow and the like differ between macOS and Linux), so
-// a group is compared only on the platform it was recorded on.
+// The record is of one platform and one major version of Node (the last bits of Math.log, Math.pow and the like differ
+// between macOS and Linux, and between the V8 of Node 22 and of Node 24), so a group is compared only where it was
+// recorded (before 1.47.0 only the platform was compared, and Node 22 on the Mac failed 4 tests of G1 and G5).
 import { readFileSync } from "node:fs";
-import { arch, platform } from "node:process";
+import { arch, platform, versions } from "node:process";
 import { describe, expect, it } from "vitest";
 import { outcome, precleanroomCases } from "./helpers/precleanroomCases.js";
 
@@ -14,6 +15,8 @@ interface Group {
   commit: string;
   settled?: boolean;
   platform: string;
+  /** The Node that recorded it (`v24.19.0`) */
+  node?: string;
   results: Record<string, unknown>;
 }
 const fixture = JSON.parse(readFileSync(new URL("./fixtures/precleanroom-bits.json", import.meta.url), "utf8")) as { groups: Record<string, Group> };
@@ -40,7 +43,8 @@ const inProgress: Record<string, readonly string[]> = {};
 
 const cases = precleanroomCases();
 for (const [group, rec] of Object.entries(fixture.groups)) {
-  const here = `${platform}-${arch}` === rec.platform;
+  const major = (v: string | undefined): string | undefined => v?.replace(/^v/, "").split(".")[0];
+  const here = `${platform}-${arch}` === rec.platform && (rec.node === undefined || major(rec.node) === major(versions.node));
   describe.skipIf(!here)(`${group} keeps the results of ${rec.commit}${rec.settled ? " (settled)" : ""}`, () => {
     const mine = cases.filter((c) => c.group === group);
     it("has the recorded cases", () => expect(mine.map((c) => c.name).sort()).toEqual(Object.keys(rec.results).sort()));
