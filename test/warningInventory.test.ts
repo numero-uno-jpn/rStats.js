@@ -217,6 +217,8 @@ const runtimeAuditWarningIds = new Set([
   "htest.equivalence.true-difference-null-side",
   "meta.escalc.large-smd",
   "htest.kendallw.coefficient-ties",
+  "models.anova.perfect-fit-unreliable",
+  "smoothing.supsmu.nonfinite-observations-deleted",
 ]);
 const warningTemplatesById: Readonly<Record<string, string>> = warningTemplates;
 
@@ -283,7 +285,7 @@ describe("warning inventory baseline (WA6)", () => {
   });
 
   it("registers the first WA6 runtime-audit warning families", () => {
-    expect(runtimeAuditWarningIds.size).toBe(97);
+    expect(runtimeAuditWarningIds.size).toBe(99);
     for (const id of runtimeAuditWarningIds) expect(warningTemplateIds.has(id)).toBe(true);
     expect(warningTemplates["models.levels.unknown-key"]).toContain("'{parameter}'");
     expect(warningTemplates["models.clm.scale-gradient-nonconvergence"]).toContain("{value}");
