@@ -327,4 +327,7 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "models.sandwich.hc-unstable-hat-values": "les covariances {type} sont numériquement instables lorsque les valeurs hat sont proches de {value} (non définies si elles valent exactement {value}) ; observations : {observations}",
   "models.lmer.zero-eigenvalues": "Le modèle n’a peut-être pas convergé : {count} valeurs propres sont proches de zéro : {message}",
   "models.lmer.zero-eigenvalue": "Le modèle n’a peut-être pas convergé : {count} valeur propre est proche de zéro : {message}",
+  "models.rq.non-positive-fis": "{count} fis non positifs",
+  "models.rlm.deterministic-search-incomplete": "la recherche S déterministe a examiné {fields} des {total} sous-ensembles élémentaires ; un point de départ à haut point de rupture n’est pas certifié",
+  "meta.observations-dropped-missing": "{count} observations ont été supprimées en raison de valeurs manquantes",
 };
