@@ -347,4 +347,11 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "htest.conover.ties-quantiles-corrected": "Hay empates. Se corrigieron los cuantiles para los empates.",
   "htest.nemenyi.ties-pvalues-uncorrected": "Hay empates; los valores p no están corregidos.",
   "htest.nemenyi.ties-chisq-corrected": "Hay empates. Se corrigió el estadístico chi-cuadrado para los empates.",
+  "htest.mcreg.resampling-x-identical": "todas las coordenadas x de la submuestra son idénticas; los coeficientes de la regresión {method} no están determinados",
+  "htest.mcreg.resampling-x-or-y-identical": "las coordenadas x o y de todos los puntos de la submuestra son idénticas; los coeficientes de la regresión {method} no están determinados",
+  "htest.mcreg.analytical-intercept-undefined": "el intervalo analítico del intercepto no está definido para estos datos (hay muy pocos puntos distintos o pendientes); sus límites son -Inf e Inf",
+  "htest.mcreg.analytical-slope-undefined": "el intervalo analítico de la pendiente no está definido para estos datos (hay muy pocos puntos distintos o pendientes); sus límites son -Inf e Inf",
+  "htest.tost.standardized-difference-undefined": "el error estándar y el intervalo de la diferencia estandarizada son NaN: la correlación de los pares no está definida cuando x o y es constante",
+  "models.loglin.nonconvergence": "el algoritmo no convergió",
+  "htest.multiple-comparisons.ties-z-quantiles-corrected": "Hay empates. Se corrigieron los cuantiles z para los empates.",
 };
