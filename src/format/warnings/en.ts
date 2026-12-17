@@ -347,4 +347,11 @@ export const enWarnings: Readonly<Record<string, string>> = {
   "htest.conover.ties-quantiles-corrected": "Ties are present. Quantiles were corrected for ties.",
   "htest.nemenyi.ties-pvalues-uncorrected": "Ties are present, p-values are not corrected.",
   "htest.nemenyi.ties-chisq-corrected": "Ties are present. Chi-sq was corrected for ties.",
+  "htest.mcreg.resampling-x-identical": "Resampling {method} regression: all x coordinates in subsample identical - regression coefficients undetermined!",
+  "htest.mcreg.resampling-x-or-y-identical": "Resampling {method} regression: x or y coordinates of all data points in subsample identical - regression coefficients undetermined!",
+  "htest.mcreg.analytical-intercept-undefined": "the analytical interval of the intercept is not defined for these data (too few distinct points or slopes): its limits are -Inf and Inf",
+  "htest.mcreg.analytical-slope-undefined": "the analytical interval of the slope is not defined for these data (too few distinct points or slopes): its limits are -Inf and Inf",
+  "htest.tost.standardized-difference-undefined": "the standard error and interval of the standardised difference are NaN: the correlation of the pairs is undefined where x or y is constant",
+  "models.loglin.nonconvergence": "algorithm did not converge",
+  "htest.multiple-comparisons.ties-z-quantiles-corrected": "Ties are present. z-quantiles were corrected for ties.",
 };
