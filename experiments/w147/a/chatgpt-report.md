@@ -2,15 +2,15 @@
 
 ## C4: stats の arima fit からの予測
 
-- 検査: Claude による `check-1` 待ち。実装コミットを push 後、この区切りの check 結果を受け取ってから A に進む。
-- 変更: `src/timeseries/forecastArima.ts` で `forecastFromArima` の入力を `ForecastArimaResult | ArimaResult` に拡張。forecast 固有欄を要求しない `ForecastInput` と正規化を追加し、stats fit は `series = x.slice()`、`lambda = null`、`biasadj = false`、`drift = false` とする。架空の AICc/BIC/fitted 値は作らない。
-- `src/timeseries/forecastDispatch.ts` の stats fit 用 adapter を除き、両 API が同じ経路を通るようにした。入力 fit は変更しない。
-- 将来の xreg 列数・各列の horizon、ARIMA order と状態空間行列の寸法、有限かつ非負の `sigma2` を検査し、不正状態を NaN 予測として通さず明示エラーにする。
-- 新規試験: `test/forecastFromArimaStats.test.ts`。直接 API と `forecast()` の予測一致、有限値、xreg 次元の不一致、状態行列の不正、fit の非変更を確認する。試験はこの環境では実行していない。
-- 公開 API: 既存の `forecastFromArima(fit, options)` が stats `arima()` の結果も受ける。新しい関数名は追加していない。
-- 表示例: stats fit を渡した `forecastFromArima(fit, { h: 3 })` は有限の `mean/lower/upper` を返す。英語の method 例: `ARIMA(1,0,0) with non-zero mean`。日本語アプリでは同じ数値結果を利用できる (予測 API 自体は表示文を生成しない)。
-- 誤りの台帳: `reliability/bugs.json` に TS1 として記録。CHANGELOG の 1.47.0 Unreleased にも記載。
-- Choice WC4: 推奨どおり直接受け付け、forecast dispatch と正規化を共有。他案の明示拒否は、必要状態が stats fit にすでに存在し、既存 dispatch も adapter していたため採らない。
-- Choice WC7: 計算値は変換せず、fit の `sigma2` と状態を使用。stats fit の lambda は null とし、予測値の逆 Box-Cox 経路を通さない。
+- check: **check-1 未受領**。この push の後に Claude の型・関連試験・API/仕様検査を依頼し、check 結果を受け取るまで A には進まない。
+- 公開 API: 既存の `forecastFromArima(fit, options)` が `ArimaResult` も受け付ける。追加関数名なし。stats fit は `series = x.slice()`、`lambda = null`、`biasadj = false`、`drift = false` として正規化。架空の AICc/BIC/fitted は作らない。
+- `forecast()` の stats fit 分岐も同じ正規化経路を使い、二重 adapter を除去。既存 `ForecastArimaResult` は同じ計算経路を維持。
+- 入力検査: ARIMA order、state-space の期待次元 (ARMA 状態長 + differencing 状態長)、状態値、共分散行列、sigma2、学習時 xreg の列長、将来 xreg の列数・horizon・有限値を確認。不正な状態や xreg を NaN 予測として通さず明示エラーにする。
+- 試験 `test/forecastFromArimaStats.test.ts`: `experiments/w147/c-studio/print-reference.R` と同じ y を使用。ARIMA(1,0,0) の mean/lower/upper を17桁の基準値と比較し、ARIMA(2,1,1) の mean と80/95%区間を比較。さらに h=1・単一level、forecast() との一致、xregの列数/長さ/NaN、警告伝播、不正状態、fit非変更、極端スケールを検査する。
+- 試験はこの環境では実行していない。17桁の一致は試験コードに固定したが、実際の合格は check-1 の結果で確認する。
+- 表示例: `forecastFromArima(arima(y, { order: [1, 0, 0] }), { h: 3, level: [95] })`。英語 method は `ARIMA(1,0,0) with non-zero mean`。予測 API 自体は locale 依存の表示文を生成しない。
+- 誤りの台帳: `reliability/bugs.json` の TS1。CHANGELOG の 1.47.0 Unreleased に記録。
+- Choice WC4: 推奨どおり直接受け付け、`forecast()` と正規化を共有。明示拒否案は、必要状態が stats fit にあり、既存 dispatch も adapter していたため採らない。
+- Choice WC7: stats fit は Box-Cox 変換なしとして扱い、fit の sigma2 と状態を使用。lambda は null とし、逆 Box-Cox 経路に入れない。
 
-クリーンルーム確認: R・R パッケージ・GPL のソースは参照・想起・転記していない。根拠はリポジトリ内の型・実装・print-reference のみ。R の実行や外部ソース検索は行っていない。
+クリーンルーム確認: R・R パッケージ・GPL のソースは参照・想起・転記していない。根拠はリポジトリ内の型・実装と `experiments/w147/c-studio/print-reference.R/.txt` の公開呼び出し・print 出力のみ。R の実行や外部ソース検索は行っていない。
