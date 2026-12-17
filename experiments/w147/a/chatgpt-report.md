@@ -974,3 +974,12 @@
 - TypeScript / Vitest は未実施。累計79 IDを登録し、残り36 shape・148種類は未登録。A は未完了。
 - 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
 - クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/htest/tostExtra.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-103: ARIMA / nsdiffs / supsmu 前処理警告を追加
+
+- `src/timeseries/statsTs.ts` (行 539) の NA を含む場合の delta 調整警告、`src/timeseries/stl.ts` (行 587) の nsdiffs frequency 下限警告、`src/timeseries/stl.ts` (行 354) の supsmu 非有限観測値削除警告を確認した。
+- 3 ID を8辞書に追加し、`test/formatWarnings.test.ts` に3つの固定文試験を追加した。runtime 監査由来 ID は82件。
+- TypeScript / Vitest は未実施。累計82 IDを登録し、残り33 shape・145種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/timeseries/statsTs.ts`、`src/timeseries/stl.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
