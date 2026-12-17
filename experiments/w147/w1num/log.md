@@ -102,3 +102,16 @@ Branch dev/w147-num (worktree .claude/worktrees/w147num), from dd0b8ce94. Scratc
 - The constant 4e-306 case still stops with the overflow error (θ of the ridge point near 2^1015, squares overflow in
   the data's units where lmerTest, confint and predict work); a varying x near 4e-306 is fitted; a column near 1e300
   is still the error (the data-unit check). D1095 and the KNOWN reason rewritten; test/lmerEdgeScale.test.ts.
+
+### D1102 (glmer on a few binary rows)
+- c5-glmer.mts on the mixed fixture's smallN binomial glmer cases (104, 98 fit): the 6 failures ("did not converge");
+  c5-sep.mts: glm on their fixed part (with and without S) warns "the data may be separated" with coefficients near
+  ±20 in every one; the emmeans-new fixture's 8 glmer smallN cases: 4 fail, all separated likewise. There is no
+  finite maximum; lme4 returns its stopping point. Not a limitation of the minimiser: D1102 rewritten
+  (design-choice) and the KNOWN reasons (mixed-post, fuzzMixedNew, emmeans-new). The bootstrap replicates' refits
+  were not checked one by one (stated in REFIT_FAILS). Not changed: the error message.
+
+### D1110 (emmeans, a covariate at 1e8 + x)
+- Not fixed: the grid's covariance comes from each model as an explicit matrix (vcov), and l'Vl cancels (1e16 times
+  the variances); a fix needs the models to hand emmeans their covariance in a centred basis (or the R factor), for
+  every model type. The entry already states it precisely (R loses digits there too); left as it is.

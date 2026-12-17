@@ -204,10 +204,10 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `overflow` | 312 | overflow and underflow beyond the double range | 47 | 192 | 5 | 63 | 1 |  | 4 |
 | `scale` | 165 | invariance under the units: data scaled by powers of ten or two, a large common value | 19 | 97 | 1 | 46 |  |  | 2 |
 | `ties` | 65 | ties and tied ranks | 2 | 12 | 9 | 32 | 5 | 3 | 2 |
-| `degenerate` | 226 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 17 | 59 | 16 | 112 | 9 | 1 | 12 |
+| `degenerate` | 227 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 17 | 59 | 16 | 113 | 9 | 1 | 12 |
 | `missing` | 149 | missing values (NA, NaN in data) | 1 | 54 | 11 | 73 | 5 | 2 | 3 |
 | `infinite-input` | 17 | infinite values in the data |  | 2 |  | 14 | 1 |  |  |
-| `validation` | 212 | checking of the input: what is an error in one and accepted in the other | 5 | 27 | 12 | 157 | 9 | 1 | 1 |
+| `validation` | 213 | checking of the input: what is an error in one and accepted in the other | 5 | 27 | 12 | 158 | 9 | 1 | 1 |
 | `convergence` | 228 | iterations and optimisers: where they stop, maxima, starting values | 44 | 51 | 16 | 93 | 9 | 3 | 12 |
 | `random` | 118 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 10 | 19 | 12 | 69 | 3 | 5 |  |
 | `exact` | 46 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 20 | 8 | 3 | 12 | 3 |  |  |
