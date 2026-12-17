@@ -364,6 +364,51 @@ const warningPatterns: readonly WarningPattern[] = [
     expression: /^(\d+) studies with NAs omitted from model fitting\.$/,
     placeholders: [{ name: "count", kind: "integer" }],
   },
+  {
+    id: "models.aov-ez.missing-ids",
+    expression: /^Missing values for (\d+) ID\(s\), which were removed before analysis:\n([\s\S]+)$/,
+    placeholders: [{ name: "count", kind: "integer" }, { name: "ids", kind: "list" }],
+  },
+  {
+    id: "models.aov-ez.hf-epsilon-undefined",
+    expression: /^The Huynh-Feldt epsilon of (.+) is undefined \(d - p GG <= 0\)$/,
+    placeholders: [{ name: "term", kind: "identifier" }],
+  },
+  {
+    id: "models.aov-ez.hf-epsilon-undefined-corrected",
+    expression: /^The Huynh-Feldt epsilon of (.+) is undefined \(d - p GG <= 0\): corrected with GG$/,
+    placeholders: [{ name: "term", kind: "identifier" }],
+  },
+  {
+    id: "models.aov-ez.error-ssp-singular",
+    expression: /^The error SSP matrix of (.+) is singular: no Mauchly test \(the epsilons are still defined\)$/,
+    placeholders: [{ name: "term", kind: "identifier" }],
+  },
+  {
+    id: "models.aov-tables.non-factors-ignored",
+    expression: /^non-factors ignored: (.+)$/,
+    placeholders: [{ name: "variables", kind: "list" }],
+  },
+  {
+    id: "models.clm.iteration-limit-warning",
+    expression: /^\(-1\) ([\s\S]+)\nIn addition: iteration limit reached$/,
+    placeholders: [{ name: "message", kind: "text" }],
+  },
+  {
+    id: "models.clm.iteration-warning",
+    expression: /^\(-1\) ([\s\S]+)$/,
+    placeholders: [{ name: "message", kind: "text" }],
+  },
+  {
+    id: "models.clm.profile-upper-limit",
+    expression: /^the profile of (.+) does not reach the upper limit$/,
+    placeholders: [{ name: "term", kind: "identifier" }],
+  },
+  {
+    id: "models.clm.profile-lower-limit",
+    expression: /^the profile of (.+) does not reach the lower limit$/,
+    placeholders: [{ name: "term", kind: "identifier" }],
+  },
 ];
 
 function translatePattern(message: string, dictionary: Readonly<Record<string, string>> | undefined): string {
