@@ -477,6 +477,30 @@ describe("translateWarning", () => {
     }
   });
 
+  it("translates time-series, plotting, spline, model, and test templates", () => {
+    const messages = [
+      "possible convergence problem: optim gave code = 1",
+      "Comparison discrepancy in group \"dose\", low - high:\n    Target overlap = 0.1234, overlap on graph = 0.1200",
+      "not using invalid df; must have 1 < df <= n := #{unique x} = 18",
+      "models with response ‘y2’, ‘y3’ removed because response differs from model 1",
+      "5 cases omitted due to missing values",
+      "Nothing selected by 'which=\"beta[2]\"'",
+      "'x' has been rounded to integer: 1.2, 2.8 -> 1, 3",
+      "initial correlation inadmissible, 1.234, set to 0.999",
+      "3 of the 20 replicates have no statistic (a resample with no spread at the observed difference): left out of the p-values",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        for (const value of ["1", "dose", "low", "high", "0.1234", "0.1200", "18", "y2", "y3", "5", "beta[2]", "1.2", "2.8", "0.999", "3", "20"]) {
+          if (message.includes(value)) expect(translated).toContain(value);
+        }
+      }
+    }
+  });
+
   it("translates a catalogued warning in every built-in locale", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
