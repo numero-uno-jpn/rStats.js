@@ -371,4 +371,11 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "models.polr.rank-deficient-design": "計画行列はランク落ちしているようです。一部の係数を除外します",
   "meta.rma.mv.v-not-positive-definite": "'V' は正定値ではないようです",
   "models.survreg.exponential-fixed-scale": "Exponential 分布の尺度は固定されています。指定された値は無視されます",
+  "distributions.multivariate.corr-and-sigma": "'corr' と 'sigma' の両方が指定されました。'sigma' は無視されます",
+  "htest.polyserial.y-fewer-than-two-levels": "y の水準が 2 未満です",
+  "io.sasxpt.trailing-blanks-padding": "ファイル末尾の空白はパディングまたは空文字列の行である可能性がありますが、パディングとして読み込まれました",
+  "models.rlm.minimum-c": "'c' は {value} 以上でなければならないため、指定値は無視されました",
+  "meta.rma-glmm.model-not-relevant": "このアウトカム指標では 'model' 引数は関係ありません",
+  "meta.rma-glmm.experimental-measure": "この 'measure' の使用は実験的です。結果の解釈には注意してください",
+  "meta.rma-mv.nonpositive-sampling-variance": "標本分散が正でないアウトカムがあります",
 };
