@@ -433,3 +433,12 @@
 - `test/warningInventory.test.ts` に、365位置が元 inventory と一対一で一致し、重複・未分類・不明 ID・理由欠落がないことを検査する試験を追加した。
 - これは静的な source-position 分類の網羅であり、実行時に発生する全警告の collector 網羅を証明するものではない。全 Vitest / TSDoc 例の runtime collector、pattern の曖昧一致監査、変更後の tsc / Vitest は未完了。A / WA6 完了とは扱わない。
 - クリーンルーム確認: 根拠は repository 内の inventory、TypeScript の警告生成・集約箇所、warning catalog、locale 辞書とテストのみ。
+
+
+### 区切り A-44: 8言語の placeholder 保持を全カタログで検証
+
+- 308 warning ID × 8 locale の辞書を照合し、全辞書のキー集合一致・空訳なしを確認した。
+- placeholder 名の集合も全件比較し、翻訳後に動的値（件数、変数名、encoding、統計値など）が欠落しないことを確認した。英語の同一 placeholder が複数回現れる場合は、翻訳で一度だけ表示することを許容しつつ、名前自体は保持する。
+- `src/format/warningCatalog.ts` の初期化時検査に空訳・placeholder 集合の検査を追加し、`test/warningInventory.test.ts` に全8辞書・全308 IDの試験を追加した。
+- 変更後の tsc / Vitest は未実行。全 runtime warning collector と TSDoc example の網羅は未完了。A / WA6 完了とは扱わない。
+- クリーンルーム確認: 根拠は本リポジトリの warningTemplates、8 locale 辞書、型付き pattern とテストのみ。
