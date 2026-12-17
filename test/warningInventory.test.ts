@@ -222,7 +222,7 @@ describe("warning inventory baseline (WA6)", () => {
   it("requires every typed warning template to match exactly one pattern with one capture per placeholder", () => {
     for (const template of Object.values(warningTemplates)) {
       const placeholderNames = [...new Set([...template.matchAll(/\{([A-Za-z][A-Za-z0-9]*)\}/g)].map((match) => match[1]!))];
-      const sample = template.replace(/\{([A-Za-z][A-Za-z0-9]*)\}/g, (_match, name: string) => name === "encoding" ? "UTF-16LE" : name === "what" ? "beta" : "2");
+      const sample = template.replace(/\{([A-Za-z][A-Za-z0-9]*)\}/g, (_match, name: string) => name === "encoding" ? "UTF-16LE" : "2");
       const matches = warningPatternMatchCountForTest(sample);
       if (placeholderNames.length > 0 || matches > 0) {
         expect(matches).toBe(1);
