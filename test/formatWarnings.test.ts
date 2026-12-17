@@ -1106,4 +1106,17 @@ describe("translateWarning", () => {
     for (const locale of locales) expect(translateWarning(message, locale)).not.toBe(message);
   });
 
+
+  it("translates ARIMA and smoothing preprocessing warnings", () => {
+    const messages = [
+      "NAs present: setting 'delta' to -1",
+      "I can't handle data with frequency less than 1. Seasonality will be ignored.",
+      "1 observation with NA, NaN or Inf deleted",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) expect(translateWarning(message, locale)).not.toBe(message);
+    }
+  });
+
 });
