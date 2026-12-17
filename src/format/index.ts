@@ -40,9 +40,9 @@ export interface FormatOptions {
   full?: boolean;
   /** Add explanations of what is shown (where the locale has them). Default `false`. */
   explain?: boolean;
-  /** Meta-analysis effect scale: auto, always exponentiate, or never. Default auto. */
+  /** Meta-analysis effect scale: auto exponentiates known ratio measures only; always exponentiates all TE and CI; never keeps the original scale. Default auto. */
   exponentiate?: "auto" | "always" | "never";
-  /** @deprecated Use exponentiate instead. */
+  /** @deprecated Alias: true means auto, false means never. Cannot be combined with exponentiate. */
   backtransf?: boolean;
 }
 
