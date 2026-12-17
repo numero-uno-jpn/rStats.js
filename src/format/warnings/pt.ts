@@ -358,4 +358,6 @@ export const ptWarnings: Readonly<Record<string, string>> = {
   "linalg.matrix.nonempty-zero-extent": "foram fornecidos dados não vazios para uma matriz de dimensão zero",
   "models.aov-ez.singular-error-ssp": "a matriz SSP do erro de {term} é {value} (ou está ao nível de arredondamento dos dados): não há correções de esfericidade (os valores p não são corrigidos)",
   "timeseries.holt.damped-requires-optimal-init": "O método Holt amortecido requer inicialização ótima",
+  "linalg.kappa.norm-fallback": "norm=\"{norm}\" não está disponível aqui; será utilizado norm=\"1\"",
+  "models.aov-ez.multiple-observations-aggregated": "Existe mais de uma observação por célula do delineamento; os dados são agregados usando fun_aggregate = mean.\nPara desativar este aviso, indique explicitamente fun_aggregate = mean.",
 };
