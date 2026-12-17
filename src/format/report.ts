@@ -127,15 +127,18 @@ function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
     isNum(x.estimate) && ["cor", "correlation", "rho", "tau"].includes(corrName);
   if (correlation) {
     const symbol = corrName === "rho" ? "ρ" : corrName === "tau" ? "τ" : "r";
-    let s = statName(symbol, markdown) + (corrName === "cor" && isNum(x.parameter) ? "(" + dfNumber(x.parameter) + ")" : "") +
+    let s = statName(symbol, markdown) + (corrName === "cor" && x.parameterName === "df" && isNum(x.parameter) ? "(" + dfNumber(x.parameter) + ")" : "") +
       " = " + number(x.estimate as number, digits, true);
     s = withP(s, x.pValue, pDigits, d, markdown);
     if (isNums(x.confInt) && x.confInt.length === 2) s += d.comma + ciText(x.confInt[0]!, x.confInt[1]!, get(x, "confLevel"), digits, d);
     return finish(s, d);
   }
   const symbol = statName(x.statisticName, markdown);
-  const parameters = Array.isArray(x.parameter) ? x.parameter.filter(isNum) : isNum(x.parameter) ? [x.parameter] : [];
-  const dfs = parameters.length ? "(" + parameters.map(dfNumber).join(", ") + ")" : "";
+  const rawParameters = Array.isArray(x.parameter) ? x.parameter.filter(isNum) : isNum(x.parameter) ? [x.parameter] : [];
+  const rawNames = Array.isArray(x.parameterName) ? x.parameterName : [x.parameterName];
+  const parametersAreDfs = rawParameters.length > 0 && rawNames.length === rawParameters.length &&
+    rawNames.every((name) => typeof name === "string" && /^(df|df1|df2|numerator df|denominator df)$/i.test(name));
+  const dfs = parametersAreDfs ? "(" + rawParameters.map(dfNumber).join(", ") + ")" : "";
   const method = typeof x.method === "string" && /welch/i.test(x.method) ? d.welch : "";
   let sentence = method + symbol + dfs + " = " + number(x.statistic, digits);
   sentence = withP(sentence, x.pValue, pDigits, d, markdown);
