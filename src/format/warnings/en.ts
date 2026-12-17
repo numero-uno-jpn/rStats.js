@@ -60,4 +60,11 @@ export const enWarnings: Readonly<Record<string, string>> = {
   "meta.rma-mv.nonpositive-sampling-variance": "There are outcomes with non-positive sampling variances.",
   "meta.rma-mv.inner-factor-single-level": "Inner factor has only a single level, so fixed value of rho to 0.",
   "meta.rma-robust.levels-ignored": "Arguments 'tau2.levels' and 'gamma2.levels' ignored when obtaining fitted values.",
+  "optim.glm.irls-step-divergence": "step size truncated due to divergence",
+  "optim.glm.irls-step-out-of-bounds": "step size truncated: out of bounds",
+  "optim.glm.irls-step-increasing-deviance": "step size truncated due to increasing deviance",
+  "optim.glm.irls-inner-loop-3": "inner loop 3; cannot correct step size",
+  "optim.glm.separation-at-convergence": "glm.fit: the linear predictor was still changing at convergence: the data may be separated (no finite maximum likelihood estimates)",
+  "optim.glm.boundary-stop": "glm.fit: algorithm stopped at boundary value",
+  "optim.glm.null-deviance-nonconvergence": "fitting to calculate the null deviance did not converge -- increase 'maxit'?",
 };
