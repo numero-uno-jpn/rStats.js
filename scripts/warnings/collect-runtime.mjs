@@ -13,7 +13,13 @@ const run = (args, extra = {}) => spawnSync(npm, args, {
   stdio: "inherit",
   shell: process.platform === "win32",
 });
+const build = run(["run", "build"]);
 const full = run(["test"]);
+const docs = build.status === 0
+  ? spawnSync(process.execPath, ["scripts/warnings/collect-tsdoc.mjs"], {
+      cwd: process.cwd(), env, stdio: "inherit",
+    })
+  : { status: 1 };
 const lines = readFileSync(output, "utf8").split(/\r?\n/).filter(Boolean);
 const unique = new Set(lines.map((line) => {
   const item = JSON.parse(line);
@@ -22,4 +28,4 @@ const unique = new Set(lines.map((line) => {
 process.stdout.write(`Captured ${lines.length} warning emissions (${unique.size} distinct source/message pairs).\n`);
 process.stdout.write(`Capture: ${output}\n`);
 const validation = run(["test", "--", "test/warningAudit.validate.test.ts"], { RSTATS_WARNING_AUDIT_VALIDATE: "1" });
-if (full.status !== 0 || validation.status !== 0) process.exitCode = 1;
+if (build.status !== 0 || full.status !== 0 || docs.status !== 0 || validation.status !== 0) process.exitCode = 1;
