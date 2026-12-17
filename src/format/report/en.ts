@@ -4,6 +4,7 @@ export const messages = {
   pEqual: "p = ",
   pLess: "p < .001",
   ci: "{level}% CI [{lower}, {upper}]",
+  meanDiffCi: "{level}% CI for mean difference [{lower}, {upper}]",
   ciNoLevel: "CI [{lower}, {upper}]",
   forTerm: "For {term}, ",
   welch: "Welch's ",
