@@ -16,12 +16,14 @@ const locales: FormatLocale[] = [
 ];
 
 function intentionalEnglish(source: string, message: string): boolean {
-  // clm.ts forwards arbitrary optimizer text under "(-1)" and wraps arbitrary exception text as "term: message".
+  // clm forwards arbitrary optimizer text under "(-1)"; nominal/scale tests wrap arbitrary refit errors as "term: message".
   // Neither wrapper has a translatable natural-language segment; the iteration-limit suffix has its own translation.
-  return source === "clm" && (
-    (message.startsWith("(-1) ") && !message.endsWith("\nIn addition: iteration limit reached")) ||
-    /^[^:\r\n]+:\s+\S[\s\S]*$/.test(message)
-  );
+  const optimizerText = source === "clm" &&
+    message.startsWith("(-1) ") &&
+    !message.endsWith("\nIn addition: iteration limit reached");
+  const refitError = (source === "clmNominalTest" || source === "clmScaleTest") &&
+    /^[^:\r\n]+:\s+\S[\s\S]*$/.test(message);
+  return optimizerText || refitError;
 }
 
 describe("runtime warning audit", () => {
