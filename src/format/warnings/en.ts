@@ -358,4 +358,6 @@ export const enWarnings: Readonly<Record<string, string>> = {
   "linalg.matrix.nonempty-zero-extent": "non-empty data for zero-extent matrix",
   "models.aov-ez.singular-error-ssp": "The error SSP matrix of {term} is {value} (or at the rounding level of the data): no sphericity corrections (the p-values are uncorrected)",
   "timeseries.holt.damped-requires-optimal-init": "Damped Holt's method requires optimal initialization",
+  "linalg.kappa.norm-fallback": "norm=\"{norm}\" not available here; using norm=\"1\"",
+  "models.aov-ez.multiple-observations-aggregated": "More than one observation per design cell, aggregating data using `fun_aggregate = mean`.\nTo turn off this warning, pass `fun_aggregate = mean` explicitly.",
 };
