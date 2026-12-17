@@ -210,3 +210,12 @@
 - カタログは131 ID。残る固定文35 distinct、template literal 84 distinct と連結式由来 template 5 distinct、その他の variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
 - tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、pattern の曖昧一致、辞書キー、翻訳試験を確認する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory 生成スクリプト、TypeScript の警告生成箇所、既存辞書とテストのみ。
+
+
+### 区切り A-20: ANOVA・混合モデル・回帰の固定警告
+
+- inventory と src/models/aovEz.ts、aovStrata.ts、carAnova.ts、clmm.ts、coxme.ts、formula.ts、glmAnova.ts、glmNb.ts、lmerTest.ts、mixedSimulate.ts、mle.ts、rq.ts、step.ts の発生箇所を確認し、固定警告13 distinct を追加した。
+- 8 locale の辞書と formatWarnings.test.ts を更新し、13文の完全一致照合と非英語 locale 翻訳を追加した。
+- カタログは144 ID。残る固定文、84 distinct template と連結式由来 template、variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
+- tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、辞書キー、翻訳試験を確認する。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、TypeScript の警告生成箇所、既存辞書とテストのみ。
