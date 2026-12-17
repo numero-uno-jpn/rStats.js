@@ -347,4 +347,11 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "htest.conover.ties-quantiles-corrected": "Bindungen sind vorhanden. Die Quantile wurden für Bindungen korrigiert.",
   "htest.nemenyi.ties-pvalues-uncorrected": "Bindungen sind vorhanden; die p-Werte sind nicht korrigiert.",
   "htest.nemenyi.ties-chisq-corrected": "Bindungen sind vorhanden. Die Chi-Quadrat-Statistik wurde für Bindungen korrigiert.",
+  "htest.mcreg.resampling-x-identical": "Alle x-Koordinaten in der Teilstichprobe sind identisch; die Regressionskoeffizienten der {method}-Regression sind nicht bestimmbar",
+  "htest.mcreg.resampling-x-or-y-identical": "Die x- oder y-Koordinaten aller Datenpunkte in der Teilstichprobe sind identisch; die Regressionskoeffizienten der {method}-Regression sind nicht bestimmbar",
+  "htest.mcreg.analytical-intercept-undefined": "Das analytische Intervall des Achsenabschnitts ist für diese Daten nicht definiert (zu wenige unterschiedliche Punkte oder Steigungen); die Grenzen sind -Inf und Inf",
+  "htest.mcreg.analytical-slope-undefined": "Das analytische Intervall der Steigung ist für diese Daten nicht definiert (zu wenige unterschiedliche Punkte oder Steigungen); die Grenzen sind -Inf und Inf",
+  "htest.tost.standardized-difference-undefined": "Standardfehler und Intervall der standardisierten Differenz sind NaN: Die Korrelation der Paare ist undefiniert, wenn x oder y konstant ist",
+  "models.loglin.nonconvergence": "Der Algorithmus ist nicht konvergiert",
+  "htest.multiple-comparisons.ties-z-quantiles-corrected": "Bindungen sind vorhanden. Die z-Quantile wurden für Bindungen korrigiert.",
 };
