@@ -585,6 +585,61 @@ const warningPatterns: readonly WarningPattern[] = [
     placeholders: [{ name: "encoding", kind: "encoding" }, { name: "count", kind: "integer" }],
   },
   {
+    id: "io.delim.invalid-sequence-auto-one",
+    expression: /^the text was read as (.+), the encoding it fits best; 1 sequence is not valid \1 \((.+)\): read as "�"$/,
+    placeholders: [{ name: "encoding", kind: "encoding" }, { name: "lines", kind: "text" }],
+  },
+  {
+    id: "io.delim.invalid-sequence-auto-many",
+    expression: /^the text was read as (.+), the encoding it fits best; (\d+) sequences are not valid \1 \((.+)\): read as "�"$/,
+    placeholders: [{ name: "encoding", kind: "encoding" }, { name: "count", kind: "integer" }, { name: "lines", kind: "text" }],
+  },
+  {
+    id: "io.delim.invalid-sequence-manual-one",
+    expression: /^1 sequence is not valid (.+) \((.+)\): read as "�"$/,
+    placeholders: [{ name: "encoding", kind: "encoding" }, { name: "lines", kind: "text" }],
+  },
+  {
+    id: "io.delim.invalid-sequence-manual-many",
+    expression: /^(\d+) sequences are not valid (.+) \((.+)\): read as "�"$/,
+    placeholders: [{ name: "count", kind: "integer" }, { name: "encoding", kind: "encoding" }, { name: "lines", kind: "text" }],
+  },
+  {
+    id: "io.delim.fullwidth-column-digits",
+    expression: /^column '(.+)': full-width digits read as numbers$/,
+    placeholders: [{ name: "column", kind: "identifier" }],
+  },
+  {
+    id: "io.delim.unclosed-quote-lines",
+    expression: /^a quote is never closed \((.+)\): it was read as a character$/,
+    placeholders: [{ name: "lines", kind: "text" }],
+  },
+  {
+    id: "io.delim.header-field-count",
+    expression: /^the first lines have (\d+) fields but there are (\d+) names: the other columns were named (.+)$/,
+    placeholders: [{ name: "fields", kind: "integer" }, { name: "namesCount", kind: "integer" }, { name: "missing", kind: "text" }],
+  },
+  {
+    id: "io.delim.wide-record-one",
+    expression: /^(.+) has more fields than the (\d+) columns: the columns (.+) were added$/,
+    placeholders: [{ name: "lines", kind: "text" }, { name: "columns", kind: "integer" }, { name: "added", kind: "text" }],
+  },
+  {
+    id: "io.delim.wide-record-many",
+    expression: /^(.+) have more fields than the (\d+) columns: the columns (.+) were added$/,
+    placeholders: [{ name: "lines", kind: "text" }, { name: "columns", kind: "integer" }, { name: "added", kind: "text" }],
+  },
+  {
+    id: "io.delim.short-record-one",
+    expression: /^(.+) has fewer than (\d+) fields: the others were read as missing \(as fill does\)$/,
+    placeholders: [{ name: "lines", kind: "text" }, { name: "columns", kind: "integer" }],
+  },
+  {
+    id: "io.delim.short-record-many",
+    expression: /^(.+) have fewer than (\d+) fields: the others were read as missing \(as fill does\)$/,
+    placeholders: [{ name: "lines", kind: "text" }, { name: "columns", kind: "integer" }],
+  },
+  {
     id: "models.coxph.infinite-coefficient-list",
     expression: /^Loglik converged before variable  (.+) ; coefficient may be infinite\.\s*$/,
     placeholders: [{ name: "variables", kind: "list" }],
