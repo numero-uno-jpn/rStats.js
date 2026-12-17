@@ -408,6 +408,28 @@ describe("translateWarning", () => {
     }
   });
 
+  it("translates haven encoding and invalid-byte warnings with typed captures", () => {
+    const messages = [
+      "the file does not declare its character encoding; its strings were read as Shift_JIS (they are not valid UTF-8)",
+      "its strings were read as Shift_JIS (they are not valid UTF-8)",
+      "the file does not declare its character encoding; its strings were read as EUC-JP (they are neither valid UTF-8 nor valid Shift_JIS)",
+      "its strings were read as EUC-JP (they are neither valid UTF-8 nor valid Shift_JIS)",
+      'the strings were read as Shift_JIS, the encoding they fit best; 1 sequence is not valid in it: read as "�"',
+      'the strings were read as EUC-JP, the encoding they fit best; 3 sequences are not valid in it: read as "�"',
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        if (message.includes("Shift_JIS")) expect(translated).toContain("Shift_JIS");
+        if (message.includes("EUC-JP")) expect(translated).toContain("EUC-JP");
+        if (message.includes("3 sequences")) expect(translated).toContain("3");
+        if (message.includes("�")) expect(translated).toContain("�");
+      }
+    }
+  });
+
   it("translates a catalogued warning in every built-in locale", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
