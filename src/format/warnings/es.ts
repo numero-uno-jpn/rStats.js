@@ -387,4 +387,6 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "timeseries.arima.na-delta-disabled": "Hay NA; se establece 'delta' en -1",
   "timeseries.nsdiffs.frequency-too-low": "No puedo manejar datos con frecuencia inferior a 1. Se ignorará la estacionalidad.",
   "smoothing.supsmu.nonfinite-observation-deleted": "Se eliminó 1 observación con NA, NaN o Inf",
+  "multivariate.cmdscale.insufficient-positive-eigenvalues": "solo {count} de los primeros {total} valores propios son mayores que {value}",
+  "meta.discomb.components-not-identifiable": "Los siguientes componentes no se pueden identificar de forma única: {names}",
 };
