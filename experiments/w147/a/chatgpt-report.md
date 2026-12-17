@@ -597,3 +597,11 @@
 - これらは静的なファイル・キー照合である。現行 HEAD の TypeScript、Vitest、runtime warning collector、TSDoc example subprocess の実行合格は未確認。次の check の実行結果を待ち、A / WA6 は未完了とする。
 - 書込禁止の `scripts/`、`package.json`、`spec/`、他ブランチは変更していない。
 - クリーンルーム確認: 根拠は本リポジトリの catalog、locale 辞書、API JSON、TSDoc source、test harness と設計書のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
+
+
+### 区切り A-62: catalog 全件・8 locale 翻訳試験と構文監査
+
+- `test/warningInventory.test.ts` に catalog 305 ID × 8 locale の全件翻訳試験を追加した。動的 template は代表値で実文にし、英語原文との一致、意図的 passthrough である `models.clm.iteration-warning` 以外の翻訳差分、placeholder 値の保持を照合する。既存の placeholder 名・pattern 一意性試験と合わせ、辞書のキー存在だけでなく翻訳経路も全件通す。
+- `src/format/warningCatalog.ts` の test helper 宣言に `export export function` の重複があることを発見し、`export function` に修正した。静的な ID / 辞書照合では検出できない構文上の欠陥だったため、次の tsc check で確認が必要。
+- 変更後の tsc / Vitest は未実行。全件翻訳試験と構文修正の実行合格は未確認であり、A / WA6 は未完了。
+- クリーンルーム確認: 根拠は本リポジトリの warning catalog、8 locale 辞書、既存試験と設計書のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
