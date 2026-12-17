@@ -575,7 +575,7 @@
 - 1つの `@example` に含まれる対応 fence は同一 child 内で実行する。未対応 fence language は黙って無視せず、テスト失敗として場所と language を報告する。各 child は最大60秒、テスト全体は最大600秒とした。通常の `npm test` では環境変数がないため skip する。
 - check-6 は土台 `979480a6b17d0ca6945cdb177ef0dac155625151` の結果で、5つの pattern ID が当時の `warningTemplates` の型に存在せず、同じ5 ID が英語辞書にも不足していたため、tsc 5件・辞書初期化由来の試験14件が失敗していた。
 - 現行 HEAD では当該5 ID が `warningTemplates` に存在し、305 catalog ID と8辞書のキー集合はすべて一致することを静的に再確認した。これは check-6 の失敗原因が現行ソースでは解消されていることの確認であり、現行 HEAD の tsc / Vitest 合格を意味しない。
-- runtime audit / TSDoc runner の実行結果はまだない。新しい subprocess 試験を含め、次の check で tsc・全 Vitest・warning audit を確認する。A / WA6 は未完了。
+- check-6 の日本語 API 検査は不明だったため、現行 HEAD の `docs/ja/api/` にある25 JSONを走査した。空の `ja` と `stale: true` は0件で、現行ファイルに追加翻訳が必要な項目はない。これは `api-ja-extract.mjs` の実行結果ではない。\n- runtime audit / TSDoc runner の実行結果はまだない。新しい subprocess 試験を含め、次の check で tsc・全 Vitest・warning audit を確認する。A / WA6 は未完了。
 - クリーンルーム確認: 根拠は本リポジトリの設計書、TSDoc、dist の公開 API、warning collector と既存 runner のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
 
 
