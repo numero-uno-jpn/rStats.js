@@ -151,9 +151,14 @@ function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
   if (isNums(x.confInt) && x.confInt.length === 2 && !Number.isNaN(x.confInt[0]!) && !Number.isNaN(x.confInt[1]!)) {
     const paired = typeof x.method === "string" && /paired/i.test(x.method);
     const meanDifference = paired || /difference/i.test(estimateName);
-    sentence += d.comma + (meanDifference
-      ? (get(x, "confLevel") === undefined ? d.meanDiffCiNoLevel : d.meanDiffCi).replace("{level}", number((get(x, "confLevel") ?? 0) * 100, 0)).replace("{lower}", number(x.confInt[0]!, digits)).replace("{upper}", number(x.confInt[1]!, digits))
-      : ciText(x.confInt[0]!, x.confInt[1]!, get(x, "confLevel"), digits, d));
+    if (meanDifference) {
+      let interval = (get(x, "confLevel") === undefined ? d.meanDiffCiNoLevel : d.meanDiffCi)
+        .replace("{level}", number((get(x, "confLevel") ?? 0) * 100, 0))
+        .replace("[", x.confInt[0] === -Infinity ? "(" : "[")
+        .replace("]", x.confInt[1] === Infinity ? ")" : "]")
+        .replace("{lower}", number(x.confInt[0]!, digits)).replace("{upper}", number(x.confInt[1]!, digits));
+      sentence += d.comma + interval;
+    } else sentence += d.comma + ciText(x.confInt[0]!, x.confInt[1]!, get(x, "confLevel"), digits, d);
   }
   if (o.effectSize !== undefined && (!isObj(o.effectSize) || (o.effectSize.name !== "Cohens_d" && o.effectSize.name !== "Hedges_g"))) throw new TypeError("report(): an HTest requires a CohensDResult as effectSize");
   const effects = o.effectSize === undefined ? [] : effectText(o.effectSize, digits, markdown, d);
