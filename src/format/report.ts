@@ -50,6 +50,7 @@ function number(v: number, digits: number, omitZero = false): string {
   if (omitZero && s.startsWith("-0.")) s = "-" + s.slice(2);
   return s;
 }
+function dfNumber(v: number): string { return Number.isInteger(v) ? String(v) : number(v, 2); }
 function pText(p: number, digits: number, d: Dict): string {
   return p < 0.001 ? d.pLess : d.pEqual + number(p, digits, true);
 }
@@ -82,7 +83,7 @@ function validate(o: ReportOptions): void {
   if (o.exponentiate !== undefined && !["auto", "always", "never"].includes(o.exponentiate)) throw new RangeError("report(): exponentiate must be auto, always, or never");
   if (o.locale !== undefined && (!isObj(o.locale) || typeof o.locale.tag !== "string")) throw new TypeError("report(): locale must be a FormatLocale");
 }
-function effectText(effect: unknown, digits: number, markdown: boolean): string[] {
+function effectText(effect: unknown, digits: number, markdown: boolean, d: Dict): string[] {
   if (!isObj(effect)) throw new TypeError("report(): effectSize must be a CohensDResult or AnovaEffectSizeTable");
   if ((effect.name === "Cohens_d" || effect.name === "Hedges_g") && isNum(effect.value)) {
     const name = effect.name === "Cohens_d" ? "d" : "g";
@@ -106,12 +107,12 @@ function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
   }
   const symbol = statName(x.statisticName, markdown);
   const parameters = Array.isArray(x.parameter) ? x.parameter.filter(isNum) : isNum(x.parameter) ? [x.parameter] : [];
-  const dfs = parameters.length ? "(" + parameters.map((v) => number(v, 2)).join(", ") + ")" : "";
+  const dfs = parameters.length ? "(" + parameters.map(dfNumber).join(", ") + ")" : "";
   const method = typeof x.method === "string" && /welch/i.test(x.method) ? d.welch : "";
   let sentence = method + symbol + dfs + " = " + number(x.statistic, digits);
   sentence = withP(sentence, x.pValue, pDigits, d);
   if (isNums(x.confInt) && x.confInt.length === 2) sentence += d.comma + ciText(x.confInt[0]!, x.confInt[1]!, get(x, "confLevel"), digits, d);
-  const effects = o.effectSize === undefined ? [] : effectText(o.effectSize, digits, markdown);
+  const effects = o.effectSize === undefined ? [] : effectText(o.effectSize, digits, markdown, d);
   if (effects.length) sentence += d.comma + effects.join(d.comma);
   return finish(sentence, d);
 }
@@ -128,7 +129,7 @@ function anova(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
     if (i === residual || !Array.isArray(table[i])) return;
     const row = table[i] as number[], df1 = row[dfCol], f = row[fCol], p = row[pCol];
     if (![df1, df2, f, p].every(isNum) || !Number.isFinite(f) || !Number.isFinite(p)) return;
-    let s = d.forTerm.replace("{term}", term) + "F(" + number(df1!, 2) + ", " + number(df2, 2) + ") = " + number(f!, digits);
+    let s = d.forTerm.replace("{term}", term) + "F(" + dfNumber(df1!) + ", " + dfNumber(df2) + ") = " + number(f!, digits);
     s = withP(s, p!, pDigits, d);
     if (o.effectSize !== undefined && isObj(o.effectSize) && isStrings(o.effectSize.colNames) &&
         isStrings(o.effectSize.rowNames) && Array.isArray(o.effectSize.table)) {
@@ -160,7 +161,7 @@ function regression(x: Obj, d: Dict, digits: number, pDigits: number, markdown: 
   return names.map((name, i) => {
     let s = d.regression.replace("{term}", name) + italic("b", markdown) + " = " + number(estimates[i]!, digits) +
       d.comma + "SE = " + number(ses[i]!, digits) + d.comma +
-      statName(kind, markdown) + (kind === "t" && df !== undefined ? "(" + number(df, 2) + ")" : "") + " = " + number(stats[i]!, digits);
+      statName(kind, markdown) + (kind === "t" && df !== undefined ? "(" + dfNumber(df) + ")" : "") + " = " + number(stats[i]!, digits);
     return finish(withP(s, ps[i]!, pDigits, d), d);
   }).join(" ");
 }
