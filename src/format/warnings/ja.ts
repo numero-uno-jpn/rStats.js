@@ -125,4 +125,10 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "descriptive.qcc.poisson-rounded-arl": "Poisson 分布の離散性により、第 II 種過誤の計算値の一部を丸めました。そのため、一部の ARL 値は意味を持たない可能性があります。",
   "descriptive.qcc.target-outside-specification": "目標値が規格限界の範囲内にありません...",
   "descriptive.qcc.default-chart-type": "チャートの 'type' が指定されていないため、\"xbar\" と仮定します",
+  "causal.weightit.perfect-separation": "傾向スコアが数値的に 0 または 1 と推定され、完全分離が示されました。推論に問題が生じる可能性があります。詳細は `?method_glm`（`?WeightIt::method_glm()`）を参照してください。",
+  "io.delim.lossy-numeric-conversion": "数値への変換で精度が失われます（変換元: \"{value}\"）",
+  "models.gee.nonconvergence-iterations": "geeglm は {iterations} 回の反復で収束しませんでした",
+  "models.nls.profile-limits-unavailable": "パラメータ '{parameter}' のプロファイル信頼限界は利用できません",
+  "models.nls.profile-limit-not-found": "'{parameter}' のプロファイル信頼限界が見つかりませんでした",
+  "models.rlm.nonconvergence-steps": "'rlm' は {iterations} ステップで収束しませんでした",
 };
