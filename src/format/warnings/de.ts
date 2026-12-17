@@ -261,4 +261,6 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "io.delim.repeated-row-names-more": "Zeilennamen sind doppelt vorhanden: wurden eindeutig gemacht ({changes} und {more} weitere)",
   "io.delim.unicode-twin-column-names": "Gleich aussehende Spaltennamen unterscheiden sich in ihrer Unicode-Form (NFC und NFD): {names}; sie bleiben getrennt",
   "io.delim.unicode-twin-column-values": "Spalte '{column}': Gleich aussehende Werte unterscheiden sich in ihrer Unicode-Form (NFC und NFD): {values}; sie bleiben getrennt",
+  "models.splines.interior-knots-left-boundary": "Alle inneren Knoten stimmen mit dem linken Randknoten überein",
+  "models.splines.interior-knots-right-boundary": "Alle inneren Knoten stimmen mit dem rechten Randknoten überein",
 };
