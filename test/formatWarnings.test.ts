@@ -254,6 +254,18 @@ describe("translateWarning", () => {
     }
   });
 
+  it("translates audited encoding, ROC, equivalence, and rank-test warnings in every built-in locale", () => {
+    const messages = ["the text was read as UTF-8, but it has no Japanese as UTF-8 and is also valid Shift_JIS: give encoding: \"CP932\" if it looks garbled","the strings were read as UTF-8, but they have no Japanese as UTF-8 and are also valid Shift_JIS: give encoding: \"CP932\" if they look garbled","the table has fewer than 2 rows","the table has fewer than 2 columns","'response' has more than two levels. Consider setting 'levels' explicitly or using 'multiclass.roc' instead","Unequal number of pairs; using smallest n","Equivalence interval does not include zero.","MET test may have higher error rates than a nil two-tailed test. Consider wider equivalence bounds.","cannot compute confidence interval when all observations are zero or tied","requested conf.level not achievable","As alternative is 'two.sided', method was set to 'boot'.","As method is 'boot', alternative was set to 'two.sided'."];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        expect(translated.length).toBeGreaterThan(0);
+      }
+    }
+  });
+
   it("translates a catalogued warning in every built-in locale", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
