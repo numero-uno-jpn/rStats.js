@@ -217,4 +217,13 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "io.haven.euc-jp-declared": "文字列を EUC-JP として読み込みました（UTF-8 としても Shift_JIS としても無効です）",
   "io.haven.invalid-sequence-singular": "文字列は最も適合する {encoding} として読み込みました。無効なシーケンスが 1 件あります。該当箇所は \"�\" として読み込みました。",
   "io.haven.invalid-sequences-plural": "文字列は最も適合する {encoding} として読み込みました。無効なシーケンスが {count} 件あります。該当箇所は \"�\" として読み込みました。",
+  "models.coxph.infinite-coefficient-list": "対数尤度は変数 {variables} より前に収束しました。係数が無限大の可能性があります。",
+  "models.coxph.infinite-coefficient-kind": "対数尤度は変数 {variables} より前に収束しました。{what} が無限大の可能性があります。",
+  "models.glm.no-informative-observations": "反復 {iteration} では情報を持つ観測値がありません",
+  "models.glm.nonfinite-coefficients-iteration": "反復 {iteration} で係数が有限値ではありません",
+  "models.glm-anova.model-nonconvergence": "モデル {model} は収束していません。逸脱度は最尤当てはめの値ではありません",
+  "models.glm-anova.f-test-family-inappropriate": "'{family}' family で F 検定を使用するのは適切ではありません",
+  "models.formula.term-no-columns": "model.matrix の項 {term} に問題があります。列が割り当てられていません",
+  "models.formula-expr.df-too-small": "'df' が小さすぎるため、{df} を使用しました",
+  "models.glm-family.noninteger-poisson-response": "x が整数ではありません: {value}",
 };
