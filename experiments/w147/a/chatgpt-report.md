@@ -866,3 +866,13 @@
 - TypeScript / Vitest は未実施。累計31 IDを登録し、残り84 shape・196種類は未登録。A は未完了。
 - 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
 - クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/linalg/chol.ts`、`src/multivariate/classIntervals.ts`、`src/meta/netmeta.ts`、`src/multivariate/dist.ts`、`src/timeseries/ets.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-92: p 値・GLM・同順位関連の固定警告を追加
+
+- `src/timeseries/tseries.ts` の p 値表示範囲警告と essentially-perfect-fit 警告、`src/htest/free1way.ts` の信頼区間計算失敗、`src/models/glm.ts` の重み0観測、`src/linalg/kappa.ts` の1ノルム近似警告を確認した。
+- `src/htest/ksTest.ts` の一標本 KS 同順位警告と二標本の近似 p 値警告、`src/htest/conoverNemenyi.ts` の Conover / Nemenyi 同順位補正警告を確認した。固定文11件を登録した。
+- 11 ID を8辞書に追加し、`test/formatWarnings.test.ts` に全11文の8 locale 翻訳試験を追加した。runtime 監査由来 ID は42件。
+- TypeScript / Vitest は未実施。累計42 IDを登録し、残り73 shape・185種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/timeseries/tseries.ts`、`src/htest/free1way.ts`、`src/models/glm.ts`、`src/linalg/kappa.ts`、`src/htest/ksTest.ts`、`src/htest/conoverNemenyi.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
