@@ -173,4 +173,7 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "io.readxl.coerce-numeric-to-date": "セル {cell} の数値を日付に変換しています",
   "io.readxl.expect-date-other": "セル {cell} は日付を想定していますが、{value} が得られました",
   "io.readxl.expect-logical-other": "セル {cell} は論理値を想定していますが、{value} が得られました",
+  "meta.vcalc.nonpositive-definite-cluster": "クラスター {cluster} の分散共分散行列は正定値でないようです。",
+  "meta.vcalc.rvars-ignored-arguments": "'rvars' が指定されているため、引数 '{arguments}' を無視しました。",
+  "meta.vcalc.missing-rvals-cluster": "クラスター {cluster} の 'rvals' に欠損値があります。",
 };
