@@ -47,7 +47,7 @@
   "FormatOptions.backtransf#@deprecated": {
     "hash": "2b15decc6ac8",
     "en": "Alias: true means auto, false means never. Cannot be combined with exponentiate.",
-    "ja": ""
+    "ja": "別名です: `true` は `auto`、`false` は `never` を意味します。`exponentiate` と同時には指定できません。"
   },
   "FormatOptions.digits#summary": {
     "hash": "fadfad5338ed",
@@ -62,7 +62,7 @@
   "FormatOptions.exponentiate#summary": {
     "hash": "67541a4f464a",
     "en": "Meta-analysis effect scale: auto exponentiates known ratio measures only; always exponentiates all TE and CI; never keeps the original scale. Default auto.",
-    "ja": ""
+    "ja": "メタ分析の効果尺度です。`auto` は既知の比率尺度のみを指数変換し、`always` はすべての TE と信頼区間を指数変換し、`never` は元の尺度を維持します。既定は `auto` です。"
   },
   "FormatOptions.full#summary": {
     "hash": "0896df866d9b",
@@ -77,47 +77,47 @@
   "ReportOptions#summary": {
     "hash": "fd09000faa13",
     "en": "Options of {@link report}.",
-    "ja": ""
+    "ja": "{@link report} のオプションです。"
   },
   "ReportOptions.as#summary": {
     "hash": "6be3e1c4688c",
     "en": "Plain text (default) or Markdown with statistical symbols italicized.",
-    "ja": ""
+    "ja": "プレーンテキスト (既定) または統計記号をイタリック体にした Markdown です。"
   },
   "ReportOptions.digits#summary": {
     "hash": "a82420e59e64",
     "en": "Decimal places for statistics, estimates and confidence limits (1–8; default 2).",
-    "ja": ""
+    "ja": "統計量、推定値、信頼限界の小数点以下の桁数です (1〜8、既定は 2)。"
   },
   "ReportOptions.effectSize#summary": {
     "hash": "6c29b386a0ec",
     "en": "An effect-size result explicitly associated by the caller with the primary result.",
-    "ja": ""
+    "ja": "呼び出し側が主結果に明示的に関連付けた効果量の結果です。"
   },
   "ReportOptions.exponentiate#summary": {
     "hash": "af051f17358c",
     "en": "Exponentiation of meta-analysis TE and confidence limits. Default auto.",
-    "ja": ""
+    "ja": "メタ分析の TE と信頼限界を指数変換するかどうかです。既定は `auto` です。"
   },
   "ReportOptions.locale#summary": {
     "hash": "249be9347367",
     "en": "One of the eight bundled locales. Other locale tags use English report wording. Default English.",
-    "ja": ""
+    "ja": "組み込みの 8 つの言語のいずれかです。それ以外の言語タグでは、レポートの文言に英語を使用します。既定は英語です。"
   },
   "ReportOptions.pDigits#summary": {
     "hash": "cd6b2a032739",
     "en": "Decimal places for exact p-values (2 or 3; default 3).",
-    "ja": ""
+    "ja": "正確な p 値の小数点以下の桁数です (2 または 3、既定は 3)。"
   },
   "ReportOptions.pooled#summary": {
     "hash": "c2e2f2036281",
     "en": "Required for MetaResult: choose the common- or random-effects estimate.",
-    "ja": ""
+    "ja": "MetaResult では必須です。共通効果モデルまたは変量効果モデルの推定値を選択します。"
   },
   "ReportOptions.style#summary": {
     "hash": "33f352de5165",
     "en": "APA 7 result wording and number conventions. Default \"apa\".",
-    "ja": ""
+    "ja": "APA 第 7 版に準拠した結果の文言と数値表記です。既定は `apa` です。"
   },
   "Text#summary": {
     "hash": "68316416d5cf",
@@ -222,17 +222,17 @@
   "report#@throws[0]": {
     "hash": "79dda6b432c4",
     "en": "RangeError for invalid options or a meta-analysis without an explicit pooled model.",
-    "ja": ""
+    "ja": "オプションが無効な場合、または併合モデルを明示せずにメタ分析を指定した場合に RangeError を投げます。"
   },
   "report#@throws[1]": {
     "hash": "717678f9fcb4",
     "en": "TypeError when the result shape is unsupported or lacks the fields needed for a truthful report.",
-    "ja": ""
+    "ja": "結果の形式がサポートされていない場合、または正確なレポートに必要なフィールドが不足している場合に TypeError を投げます。"
   },
   "report#summary": {
     "hash": "3587757bcd5e",
     "en": "Turn a supported statistical result into an APA-style sentence. This function formats stored results only; it never\ninfers an effect size from a test estimate or recomputes a statistic.",
-    "ja": ""
+    "ja": "サポートされている統計結果を APA 形式の文に変換します。この関数は保存済みの結果を整形するだけで、検定の推定値から効果量を推測したり、統計量を再計算したりしません。"
   },
   "resolveText#@example": {
     "hash": "f2167be5edf2",
