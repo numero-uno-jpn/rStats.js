@@ -312,4 +312,6 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "htest.fisher.mean-absolute-difference": "平均絶対差: {value}",
   "models.mixed.bootstrap-runs-failed": "ブートストラップの実行に失敗しました ({count}/{total})",
   "linalg.lu.exact-singular-matrix": "LAPACK ルーチン '{method}' で行列が特異です。U[i,i] = {value}, i = {iteration}",
+  "models.warning.counted": "{count} 件の警告: {message}",
+  "models.mixed.predictor-scale-warning": "一部の説明変数の尺度が大きく異なります。再尺度化を検討してください。\n数値的な安定性を高めるため、(g)lmerControl(autoscale = TRUE) も使用できます。",
 };
