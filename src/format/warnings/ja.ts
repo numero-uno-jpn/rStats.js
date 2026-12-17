@@ -314,4 +314,9 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "linalg.lu.exact-singular-matrix": "LAPACK ルーチン '{method}' で行列が特異です。U[i,i] = {value}, i = {iteration}",
   "models.warning.counted": "{count} 件の警告: {message}",
   "models.mixed.predictor-scale-warning": "一部の説明変数の尺度が大きく異なります。再尺度化を検討してください。\n数値的な安定性を高めるため、(g)lmerControl(autoscale = TRUE) も使用できます。",
+  "linalg.matrix.length-rows": "データ長 [{value}] は行数 [{count}] の約数でも倍数でもありません",
+  "linalg.matrix.length-columns": "データ長 [{value}] は列数 [{count}] の約数でも倍数でもありません",
+  "linalg.matrix.length-dimensions": "データ長が行列サイズと一致しません: [{value} != {count} x {total}]",
+  "linalg.bind.rows-length-mismatch": "結果の行数はベクトル長の倍数ではありません (引数 {iteration})",
+  "linalg.bind.columns-length-mismatch": "結果の列数はベクトル長の倍数ではありません (引数 {iteration})",
 };
