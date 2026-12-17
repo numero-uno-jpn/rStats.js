@@ -21,4 +21,8 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "causal.match.unequal-control-treated": "replace==FALSE, pero hay más observaciones de control (ponderadas) que tratadas. Algunas observaciones de control no se emparejarán. Puede considerar estimar ATT en su lugar.",
   "causal.match.no-valid-matches": "El objeto 'Match' no contiene emparejamientos válidos (probablemente debido a la opción caliper o exact).",
   "causal.mediate.robust-se-ignored": "'robustSE' se ignora en el bootstrap no paramétrico.",
+  "io.delim.iso2022jp": "El texto se leyó como ISO-2022-JP (según sus secuencias de escape)",
+  "io.delim.incomplete-final-line": "Se encontró una última línea incompleta",
+  "io.delim.eof-in-quoted-string": "Fin de archivo dentro de una cadena entrecomillada",
+  "io.delim.header-colnames-length": "La cabecera y 'col.names' tienen longitudes distintas",
 };
