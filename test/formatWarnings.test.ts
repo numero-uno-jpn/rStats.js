@@ -1190,4 +1190,20 @@ describe("translateWarning", () => {
     }
   });
 
+
+  it("translates lm and diagnostic warnings while retaining opaque single-letter tokens", () => {
+    const messages = [
+      "probable complete loss of accuracy in modulus",
+      "no non-missing arguments to max; returning -Inf",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) expect(translateWarning(message, locale)).not.toBe(message);
+    }
+    for (const token of ["a", "b", "c"]) {
+      expect(translateWarning(token)).toBe(token);
+      for (const locale of locales) expect(translateWarning(token, locale)).toBe(token);
+    }
+  });
+
 });
