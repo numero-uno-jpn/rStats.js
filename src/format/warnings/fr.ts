@@ -380,4 +380,7 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "meta.rma-mv.nonpositive-sampling-variance": "Certains résultats présentent des variances d’échantillonnage non positives.",
   "descriptive.medpolish.nonconvergence-one-iteration": "medpolish() n’a pas convergé en 1 itération",
   "descriptive.medpolish.nonconvergence-iterations": "medpolish() n’a pas convergé en {count} itérations",
+  "meta.rma.redundant-predictors-dropped": "Les prédicteurs redondants ont été supprimés du modèle.",
+  "meta.rma.intercept-coerced": "Le modèle doit inclure une constante et/ou des modérateurs.\nUne constante a été ajoutée au modèle.",
+  "htest.cronbach.items-negatively-correlated": "Certains items sont négativement corrélés à la première composante principale et devraient probablement être inversés.\nPour cela, relancez la fonction avec l’option 'check.keys=TRUE'",
 };
