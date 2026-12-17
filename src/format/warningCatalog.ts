@@ -183,6 +183,9 @@ export const warningTemplates = {
   "io.readxl.coerce-numeric-to-date": "Coercing numeric to date in {cell}",
   "io.readxl.expect-date-other": "Expecting date in {cell}: got {value}",
   "io.readxl.expect-logical-other": "Expecting logical in {cell}: got {value}",
+  "meta.vcalc.nonpositive-definite-cluster": "The var-cov matrix appears to be not positive definite in cluster {cluster}.",
+  "meta.vcalc.rvars-ignored-arguments": "Arguments '{arguments}' ignored for when 'rvars' is specified.",
+  "meta.vcalc.missing-rvals-cluster": "There are missing values in 'rvals' for cluster {cluster}.",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
