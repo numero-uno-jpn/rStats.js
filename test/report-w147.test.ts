@@ -47,6 +47,8 @@ describe("1.47.0 APA report", () => {
       pValue: 0.022, confInt: [0.12, 1.63], confLevel: 0.95 };
     const d = { name: "Cohens_d" as const, value: 0.89, ci: 0.95, ciLow: 0.2, ciHigh: 1.5, warnings: [] };
     expect(report(x, { effectSize: d })).toContain("d = 0.89, 95% CI for d [0.20, 1.50]");
+    expect(report(x, { effectSize: { ...d, ciLow: -Infinity } })).toContain("95% CI for d (-∞, 1.50]");
+    expect(report(x, { effectSize: { ...d, ciHigh: Infinity } })).toContain("95% CI for d [0.20, ∞)");
     expect(report(x, { as: "markdown" })).toContain("*t*(9) = 2.74, *p* = .022");
     expect(() => report(x, { effectSize: { colNames: [], rowNames: [], table: [], warnings: [] } as never })).toThrow(TypeError);
   });
