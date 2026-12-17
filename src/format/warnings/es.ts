@@ -378,4 +378,6 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "meta.rma-glmm.model-not-relevant": "El argumento 'model' no es pertinente para esta medida de resultado.",
   "meta.rma-glmm.experimental-measure": "El uso de 'measure' es experimental; interprete los resultados con cautela.",
   "meta.rma-mv.nonpositive-sampling-variance": "Hay resultados con varianzas de muestreo no positivas.",
+  "descriptive.medpolish.nonconvergence-one-iteration": "medpolish() no convergió en 1 iteración",
+  "descriptive.medpolish.nonconvergence-iterations": "medpolish() no convergió en {count} iteraciones",
 };
