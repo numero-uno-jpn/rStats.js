@@ -371,4 +371,11 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "models.polr.rank-deficient-design": "设计矩阵似乎秩亏，因此删除部分系数",
   "meta.rma.mv.v-not-positive-definite": "'V' 似乎不是正定矩阵。",
   "models.survreg.exponential-fixed-scale": "指数分布的尺度固定，用户指定的值将被忽略",
+  "distributions.multivariate.corr-and-sigma": "同时指定了 'corr' 和 'sigma'：忽略 'sigma'",
+  "htest.polyserial.y-fewer-than-two-levels": "y 的水平少于 2 个",
+  "io.sasxpt.trailing-blanks-padding": "文件末尾的空白可能是填充，也可能是空白字符串行；已将其作为填充读取",
+  "models.rlm.minimum-c": "'c' 必须至少为 {value}；已忽略指定值",
+  "meta.rma-glmm.model-not-relevant": "对于此结局指标，参数 'model' 不适用。",
+  "meta.rma-glmm.experimental-measure": "'measure' 的使用仍属实验性质；请谨慎解读结果。",
+  "meta.rma-mv.nonpositive-sampling-variance": "存在抽样方差非正的结局。",
 };
