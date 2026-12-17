@@ -57,6 +57,19 @@ export const warningTemplates = {
   "optim.optim.nelder-mead-1d": "one-dimensional optimization by Nelder-Mead is unreliable:\nuse \"Brent\" or optimize() directly",
   "optim.optim.lbfgsb-control-ignored": "method L-BFGS-B uses 'factr' (and 'pgtol') instead of 'reltol' and 'abstol'",
   "optim.optim.integer-range-na": "NAs introduced by coercion to integer range",
+  "causal.match.unequal-control-dropped": "replace==FALSE, but there are more (weighted) control obs than treated obs.  Some obs will be dropped.  You may want to estimate ATC instead",
+  "meta.metabin.q-cochrane-ignored": "Argument 'Q.Cochrane' only considered for Mantel-Haenszel method in combination with DerSimonian-Laird estimator.",
+  "meta.metabin.peto-no-continuity-correction": "Note, no continuity correction considered for method = \"Peto\".",
+  "meta.metacont.nonpositive-sd-e-c": "Note, studies with non-positive values for sd.e or sd.c get no weight in meta-analysis.",
+  "meta.metamean.nonpositive-sd": "Studies with non-positive standard deviation get no weight in meta-analysis.",
+  "meta.rma-glmm.na-studies-omitted": "Studies with NAs omitted from model fitting.",
+  "meta.rma-glmm.umrs-nagq": "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.",
+  "meta.rma-glmm.saturated-model-failed": "Cannot fit saturated model (set 'verbose=TRUE' to obtain further details).",
+  "meta.rma-mh.some-yi-vi-na": "Some yi/vi values are NA.",
+  "meta.rma-mv.r-not-in-random": "Argument 'R' specified, but list name(s) not in 'random'.",
+  "meta.rma-mv.nonpositive-sampling-variance": "There are outcomes with non-positive sampling variances.",
+  "meta.rma-mv.inner-factor-single-level": "Inner factor has only a single level, so fixed value of rho to 0.",
+  "meta.rma-robust.levels-ignored": "Arguments 'tau2.levels' and 'gamma2.levels' ignored when obtaining fitted values.",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
