@@ -835,3 +835,13 @@
 - TypeScript / Vitest は未実施。累計20 IDを登録し、残り95 shape・207種類は未登録。A は未完了。
 - 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
 - クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/models/sandwich.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-89: LMM のゼロ近傍固有値警告を追加
+
+- `src/models/lmerTest.ts` の `lmerTest` (行 99) が、ゼロに近い固有値の個数と `formatE1` で整形した固有値列を出力することを確認した。
+- 監査 group 12 の複数形と group 21 の単数形を別 ID にした。`models.lmer.zero-eigenvalues` / `models.lmer.zero-eigenvalue` は個数を integer、固有値列を text として捕捉し、指数表記・符号・空白を含めて原文のまま戻す。
+- 2 ID を8辞書に追加し、`test/formatWarnings.test.ts` に複数形・単数形の例と全固有値文字列の保持試験を追加した。runtime 監査由来 ID は22件。
+- TypeScript / Vitest は未実施。累計22 IDを登録し、残り93 shape・205種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/models/lmerTest.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
