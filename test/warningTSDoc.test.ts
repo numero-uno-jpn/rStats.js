@@ -51,7 +51,7 @@ for (const statement of parsed.statements) {
       for (const specifier of bindings.elements) {
         if (specifier.isTypeOnly) continue;
         const imported = specifier.propertyName?.text ?? specifier.name.text;
-        if (!(imported in api)) throw new Error(`example imports "${imported}", which is not in the public API`);
+        if (!(imported in api)) throw new Error('example imports "' + imported + '", which is not in the public API');
         scope[specifier.name.text] = api[imported];
       }
     }
@@ -76,7 +76,7 @@ console.log = () => {};
 console.warn = () => {};
 try {
   const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-  await new AsyncFunction("scope", `with (scope) {\n${transpiled.outputText}\n}`)(scope);
+  await new AsyncFunction("scope", "with (scope) {\n" + transpiled.outputText + "\n}")(scope);
 } finally {
   console.log = log;
   console.warn = warn;
