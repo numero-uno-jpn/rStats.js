@@ -271,8 +271,6 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "models.mixed-bootstrap.extreme-order-statistics": "Extreme Ordnungsstatistiken wurden als Endpunkte verwendet",
   "models.glm-nb.no-overdispersion": "Keine Überdispersion: Die Likelihood steigt bis zum Poisson-Grenzwert, und die Schätzung von theta ist unendlich",
   "models.glm-nb.truncated-at-zero": "Schätzung bei null abgeschnitten",
-  "models.glmer.optimisation-failed": "glmer: Die Minimierung der Devianz konvergierte nicht",
-  "models.glmer.singular-fit": "Randständige (singuläre) Anpassung: siehe help('isSingular')",
   "models.glmer.vcov-fallback": "Die aus der Finite-Differenzen-Hesse-Matrix berechnete Varianz-Kovarianz-Matrix\nist nicht positiv definit oder enthält NA-Werte: Es wird auf die aus RX geschätzte Matrix zurückgegriffen",
   "models.glmer.separation-warning": "glmer: Angepasste Mittelwerte waren numerisch 0 oder 1: Die Daten könnten separiert sein (keine endlichen Maximum-Likelihood-Schätzungen)",
   "models.glmnet.grouped-enforced": "Option grouped=FALSE in cv.glmnet erzwungen, da weniger als 3 Beobachtungen pro Fold vorliegen",
