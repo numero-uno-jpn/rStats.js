@@ -4,7 +4,7 @@
 
 ### 区切り A-1: 表示境界と初期カタログ
 
-- check: C4 の check-2 は型検査 0、関連試験 274 件成功。仕様検査の5件は依頼者側で扱うため変更しない。日本語 API の未訳 `forecastFromArima#@param fit` を翻訳し、stale なし。
+- C4 の check-2 は型検査 0、関連試験 274 件成功。仕様検査の5件は依頼者側で扱うため変更しない。日本語 API の未訳 `forecastFromArima#@param fit` を翻訳し、stale なし。
 - 公開 API: `translateWarning(message, locale?)` を追加。`src/entries/format.ts` から公開し、既存の `FormatLocale` を受け取る。locale 省略時は英語。カタログにない文は原文のまま返す。
 - 表示境界: `toBlocks` が `warnings` list の項目だけを翻訳する。`messages` / `notes`、通常のフィールド文字列は変更しない。`format` / `print` は既存の `toBlocks` 経路を共有する。結果オブジェクトの `warnings` と `setWarningHandler` のメッセージは変更しない。
 - 新規ファイル: `src/format/warningCatalog.ts` と `src/format/warnings/{en,ja,zh,ko,es,de,fr,pt}.ts`。固定文 12 件を安定 ID で登録し、8 locale すべての辞書キーが完全一致すること、英語辞書が原文テンプレートと一致することを module initialization で検証する。重複する英文テンプレートも起動時エラーにする。
@@ -27,7 +27,7 @@
 - `forecast()` の stats fit 分岐も同じ正規化経路を使い、二重 adapter を除去。既存 `ForecastArimaResult` は同じ計算経路を維持。
 - 入力検査: ARIMA order、state-space の期待次元 (ARMA 状態長 + differencing 状態長)、状態値、共分散行列、sigma2、学習時 xreg の列長、将来 xreg の列数・horizon・有限値を確認。不正な状態や xreg を NaN 予測として通さず明示エラーにする。
 - 試験 `test/forecastFromArimaStats.test.ts`: `experiments/w147/c-studio/print-reference.R` と同じ y を使用。ARIMA(1,0,0) の mean/lower/upper を17桁の基準値と比較し、ARIMA(2,1,1) の mean と80/95%区間を比較。さらに h=1・単一level、forecast() との一致、xregの列数/長さ/NaN、警告伝播、不正状態、fit非変更、極端スケールを検査する。
-- 試験はこの環境では実行していない。17桁の一致は試験コードに固定したが、実際の合格は check-1 の結果で確認する。
+- 試験はこの環境では実行していない。17桁の基準値を保持した試験は check-2 で成功した。
 - 表示例: `forecastFromArima(arima(y, { order: [1, 0, 0] }), { h: 3, level: [95] })`。英語 method は `ARIMA(1,0,0) with non-zero mean`。予測 API 自体は locale 依存の表示文を生成しない。
 - 誤りの台帳: 指示書 2 節は `reliability/bugs.json` への追記を求める一方、0 節の書込許可リストには同ファイルがありません。ユーザーの「0節にある所だけ」という明示制約を優先し、同ファイルへの変更は取り消しました。CHANGELOG の 1.47.0 Unreleased には記録済み。許可リストの矛盾は check-1 の取り込み前に依頼者側で解消が必要です。
 - Choice WC4: 推奨どおり直接受け付け、`forecast()` と正規化を共有。明示拒否案は、必要状態が stats fit にあり、既存 dispatch も adapter していたため採らない。
