@@ -12,13 +12,22 @@ import { messages as fr } from "./report/fr.js";
 import { messages as pt } from "./report/pt.js";
 import type { CohensDResult, AnovaEffectSizeTable } from "../htest/effectSize.js";
 
+/** The citation style used to format statistical results. */
 export type ReportStyle = "apa";
+/** An explicitly supplied effect-size result; never inferred from the primary test. */
 export type ReportEffectSize = CohensDResult | AnovaEffectSizeTable;
 
-/** Options of {@link report}. */
+/**
+ * Options of {@link report}.
+ *
+ * @category Output
+ */
 export interface ReportOptions {
+  /** APA 7 result wording and number conventions. Default "apa". */
   style?: ReportStyle;
+  /** One of the eight bundled locales, or a locale of your own. Default English. */
   locale?: FormatLocale;
+  /** Plain text (default) or Markdown with statistical symbols italicized. */
   as?: "text" | "markdown";
   /** Decimal places for statistics, estimates and confidence limits (1–8; default 2). */
   digits?: number;
