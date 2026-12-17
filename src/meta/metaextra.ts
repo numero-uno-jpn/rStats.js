@@ -439,7 +439,7 @@ export function metainf(m: MetaResult, options: Omit<MetaCommonOptions, "studlab
  * @param options Common meta-analysis settings and the pooled estimate (`common` or `random`) to report at each step.
  * @category Meta-analysis
  */
-export function metacum(m: MetaResult, options: Omit<MetaCommonOptions, "studlab"> & { pooled?: "common" | "random" } = {}): MetaInfluenceResult {
+export function metacum(m: MetaResult, options: Omit<MetaCommonOptions, "studlab"> & { /** Pooled estimate to report at each step: common-effect (default) or random-effects. */ pooled?: "common" | "random" } = {}): MetaInfluenceResult {
   checkOptions(options, METACUM_KEYS, "metacum"); // generated: option-keys.mjs
   // one step per study; adding a study without weight repeats the step before (NaN when there is none yet: meta,
   // experiments/check134-meta-log.md, 1, 3)
