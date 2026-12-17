@@ -377,3 +377,13 @@
 - カタログは294 ID。variable inventory の残りは、他の警告生成関数からの受け渡し・集約経路の分類と、未確認の定数参照の照合である。365位置の ledger と runtime/TSDoc collector も未完了。A 完了とは扱わない。
 - tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、辞書キー、pattern の曖昧一致、全試験を確認する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、TypeScript の定数定義と警告集約経路、既存辞書とテストのみ。
+
+
+### 区切り A-38: variable 経由の残存メッセージと分岐警告
+
+- variable inventory のうち、定数以外の動的文面を追跡した。mcreg の反復回数、polycor のゼロ周辺行 / 列の単数・複数と境界相関、CLM の Hessian 特異性（相対収束基準の分岐）、glm の null deviance 再当てはめ、glm.nb の交互反復上限、混合モデル予測の標準誤差近似、分位点回帰の非一意解を追加した。
+- `mcreg` のソース上の表記 `konvergence` は表示文としてそのまま保持。polycor の件数は整数 placeholder、境界相関は ±0.9999 の固定出力として照合する。
+- 8 locale の辞書・pattern と formatWarnings.test.ts を更新し、13種類の出力を試験対象に加えた。
+- カタログは307 ID。inventory の固定文・template literal・定数警告と、variable 由来の動的警告を実装した。88 variable 位置の残りは警告配列 / Warning collector 間の受け渡し・集約経路であり、新たな英文テンプレートを作らないことをソースで確認していく。365位置全体の ledger、runtime/TSDoc collector は未完了。A 完了とは扱わない。
+- tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、辞書キー、pattern の重複・優先順位、全翻訳試験を確認する。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、TypeScript の警告定義・集約経路、既存辞書とテストのみ。
