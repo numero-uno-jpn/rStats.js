@@ -103,8 +103,12 @@ function effectText(effect: unknown, digits: number, markdown: boolean, d: Dict)
     if (isNum(effect.ciLow) && isNum(effect.ciHigh) && !Number.isNaN(effect.ciLow) && !Number.isNaN(effect.ciHigh)) {
       const level = get(effect, "ci");
       const lower = number(effect.ciLow, digits), upper = number(effect.ciHigh, digits);
-      out.push((level === undefined ? d.effectCiNoLevel : d.effectCi).replace("{name}", name)
-        .replace("{level}", number((level ?? 0) * 100, 0)).replace("{lower}", lower).replace("{upper}", upper));
+      let interval = (level === undefined ? d.effectCiNoLevel : d.effectCi).replace("{name}", name)
+        .replace("{level}", number((level ?? 0) * 100, 0)).replace("{lower}", lower).replace("{upper}", upper);
+      // One-sided effect-size intervals are open at the infinite endpoint.
+      if (effect.ciLow === -Infinity) interval = interval.replace("[", "(");
+      if (effect.ciHigh === Infinity) interval = interval.replace(/\\]$/, ")");
+      out.push(interval);
     }
     return out;
   }
