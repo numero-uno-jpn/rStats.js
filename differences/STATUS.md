@@ -11,10 +11,10 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | `r-inaccurate` | 223 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 395 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
 | `r-bug` | 120 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
-| `design-choice` | 636 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
+| `design-choice` | 637 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 53 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 35 | a feature of R that rStats.js does not offer |
-| `note` | 33 | background or context, not a difference by itself |
+| `note` | 32 | background or context, not a difference by itself |
 
 ## Bugs in R: the verdicts
 
@@ -64,7 +64,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Ordinal models (1.25.0) | 24 | 1 | 5 | 1 | 16 |  | 1 |  |
 | Survival, continued (1.26.0) | 31 | 2 | 7 | 4 | 16 |  | 1 | 1 |
 | Meta-analysis, continued (1.27.0) | 41 | 8 | 7 | 1 | 20 | 2 | 2 | 1 |
-| Tests, the rest (1.28.0) | 20 | 3 | 3 | 4 | 8 |  | 1 | 1 |
+| Tests, the rest (1.28.0) | 20 | 3 | 3 | 4 | 9 |  | 1 |  |
 | R's own statistics, small and much used (1.29.0) | 10 |  |  | 3 | 5 |  | 1 | 1 |
 | Smoothing (1.30.0) | 22 |  | 2 | 6 | 12 |  | 1 | 1 |
 | Optimisation and likelihood (1.31.0) | 28 | 3 | 5 | 8 | 10 |  | 1 | 1 |
@@ -87,7 +87,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Hypothesis tests (`hypothesis-tests`) | 180 | 37 | 45 | 20 | 66 | 9 | 1 | 2 |
 | Multiple comparisons (`multiple-comparisons`) | 29 | 4 | 6 | 1 | 16 | 1 | 1 |  |
 | Effect sizes, power and sample size (`effect-sizes-and-power`) | 54 | 9 | 21 | 5 | 19 |  |  |  |
-| Agreement, reliability and factor analysis (`agreement-reliability-and-factor-analysis`) | 35 | 7 | 6 | 3 | 16 |  | 1 | 2 |
+| Agreement, reliability and factor analysis (`agreement-reliability-and-factor-analysis`) | 35 | 7 | 6 | 3 | 17 |  | 1 | 1 |
 | Linear models and ANOVA (`linear-models-and-anova`) | 71 | 6 | 24 | 1 | 36 |  | 2 | 2 |
 | Generalized linear models (`generalized-linear-models`) | 89 | 11 | 29 | 8 | 31 | 5 | 2 | 3 |
 | Model selection (`model-selection`) | 9 |  |  |  | 7 | 1 | 1 |  |
@@ -144,7 +144,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `pracma` | 9 | 2 | 6 |  | 1 |  |  |  |
 | `afex` | 8 |  | 4 |  | 4 |  |  |  |
 | `ca` | 8 |  | 3 | 1 | 2 |  | 1 | 1 |
-| `mcr` | 8 | 2 | 1 | 2 | 2 |  |  | 1 |
+| `mcr` | 8 | 2 | 1 | 2 | 3 |  |  |  |
 | `ordinal` | 8 | 1 | 2 | 1 | 4 |  |  |  |
 | `splines` | 8 |  | 1 | 2 | 5 |  |  |  |
 | `classInt` | 7 | 2 | 2 | 2 |  | 1 |  |  |
@@ -252,7 +252,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.34.0 | 52 | 5 | 9 | 3 | 26 | 1 | 2 | 6 |
 | 1.34.1 | 41 | 16 | 14 | 4 | 4 | 1 | 2 |  |
 | 1.35.0 | 47 | 14 | 8 | 10 | 15 |  |  |  |
-| 1.35.1 | 304 | 42 | 90 | 35 | 111 |  | 5 | 21 |
+| 1.35.1 | 304 | 42 | 90 | 35 | 112 |  | 5 | 20 |
 | 1.36.0 | 13 |  |  |  | 13 |  |  |  |
 | 1.37.0 | 5 |  | 1 | 1 | 3 |  |  |  |
 | 1.38.0 | 14 | 4 | 4 | 4 | 1 | 1 |  |  |

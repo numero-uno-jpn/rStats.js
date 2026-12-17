@@ -79,7 +79,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "mcreg",
     when: (c) => c.opts["error.ratio"] !== undefined && Number(c.opts["error.ratio"]) <= 0,
-    reason: "D1364 (NEW-agree-2, design, D0401's rule; not yet an error in rStats.js): a negative error ratio has no meaning; mcr and rStats.js both return Deming fits, which differ",
+    reason: "D1364 (NEW-agree-2, design, D0401's rule): an error ratio of 0 or below has no meaning, an error in rStats.js for every method (1.47.0); mcr stops for Deming, WDeming and LinReg but ignores it for PaBa, the method of these cases",
   },
   {
     fn: "mcreg",

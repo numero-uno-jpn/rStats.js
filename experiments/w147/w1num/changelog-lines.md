@@ -2,3 +2,4 @@
 - `nls` keeps the rows of weight 0 in `residuals`, `fitted`, `y` and `weights` (their fitted values at their x), as R's; `nobs` and the residual degrees of freedom still count the rows of positive weight (before, those rows were left out and `naResid` padded them with NaN) (D1447).
 - `geeglm` gives the rows of weight 0 their fitted values, linear predictors and response residuals, and Pearson residuals of 0, as geepack's (were NaN) (D1448).
 - `aovEz` takes factor columns whose names are not syntactic (`__proto__`, `my grp`, `_g`, `1g`, `g-h`), as afex: the row names give them in R's backquotes (`` `my grp`:t ``); before, such a name was an error of the formula, and a between factor named `__proto__` was lost.
+- `mcreg` makes an `errorRatio` of 0 or below (or infinite) an error with every regression method, not only Deming and weighted Deming (mcr stops for Deming, WDeming and LinReg and ignores it for Passing-Bablok) (D1364).

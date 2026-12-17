@@ -70,3 +70,13 @@ Branch dev/w147-num (worktree .claude/worktrees/w147num), from dd0b8ce94. Scratc
   displayed name. Syntactic names: no change (the same labels).
 - Tests: test/aovEz.test.ts (names __proto__, space, _, digit, -; between only; a within factor "time point"):
   tables equal to the syntactic name's, row names as afex's. 14 aovEz test files pass.
+
+## 4. D1364: an error ratio that is not positive (mcreg)
+
+- The fixture's cases with error.ratio -1 / 0 use mcr's default method PaBa (and the bootstrap): both ignored the ratio;
+  D1364's text ("both return Deming fits") did not describe them. mcreg already stopped for Deming and WDeming.
+- R probe 04-error-ratio.R: mcr stops for Deming, WDeming and LinReg ("error.ratio > 0 is not TRUE"; -1 fails the
+  check >= 0 first) and ignores the ratio for PaBa.
+- Fix: a given errorRatio that is not positive and finite (NaN, null included) is an error with every method.
+  The agree fuzz test's KNOWN reason rewritten (the cases: R's value, rStats.js's error). test/mcreg.test.ts: every
+  method. D1364 rewritten (design-choice, D0401's rule).

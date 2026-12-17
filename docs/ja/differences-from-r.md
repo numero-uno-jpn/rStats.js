@@ -23,10 +23,10 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R の誤り](#r-bug) (120)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (395)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (223)
-- [意図的な違い](#design-choice) (636)
+- [意図的な違い](#design-choice) (637)
 - [R に合わせた挙動](#matched) (53)
 - [対応していないもの](#unsupported) (35)
-- [補足](#note) (33)
+- [補足](#note) (32)
 - [付録 A: 補足と参照](#appendix-a)
 - [付録 B: 例](#appendix-b)
 
@@ -1499,6 +1499,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0524 |  | 1 から遠いデータ | double のサンドイッチが途中で溢れる・アンダーフローする場合 (重みが 2^±510 程度を超える、gaussian の glm の応答が 2^±256 を超える、x と y が同じ 1e±160 程度の単位、作業用の重みが正規化数の範囲より小さい)は、2 の冪を単位にして計算し、同じデータを 1 に近い単位で与えたときの値を返します。sandwich はそこでInfinity、0、NaN、または「てこ比が 1」というエラーを返します。共分散そのものが表せない場合 (応答が 1e±300 程度)は、その要素は当然 Infinity か 0 ですが、`coeftest` と `coefci` は 2 の冪の単位の形から標準誤差を求めるので、R が Infinity・0・NaN を返すところでも標準誤差・統計量・p 値・区間が正しく出ます。この 2 の冪の単位の形は返した行列のオブジェクトに付いているので、行列をコピーするとコピーが持つ値になります (0 なら se 0、z はInfinity、p は 0)。meat (`sandwich: false`) も同様に、値が double の範囲を超える要素は ±Infinity か 0で、同じ 2 の冪の単位の形を持ちます (double で作ると Infinity − Infinity で NaN でした)。応答が 1 から遠い gaussian の glm に`omega` の関数を与えると、残差の因子を 2 の冪の単位で作り、当てはめの単位で受け取ります (double の W z / phi_sは、2^±512 程度を超えると phi_s が溢れる・アンダーフローするので 0 か Infinity)。`fix` は負の固有値を対角を 1 にそろえた行列で探すので、正定値の共分散は列の単位によらずそのままです。負の固有値は R と同じく最大の分散の単位で 0 にするので、尺度が最大のものより 2^537 程度以上小さい係数の分散は 0 になります (R では 2^26程度離れると正しい桁が残りません)。 | 線形モデルと分散分析; R: sandwich |
 | D1446 |  | 欠測のある評定の cronbachAlpha | (`cronbachAlpha`、1.43.0): psych の `alpha` は組ごとに完全な共分散を使い、alpha を返します。rStats.js は止まります ("'x' contains missing values")。icc と同じです (D1323)。experiments/fuzz1351-na-matrix.R (1.43.0)。 | R: psych |
 | D1070 | 1.35.0 | `blandAltmanRegression`、`blandAltmanRepeated` | : 参照の R パッケージに実装がありません (SimplyAgree・MethComp・blandr は使いません)。Bland と Altman (1999、2007) に従い、R の lm と aov で同じ式を計算した値と照合しています。反復測定の分散は論文の一元配置分散分析 (REML ではない) で、負の被験者間分散は警告とともに 0 にし。限界の区間は Zou (2013) の MOVER の区間で (`"constant"` と、Zou の推定 `method: "zou"` の `"varying"`)、R の qchisq で論文の式を計算した値と照合し、論文の例を小数 2 桁で再現します (論文についての外部の読み手の説明、experiments/papers135-chatgpt-answer.md)。 | R: R 本体 |
+| D1364 | 1.35.1 | 誤差比が正でない Deming 回帰 | (`mcreg`、1.35.1。1.47.0 からエラー): 誤差分散の比として意味がありません。mcr は Deming、WDeming、LinReg では止まり ("error.ratio > 0 is not TRUE")、Passing-Bablok の方法では比を無視します。rStats.js は 0 以下や無限大の比を、どの方法でもエラーにします (D0401 の規則)。experiments/w147/w1num/04-error-ratio.R。 | R: mcr |
 | D1469 | 1.44.3 | 2 項目から 1 項目を除いたときの alpha | (`cronbachAlpha`、1.44.3): 項目が 2 つのとき (定数の項目を除いて 2 つ残るときも)、`alphaDrop` は `[NaN, NaN]` です。残る 1 項目の alpha は 0/0 (k = 1 で k/(k − 1)) です。psych の `alpha.drop$raw_alpha` はここで数を返しますが、それは alpha ではなく、確かめた例では 2 項目の共分散を残った項目の分散で割った値でした(`cbind(c(1, 2, 3, 4, 2), c(2, 3, 3, 5, 2))` で 0.8333 と 0.9615)。psych の文書にも説明はありません。experiments/review1443-tests6-fix1.R (1.44.3)。 | R: psych |
 | D1492 | 1.46.0 | kappa2 のカテゴリの順序 | (`levels.ratings` を与えた `kappa2`、1.46.0): 重みつきカッパの重みは与えたカテゴリの順序に従い、並べたカテゴリはすべて、評価がなくても重みの尺度に数えます。このとき評価はラベルでもかまいません。irr の `kappa2` は因子の水準を無視し、評価のラベルを文字として並べ替えます (`factor(r, levels = c("c", "a", "b"))` でもラベルそのままと同じ値)。rStats.js の値は、評価を与えた順序の数に直した irr の値と同じです (c、a、b で 0.558011049723757。experiments/levels146/03-order.txt・04-kappa2-order.txt)。`levels` を与えないときは irr と同じです。 | R: irr |
 
@@ -2435,7 +2436,6 @@ rStats.js にない R の機能。
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D1331 | 1.35.1 | 正定値でない相関行列の omega | (`omega`, 1.35.1): 観測数が項目数より少ないとき、psych は行列を平滑化し、その minres の当てはめはそこで定まりません。R の値は rStats.js の値と 1e-5 から 1e-2 異なり、R 独自の注記と警告が出ます。 | R: psych |
-| D1364 | 1.35.1 | 誤差比が負の Deming 回帰 | (`mcreg`, 1.35.1): 比には意味がありません。mcr と rStats.js はどちらも Deming の当てはめを返しますが、それらは異なります (rStats.js はエラーにすることがあります。D0401 と同じ)。 | R: mcr |
 
 <a id="note-linear-models-and-anova"></a>
 
