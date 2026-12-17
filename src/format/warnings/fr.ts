@@ -138,7 +138,6 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "models.coxme.integrated-likelihood-nonconvergence": "La maximisation de la vraisemblance intégrée n’a pas convergé",
   "models.formula.response-dropped": "La réponse figurait dans le membre de droite de la formule et a été supprimée",
   "models.glm-anova.theta-not-reestimated": "Les tests ont été effectués sans réestimer 'theta'",
-  "models.glmnb.alternation-limit": "La limite des itérations alternées a été atteinte",
   "models.lmer-test.rank-deficient-contrast": "Le contraste est de rang déficient et le test peut être affecté",
   "models.mixed-simulate.parameters-unspecified": "Certains paramètres ne sont pas spécifiés dans setParams()",
   "models.mle.start-outside-constraints": "Les valeurs initiales ne respectent pas les contraintes",
@@ -305,7 +304,6 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "htest.polycor.inadmissible-negative-correlation": "La corrélation inadmissible a été fixée à -0.9999",
   "models.clm.singular-hessian": "(1) La hessienne est numériquement singulière : les paramètres ne sont pas déterminés de manière unique",
   "models.clm.singular-hessian-relative-not-met": "(1) La hessienne est numériquement singulière : les paramètres ne sont pas déterminés de manière unique\nEn outre : le critère de convergence absolue a été satisfait, mais pas le critère relatif",
-  "models.glm.null-deviance-no-convergence": "L’ajustement pour calculer la déviance nulle n’a pas convergé — augmentez 'maxit'.",
   "models.glm-nb.alternation-limit": "La limite des itérations alternées a été atteinte",
   "models.clm.non-increasing-thresholds": "Les seuils ne sont pas tous croissants : l’ajustement n’est pas valide.",
 };
