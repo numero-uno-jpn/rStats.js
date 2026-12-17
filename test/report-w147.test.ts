@@ -20,14 +20,14 @@ describe("1.47.0 APA report", () => {
   it("formats ANOVA terms and explicitly associated effect-size columns", () => {
     const x = { colNames: ["Df", "Sum Sq", "Mean Sq", "F value", "Pr(>F)"],
       rowNames: ["group", "Residuals"], table: [[2, 20, 10, 4.31, 0.03], [18, 42, 2.33, NaN, NaN]] };
-    const es = { colNames: ["Eta2_partial", "CI", "CI_low", "CI_high"], rowNames: ["group"], table: [[0.32, 0.95, 0.10, 0.55]] };
-    expect(report(x, { effectSize: es })).toContain("F(2, 18) = 4.31, p = .03, η²p = .32");
+    const es = { colNames: ["Eta2_partial", "CI", "CI_low", "CI_high"], rowNames: ["group"], table: [[0.32, 0.95, 0.10, 0.55]], warnings: [] };
+    expect(report(x, { effectSize: es })).toContain("F(2, 18) = 4.31, p = .030, η²p = .32");
   });
 
   it("formats coefficient rows without deriving new statistics", () => {
     const x = { coefNames: ["x"], estimate: [0.82], stdError: [0.21], statistic: [3.9],
       statisticName: "t value", pValue: [0.0005], dfResidual: 48 };
-    expect(report(x)).toContain("b = 0.82, SE = 0.21, t(48) = 3.9, p < .001");
+    expect(report(x)).toContain("b = 0.82, SE = 0.21, t(48) = 3.90, p < .001");
   });
 
   it("requires a pooled meta-analysis model and applies only the selected exponentiation mode", () => {
