@@ -670,3 +670,8 @@
 - 現在の catalog の個別 pattern は件数・反復回数などに `\\d+` を指定しているものが多く、各警告の実際の許容値域は引き続き pattern 側で制約する。共通 validator の signed integer 対応は、符号を許す pattern に対してのみ有効になる。
 - 変更後の tsc / Vitest は未実行。A / WA6 は未完了。
 - クリーンルーム確認: 根拠は本リポジトリの placeholder 型、warning pattern と設計書6節のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
+### 区切り A-72: 動的 pattern の full-match 形式を再確認
+
+- 現行の108 pattern expression を静的に走査し、すべてが `^` で始まり `$` で終わること、`g` / `y` の stateful flag を持たないことを確認した。部分一致や `lastIndex` に依存する判定はない。
+- これは pattern 定義の静的検査であり、Vitest の実行結果ではない。A / WA6 の実行検査は引き続き未完了。
+- クリーンルーム確認: 根拠は本リポジトリの warningCatalog.ts の pattern 定義のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
