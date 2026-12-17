@@ -501,6 +501,32 @@ describe("translateWarning", () => {
     }
   });
 
+  it("translates delimited-text parsing and shape warnings with row and column details", () => {
+    const messages = [
+      'the text was read as Shift_JIS, the encoding it fits best; 1 sequence is not valid Shift_JIS (2): read as "�"',
+      'the text was read as EUC-JP, the encoding it fits best; 3 sequences are not valid EUC-JP (2, 4, 7): read as "�"',
+      '1 sequence is not valid UTF-8 (3): read as "�"',
+      '2 sequences are not valid UTF-8 (3, 5): read as "�"',
+      "column '患者番号': full-width digits read as numbers",
+      "a quote is never closed (3, 5): it was read as a character",
+      "the first lines have 5 fields but there are 3 names: the other columns were named V4 to V5",
+      "2 has more fields than the 4 columns: the columns V5 to V6 were added",
+      "2, 4 have more fields than the 4 columns: the columns V5 to V6 were added",
+      "7 has fewer than 4 fields: the others were read as missing (as fill does)",
+      "7, 9 have fewer than 4 fields: the others were read as missing (as fill does)",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        for (const value of ["Shift_JIS", "EUC-JP", "UTF-8", "患者番号", "3, 5", "V4 to V5", "V5 to V6", "2, 4", "7, 9"]) {
+          if (message.includes(value)) expect(translated).toContain(value);
+        }
+      }
+    }
+  });
+
   it("translates a catalogued warning in every built-in locale", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
