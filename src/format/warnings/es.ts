@@ -312,4 +312,6 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "htest.fisher.mean-absolute-difference": "Diferencia absoluta media: {value}",
   "models.mixed.bootstrap-runs-failed": "fallaron algunas ejecuciones del bootstrap ({count}/{total})",
   "linalg.lu.exact-singular-matrix": "La rutina LAPACK '{method}' encontró una matriz exactamente singular: U[i,i]={value}, i={iteration}",
+  "models.warning.counted": "{count} advertencia(s): {message}",
+  "models.mixed.predictor-scale-warning": "Algunas variables predictoras tienen escalas muy diferentes: considere reescalarlas.\nTambién puede usar (g)lmerControl(autoscale = TRUE) para mejorar la estabilidad numérica.",
 };
