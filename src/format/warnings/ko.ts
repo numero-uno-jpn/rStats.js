@@ -330,4 +330,10 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "models.rq.non-positive-fis": "0 이하인 fis가 {count}개 있습니다",
   "models.rlm.deterministic-search-incomplete": "결정론적 S 검색에서 전체 {total}개 원소 부분집합 중 {fields}개를 조사했지만, 높은 붕괴점을 갖는 시작값은 인증되지 않았습니다",
   "meta.observations-dropped-missing": "결측값으로 인해 관측값 {count}개를 제외했습니다",
+  "linalg.chol.rank-deficient-not-positive": "행렬의 계수가 부족하거나 양의 정부호가 아닙니다",
+  "multivariate.class-intervals.jittering": "bclust에서 지터를 추가합니다",
+  "meta.netmeta.missing-te": "TE / seTE가 누락되었거나 seTE가 0인 비교는 네트워크 메타분석에서 고려되지 않습니다.",
+  "multivariate.dist.na-coercion": "강제 형 변환으로 NA가 생성되었습니다",
+  "timeseries.ets.frequency-too-high": "빈도가 {count}보다 큰 데이터는 처리할 수 없습니다. 계절성을 무시합니다. 계절 예측이 필요하면 stlf()를 사용해 보십시오.",
+  "timeseries.ets.not-enough-data-for-damping": "감쇠를 사용하기에 데이터가 부족합니다",
 };
