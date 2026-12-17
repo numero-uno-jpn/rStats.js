@@ -118,4 +118,11 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "models.lmer-anova.mixed-reml": "Certains modèles ont été ajustés avec REML = TRUE et d’autres non",
   "models.multinom.separation-no-maximum": "Les probabilités ajustées valent numériquement 0 ou 1 : le maximum de vraisemblance n’existe pas (données séparées).",
   "models.multinom.newton-nonconvergence": "Les itérations de Newton n’ont pas convergé : le maximum de vraisemblance peut ne pas exister (données séparées).",
+  "descriptive.density.weights-not-normalized": "sum(weights) != 1  -- la densité obtenue ne sera pas une vraie densité",
+  "descriptive.density.bandwidth-ignores-weights": "La sélection de la bande passante n’utilise pas 'weights'",
+  "descriptive.density.collapse-duplicate-grid": "Les valeurs 'x' dupliquées sont regroupées en valeurs uniques",
+  "descriptive.qcc.binomial-rounded-arl": "Certaines valeurs calculées de l’erreur de type II ont été arrondies en raison de la discrétisation de la loi binomiale. Certaines valeurs d’ARL peuvent donc être dépourvues de sens.",
+  "descriptive.qcc.poisson-rounded-arl": "Certaines valeurs calculées de l’erreur de type II ont été arrondies en raison de la discrétisation de la loi de Poisson. Certaines valeurs d’ARL peuvent donc être dépourvues de sens.",
+  "descriptive.qcc.target-outside-specification": "La valeur cible ne se situe pas dans les limites de spécification...",
+  "descriptive.qcc.default-chart-type": "Le 'type' du graphique n’est pas spécifié ; \"xbar\" est supposé",
 };
