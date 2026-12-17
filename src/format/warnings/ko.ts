@@ -201,7 +201,7 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "models.step.add1-quasi-family": "F 검정은 quasi{family} family를 가정합니다",
   "causal.weightit.stabilize-unsupported-method": "`stabilize`는 {method}와 함께 사용할 수 없어 무시됩니다.",
   "causal.weightit.constant-weights": "모든 가중치가 {weight}입니다. 추정 실패를 나타낼 수 있습니다.",
-  "causal.weightit.too-many-trim-focal-units": "`at` debe ser menor que {count}, el número de unidades cuyo tratamiento no es {focal}. No se recortarán los pesos.",
+  "causal.weightit.too-many-trim-focal-units": "`at`은 처치값이 {focal}이 아닌 단위 수 {count}보다 작아야 합니다. 가중치는 절단되지 않습니다.",
   "multivariate.kmeans.quick-transfer-limit": "Quick-TRANSfer 단계의 횟수가 최대값(= {steps})을 초과했습니다",
   "multivariate.kmeans.nonconvergence-one": "1회 반복 내에 수렴하지 않았습니다",
   "multivariate.kmeans.nonconvergence-many": "{iterations}회 반복 내에 수렴하지 않았습니다",
