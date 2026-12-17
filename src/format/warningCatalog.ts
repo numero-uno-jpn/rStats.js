@@ -201,7 +201,7 @@ export const warningTemplates = {
   "models.aov-ez.error-ssp-singular": "The error SSP matrix of {term} is singular: no Mauchly test (the epsilons are still defined)",
   "models.aov-tables.non-factors-ignored": "non-factors ignored: {variables}",
   "models.clm.iteration-warning": "(-1) {message}",
-  "models.clm.iteration-limit-warning": "(-1) {message}\n追加情報: 反復上限に達しました",
+  "models.clm.iteration-limit-warning": "(-1) {message}\nIn addition: iteration limit reached",
   "models.clm.profile-upper-limit": "the profile of {term} does not reach the upper limit",
   "models.clm.profile-lower-limit": "the profile of {term} does not reach the lower limit",
 } as const;
