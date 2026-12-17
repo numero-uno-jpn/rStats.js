@@ -226,4 +226,12 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "models.formula.term-no-columns": "model.matrix の項 {term} に問題があります。列が割り当てられていません",
   "models.formula-expr.df-too-small": "'df' が小さすぎるため、{df} を使用しました",
   "models.glm-family.noninteger-poisson-response": "x が整数ではありません: {value}",
+  "htest.multiclass-roc.missing-decision-values": "次のクラスの判定値が指定されていません: {classes}。",
+  "htest.multiclass-roc.unknown-response-classes": "次のクラスは 'response' に見つかりませんでした: {classes}。",
+  "htest.roc-var.bootstrap-na-count": "ブートストラップ中に発生した NA 値 {count} 件を無視しました。",
+  "htest.roc-var.ignored-arguments": "次の引数を無視しました: {arguments}",
+  "htest.sample-size.optimal-near-nmax": "  最適サンプルサイズが nmax に近すぎます。\n  nmax を増やしてください（現在値 = {nmax}）\n",
+  "htest.sample-size.too-few-designs": "n が {nmax} 以下の設計は {count} 件だけです",
+  "descriptive.pivot.extra-pieces-discarded": "{count} 個の要素を想定していました。{rows} では余分な要素を破棄しました。",
+  "descriptive.pivot.missing-pieces-filled": "{count} 個の要素を想定していました。{rows} では不足分を `NA` で補いました。",
 };
