@@ -44,3 +44,7 @@
   experiments/w147/request-review-a.ja.md)。check-7 の直しと並行して、空いている会話に頼む。
 - ① の直し (b2bbed3b)。check-8 (b56cbf0a): tsc 1 (warningInventory.test.ts の includes の型)・試験 0/1187 失敗。tsc は私が直した (44e0d317、tsc 0)。
   **A は check の上では完了。** 残り: A・C4 のレビュー、WA6 の実行の監査 (npm run warning:audit = build + 全試験 + TSDoc の例、collector つき)。
+- A・C4 のレビュー (3 つ目の会話か ②、chatgpt/w147-review-a 06712bd6): 所見 3 件。RA1 (numeric-text が Inf も受ける) は直さない (原文をそのまま戻す型で
+  誤結合のおそれなし、設計からの意図した違いとして記録)。RA2 (日本語の空白) は再現し、さらに全角の括弧 54 か所 (既存の ja.ts は 0) も見つけたので、
+  305 件を既存の規則にそろえる。RA3 (TSDoc の例を黙って飛ばす) は再現: @example 753 に対し実行される block 744、約 9 個が記録なしで飛ばされる。
+  確認と決定を chatgpt/w147-a に push (2864e85a)、直しは ① に (依頼文 experiments/w147/request-fix-a.ja.md)。
