@@ -371,4 +371,11 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "models.polr.rank-deficient-design": "Das Design scheint rangdefizient zu sein; einige Koeffizienten werden entfernt",
   "meta.rma.mv.v-not-positive-definite": "'V' scheint nicht positiv definit zu sein.",
   "models.survreg.exponential-fixed-scale": "Die Exponentialverteilung hat eine feste Skala; der benutzerdefinierte Wert wird ignoriert",
+  "distributions.multivariate.corr-and-sigma": "Sowohl 'corr' als auch 'sigma' wurden angegeben: 'sigma' wird ignoriert",
+  "htest.polyserial.y-fewer-than-two-levels": "y hat weniger als 2 Stufen",
+  "io.sasxpt.trailing-blanks-padding": "Die Leerzeichen am Dateiende konnten Auffüllzeichen oder Zeilen leerer Zeichenfolgen sein; sie wurden als Auffüllzeichen gelesen",
+  "models.rlm.minimum-c": "'c' muss mindestens {value} betragen; der angegebene Wert wurde ignoriert",
+  "meta.rma-glmm.model-not-relevant": "Das Argument 'model' ist für diesen Endpunkt nicht relevant.",
+  "meta.rma-glmm.experimental-measure": "Die Verwendung dieses 'measure' ist experimentell; Ergebnisse sind mit Vorsicht zu interpretieren.",
+  "meta.rma-mv.nonpositive-sampling-variance": "Es gibt Ergebnisse mit nicht positiven Stichprobenvarianzen.",
 };
