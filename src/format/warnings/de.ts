@@ -125,4 +125,10 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "descriptive.qcc.poisson-rounded-arl": "Einige berechnete Werte des Fehlers zweiter Art wurden aufgrund der Diskretheit der Poisson-Verteilung gerundet. Daher können manche ARL-Werte bedeutungslos sein.",
   "descriptive.qcc.target-outside-specification": "Der Zielwert liegt nicht innerhalb der Spezifikationsgrenzen...",
   "descriptive.qcc.default-chart-type": "Diagramm-'type' nicht angegeben; es wird \"xbar\" angenommen",
+  "causal.weightit.perfect-separation": "Es wurden Propensity Scores numerisch gleich 0 oder 1 geschätzt, was auf perfekte Separation hinweist. Dies kann zu Problemen bei der Inferenz führen. Weitere Informationen finden Sie unter `?method_glm` (`?WeightIt::method_glm()`).",
+  "io.delim.lossy-numeric-conversion": "Beim Umwandeln von \"{value}\" in eine Zahl geht Genauigkeit verloren",
+  "models.gee.nonconvergence-iterations": "geeglm konvergierte innerhalb von {iterations} Iterationen nicht",
+  "models.nls.profile-limits-unavailable": "Profil-Konfidenzgrenzen sind für den Parameter '{parameter}' nicht verfügbar",
+  "models.nls.profile-limit-not-found": "Die Profil-Konfidenzgrenze für '{parameter}' konnte nicht gefunden werden",
+  "models.rlm.nonconvergence-steps": "'rlm' konvergierte innerhalb von {iterations} Schritten nicht",
 };
