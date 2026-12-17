@@ -362,4 +362,6 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "models.aov-ez.multiple-observations-aggregated": "每个设计单元有多个观测值，使用 fun_aggregate = mean 聚合数据。\n如需关闭此警告，请显式传入 fun_aggregate = mean。",
   "optim.nlminb.na-function-evaluation": "NA/NaN 函数求值",
   "timeseries.structts.optim-convergence-problem": "可能存在收敛问题：'optim' 返回代码 {code}，消息为 ‘{message}’",
+  "descriptive.omega.ultra-heywood": "检测到 ultra-Heywood 情况。请仔细检查结果",
+  "descriptive.omega.one-factor-not-meaningful": "只有一个因子时，Omega_h 和 Omega_asymptotic 没有意义",
 };
