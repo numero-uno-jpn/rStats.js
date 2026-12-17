@@ -347,4 +347,11 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "htest.conover.ties-quantiles-corrected": "Des ex æquo sont présents. Les quantiles ont été corrigés pour les ex æquo.",
   "htest.nemenyi.ties-pvalues-uncorrected": "Des ex æquo sont présents ; les valeurs p ne sont pas corrigées.",
   "htest.nemenyi.ties-chisq-corrected": "Des ex æquo sont présents. La statistique du khi-deux a été corrigée pour les ex æquo.",
+  "htest.mcreg.resampling-x-identical": "toutes les coordonnées x de la sous-échantillon sont identiques ; les coefficients de régression {method} sont indéterminés",
+  "htest.mcreg.resampling-x-or-y-identical": "les coordonnées x ou y de tous les points de la sous-échantillon sont identiques ; les coefficients de régression {method} sont indéterminés",
+  "htest.mcreg.analytical-intercept-undefined": "l’intervalle analytique de l’interception n’est pas défini pour ces données (trop peu de points distincts ou de pentes) ; ses limites sont -Inf et Inf",
+  "htest.mcreg.analytical-slope-undefined": "l’intervalle analytique de la pente n’est pas défini pour ces données (trop peu de points distincts ou de pentes) ; ses limites sont -Inf et Inf",
+  "htest.tost.standardized-difference-undefined": "l’erreur standard et l’intervalle de la différence standardisée sont NaN : la corrélation des paires est indéfinie lorsque x ou y est constant",
+  "models.loglin.nonconvergence": "l’algorithme n’a pas convergé",
+  "htest.multiple-comparisons.ties-z-quantiles-corrected": "Des ex æquo sont présents. Les quantiles z ont été corrigés pour les ex æquo.",
 };
