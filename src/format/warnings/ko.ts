@@ -401,4 +401,6 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "htest.equivalence.true-difference-null-side": "실제 차이가 귀무가설 쪽에 있으므로 검정력을 달성하는 표본 크기가 없습니다",
   "meta.escalc.large-smd": "하나 이상의 SMD 값이 비정상적으로 큽니다 (abs(yi) > {value}).\n계산 시 SD 대신 SE를 사용했을 수 있습니다.",
   "htest.kendallw.coefficient-ties": "동률이 있어 계수가 정확하지 않을 수 있습니다",
+  "models.anova.perfect-fit-unreliable": "적합이 거의 완벽한 경우 ANOVA F 검정은 신뢰할 수 없습니다",
+  "smoothing.supsmu.nonfinite-observations-deleted": "NA, NaN 또는 Inf가 있는 관측값 {count}개를 삭제했습니다",
 };
