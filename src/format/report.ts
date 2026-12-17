@@ -102,6 +102,15 @@ function effectText(effect: unknown, digits: number, markdown: boolean, d: Dict)
 }
 
 function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: number, markdown: boolean): string {
+  const estimateName = Array.isArray(x.estimateNames) ? x.estimateNames.join(" ") :
+    typeof x.estimateNames === "string" ? x.estimateNames : "";
+  if (typeof x.method === "string" && /fisher/i.test(x.method) && /odds ratio/i.test(estimateName) &&
+      isNum(x.estimate) && isNum(x.pValue)) {
+    let s = "OR = " + number(x.estimate, digits);
+    s = withP(s, x.pValue, pDigits, d, markdown);
+    if (isNums(x.confInt) && x.confInt.length === 2) s += d.comma + ciText(x.confInt[0]!, x.confInt[1]!, get(x, "confLevel"), digits, d);
+    return finish(s, d);
+  }
   if (!isNum(x.statistic) || typeof x.statisticName !== "string" || !isNum(x.pValue)) throw new TypeError(d.unsupported);
   const corrName = typeof x.estimateNames === "string" ? x.estimateNames : "";
   const correlation = typeof x.method === "string" && /correlation/i.test(x.method) &&
@@ -120,7 +129,13 @@ function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
   const method = typeof x.method === "string" && /welch/i.test(x.method) ? d.welch : "";
   let sentence = method + symbol + dfs + " = " + number(x.statistic, digits);
   sentence = withP(sentence, x.pValue, pDigits, d, markdown);
-  if (isNums(x.confInt) && x.confInt.length === 2) sentence += d.comma + ciText(x.confInt[0]!, x.confInt[1]!, get(x, "confLevel"), digits, d);
+  if (isNums(x.confInt) && x.confInt.length === 2) {
+    const pairedOrTwoSample = typeof x.method === "string" && /paired|two sample/i.test(x.method);
+    const meanDifference = pairedOrTwoSample || /difference/i.test(estimateName);
+    sentence += d.comma + (meanDifference && get(x, "confLevel") !== undefined
+      ? d.meanDiffCi.replace("{level}", number(get(x, "confLevel")! * 100, 0)).replace("{lower}", number(x.confInt[0]!, digits)).replace("{upper}", number(x.confInt[1]!, digits))
+      : ciText(x.confInt[0]!, x.confInt[1]!, get(x, "confLevel"), digits, d));
+  }
   if (o.effectSize !== undefined && (!isObj(o.effectSize) || (o.effectSize.name !== "Cohens_d" && o.effectSize.name !== "Hedges_g"))) throw new TypeError("report(): an HTest requires a CohensDResult as effectSize");
   const effects = o.effectSize === undefined ? [] : effectText(o.effectSize, digits, markdown, d);
   if (effects.length) sentence += d.comma + effects.join(d.comma);
@@ -222,8 +237,7 @@ function cox(x: Obj, d: Dict, digits: number, pDigits: number, markdown: boolean
   const lo = isNums(x.lower) ? x.lower : undefined, hi = isNums(x.upper) ? x.upper : undefined;
   if (!names || !coef || !se || !z || !p || !lo || !hi || ![se,z,p,lo,hi].every((a) => a.length === names.length)) throw new TypeError(d.unsupported);
   return names.map((name, i) => {
-    let s = d.regression.replace("{term}", name) + "HR = " + number(Math.exp(coef[i]!), digits) +
-      d.comma + "SE = " + number(se[i]!, digits);
+    let s = d.regression.replace("{term}", name) + "HR = " + number(Math.exp(coef[i]!), digits);
     if (isNum(x.confLevel)) s += d.comma + ciText(lo[i]!, hi[i]!, x.confLevel, digits, d);
     s += d.comma + statName("z", markdown) + " = " + number(z[i]!, digits);
     return finish(withP(s, p[i]!, pDigits, d, markdown), d);
