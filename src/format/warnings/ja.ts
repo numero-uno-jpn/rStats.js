@@ -261,4 +261,6 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "io.delim.repeated-row-names-more": "行名が重複していたため、一意になるよう変更しました（{changes}、ほか {more} 件）",
   "io.delim.unicode-twin-column-names": "見た目が同じ列名でも Unicode 形式（NFC と NFD）が異なります: {names}。別の名前として扱います",
   "io.delim.unicode-twin-column-values": "列 '{column}': 見た目が同じ値でも Unicode 形式（NFC と NFD）が異なります: {values}。別の値として扱います",
+  "models.splines.interior-knots-left-boundary": "すべての内部ノットが左境界ノットと一致しています",
+  "models.splines.interior-knots-right-boundary": "すべての内部ノットが右境界ノットと一致しています",
 };
