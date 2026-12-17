@@ -618,7 +618,8 @@
       "test/formatWarnings.test.ts",
       "test/guide.test.ts",
       "test/guide12.test.ts",
-      "test/guide14.test.ts"
+      "test/guide14.test.ts",
+      "test/warningAudit.validate.test.ts"
     ],
     "fixtures": [],
     "oracle": [],

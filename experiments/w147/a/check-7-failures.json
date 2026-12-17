@@ -1,0 +1,18 @@
+[
+ {
+  "test": "test/formatWarnings.test.ts > translateWarning translates multinomial, model-selection, causal, clustering, and smoothing templates",
+  "message": "AssertionError: expected 'Quick-TRANSfer 段階のステップ数が上限（= 100）を超えま…' to contain 'age'"
+ },
+ {
+  "test": "test/formatWarnings.test.ts > translateWarning translates readxl text warnings when the captured cell content is empty",
+  "message": "AssertionError: expected 'Coercing text to numeric in A1: \\'\\'' not to be 'Coercing text to numeric in A1: \\'\\'' // Object.is equality"
+ },
+ {
+  "test": "test/warningInventory.test.ts > warning inventory baseline (WA6) maps catalogued warnings to source literals or audited concatenations",
+  "message": "AssertionError: expected false to be true // Object.is equality"
+ },
+ {
+  "test": "test/warningInventory.test.ts > warning inventory baseline (WA6) classifies all 365 warning inventory source positions exactly once",
+  "message": "AssertionError: expected 0 to be greater than 0"
+ }
+]

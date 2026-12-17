@@ -606,7 +606,8 @@
   },
   "verification": {
     "tests": [
-      "test/format.test.ts"
+      "test/format.test.ts",
+      "test/warningAudit.validate.test.ts"
     ],
     "fixtures": [],
     "oracle": [],

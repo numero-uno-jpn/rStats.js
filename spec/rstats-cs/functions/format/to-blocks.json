@@ -597,7 +597,8 @@
       "test/formatDataUsage146.test.ts",
       "test/formatDictionaries.test.ts",
       "test/formatWarnings.test.ts",
-      "test/guide12.test.ts"
+      "test/guide12.test.ts",
+      "test/warningAudit.validate.test.ts"
     ],
     "fixtures": [],
     "oracle": [],

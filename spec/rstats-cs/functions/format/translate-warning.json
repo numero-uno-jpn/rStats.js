@@ -134,7 +134,9 @@
   },
   "verification": {
     "tests": [
-      "test/formatWarnings.test.ts"
+      "test/formatWarnings.test.ts",
+      "test/warningAudit.validate.test.ts",
+      "test/warningInventory.test.ts"
     ],
     "fixtures": [],
     "oracle": [],
