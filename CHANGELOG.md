@@ -9,6 +9,10 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 ## 1.47.0 - Unreleased
 
+### Added
+
+- **Warning translation at the display boundary.** `translateWarning()` translates exact catalogued warning messages in the eight built-in locales; `format()`, `print()` and `toBlocks()` translate only warning lists. Unknown messages and all source result/handler warnings remain unchanged. The initial catalogue is being expanded against the 1.47.0 warning inventory.
+
 ### Fixed
 
 - **`forecastFromArima` accepts stats `arima` fits directly.** The forecast-only Box-Cox fields are normalised to no transformation for stats fits, and `forecast()` uses the same path; this prevents an omitted `lambda` from being treated as a transformation and producing `NaN`.
