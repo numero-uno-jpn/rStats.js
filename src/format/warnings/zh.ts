@@ -307,4 +307,5 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "models.clm.singular-hessian-relative-not-met": "(1) Hessian 在数值上是奇异的：参数无法唯一确定\n附加信息：满足了绝对收敛标准，但未满足相对标准",
   "models.glm.null-deviance-no-convergence": "用于计算零偏差的拟合未能收敛——请增大 'maxit'？",
   "models.glm-nb.alternation-limit": "已达到交替迭代上限",
+  "models.clm.non-increasing-thresholds": "并非所有阈值都递增：拟合结果无效。",
 };
