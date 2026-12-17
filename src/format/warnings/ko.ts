@@ -307,4 +307,5 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "models.clm.singular-hessian-relative-not-met": "(1) 헤시안이 수치적으로 특이합니다. 모수를 유일하게 결정할 수 없습니다.\n추가 정보: 절대 수렴 기준은 충족했지만 상대 기준은 충족하지 못했습니다",
   "models.glm.null-deviance-no-convergence": "귀무 편차를 계산하기 위한 적합이 수렴하지 않았습니다. 'maxit'을 늘리세요?",
   "models.glm-nb.alternation-limit": "교대 반복 한도에 도달했습니다",
+  "models.clm.non-increasing-thresholds": "모든 임계값이 증가하는 것은 아닙니다. 적합 결과가 유효하지 않습니다.",
 };
