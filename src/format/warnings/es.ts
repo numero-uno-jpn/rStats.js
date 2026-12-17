@@ -384,4 +384,7 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "meta.rma.intercept-coerced": "El modelo debe incluir un intercepto y/o moderadores.\nSe añadió un intercepto al modelo.",
   "htest.cronbach.items-negatively-correlated": "Algunos ítems están correlacionados negativamente con el primer componente principal y probablemente deberían invertirse.\nPara ello, vuelva a ejecutar la función con la opción 'check.keys=TRUE'",
   "htest.logtost.equivalence-interval-excludes-one": "El intervalo de equivalencia no incluye 1.",
+  "timeseries.arima.na-delta-disabled": "Hay NA; se establece 'delta' en -1",
+  "timeseries.nsdiffs.frequency-too-low": "No puedo manejar datos con frecuencia inferior a 1. Se ignorará la estacionalidad.",
+  "smoothing.supsmu.nonfinite-observation-deleted": "Se eliminó 1 observación con NA, NaN o Inf",
 };
