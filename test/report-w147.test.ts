@@ -69,6 +69,7 @@ describe("1.47.0 APA report", () => {
       "statistic.random": 2.5, "pval.random": 0.02, "df.random": 11 };
     expect(() => report(x)).toThrow(RangeError);
     expect(report(x, { pooled: "random" })).toContain("OR = 1.35");
+    expect(report(x, { pooled: "random" })).toContain("k = 12");
     expect(report(x, { pooled: "random", exponentiate: "never" })).toContain("lnOR = 0.3");
   });
 
