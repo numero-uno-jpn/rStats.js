@@ -385,7 +385,7 @@ function bivariateT(a: readonly number[], b: readonly number[], rho: number, df:
   const edge = (sign: 1 | -1): number => {
     // the t on that side where the log density falls to -745 (bisection on a bracket found by doubling)
     let lo = 0;
-    let hi = sign;
+    let hi: number = sign;
     while (logDensity(hi) > -745) hi *= 2;
     for (let i = 0; i < 200; i++) {
       const mid = (lo + hi) / 2;
