@@ -423,6 +423,76 @@ const warningPatterns: readonly WarningPattern[] = [
     expression: /^the profile of (.+) does not reach the lower limit$/,
     placeholders: [{ name: "term", kind: "identifier" }],
   },
+  {
+    id: "models.multinom.empty-group",
+    expression: /^group ‘(.+)’ is empty$/,
+    placeholders: [{ name: "group", kind: "identifier" }],
+  },
+  {
+    id: "models.multinom.zero-weight-group",
+    expression: /^group ‘(.+)’ has only rows of weight 0: its coefficients are not identified$/,
+    placeholders: [{ name: "group", kind: "identifier" }],
+  },
+  {
+    id: "models.multinom.rank-deficient-design",
+    expression: /^design appears to be rank-deficient, so dropping some coefs: (.+)$/,
+    placeholders: [{ name: "coefficients", kind: "list" }],
+  },
+  {
+    id: "models.step.combined-fit-rows",
+    expression: /^using the (\d+)\/(\d+) rows from a combined fit$/,
+    placeholders: [{ name: "complete", kind: "integer" }, { name: "total", kind: "integer" }],
+  },
+  {
+    id: "models.step.drop1-quasi-family",
+    expression: /^F test assumes 'quasi(.+)' family$/,
+    placeholders: [{ name: "family", kind: "identifier" }],
+  },
+  {
+    id: "models.step.add1-quasi-family",
+    expression: /^F test assumes quasi(.+) family$/,
+    placeholders: [{ name: "family", kind: "identifier" }],
+  },
+  {
+    id: "causal.weightit.stabilize-unsupported-method",
+    expression: /^\x60stabilize\x60 cannot be used with (.+) and will be ignored\.$/,
+    placeholders: [{ name: "method", kind: "identifier" }],
+  },
+  {
+    id: "causal.weightit.constant-weights",
+    expression: /^All weights are (.+), possibly indicating an estimation failure\.$/,
+    placeholders: [{ name: "weight", kind: "numeric-text" }],
+  },
+  {
+    id: "multivariate.kmeans.quick-transfer-limit",
+    expression: /^Quick-TRANSfer stage steps exceeded maximum \(= (\d+)\)$/,
+    placeholders: [{ name: "steps", kind: "integer" }],
+  },
+  {
+    id: "multivariate.kmeans.nonconvergence-one",
+    expression: /^did not converge in 1 iteration$/,
+    placeholders: [],
+  },
+  {
+    id: "multivariate.kmeans.nonconvergence-many",
+    expression: /^did not converge in (\d+) iterations$/,
+    placeholders: [{ name: "iterations", kind: "integer" }],
+  },
+  {
+    id: "multivariate.naive-bayes.type-mismatch",
+    expression: /^Type mismatch between training and new data for variable '([^']+)'. Did you use factors with numeric labels for training, and numeric values for new data\?$/,
+    placeholders: [{ name: "variable", kind: "identifier" }],
+  },
+  {
+    id: "smoothing.runmed.k-made-odd",
+    expression: /^'k' must be odd!  Changing 'k' to (\d+)$/,
+    placeholders: [{ name: "k", kind: "integer" }],
+  },
+  {
+    id: "smoothing.runmed.k-larger-than-n",
+    expression: /^'k' is bigger than 'n'!  Changing 'k' to (\d+)$/,
+    placeholders: [{ name: "k", kind: "integer" }],
+  },
 ];
 
 function translatePattern(message: string, dictionary: Readonly<Record<string, string>> | undefined): string {
