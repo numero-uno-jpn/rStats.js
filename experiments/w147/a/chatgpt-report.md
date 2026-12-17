@@ -498,3 +498,12 @@
 - これは placeholder の構文検査であり、入力値を数値へ変換・再丸めするものではない。翻訳後も元の文字列をそのまま挿入する。
 - 変更後の tsc / Vitest は未実行。A / WA6 は未完了。
 - クリーンルーム確認: 根拠は本リポジトリの warning pattern、placeholder 定義、生成元コードと試験のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
+
+
+### 区切り A-51: 英語原文の重複 ID を統合
+
+- 全カタログの英語原文を逆引きし、異なる ID が同一の英文を登録している2組を発見した。これは `warningCatalog.ts` の初期化時重複検査で例外を発生させ、カタログ import 自体を失敗させる不具合である。
+- `models.glm.null-deviance-no-convergence` を既存の `optim.glm.null-deviance-nonconvergence` に統合し、`models.glmnb.alternation-limit` を `models.glm-nb.alternation-limit` に統合した。8 locale の辞書から重複キーを削除し、365位置の source classification ledger も各位置につき canonical ID 1件へ修正した。
+- 独立した静的照合で、カタログは306 ID、8辞書のキー集合はすべて完全一致、英語原文の重複は0、source inventory と ledger は365件で一対一一致、未知 ID 参照は0を確認した。
+- これは静的監査結果であり、Vitest / tsc の実行結果ではない。変更後の試験は未実行。A / WA6 は未完了。
+- クリーンルーム確認: 根拠は本リポジトリの警告生成箇所、warningTemplates、8 locale 辞書、source classification ledger のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
