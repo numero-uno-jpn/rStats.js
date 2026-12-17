@@ -26,6 +26,12 @@ export interface FormatLocale {
 
 /** Labels shared by the results of many functions */
 const labels: Record<string, string> = {
+  rating: "rating",
+  treatment: "treatment",
+  kept: "kept",
+  internal: "internal",
+  pivot: "pivot",
+  spec: "specification",
   pValue: "p-value",
   pvalue: "p-value",
   pval: "p-value",
