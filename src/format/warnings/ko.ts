@@ -110,4 +110,12 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "models.splines.outside-boundary-knots": "일부 'x' 값이 경계 매듭을 벗어나 기저 행렬의 조건이 나빠질 수 있습니다",
   "models.survreg.invalid-status-na": "status 값이 유효하지 않아 NA로 변환했습니다",
   "models.survreg.invalid-interval-na": "구간이 유효하지 않습니다(start > stop). NA를 생성했습니다",
+  "models.bradley-terry.saturated-abilities": "선수 능력 모형이 포화되어 각 선수의 능력을 별도로 적합하는 것과 같습니다.",
+  "models.bradley-terry.predictors-no-random-effects": "예측변수로 능력을 모형화했지만 무작위 효과는 없습니다",
+  "models.glm-family.noninteger-binomial-counts": "이항 GLM에 정수가 아닌 도수가 있습니다!",
+  "models.glm-family.noninteger-binomial-successes": "이항 GLM의 성공 횟수가 정수가 아닙니다!",
+  "models.lmer-anova.generic-names": "모형 이름을 찾지 못해 일반 이름을 할당했습니다",
+  "models.lmer-anova.mixed-reml": "일부 모형은 REML = TRUE로 적합되었고 일부는 그렇지 않습니다",
+  "models.multinom.separation-no-maximum": "적합 확률이 수치상 0 또는 1입니다. 데이터가 분리되어 우도의 최댓값이 존재하지 않습니다.",
+  "models.multinom.newton-nonconvergence": "Newton 반복이 수렴하지 않았습니다. 데이터가 분리되어 우도의 최댓값이 존재하지 않을 수 있습니다.",
 };
