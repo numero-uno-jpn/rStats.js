@@ -285,7 +285,6 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "htest.trend.ties": "동점 데이터입니다.\np값은 정규 근사에 기반합니다. 순열 p값을 원하면 nperm을 지정하세요.",
   "descriptive.qcc.geometric-skew": "기하분포는 왜도가 큽니다. conf를 sigma의 배수가 아니라 필요한 신뢰수준(0 < conf < 1)으로 설정하는 것이 좋습니다.",
   "htest.tost.smd-bound-warning": "경고: bound type을 SMD로 설정하면 편향된 결과가 발생합니다!",
-  "htest.tost.extreme-order-statistics": "극단 순서통계량을 끝점으로 사용했습니다",
   "models.survival.infinite-restricted-mean": "제한 평균이 NaN입니다. 최대 시간이 무한대입니다(유한한 'rmean'을 지정하세요).",
   "internal.event.invalid-status": "유효하지 않은 상태 값을 NA로 변환했습니다",
   "causal.weightit.all-same-weights": "가중치가 모두 같아 절단하지 않습니다.",
