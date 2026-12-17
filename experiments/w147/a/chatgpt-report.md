@@ -489,3 +489,12 @@
 - 既存の A-45〜A-47 の差分には、0 節で書込禁止の `scripts/warnings/`、`package.json`、`vitest.config.ts` も含まれていることを確認した。この区切りではそれらを変更・取り消ししていないが、統合前に許可範囲との不整合を解消する必要がある。
 - 変更後の tsc / Vitest / `npm run warning:audit` は未実行。107 pattern の代表文一意照合は独立した静的監査で確認済みだが、runtime collector と TSDoc runner の実行合格は未確認。A / WA6 は未完了。
 - クリーンルーム確認: 根拠は本リポジトリの CLM 警告生成箇所、warning catalog、runtime audit test と runner の実装のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
+
+
+### 区切り A-50: numeric-text placeholder の型検証
+
+- `numeric-text` placeholder が空でないことしか確認していなかったため、数値形式の検査を追加した。符号付き整数・小数・指数表記、Inf / Infinity / NaN、および前後の半角空白を許容し、それ以外の文字列は原文 fallback とする。
+- `test/formatWarnings.test.ts` に指数表記、負の Inf、NaN、前後空白を保持して全7 locale で翻訳する試験と、非数値文字列を全 locale で変更しない試験を追加した。
+- これは placeholder の構文検査であり、入力値を数値へ変換・再丸めするものではない。翻訳後も元の文字列をそのまま挿入する。
+- 変更後の tsc / Vitest は未実行。A / WA6 は未完了。
+- クリーンルーム確認: 根拠は本リポジトリの warning pattern、placeholder 定義、生成元コードと試験のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
