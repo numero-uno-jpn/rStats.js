@@ -399,6 +399,11 @@ export const warningTemplates = {
   "smoothing.supsmu.nonfinite-observation-deleted": "1 observation with NA, NaN or Inf deleted",
   "multivariate.cmdscale.insufficient-positive-eigenvalues": "only {count} of the first {total} eigenvalues are > {value}",
   "meta.discomb.components-not-identifiable": "The following components are not uniquely identifiable: {names}",
+  "numerics.integrate.nan-replaced-positive": "NA/NaN replaced by maximum positive value",
+  "numerics.integrate.inf-replaced-positive": "Inf replaced by maximum positive value",
+  "numerics.integrate.neg-inf-replaced-negative": "-Inf replaced by maximally negative value",
+  "numerics.integrate.not-converged-one-iteration": "_NOT_ converged in 1 iteration",
+  "numerics.integrate.not-converged-iterations": "_NOT_ converged in {count} iterations",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
@@ -1034,6 +1039,7 @@ const warningPatterns: readonly WarningPattern[] = [
   { id: "descriptive.medpolish.nonconvergence-iterations", expression: /^medpolish\(\) did not converge in (\d+) iterations$/, placeholders: [{ name: "count", kind: "integer" }] },
   { id: "multivariate.cmdscale.insufficient-positive-eigenvalues", expression: /^only (\d+) of the first (\d+) eigenvalues are > (\d+)$/, placeholders: [{ name: "count", kind: "integer" }, { name: "total", kind: "integer" }, { name: "value", kind: "integer" }] },
   { id: "meta.discomb.components-not-identifiable", expression: /^The following components are not uniquely identifiable: (.+)$/, placeholders: [{ name: "names", kind: "list" }] },
+  { id: "numerics.integrate.not-converged-iterations", expression: /^_NOT_ converged in (\d+) iterations$/, placeholders: [{ name: "count", kind: "integer" }] },
 ];
 
 export function warningPatternMatchCountForTest(message: string): number {
