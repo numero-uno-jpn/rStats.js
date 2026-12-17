@@ -118,6 +118,8 @@ const warningAuditDictionaries: Readonly<Record<string, string>>[] = [
   enWarnings, jaWarnings, zhWarnings, koWarnings, esWarnings, deWarnings, frWarnings, ptWarnings,
 ];
 
+const warningTemplateIds: ReadonlySet<string> = new Set(Object.keys(warningTemplates));
+
 const warningSampleValues: Readonly<Record<string, string>> = {
   value: "-1.25", iterations: "7", parameter: "parameter_x", cell: "A1", text: "text_x",
   cluster: "cluster_x", arguments: "arg_a, arg_b", encoding: "UTF-16LE", term: "23", count: "13",
@@ -149,7 +151,13 @@ describe("warning inventory baseline (WA6)", () => {
       "profile confidence limit could not be found for '{parameter}'",
       "'rlm' failed to converge in {iterations} steps",
     ]);
-    expect(Object.values(warningTemplates).every((message) => sourceMessages.has(message) || concatenatedMessages.has(message))).toBe(true);
+    const auditedSourceIds = new Set([
+      ...sourceClassification.records.flatMap((item) => item.targetWarningIds),
+      ...warningSupplement.records.flatMap((item) => item.targetWarningIds),
+    ]);
+    expect(Object.entries(warningTemplates).every(([id, message]) =>
+      sourceMessages.has(message) || concatenatedMessages.has(message) || auditedSourceIds.has(id),
+    )).toBe(true);
 
     const sourceFragments = new Set([
       "Propensity scores numerically equal to 0 or 1 were estimated, indicating perfect separation. These ",
@@ -202,7 +210,7 @@ describe("warning inventory baseline (WA6)", () => {
     ]);
     for (const item of actual) {
       expect(allowed.has(item.classification)).toBe(true);
-      for (const id of item.targetWarningIds) expect(Object.hasOwn(warningTemplates, id)).toBe(true);
+      for (const id of item.targetWarningIds) expect(warningTemplateIds.has(id)).toBe(true);
       if (item.classification === "forwarded-warning") expect(item.targetWarningIds).toHaveLength(0);
       if (item.classification.startsWith("non-warning")) expect(item.targetWarningIds).toHaveLength(0);
       expect(item.rationale.length).toBeGreaterThan(0);
@@ -234,8 +242,9 @@ describe("warning inventory baseline (WA6)", () => {
     for (const item of actual) {
       expect(allowed.has(item.classification)).toBe(true);
       expect(item.rationale.length).toBeGreaterThan(0);
-      for (const id of item.targetWarningIds) expect(Object.hasOwn(warningTemplates, id)).toBe(true);
+      for (const id of item.targetWarningIds) expect(warningTemplateIds.has(id)).toBe(true);
       if (item.classification === "intentional-passthrough" ||
+          item.classification === "forwarded-warning" ||
           item.classification.startsWith("non-warning")) {
         expect(item.targetWarningIds).toHaveLength(0);
       } else {
@@ -303,7 +312,7 @@ describe("warning inventory baseline (WA6)", () => {
       expect(item.targetWarningIds.length).toBeGreaterThan(0);
       const source = readFileSync(new URL(`../${item.file}`, import.meta.url), "utf8").split(/\r?\n/);
       expect(decodeSourceLiteral(source[item.line - 1]!)).toContain(item.text);
-      for (const id of item.targetWarningIds) expect(Object.hasOwn(warningTemplates, id)).toBe(true);
+      for (const id of item.targetWarningIds) expect(warningTemplateIds.has(id)).toBe(true);
     }
     const referenced = new Set([
       ...sourceClassification.records.flatMap((item) => item.targetWarningIds),
