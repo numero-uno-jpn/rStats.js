@@ -320,7 +320,7 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "linalg.bind.rows-length-mismatch": "el número de filas del resultado no es múltiplo de la longitud del vector (argumento {iteration})",
   "linalg.bind.columns-length-mismatch": "el número de columnas del resultado no es múltiplo de la longitud del vector (argumento {iteration})",
   "models.contrasts.variable-absent": "la variable '{parameter}' no está presente; se ignorará su contraste",
-  "models.warning.prefixed": "{term}: {message}",
+  "models.warning.prefixed": "{variable}: {message}",
   "models.clm.gradient-nonconvergence": "el modelo no convergió (|grad| máximo = {value}, tolerancia = {ratio})",
   "models.clm.degenerate-hessian": "el modelo no convergió porque la matriz hessiana es degenerada y tiene valores propios negativos",
   "models.sandwich.hc-singular-hat-values": "las covarianzas {type} son (casi) singulares porque los valores hat se aproximan a {value} (observaciones: {observations})",
