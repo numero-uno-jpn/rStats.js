@@ -161,3 +161,14 @@ Branch dev/w147-num (worktree .claude/worktrees/w147num), from dd0b8ce94. Scratc
   double-double and an Airy-type expansion near the turning point; documented, R-like results already) and values
   just below the turning point that are representable (besselY(0.9997e8, 1e8): 2.1 s, a recurrence of nu steps).
   besselY's TSDoc updated.
+
+### (d) the exact Wilcoxon distribution with m = n >= 510
+- Ours (c6-wilcox.mts): m = n = 600 is a RangeError from s = 150438 on (about 4.9 sd below the centre) at once;
+  m = n = 500 and 510 work (0.4 to 0.8 s).
+- R probe 07-wilcox600.R: pwilcox(170000, 600, 600) is NaN with "NaNs produced" after 343 s (R 4.6.2, the container
+  at 1.2 GB); the probe was stopped during the second call. R does not fall back either (wilcox.test uses the normal
+  approximation by default for n >= 50, as wilcoxTest does).
+- Not changed: a stable algorithm near the centre was not found in the time (Harding's passes amplify the rounding
+  above each pass's centre; the q-Pascal recurrence needs m times the range in memory, 0.9 GB here; FFT of the
+  generating function loses the relative accuracy of the smaller entries; exact BigInt or modular passes are 1e8 to
+  4e9 operations). The RangeError (with wilcoxTest's "use exact: false") is kept; D0208 now records R's NaN.

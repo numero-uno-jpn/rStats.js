@@ -330,7 +330,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0204 |  | `qcauchy(-1000, 0, 1e-300, log.p = TRUE)` | **R:** -Inf<br>**rStats.js:** -6.27e133 |  |
 | D0206 |  | `qlogis(1e-320, lower.tail = FALSE)` | **R:** Inf<br>**rStats.js:** 736.83 |  |
 | D0207 |  | `plogis(-745)` など答えが非正規化数になるもの | **R:** 0<br>**rStats.js:** 5e-324 |  |
-| D0208 |  | `pwilcox(q, 500, 500)` | **R:** R 4.5 は数 GB を使ってメモリ不足になった (R 4.6 は Löffler の公式で 10 秒で計算する)<br>**rStats.js:** 計算できる (メモリは mn/2 に比例して増える)。m = n が約 510 を超えると、中央付近の項が精度を失う (表の各段で、中心より上の誤差が増幅される)。そこは RangeError になる。520 では中央から 1.7 sd 下、1050 では 18 sd 下から先 (裾は計算できる。100 と 20000 のように m が小さい場合は中央まで計算できる) |  |
+| D0208 |  | `pwilcox(q, 500, 500)` | **R:** R 4.5 は数 GB を使ってメモリ不足になった (R 4.6 は Löffler の公式で 10 秒で計算する。m = n = 600 では R 4.6.2 は 343 秒の後に "NaNs produced" とともに NaN を返す: experiments/w147/w1num/07-wilcox600.txt)<br>**rStats.js:** 計算できる (メモリは mn/2 に比例して増える)。m = n が約 510 を超えると、中央付近の項が精度を失う (表の各段で、中心より上の誤差が増幅される)。そこは RangeError になる。520 では中央から 1.7 sd 下、1050 では 18 sd 下から先 (裾は計算できる。100 と 20000 のように m が小さい場合は中央まで計算できる) |  |
 | D0209 |  | `dwilcox(3, Inf, 5)`、`dsignrank(3, Inf)` | **R:** 割り当てエラーまたはクラッシュ<br>**rStats.js:** NaN |  |
 | D0210 |  | `qsignrank(p, 1100)`、`qhyper(0.5, 1e13, 1e13, 1e13)` | **R:** 終わらない<br>**rStats.js:** 計算できる (この大きさの `qhyper` は 2.5 秒ほどかかる。標準偏差が 2^21 を超えると RangeError。D0444 を参照) |  |
 | D0211 |  | `qtukey(1e-10, 20, 10)`、中程度の p でも: `qtukey(0.5, 50, 1000)`、`qtukey(0.05, 20, 5, nranges = 3)`、`qtukey(0.05, 50, 30, lower.tail = FALSE)` | **R:** NaN ("convergence failed")<br>**rStats.js:** 有限の答え |  |

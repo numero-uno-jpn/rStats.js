@@ -2773,8 +2773,8 @@
       },
       "version": null,
       "text": {
-        "en": "| `pwilcox(q, 500, 500)` | R 4.5 used several GB and ran out of memory (R 4.6, with Löffler's formula, takes 10 s) | computed (memory grows with mn/2). Beyond about m = n = 510 the entries near the center lose their accuracy (the passes of the table amplify errors above their centers): a RangeError there, from 1.7 sd below the center at 520 to 18 sd at 1050 (the tails stay available; unequal sizes with a small m, such as 100 and 20000, reach the center) |",
-        "ja": "| `pwilcox(q, 500, 500)` | R 4.5 は数 GB を使ってメモリ不足になった (R 4.6 は Löffler の公式で 10 秒で計算する) | 計算できる (メモリは mn/2 に比例して増える)。m = n が約 510 を超えると、中央付近の項が精度を失う (表の各段で、中心より上の誤差が増幅される)。そこは RangeError になる。520 では中央から 1.7 sd 下、1050 では 18 sd 下から先 (裾は計算できる。100 と 20000 のように m が小さい場合は中央まで計算できる) |"
+        "en": "| `pwilcox(q, 500, 500)` | R 4.5 used several GB and ran out of memory (R 4.6, with Löffler's formula, takes 10 s; at m = n = 600 R 4.6.2 gives NaN with \"NaNs produced\" after 343 s: experiments/w147/w1num/07-wilcox600.txt) | computed (memory grows with mn/2). Beyond about m = n = 510 the entries near the center lose their accuracy (the passes of the table amplify errors above their centers): a RangeError there, from 1.7 sd below the center at 520 to 18 sd at 1050 (the tails stay available; unequal sizes with a small m, such as 100 and 20000, reach the center) |",
+        "ja": "| `pwilcox(q, 500, 500)` | R 4.5 は数 GB を使ってメモリ不足になった (R 4.6 は Löffler の公式で 10 秒で計算する。m = n = 600 では R 4.6.2 は 343 秒の後に \"NaNs produced\" とともに NaN を返す: experiments/w147/w1num/07-wilcox600.txt) | 計算できる (メモリは mn/2 に比例して増える)。m = n が約 510 を超えると、中央付近の項が精度を失う (表の各段で、中心より上の誤差が増幅される)。そこは RangeError になる。520 では中央から 1.7 sd 下、1050 では 18 sd 下から先 (裾は計算できる。100 と 20000 のように m が小さい場合は中央まで計算できる) |"
       },
       "functions": [
         "pwilcox"
@@ -2791,7 +2791,9 @@
         "basis": ""
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "experiments/w147/w1num/07-wilcox600.txt"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
