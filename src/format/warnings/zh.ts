@@ -325,4 +325,6 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "models.clm.degenerate-hessian": "模型未能收敛：Hessian 矩阵退化且具有负特征值",
   "models.sandwich.hc-singular-hat-values": "{type} 协方差矩阵因帽子值接近 {value} 而 (近似) 奇异 (观测编号: {observations})",
   "models.sandwich.hc-unstable-hat-values": "{type} 协方差矩阵在帽子值接近 {value} 时数值不稳定 (恰好等于 {value} 时未定义)。观测编号: {observations}",
+  "models.lmer.zero-eigenvalues": "模型可能未收敛：有 {count} 个特征值接近零：{message}",
+  "models.lmer.zero-eigenvalue": "模型可能未收敛：有 {count} 个特征值接近零：{message}",
 };
