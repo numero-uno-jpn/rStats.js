@@ -217,4 +217,13 @@ export const enWarnings: Readonly<Record<string, string>> = {
   "io.haven.euc-jp-declared": "its strings were read as EUC-JP (they are neither valid UTF-8 nor valid Shift_JIS)",
   "io.haven.invalid-sequence-singular": "the strings were read as {encoding}, the encoding they fit best; 1 sequence is not valid in it: read as \"�\"",
   "io.haven.invalid-sequences-plural": "the strings were read as {encoding}, the encoding they fit best; {count} sequences are not valid in it: read as \"�\"",
+  "models.coxph.infinite-coefficient-list": "Loglik converged before variable  {variables} ; coefficient may be infinite. ",
+  "models.coxph.infinite-coefficient-kind": "Loglik converged before variable  {variables} ; {what} may be infinite. ",
+  "models.glm.no-informative-observations": "no observations informative at iteration {iteration}",
+  "models.glm.nonfinite-coefficients-iteration": "non-finite coefficients at iteration {iteration}",
+  "models.glm-anova.model-nonconvergence": "model {model} has not converged: its deviance is not that of the maximum likelihood fit",
+  "models.glm-anova.f-test-family-inappropriate": "using F test with a '{family}' family is inappropriate",
+  "models.formula.term-no-columns": "problem with term {term} in model.matrix: no columns are assigned",
+  "models.formula-expr.df-too-small": "'df' was too small; have used {df}",
+  "models.glm-family.noninteger-poisson-response": "non-integer x = {value}",
 };
