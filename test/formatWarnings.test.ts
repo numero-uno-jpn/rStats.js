@@ -757,4 +757,22 @@ describe("translateWarning", () => {
     expect(fisher).toContain("0.0625");
   });
 
+
+  it("translates bootstrap failure counts and LAPACK singular-matrix details", () => {
+    const cases = [
+      "some bootstrap runs failed (2/10)",
+      "LAPACK routine 'dgetrf': matrix is exactly singular, U[i,i]=0, i=3",
+    ];
+    for (const message of cases) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        for (const value of ["2", "10", "dgetrf", "0", "3"]) {
+          if (message.includes(value)) expect(translated).toContain(value);
+        }
+      }
+    }
+  });
+
 });
