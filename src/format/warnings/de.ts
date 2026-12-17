@@ -17,4 +17,8 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "timeseries.auto-arima.excessive-differences": "Drei oder mehr Differenzierungen werden nicht empfohlen. Reduzieren Sie möglichst die Gesamtzahl der Differenzierungen.",
   "timeseries.auto-arima.alpha-below-minimum": "Der angegebene alpha-Wert liegt unter dem Minimum; alpha=0.01 wird gesetzt.",
   "timeseries.auto-arima.alpha-above-maximum": "Der angegebene alpha-Wert liegt über dem Maximum; alpha=0.1 wird gesetzt.",
+  "causal.match.unequal-treated-control": "replace==FALSE, aber es gibt mehr (gewichtete) behandelte Beobachtungen als Kontrollbeobachtungen. Einige behandelte Beobachtungen werden nicht zugeordnet. Erwägen Sie stattdessen die Schätzung von ATC.",
+  "causal.match.unequal-control-treated": "replace==FALSE, aber es gibt mehr (gewichtete) Kontrollbeobachtungen als behandelte Beobachtungen. Einige Kontrollbeobachtungen werden nicht zugeordnet. Erwägen Sie stattdessen die Schätzung von ATT.",
+  "causal.match.no-valid-matches": "Das 'Match'-Objekt enthält keine gültigen Zuordnungen (wahrscheinlich aufgrund der Option caliper oder exact).",
+  "causal.mediate.robust-se-ignored": "'robustSE' wird beim nichtparametrischen Bootstrap ignoriert.",
 };
