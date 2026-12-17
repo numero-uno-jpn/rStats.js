@@ -384,4 +384,7 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "meta.rma.intercept-coerced": "模型必须包含截距和/或调节变量。\n已将截距强制加入模型。",
   "htest.cronbach.items-negatively-correlated": "部分条目与第一主成分呈负相关，可能需要反向计分。\n如需执行此操作，请使用 'check.keys=TRUE' 选项重新运行函数",
   "htest.logtost.equivalence-interval-excludes-one": "等效区间不包含 1。",
+  "timeseries.arima.na-delta-disabled": "存在 NA；将 'delta' 设为 -1",
+  "timeseries.nsdiffs.frequency-too-low": "无法处理频率小于 1 的数据。将忽略季节性。",
+  "smoothing.supsmu.nonfinite-observation-deleted": "删除了 1 个含 NA、NaN 或 Inf 的观测值",
 };
