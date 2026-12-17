@@ -258,3 +258,12 @@
 - カタログは176 ID。template literal 84 distinct のうち、readxl 7 と vcalc 3 の計10件、および連結式由来5件を扱った。残る template literal 74 distinct、variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
 - tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、pattern の優先順位、辞書キー、翻訳試験を確認する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、src/meta/vcalc.ts、既存辞書とテストのみ。
+
+
+### 区切り A-25: テキスト自動文字コード判定テンプレート
+
+- src/io/delim.ts の BOM による UTF-16LE / UTF-16BE 判定、Shift_JIS と EUC-JP の自動判定に伴う3 distinct 警告を追加した。UTF-16 の符号化名は限定された encoding placeholder とし、Shift_JIS / EUC-JP の助言文は固定 suffix を含む完全な pattern として照合する。
+- 8 locale の辞書と pattern を更新し、両方の UTF-16 byte order と Shift_JIS / EUC-JP の全文警告の翻訳試験を追加した。
+- カタログは179 ID。template literal 84 distinct のうち13件と連結式由来5件を処理した。残る template literal 71 distinct、variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
+- tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、辞書キー、pattern の一致範囲、翻訳試験を確認する。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、src/io/delim.ts、既存辞書とテストのみ。
