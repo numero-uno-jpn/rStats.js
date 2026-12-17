@@ -2234,8 +2234,7 @@
       "text": "fitting to calculate the null deviance did not converge -- increase 'maxit'?",
       "classification": "catalogued-literal",
       "targetWarningIds": [
-        "optim.glm.null-deviance-nonconvergence",
-        "models.glm.null-deviance-no-convergence"
+        "optim.glm.null-deviance-nonconvergence"
       ],
       "rationale": "Source literal exactly matches the English catalogue template."
     },
@@ -2385,7 +2384,6 @@
       "text": "alternation limit reached",
       "classification": "catalogued-literal",
       "targetWarningIds": [
-        "models.glmnb.alternation-limit",
         "models.glm-nb.alternation-limit"
       ],
       "rationale": "Source literal exactly matches the English catalogue template."
