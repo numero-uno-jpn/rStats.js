@@ -25,3 +25,8 @@
   warningCatalog.ts の型に合わず、en の辞書の鍵の集合が欠けて format の試験が読み込みで全部落ちる。① の push と競合したので最新の先端に載せ直した (357a5ca6)。
 - 3 つ目の ChatGPT の会話が空いた (ユーザー)。① の完成を待たずに、その会話に B・C のレビューを頼む (依頼文 experiments/w147/request-review-b.ja.md、
   ブランチ chatgpt/w147-review-b)。A のレビューは ① の完成の後に ② か 3 つ目へ。
+- 3 つ目の会話の B・C のレビュー (chatgpt/w147-review-b fa30b019): 所見 9 件 (RB1〜RB9)。b の d3e9c6f7 で動かして 9 件とも再現 (C1・C2・C5 は所見なし)。
+  RB1 相関・η² の CI の先頭の 0、RB2 重複した項の効果量 (層の情報の有無を調べてから)、RB3 Eta2_generalized・Omega2_partial・Epsilon2_partial、
+  RB4 num df・denom df、RB5 pDigits 2 で p = .00、RB6 信頼水準を整数に丸める、RB7 metacum の k = 0、RB8 日本語の空白 (半角の語と日本語の間に
+  空白で統一、設計書の期待文のほうを誤りとした)、RB9 es・fr・pt の「de Welch t」。報告と確認・決定を chatgpt/w147-b に push (d8f23bf6)、
+  直しは ② に (依頼文 experiments/w147/request-fix-b.ja.md)。
