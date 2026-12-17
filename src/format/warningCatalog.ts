@@ -27,6 +27,10 @@ export const warningTemplates = {
   "timeseries.auto-arima.excessive-differences": "Having 3 or more differencing operations is not recommended. Please consider reducing the total number of differences.",
   "timeseries.auto-arima.alpha-below-minimum": "Specified alpha value is less than the minimum, setting alpha=0.01",
   "timeseries.auto-arima.alpha-above-maximum": "Specified alpha value is larger than the maximum, setting alpha=0.1",
+  "causal.match.unequal-treated-control": "replace==FALSE, but there are more (weighted) treated obs than control obs.  Some treated obs will not be matched.  You may want to estimate ATC instead.",
+  "causal.match.unequal-control-treated": "replace==FALSE, but there are more (weighted) control obs than treated obs.  Some control obs will not be matched.  You may want to estimate ATT instead.",
+  "causal.match.no-valid-matches": "'Match' object contains no valid matches (probably because of the caliper or the exact option).",
+  "causal.mediate.robust-se-ignored": "'robustSE' is ignored for nonparametric bootstrap",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
