@@ -1,0 +1,4739 @@
+{
+ "$comment": "Arguments, options and overloads whose rStats-CS contract has no description because the TSDoc has none (spec/rstats-cs/functions/**, 'pending': ['description']; dev/w-1.47, 2026-12-18). Write the TSDoc in the source: an @param line for an argument, a /** ... */ comment on the option's property in its options interface, and for an overload a summary on that overload's signature. scripts/rstats-cs/scaffold.mjs then copies it into the contract.",
+ "count": 632,
+ "functions": [
+  {
+   "area": "causal",
+   "function": "matchWeights",
+   "source": "src/causal/balance.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "m",
+     "tsType": "MatchResult"
+    }
+   ]
+  },
+  {
+   "area": "causal",
+   "function": "match",
+   "source": "src/causal/match.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "tr",
+     "tsType": "readonly (boolean | null | number | string)[]"
+    },
+    {
+     "overload": 1,
+     "argument": "x",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "MatchOptions"
+    }
+   ]
+  },
+  {
+   "area": "causal",
+   "function": "trimWeights",
+   "source": "src/causal/weightit.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 1,
+     "argument": "w",
+     "tsType": "WeightitResult"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "TrimWeightsOptions"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "argument": "w",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 2,
+     "argument": "options",
+     "tsType": "TrimWeightsOptions"
+    }
+   ]
+  },
+  {
+   "area": "causal",
+   "function": "weightSummary",
+   "source": "src/causal/weightit.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "w",
+     "tsType": "WeightitResult"
+    }
+   ]
+  },
+  {
+   "area": "causal",
+   "function": "weightit",
+   "source": "src/causal/weightit.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "tr",
+     "tsType": "readonly (boolean | null | number | string)[]"
+    },
+    {
+     "overload": 1,
+     "argument": "covariates",
+     "tsType": "Readonly<Record<string, CovariateColumn>>"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "WeightitOptions"
+    }
+   ]
+  },
+  {
+   "area": "descriptive",
+   "function": "aggregate",
+   "source": "src/data/grouping.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 1,
+     "argument": "formula",
+     "tsType": "string"
+    },
+    {
+     "overload": 1,
+     "argument": "data",
+     "tsType": "DataFrame"
+    },
+    {
+     "overload": 1,
+     "argument": "fun",
+     "tsType": "(values: number[]) => AggregateValue"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "argument": "x",
+     "tsType": "DataFrame"
+    },
+    {
+     "overload": 2,
+     "argument": "by",
+     "tsType": "Readonly<Record<string, GroupingLabels>>"
+    },
+    {
+     "overload": 2,
+     "argument": "fun",
+     "tsType": "(values: number[]) => AggregateValue"
+    },
+    {
+     "overload": 2,
+     "argument": "options",
+     "tsType": "AggregateOptions | undefined"
+    }
+   ]
+  },
+  {
+   "area": "descriptive",
+   "function": "cusum",
+   "source": "src/descriptive/qcc.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "CusumOptions"
+    }
+   ]
+  },
+  {
+   "area": "descriptive",
+   "function": "cut",
+   "source": "src/descriptive/table.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "x",
+     "tsType": "Sample"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "CutOptions"
+    }
+   ]
+  },
+  {
+   "area": "descriptive",
+   "function": "ewma",
+   "source": "src/descriptive/qcc.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "EwmaOptions"
+    }
+   ]
+  },
+  {
+   "area": "descriptive",
+   "function": "naOmit",
+   "source": "src/descriptive/missing.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "argument": "x",
+     "tsType": "readonly (T | null)[]"
+    },
+    {
+     "overload": 3,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 3,
+     "argument": "x",
+     "tsType": "D"
+    }
+   ]
+  },
+  {
+   "area": "descriptive",
+   "function": "ocCurves",
+   "source": "src/descriptive/qccTools.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "OcCurvesOptions"
+    }
+   ]
+  },
+  {
+   "area": "descriptive",
+   "function": "processCapability",
+   "source": "src/descriptive/qccTools.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "ProcessCapabilityOptions"
+    }
+   ]
+  },
+  {
+   "area": "descriptive",
+   "function": "shewhartRules",
+   "source": "src/descriptive/qcc.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.runLength",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "descriptive",
+   "function": "split",
+   "source": "src/data/grouping.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 1,
+     "argument": "x",
+     "tsType": "DataFrame"
+    },
+    {
+     "overload": 1,
+     "argument": "f",
+     "tsType": "GroupingLabels | readonly GroupingLabels[]"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "SplitOptions | undefined"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "argument": "x",
+     "tsType": "Float64Array<ArrayBufferLike>"
+    },
+    {
+     "overload": 2,
+     "argument": "f",
+     "tsType": "GroupingLabels | readonly GroupingLabels[]"
+    },
+    {
+     "overload": 2,
+     "argument": "options",
+     "tsType": "SplitOptions | undefined"
+    },
+    {
+     "overload": 3,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 3,
+     "argument": "x",
+     "tsType": "readonly T[]"
+    },
+    {
+     "overload": 3,
+     "argument": "f",
+     "tsType": "GroupingLabels | readonly GroupingLabels[]"
+    },
+    {
+     "overload": 3,
+     "argument": "options",
+     "tsType": "SplitOptions | undefined"
+    }
+   ]
+  },
+  {
+   "area": "descriptive",
+   "function": "tabulate",
+   "source": "src/descriptive/table.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "descriptive",
+   "function": "tapply",
+   "source": "src/data/grouping.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "x",
+     "tsType": "Float64Array<ArrayBufferLike> | readonly T[]"
+    },
+    {
+     "overload": 1,
+     "argument": "index",
+     "tsType": "GroupingLabels | readonly GroupingLabels[]"
+    },
+    {
+     "overload": 1,
+     "argument": "fun",
+     "tsType": "(values: T[]) => R"
+    }
+   ]
+  },
+  {
+   "area": "distributions",
+   "function": "psmirnov",
+   "source": "src/distributions/smirnov.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "argument": "q",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 2,
+     "argument": "sizes",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 2,
+     "argument": "options",
+     "tsType": "PsmirnovOptions | undefined"
+    }
+   ]
+  },
+  {
+   "area": "distributions",
+   "function": "qsmirnov",
+   "source": "src/distributions/smirnov.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "argument": "p",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 2,
+     "argument": "sizes",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 2,
+     "argument": "options",
+     "tsType": "QsmirnovOptions | undefined"
+    }
+   ]
+  },
+  {
+   "area": "distributions",
+   "function": "rarcsine",
+   "source": "src/random/extra.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.a",
+     "tsType": "number"
+    },
+    {
+     "overload": 1,
+     "option": "options.b",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "distributions",
+   "function": "rbeta",
+   "source": "src/random/beta.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "{ ncp?: number; }"
+    },
+    {
+     "overload": 1,
+     "option": "options.ncp",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "distributions",
+   "function": "rcauchy",
+   "source": "src/random/continuous.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "{ location?: number; scale?: number; }"
+    },
+    {
+     "overload": 1,
+     "option": "options.location",
+     "tsType": "number"
+    },
+    {
+     "overload": 1,
+     "option": "options.scale",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "distributions",
+   "function": "rchisq",
+   "source": "src/random/gamma.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "{ ncp?: number; }"
+    },
+    {
+     "overload": 1,
+     "option": "options.ncp",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "distributions",
+   "function": "rexp",
+   "source": "src/random/continuous.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "{ rate?: number; }"
+    },
+    {
+     "overload": 1,
+     "option": "options.rate",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "distributions",
+   "function": "rf",
+   "source": "src/random/gamma.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "{ ncp?: number; }"
+    },
+    {
+     "overload": 1,
+     "option": "options.ncp",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "distributions",
+   "function": "rgamma",
+   "source": "src/random/gamma.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "{ rate?: number; scale?: number; }"
+    },
+    {
+     "overload": 1,
+     "option": "options.rate",
+     "tsType": "number"
+    },
+    {
+     "overload": 1,
+     "option": "options.scale",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "distributions",
+   "function": "rinvgamma",
+   "source": "src/random/extra.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "{ beta?: number; }"
+    },
+    {
+     "overload": 1,
+     "option": "options.beta",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "distributions",
+   "function": "rlaplace",
+   "source": "src/random/extra.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.mu",
+     "tsType": "number"
+    },
+    {
+     "overload": 1,
+     "option": "options.sigma",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "distributions",
+   "function": "rlnorm",
+   "source": "src/random/continuous.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "{ meanlog?: number; sdlog?: number; }"
+    },
+    {
+     "overload": 1,
+     "option": "options.meanlog",
+     "tsType": "number"
+    },
+    {
+     "overload": 1,
+     "option": "options.sdlog",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "distributions",
+   "function": "rlogis",
+   "source": "src/random/continuous.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "{ location?: number; scale?: number; }"
+    },
+    {
+     "overload": 1,
+     "option": "options.location",
+     "tsType": "number"
+    },
+    {
+     "overload": 1,
+     "option": "options.scale",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "distributions",
+   "function": "rnbinom",
+   "source": "src/random/poisson.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "{ prob?: number; mu?: number; }"
+    },
+    {
+     "overload": 1,
+     "option": "options.prob",
+     "tsType": "number"
+    },
+    {
+     "overload": 1,
+     "option": "options.mu",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "distributions",
+   "function": "rnorm",
+   "source": "src/random/continuous.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "{ mean?: number; sd?: number; }"
+    },
+    {
+     "overload": 1,
+     "option": "options.mean",
+     "tsType": "number"
+    },
+    {
+     "overload": 1,
+     "option": "options.sd",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "distributions",
+   "function": "rpareto",
+   "source": "src/random/extra.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.a",
+     "tsType": "number"
+    },
+    {
+     "overload": 1,
+     "option": "options.b",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "distributions",
+   "function": "rt",
+   "source": "src/random/gamma.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "{ ncp?: number; }"
+    },
+    {
+     "overload": 1,
+     "option": "options.ncp",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "distributions",
+   "function": "rtriang",
+   "source": "src/random/extra.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.a",
+     "tsType": "number"
+    },
+    {
+     "overload": 1,
+     "option": "options.b",
+     "tsType": "number"
+    },
+    {
+     "overload": 1,
+     "option": "options.c",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "distributions",
+   "function": "runif",
+   "source": "src/random/continuous.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "{ min?: number; max?: number; }"
+    },
+    {
+     "overload": 1,
+     "option": "options.min",
+     "tsType": "number"
+    },
+    {
+     "overload": 1,
+     "option": "options.max",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "distributions",
+   "function": "rweibull",
+   "source": "src/random/continuous.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "{ scale?: number; }"
+    },
+    {
+     "overload": 1,
+     "option": "options.scale",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "emmeans",
+   "function": "emmeans",
+   "source": "src/models/emmeans.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 3,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "emmeans",
+   "function": "emtrends",
+   "source": "src/models/emmeans.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 3,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "format",
+   "function": "format",
+   "source": "src/format/index.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "x",
+     "tsType": "unknown"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "FormatOptions"
+    },
+    {
+     "overload": 1,
+     "option": "options.backtransf",
+     "tsType": "boolean"
+    }
+   ]
+  },
+  {
+   "area": "format",
+   "function": "print",
+   "source": "src/format/index.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "x",
+     "tsType": "unknown"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "FormatOptions"
+    },
+    {
+     "overload": 1,
+     "option": "options.backtransf",
+     "tsType": "boolean"
+    }
+   ]
+  },
+  {
+   "area": "format",
+   "function": "report",
+   "source": "src/format/report.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "result",
+     "tsType": "unknown"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "ReportOptions"
+    }
+   ]
+  },
+  {
+   "area": "format",
+   "function": "toBlocks",
+   "source": "src/format/index.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "x",
+     "tsType": "unknown"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "FormatOptions"
+    },
+    {
+     "overload": 1,
+     "option": "options.backtransf",
+     "tsType": "boolean"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "add1",
+   "source": "src/models/step.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "AddDropOptions"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "Anova",
+   "source": "src/models/carAnova.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "AnovaOptions"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "ansariTest",
+   "source": "src/htest/ansariTest.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "aovEz",
+   "source": "src/models/aovEz.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "AovEzOptions"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "aovSummary",
+   "source": "src/models/anovaSequential.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "argument": "fit",
+     "tsType": "LmFormulaResult"
+    },
+    {
+     "overload": 3,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 3,
+     "argument": "fit",
+     "tsType": "AovStrataFit | LmFormulaResult"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "aov",
+   "source": "src/htest/aov.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "argument": "options",
+     "tsType": "LmFormulaOptions | undefined"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "bartlettTest",
+   "source": "src/htest/varTest.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "coefci",
+   "source": "src/models/coeftest.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "CoefciOptions"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "coeftest",
+   "source": "src/models/coeftest.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "CoeftestOptions"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "cohenES",
+   "source": "src/htest/pwr.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "coxph",
+   "source": "src/models/coxph.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "drop1",
+   "source": "src/models/step.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "AddDropOptions"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "extractAIC",
+   "source": "src/models/step.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "ExtractAicOptions"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "factanal",
+   "source": "src/descriptive/factanal.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "FactanalOptions"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "flignerTest",
+   "source": "src/htest/rankTests.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "frdAllPairsConoverTest",
+   "source": "src/htest/conoverNemenyi.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "frdAllPairsNemenyiTest",
+   "source": "src/htest/conoverNemenyi.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "argument": "y",
+     "tsType": "Sample"
+    },
+    {
+     "overload": 2,
+     "argument": "groups",
+     "tsType": "readonly GroupLabel[]"
+    },
+    {
+     "overload": 2,
+     "argument": "blocks",
+     "tsType": "readonly GroupLabel[]"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "frdManyOneNemenyiTest",
+   "source": "src/htest/conoverNemenyi.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "free1waySummary",
+   "source": "src/htest/free1way.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.test",
+     "tsType": "Free1wayTest"
+    },
+    {
+     "overload": 1,
+     "option": "options.alternative",
+     "tsType": "\"greater\" | \"less\" | \"two.sided\""
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "friedmanTest",
+   "source": "src/htest/rankTests.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "glmAnova",
+   "source": "src/models/glmAnova.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "GlmAnovaOptions"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "glmResiduals",
+   "source": "src/models/glm.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "glmRstandard",
+   "source": "src/models/glm.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "given",
+     "tsType": "GlmResult"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "GlmRstandardOptions"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "heterogeneityIntervals",
+   "source": "src/meta/metagen.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "Q",
+     "tsType": "number"
+    },
+    {
+     "overload": 1,
+     "argument": "k",
+     "tsType": "number"
+    },
+    {
+     "overload": 1,
+     "argument": "level",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "jonckheereTest",
+   "source": "src/htest/trendTests.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "JonckheereTestOptions"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "kruskalTest",
+   "source": "src/htest/rankTests.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "kwAllPairsDunnTest",
+   "source": "src/htest/multipleComparisons.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "KwAllPairsDunnTestOptions"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "lm",
+   "source": "src/models/lm.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "manyOneUTest",
+   "source": "src/htest/multipleComparisons.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "KwManyOneDunnTestOptions"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "mauchlyTest",
+   "source": "src/models/mauchly.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "MauchlyTestOptions"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "metaSubgroup",
+   "source": "src/meta/metaextra.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.tauCommon",
+     "tsType": "boolean"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "metacor",
+   "source": "src/meta/metaother.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.sm",
+     "tsType": "\"COR\" | \"ZCOR\""
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "metacum",
+   "source": "src/meta/metaextra.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.pooled",
+     "tsType": "\"common\" | \"random\""
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "metainf",
+   "source": "src/meta/metaextra.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.pooled",
+     "tsType": "\"common\" | \"random\""
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "metamean",
+   "source": "src/meta/metaother.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.sm",
+     "tsType": "\"MLN\" | \"MRAW\""
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "metaprop",
+   "source": "src/meta/metaother.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.sm",
+     "tsType": "\"PAS\" | \"PFT\" | \"PLN\" | \"PLOGIT\" | \"PRAW\""
+    },
+    {
+     "overload": 1,
+     "option": "options.incr",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "metarate",
+   "source": "src/meta/metaother.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.sm",
+     "tsType": "\"IR\" | \"IRFT\" | \"IRLN\" | \"IRS\""
+    },
+    {
+     "overload": 1,
+     "option": "options.incr",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "modelMatrix",
+   "source": "src/models/modelMatrix.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "ModelMatrixOptions"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "moodTest",
+   "source": "src/htest/rankTests.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "netcomb",
+   "source": "src/meta/netmeta.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.inactive",
+     "tsType": "string"
+    },
+    {
+     "overload": 1,
+     "option": "options.sep",
+     "tsType": "string"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "netmeasures",
+   "source": "src/meta/netmeta.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.random",
+     "tsType": "boolean"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "netrank",
+   "source": "src/meta/netmeta.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.random",
+     "tsType": "boolean"
+    },
+    {
+     "overload": 1,
+     "option": "options.smallValues",
+     "tsType": "\"desirable\" | \"undesirable\""
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "numDEpi",
+   "source": "src/htest/sampleSize.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "onewayTest",
+   "source": "src/htest/onewayTest.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "OnewayTestOptions | undefined"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "pageTest",
+   "source": "src/htest/rankTests.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 3,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "pairwisePropTest",
+   "source": "src/htest/pairwise.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "PairwisePropTestOptions"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "pairwiseTTest",
+   "source": "src/htest/pairwise.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "PairwiseTTestOptions"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "pairwise",
+   "source": "src/meta/netmeta.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.sm",
+     "tsType": "\"MD\" | \"OR\" | \"RD\" | \"RR\""
+    },
+    {
+     "overload": 1,
+     "option": "options.incr",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "ph2simon",
+   "source": "src/htest/sampleSize.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.nmax",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "polychor",
+   "source": "src/htest/polycor.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 3,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 4,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "polyserial",
+   "source": "src/htest/polycor.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "argument": "x",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 2,
+     "argument": "y",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 2,
+     "argument": "options",
+     "tsType": "PolycorOptions | undefined"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "powerCT",
+   "source": "src/htest/sampleSize.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "powerEpi",
+   "source": "src/htest/sampleSize.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "powerRocTest",
+   "source": "src/htest/rocVar.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "argument": "curve",
+     "tsType": "RocResult"
+    },
+    {
+     "overload": 2,
+     "argument": "options",
+     "tsType": "PowerRocTestOptions | undefined"
+    },
+    {
+     "overload": 3,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 3,
+     "argument": "roc1",
+     "tsType": "RocResult"
+    },
+    {
+     "overload": 3,
+     "argument": "roc2",
+     "tsType": "RocResult"
+    },
+    {
+     "overload": 3,
+     "argument": "options",
+     "tsType": "PowerRocTestOptions | undefined"
+    },
+    {
+     "overload": 4,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 4,
+     "argument": "parameters",
+     "tsType": "BinormalPairParameters"
+    },
+    {
+     "overload": 4,
+     "argument": "options",
+     "tsType": "PowerRocTestOptions"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "propTrendTest",
+   "source": "src/htest/trendTests.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "quadeTest",
+   "source": "src/htest/rankTests.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "rocTest",
+   "source": "src/htest/rocTest.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "roc",
+   "source": "src/htest/roc.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 3,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "ssizeCT",
+   "source": "src/htest/sampleSize.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "ssizeEpi",
+   "source": "src/htest/sampleSize.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "stepAIC",
+   "source": "src/models/step.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "StepOptions"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "step",
+   "source": "src/models/step.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "StepOptions"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "survfitCoxph",
+   "source": "src/models/survfitCoxph.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "survfit",
+   "source": "src/models/survival.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 3,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 3,
+     "argument": "fit",
+     "tsType": "CoxphFormulaResult"
+    },
+    {
+     "overload": 3,
+     "argument": "options",
+     "tsType": "SurvfitCoxphFitOptions | undefined"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "survreg",
+   "source": "src/models/survreg.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "trimfill",
+   "source": "src/meta/metaextra.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.side",
+     "tsType": "\"left\" | \"right\""
+    },
+    {
+     "overload": 1,
+     "option": "options.maxiter",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "TukeyHSD",
+   "source": "src/htest/aov.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "g",
+     "tsType": "TukeyHSDOptions | readonly GroupLabel[] | undefined"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "TukeyHSDOptions"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "varTest",
+   "source": "src/htest/varTest.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "vcovCL",
+   "source": "src/models/sandwich.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "VcovCLOptions"
+    }
+   ]
+  },
+  {
+   "area": "hypothesis-tests",
+   "function": "vcovHC",
+   "source": "src/models/sandwich.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "VcovHCOptions"
+    }
+   ]
+  },
+  {
+   "area": "io",
+   "function": "asFactor",
+   "source": "src/io/haven.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "AsFactorOptions"
+    }
+   ]
+  },
+  {
+   "area": "io",
+   "function": "readCsv",
+   "source": "src/io/delim.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "ReadTableOptions"
+    }
+   ]
+  },
+  {
+   "area": "io",
+   "function": "readCsv2",
+   "source": "src/io/delim.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "ReadTableOptions"
+    }
+   ]
+  },
+  {
+   "area": "io",
+   "function": "readDelim",
+   "source": "src/io/delim.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "ReadTableOptions"
+    }
+   ]
+  },
+  {
+   "area": "io",
+   "function": "readDelim2",
+   "source": "src/io/delim.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "ReadTableOptions"
+    }
+   ]
+  },
+  {
+   "area": "io",
+   "function": "readDta",
+   "source": "src/io/haven.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "ReadDtaOptions"
+    }
+   ]
+  },
+  {
+   "area": "io",
+   "function": "readPor",
+   "source": "src/io/haven.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "ReadSpssOptions"
+    }
+   ]
+  },
+  {
+   "area": "io",
+   "function": "readSas",
+   "source": "src/io/haven.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "ReadSasOptions"
+    }
+   ]
+  },
+  {
+   "area": "io",
+   "function": "readSav",
+   "source": "src/io/haven.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "ReadSavOptions"
+    }
+   ]
+  },
+  {
+   "area": "io",
+   "function": "readTable",
+   "source": "src/io/delim.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "ReadTableOptions"
+    }
+   ]
+  },
+  {
+   "area": "io",
+   "function": "readXlsx",
+   "source": "src/io/readxl.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "ReadXlsxOptions"
+    }
+   ]
+  },
+  {
+   "area": "io",
+   "function": "readXpt",
+   "source": "src/io/haven.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "ReadSasOptions"
+    }
+   ]
+  },
+  {
+   "area": "linalg",
+   "function": "backsolve",
+   "source": "src/linalg/basic.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 3,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "linalg",
+   "function": "cbind",
+   "source": "src/linalg/ops.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "argument": "frames",
+     "tsType": "DataFrame[]"
+    }
+   ]
+  },
+  {
+   "area": "linalg",
+   "function": "chol",
+   "source": "src/linalg/chol.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 3,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "linalg",
+   "function": "determinant",
+   "source": "src/linalg/solve.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.logarithm",
+     "tsType": "boolean"
+    }
+   ]
+  },
+  {
+   "area": "linalg",
+   "function": "forwardsolve",
+   "source": "src/linalg/basic.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 3,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "linalg",
+   "function": "ginv",
+   "source": "src/linalg/kappa.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.tol",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "linalg",
+   "function": "outer",
+   "source": "src/linalg/ops.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "argument": "x",
+     "tsType": "Sample"
+    },
+    {
+     "overload": 2,
+     "argument": "y",
+     "tsType": "Sample"
+    },
+    {
+     "overload": 2,
+     "argument": "options",
+     "tsType": "OuterOptions"
+    }
+   ]
+  },
+  {
+   "area": "linalg",
+   "function": "qrCoef",
+   "source": "src/linalg/qr.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 3,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "linalg",
+   "function": "qrFitted",
+   "source": "src/linalg/qr.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 1,
+     "option": "options.k",
+     "tsType": "number"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "option": "options.k",
+     "tsType": "number"
+    },
+    {
+     "overload": 3,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 3,
+     "option": "options.k",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "linalg",
+   "function": "qrQty",
+   "source": "src/linalg/qr.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 3,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "linalg",
+   "function": "qrQy",
+   "source": "src/linalg/qr.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 3,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "linalg",
+   "function": "qrR",
+   "source": "src/linalg/qr.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.complete",
+     "tsType": "boolean"
+    }
+   ]
+  },
+  {
+   "area": "linalg",
+   "function": "qrResid",
+   "source": "src/linalg/qr.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 3,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "linalg",
+   "function": "qrSolve",
+   "source": "src/linalg/qr.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.tol",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "linalg",
+   "function": "qrX",
+   "source": "src/linalg/qr.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.complete",
+     "tsType": "boolean"
+    },
+    {
+     "overload": 1,
+     "option": "options.ncol",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "linalg",
+   "function": "rbind",
+   "source": "src/linalg/ops.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "argument": "frames",
+     "tsType": "DataFrame[]"
+    }
+   ]
+  },
+  {
+   "area": "linalg",
+   "function": "solve",
+   "source": "src/linalg/solve.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 3,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 4,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "mixed",
+   "function": "glmerAnova",
+   "source": "src/models/glmerAnova.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "argument": "fits",
+     "tsType": "readonly (GlmResult | GlmerResult | LmerResult)[]"
+    },
+    {
+     "overload": 2,
+     "argument": "options",
+     "tsType": "LmerCompareOptions | undefined"
+    }
+   ]
+  },
+  {
+   "area": "mixed",
+   "function": "lmerAnova",
+   "source": "src/models/lmerAnova.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "argument": "fits",
+     "tsType": "readonly LmerResult[]"
+    },
+    {
+     "overload": 2,
+     "argument": "options",
+     "tsType": "LmerCompareOptions | undefined"
+    }
+   ]
+  },
+  {
+   "area": "mixed",
+   "function": "lmerContest",
+   "source": "src/models/lmerTest.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 3,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "regression",
+   "function": "alias",
+   "source": "src/models/aovTables.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.complete",
+     "tsType": "boolean"
+    },
+    {
+     "overload": 1,
+     "option": "options.partial",
+     "tsType": "boolean"
+    }
+   ]
+  },
+  {
+   "area": "regression",
+   "function": "btm",
+   "source": "src/models/bradleyterry.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "BtmOptions"
+    }
+   ]
+  },
+  {
+   "area": "regression",
+   "function": "cvGlmnet",
+   "source": "src/models/glmnet.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 1,
+     "argument": "x",
+     "tsType": "readonly (readonly number[])[]"
+    },
+    {
+     "overload": 1,
+     "argument": "y",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "CvGlmnetOptions"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "argument": "x",
+     "tsType": "readonly (readonly number[])[]"
+    },
+    {
+     "overload": 2,
+     "argument": "y",
+     "tsType": "readonly (boolean | null | number | string)[]"
+    },
+    {
+     "overload": 2,
+     "argument": "options",
+     "tsType": "CvGlmnetOptions & { family: \"binomial\" | \"multinomial\"; }"
+    }
+   ]
+  },
+  {
+   "area": "regression",
+   "function": "glmNb",
+   "source": "src/models/glmNb.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "GlmNbFormulaOptions | undefined"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "argument": "options",
+     "tsType": "GlmNbOptions | undefined"
+    }
+   ]
+  },
+  {
+   "area": "regression",
+   "function": "glmnetCoef",
+   "source": "src/models/glmnet.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 1,
+     "argument": "fit",
+     "tsType": "GlmnetScalarResult"
+    },
+    {
+     "overload": 1,
+     "argument": "s",
+     "tsType": "number | readonly number[] | undefined"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "argument": "fit",
+     "tsType": "GlmnetMultinomialResult"
+    },
+    {
+     "overload": 2,
+     "argument": "s",
+     "tsType": "number | readonly number[] | undefined"
+    }
+   ]
+  },
+  {
+   "area": "regression",
+   "function": "glmnetPredict",
+   "source": "src/models/glmnet.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 1,
+     "argument": "fit",
+     "tsType": "GlmnetScalarResult"
+    },
+    {
+     "overload": 1,
+     "argument": "newx",
+     "tsType": "readonly (readonly number[])[]"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "GlmnetPredictOptions | undefined"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "argument": "fit",
+     "tsType": "GlmnetMultinomialResult"
+    },
+    {
+     "overload": 2,
+     "argument": "newx",
+     "tsType": "readonly (readonly number[])[]"
+    },
+    {
+     "overload": 2,
+     "argument": "options",
+     "tsType": "GlmnetPredictOptions & { type: \"class\"; }"
+    },
+    {
+     "overload": 3,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 3,
+     "argument": "fit",
+     "tsType": "GlmnetMultinomialResult"
+    },
+    {
+     "overload": 3,
+     "argument": "newx",
+     "tsType": "readonly (readonly number[])[]"
+    },
+    {
+     "overload": 3,
+     "argument": "options",
+     "tsType": "(GlmnetPredictOptions & { type?: \"link\" | \"nonzero\" | \"response\"; }) | undefined"
+    }
+   ]
+  },
+  {
+   "area": "regression",
+   "function": "glmnet",
+   "source": "src/models/glmnet.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 1,
+     "argument": "x",
+     "tsType": "readonly (readonly number[])[]"
+    },
+    {
+     "overload": 1,
+     "argument": "y",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "(GlmnetOptions & { family?: \"binomial\" | \"gaussian\" | \"poisson\"; }) | undefined"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "argument": "x",
+     "tsType": "readonly (readonly number[])[]"
+    },
+    {
+     "overload": 2,
+     "argument": "y",
+     "tsType": "readonly (boolean | null | number | string)[]"
+    },
+    {
+     "overload": 2,
+     "argument": "options",
+     "tsType": "GlmnetOptions & { family: \"binomial\"; }"
+    },
+    {
+     "overload": 3,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 3,
+     "argument": "x",
+     "tsType": "readonly (readonly number[])[]"
+    },
+    {
+     "overload": 3,
+     "argument": "y",
+     "tsType": "readonly (boolean | null | number | string)[]"
+    },
+    {
+     "overload": 3,
+     "argument": "options",
+     "tsType": "GlmnetOptions & { family: \"multinomial\"; }"
+    }
+   ]
+  },
+  {
+   "area": "regression",
+   "function": "line",
+   "source": "src/models/tukeyEda.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.iter",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "regression",
+   "function": "proj",
+   "source": "src/models/aovTables.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "regression",
+   "function": "rlmSummary",
+   "source": "src/models/rlm.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "Record<string, never>"
+    }
+   ]
+  },
+  {
+   "area": "regression",
+   "function": "rlmVcov",
+   "source": "src/models/rlm.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "Record<string, never>"
+    }
+   ]
+  },
+  {
+   "area": "regression",
+   "function": "rqAnova",
+   "source": "src/models/rq.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 1,
+     "argument": "fit",
+     "tsType": "RqResult"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "argument": "fit",
+     "tsType": "RqResult"
+    },
+    {
+     "overload": 2,
+     "argument": "joint",
+     "tsType": "true"
+    },
+    {
+     "overload": 3,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 3,
+     "argument": "fit",
+     "tsType": "RqResult"
+    },
+    {
+     "overload": 3,
+     "argument": "joint",
+     "tsType": "false"
+    },
+    {
+     "overload": 4,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 4,
+     "argument": "fit",
+     "tsType": "RqResult"
+    },
+    {
+     "overload": 4,
+     "argument": "joint",
+     "tsType": "boolean"
+    },
+    {
+     "overload": 5,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 5,
+     "argument": "fit",
+     "tsType": "RqResult"
+    },
+    {
+     "overload": 5,
+     "argument": "reduced",
+     "tsType": "RqResult"
+    }
+   ]
+  },
+  {
+   "area": "regression",
+   "function": "rqPredictInterval",
+   "source": "src/models/rq.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "fit",
+     "tsType": "RqResult"
+    },
+    {
+     "overload": 1,
+     "argument": "newdata",
+     "tsType": "DataFrame"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "RqPredictOptions"
+    }
+   ]
+  },
+  {
+   "area": "regression",
+   "function": "rqPredict",
+   "source": "src/models/rq.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "fit",
+     "tsType": "RqResult"
+    },
+    {
+     "overload": 1,
+     "argument": "newdata",
+     "tsType": "DataFrame"
+    }
+   ]
+  },
+  {
+   "area": "regression",
+   "function": "rqSummary",
+   "source": "src/models/rq.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "fit",
+     "tsType": "RqResult"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "RqSummaryOptions"
+    }
+   ]
+  },
+  {
+   "area": "regression",
+   "function": "thetaMd",
+   "source": "src/models/glmNb.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 1,
+     "argument": "fit",
+     "tsType": "GlmResult"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "argument": "y",
+     "tsType": "Sample"
+    },
+    {
+     "overload": 2,
+     "argument": "mu",
+     "tsType": "Sample"
+    },
+    {
+     "overload": 2,
+     "argument": "dfr",
+     "tsType": "number"
+    },
+    {
+     "overload": 2,
+     "argument": "options",
+     "tsType": "ThetaOptions | undefined"
+    }
+   ]
+  },
+  {
+   "area": "regression",
+   "function": "thetaMl",
+   "source": "src/models/glmNb.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 1,
+     "argument": "fit",
+     "tsType": "GlmResult"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "argument": "y",
+     "tsType": "Sample"
+    },
+    {
+     "overload": 2,
+     "argument": "mu",
+     "tsType": "Sample"
+    },
+    {
+     "overload": 2,
+     "argument": "options",
+     "tsType": "ThetaOptions | undefined"
+    }
+   ]
+  },
+  {
+   "area": "regression",
+   "function": "thetaMm",
+   "source": "src/models/glmNb.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 1,
+     "argument": "fit",
+     "tsType": "GlmResult"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "argument": "y",
+     "tsType": "Sample"
+    },
+    {
+     "overload": 2,
+     "argument": "mu",
+     "tsType": "Sample"
+    },
+    {
+     "overload": 2,
+     "argument": "dfr",
+     "tsType": "number"
+    },
+    {
+     "overload": 2,
+     "argument": "options",
+     "tsType": "ThetaOptions | undefined"
+    }
+   ]
+  },
+  {
+   "area": "multivariate",
+   "function": "ckmeans",
+   "source": "src/multivariate/ckmeans.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "CkmeansOptions"
+    }
+   ]
+  },
+  {
+   "area": "multivariate",
+   "function": "classIntervals",
+   "source": "src/multivariate/classIntervals.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "ClassIntervalsOptions"
+    }
+   ]
+  },
+  {
+   "area": "multivariate",
+   "function": "lda",
+   "source": "src/multivariate/lda.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 3,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 4,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "multivariate",
+   "function": "naiveBayesPredict",
+   "source": "src/multivariate/naiveBayes.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "NaiveBayesPredictOptions & { type: \"raw\"; }"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "argument": "fit",
+     "tsType": "NaiveBayesFit"
+    },
+    {
+     "overload": 2,
+     "argument": "newdata",
+     "tsType": "DataFrame | readonly (readonly number[])[]"
+    },
+    {
+     "overload": 2,
+     "argument": "options",
+     "tsType": "NaiveBayesPredictOptions | undefined"
+    }
+   ]
+  },
+  {
+   "area": "multivariate",
+   "function": "naiveBayes",
+   "source": "src/multivariate/naiveBayes.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "NaiveBayesOptions | undefined"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "argument": "x",
+     "tsType": "DataFrame | readonly (readonly number[])[]"
+    },
+    {
+     "overload": 2,
+     "argument": "y",
+     "tsType": "readonly Cell[]"
+    },
+    {
+     "overload": 2,
+     "argument": "options",
+     "tsType": "(NaiveBayesOptions & { names?: readonly string[]; }) | undefined"
+    },
+    {
+     "overload": 2,
+     "option": "options.names",
+     "tsType": "readonly string[]"
+    }
+   ]
+  },
+  {
+   "area": "numerics",
+   "function": "approx",
+   "source": "src/numerics/interp.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "x",
+     "tsType": "Sample"
+    },
+    {
+     "overload": 1,
+     "argument": "y",
+     "tsType": "Sample"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "ApproxOptions"
+    }
+   ]
+  },
+  {
+   "area": "numerics",
+   "function": "barylag",
+   "source": "src/numerics/interp.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "xi",
+     "tsType": "Sample"
+    },
+    {
+     "overload": 1,
+     "argument": "yi",
+     "tsType": "Sample"
+    },
+    {
+     "overload": 1,
+     "argument": "x",
+     "tsType": "Sample"
+    }
+   ]
+  },
+  {
+   "area": "numerics",
+   "function": "constrOptim",
+   "source": "src/optim/constrOptim.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "theta",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 1,
+     "argument": "f",
+     "tsType": "(theta: number[]) => number"
+    },
+    {
+     "overload": 1,
+     "argument": "ui",
+     "tsType": "readonly (readonly number[])[]"
+    },
+    {
+     "overload": 1,
+     "argument": "ci",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "ConstrOptimOptions"
+    }
+   ]
+  },
+  {
+   "area": "numerics",
+   "function": "grad",
+   "source": "src/numerics/deriv.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "func",
+     "tsType": "(x: number[]) => number"
+    },
+    {
+     "overload": 1,
+     "argument": "x",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "DerivOptions"
+    }
+   ]
+  },
+  {
+   "area": "numerics",
+   "function": "hermiteInterp",
+   "source": "src/numerics/interp.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "xi",
+     "tsType": "Sample"
+    },
+    {
+     "overload": 1,
+     "argument": "yi",
+     "tsType": "Sample"
+    },
+    {
+     "overload": 1,
+     "argument": "di",
+     "tsType": "Sample"
+    },
+    {
+     "overload": 1,
+     "argument": "x",
+     "tsType": "Sample"
+    }
+   ]
+  },
+  {
+   "area": "numerics",
+   "function": "hessian",
+   "source": "src/numerics/deriv.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "func",
+     "tsType": "(x: number[]) => number"
+    },
+    {
+     "overload": 1,
+     "argument": "x",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "DerivOptions"
+    }
+   ]
+  },
+  {
+   "area": "numerics",
+   "function": "integrate",
+   "source": "src/numerics/integrate.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "f",
+     "tsType": "(x: number) => number"
+    },
+    {
+     "overload": 1,
+     "argument": "lower",
+     "tsType": "number"
+    },
+    {
+     "overload": 1,
+     "argument": "upper",
+     "tsType": "number"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "IntegrateOptions"
+    }
+   ]
+  },
+  {
+   "area": "numerics",
+   "function": "jacobian",
+   "source": "src/numerics/deriv.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "func",
+     "tsType": "(x: number[]) => readonly number[]"
+    },
+    {
+     "overload": 1,
+     "argument": "x",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "DerivOptions"
+    }
+   ]
+  },
+  {
+   "area": "numerics",
+   "function": "nlm",
+   "source": "src/optim/nlm.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "f",
+     "tsType": "(x: number[]) => FnValue"
+    },
+    {
+     "overload": 1,
+     "argument": "p",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "NlmOptions"
+    }
+   ]
+  },
+  {
+   "area": "numerics",
+   "function": "nlminb",
+   "source": "src/optim/nlminb.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "start",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 1,
+     "argument": "objective",
+     "tsType": "(x: number[]) => number"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "NlminbOptions"
+    }
+   ]
+  },
+  {
+   "area": "numerics",
+   "function": "ode",
+   "source": "src/numerics/ode.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "y",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 1,
+     "argument": "times",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 1,
+     "argument": "func",
+     "tsType": "OdeFunc"
+    },
+    {
+     "overload": 1,
+     "argument": "parms",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "OdeOptions"
+    }
+   ]
+  },
+  {
+   "area": "numerics",
+   "function": "optimHess",
+   "source": "src/optim/optim.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "par",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 1,
+     "argument": "fn",
+     "tsType": "(par: number[]) => number"
+    },
+    {
+     "overload": 1,
+     "argument": "gr",
+     "tsType": "((par: number[]) => number[]) | undefined"
+    },
+    {
+     "overload": 1,
+     "argument": "control",
+     "tsType": "OptimControl"
+    }
+   ]
+  },
+  {
+   "area": "numerics",
+   "function": "optim",
+   "source": "src/optim/optim.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "par",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 1,
+     "argument": "fn",
+     "tsType": "(par: number[]) => number"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "OptimOptions"
+    }
+   ]
+  },
+  {
+   "area": "numerics",
+   "function": "optimize",
+   "source": "src/numerics/integrate.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "f",
+     "tsType": "(x: number) => number"
+    },
+    {
+     "overload": 1,
+     "argument": "lower",
+     "tsType": "number"
+    },
+    {
+     "overload": 1,
+     "argument": "upper",
+     "tsType": "number"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "OptimizeOptions"
+    }
+   ]
+  },
+  {
+   "area": "numerics",
+   "function": "polyroot",
+   "source": "src/numerics/polyroot.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "z",
+     "tsType": "readonly number[]"
+    }
+   ]
+  },
+  {
+   "area": "numerics",
+   "function": "spline",
+   "source": "src/numerics/interp.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "x",
+     "tsType": "Sample"
+    },
+    {
+     "overload": 1,
+     "argument": "y",
+     "tsType": "Sample"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "SplineOptions"
+    }
+   ]
+  },
+  {
+   "area": "numerics",
+   "function": "splinefunH",
+   "source": "src/numerics/interp.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "x",
+     "tsType": "Sample"
+    },
+    {
+     "overload": 1,
+     "argument": "y",
+     "tsType": "Sample"
+    },
+    {
+     "overload": 1,
+     "argument": "m",
+     "tsType": "Sample"
+    }
+   ]
+  },
+  {
+   "area": "numerics",
+   "function": "splinefun",
+   "source": "src/numerics/interp.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "x",
+     "tsType": "Sample"
+    },
+    {
+     "overload": 1,
+     "argument": "y",
+     "tsType": "Sample"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "SplinefunOptions"
+    }
+   ]
+  },
+  {
+   "area": "numerics",
+   "function": "uniroot",
+   "source": "src/numerics/integrate.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "f",
+     "tsType": "(x: number) => number"
+    },
+    {
+     "overload": 1,
+     "argument": "lower",
+     "tsType": "number"
+    },
+    {
+     "overload": 1,
+     "argument": "upper",
+     "tsType": "number"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "UnirootOptions"
+    }
+   ]
+  },
+  {
+   "area": "plot",
+   "function": "acfPlotData",
+   "source": "src/plot/models.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "a",
+     "tsType": "AcfResult"
+    }
+   ]
+  },
+  {
+   "area": "plot",
+   "function": "baujatPlotData",
+   "source": "src/plot/meta.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "fit",
+     "tsType": "RmaMhResult | RmaResult"
+    }
+   ]
+  },
+  {
+   "area": "plot",
+   "function": "biplotData",
+   "source": "src/plot/multivariate.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "fit",
+     "tsType": "PrcompResult"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "BiplotDataOptions & { variableNames?: readonly string[]; }"
+    },
+    {
+     "overload": 1,
+     "option": "options.variableNames",
+     "tsType": "readonly string[]"
+    }
+   ]
+  },
+  {
+   "area": "plot",
+   "function": "blandAltmanPlotData",
+   "source": "src/plot/quality.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "fit",
+     "tsType": "BlandAltmanResult"
+    }
+   ]
+  },
+  {
+   "area": "plot",
+   "function": "boxplotData",
+   "source": "src/plot/distribution.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "groups",
+     "tsType": "Readonly<Record<string, Sample>> | Sample"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "BoxplotStatsOptions"
+    }
+   ]
+  },
+  {
+   "area": "plot",
+   "function": "coefPlotData",
+   "source": "src/plot/models.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "fit",
+     "tsType": "LmResult & { coefNames?: readonly string[]; }"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "{ level?: number; intercept?: boolean; }"
+    },
+    {
+     "overload": 1,
+     "option": "options.level",
+     "tsType": "number"
+    },
+    {
+     "overload": 1,
+     "option": "options.intercept",
+     "tsType": "boolean"
+    }
+   ]
+  },
+  {
+   "area": "plot",
+   "function": "coxphForestData",
+   "source": "src/plot/survival.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "fit",
+     "tsType": "CoxphFormulaResult"
+    }
+   ]
+  },
+  {
+   "area": "plot",
+   "function": "cumincPlotData",
+   "source": "src/plot/survival.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "fit",
+     "tsType": "CumincResult"
+    }
+   ]
+  },
+  {
+   "area": "plot",
+   "function": "cusumPlotData",
+   "source": "src/plot/quality.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "fit",
+     "tsType": "CusumResult"
+    }
+   ]
+  },
+  {
+   "area": "plot",
+   "function": "dendrogramData",
+   "source": "src/plot/multivariate.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "fit",
+     "tsType": "HclustFit"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "DendrogramDataOptions"
+    }
+   ]
+  },
+  {
+   "area": "plot",
+   "function": "densityPlotData",
+   "source": "src/plot/distribution.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "x",
+     "tsType": "Sample"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "KernelDensityOptions"
+    }
+   ]
+  },
+  {
+   "area": "plot",
+   "function": "ecdfPlotData",
+   "source": "src/plot/distribution.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "x",
+     "tsType": "Sample"
+    }
+   ]
+  },
+  {
+   "area": "plot",
+   "function": "emmPlotData",
+   "source": "src/plot/emmeans.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "grid",
+     "tsType": "EmmGrid"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "EmmPlotDataOptions"
+    }
+   ]
+  },
+  {
+   "area": "plot",
+   "function": "ewmaPlotData",
+   "source": "src/plot/quality.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "fit",
+     "tsType": "EwmaResult"
+    }
+   ]
+  },
+  {
+   "area": "plot",
+   "function": "forecastPlotData",
+   "source": "src/plot/models.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "history",
+     "tsType": "Sample"
+    },
+    {
+     "overload": 1,
+     "argument": "fc",
+     "tsType": "ForecastResult"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "ForecastPlotDataOptions"
+    }
+   ]
+  },
+  {
+   "area": "plot",
+   "function": "forestPlotData",
+   "source": "src/plot/meta.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "fit",
+     "tsType": "MetaResult | RmaGlmmResult | RmaMhResult | RmaMvResult | RmaResult"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "ForestPlotDataOptions"
+    }
+   ]
+  },
+  {
+   "area": "plot",
+   "function": "funnelPlotData",
+   "source": "src/plot/meta.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "fit",
+     "tsType": "MetaResult | RmaResult"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "FunnelPlotDataOptions"
+    }
+   ]
+  },
+  {
+   "area": "plot",
+   "function": "histPlotData",
+   "source": "src/plot/distribution.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "x",
+     "tsType": "HistResult | Sample"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "HistOptions"
+    }
+   ]
+  },
+  {
+   "area": "plot",
+   "function": "labbePlotData",
+   "source": "src/plot/meta.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "fit",
+     "tsType": "RmaMhResult"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "LabbePlotDataOptions"
+    }
+   ]
+  },
+  {
+   "area": "plot",
+   "function": "lmDiagnosticsData",
+   "source": "src/plot/models.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "fit",
+     "tsType": "LmResult"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "LmDiagnosticsDataOptions"
+    }
+   ]
+  },
+  {
+   "area": "plot",
+   "function": "netgraphData",
+   "source": "src/plot/meta.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "fit",
+     "tsType": "NetgraphInput"
+    }
+   ]
+  },
+  {
+   "area": "plot",
+   "function": "predictionBandData",
+   "source": "src/plot/models.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "fit",
+     "tsType": "LmResult"
+    },
+    {
+     "overload": 1,
+     "argument": "newdata",
+     "tsType": "MatrixInput | Sample"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "{ level?: number; }"
+    },
+    {
+     "overload": 1,
+     "option": "options.level",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "plot",
+   "function": "qccPlotData",
+   "source": "src/plot/quality.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "fit",
+     "tsType": "QccResult"
+    }
+   ]
+  },
+  {
+   "area": "plot",
+   "function": "qqPlotData",
+   "source": "src/plot/distribution.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "y",
+     "tsType": "Sample"
+    }
+   ]
+  },
+  {
+   "area": "plot",
+   "function": "rocPlotData",
+   "source": "src/plot/survival.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "fit",
+     "tsType": "RocResult"
+    }
+   ]
+  },
+  {
+   "area": "plot",
+   "function": "survPlotData",
+   "source": "src/plot/survival.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "fit",
+     "tsType": "SurvfitResult"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "SurvPlotDataOptions"
+    }
+   ]
+  },
+  {
+   "area": "plot",
+   "function": "survTableData",
+   "source": "src/plot/survival.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "fit",
+     "tsType": "SurvfitResult"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "SurvTableDataOptions"
+    }
+   ]
+  },
+  {
+   "area": "smoothing",
+   "function": "anovaLoess",
+   "source": "src/smoothing/loess.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "fits",
+     "tsType": "LoessResult[]"
+    }
+   ]
+  },
+  {
+   "area": "smoothing",
+   "function": "isoreg",
+   "source": "src/smoothing/ksmooth.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "x",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 1,
+     "argument": "y",
+     "tsType": "readonly number[] | undefined"
+    }
+   ]
+  },
+  {
+   "area": "smoothing",
+   "function": "ksmooth",
+   "source": "src/smoothing/ksmooth.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "x",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 1,
+     "argument": "y",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "KsmoothOptions"
+    }
+   ]
+  },
+  {
+   "area": "smoothing",
+   "function": "loessSmooth",
+   "source": "src/smoothing/loess.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "x",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 1,
+     "argument": "y",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "LoessSmoothOptions"
+    }
+   ]
+  },
+  {
+   "area": "smoothing",
+   "function": "loess",
+   "source": "src/smoothing/loess.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "smoothing",
+   "function": "nknotsSmspl",
+   "source": "src/smoothing/smoothSpline.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "n",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "smoothing",
+   "function": "pprPredict",
+   "source": "src/smoothing/ppr.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "fit",
+     "tsType": "PprResult"
+    },
+    {
+     "overload": 1,
+     "argument": "newx",
+     "tsType": "readonly (readonly number[])[]"
+    }
+   ]
+  },
+  {
+   "area": "smoothing",
+   "function": "ppr",
+   "source": "src/smoothing/ppr.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    }
+   ]
+  },
+  {
+   "area": "smoothing",
+   "function": "predictLoess",
+   "source": "src/smoothing/loess.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "fit",
+     "tsType": "LoessResult"
+    },
+    {
+     "overload": 1,
+     "argument": "newdata",
+     "tsType": "readonly (readonly number[])[] | readonly number[]"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "PredictLoessOptions"
+    }
+   ]
+  },
+  {
+   "area": "smoothing",
+   "function": "predictSmoothSpline",
+   "source": "src/smoothing/smoothSpline.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "fit",
+     "tsType": "SmoothSplineResult"
+    },
+    {
+     "overload": 1,
+     "argument": "x",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "PredictSmoothSplineOptions"
+    }
+   ]
+  },
+  {
+   "area": "smoothing",
+   "function": "predictSpline",
+   "source": "src/models/splines.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.deriv",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "smoothing",
+   "function": "runmed",
+   "source": "src/smoothing/runmed.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "x",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 1,
+     "argument": "k",
+     "tsType": "number"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "RunmedOptions"
+    }
+   ]
+  },
+  {
+   "area": "smoothing",
+   "function": "smoothEnds",
+   "source": "src/smoothing/runmed.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "y",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 1,
+     "argument": "k",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "smoothing",
+   "function": "smoothSpline",
+   "source": "src/smoothing/smoothSpline.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "x",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 1,
+     "argument": "y",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "SmoothSplineOptions"
+    }
+   ]
+  },
+  {
+   "area": "smoothing",
+   "function": "tukeySmooth",
+   "source": "src/smoothing/tukeySmooth.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "x",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "TukeySmoothOptions"
+    }
+   ]
+  },
+  {
+   "area": "timeseries",
+   "function": "acf2Ar",
+   "source": "src/timeseries/armaTools.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "acf",
+     "tsType": "readonly number[]"
+    }
+   ]
+  },
+  {
+   "area": "timeseries",
+   "function": "arimaorder",
+   "source": "src/timeseries/forecastUtils.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "fit",
+     "tsType": "ArimaResult"
+    }
+   ]
+  },
+  {
+   "area": "timeseries",
+   "function": "bandwidthKernel",
+   "source": "src/timeseries/kernel.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "k",
+     "tsType": "Kernel"
+    }
+   ]
+  },
+  {
+   "area": "timeseries",
+   "function": "checkresiduals",
+   "source": "src/timeseries/forecastUtils.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.frequency",
+     "tsType": "number"
+    },
+    {
+     "overload": 1,
+     "option": "options.df",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "timeseries",
+   "function": "convolve",
+   "source": "src/timeseries/fft.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "x",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 1,
+     "argument": "y",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "ConvolveOptions"
+    }
+   ]
+  },
+  {
+   "area": "timeseries",
+   "function": "dfKernel",
+   "source": "src/timeseries/kernel.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "k",
+     "tsType": "Kernel"
+    }
+   ]
+  },
+  {
+   "area": "timeseries",
+   "function": "fft",
+   "source": "src/timeseries/fft.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "z",
+     "tsType": "ComplexVector | readonly number[]"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "FftOptions"
+    }
+   ]
+  },
+  {
+   "area": "timeseries",
+   "function": "kalmanForecast",
+   "source": "src/timeseries/kalman.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.update",
+     "tsType": "boolean"
+    }
+   ]
+  },
+  {
+   "area": "timeseries",
+   "function": "kalmanSmooth",
+   "source": "src/timeseries/kalman.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.nit",
+     "tsType": "-1 | 0"
+    }
+   ]
+  },
+  {
+   "area": "timeseries",
+   "function": "kernapply",
+   "source": "src/timeseries/kernel.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 1,
+     "argument": "x",
+     "tsType": "readonly number[]"
+    },
+    {
+     "overload": 1,
+     "argument": "k",
+     "tsType": "Kernel"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "KernapplyOptions | undefined"
+    },
+    {
+     "overload": 2,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 2,
+     "argument": "x",
+     "tsType": "readonly (readonly number[])[]"
+    },
+    {
+     "overload": 2,
+     "argument": "k",
+     "tsType": "Kernel"
+    },
+    {
+     "overload": 2,
+     "argument": "options",
+     "tsType": "KernapplyOptions | undefined"
+    },
+    {
+     "overload": 3,
+     "what": "the function's summary sentence for this overload"
+    },
+    {
+     "overload": 3,
+     "argument": "x",
+     "tsType": "Kernel"
+    },
+    {
+     "overload": 3,
+     "argument": "k",
+     "tsType": "Kernel"
+    }
+   ]
+  },
+  {
+   "area": "timeseries",
+   "function": "kernelCoefficients",
+   "source": "src/timeseries/kernel.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "k",
+     "tsType": "Kernel"
+    }
+   ]
+  },
+  {
+   "area": "timeseries",
+   "function": "kernelValue",
+   "source": "src/timeseries/kernel.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "k",
+     "tsType": "Kernel"
+    },
+    {
+     "overload": 1,
+     "argument": "i",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "timeseries",
+   "function": "kernel",
+   "source": "src/timeseries/kernel.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "coef",
+     "tsType": "readonly number[] | string"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "KernelOptions"
+    }
+   ]
+  },
+  {
+   "area": "timeseries",
+   "function": "ma",
+   "source": "src/timeseries/forecastUtils.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.centre",
+     "tsType": "boolean"
+    }
+   ]
+  },
+  {
+   "area": "timeseries",
+   "function": "mvfft",
+   "source": "src/timeseries/fft.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "columns",
+     "tsType": "readonly (ComplexVector | readonly number[])[]"
+    },
+    {
+     "overload": 1,
+     "argument": "options",
+     "tsType": "FftOptions"
+    }
+   ]
+  },
+  {
+   "area": "timeseries",
+   "function": "naInterp",
+   "source": "src/timeseries/forecastUtils.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.frequency",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "timeseries",
+   "function": "nextn",
+   "source": "src/timeseries/fft.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "argument": "n",
+     "tsType": "number"
+    },
+    {
+     "overload": 1,
+     "argument": "factors",
+     "tsType": "readonly number[]"
+    }
+   ]
+  },
+  {
+   "area": "timeseries",
+   "function": "predictArima",
+   "source": "src/timeseries/arima.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.newxreg",
+     "tsType": "readonly (readonly number[])[]"
+    },
+    {
+     "overload": 1,
+     "option": "options.sigma2",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "timeseries",
+   "function": "runsTest",
+   "source": "src/timeseries/tseries.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.alternative",
+     "tsType": "\"greater\" | \"less\" | \"two.sided\""
+    }
+   ]
+  },
+  {
+   "area": "timeseries",
+   "function": "tsCV",
+   "source": "src/timeseries/forecastUtils.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.h",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "timeseries",
+   "function": "tsdiag",
+   "source": "src/timeseries/structTS.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.gofLag",
+     "tsType": "number"
+    }
+   ]
+  },
+  {
+   "area": "timeseries",
+   "function": "tsoutliers",
+   "source": "src/timeseries/forecastUtils.ts",
+   "missing": [
+    {
+     "overload": 1,
+     "option": "options.frequency",
+     "tsType": "number"
+    },
+    {
+     "overload": 1,
+     "option": "options.iterate",
+     "tsType": "number"
+    }
+   ]
+  }
+ ]
+}
