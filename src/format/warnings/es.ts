@@ -271,8 +271,6 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "models.mixed-bootstrap.extreme-order-statistics": "Se utilizaron estadísticos de orden extremos como extremos",
   "models.glm-nb.no-overdispersion": "No hay sobredispersión: la verosimilitud aumenta hasta el límite de Poisson y la estimación de theta es infinita",
   "models.glm-nb.truncated-at-zero": "Estimación truncada en cero",
-  "models.glmer.optimisation-failed": "glmer: la minimización de la devianza no convergió",
-  "models.glmer.singular-fit": "Ajuste en el límite (singular): consulte help('isSingular')",
   "models.glmer.vcov-fallback": "La matriz de varianzas-covarianzas calculada con el Hessiano de diferencias finitas\nno es definida positiva o contiene valores NA: se utilizará la estimada a partir de RX",
   "models.glmer.separation-warning": "glmer: las medias ajustadas fueron numéricamente 0 o 1: los datos pueden estar separados (sin estimaciones de máxima verosimilitud finitas)",
   "models.glmnet.grouped-enforced": "Se impuso grouped=FALSE en cv.glmnet porque hay menos de 3 observaciones por pliegue",
