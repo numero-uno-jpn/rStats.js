@@ -236,6 +236,14 @@ export const warningTemplates = {
   "models.formula.term-no-columns": "problem with term {term} in model.matrix: no columns are assigned",
   "models.formula-expr.df-too-small": "'df' was too small; have used {df}",
   "models.glm-family.noninteger-poisson-response": "non-integer x = {value}",
+  "htest.multiclass-roc.missing-decision-values": "You did not provide decision values for the following classes: {classes}.",
+  "htest.multiclass-roc.unknown-response-classes": "The following classes were not found in 'response': {classes}.",
+  "htest.roc-var.bootstrap-na-count": "{count} NA value(s) produced during bootstrap were ignored.",
+  "htest.roc-var.ignored-arguments": "The following arguments were ignored: {arguments}",
+  "htest.sample-size.optimal-near-nmax": "  Optimal sample size too close to nmax. \n  Try increasing nmax (current value = {nmax})\n",
+  "htest.sample-size.too-few-designs": "only {count} designs with n at most {nmax}",
+  "descriptive.pivot.extra-pieces-discarded": "Expected {count} pieces. Additional pieces discarded in {rows}.",
+  "descriptive.pivot.missing-pieces-filled": "Expected {count} pieces. Missing pieces filled with `NA` in {rows}.",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
