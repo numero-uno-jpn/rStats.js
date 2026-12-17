@@ -221,7 +221,7 @@ for (const id of expectedIds as WarningId[]) {
   }
 }
 
-type WarningPlaceholderKind = "numeric-text" | "integer" | "identifier" | "cell-location" | "cell-content" | "text";
+type WarningPlaceholderKind = "numeric-text" | "integer" | "identifier" | "cell-location" | "cell-content" | "text" | "list";
 type WarningPattern = {
   id: WarningId;
   expression: RegExp;
@@ -291,6 +291,21 @@ const warningPatterns: readonly WarningPattern[] = [
     expression: /^Expecting logical in (.+): got (.+)$/,
     placeholders: [{ name: "cell", kind: "cell-location" }, { name: "value", kind: "cell-content" }],
   },
+  {
+    id: "meta.vcalc.nonpositive-definite-cluster",
+    expression: /^The var-cov matrix appears to be not positive definite in cluster (.+)\.$/,
+    placeholders: [{ name: "cluster", kind: "identifier" }],
+  },
+  {
+    id: "meta.vcalc.rvars-ignored-arguments",
+    expression: /^Arguments '([^']+)' ignored for when 'rvars' is specified\.$/,
+    placeholders: [{ name: "arguments", kind: "list" }],
+  },
+  {
+    id: "meta.vcalc.missing-rvals-cluster",
+    expression: /^There are missing values in 'rvals' for cluster (.+)\.$/,
+    placeholders: [{ name: "cluster", kind: "identifier" }],
+  },
 ];
 
 function translatePattern(message: string, dictionary: Readonly<Record<string, string>> | undefined): string {
@@ -304,7 +319,7 @@ function translatePattern(message: string, dictionary: Readonly<Record<string, s
       const placeholder = pattern.placeholders[i]!;
       const value = match[i + 1]!;
       if (placeholder.kind === "integer" && !/^\d+$/.test(value)) return message;
-      if ((placeholder.kind === "identifier" || placeholder.kind === "cell-location" || placeholder.kind === "cell-content" || placeholder.kind === "text") && value.length === 0) return message;
+      if ((placeholder.kind === "identifier" || placeholder.kind === "cell-location" || placeholder.kind === "cell-content" || placeholder.kind === "text" || placeholder.kind === "list") && value.length === 0) return message;
       translated = translated.split(`{${placeholder.name}}`).join(value);
     }
     return translated;
