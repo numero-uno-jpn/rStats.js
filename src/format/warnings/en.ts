@@ -320,7 +320,7 @@ export const enWarnings: Readonly<Record<string, string>> = {
   "linalg.bind.rows-length-mismatch": "number of rows of result is not a multiple of vector length (arg {iteration})",
   "linalg.bind.columns-length-mismatch": "number of columns of result is not a multiple of vector length (arg {iteration})",
   "models.contrasts.variable-absent": "variable '{parameter}' is absent, its contrast will be ignored",
-  "models.warning.prefixed": "{term}: {message}",
+  "models.warning.prefixed": "{variable}: {message}",
   "models.clm.gradient-nonconvergence": "Model failed to converge with max|grad| = {value} (tol = {ratio})",
   "models.clm.degenerate-hessian": "Model failed to converge: degenerate Hessian with negative eigenvalues",
   "models.sandwich.hc-singular-hat-values": "{type} covariances become (close to) singular if hat values are (close to) {value} as for observation(s) {observations}",
