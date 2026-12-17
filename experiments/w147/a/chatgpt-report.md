@@ -616,7 +616,7 @@
 - `test/warningInventory.test.ts` には305 ID × 8 locale の実翻訳経路試験を追加済み。ただし未実行である。TypeScript / Vitest / runtime audit / TSDoc subprocess の合格は未確認。A / WA6 は未完了。
 - クリーンルーム確認: 根拠は本リポジトリの catalog、8 locale 辞書、source inventory / classification / supplement とテストのみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
 
-### 区切り A-63: 全件翻訳試験を辞書の期待値と完全照合
+### 区切り A-64: 全件翻訳試験を辞書の期待値と完全照合
 
 - A-62 の全件試験は、非英語訳が原文と異なることと placeholder 値が含まれることを確認していたが、辞書に書かれた期待文との完全一致までは確認していなかった。
 - `test/warningInventory.test.ts` を強化し、305 ID × 8 locale の各項目について、該当 locale 辞書の訳文に代表 placeholder 値を埋めた期待値と `translateWarning` の実出力を完全一致で比較するようにした。placeholder の値・出現回数・配置と、実際に参照する辞書項目を同時に検証する。
