@@ -97,10 +97,13 @@ function effectText(effect: unknown, digits: number, markdown: boolean, d: Dict)
 
 function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: number, markdown: boolean): string {
   if (!isNum(x.statistic) || typeof x.statisticName !== "string" || !isNum(x.pValue)) throw new TypeError(d.unsupported);
+  const corrName = typeof x.estimateNames === "string" ? x.estimateNames : "";
   const correlation = typeof x.method === "string" && /correlation/i.test(x.method) &&
-    isNum(x.estimate) && typeof x.estimateNames === "string" && /correlation|rho/i.test(x.estimateNames);
+    isNum(x.estimate) && ["cor", "correlation", "rho", "tau"].includes(corrName);
   if (correlation) {
-    let s = "r" + (isNum(x.parameter) ? "(" + number(x.parameter, 2) + ")" : "") + " = " + number(x.estimate as number, digits, true);
+    const symbol = corrName === "rho" ? "ρ" : corrName === "tau" ? "τ" : "r";
+    let s = symbol + (corrName === "cor" && isNum(x.parameter) ? "(" + dfNumber(x.parameter) + ")" : "") +
+      " = " + number(x.estimate as number, digits, true);
     s = withP(s, x.pValue, pDigits, d);
     if (isNums(x.confInt) && x.confInt.length === 2) s += d.comma + ciText(x.confInt[0]!, x.confInt[1]!, get(x, "confLevel"), digits, d);
     return finish(s, d);
