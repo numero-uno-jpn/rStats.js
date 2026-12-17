@@ -114,6 +114,10 @@ const warningAuditLocales: FormatLocale[] = [
   { tag: "pt-BR", labels: {}, messages: {}, terms: {} },
 ];
 
+const warningAuditDictionaries: Readonly<Record<string, string>>[] = [
+  enWarnings, jaWarnings, zhWarnings, koWarnings, esWarnings, deWarnings, frWarnings, ptWarnings,
+];
+
 describe("warning inventory baseline (WA6)", () => {
   it("decodes source escapes without conflating escaped backslashes", () => {
     expect(decodeSourceLiteral("first\\nsecond")).toBe("first\nsecond");
@@ -296,23 +300,24 @@ describe("warning inventory baseline (WA6)", () => {
 
   it("translates every catalog entry in all eight locales and preserves every placeholder value", () => {
     for (const [id, template] of Object.entries(warningTemplates)) {
-      const values: string[] = [];
+      const values: Record<string, string> = Object.create(null) as Record<string, string>;
       const sample = template.replace(/\{([A-Za-z][A-Za-z0-9]*)\}/g, (_match, name: string) => {
         const value = name === "encoding" ? "UTF-16LE" : "2";
-        values.push(value);
+        values[name] = value;
         return value;
       });
-      for (const locale of warningAuditLocales) {
+      for (let localeIndex = 0; localeIndex < warningAuditLocales.length; localeIndex++) {
+        const locale = warningAuditLocales[localeIndex]!;
+        const dictionary = warningAuditDictionaries[localeIndex]!;
+        const localizedTemplate = dictionary[id];
+        expect(localizedTemplate).toBeDefined();
+        const expected = localizedTemplate!.replace(/\{([A-Za-z][A-Za-z0-9]*)\}/g, (match, name: string) => values[name] ?? match);
         const translated = translateWarning(sample, locale);
+        expect(translated).toBe(expected);
         expect(translated.length).toBeGreaterThan(0);
-        if (locale.tag === "en" || id === "models.clm.iteration-warning") {
-          expect(translated).toBe(sample);
-        } else {
-          expect(translated).not.toBe(sample);
-        }
-        for (const value of values) expect(translated).toContain(value);
+        if (locale.tag !== "en" && id !== "models.clm.iteration-warning") expect(translated).not.toBe(sample);
+        for (const value of Object.values(values)) expect(translated).toContain(value);
       }
     }
   });
-
 });
