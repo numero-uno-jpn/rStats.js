@@ -31,4 +31,13 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "io.readxl.impossible-1900-leap-day": "존재할 수 없는 1900-02-29 날짜/시간을 NA로 대체했습니다",
   "io.readxl.date-out-of-range": "날짜/시간 표현 범위를 벗어난 날짜를 NA로 대체했습니다",
   "io.haven.windows1252-fallback": "문자열은 UTF-8, Shift_JIS, EUC-JP 모두에서 유효하지 않은 바이트가 너무 많아 windows-1252로 읽었습니다",
+  "multivariate.ckmeans.min-exceeds-unique": "최소 군집 수가 입력 벡터의 고유한 원소 수보다 큽니다. k.min과 k.max를 입력값의 고유한 개수로 설정했습니다.\n",
+  "multivariate.ckmeans.max-exceeds-unique": "최대 군집 수가 입력 벡터의 고유한 원소 수보다 큽니다. k.max를 입력값의 고유한 개수로 설정했습니다.\n",
+  "multivariate.ckmeans.min-at-bound": "최소 군집 수가 사용되었습니다. k를 줄이는 것을 고려하세요!\n",
+  "multivariate.ckmeans.max-at-bound": "최대 군집 수가 사용되었습니다. k를 늘리는 것을 고려하세요!\n",
+  "multivariate.class-intervals.missing-values": "var에 결측값이 있어 구간을 정할 때 제외했습니다",
+  "multivariate.class-intervals.n-exceeds-distinct": "n이 서로 다른 유한값의 개수보다 큽니다\\nn을 서로 다른 유한값의 개수로 재설정했습니다",
+  "multivariate.class-intervals.n-equals-distinct": "n이 서로 다른 유한값의 개수와 같습니다\\n서로 다른 각 유한값을 별도 구간으로 처리합니다",
+  "multivariate.class-intervals.range-exceeds-breaks": "변수 범위가 fixedBreaks보다 큽니다",
+  "multivariate.class-intervals.large-n-sampling": "N이 커서 일부 방식은 매우 느리게 실행됩니다. 표본 추출을 적용했습니다",
 };
