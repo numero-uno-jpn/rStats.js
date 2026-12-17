@@ -128,6 +128,18 @@ describe("translateWarning", () => {
     }
   });
 
+  it("translates audited Ansari-Bradley and ROC warnings in every built-in locale", () => {
+    const messages = ["cannot compute exact p-value with ties","cannot compute exact confidence interval with ties","cannot compute confidence set, returning NA","samples differ in location: cannot compute confidence set, returning NA","cannot compute asymptotic confidence set or estimator","cannot compute estimate, returning NA","ci.auc() of a ROC curve with AUC == 1 is always 1-1 and can be misleading.","NA value(s) produced during bootstrap were ignored.","roc.test() of two ROC curves with AUC == 1 has always p.value = 1 and can be misleading.","The ROC curves seem to be paired. Consider performing a paired roc.test.","DeLong's test should not be applied to ROC curves with a different direction.","Venkatraman's test should not be applied to ROC curves with different directions."];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        expect(translated.length).toBeGreaterThan(0);
+      }
+    }
+  });
+
   it("translates a catalogued warning in every built-in locale", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
