@@ -218,7 +218,7 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "io.haven.invalid-sequence-singular": "Las cadenas se leyeron como {encoding}, la codificación que mejor encaja; hay 1 secuencia no válida, leída como \"�\".",
   "io.haven.invalid-sequences-plural": "Las cadenas se leyeron como {encoding}, la codificación que mejor encaja; hay {count} secuencias no válidas, leídas como \"�\".",
   "models.coxph.infinite-coefficient-list": "La log-verosimilitud convergió antes de la variable {variables}; el coeficiente puede ser infinito.",
-  "models.coxph.infinite-coefficient-kind": "La log-verosimilitud convergió antes de la variable {variables}; {what} puede ser infinito.",
+  "models.coxph.infinite-coefficient-kind": "La log-verosimilitud convergió antes de la variable {variables}; beta puede ser infinito.",
   "models.glm.no-informative-observations": "No hay observaciones informativas en la iteración {iteration}",
   "models.glm.nonfinite-coefficients-iteration": "Coeficientes no finitos en la iteración {iteration}",
   "models.glm-anova.model-nonconvergence": "El modelo {model} no ha convergido: su devianza no corresponde al ajuste de máxima verosimilitud",
