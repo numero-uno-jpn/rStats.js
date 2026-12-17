@@ -824,3 +824,14 @@
 - TypeScript / Vitest は未実施。累計18 IDを登録し、残り97 shape・209種類は未登録。A は未完了。
 - 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
 - クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/models/modelMatrix.ts`、`src/models/clm.ts` の警告形式、既存の閾値警告、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-88: HC 共分散のハット値警告を追加
+
+- `src/models/sandwich.ts` の `vcovHC` (行 679–684) が、HC0 / HC1 の特異警告と HC2–HC5 の数値不安定警告を、1-based 観測番号リストとともに生成することを確認した。
+- `models.sandwich.hc-singular-hat-values` は HC 型、ハット値、観測番号リストを捕捉し、監査 group 10・24・25 の1件・2件・3件の観測番号列挙を同一 pattern で扱う。`models.sandwich.hc-unstable-hat-values` は group 113・114 を扱い、同じハット値が「近い場合」と「等しい場合」の両方に現れる原文構造を保つ。
+- 2 ID を8辞書に追加し、`test/formatWarnings.test.ts` に HC0 と HC5 の具体例を追加した。観測番号の順序・区切り・値を保持する。
+- `warningSampleValues` の `type` を `HC0` にし、`observations` を追加して pattern の代表値照合を可能にした。runtime 監査由来 ID は20件。
+- TypeScript / Vitest は未実施。累計20 IDを登録し、残り95 shape・207種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/models/sandwich.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
