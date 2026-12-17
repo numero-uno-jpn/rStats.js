@@ -179,4 +179,10 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "io.delim.utf16-bom-encoding": "바이트 순서 표시를 기준으로 텍스트를 {encoding}로 읽었습니다",
   "io.delim.shift-jis-read-auto": "텍스트를 Shift_JIS로 읽었습니다(유효한 UTF-8이 아님). 일본어가 아닌 경우(예: 중국어 또는 한국어) 인코딩(\"GB18030\", \"Big5\", \"EUC-KR\")을 지정하세요.",
   "io.delim.euc-jp-read-auto": "텍스트를 EUC-JP로 읽었습니다(유효한 UTF-8이 아니며 Shift_JIS보다 EUC-JP에 더 적합함). 일본어가 아닌 경우(예: 중국어 또는 한국어) 인코딩(\"GB18030\", \"Big5\", \"EUC-KR\")을 지정하세요.",
+  "meta.rma-mv.r-matrix-extra-levels": "'R' 행렬의 '{term}'에 해당하는 데이터가 없습니다.",
+  "meta.rma-mv.single-level-random-factor": "'random' 인수에서 수준이 하나뿐인 요인이 발견되었습니다. 해당 'sigma2' 값을 0으로 고정했습니다.",
+  "meta.rma-mv.one-row-na-omitted": "NA가 포함된 1개 행을 모형 적합에서 제외했습니다.",
+  "meta.rma-mv.rows-na-omitted": "NA가 포함된 {count}개 행을 모형 적합에서 제외했습니다.",
+  "meta.rma-mh.one-study-na-omitted": "NA가 포함된 연구 1건을 모형 적합에서 제외했습니다.",
+  "meta.rma-mh.studies-na-omitted": "NA가 포함된 {count}건의 연구를 모형 적합에서 제외했습니다.",
 };
