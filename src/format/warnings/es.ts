@@ -176,4 +176,7 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "meta.vcalc.nonpositive-definite-cluster": "La matriz de varianzas-covarianzas del clúster {cluster} no parece ser definida positiva.",
   "meta.vcalc.rvars-ignored-arguments": "Se ignoraron los argumentos '{arguments}' porque se especificó 'rvars'.",
   "meta.vcalc.missing-rvals-cluster": "Hay valores ausentes en 'rvals' para el clúster {cluster}.",
+  "io.delim.utf16-bom-encoding": "El texto se leyó como {encoding} según su marca de orden de bytes",
+  "io.delim.shift-jis-read-auto": "El texto se leyó como Shift_JIS (no es UTF-8 válido); si no es japonés (por ejemplo, chino o coreano), indique su codificación (\"GB18030\", \"Big5\", \"EUC-KR\").",
+  "io.delim.euc-jp-read-auto": "El texto se leyó como EUC-JP (no es UTF-8 válido y se ajusta mejor a EUC-JP que a Shift_JIS); si no es japonés (por ejemplo, chino o coreano), indique su codificación (\"GB18030\", \"Big5\", \"EUC-KR\").",
 };
