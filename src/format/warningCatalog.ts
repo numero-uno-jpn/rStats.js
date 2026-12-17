@@ -251,6 +251,8 @@ export const warningTemplates = {
   "models.competing-risks.omitted-cases": "{count} cases omitted due to missing values",
   "models.mixed-confint.nothing-selected": "Nothing selected by 'which=\"{which}\"'",
   "htest.fisher.rounded-counts": "'x' has been rounded to integer: {rounding}",
+  "models.warning.counted": "{count} warning(s): {message}",
+  "models.mixed.predictor-scale-warning": "Some predictor variables are on very different scales: consider rescaling. \nYou may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability.",
   "htest.polycor.initial-correlation-bounded": "initial correlation inadmissible, {initial}, set to {bounded}",
   "htest.tost-extra.bootstrap-no-statistic": "{omitted} of the {total} replicates have no statistic (a resample with no spread at the observed difference): left out of the p-values",
   "io.delim.invalid-sequence-auto-one": "the text was read as {encoding}, the encoding it fits best; 1 sequence is not valid {encoding} ({lines}): read as \"�\"",
@@ -374,7 +376,7 @@ for (const id of expectedIds as WarningId[]) {
   }
 }
 
-type WarningPlaceholderKind = "numeric-text" | "integer" | "identifier" | "cell-location" | "cell-content" | "text" | "list" | "encoding";
+type WarningPlaceholderKind = "numeric-text" | "integer" | "identifier" | "cell-location" | "cell-content" | "text" | "list" | "encoding" | "warning";
 type WarningPattern = {
   id: WarningId;
   expression: RegExp;
@@ -924,6 +926,7 @@ const warningPatterns: readonly WarningPattern[] = [
     expression: /^(\d+) of the (\d+) replicates have no statistic \(a resample with no spread at the observed difference\): left out of the p-values$/,
     placeholders: [{ name: "omitted", kind: "integer" }, { name: "total", kind: "integer" }],
   },
+  { id: "models.warning.counted", expression: /^(\\d+) warning\\(s\\): ([\\s\\S]+)$/, placeholders: [{ name: "count", kind: "integer" }, { name: "message", kind: "warning" }] },
   { id: "models.clm.scale-gradient-nonconvergence", expression: /^([^:]+): Model failed to converge with max\|grad\| = ([^ ]+) \(tol = ([^)]+)\)$/, placeholders: [{ name: "term", kind: "identifier" }, { name: "value", kind: "numeric-text" }, { name: "ratio", kind: "numeric-text" }] },
   { id: "models.levels.unknown-key", expression: /^levels has the key '([^']+)', which is not a column of the data \(nor a variable of the formula\): it is not used$/, placeholders: [{ name: "parameter", kind: "identifier" }] },
   { id: "htest.fisher.mean-relative-difference", expression: /^Mean relative difference: (.+)$/, placeholders: [{ name: "value", kind: "numeric-text" }] },
@@ -965,8 +968,8 @@ function translatePatternWithPatterns(
     const value = match[i + 1]!;
     if (placeholder.kind === "integer" && !/^[+-]?\d+$/.test(value)) return message;
     if (placeholder.kind === "numeric-text" && !/^[ \t]*[+-]?(?:(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|Inf(?:inity)?|NaN)[ \t]*$/.test(value)) return message;
-    if ((placeholder.kind === "identifier" || placeholder.kind === "cell-location" || placeholder.kind === "list" || placeholder.kind === "encoding") && value.length === 0) return message;
-    const replacement = placeholder.name === "rounding" ? translatePatternWithPatterns(value, dictionary, patterns) : value;
+    if ((placeholder.kind === "identifier" || placeholder.kind === "cell-location" || placeholder.kind === "list" || placeholder.kind === "encoding" || placeholder.kind === "warning") && value.length === 0) return message;
+    const replacement = placeholder.kind === "warning" ? translatePatternWithPatterns(value, dictionary, patterns) : value;
     translated = translated.split(`{${placeholder.name}}`).join(replacement);
   }
   return translated;
