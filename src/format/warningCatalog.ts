@@ -315,6 +315,11 @@ export const warningTemplates = {
   "models.clm.singular-hessian-relative-not-met": "(1) Hessian is numerically singular: parameters are not uniquely determined \nIn addition: Absolute convergence criterion was met, but relative criterion was not met",
   "models.glm-nb.alternation-limit": "alternation limit reached",
   "models.clm.non-increasing-thresholds": "Not all thresholds are increasing: fit is invalid",
+  "models.clm.scale-gradient-nonconvergence": "{term}: Model failed to converge with max|grad| = {value} (tol = {ratio})",
+  "models.levels.unknown-key": "levels has the key '{parameter}', which is not a column of the data (nor a variable of the formula): it is not used",
+  "htest.chisq.approximation-may-be-incorrect": "Chi-squared approximation may be incorrect",
+  "htest.fisher.mean-relative-difference": "Mean relative difference: {value}",
+  "htest.fisher.mean-absolute-difference": "Mean absolute difference: {value}",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
@@ -917,6 +922,10 @@ const warningPatterns: readonly WarningPattern[] = [
     expression: /^(\d+) of the (\d+) replicates have no statistic \(a resample with no spread at the observed difference\): left out of the p-values$/,
     placeholders: [{ name: "omitted", kind: "integer" }, { name: "total", kind: "integer" }],
   },
+  { id: "models.clm.scale-gradient-nonconvergence", expression: /^([^:]+): Model failed to converge with max\\|grad\\| = ([^ ]+) \\(tol = ([^)]+)\\)$/, placeholders: [{ name: "term", kind: "identifier" }, { name: "value", kind: "numeric-text" }, { name: "ratio", kind: "numeric-text" }] },
+  { id: "models.levels.unknown-key", expression: /^levels has the key '([^']+)', which is not a column of the data \\(nor a variable of the formula\\): it is not used$/, placeholders: [{ name: "parameter", kind: "identifier" }] },
+  { id: "htest.fisher.mean-relative-difference", expression: /^Mean relative difference: (.+)$/, placeholders: [{ name: "value", kind: "numeric-text" }] },
+  { id: "htest.fisher.mean-absolute-difference", expression: /^Mean absolute difference: (.+)$/, placeholders: [{ name: "value", kind: "numeric-text" }] },
 ];
 
 export function warningPatternMatchCountForTest(message: string): number {
@@ -953,7 +962,8 @@ function translatePatternWithPatterns(
     if (placeholder.kind === "integer" && !/^[+-]?\d+$/.test(value)) return message;
     if (placeholder.kind === "numeric-text" && !/^[ \t]*[+-]?(?:(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|Inf(?:inity)?|NaN)[ \t]*$/.test(value)) return message;
     if ((placeholder.kind === "identifier" || placeholder.kind === "cell-location" || placeholder.kind === "list" || placeholder.kind === "encoding") && value.length === 0) return message;
-    translated = translated.split(`{${placeholder.name}}`).join(value);
+    const replacement = placeholder.name === "rounding" ? translatePatternWithPatterns(value, dictionary, patterns) : value;
+    translated = translated.split(`{${placeholder.name}}`).join(replacement);
   }
   return translated;
 }
