@@ -68,6 +68,7 @@ export function aov(x: Sample | readonly Sample[], g?: readonly GroupLabel[]): L
  *
  * @param formula A formula such as `"y ~ A * B"`.
  * @param data The data frame: an object of columns.
+ * @param options See {@link LmFormulaOptions}.
  *
  * @example
  * ```ts
