@@ -51,8 +51,9 @@ function number(v: number, digits: number, omitZero = false): string {
   return s;
 }
 function dfNumber(v: number): string { return Number.isInteger(v) ? String(v) : number(v, 2); }
-function pText(p: number, digits: number, d: Dict): string {
-  return p < 0.001 ? d.pLess : d.pEqual + number(p, digits, true);
+function pText(p: number, digits: number, d: Dict, markdown = false): string {
+  const prefix = (v: string): string => markdown ? v.replace(/^p/, "*p*") : v;
+  return p < 0.001 ? prefix(d.pLess) : prefix(d.pEqual) + number(p, digits, true);
 }
 function ciText(lo: number, hi: number, level: number | undefined, digits: number, d: Dict): string {
   const lower = number(lo, digits), upper = number(hi, digits);
@@ -71,8 +72,8 @@ function italic(name: string, markdown: boolean): string {
 function finish(s: string, d: Dict): string {
   return s.trim().replace(/[.。]+$/, "") + d.period;
 }
-function withP(s: string, p: number, pDigits: number, d: Dict): string {
-  return s + d.comma + pText(p, pDigits, d);
+function withP(s: string, p: number, pDigits: number, d: Dict, markdown = false): string {
+  return s + d.comma + pText(p, pDigits, d, markdown);
 }
 function validate(o: ReportOptions): void {
   if (o.style !== undefined && o.style !== "apa") throw new RangeError("report(): style must be apa");
@@ -104,7 +105,7 @@ function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
     const symbol = corrName === "rho" ? "ρ" : corrName === "tau" ? "τ" : "r";
     let s = symbol + (corrName === "cor" && isNum(x.parameter) ? "(" + dfNumber(x.parameter) + ")" : "") +
       " = " + number(x.estimate as number, digits, true);
-    s = withP(s, x.pValue, pDigits, d);
+    s = withP(s, x.pValue, pDigits, d, markdown);
     if (isNums(x.confInt) && x.confInt.length === 2) s += d.comma + ciText(x.confInt[0]!, x.confInt[1]!, get(x, "confLevel"), digits, d);
     return finish(s, d);
   }
@@ -133,7 +134,7 @@ function anova(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
     const row = table[i] as number[], df1 = row[dfCol], f = row[fCol], p = row[pCol];
     if (![df1, df2, f, p].every(isNum) || !Number.isFinite(f) || !Number.isFinite(p)) return;
     let s = d.forTerm.replace("{term}", term) + "F(" + dfNumber(df1!) + ", " + dfNumber(df2) + ") = " + number(f!, digits);
-    s = withP(s, p!, pDigits, d);
+    s = withP(s, p!, pDigits, d, markdown);
     if (o.effectSize !== undefined && isObj(o.effectSize) && isStrings(o.effectSize.colNames) &&
         isStrings(o.effectSize.rowNames) && Array.isArray(o.effectSize.table)) {
       const effect = o.effectSize as unknown as { colNames: string[]; rowNames: string[]; table: number[][] };
@@ -154,10 +155,11 @@ function anova(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
 
 function regression(x: Obj, d: Dict, digits: number, pDigits: number, markdown: boolean): string {
   const names = isStrings(x.coefNames) ? x.coefNames : isStrings(x.names) ? x.names : undefined;
-  const estimates = isNums(x.estimate) ? x.estimate : isNums(x.coefficients) ? x.coefficients : undefined;
-  const ses = isNums(x.stdError) ? x.stdError : isNums(x.se) ? x.se : undefined;
-  const stats = isNums(x.statistic) ? x.statistic : isNums(x.z) ? x.z : undefined;
-  const ps = isNums(x.pValue) ? x.pValue : isNums(x.p) ? x.p : undefined;
+  const table = isObj(x.coefTable) ? x.coefTable : undefined;
+  const estimates = isNums(x.estimate) ? x.estimate : isNums(table?.estimate) ? table.estimate : isNums(x.coefficients) ? x.coefficients : undefined;
+  const ses = isNums(x.stdError) ? x.stdError : isNums(table?.stdError) ? table.stdError : isNums(x.se) ? x.se : undefined;
+  const stats = isNums(x.statistic) ? x.statistic : isNums(table?.tValue) ? table.tValue : isNums(x.z) ? x.z : undefined;
+  const ps = isNums(x.pValue) ? x.pValue : isNums(table?.pValue) ? table.pValue : isNums(x.p) ? x.p : undefined;
   if (!names || !estimates || !ses || !stats || !ps || ![estimates, ses, stats, ps].every((a) => a.length === names.length)) throw new TypeError(d.unsupported);
   const kind = x.statisticName === "z value" || Array.isArray(x.z) ? "z" : "t";
   const df = get(x, "dfResidual");
@@ -165,7 +167,7 @@ function regression(x: Obj, d: Dict, digits: number, pDigits: number, markdown: 
     let s = d.regression.replace("{term}", name) + italic("b", markdown) + " = " + number(estimates[i]!, digits) +
       d.comma + "SE = " + number(ses[i]!, digits) + d.comma +
       statName(kind, markdown) + (kind === "t" && df !== undefined ? "(" + dfNumber(df) + ")" : "") + " = " + number(stats[i]!, digits);
-    return finish(withP(s, ps[i]!, pDigits, d), d);
+    return finish(withP(s, ps[i]!, pDigits, d, markdown), d);
   }).join(" ");
 }
 
@@ -195,7 +197,7 @@ function meta(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: number
 function survival(x: Obj, d: Dict, digits: number, pDigits: number, markdown: boolean): string {
   if (![x.chisq, x.df, x.pValue ?? x.pvalue].every(isNum)) throw new TypeError(d.unsupported);
   return finish(d.logrank + statName("X-squared", markdown) + "(" + number(x.df as number, 2) + ") = " + number(x.chisq as number, digits) +
-    d.comma + pText((x.pValue ?? x.pvalue) as number, pDigits, d), d);
+    d.comma + pText((x.pValue ?? x.pvalue) as number, pDigits, d, markdown), d);
 }
 
 function cox(x: Obj, d: Dict, digits: number, pDigits: number, markdown: boolean): string {
@@ -210,7 +212,7 @@ function cox(x: Obj, d: Dict, digits: number, pDigits: number, markdown: boolean
       d.comma + "SE = " + number(se[i]!, digits);
     if (isNum(x.confLevel)) s += d.comma + ciText(lo[i]!, hi[i]!, x.confLevel, digits, d);
     s += d.comma + statName("z", markdown) + " = " + number(z[i]!, digits);
-    return finish(withP(s, p[i]!, pDigits, d), d);
+    return finish(withP(s, p[i]!, pDigits, d, markdown), d);
   }).join(" ");
 }
 
