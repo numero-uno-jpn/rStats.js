@@ -25,4 +25,10 @@ export const enWarnings: Readonly<Record<string, string>> = {
   "io.delim.incomplete-final-line": "incomplete final line found",
   "io.delim.eof-in-quoted-string": "EOF within quoted string",
   "io.delim.header-colnames-length": "header and 'col.names' are of different lengths",
+  "io.delim.windows1252-fallback": "the text is not UTF-8, Shift_JIS or EUC-JP (too many bytes invalid in each); it was read as windows-1252",
+  "io.delim.incomplete-header-line": "incomplete final line found by readTableHeader",
+  "io.readxl.date-before-1900": "NA inserted for an unsupported date prior to 1900",
+  "io.readxl.impossible-1900-leap-day": "NA inserted for impossible 1900-02-29 datetime",
+  "io.readxl.date-out-of-range": "NA inserted for a date beyond the range of date-times",
+  "io.haven.windows1252-fallback": "the strings are not UTF-8, Shift_JIS or EUC-JP (too many bytes invalid in each); they were read as windows-1252",
 };
