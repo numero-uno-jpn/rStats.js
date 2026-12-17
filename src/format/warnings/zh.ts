@@ -330,4 +330,10 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "models.rq.non-positive-fis": "存在 {count} 个非正 fis",
   "models.rlm.deterministic-search-incomplete": "确定性 S 搜索检查了 {total} 个元素子集中的 {fields} 个；无法认证高崩溃点初始值",
   "meta.observations-dropped-missing": "因缺失值删除了 {count} 个观测",
+  "linalg.chol.rank-deficient-not-positive": "矩阵的秩不足或不是正定矩阵",
+  "multivariate.class-intervals.jittering": "在 bclust 中添加抖动",
+  "meta.netmeta.missing-te": "网络荟萃分析不考虑 TE / seTE 缺失或 seTE 为 0 的比较。",
+  "multivariate.dist.na-coercion": "强制类型转换产生了 NA",
+  "timeseries.ets.frequency-too-high": "无法处理频率大于 {count} 的数据。将忽略季节性。如需季节性预测，请尝试 stlf()。",
+  "timeseries.ets.not-enough-data-for-damping": "数据不足，无法使用阻尼",
 };
