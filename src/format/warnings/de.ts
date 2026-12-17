@@ -176,4 +176,7 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "meta.vcalc.nonpositive-definite-cluster": "Die Varianz-Kovarianz-Matrix im Cluster {cluster} scheint nicht positiv definit zu sein.",
   "meta.vcalc.rvars-ignored-arguments": "Die Argumente '{arguments}' wurden ignoriert, da 'rvars' angegeben ist.",
   "meta.vcalc.missing-rvals-cluster": "Für Cluster {cluster} gibt es fehlende Werte in 'rvals'.",
+  "io.delim.utf16-bom-encoding": "Der Text wurde anhand seiner Byte-Reihenfolge-Markierung als {encoding} gelesen",
+  "io.delim.shift-jis-read-auto": "Der Text wurde als Shift_JIS gelesen (kein gültiges UTF-8). Falls der Text nicht japanisch ist (z. B. chinesisch oder koreanisch), geben Sie die Codierung an (\"GB18030\", \"Big5\", \"EUC-KR\").",
+  "io.delim.euc-jp-read-auto": "Der Text wurde als EUC-JP gelesen (kein gültiges UTF-8 und besser passend zu EUC-JP als zu Shift_JIS). Falls der Text nicht japanisch ist (z. B. chinesisch oder koreanisch), geben Sie die Codierung an (\"GB18030\", \"Big5\", \"EUC-KR\").",
 };
