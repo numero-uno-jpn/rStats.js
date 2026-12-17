@@ -50,6 +50,15 @@ const sourceClassification = JSON.parse(
   records: SourceClassificationRecord[];
 };
 
+type SupplementalClassificationRecord = InventoryRecord & {
+  classification: string;
+  targetWarningIds: string[];
+  rationale: string;
+};
+const warningSupplement = JSON.parse(
+  readFileSync(new URL("../experiments/w147/a/warning-catalog-supplement.json", import.meta.url), "utf8"),
+) as { recordCount: number; records: SupplementalClassificationRecord[] };
+
 function decodeSourceLiteral(text: string): string {
   let out = "";
   for (let i = 0; i < text.length; i++) {
@@ -238,6 +247,27 @@ describe("warning inventory baseline (WA6)", () => {
       const unchanged = Object.keys(enWarnings).filter((id) => dictionary[id] === enWarnings[id]).sort();
       expect(unchanged).toEqual(["models.clm.iteration-warning"]);
     }
+  });
+
+
+  it("accounts for every catalog ID in the baseline ledger or its audited supplement", () => {
+    expect(warningSupplement.recordCount).toBe(warningSupplement.records.length);
+    const keys = warningSupplement.records.map((item) =>
+      [item.file, item.line, item.function, item.kind, item.text].join("\\0"),
+    );
+    expect(new Set(keys).size).toBe(keys.length);
+    for (const item of warningSupplement.records) {
+      expect(item.rationale.length).toBeGreaterThan(0);
+      expect(item.targetWarningIds.length).toBeGreaterThan(0);
+      const source = readFileSync(new URL(`../${item.file}`, import.meta.url), "utf8").split(/\\r?\\n/);
+      expect(source[item.line - 1]).toContain(item.text);
+      for (const id of item.targetWarningIds) expect(Object.hasOwn(warningTemplates, id)).toBe(true);
+    }
+    const referenced = new Set([
+      ...sourceClassification.records.flatMap((item) => item.targetWarningIds),
+      ...warningSupplement.records.flatMap((item) => item.targetWarningIds),
+    ]);
+    expect(Object.keys(warningTemplates).filter((id) => !referenced.has(id))).toEqual([]);
   });
 
 });
