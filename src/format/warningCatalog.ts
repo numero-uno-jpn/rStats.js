@@ -732,7 +732,7 @@ const warningPatterns: readonly WarningPattern[] = [
   },
   {
     id: "io.delim.repeated-row-names-no-more",
-    expression: /^row names are repeated: made unique \((.+)\)$/,
+    expression: /^row names are repeated: made unique \((?!.*?, and \d+ more\)$)(.+)\)$/,
     placeholders: [{ name: "changes", kind: "text" }],
   },
   {
