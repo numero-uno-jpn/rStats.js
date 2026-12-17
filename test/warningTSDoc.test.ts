@@ -95,7 +95,7 @@ function sourceFiles(directory: string): string[] {
 function commentText(comment: ts.JSDocTag["comment"]): string {
   if (typeof comment === "string") return comment;
   if (!Array.isArray(comment)) return "";
-  return comment.map((part) => typeof part === "string" ? part : part.text ?? "").join("");
+  return comment.map((part) => typeof part === "string" ? part : (part as unknown as { text?: string }).text ?? "").join("");
 }
 
 function codeBlocks(comment: string): { supported: string[]; unsupported: string[] } {
