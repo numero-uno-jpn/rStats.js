@@ -173,4 +173,7 @@ export const ptWarnings: Readonly<Record<string, string>> = {
   "io.readxl.coerce-numeric-to-date": "Convertendo o valor numérico da célula {cell} para data",
   "io.readxl.expect-date-other": "Era esperada uma data na célula {cell}: foi obtido {value}",
   "io.readxl.expect-logical-other": "Era esperado um valor lógico na célula {cell}: foi obtido {value}",
+  "meta.vcalc.nonpositive-definite-cluster": "A matriz de variância-covariância do cluster {cluster} parece não ser definida positiva.",
+  "meta.vcalc.rvars-ignored-arguments": "Os argumentos '{arguments}' foram ignorados porque 'rvars' foi especificado.",
+  "meta.vcalc.missing-rvals-cluster": "Há valores ausentes em 'rvals' para o cluster {cluster}.",
 };
