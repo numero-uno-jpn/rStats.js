@@ -210,6 +210,9 @@ const runtimeAuditWarningIds = new Set([
   "numerics.integrate.not-converged-one-iteration",
   "numerics.integrate.not-converged-iterations",
   "smoothing.spline.endpoint-y-mismatch",
+  "models.lm.complete-loss-accuracy-modulus",
+  "htest.diagnostic.no-nonmissing-max",
+  "tests.some-test.single-letter-token",
 ]);
 const warningTemplatesById: Readonly<Record<string, string>> = warningTemplates;
 
@@ -223,7 +226,7 @@ const warningSampleValues: Readonly<Record<string, string>> = {
   missing: "missing_x", columns: "43", added: "added_x", type: "HC0", observations: "1, 2", changes: "changes_x",
   more: "47", values: "value_a, value_b", iteration: "53", model: "59", df: "61",
   focal: "focal_x", errorCode: "67", pmax: "71", lambda: "73", dose: "79", ratio: "0.125",
-  classes: "class_a, class_b", nmax: "83", rows: "rows_x", code: "89", first: "first_x", ignored: "x", argument: "c", measure: "OR", matrix: "V", function: "spline", index: "1L",
+  classes: "class_a, class_b", nmax: "83", rows: "rows_x", code: "89", first: "first_x", ignored: "x", argument: "c", measure: "OR", matrix: "V", function: "spline", index: "1L", token: "a",
   second: "second_x", target: "0.25", graph: "0.5", n: "97", responses: "response_a, response_b",
   which: "which_x", rounding: "2.5", initial: "-0.5", bounded: "0.9999", omitted: "101",
 };
@@ -276,7 +279,7 @@ describe("warning inventory baseline (WA6)", () => {
   });
 
   it("registers the first WA6 runtime-audit warning families", () => {
-    expect(runtimeAuditWarningIds.size).toBe(90);
+    expect(runtimeAuditWarningIds.size).toBe(93);
     for (const id of runtimeAuditWarningIds) expect(warningTemplateIds.has(id)).toBe(true);
     expect(warningTemplates["models.levels.unknown-key"]).toContain("'{parameter}'");
     expect(warningTemplates["models.clm.scale-gradient-nonconvergence"]).toContain("{value}");
