@@ -394,4 +394,7 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "numerics.integrate.not-converged-one-iteration": "_NOT_ 在 {count} 次迭代内未能收敛",
   "numerics.integrate.not-converged-iterations": "_NOT_ 在 {count} 次迭代内未能收敛",
   "smoothing.spline.endpoint-y-mismatch": "{function}：首尾 y 值不同；两端均使用 y[{index}]",
+  "models.lm.complete-loss-accuracy-modulus": "模数运算的精度可能已完全丧失",
+  "htest.diagnostic.no-nonmissing-max": "max 没有非缺失参数；返回 -Inf",
+  "tests.some-test.single-letter-token": "{token}",
 };
