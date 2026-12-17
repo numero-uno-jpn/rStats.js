@@ -189,6 +189,12 @@ export const warningTemplates = {
   "io.delim.utf16-bom-encoding": "the text was read as {encoding} (its byte-order mark)",
   "io.delim.shift-jis-read-auto": "the text was read as Shift_JIS (it is not valid UTF-8); if the text is not Japanese (Chinese or Korean, say), give its encoding (\"GB18030\", \"Big5\", \"EUC-KR\")",
   "io.delim.euc-jp-read-auto": "the text was read as EUC-JP (it is not valid UTF-8, and EUC-JP fits it better than Shift_JIS); if the text is not Japanese (Chinese or Korean, say), give its encoding (\"GB18030\", \"Big5\", \"EUC-KR\")",
+  "meta.rma-mv.r-matrix-extra-levels": "There are rows/columns in the 'R' matrix for '{term}' for which there are no data.",
+  "meta.rma-mv.single-level-random-factor": "Single-level factor(s) found in 'random' argument. Corresponding 'sigma2' value(s) fixed to 0.",
+  "meta.rma-mv.one-row-na-omitted": "1 row with NAs omitted from model fitting.",
+  "meta.rma-mv.rows-na-omitted": "{count} rows with NAs omitted from model fitting.",
+  "meta.rma-mh.one-study-na-omitted": "1 study with NAs omitted from model fitting.",
+  "meta.rma-mh.studies-na-omitted": "{count} studies with NAs omitted from model fitting.",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
