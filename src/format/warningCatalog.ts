@@ -330,6 +330,31 @@ const warningPatterns: readonly WarningPattern[] = [
     expression: /^the text was read as EUC-JP \(it is not valid UTF-8, and EUC-JP fits it better than Shift_JIS\); if the text is not Japanese \(Chinese or Korean, say\), give its encoding \("GB18030", "Big5", "EUC-KR"\)$/,
     placeholders: [],
   },
+  {
+    id: "meta.rma-mv.r-matrix-extra-levels",
+    expression: /^There are rows\/columns in the 'R' matrix for '(.+)' for which there are no data\.$/,
+    placeholders: [{ name: "term", kind: "identifier" }],
+  },
+  {
+    id: "meta.rma-mv.one-row-na-omitted",
+    expression: /^1 row with NAs omitted from model fitting\.$/,
+    placeholders: [],
+  },
+  {
+    id: "meta.rma-mv.rows-na-omitted",
+    expression: /^(\d+) rows with NAs omitted from model fitting\.$/,
+    placeholders: [{ name: "count", kind: "integer" }],
+  },
+  {
+    id: "meta.rma-mh.one-study-na-omitted",
+    expression: /^1 study with NAs omitted from model fitting\.$/,
+    placeholders: [],
+  },
+  {
+    id: "meta.rma-mh.studies-na-omitted",
+    expression: /^(\d+) studies with NAs omitted from model fitting\.$/,
+    placeholders: [{ name: "count", kind: "integer" }],
+  },
 ];
 
 function translatePattern(message: string, dictionary: Readonly<Record<string, string>> | undefined): string {
