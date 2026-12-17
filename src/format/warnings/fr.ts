@@ -394,4 +394,7 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "numerics.integrate.not-converged-one-iteration": "_NOT_ n’a pas convergé en {count} itération",
   "numerics.integrate.not-converged-iterations": "_NOT_ n’a pas convergé en {count} itérations",
   "smoothing.spline.endpoint-y-mismatch": "{function} : les première et dernière valeurs de y diffèrent ; y[{index}] est utilisé pour les deux",
+  "models.lm.complete-loss-accuracy-modulus": "perte probablement complète de précision du module",
+  "htest.diagnostic.no-nonmissing-max": "aucun argument non manquant pour max ; -Inf est renvoyé",
+  "tests.some-test.single-letter-token": "{token}",
 };
