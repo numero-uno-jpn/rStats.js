@@ -33,7 +33,7 @@ const api = Object.assign(Object.create(null), ...modules);
 api.api = api;
 const warnings = await import(pathToFileURL(resolve(process.cwd(), "dist/internal/warnings.js")).href);
 warnings.setWarningAuditCollector((message, source) => {
-  appendFileSync(auditPath, JSON.stringify({ message, source }) + "\n", "utf8");
+  appendFileSync(`${auditPath}.${process.pid}.jsonl`, JSON.stringify({ message, source }) + "\n", "utf8");
 });
 
 const parsed = ts.createSourceFile(file, code, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
@@ -125,7 +125,6 @@ describe("TSDoc warning coverage (one isolated Node process per example)", () =>
         for (const tag of ts.getJSDocTags(node)) {
           if (tag.tagName.text !== "example") continue;
           const code = codeBlocks(commentText(tag.comment));
-          if (code.supported.length === 0 && code.unsupported.length === 0) continue;
           const line = parsed.getLineAndCharacterOfPosition(tag.pos).line + 1;
           const label = `${relative(root, file).replaceAll("\\", "/")}:${line}`;
           if (code.unsupported.length > 0) {
