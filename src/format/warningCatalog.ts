@@ -647,6 +647,41 @@ const warningPatterns: readonly WarningPattern[] = [
     placeholders: [{ name: "lines", kind: "text" }, { name: "columns", kind: "integer" }],
   },
   {
+    id: "io.delim.bad-column-value-one",
+    expression: /^column (.+): 1 value is not (.+) \((.+)\): read as NA$/,
+    placeholders: [{ name: "column", kind: "identifier" }, { name: "type", kind: "identifier" }, { name: "lines", kind: "text" }],
+  },
+  {
+    id: "io.delim.bad-column-values-many",
+    expression: /^column (.+): (\d+) values are not (.+) \((.+)\): read as NA$/,
+    placeholders: [{ name: "column", kind: "identifier" }, { name: "count", kind: "integer" }, { name: "type", kind: "identifier" }, { name: "lines", kind: "text" }],
+  },
+  {
+    id: "io.delim.missing-row-names",
+    expression: /^the row names of (.+) are missing: read as "NA"$/,
+    placeholders: [{ name: "lines", kind: "text" }],
+  },
+  {
+    id: "io.delim.repeated-row-names-more",
+    expression: /^row names are repeated: made unique \((.+), and (\d+) more\)$/,
+    placeholders: [{ name: "changes", kind: "text" }, { name: "more", kind: "integer" }],
+  },
+  {
+    id: "io.delim.repeated-row-names-no-more",
+    expression: /^row names are repeated: made unique \((.+)\)$/,
+    placeholders: [{ name: "changes", kind: "text" }],
+  },
+  {
+    id: "io.delim.unicode-twin-column-names",
+    expression: /^column names that look the same differ in their Unicode form \(NFC and NFD\): (.+); they are kept apart$/,
+    placeholders: [{ name: "names", kind: "list" }],
+  },
+  {
+    id: "io.delim.unicode-twin-column-values",
+    expression: /^column '(.+)': values that look the same differ in their Unicode form \(NFC and NFD\): (.+); they are kept apart$/,
+    placeholders: [{ name: "column", kind: "identifier" }, { name: "values", kind: "list" }],
+  },
+  {
     id: "models.coxph.infinite-coefficient-list",
     expression: /^Loglik converged before variable  (.+) ; coefficient may be infinite\.\s*$/,
     placeholders: [{ name: "variables", kind: "list" }],
