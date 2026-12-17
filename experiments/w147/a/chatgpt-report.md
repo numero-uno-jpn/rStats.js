@@ -744,3 +744,11 @@
 - 現HEADの変更ファイルを再点検し、check-7 で指摘された8型エラーに対応する箇所、4試験失敗の修正箇所、print の通常試験、分類件数・literal provenance の追加検査を確認した。静的なコード確認であり、tsc / Vitest の実行合格ではない。
 - 次のcheckで型・試験の結果を確認する。runtime collector / 全TSDoc例の実行監査も未確認のため、A / WA6 は未完了。
 - クリーンルーム確認: 根拠は本リポジトリの TypeScript dependency lock、TSDoc test harness、warning catalog と試験のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
+
+### 区切り A-81: 日本語警告 305 件の表記を用語集に統一
+
+- RA1 は修正不要と判断されたためコード変更なし。`numeric-text` が `Inf` を許すのは、観測のない水準に由来する Williams 警告の生成域に合わせた意図した差である。
+- RA2 に対応し、`src/format/warnings/ja.ts` の全 305 訳文を `docs/ja/api-glossary.md` の規則 5〜7 に合わせた。全角括弧を半角括弧に統一し、括弧と和文の間、和文と半角英数字の間、数字と助数詞の間に半角スペースを置いた。英字の比較演算子も読みやすいよう前後を分離した。
+- 新規 `test/warningJapaneseSpacing.test.ts` は 305 件すべてについて、全角括弧の残存、和文と英数字の隣接、括弧周辺の空白違反を検査する。
+- この区切りでは RA3・RA4・RC4-1 は未変更。変更後の tsc / Vitest は未実行であり、次の check で確認を受ける。
+- クリーンルーム確認: 根拠は本リポジトリの `ja.ts`、`api-glossary.md`、テストのみ。R・R パッケージ・GPL ソースを参照・想起・転記していない。
