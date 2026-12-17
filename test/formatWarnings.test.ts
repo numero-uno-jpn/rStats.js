@@ -56,6 +56,18 @@ describe("translateWarning", () => {
     }
   });
 
+  it("translates audited fixed IO warnings in every built-in locale", () => {
+    const messages = ["the text was read as ISO-2022-JP (its escape sequences)","incomplete final line found","EOF within quoted string","header and 'col.names' are of different lengths"];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        expect(translated.length).toBeGreaterThan(0);
+      }
+    }
+  });
+
   it("translates a catalogued warning in every built-in locale", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
