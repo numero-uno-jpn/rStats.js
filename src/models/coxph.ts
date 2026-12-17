@@ -1127,6 +1127,7 @@ function expandForTt(f: SurvFrame, ttCols: readonly { cols: number[]; fn: TimeTr
 function coxphFormula(formula: string, data: DataFrame, options: CoxphFormulaOptions): CoxphFormulaResult {
   failBeforeFit(formula, data, options, "coxph");
   const fit = withNaAction(() => coxphFormulaFit(formula, data, withoutNaAction(options)), options, data, "coxph", undefined, (u) => formulaMissing(formula, data, u, options.weights));
+  fit.confLevel = options.confLevel ?? 0.95;
   // (dataUsage, 1.46.0: with id and counting process data the subjects too, as the matrix form, R's n.id)
   const { id } = options;
   if (id === undefined || fit.residualInputs?.options.start === undefined) return fit;
