@@ -1,0 +1,61 @@
+// Exact-match warning catalogue. IDs are stable; source warnings remain English in results and handlers.
+import { enWarnings } from "./warnings/en.js";
+import { jaWarnings } from "./warnings/ja.js";
+import { zhWarnings } from "./warnings/zh.js";
+import { koWarnings } from "./warnings/ko.js";
+import { esWarnings } from "./warnings/es.js";
+import { deWarnings } from "./warnings/de.js";
+import { frWarnings } from "./warnings/fr.js";
+import { ptWarnings } from "./warnings/pt.js";
+
+export const warningTemplates = {
+  "timeseries.arima.fixed-parameters": "some AR parameters were fixed: setting transform.pars = FALSE",
+  "optim.glm-fit.non-convergence": "glm.fit: algorithm did not converge",
+  "optim.glm-fit.probabilities-boundary": "glm.fit: fitted probabilities numerically 0 or 1 occurred",
+  "optim.glm-fit.rates-zero": "glm.fit: fitted rates numerically 0 occurred",
+  "models.fisher-scoring.non-convergence": "the Fisher scoring did not converge",
+  "models.newton-raphson.non-convergence": "the Newton-Raphson iterations did not converge: a coefficient may be infinite",
+  "multivariate.lda.collinear": "variables are collinear",
+  "multivariate.kmeans.empty-cluster": "empty cluster: try a better set of initial centers",
+  "numerics.non-finite-as-na": "treating non-finite values as NA",
+  "meta.nan-produced": "NaNs produced",
+  "statistics.zero-standard-deviation": "the standard deviation is zero",
+  "timeseries.dm.negative-variance": "Variance is negative. Try varestimator = bartlett. Proceeding with horizon h=1."
+} as const;
+
+export type WarningId = keyof typeof warningTemplates;
+
+const warningIds = new Map<string, WarningId>();
+for (const id of Object.keys(warningTemplates) as WarningId[]) {
+  const template = warningTemplates[id];
+  if (warningIds.has(template)) throw new Error(`Duplicate warning template: ${template}`);
+  warningIds.set(template, id);
+}
+
+const dictionaries: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  en: enWarnings,
+  ja: jaWarnings,
+  "zh-Hans": zhWarnings,
+  ko: koWarnings,
+  es: esWarnings,
+  de: deWarnings,
+  fr: frWarnings,
+  "pt-BR": ptWarnings,
+};
+
+/**
+ * Translates a complete warning from the built-in catalogue. Unknown or ambiguous text is returned unchanged.
+ * The warning passed to this function is not modified in the result or in the warning handler.
+ *
+ * @param message The original English warning.
+ * @param locale The locale whose translation is requested. Defaults to English.
+ * @returns The translated warning, or the original message when it is not catalogued.
+ * @category Output
+ */
+export function translateWarning(message: string, locale?: { readonly tag: string }): string {
+  if (typeof message !== "string" || message.length === 0) return message;
+  const id = warningIds.get(message);
+  if (id === undefined) return message;
+  const dictionary = dictionaries[locale?.tag ?? "en"];
+  return dictionary?.[id] ?? message;
+}
