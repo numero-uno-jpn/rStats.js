@@ -397,4 +397,8 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "models.lm.complete-loss-accuracy-modulus": "絶対値での精度がほぼ完全に失われている可能性があります",
   "htest.diagnostic.no-nonmissing-max": "max に渡された欠損値でない引数がありません。-Inf を返します",
   "tests.some-test.single-letter-token": "{token}",
+  "linalg.cov2cor.nonfinite-diagonal": "diag(V) に正でない値または NA が含まれています。非有限の結果は疑わしい可能性があります",
+  "htest.equivalence.true-difference-null-side": "真の差が帰無仮説側にあるため、検出力を達成できる標本サイズはありません",
+  "meta.escalc.large-smd": "1つ以上の SMD 値が大きすぎます (abs(yi) > {value})。\nSE を SD の代わりに使用して計算した可能性があります",
+  "htest.kendallw.coefficient-ties": "同順位があるため、係数が正しくない可能性があります",
 };
