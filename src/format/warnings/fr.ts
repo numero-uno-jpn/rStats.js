@@ -401,4 +401,6 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "htest.equivalence.true-difference-null-side": "la différence vraie se trouve du côté de l’hypothèse nulle : aucune taille d’échantillon n’atteint la puissance",
   "meta.escalc.large-smd": "Une ou plusieurs valeurs SMD sont inhabituellement grandes (abs(yi) > {value}).\nDes erreurs-types ont peut-être été utilisées à la place des écarts-types pour les calculer.",
   "htest.kendallw.coefficient-ties": "Le coefficient peut être incorrect en raison des ex æquo",
+  "models.anova.perfect-fit-unreliable": "Les tests F de l’ANOVA ne sont pas fiables avec un ajustement presque parfait",
+  "smoothing.supsmu.nonfinite-observations-deleted": "{count} observations contenant NA, NaN ou Inf ont été supprimées",
 };
