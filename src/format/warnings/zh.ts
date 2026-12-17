@@ -397,4 +397,8 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "models.lm.complete-loss-accuracy-modulus": "模数运算的精度可能已完全丧失",
   "htest.diagnostic.no-nonmissing-max": "max 没有非缺失参数；返回 -Inf",
   "tests.some-test.single-letter-token": "{token}",
+  "linalg.cov2cor.nonfinite-diagonal": "diag(V) 含有非正值或 NA；非有限结果可能不可靠",
+  "htest.equivalence.true-difference-null-side": "真实差异位于零假设一侧：没有任何样本量能够达到所需检验效能",
+  "meta.escalc.large-smd": "一个或多个 SMD 值异常大 (abs(yi) > {value})。\n计算时可能误将 SE 用作 SD。",
+  "htest.kendallw.coefficient-ties": "存在并列值，系数可能不正确",
 };
