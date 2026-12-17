@@ -380,4 +380,7 @@ export const enWarnings: Readonly<Record<string, string>> = {
   "meta.rma-mv.nonpositive-sampling-variance": "There are outcomes with non-positive sampling variances.",
   "descriptive.medpolish.nonconvergence-one-iteration": "medpolish() did not converge in 1 iteration",
   "descriptive.medpolish.nonconvergence-iterations": "medpolish() did not converge in {count} iterations",
+  "meta.rma.redundant-predictors-dropped": "Redundant predictors dropped from the model.",
+  "meta.rma.intercept-coerced": "Must either include an intercept and/or moderators in the model.\nCoerced an intercept into the model.",
+  "htest.cronbach.items-negatively-correlated": "Some items were negatively correlated with the first principal component and probably \nshould be reversed.  \nTo do this, run the function again with the 'check.keys=TRUE' option",
 };
