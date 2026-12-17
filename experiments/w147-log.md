@@ -82,3 +82,4 @@
 - 範囲外の小さな所見: format の日本語の対立仮説 "真の{name}は" が、name が英字 (rho) のとき「真のrhoは」と詰まる (1.47.0 の前からある)。
 - 監査 2 回目 (7c565e82 の前、af235c07): 全試験 Node 24 1148 ファイル 13428 件すべて通過、TSDoc の例 748 個実行・4 個除外・失敗 0、照合は未登録 227 種類で失敗 (① 待ち)。
 - 全体の試験 Node 22: 既知の precleanroomBits の 4 件だけ失敗 (1146 ファイル通過)。
+- Linux (Node 24・22): forecastFromArimaStats・tsEdge120・format-w147・report-w147・guide12・formatWarnings・warningInventory・forecastArima の 8 ファイル通過。differences check ok、demo-examples --check ok、api-ja stale 0。README (英日)・llms.txt・手引きの目次に 1.47.0 の機能。
