@@ -380,4 +380,7 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "meta.rma-mv.nonpositive-sampling-variance": "標本分散が正でないアウトカムがあります",
   "descriptive.medpolish.nonconvergence-one-iteration": "medpolish() は1回の反復で収束しませんでした",
   "descriptive.medpolish.nonconvergence-iterations": "medpolish() は {count} 回の反復で収束しませんでした",
+  "meta.rma.redundant-predictors-dropped": "モデルから冗長な説明変数を削除しました",
+  "meta.rma.intercept-coerced": "モデルには切片および/またはモデレーターを含める必要があります。\n切片をモデルに追加しました。",
+  "htest.cronbach.items-negatively-correlated": "一部の項目は第1主成分と負に相関しているため、逆転させることを推奨します。\nこれを行うには、'check.keys=TRUE' オプションを指定して関数を再実行してください",
 };
