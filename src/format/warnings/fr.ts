@@ -21,4 +21,8 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "causal.match.unequal-control-treated": "replace==FALSE, mais il y a davantage d’observations témoins (pondérées) que d’observations traitées. Certaines observations témoins ne seront pas appariées. Vous pouvez envisager d’estimer l’ATT à la place.",
   "causal.match.no-valid-matches": "L’objet 'Match' ne contient aucun appariement valide (probablement à cause de l’option caliper ou exact).",
   "causal.mediate.robust-se-ignored": "'robustSE' est ignoré pour le bootstrap non paramétrique.",
+  "io.delim.iso2022jp": "Le texte a été lu en ISO-2022-JP (d’après ses séquences d’échappement)",
+  "io.delim.incomplete-final-line": "Une dernière ligne incomplète a été détectée",
+  "io.delim.eof-in-quoted-string": "Fin de fichier au milieu d’une chaîne entre guillemets",
+  "io.delim.header-colnames-length": "L’en-tête et 'col.names' n’ont pas la même longueur",
 };
