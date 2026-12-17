@@ -394,4 +394,7 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "numerics.integrate.not-converged-one-iteration": "_NOT_가 {count}회 반복에서 수렴하지 않았습니다",
   "numerics.integrate.not-converged-iterations": "_NOT_가 {count}회 반복에서 수렴하지 않았습니다",
   "smoothing.spline.endpoint-y-mismatch": "{function}: 첫 번째와 마지막 y 값이 달라 양쪽에 y[{index}]를 사용합니다",
+  "models.lm.complete-loss-accuracy-modulus": "절댓값 연산에서 정확도가 완전히 손실되었을 수 있습니다",
+  "htest.diagnostic.no-nonmissing-max": "max에 전달된 결측이 아닌 인수가 없습니다. -Inf를 반환합니다",
+  "tests.some-test.single-letter-token": "{token}",
 };
