@@ -314,4 +314,9 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "linalg.lu.exact-singular-matrix": "LAPACK 例程 '{method}'：矩阵恰好为奇异矩阵，U[i,i]={value}，i={iteration}",
   "models.warning.counted": "{count} 条警告: {message}",
   "models.mixed.predictor-scale-warning": "部分预测变量的尺度差异很大：请考虑重新缩放。\n也可以使用 (g)lmerControl(autoscale = TRUE) 提高数值稳定性。",
+  "linalg.matrix.length-rows": "数据长度 [{value}] 既不是行数 [{count}] 的约数，也不是其倍数",
+  "linalg.matrix.length-columns": "数据长度 [{value}] 既不是列数 [{count}] 的约数，也不是其倍数",
+  "linalg.matrix.length-dimensions": "数据长度与矩阵大小不一致：[{value} != {count} x {total}]",
+  "linalg.bind.rows-length-mismatch": "结果行数不是向量长度的倍数 (参数 {iteration})",
+  "linalg.bind.columns-length-mismatch": "结果列数不是向量长度的倍数 (参数 {iteration})",
 };
