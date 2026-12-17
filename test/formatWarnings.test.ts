@@ -104,6 +104,18 @@ describe("translateWarning", () => {
     }
   });
 
+  it("translates audited causal and meta-analysis warnings in every built-in locale", () => {
+    const messages = ["replace==FALSE, but there are more (weighted) control obs than treated obs.  Some obs will be dropped.  You may want to estimate ATC instead","Argument 'Q.Cochrane' only considered for Mantel-Haenszel method in combination with DerSimonian-Laird estimator.","Note, no continuity correction considered for method = \"Peto\".","Note, studies with non-positive values for sd.e or sd.c get no weight in meta-analysis.","Studies with non-positive standard deviation get no weight in meta-analysis.","Studies with NAs omitted from model fitting.","Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.","Cannot fit saturated model (set 'verbose=TRUE' to obtain further details).","Some yi/vi values are NA.","Argument 'R' specified, but list name(s) not in 'random'.","There are outcomes with non-positive sampling variances.","Inner factor has only a single level, so fixed value of rho to 0.","Arguments 'tau2.levels' and 'gamma2.levels' ignored when obtaining fitted values."];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        expect(translated.length).toBeGreaterThan(0);
+      }
+    }
+  });
+
   it("translates a catalogued warning in every built-in locale", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
