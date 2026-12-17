@@ -675,3 +675,9 @@
 - 現行の108 pattern expression を静的に走査し、すべてが `^` で始まり `$` で終わること、`g` / `y` の stateful flag を持たないことを確認した。部分一致や `lastIndex` に依存する判定はない。
 - これは pattern 定義の静的検査であり、Vitest の実行結果ではない。A / WA6 の実行検査は引き続き未完了。
 - クリーンルーム確認: 根拠は本リポジトリの warningCatalog.ts の pattern 定義のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
+### 区切り A-73: placeholder 捕捉値を8 locale 全訳へ静的伝播
+
+- 現行 catalog / 108 pattern / 8辞書 / test の代表値を使い、各 template の pattern capture が正しい placeholder 名に対応することを再照合した。305 ID × 8 locale の計2,440出力について、pattern capture から辞書へ値を代入した結果と、placeholder 名から期待される代入結果がすべて一致した。
+- これにより、pattern の一致 ID だけでなく複数 placeholder の capture 順序、辞書側 placeholder の対応、8 locale の値保持を静的に確認した。不一致は0件。
+- これはソース定義に対する静的シミュレーションであり、TypeScript compiler / Vitest の実行結果ではない。A / WA6 の実行検査は未完了。
+- クリーンルーム確認: 根拠は本リポジトリの warning catalog、108 pattern、8 locale 辞書と test fixture のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
