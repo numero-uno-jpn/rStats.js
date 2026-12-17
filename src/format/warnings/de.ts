@@ -291,4 +291,7 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "causal.weightit.not-converged-cbps": "Die Kovariaten-Balancierungsbedingungen konnten nicht gelöst werden; die Kovariaten werden daher nicht exakt ausgeglichen sein.",
   "causal.weightit.not-converged-ipt": "Die Optimierung konvergierte nicht; verwenden Sie weniger Kovariaten oder eine andere Link-Funktion.",
   "causal.weightit.not-converged-ebal": "Die geschätzten Gewichte gleichen die Kovariaten nicht aus; die Optimierung hat möglicherweise eine entartete Lösung gefunden. Verringern Sie die Anzahl der übergebenen Variablen.",
+  "causal.weightit.too-many-trim-units": "`at` muss kleiner als die Anzahl der Einheiten ({count}) sein. Die Gewichte werden nicht getrimmt.",
+  "models.glmnet.pmax-exceeded": "Warnung aus dem glmnet-C++-Code (Fehlercode -{errorCode}): Die Anzahl der Koeffizienten ungleich null überschreitet pmax={pmax} beim {lambda}. Lambda-Wert; Lösungen für größere Lambdas werden zurückgegeben.",
+  "htest.williams.ratio-outside-range": "Das Verhältnis n0 / n{dose} beträgt {ratio} und liegt außerhalb des Bereichs.\n\n                       Die Testergebnisse sind möglicherweise nicht genau.",
 };
