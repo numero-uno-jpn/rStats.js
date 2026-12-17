@@ -383,4 +383,5 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "meta.rma.redundant-predictors-dropped": "Redundante Prädiktoren wurden aus dem Modell entfernt.",
   "meta.rma.intercept-coerced": "Das Modell muss einen Achsenabschnitt und/oder Moderatoren enthalten.\nEin Achsenabschnitt wurde dem Modell hinzugefügt.",
   "htest.cronbach.items-negatively-correlated": "Einige Items korrelieren negativ mit der ersten Hauptkomponente und sollten wahrscheinlich umgepolt werden.\nFühren Sie dazu die Funktion erneut mit der Option 'check.keys=TRUE' aus",
+  "htest.logtost.equivalence-interval-excludes-one": "Das Äquivalenzintervall enthält 1 nicht.",
 };
