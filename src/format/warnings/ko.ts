@@ -362,4 +362,6 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "models.aov-ez.multiple-observations-aggregated": "설계 셀마다 관측값이 여러 개이므로 fun_aggregate = mean을 사용하여 데이터를 집계합니다.\n이 경고를 끄려면 fun_aggregate = mean을 명시적으로 전달하십시오.",
   "optim.nlminb.na-function-evaluation": "NA/NaN 함수 평가",
   "timeseries.structts.optim-convergence-problem": "수렴 문제가 있을 수 있습니다: 'optim'이 코드 {code}, 메시지 ‘{message}’를 반환했습니다",
+  "descriptive.omega.ultra-heywood": "ultra-Heywood 사례가 감지되었습니다. 결과를 주의 깊게 확인하십시오",
+  "descriptive.omega.one-factor-not-meaningful": "요인이 하나인 경우 Omega_h와 Omega_asymptotic은 의미가 없습니다",
 };
