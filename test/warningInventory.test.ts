@@ -259,7 +259,7 @@ describe("warning inventory baseline (WA6)", () => {
     for (const item of warningSupplement.records) {
       expect(item.rationale.length).toBeGreaterThan(0);
       expect(item.targetWarningIds.length).toBeGreaterThan(0);
-      const source = readFileSync(new URL(`../${item.file}`, import.meta.url), "utf8").split(/\\r?\\n/);
+      const source = readFileSync(new URL(`../${item.file}`, import.meta.url), "utf8").split(/\r?\n/);
       expect(source[item.line - 1]).toContain(item.text);
       for (const id of item.targetWarningIds) expect(Object.hasOwn(warningTemplates, id)).toBe(true);
     }
