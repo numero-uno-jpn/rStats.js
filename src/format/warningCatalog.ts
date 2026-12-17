@@ -329,6 +329,10 @@ export const warningTemplates = {
   "linalg.matrix.length-dimensions": "data length differs from size of matrix: [{value} != {count} x {total}]",
   "linalg.bind.rows-length-mismatch": "number of rows of result is not a multiple of vector length (arg {iteration})",
   "linalg.bind.columns-length-mismatch": "number of columns of result is not a multiple of vector length (arg {iteration})",
+  "models.contrasts.variable-absent": "variable '{parameter}' is absent, its contrast will be ignored",
+  "models.warning.prefixed": "{term}: {message}",
+  "models.clm.gradient-nonconvergence": "Model failed to converge with max|grad| = {value} (tol = {ratio})",
+  "models.clm.degenerate-hessian": "Model failed to converge: degenerate Hessian with negative eigenvalues",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
@@ -943,6 +947,9 @@ const warningPatterns: readonly WarningPattern[] = [
   { id: "linalg.matrix.length-dimensions", expression: /^data length differs from size of matrix: \[(\d+) != (\d+) x (\d+)\]$/, placeholders: [{ name: "value", kind: "integer" }, { name: "count", kind: "integer" }, { name: "total", kind: "integer" }] },
   { id: "linalg.bind.rows-length-mismatch", expression: /^number of rows of result is not a multiple of vector length \(arg (\d+)\)$/, placeholders: [{ name: "iteration", kind: "integer" }] },
   { id: "linalg.bind.columns-length-mismatch", expression: /^number of columns of result is not a multiple of vector length \(arg (\d+)\)$/, placeholders: [{ name: "iteration", kind: "integer" }] },
+  { id: "models.contrasts.variable-absent", expression: /^variable '([^']+)' is absent, its contrast will be ignored$/, placeholders: [{ name: "parameter", kind: "identifier" }] },
+  { id: "models.warning.prefixed", expression: /^([A-Za-z][A-Za-z0-9_.]*): (?!Model failed to converge with max\|grad\| = )([\s\S]+)$/, placeholders: [{ name: "term", kind: "identifier" }, { name: "message", kind: "warning" }] },
+  { id: "models.clm.gradient-nonconvergence", expression: /^Model failed to converge with max\|grad\| = ([^ ]+) \(tol = ([^)]+)\)$/, placeholders: [{ name: "value", kind: "numeric-text" }, { name: "ratio", kind: "numeric-text" }] },
 ];
 
 export function warningPatternMatchCountForTest(message: string): number {
