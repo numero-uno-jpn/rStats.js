@@ -118,4 +118,11 @@ export const enWarnings: Readonly<Record<string, string>> = {
   "models.lmer-anova.mixed-reml": "some models fit with REML = TRUE, some not",
   "models.multinom.separation-no-maximum": "fitted probabilities numerically 0 or 1 occurred: the maximum of the likelihood does not exist (separated data)",
   "models.multinom.newton-nonconvergence": "the Newton iterations did not converge: the maximum of the likelihood may not exist (separated data)",
+  "descriptive.density.weights-not-normalized": "sum(weights) != 1  -- will not get true density",
+  "descriptive.density.bandwidth-ignores-weights": "Selecting bandwidth *not* using 'weights'",
+  "descriptive.density.collapse-duplicate-grid": "collapsing to unique 'x' values",
+  "descriptive.qcc.binomial-rounded-arl": "Some computed values for the type II error have been rounded due to the discreteness of the binomial distribution. Thus, some ARL values might be meaningless.",
+  "descriptive.qcc.poisson-rounded-arl": "Some computed values for the type II error have been rounded due to the discreteness of the Poisson distribution. Thus, some ARL values might be meaningless.",
+  "descriptive.qcc.target-outside-specification": "target value is not within specification limits...",
+  "descriptive.qcc.default-chart-type": "chart 'type' not specified, assuming \"xbar\"",
 };
