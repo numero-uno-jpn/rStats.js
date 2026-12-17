@@ -383,4 +383,5 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "meta.rma.redundant-predictors-dropped": "Se eliminaron del modelo los predictores redundantes.",
   "meta.rma.intercept-coerced": "El modelo debe incluir un intercepto y/o moderadores.\nSe añadió un intercepto al modelo.",
   "htest.cronbach.items-negatively-correlated": "Algunos ítems están correlacionados negativamente con el primer componente principal y probablemente deberían invertirse.\nPara ello, vuelva a ejecutar la función con la opción 'check.keys=TRUE'",
+  "htest.logtost.equivalence-interval-excludes-one": "El intervalo de equivalencia no incluye 1.",
 };
