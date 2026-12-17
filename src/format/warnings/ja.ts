@@ -364,4 +364,11 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "timeseries.structts.optim-convergence-problem": "収束に問題がある可能性があります: 'optim' はコード {code}、メッセージ ‘{message}’ を返しました",
   "descriptive.omega.ultra-heywood": "ultra-Heywood ケースが検出されました。結果を慎重に確認してください",
   "descriptive.omega.one-factor-not-meaningful": "Omega_h と Omega_asymptotic は1因子の場合、意味を持ちません",
+  "meta.metagen.zero-seTE-replaced": "seTE の 0 の値を NA に置き換えました",
+  "models.nls.iteration-limit": "反復回数の上限に達しました。非線形適合は収束しませんでした",
+  "models.nls.step-factor-minimum": "ステップ係数が minFactor を下回りました",
+  "multivariate.princomp.x-and-covmat": "x と covmat の両方が指定されました。x は無視されます",
+  "models.polr.rank-deficient-design": "計画行列はランク落ちしているようです。一部の係数を除外します",
+  "meta.rma.mv.v-not-positive-definite": "'V' は正定値ではないようです",
+  "models.survreg.exponential-fixed-scale": "Exponential 分布の尺度は固定されています。指定された値は無視されます",
 };
