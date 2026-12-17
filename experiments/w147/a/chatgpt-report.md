@@ -606,3 +606,12 @@
 - `src/format/warningCatalog.ts` の test helper 宣言に `export export function` の重複があることを発見し、`export function` に修正した。静的な ID / 辞書照合では検出できない構文上の欠陥だったため、次の tsc check で確認が必要。
 - 変更後の tsc / Vitest は未実行。全件翻訳試験と構文修正の実行合格は未確認であり、A / WA6 は未完了。
 - クリーンルーム確認: 根拠は本リポジトリの warning catalog、8 locale 辞書、既存試験と設計書のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
+
+
+### 区切り A-63: warning catalog / provenance の最終静的再照合
+
+- 現行 HEAD `1c3dc6bfedf3cea446b25e8216e5fe240bf5de8e` を対象に再計算した。catalog 305 ID、pattern 108件、8辞書すべて305 keyで完全一致。placeholder 名集合の不一致0、英語原文の重複0、各動的 template の代表文は自身の ID の pattern だけに一致し、capture 数不整合0。
+- 7つの非英語辞書で英語原文と同一の値は、意図的 passthrough の `models.clm.iteration-warning` だけだった。
+- main source classification 365件、supplement 13件は recordCount と実件数が一致。source position の重複0、305 catalog ID はすべて参照され、未参照 ID / 未知 ID とも0。
+- `test/warningInventory.test.ts` には305 ID × 8 locale の実翻訳経路試験を追加済み。ただし未実行である。TypeScript / Vitest / runtime audit / TSDoc subprocess の合格は未確認。A / WA6 は未完了。
+- クリーンルーム確認: 根拠は本リポジトリの catalog、8 locale 辞書、source inventory / classification / supplement とテストのみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
