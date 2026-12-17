@@ -234,4 +234,13 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "htest.sample-size.too-few-designs": "n が {nmax} 以下の設計は {count} 件だけです",
   "descriptive.pivot.extra-pieces-discarded": "{count} 個の要素を想定していました。{rows} では余分な要素を破棄しました。",
   "descriptive.pivot.missing-pieces-filled": "{count} 個の要素を想定していました。{rows} では不足分を `NA` で補いました。",
+  "timeseries.arima.optim-code": "収束に問題がある可能性があります: optim のコード = {code}",
+  "plot.emmeans.comparison-discrepancy": "グループ \"{group}\" の比較に不一致があります（{first} - {second}）:\n    目標の重なり = {target}、グラフ上の重なり = {graph}",
+  "smoothing.spline.invalid-df": "無効な df は使用しません。1 < df <= n := #{unique x} = {n} である必要があります",
+  "models.anova-sequential.removed-responses": "モデル 1 と応答変数が異なるため、応答変数 {responses} のモデルを除外しました",
+  "models.competing-risks.omitted-cases": "欠損値のため {count} 件を除外しました",
+  "models.mixed-confint.nothing-selected": "'which=\"{which}\"' で選択された項目はありません",
+  "htest.fisher.rounded-counts": "'x' を整数に丸めました: {rounding}",
+  "htest.polycor.initial-correlation-bounded": "初期相関 {initial} は許容範囲外のため、{bounded} に設定しました",
+  "htest.tost-extra.bootstrap-no-statistic": "{total} 回の反復のうち {omitted} 回で統計量を計算できませんでした（観測された差でばらつきのない再標本）。p 値の計算から除外しました。",
 };
