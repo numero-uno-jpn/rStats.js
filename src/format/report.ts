@@ -103,7 +103,7 @@ function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
     isNum(x.estimate) && ["cor", "correlation", "rho", "tau"].includes(corrName);
   if (correlation) {
     const symbol = corrName === "rho" ? "ρ" : corrName === "tau" ? "τ" : "r";
-    let s = symbol + (corrName === "cor" && isNum(x.parameter) ? "(" + dfNumber(x.parameter) + ")" : "") +
+    let s = statName(symbol, markdown) + (corrName === "cor" && isNum(x.parameter) ? "(" + dfNumber(x.parameter) + ")" : "") +
       " = " + number(x.estimate as number, digits, true);
     s = withP(s, x.pValue, pDigits, d, markdown);
     if (isNums(x.confInt) && x.confInt.length === 2) s += d.comma + ciText(x.confInt[0]!, x.confInt[1]!, get(x, "confLevel"), digits, d);
@@ -114,7 +114,7 @@ function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
   const dfs = parameters.length ? "(" + parameters.map(dfNumber).join(", ") + ")" : "";
   const method = typeof x.method === "string" && /welch/i.test(x.method) ? d.welch : "";
   let sentence = method + symbol + dfs + " = " + number(x.statistic, digits);
-  sentence = withP(sentence, x.pValue, pDigits, d);
+  sentence = withP(sentence, x.pValue, pDigits, d, markdown);
   if (isNums(x.confInt) && x.confInt.length === 2) sentence += d.comma + ciText(x.confInt[0]!, x.confInt[1]!, get(x, "confLevel"), digits, d);
   const effects = o.effectSize === undefined ? [] : effectText(o.effectSize, digits, markdown, d);
   if (effects.length) sentence += d.comma + effects.join(d.comma);
@@ -133,7 +133,7 @@ function anova(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
     if (i === residual || !Array.isArray(table[i])) return;
     const row = table[i] as number[], df1 = row[dfCol], f = row[fCol], p = row[pCol];
     if (![df1, df2, f, p].every(isNum) || !Number.isFinite(f) || !Number.isFinite(p)) return;
-    let s = d.forTerm.replace("{term}", term) + "F(" + dfNumber(df1!) + ", " + dfNumber(df2) + ") = " + number(f!, digits);
+    let s = d.forTerm.replace("{term}", term) + statName("F", markdown) + "(" + dfNumber(df1!) + ", " + dfNumber(df2) + ") = " + number(f!, digits);
     s = withP(s, p!, pDigits, d, markdown);
     if (o.effectSize !== undefined && isObj(o.effectSize) && isStrings(o.effectSize.colNames) &&
         isStrings(o.effectSize.rowNames) && Array.isArray(o.effectSize.table)) {
@@ -185,11 +185,11 @@ function meta(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: number
   if ([te, se, lo, hi, statistic, pv].some((v) => v === undefined)) throw new TypeError(d.unsupported);
   const conv = (v: number): number => transform ? Math.exp(v) : v;
   const df = p === "random" ? x["df.random"] : null;
-  const stat = p === "random" && isNum(df) ? "t(" + number(df, 2) + ")" : "z";
+  const stat = p === "random" && isNum(df) ? "t(" + dfNumber(df) + ")" : "z";
   const level = get(x, "levelMa");
   let s = label + " = " + number(conv(te!), digits) + d.comma + "SE = " + number(se!, digits) +
     d.comma + statName(stat, markdown) + " = " + number(statistic!, digits);
-  s = withP(s, pv!, pDigits, d);
+  s = withP(s, pv!, pDigits, d, markdown);
   s += d.comma + ciText(conv(lo!), conv(hi!), level, digits, d);
   return finish(s, d);
 }
