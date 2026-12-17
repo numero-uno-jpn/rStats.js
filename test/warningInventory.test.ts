@@ -118,6 +118,21 @@ const warningAuditDictionaries: Readonly<Record<string, string>>[] = [
   enWarnings, jaWarnings, zhWarnings, koWarnings, esWarnings, deWarnings, frWarnings, ptWarnings,
 ];
 
+const warningSampleValues: Readonly<Record<string, string>> = {
+  value: "-1.25", iterations: "7", parameter: "parameter_x", cell: "A1", text: "text_x",
+  cluster: "cluster_x", arguments: "arg_a, arg_b", encoding: "UTF-16LE", term: "23", count: "13",
+  ids: "id_a, id_b", variables: "var_a, var_b", message: "message_x", group: "group_x",
+  coefficients: "coef_a, coef_b", complete: "17", total: "19", family: "family_x", method: "method_x",
+  weight: "0.375", steps: "29", variable: "variable_x", k: "31", names: "name_a, name_b",
+  release: "18", lines: "line_x", column: "column_x", fields: "37", namesCount: "41",
+  missing: "missing_x", columns: "43", added: "added_x", type: "type_x", changes: "changes_x",
+  more: "47", values: "value_a, value_b", iteration: "53", model: "59", df: "61",
+  focal: "focal_x", errorCode: "67", pmax: "71", lambda: "73", dose: "79", ratio: "0.125",
+  classes: "class_a, class_b", nmax: "83", rows: "rows_x", code: "89", first: "first_x",
+  second: "second_x", target: "0.25", graph: "0.5", n: "97", responses: "response_a, response_b",
+  which: "which_x", rounding: "2.5", initial: "-0.5", bounded: "0.9999", omitted: "101",
+};
+
 describe("warning inventory baseline (WA6)", () => {
   it("decodes source escapes without conflating escaped backslashes", () => {
     expect(decodeSourceLiteral("first\\nsecond")).toBe("first\nsecond");
@@ -302,9 +317,10 @@ describe("warning inventory baseline (WA6)", () => {
     for (const [id, template] of Object.entries(warningTemplates)) {
       const values: Record<string, string> = Object.create(null) as Record<string, string>;
       const sample = template.replace(/\{([A-Za-z][A-Za-z0-9]*)\}/g, (_match, name: string) => {
-        const value = name === "encoding" ? "UTF-16LE" : "2";
-        values[name] = value;
-        return value;
+        const value = warningSampleValues[name];
+        expect(value).toBeDefined();
+        values[name] = value!;
+        return value!;
       });
       for (let localeIndex = 0; localeIndex < warningAuditLocales.length; localeIndex++) {
         const locale = warningAuditLocales[localeIndex]!;
@@ -319,5 +335,4 @@ describe("warning inventory baseline (WA6)", () => {
         for (const value of Object.values(values)) expect(translated).toContain(value);
       }
     }
-  });
-});
+  });});
