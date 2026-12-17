@@ -23,8 +23,8 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R の誤り](#r-bug) (120)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (395)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (223)
-- [意図的な違い](#design-choice) (638)
-- [R に合わせた挙動](#matched) (51)
+- [意図的な違い](#design-choice) (636)
+- [R に合わせた挙動](#matched) (53)
 - [対応していないもの](#unsupported) (35)
 - [補足](#note) (33)
 - [付録 A: 補足と参照](#appendix-a)
@@ -1559,7 +1559,6 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1416 | 1.42.0 | 行の違う negbin の anova | (`glmNbAnova`、1.42.0): R は 40 行と 39 行の glm.nb の fit の anova でも警告なしに表を返します。glmNbAnova はエラーで止まります (尤度比検定には同じデータが要ります)。fit が 1 つなら、R と同じく警告 "tests made without re-estimating 'theta'" つきの glm の逐次の表です。 | R: MASS, R 本体 |
 | D1417 | 1.42.0 | theta = Inf の family | (`negativeBinomial`、1.42.0): R の `negative.binomial(Inf)` は glm で有効な最初の一歩を持ちません("no valid set of coefficients has been found")。rStats.js の theta = Infinity の family は Poisson の family です (分散 mu。逸脱度と作業用の重みも Poisson の形なので、1e200 付近の計数も poisson と同じく当てはまります)。theta <= 0 はどちらもエラーです。 | R: MASS |
 | D1420 | 1.42.1 | glm の半減の二つの出口 | (`glm`、1.42.1。D0087 の規則): 25 回半分にしても一歩の逸脱度が前の反復の値を下回らないとき("inner loop 3; cannot correct step size"。悪条件の逸脱度の丸めの底にある当てはめ)、rStats.js は前の反復、つまり経路で最もよい点を返します (以前は最後に半分にした係数を返し、その逸脱度は前の反復より、また R の当てはめより高くなっていました。fuzz135-models の#1291 quasi、#1619 quasibinomial)。また、最小二乗の階数が前の反復より下がった反復では一歩を半分にしません (分離したデータで作業用の重みがアンダーフローして列が別名になり、一歩が別のパラメータ化へ移る)。そこでは R と同じく一歩を受け入れます (rStats.js は逸脱度 0.0056 で「収束」と止まり、R の当てはめは 5.3e-10 に届いていました。#1693)。R の glm.fit にはどちらの規則もありません (すべての一歩を受け入れる)。experiments/glm1421-log.md、oracle/glm1421-behaviour.md の Choice 1。 | R: R 本体 |
-| D1447 | 1.43.0 | 重み 0 の行のある nls | (`nls`、1.43.0): R の nls の当てはめの `residuals()` と `fitted()` は重み 0 の行を含みます (その x での当てはめ値。`na.exclude` では NA は欠測の行だけ)。rStats.js の `residuals` と `fitted` は重み 0 の行を除きます (1.43.0 より前から)。`naAction: "exclude"` では、`naResid` が欠測の行と重み 0 の行を NaN で埋めます (入力の行ごとに 1 つ)。`naAction.omitted` は R と同じく欠測の行だけです。experiments/na143-review-probe1.R。後の版の候補: R と同じく含める。 | 回帰; R: R 本体 |
 
 <a id="design-choice-model-selection"></a>
 
@@ -1651,7 +1650,6 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1434 | 1.35.1 | naAction "exclude" で埋める betareg | (`betareg`・`betaregResiduals`・`betaregPredict`、1.43.0): R の betareg は`na.exclude` を無視します (当てはめ値・残差・予測は使った行だけ)。rStats.js は他の当てはめと同じく、除いた行を NaN で埋めます (oracle/naaction-behaviour.md の Choice 4)。experiments/fuzz1351-na-model.R (1.43.0)。 | R: betareg |
 | D1436 | 1.35.1 | geeglm の行ごとのフィールド | (`geeglm`・`geePredict`、1.43.0): `fittedValues`・`linearPredictors`・`residuals`・`pearsonResiduals` は `naAction` によらず入力の行ごとに 1 つで、除いた行は NaN です (R の na.exclude と同じ)。geepack のna.omit での当てはめ値は使った行だけです (このフィールドは naAction より前からこう文書にしてある)。experiments/fuzz1351-na-model.R (1.43.0)。 | R: geepack |
 | D1437 | 1.35.1 | 応答の水準が 2 つだけ残る multinom | (`multinom`、1.43.0): 残った行に応答の水準が 2 つしかないと、nnet の当てはめ値は1 列 (2 番目の水準の確率) です。rStats.js は水準ごとに列を持ちます。experiments/fuzz1351-na-model.R (1.43.0)。 | R: nnet |
-| D1448 | 1.43.0 | 重み 0 の行のある geeglm | (`geeglm`、1.43.0): geepack の geeglm の当てはめ値は重み 0 の行を含みます (当てはめ値と残差)。rStats.js はそこを NaN にします (1.43.0 より前から)。experiments/na143-review-probe1.R。後の版の候補: geepack と同じく当てはめ値を返す。 | R: geepack |
 | D1459 | 1.44.3 | `loglm` | データフレームを渡した `loglm` は、負の度数を `loglin` と同じエラー "the counts must be non-negative numbers" で拒みます(1.44.3)。R の `loglm` はそのまま当てはめます (3 × 2 × 2 の表に度数 -3 があると LR 20.038、自由度 7)。R の `loglin` は負の度数を拒みます。 | R: R 本体 |
 
 <a id="design-choice-mixed-models"></a>
@@ -2126,6 +2124,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0593 |  | 反復 | 逸脱度が有限でないときと、平均や線形予測子が範囲外のときのステップの半減は、どちらもboundary を設定し、boundary は最後の反復のものを表します。"no observations informative at iteration k" は警告で、収束しないまま反復を終えます。返す作業用の重み (分散パラメータ、影響の尺度、標準誤差に使うもの) は最後の最小二乗のステップのもので、最後の更新の前の平均から計算します。QR の許容誤差は min(1e-7, epsilon/1000) なので、`epsilon: 1e-14` では完全に共線な列も aliased になりません。 |  |
 | D0594 |  | AIC | 二項分布の AIC は R の `round` と同じく m y を偶数への丸めで整数にします。事前の重み 0 の行は、すべてのfamily で尤度に入れません (R の gaussian の AIC は無限大になる。D0101)。 | R: R 本体 |
 | D0595 |  | `glmAnova` | 逐次表の再当てはめは当てはめと同じ `start` を使うので、小さいモデルでは長さが合わずエラーになります (R と同じです)。既定の検定は、分散パラメータが既知なら `"Chisq"`、そうでなければ`"F"` です (R 4.4.0 以降)。 族の初期値からの最初の一歩が無効な再当てはめは、切片だけの当てはめから始め直します (1.34.1。R はそこで失敗します。D1013)。 |  |
+| D1447 | 1.43.0 | 重み 0 の行のある nls | (`nls`、1.43.0。1.47.0 から R と同じ): R の nls の当てはめの `residuals()` と `fitted()` は重み 0 の行を含みます (その x での当てはめ値。`na.exclude` では NA は欠測の行だけ)。1.47.0 から rStats.js の `residuals`、`fitted`、`y`、`weights` もそれらの行を含み、`rows` の行ごとに 1 つの値を持ちます (以前はそれらの行を除き、`naAction: "exclude"` では `naResid` が NaN で埋めていました)。`nobs` と残差の自由度は R と同じく正の重みの行を数えます。`naAction.omitted` は欠測の行だけです。experiments/na143-review-probe1.R、experiments/w147/w1num/02-zero-weights.R。 | 回帰; R: R 本体 |
 
 <a id="matched-model-selection"></a>
 
@@ -2144,6 +2143,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0762 | 1.17.0 | `tobitSummary` | R と同じにしたところ: `tobitSummary` の Wald 検定の自由度は p − 1 なので、切片がないと p 個の係数を 1 つ少ない自由度で検定します。 |  |
 | D0768 | 1.17.0 |  | R と同じにしたところ: cloglog と loglog のリンクでは、BC と BR のバイアスの項で、逆リンクの 2 階微分が負になるところを 2.2e-16 程度に切り上げます (正確な微分だと推定値が 1e-4 程度変わります)。deviance 残差は対数尤度の差の絶対値をとります (平均 y での飽和の項が大きいとは限らないため)。`"response"` 以外の残差にはケースの重みの平方根を掛けます。 |  |
 | D0774 | 1.17.0 | `loglmAnova` | R と同じにしたところ: `loglmAnova` の p 値は `1 - pchisq()` なので、1e-16 程度より小さい p は 0 になり、小さい p は桁を失います。標本ゼロが 0 と当てはめられると Pearson の統計量は NaN になります。 |  |
+| D1448 | 1.43.0 | 重み 0 の行のある geeglm | (`geeglm`、1.43.0。1.47.0 から geepack と同じ): geepack の geeglm の当てはめ値は重み 0 の行を含み、その応答の残差と、0 の Pearson 残差 (残差の sqrt(0) 倍) を持ちます。1.47.0 から rStats.js の `fittedValues`、`linearPredictors`、`residuals`、`pearsonResiduals` も同じ値を返します (以前は NaN)。experiments/na143-review-probe1.R、experiments/w147/w1num/02-zero-weights.R。 | R: geepack |
 
 <a id="matched-survival-analysis"></a>
 

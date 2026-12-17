@@ -38,3 +38,20 @@ Branch dev/w147-num (worktree .claude/worktrees/w147num), from dd0b8ce94. Scratc
   1e300 (last bits). 9-row poisson 1e100: lower = upper = the converged estimate; 1e-10: all NaN (were -116.7 etc.).
   Rao: the same (c1-rao.mts). quasipoisson invariant.
 - Tests: test/glmConfint.test.ts (3 cases). Related test files pass (13 files). Differences D1495 (r-fails).
+
+## 2. nls and geeglm: the rows of weight 0 (D1447, D1448)
+
+- R probe 02-zero-weights.R (nls default/port/plinear, na.exclude/omit; geeglm gaussian and poisson): R's nls keeps
+  the row of weight 0 in residuals() and fitted() (its fitted value at x), weights() has the 0, nobs 9 and df 6 without
+  it, summary's residuals and pearson residuals are weighted (0 there). geepack: fitted, linear.predictors, response and
+  working residuals at the row; its default residuals are Pearson, 0 at weight 0. (A first probe with an exponential
+  model did not converge in R; switched to a + b x^c.)
+- nls: residuals, fitted, y, weights and rows now per row of the model frame (weight 0 included: evaluated at the
+  estimates, .lin times the basis for plinear, NaN if the expression throws); nobs and dfResidual unchanged (positive
+  rows). The profile (nlsConfint) works on the rows of positive weight (estimationRows); nlsAnova compares rows and
+  weights as before. ZERO_WEIGHT_ROWS kept for dataUsage ("zeroWeight"); its padding branch in naResid no longer
+  applies to nls.
+- geeglm: the rows of weight 0 get mu, eta, y - mu and Pearson 0 (x through the same powers of 2 and centring as the
+  fitted columns). Matches geepack to 1e-15.
+- Tests: naaction143review (the nls case updated from NaN to R's values; new geeglm and nls cases). 29 nls/gee test
+  files pass. D1447 and D1448 rewritten, classification matched.

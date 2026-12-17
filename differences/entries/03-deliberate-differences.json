@@ -477,8 +477,8 @@
       },
       "version": "1.43.0",
       "text": {
-        "en": "- **nls with weights of 0** (`nls`, 1.43.0): R's `residuals()` and `fitted()` of an nls fit include the rows of weight 0\n  (their fitted values at their x; with `na.exclude` NA only at the missing rows); rStats.js's `residuals` and `fitted`\n  leave the rows of weight 0 out (as before 1.43.0). Under `naAction: \"exclude\"`, `naResid` pads them with NaN at the\n  rows with a missing value and at the rows of weight 0 (one value per input row); `naAction.omitted` lists only the\n  rows with a missing value, as R's. experiments/na143-review-probe1.R. A candidate for a later version: include them\n  as R.",
-        "ja": "- **重み 0 の行のある nls** (`nls`、1.43.0): R の nls の当てはめの `residuals()` と `fitted()` は重み 0 の行を含みます (その x での\n  当てはめ値。`na.exclude` では NA は欠測の行だけ)。rStats.js の `residuals` と `fitted` は重み 0 の行を除きます (1.43.0 より前から)。\n  `naAction: \"exclude\"` では、`naResid` が欠測の行と重み 0 の行を NaN で埋めます (入力の行ごとに 1 つ)。`naAction.omitted` は R と\n  同じく欠測の行だけです。experiments/na143-review-probe1.R。後の版の候補: R と同じく含める。"
+        "en": "- **nls with weights of 0** (`nls`, 1.43.0; as R's since 1.47.0): R's `residuals()` and `fitted()` of an nls fit include the rows of weight 0 (their fitted values at their x; with `na.exclude` NA only at the missing rows). Since 1.47.0 rStats.js's `residuals`, `fitted`, `y` and `weights` keep them too, one value per row of `rows` (before, they left those rows out and `naResid` padded them with NaN under `naAction: \"exclude\"`). `nobs` and the residual degrees of freedom count the rows of positive weight, as R's; `naAction.omitted` lists only the rows with a missing value. experiments/na143-review-probe1.R, experiments/w147/w1num/02-zero-weights.R.",
+        "ja": "- **重み 0 の行のある nls** (`nls`、1.43.0。1.47.0 から R と同じ): R の nls の当てはめの `residuals()` と `fitted()` は重み 0 の行を含みます (その x での当てはめ値。`na.exclude` では NA は欠測の行だけ)。1.47.0 から rStats.js の `residuals`、`fitted`、`y`、`weights` もそれらの行を含み、`rows` の行ごとに 1 つの値を持ちます (以前はそれらの行を除き、`naAction: \"exclude\"` では `naResid` が NaN で埋めていました)。`nobs` と残差の自由度は R と同じく正の重みの行を数えます。`naAction.omitted` は欠測の行だけです。experiments/na143-review-probe1.R、experiments/w147/w1num/02-zero-weights.R。"
       },
       "functions": [
         "nls"
@@ -491,7 +491,7 @@
         "paths": [],
         "urls": []
       },
-      "classification": "design-choice",
+      "classification": "matched",
       "classSource": "manual",
       "bug": {
         "verdict": "n/a",
@@ -500,7 +500,9 @@
       "reports": [],
       "evidence": [
         "experiments/na143-review-probe1.R",
-        "experiments/na143-review-probe1.txt"
+        "experiments/na143-review-probe1.txt",
+        "experiments/w147/w1num/02-zero-weights.txt",
+        "test/naaction143review.test.ts"
       ],
       "followUp": [],
       "review": {
@@ -532,8 +534,8 @@
       },
       "version": "1.43.0",
       "text": {
-        "en": "- **geeglm with weights of 0** (`geeglm`, 1.43.0): geepack's fitted values of a geeglm fit include the rows of weight 0\n  (their fitted values, with residuals); rStats.js gives NaN there (as before 1.43.0). experiments/na143-review-probe1.R.\n  A candidate for a later version: their fitted values as geepack.",
-        "ja": "- **重み 0 の行のある geeglm** (`geeglm`、1.43.0): geepack の geeglm の当てはめ値は重み 0 の行を含みます (当てはめ値と残差)。\n  rStats.js はそこを NaN にします (1.43.0 より前から)。experiments/na143-review-probe1.R。後の版の候補: geepack と同じく当てはめ値を返す。"
+        "en": "- **geeglm with weights of 0** (`geeglm`, 1.43.0; as geepack's since 1.47.0): geepack's fitted values of a geeglm fit include the rows of weight 0, with their response residuals and Pearson residuals of 0 (sqrt(0) times the residual). Since 1.47.0 rStats.js's `fittedValues`, `linearPredictors`, `residuals` and `pearsonResiduals` give the same (NaN before). experiments/na143-review-probe1.R, experiments/w147/w1num/02-zero-weights.R.",
+        "ja": "- **重み 0 の行のある geeglm** (`geeglm`、1.43.0。1.47.0 から geepack と同じ): geepack の geeglm の当てはめ値は重み 0 の行を含み、その応答の残差と、0 の Pearson 残差 (残差の sqrt(0) 倍) を持ちます。1.47.0 から rStats.js の `fittedValues`、`linearPredictors`、`residuals`、`pearsonResiduals` も同じ値を返します (以前は NaN)。experiments/na143-review-probe1.R、experiments/w147/w1num/02-zero-weights.R。"
       },
       "functions": [
         "geeglm"
@@ -543,7 +545,7 @@
         "paths": [],
         "urls": []
       },
-      "classification": "design-choice",
+      "classification": "matched",
       "classSource": "manual",
       "bug": {
         "verdict": "n/a",
@@ -552,7 +554,9 @@
       "reports": [],
       "evidence": [
         "experiments/na143-review-probe1.R",
-        "experiments/na143-review-probe1.txt"
+        "experiments/na143-review-probe1.txt",
+        "experiments/w147/w1num/02-zero-weights.txt",
+        "test/naaction143review.test.ts"
       ],
       "followUp": [],
       "review": {

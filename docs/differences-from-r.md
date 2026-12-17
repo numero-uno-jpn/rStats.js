@@ -22,8 +22,8 @@ values give R's value, the true value where it was computed, and rStats.js's.
 - [Where R is in error](#r-bug) (120)
 - [Where R fails and rStats.js returns a value](#r-fails) (395)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (223)
-- [Deliberate differences](#design-choice) (638)
-- [Behaviour matched to R](#matched) (51)
+- [Deliberate differences](#design-choice) (636)
+- [Behaviour matched to R](#matched) (53)
 - [Not supported](#unsupported) (35)
 - [Notes](#note) (33)
 - [Appendix A: notes and references](#appendix-a)
@@ -1558,7 +1558,6 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1416 | 1.42.0 | anova of negbin fits on different rows | (`glmNbAnova`, 1.42.0): R's anova of glm.nb fits of 40 and 39 rows returns a table with no warning; glmNbAnova stops with an error (the likelihood-ratio test needs the same data). One fit gives R's sequential table of glm with its warning "tests made without re-estimating 'theta'". | R: MASS, base R |
 | D1417 | 1.42.0 | The family at theta = Inf | (`negativeBinomial`, 1.42.0): R's `negative.binomial(Inf)` under glm has no valid first step ("no valid set of coefficients has been found"); rStats.js's family at theta = Infinity is the Poisson family (variance mu; the deviance and the working weights in the Poisson form, so that counts near 1e200 fit as with poisson). theta <= 0 is an error in both. | R: MASS |
 | D1420 | 1.42.1 | The two exits of glm's halving | (`glm`, 1.42.1; D0087's rule): where 25 halvings cannot bring a step's deviance below the previous iterate's ("inner loop 3; cannot correct step size": a fit at the noise floor of an ill-conditioned deviance), rStats.js returns the previous iterate, the best of its path (it returned the last halved coefficients, whose deviance was above both that iterate and R's fit: fuzz135-models #1291 quasi, #1619 quasibinomial); and it does not halve a step in an iteration whose least-squares rank fell below the previous one (working weights underflowing on separated data alias a column, the step moves to another parametrisation): there it accepts the step as R does (rStats.js stopped, "converged", at deviance 0.0056 where R's fit reaches 5.3e-10; #1693). R's glm.fit has neither rule (it accepts every step). experiments/glm1421-log.md; Choice 1 of oracle/glm1421-behaviour.md. | R: base R |
-| D1447 | 1.43.0 | nls with weights of 0 | (`nls`, 1.43.0): R's `residuals()` and `fitted()` of an nls fit include the rows of weight 0 (their fitted values at their x; with `na.exclude` NA only at the missing rows); rStats.js's `residuals` and `fitted` leave the rows of weight 0 out (as before 1.43.0). Under `naAction: "exclude"`, `naResid` pads them with NaN at the rows with a missing value and at the rows of weight 0 (one value per input row); `naAction.omitted` lists only the rows with a missing value, as R's. experiments/na143-review-probe1.R. A candidate for a later version: include them as R. | Regression; R: base R |
 
 <a id="design-choice-model-selection"></a>
 
@@ -1650,7 +1649,6 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1434 | 1.35.1 | betareg padded under naAction "exclude" | (`betareg`, `betaregResiduals`, `betaregPredict`; 1.43.0): R's betareg ignores `na.exclude` (its fitted values, residuals and predictions have only the rows used); rStats.js pads them with NaN at the rows left out, as its other fits do (Choice 4 of oracle/naaction-behaviour.md). experiments/fuzz1351-na-model.R (1.43.0). | R: betareg |
 | D1436 | 1.35.1 | geeglm's per-row fields | (`geeglm`, `geePredict`; 1.43.0): `fittedValues`, `linearPredictors`, `residuals` and `pearsonResiduals` have one value per input row, NaN at the rows left out, whatever `naAction` (as R's na.exclude); geepack's fitted values under na.omit have the rows used only. (The fields were documented so before naAction.) experiments/fuzz1351-na-model.R (1.43.0). | R: geepack |
 | D1437 | 1.35.1 | multinom with two response levels left | (`multinom`, 1.43.0): where the rows left have only two of the response's levels, nnet's fitted values are one column (the second level's probability); rStats.js keeps a column per level. experiments/fuzz1351-na-model.R (1.43.0). | R: nnet |
-| D1448 | 1.43.0 | geeglm with weights of 0 | (`geeglm`, 1.43.0): geepack's fitted values of a geeglm fit include the rows of weight 0 (their fitted values, with residuals); rStats.js gives NaN there (as before 1.43.0). experiments/na143-review-probe1.R. A candidate for a later version: their fitted values as geepack. | R: geepack |
 | D1459 | 1.44.3 | `loglm` | `loglm` with a data frame refuses a negative frequency, with `loglin`'s error "the counts must be non-negative numbers" (1.44.3). R's `loglm` fits it (with the frequency -3 in a 3 × 2 × 2 table, LR 20.038 on 7 df), where R's `loglin` refuses a negative count. | R: base R |
 
 <a id="design-choice-mixed-models"></a>
@@ -2125,6 +2123,7 @@ rStats.js deliberately does what R does, also where that may surprise.
 | D0593 |  | Iterations | step halving after a non-finite deviance and after an invalid mean or linear predictor sets the boundary flag, which reports the last iteration; "no observations informative at iteration k" is a warning that ends the iterations without convergence. The working weights reported (and used by the dispersion, the influence measures and the standard errors) are those of the last least squares step, computed from the means before the last update; the QR tolerance is min(1e-7, epsilon/1000), so with `epsilon: 1e-14` an exactly collinear column is no longer aliased. |  |
 | D0594 |  | AIC | the binomial AIC rounds m y half to even, as R's `round`. Rows of prior weight 0 are left out of the likelihood in every family, where R's gaussian AIC is infinite (see D0101). | R: base R |
 | D0595 |  | `glmAnova` | the refits of the sequential table use the same `start` as the fit, which has the wrong length for the smaller models (an error, as in R); the default test is `"Chisq"` when the dispersion is known and `"F"` otherwise (R 4.4.0 and later). A refit whose first step from the family's start is invalid is started again from the intercept-only fit (1.34.1; R fails there, D1013). |  |
+| D1447 | 1.43.0 | nls with weights of 0 | (`nls`, 1.43.0; as R's since 1.47.0): R's `residuals()` and `fitted()` of an nls fit include the rows of weight 0 (their fitted values at their x; with `na.exclude` NA only at the missing rows). Since 1.47.0 rStats.js's `residuals`, `fitted`, `y` and `weights` keep them too, one value per row of `rows` (before, they left those rows out and `naResid` padded them with NaN under `naAction: "exclude"`). `nobs` and the residual degrees of freedom count the rows of positive weight, as R's; `naAction.omitted` lists only the rows with a missing value. experiments/na143-review-probe1.R, experiments/w147/w1num/02-zero-weights.R. | Regression; R: base R |
 
 <a id="matched-model-selection"></a>
 
@@ -2143,6 +2142,7 @@ rStats.js deliberately does what R does, also where that may surprise.
 | D0762 | 1.17.0 | `tobitSummary` | As R (kept on purpose): the Wald test of `tobitSummary` uses p − 1 degrees of freedom, so without an intercept it tests all p coefficients on one degree of freedom too few. |  |
 | D0768 | 1.17.0 |  | As R (kept on purpose): for the cloglog and loglog links the bias terms of BC and BR use the second derivative of the inverse link floored at about 2.2e-16 where it is negative (the exact derivative would move the estimates by about 1e-4); the deviance residuals take the absolute value of the log-likelihood difference (the saturated term at mean y is not always the larger); the residuals other than `"response"` are multiplied by the square root of the case weight. |  |
 | D0774 | 1.17.0 | `loglmAnova` | As R (kept on purpose): `loglmAnova`'s p-values are `1 - pchisq()`, so a p-value below about 1e-16 is 0 and small ones lose digits; a sampling zero fitted as 0 makes Pearson's statistic NaN. |  |
+| D1448 | 1.43.0 | geeglm with weights of 0 | (`geeglm`, 1.43.0; as geepack's since 1.47.0): geepack's fitted values of a geeglm fit include the rows of weight 0, with their response residuals and Pearson residuals of 0 (sqrt(0) times the residual). Since 1.47.0 rStats.js's `fittedValues`, `linearPredictors`, `residuals` and `pearsonResiduals` give the same (NaN before). experiments/na143-review-probe1.R, experiments/w147/w1num/02-zero-weights.R. | R: geepack |
 
 <a id="matched-survival-analysis"></a>
 

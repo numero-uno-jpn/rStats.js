@@ -892,6 +892,19 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
     const ev = evaluate(x, y, beta, offset, family, weights);
     const fitted = new Array<number>(inputN).fill(NaN), linear = fitted.slice(), residuals = fitted.slice(), pearson = fitted.slice();
     rows.forEach((r, i) => { fitted[r] = ev.mu[i]!; linear[r] = ev.eta[i]!; residuals[r] = ev.residuals[i]!; pearson[r] = ev.pearson[i]!; });
+    // The rows of weight 0 (in the model frame, out of the estimation): their fitted values and linear predictors at
+    // their x, their response residuals, and Pearson residuals sqrt(0) (y - mu) / sqrt(V) = 0, as geepack's
+    // (experiments/w147/w1num/02-zero-weights; NaN before 1.47.0, D1448). Their x is taken to the fitted columns as
+    // the other rows' (the powers of 2 and the centring above)
+    const activeSet = new Set(active);
+    for (let i = 0; i < frameN; i++) {
+      if (activeSet.has(i)) continue;
+      let xi = d.x[i]!.map((v, j) => v * 2 ** -colExp[j]!);
+      if (centred) xi = xi.map((v, j) => v - shift[j]!);
+      const z = evaluate([xi], [d.y![i]!], beta, [frameOffset[i]!], family, [0]);
+      const r = frameRows[i]!;
+      fitted[r] = z.mu[0]!; linear[r] = z.eta[0]!; residuals[r] = z.residuals[0]!; pearson[r] = z.pearson[0]!;
+    }
     const result: GeeResult = {
       coefficients: back(beta), fittedValues: fitted, linearPredictors: linear, residuals, pearsonResiduals: pearson,
       covariance: backCov(covariance), modelCovariance: backCov(modelCovariance), independenceCovariance: backCov(independenceCovariance), alpha, scale, iterations: converged ? iteration : maxit, converged, family: family.family,
