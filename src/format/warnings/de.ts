@@ -166,4 +166,11 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "htest.wilcox.conf-level-unachievable": "Das angeforderte conf.level ist nicht erreichbar",
   "htest.williams.two-sided-for-lookup": "Da alternative 'two.sided' ist, wurde method auf 'boot' gesetzt.",
   "htest.williams.two-sided-for-bootstrap": "Da method 'boot' ist, wurde alternative auf 'two.sided' gesetzt.",
+  "io.readxl.coerce-boolean-to-numeric": "Der boolesche Wert in Zelle {cell} wird in eine Zahl umgewandelt",
+  "io.readxl.expect-numeric-date": "In Zelle {cell} wurde eine Zahl erwartet, aber ein Datum gefunden",
+  "io.readxl.expect-numeric-other": "In Zelle {cell} wurde eine Zahl erwartet, aber {value} gefunden",
+  "io.readxl.coerce-text-to-numeric": "Der Text '{text}' in Zelle {cell} wird in eine Zahl umgewandelt",
+  "io.readxl.coerce-numeric-to-date": "Der Zahlenwert in Zelle {cell} wird in ein Datum umgewandelt",
+  "io.readxl.expect-date-other": "In Zelle {cell} wurde ein Datum erwartet, aber {value} gefunden",
+  "io.readxl.expect-logical-other": "In Zelle {cell} wurde ein logischer Wert erwartet, aber {value} gefunden",
 };
