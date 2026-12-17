@@ -364,4 +364,11 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "timeseries.structts.optim-convergence-problem": "可能存在收敛问题：'optim' 返回代码 {code}，消息为 ‘{message}’",
   "descriptive.omega.ultra-heywood": "检测到 ultra-Heywood 情况。请仔细检查结果",
   "descriptive.omega.one-factor-not-meaningful": "只有一个因子时，Omega_h 和 Omega_asymptotic 没有意义",
+  "meta.metagen.zero-seTE-replaced": "已将 seTE 中的零值替换为 NA。",
+  "models.nls.iteration-limit": "超过迭代次数上限；非线性拟合未能收敛",
+  "models.nls.step-factor-minimum": "步长因子已降至 minFactor 以下",
+  "multivariate.princomp.x-and-covmat": "同时提供了 'x' 和 'covmat'：将忽略 'x'",
+  "models.polr.rank-deficient-design": "设计矩阵似乎秩亏，因此删除部分系数",
+  "meta.rma.mv.v-not-positive-definite": "'V' 似乎不是正定矩阵。",
+  "models.survreg.exponential-fixed-scale": "指数分布的尺度固定，用户指定的值将被忽略",
 };
