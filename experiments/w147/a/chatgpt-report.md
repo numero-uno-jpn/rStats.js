@@ -656,3 +656,10 @@
 - 8 locale 辞書を再集計し、すべて305 key、catalog との不足・余剰0、空訳0、placeholder 名集合の不一致0を確認した。英語辞書305件はすべて正規 template と完全一致した。
 - これは GitHub 上のソースを対象とした静的照合であり、TypeScript compiler / Vitest の実行ではない。全件翻訳試験を含む現行 HEAD の tsc / Vitest / runtime audit は未実行。A / WA6 は未完了。
 - クリーンルーム確認: 根拠は本リポジトリの warning catalog、pattern、8 locale 辞書と試験のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
+### 区切り A-70: pattern の人工衝突で原文 fallback を直接検証
+
+- 設計書 6 節の衝突試験を補うため、pattern 一覧を引数に取る内部 test helper を追加し、実際の翻訳処理と同じ共通関数を通す構成にした。通常の `translateWarning` は従来どおり実カタログの pattern 一覧を渡す。
+- `test/warningInventory.test.ts` に、同じ synthetic warning に2つの pattern が一致する人工 fixture を追加した。複数一致では原文を返し、同じ fixture を単一 pattern にした場合は辞書訳を返すことを確認する。
+- helper は `warningCatalog.ts` 内の test 用 export であり、公開 entry point / package export には追加していない。実際の public API は `translateWarning` のみ。
+- 変更後の tsc / Vitest は未実行。A / WA6 は未完了。
+- クリーンルーム確認: 根拠は本リポジトリの warning pattern 実装、catalog と test fixture のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
