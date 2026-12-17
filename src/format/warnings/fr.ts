@@ -371,4 +371,11 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "models.polr.rank-deficient-design": "le plan semble être de rang déficient ; certains coefficients sont supprimés",
   "meta.rma.mv.v-not-positive-definite": "'V' ne semble pas être définie positive.",
   "models.survreg.exponential-fixed-scale": "La loi exponentielle a une échelle fixe ; la valeur spécifiée par l’utilisateur est ignorée",
+  "distributions.multivariate.corr-and-sigma": "'corr' et 'sigma' ont tous deux été spécifiés : 'sigma' est ignoré",
+  "htest.polyserial.y-fewer-than-two-levels": "y comporte moins de 2 niveaux",
+  "io.sasxpt.trailing-blanks-padding": "Les espaces à la fin du fichier pouvaient être du remplissage ou des lignes de chaînes vides ; ils ont été lus comme du remplissage",
+  "models.rlm.minimum-c": "'c' doit être au moins {value} ; la valeur spécifiée a été ignorée",
+  "meta.rma-glmm.model-not-relevant": "L’argument 'model' n’est pas pertinent pour cette mesure de résultat.",
+  "meta.rma-glmm.experimental-measure": "L’utilisation de 'measure' est expérimentale ; interprétez les résultats avec prudence.",
+  "meta.rma-mv.nonpositive-sampling-variance": "Certains résultats présentent des variances d’échantillonnage non positives.",
 };
