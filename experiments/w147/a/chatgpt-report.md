@@ -681,3 +681,9 @@
 - これにより、pattern の一致 ID だけでなく複数 placeholder の capture 順序、辞書側 placeholder の対応、8 locale の値保持を静的に確認した。不一致は0件。
 - これはソース定義に対する静的シミュレーションであり、TypeScript compiler / Vitest の実行結果ではない。A / WA6 の実行検査は未完了。
 - クリーンルーム確認: 根拠は本リポジトリの warning catalog、108 pattern、8 locale 辞書と test fixture のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
+### 区切り A-74: pattern ID と catalog ID の参照整合性
+
+- 現行108 pattern の ID を逆引きし、108件すべてが一意であること、すべてが305 catalog ID に存在すること、pattern 側の未知 ID / 重複 ID が0件であることを静的に確認した。
+- pattern の各 ID は catalog の同じ ID の翻訳辞書を参照する。参照先の欠落・ID の別名混同は見つからなかった。
+- これは静的な定義検査であり、TypeScript / Vitest 実行結果ではない。A / WA6 は未完了。
+- クリーンルーム確認: 根拠は本リポジトリの warningCatalog.ts と locale 辞書のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
