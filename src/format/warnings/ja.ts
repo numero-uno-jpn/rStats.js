@@ -389,4 +389,9 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "smoothing.supsmu.nonfinite-observation-deleted": "NA、NaN、または Inf を含む観測値を1件削除しました",
   "multivariate.cmdscale.insufficient-positive-eigenvalues": "最初の {total} 個の固有値のうち、{value} より大きいものは {count} 個だけです",
   "meta.discomb.components-not-identifiable": "次のコンポーネントは一意に識別できません: {names}",
+  "numerics.integrate.nan-replaced-positive": "NA/NaN は最大の正の値に置き換えられました",
+  "numerics.integrate.inf-replaced-positive": "Inf は最大の正の値に置き換えられました",
+  "numerics.integrate.neg-inf-replaced-negative": "-Inf は最大の負の値に置き換えられました",
+  "numerics.integrate.not-converged-one-iteration": "_NOT_ は1回の反復で収束しませんでした",
+  "numerics.integrate.not-converged-iterations": "_NOT_ は {count} 回の反復で収束しませんでした",
 };
