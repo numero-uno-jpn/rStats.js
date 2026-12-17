@@ -1553,7 +1553,7 @@
         "Meta-analysis"
       ],
       "examples": [
-        "const data = { district: [1, 1, 1, 2, 2, 2, 3, 3], school: [1, 2, 3, 1, 2, 3, 1, 2] };\nconst f = rmaMv([0.1, 0.3, 0.2, -0.1, 0.0, 0.1, 0.5, 0.4], [0.02, 0.03, 0.02, 0.04, 0.02, 0.03, 0.05, 0.02],\n  { random: \"~ 1 | district/school\", data });\nf.sigma2; // the district and school variances\n// a spatial correlation of the true effects at the coordinates x, y\nconst g = rmaMv([0.2, 0.5, 0.4, 0.1, 0.6, 0.3], [0.02, 0.03, 0.02, 0.04, 0.02, 0.03],\n  { random: \"~ x + y | all\", struct: \"SPEXP\", data: { x: [0, 1, 2, 5, 6, 9], y: [0, 2, 1, 4, 3, 1], all: [1, 1, 1, 1, 1, 1] } });\ng.rho; // the range"
+        "```ts\nconst data = { district: [1, 1, 1, 2, 2, 2, 3, 3], school: [1, 2, 3, 1, 2, 3, 1, 2] };\nconst f = rmaMv([0.1, 0.3, 0.2, -0.1, 0.0, 0.1, 0.5, 0.4], [0.02, 0.03, 0.02, 0.04, 0.02, 0.03, 0.05, 0.02],\n  { random: \"~ 1 | district/school\", data });\nf.sigma2; // the district and school variances\n// a spatial correlation of the true effects at the coordinates x, y\nconst g = rmaMv([0.2, 0.5, 0.4, 0.1, 0.6, 0.3], [0.02, 0.03, 0.02, 0.04, 0.02, 0.03],\n  { random: \"~ x + y | all\", struct: \"SPEXP\", data: { x: [0, 1, 2, 5, 6, 9], y: [0, 2, 1, 4, 3, 1], all: [1, 1, 1, 1, 1, 1] } });\ng.rho; // the range\n```"
       ],
       "returns": [
         "Coefficients with tests and intervals, the components, Q tests and fit statistics."

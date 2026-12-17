@@ -346,7 +346,7 @@
         "Estimated marginal means"
       ],
       "examples": [
-        "const data = { yi: [-0.9, -1.6, -1.4, -1.4, -0.2, -0.8], vi: [0.3, 0.2, 0.4, 0.02, 0.05, 0.01], alloc: [\"a\", \"b\", \"a\", \"b\", \"a\", \"b\"] };\nconst f = rma(data.yi, data.vi, { mods: \"~ alloc\", data });\nemmSummary(emmeans(emmprep(f), \"alloc\"));"
+        "```ts\nconst data = { yi: [-0.9, -1.6, -1.4, -1.4, -0.2, -0.8], vi: [0.3, 0.2, 0.4, 0.02, 0.05, 0.01], alloc: [\"a\", \"b\", \"a\", \"b\", \"a\", \"b\"] };\nconst f = rma(data.yi, data.vi, { mods: \"~ alloc\", data });\nemmSummary(emmeans(emmprep(f), \"alloc\"));\n```"
       ],
       "returns": [
         "An object to pass to emmeans."

@@ -314,7 +314,7 @@
         "Meta-analysis"
       ],
       "examples": [
-        "ranktest([0.1, 0.4, -0.2, 0.5, 0.3], { vi: [0.01, 0.04, 0.02, 0.09, 0.05] }).tau;"
+        "```ts\nranktest([0.1, 0.4, -0.2, 0.5, 0.3], { vi: [0.01, 0.04, 0.02, 0.09, 0.05] }).tau;\n```"
       ],
       "returns": [
         "Kendall's tau and its p-value."

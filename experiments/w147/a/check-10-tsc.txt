@@ -1,0 +1,7 @@
+test/warningTSDoc.test.ts(36,19): error TS1005: ',' expected.
+test/warningTSDoc.test.ts(36,20): error TS1005: ',' expected.
+test/warningTSDoc.test.ts(36,31): error TS1005: ',' expected.
+test/warningTSDoc.test.ts(36,33): error TS1005: ',' expected.
+test/warningTSDoc.test.ts(36,41): error TS1005: ',' expected.
+test/warningTSDoc.test.ts(36,46): error TS1005: ',' expected.
+test/warningTSDoc.test.ts(36,52): error TS1005: ',' expected.
