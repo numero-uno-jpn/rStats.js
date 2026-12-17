@@ -254,4 +254,11 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "io.delim.wide-record-many": "{lines} は {columns} 列より多くのフィールドを持つため、列 {added} を追加しました",
   "io.delim.short-record-one": "{lines} のフィールド数が {columns} 未満のため、残りを欠損値として読み込みました（fill と同様）",
   "io.delim.short-record-many": "{lines} のフィールド数が {columns} 未満のため、残りを欠損値として読み込みました（fill と同様）",
+  "io.delim.bad-column-value-one": "列 {column}: {lines} の値 1 件は {type} ではないため、NA として読み込みました",
+  "io.delim.bad-column-values-many": "列 {column}: {lines} の値 {count} 件は {type} ではないため、NA として読み込みました",
+  "io.delim.missing-row-names": "{lines} の行名が欠損しているため、\"NA\" として読み込みました",
+  "io.delim.repeated-row-names-no-more": "行名が重複していたため、一意になるよう変更しました（{changes}）",
+  "io.delim.repeated-row-names-more": "行名が重複していたため、一意になるよう変更しました（{changes}、ほか {more} 件）",
+  "io.delim.unicode-twin-column-names": "見た目が同じ列名でも Unicode 形式（NFC と NFD）が異なります: {names}。別の名前として扱います",
+  "io.delim.unicode-twin-column-values": "列 '{column}': 見た目が同じ値でも Unicode 形式（NFC と NFD）が異なります: {values}。別の値として扱います",
 };
