@@ -271,8 +271,6 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "models.mixed-bootstrap.extreme-order-statistics": "Des statistiques d’ordre extrêmes ont été utilisées comme bornes",
   "models.glm-nb.no-overdispersion": "Pas de surdispersion : la vraisemblance augmente jusqu’à la limite de Poisson et l’estimation de theta est infinie",
   "models.glm-nb.truncated-at-zero": "Estimation tronquée à zéro",
-  "models.glmer.optimisation-failed": "glmer : la minimisation de la déviance n’a pas convergé",
-  "models.glmer.singular-fit": "Ajustement à la limite (singulier) : voir help('isSingular')",
   "models.glmer.vcov-fallback": "La matrice variance-covariance calculée à partir de la hessienne par différences finies\nn’est pas définie positive ou contient des valeurs NA : remplacement par celle estimée à partir de RX",
   "models.glmer.separation-warning": "glmer : les moyennes ajustées valent numériquement 0 ou 1 : les données peuvent être séparées (pas d’estimations du maximum de vraisemblance finies)",
   "models.glmnet.grouped-enforced": "L’option grouped=FALSE a été imposée dans cv.glmnet car il y a moins de 3 observations par pli",
