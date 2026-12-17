@@ -120,6 +120,14 @@ export const warningTemplates = {
   "models.splines.outside-boundary-knots": "some 'x' values beyond boundary knots may cause ill-conditioned bases",
   "models.survreg.invalid-status-na": "Invalid status value, converted to NA",
   "models.survreg.invalid-interval-na": "Invalid interval: start > stop, NA created",
+  "models.bradley-terry.saturated-abilities": "Player ability saturated - equivalent to fitting separate abilities.",
+  "models.bradley-terry.predictors-no-random-effects": "Ability modelled by predictors but no random effects",
+  "models.glm-family.noninteger-binomial-counts": "non-integer counts in a binomial glm!",
+  "models.glm-family.noninteger-binomial-successes": "non-integer #successes in a binomial glm!",
+  "models.lmer-anova.generic-names": "failed to find model names, assigning generic names",
+  "models.lmer-anova.mixed-reml": "some models fit with REML = TRUE, some not",
+  "models.multinom.separation-no-maximum": "fitted probabilities numerically 0 or 1 occurred: the maximum of the likelihood does not exist (separated data)",
+  "models.multinom.newton-nonconvergence": "the Newton iterations did not converge: the maximum of the likelihood may not exist (separated data)",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
