@@ -378,4 +378,6 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "meta.rma-glmm.model-not-relevant": "このアウトカム指標では 'model' 引数は関係ありません",
   "meta.rma-glmm.experimental-measure": "この 'measure' の使用は実験的です。結果の解釈には注意してください",
   "meta.rma-mv.nonpositive-sampling-variance": "標本分散が正でないアウトカムがあります",
+  "descriptive.medpolish.nonconvergence-one-iteration": "medpolish() は1回の反復で収束しませんでした",
+  "descriptive.medpolish.nonconvergence-iterations": "medpolish() は {count} 回の反復で収束しませんでした",
 };
