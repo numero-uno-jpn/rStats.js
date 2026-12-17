@@ -277,3 +277,13 @@
 - カタログは185 ID。template literal 84 distinct のうち18件と連結式由来5件を処理した。残る template literal 66 distinct、variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
 - tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、pattern の優先順位、辞書キー、翻訳試験を確認する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、src/meta/rmaMv.ts / rmaMh.ts、既存辞書とテストのみ。
+
+
+### 区切り A-27: ANOVA と順序モデルの複合テンプレート
+
+- src/models/aovEz.ts、aovTables.ts、clm.ts の警告を確認し、欠損 ID の件数・一覧、Huynh-Feldt epsilon の未定義と GG 補正分岐、誤差 SSP 行列の特異性、非因子変数の一覧、CLM の収束メッセージと反復上限追記、プロファイル上下限未到達を登録した。
+- count は整数、ID / 変数一覧は list、term は識別子、solver message は text として捕捉し、原文の動的部分を翻訳後も保持する。CLM の ordinalTestTable が例外文をそのまま付加する警告は、例外の種類が任意であるため未登録・原文維持とした。
+- 8 locale の辞書・pattern と formatWarnings.test.ts を更新し、9出力分岐の翻訳と placeholder 保持を試験対象に加えた。
+- カタログは194 ID。template literal 84 distinct のうち22 distinct と連結式由来5 distinctを処理した。残る template literal 62 distinct、variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
+- tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、pattern の優先順位、辞書キー、翻訳試験を確認する。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、src/models/aovEz.ts / aovTables.ts / clm.ts、既存辞書とテストのみ。
