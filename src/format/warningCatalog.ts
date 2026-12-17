@@ -244,6 +244,15 @@ export const warningTemplates = {
   "htest.sample-size.too-few-designs": "only {count} designs with n at most {nmax}",
   "descriptive.pivot.extra-pieces-discarded": "Expected {count} pieces. Additional pieces discarded in {rows}.",
   "descriptive.pivot.missing-pieces-filled": "Expected {count} pieces. Missing pieces filled with `NA` in {rows}.",
+  "timeseries.arima.optim-code": "possible convergence problem: optim gave code = {code}",
+  "plot.emmeans.comparison-discrepancy": "Comparison discrepancy in group \"{group}\", {first} - {second}:\n    Target overlap = {target}, overlap on graph = {graph}",
+  "smoothing.spline.invalid-df": "not using invalid df; must have 1 < df <= n := #{unique x} = {n}",
+  "models.anova-sequential.removed-responses": "models with response {responses} removed because response differs from model 1",
+  "models.competing-risks.omitted-cases": "{count} cases omitted due to missing values",
+  "models.mixed-confint.nothing-selected": "Nothing selected by 'which=\"{which}\"'",
+  "htest.fisher.rounded-counts": "'x' has been rounded to integer: {rounding}",
+  "htest.polycor.initial-correlation-bounded": "initial correlation inadmissible, {initial}, set to {bounded}",
+  "htest.tost-extra.bootstrap-no-statistic": "{omitted} of the {total} replicates have no statistic (a resample with no spread at the observed difference): left out of the p-values",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
