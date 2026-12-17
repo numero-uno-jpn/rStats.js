@@ -218,6 +218,18 @@ describe("translateWarning", () => {
     expect(translateWarning("geeglm did not converge in 2.5 iterations", localeJa())).toBe("geeglm did not converge in 2.5 iterations");
   });
 
+  it("translates audited ANOVA, mixed-model, and regression warnings in every built-in locale", () => {
+    const messages = ["HF eps > 1 treated as 1","Error() model is singular","the model contains only an intercept: Type III test substituted","a variance parameter is at its bound 0; it is left out of the covariance","the maximisation of the integrated likelihood did not converge","the response appeared on the right-hand side and was dropped","tests made without re-estimating 'theta'","alternation limit reached","Contrast is rank deficient and test may be affected","some parameters not specified in setParams()","start values do not satisfy constraints","quantile regression did not converge within the iteration limit","attempting model selection on an essentially perfect fit is nonsense"];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        expect(translated.length).toBeGreaterThan(0);
+      }
+    }
+  });
+
   it("translates a catalogued warning in every built-in locale", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
