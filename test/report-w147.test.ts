@@ -132,7 +132,11 @@ describe("1.47.0 APA report", () => {
   });
 
   it("formats actual ANOVA effect-size result columns from all three public functions", () => {
-    const fit = lm("y ~ g", { y: [2.1, 3.9, 6.2, 7.8, 10.1, 11.8], g: ["a", "a", "b", "b", "c", "c"] });
+    const fit = lm("y ~ g + h", {
+      y: [2.1, 2.8, 3.9, 4.4, 5.2, 5.8, 6.2, 6.9, 7.8, 8.3, 9.1, 9.7],
+      g: ["a", "a", "a", "a", "a", "a", "b", "b", "b", "b", "b", "b"],
+      h: ["u", "u", "u", "v", "v", "v", "u", "u", "u", "v", "v", "v"],
+    });
     const a = anova(fit);
     const eta = etaSquared(a, { generalized: true });
     const omega = omegaSquared(a);

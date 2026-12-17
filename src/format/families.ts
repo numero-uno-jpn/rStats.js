@@ -771,7 +771,7 @@ const metaInfluence: Family = {
   layout(x, ctx) {
     const names=x.studlab as string[];
     const hasK=isNumArray(x.k) && (x.k as ArrayLike<number>).length===names.length &&
-      Array.from(x.k as ArrayLike<number>).every((v)=>Number.isInteger(v)&&v>=1);
+      Array.from(x.k as ArrayLike<number>).every((v)=>Number.isInteger(v)&&v>=0);
     const measure=measureLabel(x,ctx);
     const ratio=backtransforms(x,ctx);
     const trans=(v:number)=>ratio?Math.exp(v):v;

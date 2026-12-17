@@ -55,3 +55,14 @@
 - Changed: `src/format/report.ts`, report dictionaries for en/ja/zh/ko/de/es/fr/pt, and `test/report-w147.test.ts`.
 - **Verification status:** source and tests were reviewed statically; this session cannot run TypeScript/Vitest. No test pass is claimed. Please run the branch check and record it as `experiments/w147/b/check-8.md`; the next implementation step will start from that check commit.
 - **Clean-room confirmation:** no R, R-package, or GPL source was read, displayed, mirrored, recalled, quoted, or reproduced. Work used only repository code, public API result shapes and tests, the supplied design/verification documents, and the stated APA 7 formatting rules. No web search by function name was performed and no external source excerpt was used.
+
+
+## RB3 check-8 correction / RB7 metacum k=0 (check-9 pending)
+
+- Starting point: external check commit `536ceb58394c5e5ea7dbf7d7d4ed1d98f09600a4`.
+- **RB3 test correction:** the public `omegaSquared()` and `epsilonSquared()` APIs deliberately return non-partial `Omega2` / `Epsilon2` for a one-term ANOVA table. The previous test used `y ~ g`, so its expectation of partial column names was wrong. Replaced it with a two-term `y ~ g + h` model, which exercises the actual `Omega2_partial` and `Epsilon2_partial` output mode; generalized eta squared remains checked as `Eta2_generalized`. The production effect-size implementation was not changed.
+- **RB7:** changed the `metaInfluence` family discriminator to accept a complete `k` vector of nonnegative integers, including zero. The per-row heterogeneity display remains gated by `k >= 2`, so k=0 and k=1 rows show dots in tau², tau and I² while retaining their explicit k labels.
+- Added a regression fixture with `k: [0, 1, 2]`; it expects all three labels and verifies dots for the first two rows and populated heterogeneity for the third.
+- Changed: `src/format/families.ts`, `test/format-w147.test.ts`, and `test/report-w147.test.ts`.
+- **Verification status:** static inspection only; this session cannot execute TypeScript/Vitest. No passing test result is claimed. Please run the branch check and record it as `experiments/w147/b/check-9.md`; subsequent work must start from that check commit.
+- **Clean-room confirmation:** no R, R-package, or GPL source was read, displayed, mirrored, recalled, quoted, or reproduced. This correction used only the supplied verified review decision, repository implementation and public result shapes, and repository tests. No web search by function name was performed and no external source excerpt was used.

@@ -85,6 +85,27 @@ describe("1.47.0 format display additions", () => {
     expect(format(legacy)).toContain("Adding study A");
   });
 
+
+  it("keeps k=0 as a valid cumulative count and suppresses heterogeneity only below k=2", () => {
+    const x = {
+      studlab: ["no usable studies", "one usable study", "two usable studies"], action: "add",
+      k: [0, 1, 2], TE: [0.2, 0.25, 0.3], seTE: [0.1, 0.1, 0.1],
+      lower: [0.0, 0.05, 0.1], upper: [0.4, 0.45, 0.5],
+      pval: [0.04, 0.02, 0.01], tau2: [NaN, NaN, 0.02], I2: [NaN, NaN, 0.25],
+    };
+    const out = format(x);
+    expect(out).toContain("Adding study no usable studies (k=0)");
+    expect(out).toContain("Adding study one usable study (k=1)");
+    expect(out).toContain("Adding study two usable studies (k=2)");
+    const table = toBlocks(x).find((block) => block.type === "table");
+    expect(table?.type).toBe("table");
+    if (table?.type === "table") {
+      expect(table.cells[0]?.slice(4)).toEqual([".", ".", "."]);
+      expect(table.cells[1]?.slice(4)).toEqual([".", ".", "."]);
+      expect(table.cells[2]?.slice(4)).toEqual(["0.02", "0.1414", "25%"]);
+    }
+  });
+
   it("copies fit statistics through glmSummary and prints them once", () => {
     const fit = glm([1, 2, 3, 4, 5, 6], [0, 0, 1, 0, 1, 1], { family: "binomial" });
     const summary = glmSummary(fit);
