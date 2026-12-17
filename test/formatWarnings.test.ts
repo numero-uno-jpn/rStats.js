@@ -854,4 +854,22 @@ describe("translateWarning", () => {
     }
   });
 
+
+  it("translates LMM near-zero eigenvalue warnings and preserves eigenvalue text", () => {
+    const messages = [
+      "Model may not have converged with 2 eigenvalues close to zero: 0.0e+00 -7.4e-14",
+      "Model may not have converged with 1 eigenvalue close to zero: -8.9e-16",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        for (const value of ["2", "1", "0.0e+00", "-7.4e-14", "-8.9e-16"]) {
+          if (message.includes(value)) expect(translated).toContain(value);
+        }
+      }
+    }
+  });
+
 });
