@@ -1099,4 +1099,11 @@ describe("translateWarning", () => {
     }
   });
 
+
+  it("translates the logTOST equivalence-interval note", () => {
+    const message = "Equivalence interval does not include 1.";
+    expect(translateWarning(message)).toBe(message);
+    for (const locale of locales) expect(translateWarning(message, locale)).not.toBe(message);
+  });
+
 });
