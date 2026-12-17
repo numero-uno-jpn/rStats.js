@@ -7,20 +7,6 @@ import * as ts from "typescript";
 const auditPath = process.env.RSTATS_WARNING_AUDIT_PATH;
 const root = process.cwd();
 const sourceRoot = resolve(root, "src");
-const modulePaths = [
-  "dist/index.js",
-  "dist/entries/mixed.js",
-  "dist/entries/regression.js",
-  "dist/entries/multivariate.js",
-  "dist/entries/timeseries.js",
-  "dist/entries/smoothing.js",
-  "dist/entries/causal.js",
-  "dist/entries/plot.js",
-  "dist/entries/emmeans.js",
-  "dist/entries/io.js",
-  "dist/entries/format.js",
-  "dist/entries/locales.js",
-];
 
 const worker = String.raw`
 import * as ts from "typescript";
