@@ -89,6 +89,16 @@ export const warningTemplates = {
   "htest.roc.curves-seem-paired": "The ROC curves seem to be paired. Consider performing a paired roc.test.",
   "htest.roc.delong-different-direction": "DeLong's test should not be applied to ROC curves with a different direction.",
   "htest.roc.venkatraman-different-direction": "Venkatraman's test should not be applied to ROC curves with different directions.",
+  "htest.free1way.mu-length": "incompatible length of argument 'mu' in free1way",
+  "htest.free1way.penalized-flat-unbounded": "the penalised likelihood is flat or unbounded where two steps meet: the estimate depends on the optimiser (as R's)",
+  "htest.free1way.separated-groups": "the estimate is not finite (the groups are separated)",
+  "htest.free1way.exact-permutation-unavailable": "cannot compute exact permutation distribution in free1way",
+  "htest.power.no-significance-level": "No significance level [0, 1] can be found to achieve the desired power",
+  "htest.power.no-p1": "No p1 in [0, p2] can be found to achieve the desired power",
+  "htest.power.no-p2": "No p2 in [p1, 1] can be found to achieve the desired power",
+  "htest.roc.variance-perfect-auc": "var() of a ROC curve with AUC == 1 is always 0 and can be misleading.",
+  "htest.roc.unpaired-curves": "ROC curves are unpaired.",
+  "htest.roc.cov-perfect-auc": "cov() of two ROC curves with AUC == 1 is always 0 and can be misleading.",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
