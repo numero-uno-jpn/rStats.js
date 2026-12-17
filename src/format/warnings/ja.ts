@@ -110,4 +110,12 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "models.splines.outside-boundary-knots": "境界ノットを超える一部の 'x' 値により、基底行列の条件が悪くなる可能性があります",
   "models.survreg.invalid-status-na": "status の値が無効なため、NA に変換しました",
   "models.survreg.invalid-interval-na": "区間が無効です（start > stop）。NA を作成しました",
+  "models.bradley-terry.saturated-abilities": "プレイヤー能力が飽和しています。各プレイヤーの能力を個別に当てはめることと同等です。",
+  "models.bradley-terry.predictors-no-random-effects": "能力を予測変数でモデル化していますが、ランダム効果はありません",
+  "models.glm-family.noninteger-binomial-counts": "二項 GLM の度数に整数でない値があります。",
+  "models.glm-family.noninteger-binomial-successes": "二項 GLM の成功数に整数でない値があります。",
+  "models.lmer-anova.generic-names": "モデル名を取得できなかったため、汎用名を割り当てました",
+  "models.lmer-anova.mixed-reml": "REML = TRUE で当てはめたモデルと、そうでないモデルが混在しています",
+  "models.multinom.separation-no-maximum": "当てはめ確率が数値的に 0 または 1 となりました。データが分離しており、尤度の最大値は存在しません。",
+  "models.multinom.newton-nonconvergence": "Newton 反復が収束しませんでした。データが分離しており、尤度の最大値が存在しない可能性があります。",
 };
