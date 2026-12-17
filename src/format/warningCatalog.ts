@@ -211,6 +211,7 @@ export const warningTemplates = {
   "models.step.add1-quasi-family": "F test assumes quasi{family} family",
   "causal.weightit.stabilize-unsupported-method": "`stabilize` cannot be used with {method} and will be ignored.",
   "causal.weightit.constant-weights": "All weights are {weight}, possibly indicating an estimation failure.",
+  "causal.weightit.too-many-trim-focal-units": "`at` must be less than {count}, the number of units for which treat is not {focal}. Weights will not be trimmed.",
   "multivariate.kmeans.quick-transfer-limit": "Quick-TRANSfer stage steps exceeded maximum (= {steps})",
   "multivariate.kmeans.nonconvergence-one": "did not converge in 1 iteration",
   "multivariate.kmeans.nonconvergence-many": "did not converge in {iterations} iterations",
@@ -790,6 +791,11 @@ const warningPatterns: readonly WarningPattern[] = [
     id: "causal.weightit.too-many-trim-units",
     expression: /^\x60at\x60 must be less than (\d+), the number of units\. Weights will not be trimmed\.$/,
     placeholders: [{ name: "count", kind: "integer" }],
+  },
+  {
+    id: "causal.weightit.too-many-trim-focal-units",
+    expression: /^\x60at\x60 must be less than (\d+), the number of units for which treat is not (.+)\. Weights will not be trimmed\.$/,
+    placeholders: [{ name: "count", kind: "integer" }, { name: "focal", kind: "text" }],
   },
   {
     id: "models.glmnet.pmax-exceeded",
