@@ -170,15 +170,6 @@ for (const id of expectedIds as WarningId[]) {
   }
 }
 
-/**
- * Translates a complete warning from the built-in catalogue. Unknown or ambiguous text is returned unchanged.
- * The warning passed to this function is not modified in the result or in the warning handler.
- *
- * @param message The original English warning.
- * @param locale The locale whose translation is requested. Defaults to English.
- * @returns The translated warning, or the original message when it is not catalogued.
- * @category Output
- */
 type WarningPlaceholderKind = "numeric-text" | "integer" | "identifier";
 type WarningPattern = {
   id: WarningId;
@@ -235,6 +226,15 @@ function translatePattern(message: string, dictionary: Readonly<Record<string, s
   return message;
 }
 
+/**
+ * Translates a complete warning from the built-in catalogue. Unknown or ambiguous text is returned unchanged.
+ * The warning passed to this function is not modified in the result or in the warning handler.
+ *
+ * @param message The original English warning.
+ * @param locale The locale whose translation is requested. Defaults to English.
+ * @returns The translated warning, or the original message when it is not catalogued.
+ * @category Output
+ */
 export function translateWarning(message: string, locale?: FormatLocale): string {
   if (typeof message !== "string" || message.length === 0) return message;
   const dictionary = dictionaries[locale?.tag ?? "en"];
