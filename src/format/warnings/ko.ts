@@ -208,4 +208,7 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "multivariate.naive-bayes.type-mismatch": "변수 '{variable}'의 학습 데이터와 새 데이터의 형식이 일치하지 않습니다. 학습에는 숫자 레이블이 있는 요인을 사용하고 새 데이터에는 숫자를 사용했나요?",
   "smoothing.runmed.k-made-odd": "'k'는 홀수여야 합니다. 'k'를 {k}(으)로 변경합니다",
   "smoothing.runmed.k-larger-than-n": "'k'가 'n'보다 큽니다. 'k'를 {k}(으)로 변경합니다",
+  "io.stata.alias-variable-singular": "별칭 변수 ({names}): Stata 18의 다른 프레임 변수에 대한 링크이지만 값은 파일에 없어 결측값으로 읽었습니다",
+  "io.stata.alias-variables-plural": "별칭 변수가 {count}개 있습니다({names}): Stata 18의 다른 프레임 변수에 대한 링크이지만 값은 파일에 없어 결측값으로 읽었습니다",
+  "io.stata.strl-format-release": "strL 참조가 format 118(haven 2.5.5가 format {release}를 2 + 6바이트로 기록하는 형식)으로 작성되었습니다. Stata 문서의 {release} 형식(3 + 5)이 아니라 해당 형식으로 읽었습니다.",
 };
