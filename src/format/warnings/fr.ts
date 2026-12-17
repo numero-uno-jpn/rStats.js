@@ -362,4 +362,6 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "models.aov-ez.multiple-observations-aggregated": "Plusieurs observations par cellule du plan ; les données sont agrégées avec fun_aggregate = mean.\nPour désactiver cet avertissement, indiquez explicitement fun_aggregate = mean.",
   "optim.nlminb.na-function-evaluation": "évaluation de fonction NA/NaN",
   "timeseries.structts.optim-convergence-problem": "problème de convergence possible : 'optim' a renvoyé le code {code} et le message « {message} »",
+  "descriptive.omega.ultra-heywood": "Un cas ultra-Heywood a été détecté. Examinez attentivement les résultats",
+  "descriptive.omega.one-factor-not-meaningful": "Omega_h et Omega_asymptotic ne sont pas pertinents avec un seul facteur",
 };
