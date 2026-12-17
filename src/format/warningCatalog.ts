@@ -204,6 +204,20 @@ export const warningTemplates = {
   "models.clm.iteration-limit-warning": "(-1) {message}\nIn addition: iteration limit reached",
   "models.clm.profile-upper-limit": "the profile of {term} does not reach the upper limit",
   "models.clm.profile-lower-limit": "the profile of {term} does not reach the lower limit",
+  "models.multinom.empty-group": "group ‘{group}’ is empty",
+  "models.multinom.zero-weight-group": "group ‘{group}’ has only rows of weight 0: its coefficients are not identified",
+  "models.multinom.rank-deficient-design": "design appears to be rank-deficient, so dropping some coefs: {coefficients}",
+  "models.step.combined-fit-rows": "using the {complete}/{total} rows from a combined fit",
+  "models.step.drop1-quasi-family": "F test assumes 'quasi{family}' family",
+  "models.step.add1-quasi-family": "F test assumes quasi{family} family",
+  "causal.weightit.stabilize-unsupported-method": "`stabilize` cannot be used with {method} and will be ignored.",
+  "causal.weightit.constant-weights": "All weights are {weight}, possibly indicating an estimation failure.",
+  "multivariate.kmeans.quick-transfer-limit": "Quick-TRANSfer stage steps exceeded maximum (= {steps})",
+  "multivariate.kmeans.nonconvergence-one": "did not converge in 1 iteration",
+  "multivariate.kmeans.nonconvergence-many": "did not converge in {iterations} iterations",
+  "multivariate.naive-bayes.type-mismatch": "Type mismatch between training and new data for variable '{variable}'. Did you use factors with numeric labels for training, and numeric values for new data?",
+  "smoothing.runmed.k-made-odd": "'k' must be odd!  Changing 'k' to {k}",
+  "smoothing.runmed.k-larger-than-n": "'k' is bigger than 'n'!  Changing 'k' to {k}",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
