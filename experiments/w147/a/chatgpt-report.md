@@ -249,3 +249,12 @@
 - カタログは173 ID。readxl 以外の template literal 77 distinct と variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
 - tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、pattern の優先順位、辞書キー、翻訳試験を確認する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、src/io/readxl.ts、既存辞書とテストのみ。
+
+
+### 区切り A-24: メタ解析の vcalc テンプレート
+
+- src/meta/vcalc.ts の3 distinct 警告を登録した。クラスター識別子、rvars 指定時に無視する引数名リスト、rvals の欠損値を型付き placeholder として照合する。
+- 8 locale の辞書と warning pattern を更新し、クラスター名・引数リストが翻訳後も保持される試験を追加した。
+- カタログは176 ID。template literal 84 distinct のうち、readxl 7 と vcalc 3 の計10件、および連結式由来5件を扱った。残る template literal 74 distinct、variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
+- tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、pattern の優先順位、辞書キー、翻訳試験を確認する。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、src/meta/vcalc.ts、既存辞書とテストのみ。
