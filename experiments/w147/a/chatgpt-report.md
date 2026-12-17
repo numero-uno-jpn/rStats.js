@@ -452,3 +452,10 @@
 - `test/warningAudit.validate.test.ts` は全 source/message の組を8 localeで照合し、未翻訳警告を検出する。さらに各警告について `toBlocks`、`format`、`print` の表示が同じ翻訳文になることを検査する。CLM の任意例外文 wrapper と optimizer の任意メッセージだけは、source の仕様に沿って原文維持を許容する。
 - ここでは実際の Vitest / tsc は実行していない。collector が全テストで稼働したこと、未登録 runtime 警告がないことは `npm run warning:audit` の実行結果で初めて判定する。TSDoc examples の実行時収集は未完了。A / WA6 完了とは扱わない。
 - クリーンルーム確認: 根拠は本リポジトリの warning handler / collector、Vitest 設定、formatter の表示経路と既存テストのみ。
+
+
+### 区切り A-46: runtime collector 自体の独立性試験
+
+- `test/warningAuditCollector.test.ts` を追加し、公開 `setWarningHandler` が未設定でも collector が動作すること、重複警告を順序を保って一度だけ受け取ること、既存 collector をラップ・復元できることを検査する。
+- テスト中の警告は既存カタログに登録済みの文を使い、フル runtime audit でも通常のカタログ照合対象となる。
+- Vitest 実行は未実施。全テストの収集結果・未登録警告・表示経路の合否は `npm run warning:audit` 実行後に確定する。TSDoc examples の実行時収集は未完了。
