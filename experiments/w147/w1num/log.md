@@ -185,3 +185,10 @@ Branch dev/w147-num (worktree .claude/worktrees/w147num), from dd0b8ce94. Scratc
   c7-same.mts hashes the coefficients, residuals, effects and anova tables of 10 fits (300 levels; a covariate of
   1e8 + x, 1e-150 x, 1e150 x, 1e12 + x; weights; interactions): the same hash before and after (bit-identical).
   With double-double switched off (RSTATS_PRECISION=double) the old code runs unchanged.
+
+## The whole suite (Node 24, at e6752ec50)
+
+- 1149 files, 13502 tests, 611 s: 2 failed. differences.test (D1495 unreviewed): set reviewed (b29928d92), the file
+  passes. warningInventory.test (WA6): experiments/w147/a/warning-catalog-supplement.json points at
+  src/models/glmnet.ts line 1156 for FEW_IN_CLASS, now line 1160 since the glmnet fix 7aa4911e6 of the base
+  (dd0b8ce94), not this branch: left for the maintainer (a one-line ledger correction).
