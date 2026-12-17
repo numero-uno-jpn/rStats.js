@@ -681,4 +681,20 @@ describe("translateWarning", () => {
     for (const locale of locales) expect(translateWarning(invalid, locale)).toBe(invalid);
   });
 
+
+  it("translates both generic and focal-group weight trimming limits", () => {
+    const messages = [
+      "`at` must be less than 5, the number of units. Weights will not be trimmed.",
+      "`at` must be less than 5, the number of units for which treat is not control group. Weights will not be trimmed.",
+    ];
+    for (const message of messages) {
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        expect(translated).toContain("5");
+        if (message.includes("control group")) expect(translated).toContain("control group");
+      }
+    }
+  });
+
 });
