@@ -291,4 +291,7 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "causal.weightit.not-converged-cbps": "无法求解协变量平衡条件，因此协变量不会完全平衡。",
   "causal.weightit.not-converged-ipt": "优化未能收敛；请考虑减少协变量或使用不同的链接函数。",
   "causal.weightit.not-converged-ebal": "估计权重未能平衡协变量，表明优化得到退化解。请尝试减少提供给优化过程的变量数量。",
+  "causal.weightit.too-many-trim-units": "`at` 必须小于单位数 {count}。权重不会被修剪。",
+  "models.glmnet.pmax-exceeded": "来自 glmnet C++ 代码的警告（错误代码 -{errorCode}）：在第 {lambda} 个 lambda 值处，非零系数数量超过 pmax={pmax}；已返回更大 lambda 的解。",
+  "htest.williams.ratio-outside-range": "n0 / n{dose} 的比值为 {ratio}，超出范围。\n\n                       检验结果可能不准确。",
 };
