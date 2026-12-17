@@ -4,6 +4,12 @@ import type { FormatLocale } from "./locale.js";
 import { copyLocale } from "./locale.js";
 
 const labels: Record<string, string> = {
+  rating: "評価",
+  treatment: "処理",
+  kept: "保持",
+  internal: "内部",
+  pivot: "ピボット",
+  spec: "仕様",
   pValue: "p 値",
   pvalue: "p 値",
   pval: "p 値",
