@@ -44,3 +44,12 @@
 - check-3 の失敗内容に対応するコード修正は完了。こちらでは指定環境の npm/Vitest/tsc を実行できないため、修正後の合格は未確認。次の check で再検証する。仕様検査の fail/error は指示どおり変更していない。
 - 日本語 API: check-3 の結果は「不明」で、抽出後の `docs/ja/api/output.json` に `translateWarning` の新規項目はまだ存在しない。新しい TSDoc 項目が生成された check で、翻訳対象と範囲を確認して処理する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は本リポジトリの実装、既存試験、設計書、check-3 の出力のみ。
+
+### 区切り A-3: check-4 の修正
+
+- 試験失敗 8 件 (formatDictionaries の en/ja/zh-Hans/ko/es/de/fr/pt-BR) は、文書例の `coefci` が表示する `colNames` ラベルの辞書漏れが共通原因。英語に `column names`、日本語に `列名)、中国語に `列名)、韓国語に `열 이름)、スペイン語に `nombres de columnas`、ドイツ語に `Spaltennamen`、フランス語に `noms des colonnes`、ポルトガル語に `nomes das colunas` を追加した。
+- TukeyHSD の snapshot 不一致は、結果型に同じ配列を指す `pAdj` と `pAdjusted` があり、generic table の列認識で別々の列として扱われる点を修正。既存 alias 表に `pAdjusted: "pAdj"` を加え、`objectTable` で primary と alias が同じ数値配列の場合に alias 列だけを除外する。別値の場合は両方を保持する。
+- 日本語 API の未訳 4 件 (`translateWarning#summary`、`@param message`、`@param locale`、`@returns`) を翻訳。古くなった `toBlocks#summary` は警告リスト項目の locale 翻訳を含む現行英文に合わせて訳し直し、stale を解除した。
+- 変更ファイル: `src/format/locale.ts`、`src/format/{ja,zh,ko,es,de,fr,pt}.ts`、`src/format/generic.ts`、`docs/ja/api/output.json`。
+- check-4 の型検査は失敗 0 件。今回の修正後の Vitest / tsc はこの実行環境から起動できないため未再実行。原因に対応する修正を行ったが、合格は次の check で確認すること。仕様検査の fail/error は依頼どおり変更していない。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠はリポジトリ内の結果型、formatter、辞書、テスト、check-4 の出力のみ。
