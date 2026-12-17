@@ -622,8 +622,8 @@ const warningPatterns: readonly WarningPattern[] = [
   },
   {
     id: "io.stata.strl-format-release",
-    expression: /^the strL references are written as in format 118 \(2 \+ 6 bytes, as haven 2\.5\.5 writes format (.+)\), not as Stata's documentation of (.+) says \(3 \+ 5\); read that way$/,
-    placeholders: [{ name: "release", kind: "identifier" }, { name: "release", kind: "identifier" }],
+    expression: /^the strL references are written as in format 118 \(2 \+ 6 bytes, as haven 2\.5\.5 writes format (.+)\), not as Stata's documentation of \1 says \(3 \+ 5\); read that way$/,
+    placeholders: [{ name: "release", kind: "identifier" }],
   },
   {
     id: "io.haven.shift-jis-undeclared",
@@ -919,6 +919,12 @@ const warningPatterns: readonly WarningPattern[] = [
 
 export export function warningPatternMatchCountForTest(message: string): number {
   return warningPatterns.filter((pattern) => pattern.expression.test(message)).length;
+}
+
+export function warningPatternCaptureCountForTest(message: string): number {
+  const matches = warningPatterns.filter((pattern) => pattern.expression.test(message));
+  if (matches.length !== 1) return -1;
+  return (matches[0]!.expression.exec(message)?.length ?? 0) - 1;
 }
 
 function translatePattern(message: string, dictionary: Readonly<Record<string, string>> | undefined): string {
