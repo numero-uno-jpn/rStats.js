@@ -291,4 +291,7 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "causal.weightit.not-converged-cbps": "共変量のバランス条件を解けなかったため、共変量は完全にはバランスしません。",
   "causal.weightit.not-converged-ipt": "最適化が収束しませんでした。共変量を減らすか、別のリンク関数を使用してください。",
   "causal.weightit.not-converged-ebal": "推定重みで共変量のバランスが取れていません。最適化が退化解に達した可能性があります。最適化に渡す変数を減らしてください。",
+  "causal.weightit.too-many-trim-units": "`at` はユニット数 {count} 未満である必要があります。重みのトリミングは行いません。",
+  "models.glmnet.pmax-exceeded": "glmnet C++ コードからの警告（エラーコード -{errorCode}）: 非ゼロ係数の数が lambda {lambda} で pmax={pmax} を超えました。それより大きい lambda の解を返します。",
+  "htest.williams.ratio-outside-range": "n0 / n{dose} の比は {ratio} で、範囲外です。\n\n                       検定結果が正確でない可能性があります。",
 };
