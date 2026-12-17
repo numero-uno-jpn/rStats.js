@@ -25,7 +25,7 @@ export type ReportEffectSize = CohensDResult | AnovaEffectSizeTable;
 export interface ReportOptions {
   /** APA 7 result wording and number conventions. Default "apa". */
   style?: ReportStyle;
-  /** One of the eight bundled locales, or a locale of your own. Default English. */
+  /** One of the eight bundled locales. Other locale tags use English report wording. Default English. */
   locale?: FormatLocale;
   /** Plain text (default) or Markdown with statistical symbols italicized. */
   as?: "text" | "markdown";
