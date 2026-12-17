@@ -176,4 +176,7 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "meta.vcalc.nonpositive-definite-cluster": "クラスター {cluster} の分散共分散行列は正定値でないようです。",
   "meta.vcalc.rvars-ignored-arguments": "'rvars' が指定されているため、引数 '{arguments}' を無視しました。",
   "meta.vcalc.missing-rvals-cluster": "クラスター {cluster} の 'rvals' に欠損値があります。",
+  "io.delim.utf16-bom-encoding": "テキストはバイト順マークに基づき {encoding} として読み込みました",
+  "io.delim.shift-jis-read-auto": "テキストは Shift_JIS として読み込みました（UTF-8 としては無効です）。日本語以外（中国語や韓国語など）の場合は、エンコーディング（\"GB18030\"、\"Big5\"、\"EUC-KR\"）を指定してください。",
+  "io.delim.euc-jp-read-auto": "テキストは EUC-JP として読み込みました（UTF-8 としては無効で、Shift_JIS より EUC-JP に適合します）。日本語以外（中国語や韓国語など）の場合は、エンコーディング（\"GB18030\"、\"Big5\"、\"EUC-KR\"）を指定してください。",
 };
