@@ -1,0 +1,17 @@
+export const messages = {
+  period: "。",
+  comma: "、",
+  pEqual: "p = ",
+  pLess: "p < .001",
+  ci: "{level}% 信頼区間 [{lower}, {upper}]",
+  ciNoLevel: "信頼区間 [{lower}, {upper}]",
+  forTerm: "{term} では",
+  welch: "Welch の ",
+  logrank: "ログランク検定: ",
+  d: "{name} = {value}",
+  se: "SE = {value}",
+  effectCi: "{name} の {level}% 信頼区間 [{lower}, {upper}]",
+  unsupported: "report() が対応していない結果形式です。",
+  pooledRequired: "report(): メタ分析では pooled に common または random を指定してください。",
+  regression: "{term} では",
+};
