@@ -214,7 +214,7 @@ export function metainc(e1: readonly number[], t1: readonly number[], e2: readon
  * @param options Effect-measure and meta-analysis settings; `sm` selects Fisher-z (`"ZCOR"`) or raw-correlation (`"COR"`) scale.
  * @category Meta-analysis
  */
-export function metacor(cor: readonly number[], n: readonly number[], options: MetaCommonOptions & { sm?: "ZCOR" | "COR" } = {}): MetaResult {
+export function metacor(cor: readonly number[], n: readonly number[], options: MetaCommonOptions & { /** Effect measure: Fisher-z transformed correlation (default) or raw correlation. */ sm?: "ZCOR" | "COR" } = {}): MetaResult {
   checkOptions(options, METACOR_KEYS, "metacor"); // generated: option-keys.mjs
   cor = naNumbers(cor); // generated: na-normalize.mjs
   n = naNumbers(n); // generated: na-normalize.mjs
@@ -242,7 +242,7 @@ export function metacor(cor: readonly number[], n: readonly number[], options: M
  * @param options Effect-measure, null-effect, and meta-analysis settings; `sm` selects raw means (`"MRAW"`) or log means (`"MLN"`).
  * @category Meta-analysis
  */
-export function metamean(n: readonly number[], mean: readonly number[], sd: readonly number[], options: MetaCommonOptions & MetaNullEffectOptions & { sm?: "MRAW" | "MLN" } = {}): MetaResult {
+export function metamean(n: readonly number[], mean: readonly number[], sd: readonly number[], options: MetaCommonOptions & MetaNullEffectOptions & { /** Effect measure: raw mean (default) or log mean. */ sm?: "MRAW" | "MLN" } = {}): MetaResult {
   checkOptions(options, METAMEAN_KEYS, "metamean"); // generated: option-keys.mjs
   n = naNumbers(n); // generated: na-normalize.mjs
   mean = naNumbers(mean); // generated: na-normalize.mjs
