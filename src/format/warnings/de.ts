@@ -254,4 +254,11 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "io.delim.wide-record-many": "{lines} haben mehr Felder als die {columns} Spalten: Die Spalten {added} wurden hinzugefügt",
   "io.delim.short-record-one": "{lines} hat weniger als {columns} Felder: Die übrigen wurden wie bei fill als fehlend gelesen",
   "io.delim.short-record-many": "{lines} haben weniger als {columns} Felder: Die übrigen wurden wie bei fill als fehlend gelesen",
+  "io.delim.bad-column-value-one": "Spalte {column}: 1 Wert ist nicht {type} ({lines}); als NA gelesen",
+  "io.delim.bad-column-values-many": "Spalte {column}: {count} Werte sind nicht {type} ({lines}); als NA gelesen",
+  "io.delim.missing-row-names": "Die Zeilennamen von {lines} fehlen; als \"NA\" gelesen",
+  "io.delim.repeated-row-names-no-more": "Zeilennamen sind doppelt vorhanden: wurden eindeutig gemacht ({changes})",
+  "io.delim.repeated-row-names-more": "Zeilennamen sind doppelt vorhanden: wurden eindeutig gemacht ({changes} und {more} weitere)",
+  "io.delim.unicode-twin-column-names": "Gleich aussehende Spaltennamen unterscheiden sich in ihrer Unicode-Form (NFC und NFD): {names}; sie bleiben getrennt",
+  "io.delim.unicode-twin-column-values": "Spalte '{column}': Gleich aussehende Werte unterscheiden sich in ihrer Unicode-Form (NFC und NFD): {values}; sie bleiben getrennt",
 };
