@@ -110,4 +110,12 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "models.splines.outside-boundary-knots": "部分 'x' 值超出边界结点，可能导致基函数矩阵条件不良",
   "models.survreg.invalid-status-na": "status 值无效，已转换为 NA",
   "models.survreg.invalid-interval-na": "区间无效：start > stop，已创建 NA",
+  "models.bradley-terry.saturated-abilities": "选手能力模型已饱和，相当于分别拟合每位选手的能力。",
+  "models.bradley-terry.predictors-no-random-effects": "能力由预测变量建模，但没有随机效应",
+  "models.glm-family.noninteger-binomial-counts": "二项 GLM 中存在非整数计数！",
+  "models.glm-family.noninteger-binomial-successes": "二项 GLM 中的成功次数不是整数！",
+  "models.lmer-anova.generic-names": "未能找到模型名称，已分配通用名称",
+  "models.lmer-anova.mixed-reml": "部分模型使用 REML = TRUE 拟合，部分模型则不是",
+  "models.multinom.separation-no-maximum": "拟合概率在数值上为 0 或 1：似然最大值不存在（数据分离）。",
+  "models.multinom.newton-nonconvergence": "Newton 迭代未能收敛：似然最大值可能不存在（数据分离）。",
 };
