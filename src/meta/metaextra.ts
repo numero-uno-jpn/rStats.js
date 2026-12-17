@@ -342,6 +342,8 @@ export function metareg(m: MetaResult, mods: readonly (readonly number[])[]): Rm
 export interface MetaInfluenceResult extends DataUsageResult {
   /** Study labels, in the order of the leave-one-out or cumulative steps. */
   studlab: string[];
+  /** Number of studies with usable data in each refitted step. */
+  k: number[];
   /** The operation represented by each row: omit one study or add one study. */
   action: "omit" | "add";
   /** Summary measure of the pooled estimates. */
@@ -390,7 +392,7 @@ function refitOf(m: MetaResult): ((rows: readonly number[], over: MetaCommonOpti
  * with weight among the rows.
  */
 function sequenceOf(m: MetaResult, subsets: number[][], pooled: "common" | "random", options: MetaCommonOptions & { pooled?: unknown }): Omit<MetaInfluenceResult, "studlab" | "action"> {
-  const out: Omit<MetaInfluenceResult, "studlab" | "action"> = { TE: [], seTE: [], lower: [], upper: [], pval: [], tau2: [], I2: [], warnings: (m.warnings ?? []).slice() };
+  const out: Omit<MetaInfluenceResult, "studlab" | "action"> = { k: [], TE: [], seTE: [], lower: [], upper: [], pval: [], tau2: [], I2: [], warnings: (m.warnings ?? []).slice() };
   const { pooled: _pooled, ...given } = options; void _pooled;
   // 1.44.3 (K4): the fit's levelMa too, as meta (the steps were at 0.95 whatever m used)
   const opt: MetaCommonOptions = { methodTau: m.methodTau, methodRandomCi: m.methodRandomCi, levelMa: m.levelMa, ...given };
@@ -400,7 +402,7 @@ function sequenceOf(m: MetaResult, subsets: number[][], pooled: "common" | "rand
     // (without the tau2 interval, which the steps do not report: 1.34.1, BUG-meta-25, a metainf of 40 studies took 10 s)
     const f = refit !== undefined && all.length > 0 ? refit(all, given) : metaCore(rows.map((i) => m.TE[i]!), rows.map((i) => m.seTE[i]!), { ...opt, noTauCi: true });
     const p = pooled === "common" ? "common" : "random";
-    out.TE.push(f[`TE.${p}`]); out.seTE.push(f[`seTE.${p}`]); out.lower.push(f[`lower.${p}`]); out.upper.push(f[`upper.${p}`]); out.pval.push(f[`pval.${p}`]);
+    out.k.push(f.k); out.TE.push(f[`TE.${p}`]); out.seTE.push(f[`seTE.${p}`]); out.lower.push(f[`lower.${p}`]); out.upper.push(f[`upper.${p}`]); out.pval.push(f[`pval.${p}`]);
     out.tau2.push(rows.length > 1 ? f.tau2 : NaN); out.I2.push(f.I2);
   }
   return out;
