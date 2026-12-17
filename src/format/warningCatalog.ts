@@ -609,6 +609,46 @@ const warningPatterns: readonly WarningPattern[] = [
     expression: /^non-integer x = ([+-]?(?:\d+(?:\.\d*)?|\.\d+))$/,
     placeholders: [{ name: "value", kind: "numeric-text" }],
   },
+  {
+    id: "htest.multiclass-roc.missing-decision-values",
+    expression: /^You did not provide decision values for the following classes: (.+)\.$/,
+    placeholders: [{ name: "classes", kind: "list" }],
+  },
+  {
+    id: "htest.multiclass-roc.unknown-response-classes",
+    expression: /^The following classes were not found in 'response': (.+)\.$/,
+    placeholders: [{ name: "classes", kind: "list" }],
+  },
+  {
+    id: "htest.roc-var.bootstrap-na-count",
+    expression: /^(\d+) NA value\(s\) produced during bootstrap were ignored\.$/,
+    placeholders: [{ name: "count", kind: "integer" }],
+  },
+  {
+    id: "htest.roc-var.ignored-arguments",
+    expression: /^The following arguments were ignored: (.+)$/,
+    placeholders: [{ name: "arguments", kind: "list" }],
+  },
+  {
+    id: "htest.sample-size.optimal-near-nmax",
+    expression: /^  Optimal sample size too close to nmax\. \n  Try increasing nmax \(current value = (\d+)\)\n$/,
+    placeholders: [{ name: "nmax", kind: "integer" }],
+  },
+  {
+    id: "htest.sample-size.too-few-designs",
+    expression: /^only (\d+) designs with n at most (\d+)$/,
+    placeholders: [{ name: "count", kind: "integer" }, { name: "nmax", kind: "integer" }],
+  },
+  {
+    id: "descriptive.pivot.extra-pieces-discarded",
+    expression: /^Expected (\d+) pieces\. Additional pieces discarded in (.+)\.$/,
+    placeholders: [{ name: "count", kind: "integer" }, { name: "rows", kind: "text" }],
+  },
+  {
+    id: "descriptive.pivot.missing-pieces-filled",
+    expression: /^Expected (\d+) pieces\. Missing pieces filled with \x60NA\x60 in (.+)\.$/,
+    placeholders: [{ name: "count", kind: "integer" }, { name: "rows", kind: "text" }],
+  },
 ];
 
 function translatePattern(message: string, dictionary: Readonly<Record<string, string>> | undefined): string {
