@@ -159,8 +159,9 @@ function anova(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
   if (o.effectSize !== undefined && (!isObj(o.effectSize) || !isStrings(o.effectSize.colNames) || !isStrings(o.effectSize.rowNames) || !Array.isArray(o.effectSize.table))) throw new TypeError("report(): an ANOVA result requires an AnovaEffectSizeTable as effectSize");
   const cols = x.colNames as string[], rows = x.rowNames as string[], table = x.table as unknown[];
   const dfCol = cols.indexOf("Df"), fCol = cols.indexOf("F value"), pCol = cols.indexOf("Pr(>F)");
-  const numeratorCol = cols.findIndex((v) => /^(num( numerator)?|numerator) ?df$/i.test(v));
-  const denominatorCol = cols.findIndex((v) => /^(den( denominator)?|denominator) ?df$/i.test(v));
+  const normalizedCols = cols.map((v) => v.toLowerCase().replace(/[^a-z0-9]/g, ""));
+  const numeratorCol = normalizedCols.findIndex((v) => ["numdf", "numeratordf", "df1"].includes(v));
+  const denominatorCol = normalizedCols.findIndex((v) => ["dendf", "denominatordf", "df2"].includes(v));
   const residual = rows.findIndex((r) => r.toLowerCase() === "residuals");
   if (fCol < 0 || pCol < 0 || (dfCol < 0 && (numeratorCol < 0 || denominatorCol < 0)) ||
       (residual < 0 && denominatorCol < 0) || (residual >= 0 && !Array.isArray(table[residual]))) throw new TypeError(d.unsupported);
@@ -206,7 +207,10 @@ function regression(x: Obj, d: Dict, digits: number, pDigits: number, markdown: 
   const ses = isNums(x.stdError) ? x.stdError : isNums(table?.stdError) ? table.stdError : isNums(x.se) ? x.se : undefined;
   const stats = isNums(x.statistic) ? x.statistic : isNums(table?.tValue) ? table.tValue : isNums(x.z) ? x.z : undefined;
   const ps = isNums(x.pValue) ? x.pValue : isNums(table?.pValue) ? table.pValue : isNums(x.p) ? x.p : undefined;
+  const lows = isNums(x.lower) ? x.lower : isNums(table?.lower) ? table.lower : undefined;
+  const highs = isNums(x.upper) ? x.upper : isNums(table?.upper) ? table.upper : undefined;
   if (!names || !estimates || !ses || !stats || !ps || ![estimates, ses, stats, ps].every((a) => a.length === names.length)) throw new TypeError(d.unsupported);
+  const hasCi = lows !== undefined && highs !== undefined && lows.length === names.length && highs.length === names.length;
   const kind = x.statisticName === "z value" || Array.isArray(x.z) ? "z" : "t";
   const df0 = get(x, "dfResidual");
   const df = df0 !== undefined && Number.isFinite(df0) ? df0 : undefined;
@@ -218,7 +222,9 @@ function regression(x: Obj, d: Dict, digits: number, pDigits: number, markdown: 
     let s = d.regression.replace("{term}", name) + italic("b", markdown) + " = " + number(estimates[i]!, digits) +
       d.comma + "SE = " + number(ses[i]!, digits) + d.comma +
       statName(kind, markdown) + (kind === "t" && df !== undefined ? "(" + dfNumber(df) + ")" : "") + " = " + number(stats[i]!, digits);
-    return finish(withP(s, ps[i]!, pDigits, d, markdown), d);
+    s = withP(s, ps[i]!, pDigits, d, markdown);
+    if (hasCi && !Number.isNaN(lows![i]!) && !Number.isNaN(highs![i]!)) s += d.comma + ciText(lows![i]!, highs![i]!, get(x, "confLevel"), digits, d);
+    return finish(s, d);
   }).join(" ");
 }
 
