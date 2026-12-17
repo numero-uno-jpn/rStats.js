@@ -417,7 +417,7 @@ const warningPatterns: readonly WarningPattern[] = [
   },
   {
     id: "io.readxl.expect-numeric-other",
-    expression: /^Expecting numeric in (.+): got (.+)$/,
+    expression: /^Expecting numeric in (.+): got (?!a date$)(.+)$/,
     placeholders: [{ name: "cell", kind: "cell-location" }, { name: "value", kind: "cell-content" }],
   },
   {
@@ -527,7 +527,7 @@ const warningPatterns: readonly WarningPattern[] = [
   },
   {
     id: "models.clm.iteration-warning",
-    expression: /^\(-1\) ([\s\S]+)$/,
+    expression: /^\(-1\) (?![\s\S]*\nIn addition: iteration limit reached$)([\s\S]+)$/,
     placeholders: [{ name: "message", kind: "text" }],
   },
   {
@@ -752,7 +752,7 @@ const warningPatterns: readonly WarningPattern[] = [
   },
   {
     id: "models.coxph.infinite-coefficient-kind",
-    expression: /^Loglik converged before variable  (.+) ; (coefficient|beta) may be infinite\.\s*$/,
+    expression: /^Loglik converged before variable  (.+) ; beta may be infinite\.\s*$/,
     placeholders: [{ name: "variables", kind: "list" }, { name: "what", kind: "identifier" }],
   },
   {
@@ -917,23 +917,27 @@ const warningPatterns: readonly WarningPattern[] = [
   },
 ];
 
+function warningPatternMatchCountForTest(message: string): number {
+  return warningPatterns.filter((pattern) => pattern.expression.test(message)).length;
+}
+
 function translatePattern(message: string, dictionary: Readonly<Record<string, string>> | undefined): string {
   if (dictionary === undefined) return message;
-  for (const pattern of warningPatterns) {
-    const match = pattern.expression.exec(message);
-    if (match === null) continue;
-    let translated = dictionary[pattern.id];
-    if (translated === undefined) return message;
-    for (let i = 0; i < pattern.placeholders.length; i++) {
-      const placeholder = pattern.placeholders[i]!;
-      const value = match[i + 1]!;
-      if (placeholder.kind === "integer" && !/^\d+$/.test(value)) return message;
-      if ((placeholder.kind === "identifier" || placeholder.kind === "cell-location" || placeholder.kind === "cell-content" || placeholder.kind === "text" || placeholder.kind === "list" || placeholder.kind === "encoding") && value.length === 0) return message;
-      translated = translated.split(`{${placeholder.name}}`).join(value);
-    }
-    return translated;
+  const matches = warningPatterns.filter((pattern) => pattern.expression.test(message));
+  if (matches.length !== 1) return message;
+  const pattern = matches[0]!;
+  const match = pattern.expression.exec(message);
+  if (match === null) return message;
+  let translated = dictionary[pattern.id];
+  if (translated === undefined) return message;
+  for (let i = 0; i < pattern.placeholders.length; i++) {
+    const placeholder = pattern.placeholders[i]!;
+    const value = match[i + 1]!;
+    if (placeholder.kind === "integer" && !/^\d+$/.test(value)) return message;
+    if ((placeholder.kind === "identifier" || placeholder.kind === "cell-location" || placeholder.kind === "cell-content" || placeholder.kind === "text" || placeholder.kind === "list" || placeholder.kind === "encoding") && value.length === 0) return message;
+    translated = translated.split(`{${placeholder.name}}`).join(value);
   }
-  return message;
+  return translated;
 }
 
 /**
