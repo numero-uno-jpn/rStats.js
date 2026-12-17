@@ -537,6 +537,61 @@ describe("translateWarning", () => {
     }
   });
 
+  it("translates propagated constant warnings from helper and model layers", () => {
+    const messages = [
+      'prediction from rank-deficient fit; attr(*, "non-estim") has doubtful cases',
+      'the file declares UTF-8 but its strings are not valid UTF-8; the encoding was found from the strings (encoding: "UTF-8" reads them as declared)',
+      "Binning grid too coarse for current (small) bandwidth: consider increasing 'gridsize'",
+      "Bias adjustment skipped: No valid 'sigma' provided\n(And perhaps bias.adjust should NOT be used; see ? summary.emmGrid)",
+      "longer object length is not a multiple of shorter object length",
+      "essentially perfect fit: summary may be unreliable",
+      "Assuming constant prediction variance even though model fit is weighted\n",
+      "extreme order statistics used as endpoints",
+      "no overdispersion: the likelihood increases to the Poisson limit, and the estimate of theta is infinite",
+      "estimate truncated at zero",
+      "glmer: the minimisation of the deviance did not converge",
+      "boundary (singular) fit: see help('isSingular')",
+      "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX",
+      "glmer: fitted means numerically 0 or 1 occurred: the data may be separated (no finite maximum likelihood estimates)",
+      "Option grouped=FALSE enforced in cv.glmnet, since < 3 observations per fold",
+      "one multinomial or binomial class has fewer than 8  observations; dangerous ground",
+      "Missing values detected. NAs dropped.",
+      "'y' is numeric but has only 2 unique values.\n  If this is a grouping variable, convert it to a factor.",
+      "Sample size > 100 or data with ties \np-value based on normal approximation. Specify nperm for permutation p-value",
+      "Sample data with ties \np-value based on normal approximation. Specify nperm for permutation p-value.",
+      "The Geometric distribution is quite skewed, it is better to set conf at the required confidence level (0 < conf < 1) instead of as a multiplier of sigma.",
+      "Warning: setting bound type to SMD produces biased results!",
+      "the restricted mean is NaN: the largest time is infinite (give a finite 'rmean')",
+      "Invalid status value, converted to NA",
+      "Weights are all the same and will not be trimmed.",
+      "Weights are all the same in each treatment group and will not be trimmed.",
+      "(from `glm()`): glm.fit: algorithm did not converge.",
+      "The covariate balancing conditions could not be solved, so the covariates will not be exactly balanced.",
+      "The optimization failed to converge; consider using fewer covariates or a different link function.",
+      "The estimated weights do not balance the covariates, indicating the optimization arrived at a degenerate solution. Try decreasing the number of variables supplied to the optimization."
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) expect(translateWarning(message, locale)).not.toBe(message);
+    }
+  });
+
+  it("translates propagated dynamic warnings while preserving numeric values", () => {
+    const messages = [
+      "`at` must be less than 50, the number of units. Weights will not be trimmed.",
+      "from glmnet C++ code (error code -10003); Number of nonzero coefficients along the path exceeds pmax=20 at 3th lambda value; solutions for larger lambdas returned",
+      "Ratio n0 / n3 is 7.25 and outside the range.\n\n                       Test results may not be accurate.",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        for (const value of ["50", "10003", "20", "3", "7.25"]) if (message.includes(value)) expect(translated).toContain(value);
+      }
+    }
+  });
+
   it("translates a catalogued warning in every built-in locale", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
