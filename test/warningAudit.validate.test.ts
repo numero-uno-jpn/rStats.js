@@ -19,7 +19,8 @@ function intentionalEnglish(source: string, message: string): boolean {
   // clm.ts forwards arbitrary optimizer text under "(-1)" and wraps arbitrary exception text as "term: message".
   // Neither wrapper has a translatable natural-language segment; the iteration-limit suffix has its own translation.
   return source === "clm" &&
-    (message.startsWith("(-1) ") || /^[^:\r\n]+:\s+\S[\s\S]*$/.test(message));
+    (message.startsWith("(-1) ") && !message.endsWith("\nIn addition: iteration limit reached")) ||
+    /^[^:\r\n]+:\s+\S[\s\S]*$/.test(message);
 }
 
 describe("runtime warning audit", () => {
