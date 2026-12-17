@@ -497,30 +497,33 @@ const glmSummary: Family = {
     const statistic = x.statistic as ArrayLike<number>;
     const p = x.pValue as ArrayLike<number>;
     const statisticName = typeof x.statisticName === "string" ? x.statisticName : "statistic";
-    return {
-      head: [
-        {
-          type: "table",
-          title: msg("coefficients"),
-          columns: [{ label: "estimate" }, { label: "stdError" }, { term: statisticName }, { label: "pValue" }],
-          rowNames: [...names],
-          cells: names.map((_, i) => [ctx.num(estimate[i]!), ctx.num(se[i]!), ctx.num(statistic[i]!), ctx.pval(p[i]!)]),
-        },
-        line(msg(x.statisticName === "t value" ? "glmDispersionEstimated" : (x.family === "binomial" || x.family === "poisson") ? "glmDispersionFixed" : "glmDispersionGiven", {
-          family: String(x.family),
-          value: ctx.num(x.dispersion as number),
-        })),
+    const head: Block[] = [{
+      type: "table",
+      title: msg("coefficients"),
+      columns: [{ label: "estimate" }, { label: "stdError" }, { term: statisticName }, { label: "pValue" }],
+      rowNames: [...names],
+      cells: names.map((_, i) => [ctx.num(estimate[i]!), ctx.num(se[i]!), ctx.num(statistic[i]!), ctx.pval(p[i]!)]),
+    }];
+    // Older serialized GlmSummary values do not carry the fit metadata added in 1.47.0.
+    if (typeof x.family === "string" && typeof x.dispersion === "number" &&
+        typeof x.nullDeviance === "number" && typeof x.dfNull === "number" &&
+        typeof x.deviance === "number" && typeof x.dfResidual === "number" &&
+        typeof x.aic === "number" && typeof x.iter === "number") {
+      const dispersionMessage = statisticName === "t value" ? "glmDispersionEstimated" :
+        (x.family === "binomial" || x.family === "poisson") ? "glmDispersionFixed" : "glmDispersionGiven";
+      head.push(
+        line(msg(dispersionMessage, { family: String(x.family), value: ctx.num(x.dispersion) })),
         line(msg("glmDeviance", {
-          null: ctx.num(x.nullDeviance as number),
-          nullDf: ctx.num(x.dfNull as number),
-          residual: ctx.num(x.deviance as number),
-          residualDf: ctx.num(x.dfResidual as number),
+          null: ctx.num(x.nullDeviance), nullDf: ctx.num(x.dfNull),
+          residual: ctx.num(x.deviance), residualDf: ctx.num(x.dfResidual),
         })),
         line(msg("glmAicIterations", {
-          aic: Number.isNaN(x.aic as number) ? "NA" : ctx.num(x.aic as number),
-          iter: ctx.num(x.iter as number),
+          aic: Number.isNaN(x.aic) ? "NA" : ctx.num(x.aic), iter: ctx.num(x.iter),
         })),
-      ],
+      );
+    }
+    return {
+      head,
       // The covariance matrices are intentionally not consumed: the generic walk keeps them out of the brief
       // display but makes them available with { full: true }.
       used: new Set(["family", "nullDeviance", "dfNull", "deviance", "aic", "iter", "dispersion", "coefNames", "estimate", "stdError", "statistic", "pValue", "statisticName", "dfResidual"]),
@@ -571,11 +574,10 @@ const forecast: Family = {
 const timepoints: Family = {
   name: "timepoints",
   test: (x) => {
-    if (!isStrArray(x.curveNames) || !isNumArray(x.times) || !isMatrix(x.est) || !isMatrix(x.var)) return false;
+    if (!Array.isArray(x.curveNames) || !x.curveNames.every((v) => typeof v === "string") || !isNumArray(x.times) || !Array.isArray(x.est) || !Array.isArray(x.var)) return false;
     const rows = x.curveNames.length, cols = x.times.length;
-    return x.est.length === rows && x.var.length === rows &&
-      (x.est as number[][]).every((r) => r.length === cols) &&
-      (x.var as number[][]).every((r) => r.length === cols);
+    const matrix = (v: unknown): v is number[][] => Array.isArray(v) && v.length === rows && v.every((r) => isNumArray(r) && r.length === cols);
+    return matrix(x.est) && matrix(x.var);
   },
   layout(x, ctx) {
     const names = x.curveNames as string[];
