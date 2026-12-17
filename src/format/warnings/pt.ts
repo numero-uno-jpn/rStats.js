@@ -384,4 +384,7 @@ export const ptWarnings: Readonly<Record<string, string>> = {
   "meta.rma.intercept-coerced": "O modelo deve incluir um intercepto e/ou moderadores.\nFoi adicionado um intercepto ao modelo.",
   "htest.cronbach.items-negatively-correlated": "Alguns itens estão negativamente correlacionados com a primeira componente principal e provavelmente devem ser invertidos.\nPara isso, execute novamente a função com a opção 'check.keys=TRUE'",
   "htest.logtost.equivalence-interval-excludes-one": "O intervalo de equivalência não inclui 1.",
+  "timeseries.arima.na-delta-disabled": "Existem NA; 'delta' é definido como -1",
+  "timeseries.nsdiffs.frequency-too-low": "Não é possível processar dados com frequência inferior a 1. A sazonalidade será ignorada.",
+  "smoothing.supsmu.nonfinite-observation-deleted": "Foi removida 1 observação com NA, NaN ou Inf",
 };
