@@ -370,10 +370,10 @@ interface ForecastFromArimaOptions {
  * @param options Forecast horizon, interval levels, future external regressors, and Box-Cox bias adjustment.
  * @category Time series
  */
-export function forecastFromArima(given: ForecastArimaResult | ArimaResult, options: ForecastFromArimaOptions = {}): ForecastResult {
+export function forecastFromArima(fit: ForecastArimaResult | ArimaResult, options: ForecastFromArimaOptions = {}): ForecastResult {
   checkOptions(options, FORECAST_FROM_ARIMA_KEYS, "forecastFromArima"); // generated: option-keys.mjs
   options = naOptions(options, ["level", "xreg"]); // generated: na-normalize.mjs
-  const fit = asForecastInput(given);
+  fit = asForecastInput(fit);
   validateForecastInput(fit);
   // a horizon below 1 is an error (R: "non-conformable arguments" for 0 and 0.5, experiments/fuzz1351-timeseries-fcarima.json), a fraction truncated
   const h0 = options.h ?? (fit.arma[4] > 1 ? 2 * fit.arma[4] : 10);
