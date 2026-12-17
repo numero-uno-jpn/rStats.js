@@ -25,4 +25,10 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "io.delim.incomplete-final-line": "Unvollständige letzte Zeile gefunden",
   "io.delim.eof-in-quoted-string": "Dateiende innerhalb einer Zeichenkette in Anführungszeichen",
   "io.delim.header-colnames-length": "Kopfzeile und 'col.names' haben unterschiedliche Längen",
+  "io.delim.windows1252-fallback": "Der Text enthält in UTF-8, Shift_JIS und EUC-JP zu viele ungültige Bytes; er wurde als windows-1252 gelesen",
+  "io.delim.incomplete-header-line": "readTableHeader hat eine unvollständige letzte Zeile gefunden",
+  "io.readxl.date-before-1900": "Für ein nicht unterstütztes Datum vor 1900 wurde NA eingefügt",
+  "io.readxl.impossible-1900-leap-day": "Für den unmöglichen Zeitstempel 1900-02-29 wurde NA eingefügt",
+  "io.readxl.date-out-of-range": "Für ein Datum außerhalb des darstellbaren Datums-/Zeitbereichs wurde NA eingefügt",
+  "io.haven.windows1252-fallback": "Die Zeichenfolgen enthalten in UTF-8, Shift_JIS und EUC-JP zu viele ungültige Bytes; sie wurden als windows-1252 gelesen",
 };
