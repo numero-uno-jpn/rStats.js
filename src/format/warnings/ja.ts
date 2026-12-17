@@ -25,4 +25,10 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "io.delim.incomplete-final-line": "末尾に不完全な行が見つかりました",
   "io.delim.eof-in-quoted-string": "引用符で囲まれた文字列の途中でファイル末尾に達しました",
   "io.delim.header-colnames-length": "ヘッダーと 'col.names' の長さが異なります",
+  "io.delim.windows1252-fallback": "テキストは UTF-8、Shift_JIS、EUC-JP のいずれとしても無効なバイトが多いため、windows-1252 として読み込みました",
+  "io.delim.incomplete-header-line": "readTableHeader で不完全な最終行が見つかりました",
+  "io.readxl.date-before-1900": "1900 年より前の未対応の日付を NA に置き換えました",
+  "io.readxl.impossible-1900-leap-day": "存在しない 1900-02-29 の日時を NA に置き換えました",
+  "io.readxl.date-out-of-range": "日時の表現可能範囲を超える日付を NA に置き換えました",
+  "io.haven.windows1252-fallback": "文字列は UTF-8、Shift_JIS、EUC-JP のいずれとしても無効なバイトが多いため、windows-1252 として読み込みました",
 };
