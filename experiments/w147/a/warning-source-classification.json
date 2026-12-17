@@ -618,7 +618,9 @@
       "classification": "typed-template",
       "targetWarningIds": [
         "io.delim.invalid-sequence-auto-one",
-        "io.delim.invalid-sequence-auto-many"
+        "io.delim.invalid-sequence-auto-many",
+        "io.delim.invalid-sequence-manual-one",
+        "io.delim.invalid-sequence-manual-many"
       ],
       "rationale": "Conditional/plural or composed branches are covered by the linked typed pattern IDs."
     },
