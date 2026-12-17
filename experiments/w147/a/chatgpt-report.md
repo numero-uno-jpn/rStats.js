@@ -983,3 +983,13 @@
 - TypeScript / Vitest は未実施。累計82 IDを登録し、残り33 shape・145種類は未登録。A は未完了。
 - 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
 - クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/timeseries/statsTs.ts`、`src/timeseries/stl.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-104: cmdscale / discomb の動的警告を追加
+
+- `src/multivariate/cmdscale.ts` (行 198) の正の固有値数警告は、該当個数・確認対象の個数・閾値の3整数を保持する pattern とした。
+- `discomb` の構成要素識別不能警告は、要素名の列挙全体を list placeholder として保持する。名前の引用符・順序・区切りを変更しない。
+- 2 ID を8辞書に追加し、`test/formatWarnings.test.ts` に固有値の2例と component 名の2例、数値・名前保持試験を追加した。runtime 監査由来 ID は84件。
+- TypeScript / Vitest は未実施。累計84 IDを登録し、残り31 shape・143種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/multivariate/cmdscale.ts`、discomb 実装の出力、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
