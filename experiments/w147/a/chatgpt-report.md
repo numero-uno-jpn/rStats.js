@@ -131,3 +131,13 @@
 - カタログは67 ID。literal 166 distinct のうち登録済みのものは一部であり、残りの固定文、84 distinct template、variable 由来完成文、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
 - tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、辞書キー、翻訳試験を確認する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、設計書、TypeScript の警告生成箇所、既存辞書とテストのみ。
+
+
+### 区切り A-12: Ansari–Bradley 検定・ROC の固定警告
+
+- inventory と src/htest/ansariTest.ts / rocTest.ts の発生箇所を確認し、固定警告12 distinct を追加した。Ansari–Bradley 検定の ties・信頼集合・推定量の計算不能、ROC の AUC=1 に関する注意、bootstrap の NA 除外、対応ありの可能性、DeLong / Venkatraman 検定の方向条件を含む。
+- 同一文が複数の Ansari–Bradley 経路で発生する信頼集合警告は1 IDへ統合し、元の英語文と返却条件は変更していない。
+- 8 locale の辞書と formatWarnings.test.ts を更新し、12文の原文照合と非英語 locale 翻訳を追加した。
+- カタログは79 ID。literal inventory の未登録文、84 distinct template の型付き照合、variable 由来完成文、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
+- tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、辞書キー、翻訳試験を確認する。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、設計書、TypeScript の警告生成箇所、既存辞書とテストのみ。
