@@ -118,4 +118,11 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "models.lmer-anova.mixed-reml": "Algunos modelos se ajustaron con REML = TRUE y otros no",
   "models.multinom.separation-no-maximum": "Las probabilidades ajustadas fueron numéricamente 0 o 1: el máximo de la verosimilitud no existe (datos separados).",
   "models.multinom.newton-nonconvergence": "Las iteraciones de Newton no convergieron: el máximo de la verosimilitud puede no existir (datos separados).",
+  "descriptive.density.weights-not-normalized": "sum(weights) != 1  -- no se obtendrá una densidad verdadera",
+  "descriptive.density.bandwidth-ignores-weights": "La selección del ancho de banda no utiliza 'weights'",
+  "descriptive.density.collapse-duplicate-grid": "Se agrupan los valores 'x' duplicados en valores únicos",
+  "descriptive.qcc.binomial-rounded-arl": "Algunos valores calculados del error de tipo II se redondearon debido a la discreción de la distribución binomial. Por ello, algunos valores de ARL pueden carecer de significado.",
+  "descriptive.qcc.poisson-rounded-arl": "Algunos valores calculados del error de tipo II se redondearon debido a la discreción de la distribución de Poisson. Por ello, algunos valores de ARL pueden carecer de significado.",
+  "descriptive.qcc.target-outside-specification": "El valor objetivo no está dentro de los límites de especificación...",
+  "descriptive.qcc.default-chart-type": "No se especificó 'type' del gráfico; se supone \"xbar\"",
 };
