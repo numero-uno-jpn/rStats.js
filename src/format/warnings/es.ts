@@ -291,4 +291,7 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "causal.weightit.not-converged-cbps": "No se pudieron resolver las condiciones de equilibrio de covariables, por lo que no quedarán exactamente equilibradas.",
   "causal.weightit.not-converged-ipt": "La optimización no convergió; considere usar menos covariables o una función de enlace diferente.",
   "causal.weightit.not-converged-ebal": "Los pesos estimados no equilibran las covariables, lo que indica que la optimización llegó a una solución degenerada. Intente reducir el número de variables proporcionadas a la optimización.",
+  "causal.weightit.too-many-trim-units": "`at` debe ser menor que el número de unidades ({count}). No se recortarán los pesos.",
+  "models.glmnet.pmax-exceeded": "Advertencia del código C++ de glmnet (código de error -{errorCode}): el número de coeficientes no nulos supera pmax={pmax} en el valor lambda {lambda}; se devuelven las soluciones para lambdas mayores.",
+  "htest.williams.ratio-outside-range": "La razón n0 / n{dose} es {ratio} y está fuera del rango.\n\n                       Los resultados de la prueba pueden no ser precisos.",
 };
