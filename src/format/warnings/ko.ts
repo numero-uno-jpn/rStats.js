@@ -354,4 +354,8 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "htest.tost.standardized-difference-undefined": "x 또는 y가 상수이면 쌍의 상관이 정의되지 않으므로 표준화 차이의 표준오차와 구간은 NaN입니다",
   "models.loglin.nonconvergence": "알고리즘이 수렴하지 않았습니다",
   "htest.multiple-comparisons.ties-z-quantiles-corrected": "동률이 있습니다. 동률에 대해 z 분위수를 보정했습니다.",
+  "multivariate.lda.empty-group": "그룹 {group}이 비어 있습니다",
+  "linalg.matrix.nonempty-zero-extent": "크기가 0인 행렬에 비어 있지 않은 데이터가 지정되었습니다",
+  "models.aov-ez.singular-error-ssp": "오차 SSP 행렬 {term}은 {value}입니다 (또는 데이터 반올림 수준입니다). 구형성 보정을 하지 않습니다 (p 값은 보정되지 않음)",
+  "timeseries.holt.damped-requires-optimal-init": "감쇠 Holt 방법에는 최적 초기화가 필요합니다",
 };
