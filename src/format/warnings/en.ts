@@ -354,4 +354,8 @@ export const enWarnings: Readonly<Record<string, string>> = {
   "htest.tost.standardized-difference-undefined": "the standard error and interval of the standardised difference are NaN: the correlation of the pairs is undefined where x or y is constant",
   "models.loglin.nonconvergence": "algorithm did not converge",
   "htest.multiple-comparisons.ties-z-quantiles-corrected": "Ties are present. z-quantiles were corrected for ties.",
+  "multivariate.lda.empty-group": "group {group} is empty",
+  "linalg.matrix.nonempty-zero-extent": "non-empty data for zero-extent matrix",
+  "models.aov-ez.singular-error-ssp": "The error SSP matrix of {term} is {value} (or at the rounding level of the data): no sphericity corrections (the p-values are uncorrected)",
+  "timeseries.holt.damped-requires-optimal-init": "Damped Holt's method requires optimal initialization",
 };
