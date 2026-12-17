@@ -30,3 +30,13 @@
 - Translation self-check: all 24 entries are non-empty; all five touched API files have zero untranslated and zero stale entries; code placeholders, {@link} tags, and inline-code tokens match the English source for all 24 entries.
 - New terminology chosen: “effect scale” → 「効果尺度」 (distinguishes the measure's scale from its numerical estimate); “refitted step” → 「再当てはめ段階」 (describes each influence-refit iteration); “citation style” → 「引用形式」 (the reporting convention, not a bibliographic citation itself); “confidence limits” → 「信頼限界」 (the lower and upper limits of the interval).
 - The TypeScript typecheck and full Vitest suite were not executable through the available GitHub connector in this session. The external check should rerun them; no passing test result is claimed here.
+
+
+## C2 / C3 / C5 — check-5 follow-up
+- Check-5 base: 40e9fddb594efb5e8f7798c0073c28b8095a53e0.
+- Source review found the requested production behavior already present at the supplied base, so no duplicate implementation or behavioral rewrite was introduced:
+  - C2: `timepoints()` selects the last corner at or before the requested time and returns NaN before time zero or after each curve's final follow-up; the formatter renders NaN as `NA` in separate estimate and variance tables.
+  - C3: `metacum()` carries the usable-study count `k`; the influence-table formatter displays heterogeneity statistics only for rows with k >= 2 and uses `.` for tau², tau and I² otherwise.
+  - C5: `exponentiate` supports `auto`, `always` and `never`; `backtransf: true` maps to `auto`, `false` to `never`, and conflicting options are rejected. The shared transform is applied in the meta-summary, influence, subgroup and trim-fill layouts.
+- Strengthened `test/format-w147.test.ts` to assert: exact timepoints table columns and row counts; NA in all out-of-range cells including times before zero and beyond follow-up; all three heterogeneity cells are `.` for k=1 and populated for k=2; numeric exponentiation for auto ratio measures and always non-ratio measures; untransformed values for never; legacy alias true/false semantics; and transforms in influence, subgroup and trim-fill layouts.
+- Static review checked the algorithm and display path against both supplied print references. The GitHub connector in this session does not provide a way to run the local TypeScript compiler or Vitest; these newly strengthened assertions still require an external run. No new passing test result is claimed.
