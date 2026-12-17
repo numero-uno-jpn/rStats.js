@@ -254,4 +254,11 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "io.delim.wide-record-many": "{lines} 的字段数超过 {columns} 列：已添加列 {added}",
   "io.delim.short-record-one": "{lines} 的字段少于 {columns} 个：其余字段按缺失值读取（与 fill 一样）",
   "io.delim.short-record-many": "{lines} 的字段少于 {columns} 个：其余字段按缺失值读取（与 fill 一样）",
+  "io.delim.bad-column-value-one": "列 {column}：{lines} 中有 1 个值不是 {type}，已按 NA 读取",
+  "io.delim.bad-column-values-many": "列 {column}：{lines} 中有 {count} 个值不是 {type}，已按 NA 读取",
+  "io.delim.missing-row-names": "{lines} 的行名缺失：按 \"NA\" 读取",
+  "io.delim.repeated-row-names-no-more": "行名重复：已将其改为唯一值（{changes}）",
+  "io.delim.repeated-row-names-more": "行名重复：已将其改为唯一值（{changes}，另有 {more} 个）",
+  "io.delim.unicode-twin-column-names": "外观相同的列名具有不同的 Unicode 形式（NFC 和 NFD）：{names}；将分别保留",
+  "io.delim.unicode-twin-column-values": "列 '{column}'：外观相同的值具有不同的 Unicode 形式（NFC 和 NFD）：{values}；将分别保留",
 };
