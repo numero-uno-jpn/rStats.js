@@ -330,7 +330,7 @@ describe("warning inventory baseline (WA6)", () => {
   it("validates signed integer placeholders without changing their text", () => {
     const pattern = {
       id: "models.gee.nonconvergence-iterations",
-      expression: /^integer: (.+)$/ ,
+      expression: /^integer: (.+)$/,
       placeholders: [{ name: "iterations", kind: "integer" }],
     } as const;
     const dictionary = { "models.gee.nonconvergence-iterations": "iterations = {iterations}" };
