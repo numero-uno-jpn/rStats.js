@@ -74,6 +74,15 @@ describe("1.47.0 format display additions", () => {
     expect(out.match(/Coefficients:/g)).toHaveLength(1);
     expect(out.match(/Null deviance:/g)).toHaveLength(1);
     expect(out).toContain("Fisher scoring iterations:");
+    expect(out).toContain("Dispersion parameter for binomial family:");
+    const changedDispersion = glmSummary(fit, { dispersion: 2 });
+    expect(changedDispersion.nullDeviance).toBe(summary.nullDeviance);
+    expect(changedDispersion.deviance).toBe(summary.deviance);
+    expect(changedDispersion.aic).toBe(summary.aic);
+    expect(changedDispersion.iter).toBe(summary.iter);
+    const quasi = format({ ...summary, family: "quasipoisson", statisticName: "t value", aic: NaN });
+    expect(quasi).toContain("AIC: NA");
+    expect(quasi).toContain("estimated as");
   });
 
   it("uses the refitted usable-study count for cumulative meta-analysis labels", () => {
