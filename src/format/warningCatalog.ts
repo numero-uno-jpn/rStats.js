@@ -517,6 +517,36 @@ const warningPatterns: readonly WarningPattern[] = [
     expression: /^the strL references are written as in format 118 \(2 \+ 6 bytes, as haven 2\.5\.5 writes format (.+)\), not as Stata's documentation of (.+) says \(3 \+ 5\); read that way$/,
     placeholders: [{ name: "release", kind: "identifier" }, { name: "release", kind: "identifier" }],
   },
+  {
+    id: "io.haven.shift-jis-undeclared",
+    expression: /^the file does not declare its character encoding; its strings were read as Shift_JIS \(they are not valid UTF-8\)$/,
+    placeholders: [],
+  },
+  {
+    id: "io.haven.shift-jis-declared",
+    expression: /^its strings were read as Shift_JIS \(they are not valid UTF-8\)$/,
+    placeholders: [],
+  },
+  {
+    id: "io.haven.euc-jp-undeclared",
+    expression: /^the file does not declare its character encoding; its strings were read as EUC-JP \(they are neither valid UTF-8 nor valid Shift_JIS\)$/,
+    placeholders: [],
+  },
+  {
+    id: "io.haven.euc-jp-declared",
+    expression: /^its strings were read as EUC-JP \(they are neither valid UTF-8 nor valid Shift_JIS\)$/,
+    placeholders: [],
+  },
+  {
+    id: "io.haven.invalid-sequence-singular",
+    expression: /^the strings were read as (.+), the encoding they fit best; 1 sequence is not valid in it: read as "�"$/,
+    placeholders: [{ name: "encoding", kind: "encoding" }],
+  },
+  {
+    id: "io.haven.invalid-sequences-plural",
+    expression: /^the strings were read as (.+), the encoding they fit best; (\d+) sequences are not valid in it: read as "�"$/,
+    placeholders: [{ name: "encoding", kind: "encoding" }, { name: "count", kind: "integer" }],
+  },
 ];
 
 function translatePattern(message: string, dictionary: Readonly<Record<string, string>> | undefined): string {
