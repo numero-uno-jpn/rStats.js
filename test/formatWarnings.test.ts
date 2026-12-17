@@ -176,6 +176,18 @@ describe("translateWarning", () => {
     }
   });
 
+  it("translates audited Bradley-Terry, GLM-family, mixed-model, and multinomial warnings in every built-in locale", () => {
+    const messages = ["Player ability saturated - equivalent to fitting separate abilities.","Ability modelled by predictors but no random effects","non-integer counts in a binomial glm!","non-integer #successes in a binomial glm!","failed to find model names, assigning generic names","some models fit with REML = TRUE, some not","fitted probabilities numerically 0 or 1 occurred: the maximum of the likelihood does not exist (separated data)","the Newton iterations did not converge: the maximum of the likelihood may not exist (separated data)"];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        expect(translated.length).toBeGreaterThan(0);
+      }
+    }
+  });
+
   it("translates a catalogued warning in every built-in locale", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
