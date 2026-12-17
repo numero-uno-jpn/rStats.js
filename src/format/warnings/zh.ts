@@ -312,4 +312,6 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "htest.fisher.mean-absolute-difference": "平均绝对差异: {value}",
   "models.mixed.bootstrap-runs-failed": "部分自助法运行失败 ({count}/{total})",
   "linalg.lu.exact-singular-matrix": "LAPACK 例程 '{method}'：矩阵恰好为奇异矩阵，U[i,i]={value}，i={iteration}",
+  "models.warning.counted": "{count} 条警告: {message}",
+  "models.mixed.predictor-scale-warning": "部分预测变量的尺度差异很大：请考虑重新缩放。\n也可以使用 (g)lmerControl(autoscale = TRUE) 提高数值稳定性。",
 };
