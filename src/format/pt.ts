@@ -7,6 +7,12 @@ import type { FormatLocale } from "./locale.js";
 import { copyLocale } from "./locale.js";
 
 const labels: Record<string, string> = {
+  rating: "avaliação",
+  treatment: "tratamento",
+  kept: "mantido",
+  internal: "interno",
+  pivot: "pivô",
+  spec: "especificação",
   pValue: "valor-p",
   pvalue: "valor-p",
   pval: "valor-p",
