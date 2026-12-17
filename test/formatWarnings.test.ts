@@ -1161,4 +1161,33 @@ describe("translateWarning", () => {
     }
   });
 
+
+  it("translates parameterized warning labels and preserves their names", () => {
+    const messages = [
+      "both 'corr' and 'sigma' specified: ignoring 'sigma'",
+      "y has fewer than 3 levels",
+      "both 'x' and 'covmat' were supplied: 'x' will be ignored",
+      "'c' must be at least 1.548 and has been ignored",
+      "Argument 'model' not relevant for this outcome measure.",
+      "The use of this 'measure' is experimental - treat results with caution.",
+      "'V' appears to be not positive definite.",
+      "possible convergence problem: 'optim' gave code = 52 and message ‘ERROR: ABNORMAL_TERMINATION_IN_LNSRCH’",
+      "_NOT_ converged in 1 iteration",
+      "medpolish() did not converge in 1 iteration",
+      "I can't handle data with frequency less than 1. Seasonality will be ignored.",
+      "spline: first and last y values differ - using y[1] for both",
+      "splinefun: first and last y values differ - using y[1L] for both",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        for (const value of ["corr", "sigma", "covmat", "1.548", "model", "measure", "V", "optim", "52", "ABNORMAL_TERMINATION_IN_LNSRCH", "1", "1L"]) {
+          if (message.includes(value)) expect(translated).toContain(value);
+        }
+      }
+    }
+  });
+
 });
