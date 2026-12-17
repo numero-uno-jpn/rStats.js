@@ -356,3 +356,13 @@
 - カタログは254 ID。template literal 84 distinct のうち78 distinct と連結式由来5 distinctを処理した。残る template literal 6 distinct、variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
 - tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、pattern の優先順位、辞書キー、翻訳試験を確認する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、src/io/delim.ts、既存辞書とテストのみ。
+
+
+### 区切り A-36: スプライン境界ノットと template literal の分類完了
+
+- src/models/splines.ts の内部ノットが左 / 右境界ノットと一致する警告を登録した。'df' が小さすぎる警告は既存の共通 pattern が formulaExpr と splines の両方を処理する。
+- inventory の template literal 84 distinct をソース位置と出力分岐に沿って分類し、対応する翻訳 pattern / 固定文を追加した。CLM の `${term}: ${(e as Error).message}` は任意の例外文を付加する wrapper で、内容を誤って部分一致翻訳しないよう原文維持（passthrough）に分類した。
+- 8 locale の辞書と formatWarnings.test.ts を更新し、左 / 右ノット警告の翻訳試験を追加した。
+- カタログは265 ID。固定文、template literal 84 distinct、連結式由来5 distinctの分類・翻訳実装に区切りを付けた。ただし variable 由来88箇所、365位置全体の重複・分類 ledger、runtime/TSDoc collector の確認は未完了。A 完了とは扱わない。
+- tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、pattern の重複・優先順位、辞書キー、翻訳試験を確認する。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、対象 TypeScript の警告生成箇所、既存辞書とテストのみ。
