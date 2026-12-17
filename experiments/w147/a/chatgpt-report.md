@@ -141,3 +141,13 @@
 - カタログは79 ID。literal inventory の未登録文、84 distinct template の型付き照合、variable 由来完成文、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
 - tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、辞書キー、翻訳試験を確認する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、設計書、TypeScript の警告生成箇所、既存辞書とテストのみ。
+
+
+### 区切り A-13: free1way・検出力・ROC 分散の固定警告
+
+- inventory と src/htest/free1way.ts、power.ts、rocVar.ts の発生箇所を確認し、固定警告10 distinct を登録した。free1way の引数長・ペナルティ付き尤度・群分離・厳密置換分布、検出力計算で解が得られない場合、ROC 分散・共分散の AUC=1 と非対応データに関する注意を含む。
+- free1way の厳密置換分布の警告は複数条件から同じ英文で発生するため1 IDへ統合した。ROC bootstrap の NA 警告は A-12 で登録済みの同一英文を共有し、重複登録していない。
+- 8 locale の辞書と formatWarnings.test.ts を更新し、10文の原文照合と非英語 locale 翻訳を追加した。
+- カタログは89 ID。残る literal / template / variable の全件分類、型付き placeholder 照合、runtime/TSDoc collector は未完了。A 完了とは扱わない。
+- tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、辞書キー、翻訳試験を確認する。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、設計書、TypeScript の警告生成箇所、既存辞書とテストのみ。
