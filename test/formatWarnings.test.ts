@@ -92,6 +92,18 @@ describe("translateWarning", () => {
     }
   });
 
+  it("translates audited smoothing and optimization warnings in every built-in locale", () => {
+    const messages = ["both 'span' and 'enp.target' specified: 'span' will be used","cross-validation with non-unique 'x' values seems doubtful","gradient supplied is of the wrong length or mode, so ignored","bounds can only be used with method L-BFGS-B (or Brent)","one-dimensional optimization by Nelder-Mead is unreliable:\nuse \"Brent\" or optimize() directly","method L-BFGS-B uses 'factr' (and 'pgtol') instead of 'reltol' and 'abstol'","NAs introduced by coercion to integer range"];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        expect(translated.length).toBeGreaterThan(0);
+      }
+    }
+  });
+
   it("translates a catalogued warning in every built-in locale", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
