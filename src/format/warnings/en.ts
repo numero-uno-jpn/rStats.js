@@ -378,4 +378,6 @@ export const enWarnings: Readonly<Record<string, string>> = {
   "meta.rma-glmm.model-not-relevant": "Argument 'model' not relevant for this outcome measure.",
   "meta.rma-glmm.experimental-measure": "The use of this 'measure' is experimental - treat results with caution.",
   "meta.rma-mv.nonpositive-sampling-variance": "There are outcomes with non-positive sampling variances.",
+  "descriptive.medpolish.nonconvergence-one-iteration": "medpolish() did not converge in 1 iteration",
+  "descriptive.medpolish.nonconvergence-iterations": "medpolish() did not converge in {count} iterations",
 };
