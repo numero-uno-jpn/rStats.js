@@ -32,7 +32,8 @@ const captureFiles = [output, ...readdirSync(outputDirectory)
 const records = captureFiles.flatMap((path) => readFileSync(path, "utf8").split(/\r?\n/).filter(Boolean).map((line) => JSON.parse(line)));
 const unique = new Map();
 for (const item of records) unique.set(JSON.stringify([item.source, item.message]), item);
-const ordered = [...unique.values()].sort((a, b) => String(a.source).localeCompare(String(b.source)) || String(a.message).localeCompare(String(b.message)));
+const compareText = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+const ordered = [...unique.values()].sort((a, b) => compareText(String(a.source), String(b.source)) || compareText(String(a.message), String(b.message)));
 writeFileSync(output, ordered.map((item) => JSON.stringify(item)).join("\n") + (ordered.length ? "\n" : ""), "utf8");
 for (const path of captureFiles.slice(1)) unlinkSync(path);
 process.stdout.write(`Captured ${records.length} warning emissions (${ordered.length} distinct source/message pairs).\n`);
