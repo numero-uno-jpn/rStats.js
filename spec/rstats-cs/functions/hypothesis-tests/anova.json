@@ -362,6 +362,7 @@
       "test/issue509.test.ts",
       "test/levels146Same.test.ts",
       "test/nist.test.ts",
+      "test/report-w147.test.ts",
       "test/review32.test.ts",
       "test/review34.test.ts",
       "test/review39.test.ts",

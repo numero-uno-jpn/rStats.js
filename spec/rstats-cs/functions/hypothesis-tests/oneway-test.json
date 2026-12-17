@@ -774,6 +774,7 @@
       "test/issue313.test.ts",
       "test/issue393.test.ts",
       "test/issue44.test.ts",
+      "test/report-w147.test.ts",
       "test/rev60.test.ts",
       "test/scaleInvariance.test.ts",
       "test/scaleInvarianceAll.test.ts",

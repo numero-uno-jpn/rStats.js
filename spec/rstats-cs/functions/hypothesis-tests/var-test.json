@@ -1158,6 +1158,7 @@
       "test/issue393.test.ts",
       "test/levels146Order.test.ts",
       "test/levels146Same.test.ts",
+      "test/report-w147.test.ts",
       "test/review58.test.ts",
       "test/review59.test.ts",
       "test/scaleInvariance.test.ts",
