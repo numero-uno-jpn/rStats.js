@@ -404,3 +404,13 @@
 - warningTemplates と en / ja / zh-Hans / ko / es / de / fr / pt-BR の辞書で、改行後の先頭空白を原文構造に合わせて保持した。テスト入力も実際の生成文字列と同じに修正した。
 - 変更後の tsc / Vitest は未実行。次の check で型・辞書キー・翻訳試験を確認する。A / WA6 は未完了。
 - クリーンルーム確認: 根拠は本リポジトリの `src/htest/trendTests.ts`、warning catalog、locale 辞書とテストのみ。
+
+
+### 区切り A-41: variable 88位置の分類台帳と網羅試験
+
+- inventory の variable 88位置をソース位置単位で分類し、`experiments/w147/a/warning-variable-classification.json` に固定した。
+- 内訳: forwarded-warning 44、constant-warning-reference 30、dynamic-warning-reference 10、branch-selector 1、variable-held-fixed-warning 1、non-warning-documentation 1、non-warning-api-parameter 1。
+- カタログ ID を参照する分類は全件 ID の存在を確認した。CLM の閾値警告と trend test の空白不一致は A-39 / A-40 で補正済み。
+- `test/warningInventory.test.ts` に、variable 88位置が重複なく全件分類され、分類種別・参照 ID・理由が欠落しないことを検査する試験を追加した。
+- この変更後の tsc / Vitest は未実行。WA6 の全 runtime collector、全 Vitest / TSDoc 例の網羅照合はまだ未完了。A 完了とは扱わない。
+- クリーンルーム確認: 根拠は本リポジトリの inventory、警告生成・集約コード、warning catalog と辞書のみ。
