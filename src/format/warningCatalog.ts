@@ -333,6 +333,8 @@ export const warningTemplates = {
   "models.warning.prefixed": "{term}: {message}",
   "models.clm.gradient-nonconvergence": "Model failed to converge with max|grad| = {value} (tol = {ratio})",
   "models.clm.degenerate-hessian": "Model failed to converge: degenerate Hessian with negative eigenvalues",
+  "models.sandwich.hc-singular-hat-values": "{type} covariances become (close to) singular if hat values are (close to) {value} as for observation(s) {observations}",
+  "models.sandwich.hc-unstable-hat-values": "{type} covariances are numerically unstable for hat values close to {value} (and undefined if exactly {value}) as for observation(s) {observations}",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
@@ -950,6 +952,8 @@ const warningPatterns: readonly WarningPattern[] = [
   { id: "models.contrasts.variable-absent", expression: /^variable '([^']+)' is absent, its contrast will be ignored$/, placeholders: [{ name: "parameter", kind: "identifier" }] },
   { id: "models.warning.prefixed", expression: /^([A-Za-z][A-Za-z0-9_.]*): (?!Model failed to converge with max\|grad\| = )([\s\S]+)$/, placeholders: [{ name: "term", kind: "identifier" }, { name: "message", kind: "warning" }] },
   { id: "models.clm.gradient-nonconvergence", expression: /^Model failed to converge with max\|grad\| = ([^ ]+) \(tol = ([^)]+)\)$/, placeholders: [{ name: "value", kind: "numeric-text" }, { name: "ratio", kind: "numeric-text" }] },
+  { id: "models.sandwich.hc-singular-hat-values", expression: /^(HC[0-5]) covariances become \(close to\) singular if hat values are \(close to\) (.+) as for observation\(s\) (.+)$/, placeholders: [{ name: "type", kind: "identifier" }, { name: "value", kind: "numeric-text" }, { name: "observations", kind: "list" }] },
+  { id: "models.sandwich.hc-unstable-hat-values", expression: /^(HC[0-5]) covariances are numerically unstable for hat values close to (.+) \(and undefined if exactly \2\) as for observation\(s\) (.+)$/, placeholders: [{ name: "type", kind: "identifier" }, { name: "value", kind: "numeric-text" }, { name: "observations", kind: "list" }] },
 ];
 
 export function warningPatternMatchCountForTest(message: string): number {
