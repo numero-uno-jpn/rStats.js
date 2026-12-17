@@ -217,4 +217,13 @@ export const ptWarnings: Readonly<Record<string, string>> = {
   "io.haven.euc-jp-declared": "As cadeias foram lidas como EUC-JP (não são UTF-8 nem Shift_JIS válidos)",
   "io.haven.invalid-sequence-singular": "As cadeias foram lidas como {encoding}, a codificação mais adequada; há 1 sequência inválida, lida como \"�\".",
   "io.haven.invalid-sequences-plural": "As cadeias foram lidas como {encoding}, a codificação mais adequada; há {count} sequências inválidas, lidas como \"�\".",
+  "models.coxph.infinite-coefficient-list": "A log-verossimilhança convergiu antes da variável {variables}; o coeficiente pode ser infinito.",
+  "models.coxph.infinite-coefficient-kind": "A log-verossimilhança convergiu antes da variável {variables}; {what} pode ser infinito.",
+  "models.glm.no-informative-observations": "Não há observações informativas na iteração {iteration}",
+  "models.glm.nonfinite-coefficients-iteration": "Coeficientes não finitos na iteração {iteration}",
+  "models.glm-anova.model-nonconvergence": "O modelo {model} não convergiu: sua deviance não é a do ajuste de máxima verossimilhança",
+  "models.glm-anova.f-test-family-inappropriate": "Não é apropriado usar o teste F com a família '{family}'",
+  "models.formula.term-no-columns": "Problema com o termo {term} em model.matrix: nenhuma coluna foi atribuída",
+  "models.formula-expr.df-too-small": "'df' era muito pequeno; foi usado {df}",
+  "models.glm-family.noninteger-poisson-response": "x não é inteiro: {value}",
 };
