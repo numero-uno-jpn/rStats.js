@@ -11,3 +11,10 @@
 - 設計 (ChatGPT ①、chatgpt/w147-design 598be61f、依頼文 experiments/w147/request-design.ja.md): 設計書
   briefs/w147/design-a-warnings・design-b-report・design-c-studio (.ja.md)、報告 chatgpt-design-report.ja.md (クリーンルームの確認あり)。
 - **ユーザーの決定: Choices 24 件 (WA1〜WA7・WB1〜WB10・WC1〜WC7) はすべて推奨どおり。**
+
+## 2026-12-17 — 実装の途中経過 (セッション 86 の終わり)
+
+- ② (chatgpt/w147-b) 完了: C1・C2・C3・C5・B・CHANGELOG。check-1〜7。check-7 の 1 件は試験の期待の誤り (群 A の観測時間の外の時点 10 も NA
+  で、NaN は 12) で、私が直した (d3e9c6f7)。CHANGELOG の 1.47.0 の項がファイルの見出しより上に入っている (取り込むときに直す)。
+- ① (chatgpt/w147-a): C4 完了 (R の 17 桁の値と照合)。A は途中 (カタログ 20 件ほど)。① 自身も「A 完了ではない」と判定して続けている。
+- B・C のレビューの準備 (chatgpt/w147-review-b dcd0e66b)。空いている会話が ② だけなので、① の完成を待って相互レビュー (① → B、② → A) にする (ユーザーの決定)。
