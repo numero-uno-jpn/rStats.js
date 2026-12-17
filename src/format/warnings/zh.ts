@@ -285,7 +285,6 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "htest.trend.ties": "样本数据存在并列值\np 值基于正态近似。若要使用置换检验 p 值，请指定 nperm。",
   "descriptive.qcc.geometric-skew": "几何分布偏斜较大，最好将 conf 设置为所需置信水平（0 < conf < 1），而不是 sigma 的倍数。",
   "htest.tost.smd-bound-warning": "警告：将界限类型设置为 SMD 会产生有偏结果！",
-  "htest.tost.extreme-order-statistics": "使用极端顺序统计量作为端点",
   "models.survival.infinite-restricted-mean": "限制均值为 NaN：最大时间为无穷大（请提供有限的 'rmean'）",
   "internal.event.invalid-status": "状态值无效，已转换为 NA",
   "causal.weightit.all-same-weights": "所有权重都相同，将不会进行修剪。",
