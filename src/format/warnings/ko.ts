@@ -60,4 +60,11 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "meta.rma-mv.nonpositive-sampling-variance": "표본 분산이 0 이하인 결과가 있습니다.",
   "meta.rma-mv.inner-factor-single-level": "내부 요인의 수준이 하나뿐이므로 rho를 0으로 고정했습니다.",
   "meta.rma-robust.levels-ignored": "적합값을 구할 때 'tau2.levels' 및 'gamma2.levels' 인수는 무시됩니다.",
+  "optim.glm.irls-step-divergence": "발산으로 인해 단계 크기를 줄였습니다",
+  "optim.glm.irls-step-out-of-bounds": "범위를 벗어나 단계 크기를 줄였습니다",
+  "optim.glm.irls-step-increasing-deviance": "편차가 증가하여 단계 크기를 줄였습니다",
+  "optim.glm.irls-inner-loop-3": "내부 루프 3에서 단계 크기를 보정할 수 없습니다",
+  "optim.glm.separation-at-convergence": "glm.fit: 수렴 시에도 선형 예측값이 계속 변했습니다. 데이터가 분리되었을 수 있습니다(유한한 최대우도 추정치가 없음).",
+  "optim.glm.boundary-stop": "glm.fit: 알고리즘이 경계값에서 중지되었습니다",
+  "optim.glm.null-deviance-nonconvergence": "귀무 편차를 계산하기 위한 적합이 수렴하지 않았습니다. 'maxit'을 늘리세요.",
 };
