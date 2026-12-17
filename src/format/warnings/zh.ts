@@ -327,4 +327,7 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "models.sandwich.hc-unstable-hat-values": "{type} 协方差矩阵在帽子值接近 {value} 时数值不稳定 (恰好等于 {value} 时未定义)。观测编号: {observations}",
   "models.lmer.zero-eigenvalues": "模型可能未收敛：有 {count} 个特征值接近零：{message}",
   "models.lmer.zero-eigenvalue": "模型可能未收敛：有 {count} 个特征值接近零：{message}",
+  "models.rq.non-positive-fis": "存在 {count} 个非正 fis",
+  "models.rlm.deterministic-search-incomplete": "确定性 S 搜索检查了 {total} 个元素子集中的 {fields} 个；无法认证高崩溃点初始值",
+  "meta.observations-dropped-missing": "因缺失值删除了 {count} 个观测",
 };
