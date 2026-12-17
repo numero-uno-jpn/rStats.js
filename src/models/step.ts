@@ -600,6 +600,7 @@ export function extractAIC(fit: StepModel, options: ExtractAicOptions = {}): [nu
  *
  * @param fit A fit of {@link lm} or {@link glm} with a formula.
  * @param data The data frame the fit was made from.
+ * @param options See {@link StepOptions}.
  *
  * @param options See {@link AddDropOptions}.
  *
