@@ -25,4 +25,10 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "io.delim.incomplete-final-line": "Une dernière ligne incomplète a été détectée",
   "io.delim.eof-in-quoted-string": "Fin de fichier au milieu d’une chaîne entre guillemets",
   "io.delim.header-colnames-length": "L’en-tête et 'col.names' n’ont pas la même longueur",
+  "io.delim.windows1252-fallback": "Le texte contient trop d’octets invalides en UTF-8, Shift_JIS et EUC-JP ; il a été lu en windows-1252",
+  "io.delim.incomplete-header-line": "readTableHeader a détecté une dernière ligne incomplète",
+  "io.readxl.date-before-1900": "NA a été inséré pour une date non prise en charge antérieure à 1900",
+  "io.readxl.impossible-1900-leap-day": "NA a été inséré pour la date-heure impossible du 1900-02-29",
+  "io.readxl.date-out-of-range": "NA a été inséré pour une date hors de la plage représentable des dates-heures",
+  "io.haven.windows1252-fallback": "Les chaînes contiennent trop d’octets invalides en UTF-8, Shift_JIS et EUC-JP ; elles ont été lues en windows-1252",
 };
