@@ -354,7 +354,7 @@ for (const id of expectedIds as WarningId[]) {
 }
 
 const placeholderNames = (message: string): string[] =>
-  [...new Set([...message.matchAll(/\\{([A-Za-z][A-Za-z0-9]*)\\}/g)].map((match) => match[1]!))].sort();
+  [...new Set([...message.matchAll(/\{([A-Za-z][A-Za-z0-9]*)\}/g)].map((match) => match[1]!))].sort();
 for (const id of expectedIds as WarningId[]) {
   const expectedPlaceholders = placeholderNames(warningTemplates[id]);
   for (const [tag, dictionary] of Object.entries(dictionaries)) {
