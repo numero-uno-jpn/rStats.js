@@ -807,6 +807,9 @@ const messages: Record<string, string> = {
   subgroupBetweenRandom: "群間 (変量効果)",
   omittingStudy: "除外: {study}",
   addingStudy: "追加: {study} (k={k})",
+  addingStudyNoK: "追加: {study}",
+  timepointsEstimates: "推定値:",
+  timepointsVariances: "分散:",
   heterogeneity: "異質性",
 };
 
