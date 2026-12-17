@@ -201,7 +201,7 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "models.step.add1-quasi-family": "F 检验假定使用 quasi{family} family",
   "causal.weightit.stabilize-unsupported-method": "`stabilize` 不能与 {method} 一起使用，将被忽略。",
   "causal.weightit.constant-weights": "所有权重均为 {weight}，可能表示估计失败。",
-  "causal.weightit.too-many-trim-focal-units": "`at`은 처치값이 {focal}이 아닌 단위 수 {count}보다 작아야 합니다. 가중치는 절단되지 않습니다.",
+  "causal.weightit.too-many-trim-focal-units": "`at` 必须小于处理值不为 {focal} 的单位数 {count}。权重不会被修剪。",
   "multivariate.kmeans.quick-transfer-limit": "Quick-TRANSfer 阶段的步数超过上限（= {steps}）",
   "multivariate.kmeans.nonconvergence-one": "在 1 次迭代内未能收敛",
   "multivariate.kmeans.nonconvergence-many": "在 {iterations} 次迭代内未能收敛",
