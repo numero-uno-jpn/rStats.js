@@ -630,3 +630,10 @@
 - 各 catalog template の placeholder 名が代表値表に必ず存在することも試験で確認する。代表値は pattern の文法に合う形（整数は数字、numeric-text は数値表現、encoding は UTF-16LE、cell は A1）にしている。
 - 変更後の tsc / Vitest は未実行。実行合格は主張しない。runtime collector と TSDoc 全例の実行監査も未確認であり、A / WA6 は未完了。
 - クリーンルーム確認: 根拠は本リポジトリの warning catalog、placeholder kind / pattern、8 locale 辞書と試験のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
+### 区切り A-66: WA6 の実行監査条件と書込禁止範囲を再確認
+
+- `experiments/w147/tools/check-branch.sh` を読み、`--full` は全 Vitest を実行する一方、`npm run warning:audit` は呼ばないことを確認した。したがって通常の check 結果だけでは runtime warning collector / TSDoc collector の合格を証明しない。
+- 設計書 5.6 は Vitest を単一 worker・非並列で実行することを求めるが、既存 `scripts/warnings/collect-runtime.mjs` の `npm test` はそのオプションを渡さず、Vitest の既定並列設定で実行する。`scripts/`、`package.json`、`vitest.config.ts` は指示書 0 節の書込禁止範囲なので変更しない。
+- 禁止範囲を変更せず最終 runtime 検証する場合は、build 後に audit path を設定して `npx vitest run --maxWorkers=1 --no-file-parallelism` を実行する。この実行では `test/warningTSDoc.test.ts` も各 fenced block を独立 subprocess で実行し、同じ collector に警告を記録する。続けて `RSTATS_WARNING_AUDIT_VALIDATE=1` と同じ audit path を設定して `test/warningAudit.validate.test.ts` を実行する必要がある。
+- この手順は未実行であり、実行合格を主張しない。全テスト・全TSDoc例・runtime warning の実データによる確認が残るため、A / WA6 は未完了。
+- クリーンルーム確認: 根拠は本リポジトリの設計書、check-branch.sh、collect-runtime.mjs、Vitest 設定と既存 collector/test harness のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
