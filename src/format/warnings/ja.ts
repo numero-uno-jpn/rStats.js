@@ -185,4 +185,13 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "meta.rma-mv.rows-na-omitted": "NA を含む {count} 行をモデルの当てはめから除外しました。",
   "meta.rma-mh.one-study-na-omitted": "NA を含む 1 件の研究をモデルの当てはめから除外しました。",
   "meta.rma-mh.studies-na-omitted": "NA を含む {count} 件の研究をモデルの当てはめから除外しました。",
+  "models.aov-ez.missing-ids": "解析前に除外された ID が {count} 件あります:\n{ids}",
+  "models.aov-ez.hf-epsilon-undefined": "{term} の Huynh-Feldt の epsilon は定義できません（d - p GG <= 0）",
+  "models.aov-ez.hf-epsilon-undefined-corrected": "{term} の Huynh-Feldt の epsilon は定義できないため、GG で補正しました（d - p GG <= 0）",
+  "models.aov-ez.error-ssp-singular": "{term} の誤差 SSP 行列が特異なため、Mauchly 検定を行いません（epsilon は定義されています）",
+  "models.aov-tables.non-factors-ignored": "因子以外の変数を無視しました: {variables}",
+  "models.clm.iteration-warning": "(-1) {message}",
+  "models.clm.iteration-limit-warning": "(-1) {message}\n追加情報: 反復上限に達しました",
+  "models.clm.profile-upper-limit": "{term} のプロファイルは上限に達しません",
+  "models.clm.profile-lower-limit": "{term} のプロファイルは下限に達しません",
 };
