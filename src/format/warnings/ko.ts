@@ -17,4 +17,8 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "timeseries.auto-arima.excessive-differences": "차분을 3회 이상 수행하는 것은 권장되지 않습니다. 전체 차분 횟수를 줄이세요.",
   "timeseries.auto-arima.alpha-below-minimum": "지정한 alpha가 최솟값보다 작아 alpha=0.01로 설정했습니다.",
   "timeseries.auto-arima.alpha-above-maximum": "지정한 alpha가 최댓값보다 커 alpha=0.1로 설정했습니다.",
+  "causal.match.unequal-treated-control": "replace==FALSE이지만 (가중)처리 관측치가 대조 관측치보다 많습니다. 일부 처리 관측치는 매칭되지 않습니다. 대신 ATC 추정을 고려할 수 있습니다.",
+  "causal.match.unequal-control-treated": "replace==FALSE이지만 (가중)대조 관측치가 처리 관측치보다 많습니다. 일부 대조 관측치는 매칭되지 않습니다. 대신 ATT 추정을 고려할 수 있습니다.",
+  "causal.match.no-valid-matches": "유효한 매칭이 없습니다(caliper 또는 exact 옵션 때문일 수 있습니다).",
+  "causal.mediate.robust-se-ignored": "비모수 부트스트랩에서는 'robustSE'를 무시합니다.",
 };
