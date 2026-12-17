@@ -381,6 +381,13 @@ export const warningTemplates = {
   "models.polr.rank-deficient-design": "design appears to be rank-deficient, so dropping some coefs",
   "meta.rma.mv.v-not-positive-definite": "'V' appears to be not positive definite.",
   "models.survreg.exponential-fixed-scale": "Exponential has a fixed scale, user specified value ignored",
+  "distributions.multivariate.corr-and-sigma": "both 'corr' and 'sigma' specified: ignoring 'sigma'",
+  "htest.polyserial.y-fewer-than-two-levels": "y has fewer than 2 levels",
+  "io.sasxpt.trailing-blanks-padding": "the blanks at the end of the file could be padding or rows of blank strings; they were read as padding",
+  "models.rlm.minimum-c": "'c' must be at least 1.548 and has been ignored",
+  "meta.rma-glmm.model-not-relevant": "Argument 'model' not relevant for this outcome measure.",
+  "meta.rma-glmm.experimental-measure": "The use of this 'measure' is experimental - treat results with caution.",
+  "meta.rma-mv.nonpositive-sampling-variance": "There are outcomes with non-positive sampling variances.",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
@@ -1012,6 +1019,7 @@ const warningPatterns: readonly WarningPattern[] = [
   { id: "models.aov-ez.singular-error-ssp", expression: /^The error SSP matrix of (.+) is (.+) \(or at the rounding level of the data\): no sphericity corrections \(the p-values are uncorrected\)$/, placeholders: [{ name: "term", kind: "text" }, { name: "value", kind: "numeric-text" }] },
   { id: "linalg.kappa.norm-fallback", expression: /^norm="([^"]+)" not available here; using norm="1"$/, placeholders: [{ name: "norm", kind: "identifier" }] },
   { id: "timeseries.structts.optim-convergence-problem", expression: /^possible convergence problem: 'optim' gave code = (\d+) and message ‘(.+)’$/, placeholders: [{ name: "code", kind: "integer" }, { name: "message", kind: "text" }] },
+  { id: "models.rlm.minimum-c", expression: /^'c' must be at least (.+) and has been ignored$/, placeholders: [{ name: "value", kind: "numeric-text" }] },
 ];
 
 export function warningPatternMatchCountForTest(message: string): number {
