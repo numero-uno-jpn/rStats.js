@@ -357,6 +357,13 @@ export const warningTemplates = {
   "htest.conover.ties-quantiles-corrected": "Ties are present. Quantiles were corrected for ties.",
   "htest.nemenyi.ties-pvalues-uncorrected": "Ties are present, p-values are not corrected.",
   "htest.nemenyi.ties-chisq-corrected": "Ties are present. Chi-sq was corrected for ties.",
+  "htest.mcreg.resampling-x-identical": "Resampling {method} regression: all x coordinates in subsample identical - regression coefficients undetermined!",
+  "htest.mcreg.resampling-x-or-y-identical": "Resampling {method} regression: x or y coordinates of all data points in subsample identical - regression coefficients undetermined!",
+  "htest.mcreg.analytical-intercept-undefined": "the analytical interval of the intercept is not defined for these data (too few distinct points or slopes): its limits are -Inf and Inf",
+  "htest.mcreg.analytical-slope-undefined": "the analytical interval of the slope is not defined for these data (too few distinct points or slopes): its limits are -Inf and Inf",
+  "htest.tost.standardized-difference-undefined": "the standard error and interval of the standardised difference are NaN: the correlation of the pairs is undefined where x or y is constant",
+  "models.loglin.nonconvergence": "algorithm did not converge",
+  "htest.multiple-comparisons.ties-z-quantiles-corrected": "Ties are present. z-quantiles were corrected for ties.",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
@@ -982,6 +989,8 @@ const warningPatterns: readonly WarningPattern[] = [
   { id: "models.rlm.deterministic-search-incomplete", expression: /^deterministic S search examined (\d+) of (\d+) elemental subsets; a high-breakdown start is not certified$/, placeholders: [{ name: "fields", kind: "integer" }, { name: "total", kind: "integer" }] },
   { id: "meta.observations-dropped-missing", expression: /^(\d+) observation\(s\) dropped due to missing values$/, placeholders: [{ name: "count", kind: "integer" }] },
   { id: "timeseries.ets.frequency-too-high", expression: /^I can't handle data with frequency greater than (\d+)\. Seasonality will be ignored\. Try stlf\(\) if you need seasonal forecasts\.$/, placeholders: [{ name: "count", kind: "integer" }] },
+  { id: "htest.mcreg.resampling-x-identical", expression: /^Resampling ([A-Za-z][A-Za-z0-9]*) regression: all x coordinates in subsample identical - regression coefficients undetermined!$/, placeholders: [{ name: "method", kind: "identifier" }] },
+  { id: "htest.mcreg.resampling-x-or-y-identical", expression: /^Resampling ([A-Za-z][A-Za-z0-9]*) regression: x or y coordinates of all data points in subsample identical - regression coefficients undetermined!$/, placeholders: [{ name: "method", kind: "identifier" }] },
 ];
 
 export function warningPatternMatchCountForTest(message: string): number {
