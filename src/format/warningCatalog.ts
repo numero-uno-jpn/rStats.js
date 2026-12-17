@@ -295,7 +295,6 @@ export const warningTemplates = {
   "htest.trend.ties": "Sample data with ties \np-value based on normal approximation. Specify nperm for permutation p-value.",
   "descriptive.qcc.geometric-skew": "The Geometric distribution is quite skewed, it is better to set conf at the required confidence level (0 < conf < 1) instead of as a multiplier of sigma.",
   "htest.tost.smd-bound-warning": "Warning: setting bound type to SMD produces biased results!",
-  "htest.tost.extreme-order-statistics": "extreme order statistics used as endpoints",
   "models.survival.infinite-restricted-mean": "the restricted mean is NaN: the largest time is infinite (give a finite 'rmean')",
   "internal.event.invalid-status": "Invalid status value, converted to NA",
   "causal.weightit.all-same-weights": "Weights are all the same and will not be trimmed.",
