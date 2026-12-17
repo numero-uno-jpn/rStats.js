@@ -208,7 +208,7 @@ describe("warning inventory baseline (WA6)", () => {
     const dictionaries = [enWarnings, jaWarnings, zhWarnings, koWarnings, esWarnings, deWarnings, frWarnings, ptWarnings];
     const ids = Object.keys(warningTemplates).sort();
     const names = (message: string) =>
-      [...new Set([...message.matchAll(/\\{([A-Za-z][A-Za-z0-9]*)\\}/g)].map((match) => match[1]!))].sort();
+      [...new Set([...message.matchAll(/\{([A-Za-z][A-Za-z0-9]*)\}/g)].map((match) => match[1]!))].sort();
     for (const dictionary of dictionaries) {
       expect(Object.keys(dictionary).sort()).toEqual(ids);
       for (const id of ids) {
