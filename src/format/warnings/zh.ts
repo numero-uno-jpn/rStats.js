@@ -374,7 +374,7 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "distributions.multivariate.corr-and-sigma": "同时指定了 '{first}' 和 '{second}'：忽略 '{ignored}'",
   "htest.polyserial.y-fewer-than-two-levels": "y 的水平少于 {count} 个",
   "io.sasxpt.trailing-blanks-padding": "文件末尾的空白可能是填充，也可能是空白字符串行；已将其作为填充读取",
-  "models.rlm.minimum-c": "' {argument}' 必须至少为 {value}；已忽略指定值",
+  "models.rlm.minimum-c": "'{argument}' 必须至少为 {value}；已忽略指定值",
   "meta.rma-glmm.model-not-relevant": "参数 '{argument}' 与此结局指标无关。",
   "meta.rma-glmm.experimental-measure": "'{measure}' 的使用仍属实验性质；请谨慎解读结果。",
   "meta.rma-mv.nonpositive-sampling-variance": "存在抽样方差非正的结局。",
