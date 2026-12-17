@@ -33,7 +33,7 @@ const api = Object.assign(Object.create(null), ...modules);
 api.api = api;
 const warnings = await import(pathToFileURL(resolve(process.cwd(), "dist/internal/warnings.js")).href);
 warnings.setWarningAuditCollector((message, source) => {
-  appendFileSync(auditPath, JSON.stringify({ message, source }) + "\\n", "utf8");
+  appendFileSync(auditPath, JSON.stringify({ message, source }) + "\n", "utf8");
 });
 
 const parsed = ts.createSourceFile(file, code, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
@@ -67,7 +67,7 @@ const transpiled = ts.transpileModule(body, {
 });
 const errors = (transpiled.diagnostics ?? []).filter((d) => d.category === ts.DiagnosticCategory.Error);
 if (errors.length) {
-  throw new Error(errors.map((d) => ts.flattenDiagnosticMessageText(d.messageText, "\\n")).join("\\n"));
+  throw new Error(errors.map((d) => ts.flattenDiagnosticMessageText(d.messageText, "\\n")).join("\n"));
 }
 const previousHandler = typeof api.setWarningHandler === "function" ? api.setWarningHandler(null) : null;
 const log = console.log;
@@ -76,7 +76,7 @@ console.log = () => {};
 console.warn = () => {};
 try {
   const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-  await new AsyncFunction("scope", `with (scope) {\\n${transpiled.outputText}\\n}`)(scope);
+  await new AsyncFunction("scope", `with (scope) {\n${transpiled.outputText}\n}`)(scope);
 } finally {
   console.log = log;
   console.warn = warn;
@@ -127,7 +127,7 @@ describe("TSDoc warning coverage (one isolated Node process per example)", () =>
           const code = codeBlocks(commentText(tag.comment));
           if (code.supported.length === 0 && code.unsupported.length === 0) continue;
           const line = parsed.getLineAndCharacterOfPosition(tag.pos).line + 1;
-          const label = `${relative(root, file).replaceAll("\\\\", "/")}:${line}`;
+          const label = `${relative(root, file).replaceAll("\\", "/")}:${line}`;
           if (code.unsupported.length > 0) {
             failures.push(`${label}: unsupported fenced language(s): ${code.unsupported.join(", ")}`);
           }
@@ -138,7 +138,7 @@ describe("TSDoc warning coverage (one isolated Node process per example)", () =>
             cwd: root,
             env: process.env,
             input: JSON.stringify({
-              code: code.supported.join("\\n\\n"),
+              code: code.supported.join("\n\n"),
               file,
               auditPath,
             }),
