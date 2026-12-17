@@ -327,4 +327,7 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "models.sandwich.hc-unstable-hat-values": "{type} の共分散行列は、ハット値が {value} に近い場合に数値的に不安定です ({value} と等しい場合は未定義です)。観測番号: {observations}",
   "models.lmer.zero-eigenvalues": "モデルが収束していない可能性があります。0 に近い固有値が {count} 個あります: {message}",
   "models.lmer.zero-eigenvalue": "モデルが収束していない可能性があります。0 に近い固有値が {count} 個あります: {message}",
+  "models.rq.non-positive-fis": "非正の fis が {count} 個あります",
+  "models.rlm.deterministic-search-incomplete": "決定論的 S 探索では {fields}/{total} 個の要素部分集合を調べましたが、高い破綻点を持つ初期値は保証されません",
+  "meta.observations-dropped-missing": "欠損値のため {count} 件の観測値を除外しました",
 };
