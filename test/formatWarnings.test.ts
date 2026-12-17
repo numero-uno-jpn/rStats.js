@@ -936,4 +936,28 @@ describe("translateWarning", () => {
     }
   });
 
+
+  it("translates mcreg resampling, TOST, log-linear, and tie warnings", () => {
+    const messages = [
+      "Resampling Deming regression: all x coordinates in subsample identical - regression coefficients undetermined!",
+      "Resampling PBequi regression: x or y coordinates of all data points in subsample identical - regression coefficients undetermined!",
+      "the analytical interval of the intercept is not defined for these data (too few distinct points or slopes): its limits are -Inf and Inf",
+      "the analytical interval of the slope is not defined for these data (too few distinct points or slopes): its limits are -Inf and Inf",
+      "the standard error and interval of the standardised difference are NaN: the correlation of the pairs is undefined where x or y is constant",
+      "algorithm did not converge",
+      "Ties are present. z-quantiles were corrected for ties.",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        if (message.includes("Deming")) expect(translated).toContain("Deming");
+        if (message.includes("PBequi")) expect(translated).toContain("PBequi");
+        if (message.includes("-Inf")) expect(translated).toContain("-Inf");
+        if (message.includes("Inf and Inf")) expect(translated).toContain("Inf");
+      }
+    }
+  });
+
 });
