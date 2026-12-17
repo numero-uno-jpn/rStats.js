@@ -417,7 +417,7 @@
   "ScheffePostHocResult.names#summary": {
     "hash": "2112095a7a1f",
     "en": "The contrasts' names: \"j-i\" for a pair (later level minus earlier), else the positive levels, \"-\", the negative ones.",
-    "ja": "対比の名前です。組の場合は `\"j-i\"` (後の水準から前の水準を引いたもの)、それ以外は正の係数の水準、`\"-\"`、負の係数の水準を並べたものです。"
+    "ja": "対比の名前です。組の場合は \"j-i\" (後の水準から前の水準を引いたもの)、それ以外は正の係数の水準、\"-\"、負の係数の水準を並べたものです。"
   },
   "ScheffePostHocResult.pValue#summary": {
     "hash": "e085c2722a49",
