@@ -1,9 +1,15 @@
 import { spawnSync } from "node:child_process";
-import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
+import { mkdirSync, writeFileSync, readFileSync, readdirSync, unlinkSync } from "node:fs";
+import { basename, dirname, resolve } from "node:path";
 
 const output = resolve(process.argv[2] ?? "experiments/w147/a/runtime-warning-capture.jsonl");
 mkdirSync(dirname(output), { recursive: true });
+const outputDirectory = dirname(output);
+const outputName = basename(output);
+const workerPrefix = `${outputName}.`;
+for (const name of readdirSync(outputDirectory)) {
+  if (name.startsWith(workerPrefix) && name.endsWith(".jsonl")) unlinkSync(resolve(outputDirectory, name));
+}
 writeFileSync(output, "", "utf8");
 const env = { ...process.env, RSTATS_WARNING_AUDIT_PATH: output };
 const npm = process.platform === "win32" ? "npm.cmd" : "npm";
@@ -20,12 +26,16 @@ const docs = build.status === 0
       cwd: process.cwd(), env, stdio: "inherit",
     })
   : { status: 1 };
-const lines = readFileSync(output, "utf8").split(/\r?\n/).filter(Boolean);
-const unique = new Set(lines.map((line) => {
-  const item = JSON.parse(line);
-  return JSON.stringify([item.source, item.message]);
-}));
-process.stdout.write(`Captured ${lines.length} warning emissions (${unique.size} distinct source/message pairs).\n`);
+const captureFiles = [output, ...readdirSync(outputDirectory)
+  .filter((name) => name.startsWith(workerPrefix) && name.endsWith(".jsonl"))
+  .map((name) => resolve(outputDirectory, name))];
+const records = captureFiles.flatMap((path) => readFileSync(path, "utf8").split(/\\r?\\n/).filter(Boolean).map((line) => JSON.parse(line)));
+const unique = new Map();
+for (const item of records) unique.set(JSON.stringify([item.source, item.message]), item);
+const ordered = [...unique.values()].sort((a, b) => String(a.source).localeCompare(String(b.source)) || String(a.message).localeCompare(String(b.message)));
+writeFileSync(output, ordered.map((item) => JSON.stringify(item)).join("\\n") + (ordered.length ? "\\n" : ""), "utf8");
+for (const path of captureFiles.slice(1)) unlinkSync(path);
+process.stdout.write(`Captured ${records.length} warning emissions (${ordered.length} distinct source/message pairs).\\n`);
 process.stdout.write(`Capture: ${output}\n`);
 const validation = run(["test", "--", "test/warningAudit.validate.test.ts"], { RSTATS_WARNING_AUDIT_VALIDATE: "1" });
 if (build.status !== 0 || full.status !== 0 || docs.status !== 0 || validation.status !== 0) process.exitCode = 1;
