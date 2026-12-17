@@ -617,7 +617,7 @@
   "GlmSummary.aic#summary": {
     "hash": "c2302a7f22b4",
     "en": "AIC of the fit (NaN for quasi families).",
-    "ja": ""
+    "ja": "当てはめの AIC です (準分布族では NaN)。"
   },
   "GlmSummary.coefNames#summary": {
     "hash": "d0204ebd9d17",
@@ -637,12 +637,12 @@
   "GlmSummary.deviance#summary": {
     "hash": "52f47934bbcf",
     "en": "Residual deviance, copied from the fit.",
-    "ja": ""
+    "ja": "残差逸脱度です。当てはめ結果からコピーされます。"
   },
   "GlmSummary.dfNull#summary": {
     "hash": "1f1151470fd6",
     "en": "Degrees of freedom of the null deviance.",
-    "ja": ""
+    "ja": "帰無逸脱度の自由度です。"
   },
   "GlmSummary.dfResidual#summary": {
     "hash": "a265af92ef8a",
@@ -662,17 +662,17 @@
   "GlmSummary.family#summary": {
     "hash": "d8b3e14692c1",
     "en": "The fitted family's name.",
-    "ja": ""
+    "ja": "当てはめた分布族の名前です。"
   },
   "GlmSummary.iter#summary": {
     "hash": "432654879d66",
     "en": "Number of iterations used by the fit.",
-    "ja": ""
+    "ja": "当てはめに使用した反復回数です。"
   },
   "GlmSummary.nullDeviance#summary": {
     "hash": "db4004707223",
     "en": "Deviance of the null model, copied from the fit.",
-    "ja": ""
+    "ja": "帰無モデルの逸脱度です。当てはめ結果からコピーされます。"
   },
   "GlmSummary.pValue#summary": {
     "hash": "3c501f256ae5",
