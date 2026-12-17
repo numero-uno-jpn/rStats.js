@@ -319,4 +319,8 @@ export const ptWarnings: Readonly<Record<string, string>> = {
   "linalg.matrix.length-dimensions": "o comprimento dos dados não corresponde ao tamanho da matriz: [{value} != {count} x {total}]",
   "linalg.bind.rows-length-mismatch": "o número de linhas do resultado não é múltiplo do comprimento do vetor (argumento {iteration})",
   "linalg.bind.columns-length-mismatch": "o número de colunas do resultado não é múltiplo do comprimento do vetor (argumento {iteration})",
+  "models.contrasts.variable-absent": "a variável '{parameter}' está ausente; o seu contraste será ignorado",
+  "models.warning.prefixed": "{term}: {message}",
+  "models.clm.gradient-nonconvergence": "o modelo não convergiu (|grad| máximo = {value}, tolerância = {ratio})",
+  "models.clm.degenerate-hessian": "o modelo não convergiu porque a matriz hessiana é degenerada e tem valores próprios negativos",
 };
