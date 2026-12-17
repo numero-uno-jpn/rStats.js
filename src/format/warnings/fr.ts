@@ -314,4 +314,9 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "linalg.lu.exact-singular-matrix": "Routine LAPACK '{method}' : la matrice est exactement singulière, U[i,i]={value}, i={iteration}",
   "models.warning.counted": "{count} avertissement(s) : {message}",
   "models.mixed.predictor-scale-warning": "Certaines variables explicatives ont des échelles très différentes : envisagez de les remettre à l’échelle.\nVous pouvez également utiliser (g)lmerControl(autoscale = TRUE) pour améliorer la stabilité numérique.",
+  "linalg.matrix.length-rows": "la longueur des données [{value}] n’est ni un sous-multiple ni un multiple du nombre de lignes [{count}]",
+  "linalg.matrix.length-columns": "la longueur des données [{value}] n’est ni un sous-multiple ni un multiple du nombre de colonnes [{count}]",
+  "linalg.matrix.length-dimensions": "la longueur des données ne correspond pas à la taille de la matrice : [{value} != {count} x {total}]",
+  "linalg.bind.rows-length-mismatch": "le nombre de lignes du résultat n’est pas un multiple de la longueur du vecteur (argument {iteration})",
+  "linalg.bind.columns-length-mismatch": "le nombre de colonnes du résultat n’est pas un multiple de la longueur du vecteur (argument {iteration})",
 };
