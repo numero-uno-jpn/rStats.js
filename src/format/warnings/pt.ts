@@ -325,4 +325,6 @@ export const ptWarnings: Readonly<Record<string, string>> = {
   "models.clm.degenerate-hessian": "o modelo não convergiu porque a matriz hessiana é degenerada e tem valores próprios negativos",
   "models.sandwich.hc-singular-hat-values": "as covariâncias {type} são (quase) singulares porque os valores hat estão próximos de {value} (observações: {observations})",
   "models.sandwich.hc-unstable-hat-values": "as covariâncias {type} são numericamente instáveis quando os valores hat estão próximos de {value} (não definidas se forem exatamente {value}); observações: {observations}",
+  "models.lmer.zero-eigenvalues": "O modelo pode não ter convergido: {count} valores próprios estão próximos de zero: {message}",
+  "models.lmer.zero-eigenvalue": "O modelo pode não ter convergido: {count} valor próprio está próximo de zero: {message}",
 };
