@@ -55,3 +55,18 @@ Branch dev/w147-num (worktree .claude/worktrees/w147num), from dd0b8ce94. Scratc
   fitted columns). Matches geepack to 1e-15.
 - Tests: naaction143review (the nls case updated from NaN to R's values; new geeglm and nls cases). 29 nls/gee test
   files pass. D1447 and D1448 rewritten, classification matched.
+
+## 3. aovEz: factor names that are not syntactic (`__proto__`)
+
+- Reproduced (c3-proto.mts): with a between factor `__proto__` (an own column, Object.create(null) data) aovEz
+  failed with "invalid formula: unexpected '_'" (the formula parser takes syntactic names only); the bdata assignment
+  `bdata[b] = ...` set the prototype instead of a column.
+- R probe 03-aovez-names.R: afex accepts `__proto__`, "my grp", "_g", "1g", "g-h" and backquotes them in the row
+  names (`` `__proto__` ``, "`__proto__`:t"); the F and p are those of the syntactic name.
+- Fix: factorAliases: a name that is not syntactic (formulaExpr's NAME, R's reserved words) gets an alias `.f1`,
+  `.f2`, ... (none of the factors' names) in the between data, the within cells, the formulas, contrasts and levels;
+  the term labels are displayed back in R's backquotes (backquote and backslash escaped). Data frames built with
+  Object.fromEntries (own properties, `__proto__` safe). `observed` given by a factor's name is compared with its
+  displayed name. Syntactic names: no change (the same labels).
+- Tests: test/aovEz.test.ts (names __proto__, space, _, digit, -; between only; a within factor "time point"):
+  tables equal to the syntactic name's, row names as afex's. 14 aovEz test files pass.
