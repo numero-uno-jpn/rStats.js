@@ -179,4 +179,10 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "io.delim.utf16-bom-encoding": "El texto se leyó como {encoding} según su marca de orden de bytes",
   "io.delim.shift-jis-read-auto": "El texto se leyó como Shift_JIS (no es UTF-8 válido); si no es japonés (por ejemplo, chino o coreano), indique su codificación (\"GB18030\", \"Big5\", \"EUC-KR\").",
   "io.delim.euc-jp-read-auto": "El texto se leyó como EUC-JP (no es UTF-8 válido y se ajusta mejor a EUC-JP que a Shift_JIS); si no es japonés (por ejemplo, chino o coreano), indique su codificación (\"GB18030\", \"Big5\", \"EUC-KR\").",
+  "meta.rma-mv.r-matrix-extra-levels": "No hay datos para algunas filas/columnas de la matriz 'R' correspondientes a '{term}'.",
+  "meta.rma-mv.single-level-random-factor": "Se encontraron factores de un solo nivel en 'random'. Los valores correspondientes de 'sigma2' se fijaron en 0.",
+  "meta.rma-mv.one-row-na-omitted": "Se omitió 1 fila con NA del ajuste del modelo.",
+  "meta.rma-mv.rows-na-omitted": "Se omitieron {count} filas con NA del ajuste del modelo.",
+  "meta.rma-mh.one-study-na-omitted": "Se omitió 1 estudio con NA del ajuste del modelo.",
+  "meta.rma-mh.studies-na-omitted": "Se omitieron {count} estudios con NA del ajuste del modelo.",
 };
