@@ -327,4 +327,7 @@ export const enWarnings: Readonly<Record<string, string>> = {
   "models.sandwich.hc-unstable-hat-values": "{type} covariances are numerically unstable for hat values close to {value} (and undefined if exactly {value}) as for observation(s) {observations}",
   "models.lmer.zero-eigenvalues": "Model may not have converged with {count} eigenvalues close to zero: {message}",
   "models.lmer.zero-eigenvalue": "Model may not have converged with {count} eigenvalue close to zero: {message}",
+  "models.rq.non-positive-fis": "{count} non-positive fis",
+  "models.rlm.deterministic-search-incomplete": "deterministic S search examined {fields} of {total} elemental subsets; a high-breakdown start is not certified",
+  "meta.observations-dropped-missing": "{count} observation(s) dropped due to missing values",
 };
