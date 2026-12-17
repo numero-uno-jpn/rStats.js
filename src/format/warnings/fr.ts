@@ -110,4 +110,12 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "models.splines.outside-boundary-knots": "Certaines valeurs de 'x' au-delà des nœuds de bord peuvent produire des bases mal conditionnées",
   "models.survreg.invalid-status-na": "Valeur de status invalide, convertie en NA",
   "models.survreg.invalid-interval-na": "Intervalle invalide : start > stop ; NA créé",
+  "models.bradley-terry.saturated-abilities": "Les aptitudes des joueurs sont saturées ; cela équivaut à ajuster chaque aptitude séparément.",
+  "models.bradley-terry.predictors-no-random-effects": "L’aptitude est modélisée par des prédicteurs, mais sans effets aléatoires",
+  "models.glm-family.noninteger-binomial-counts": "Des effectifs non entiers dans un GLM binomial !",
+  "models.glm-family.noninteger-binomial-successes": "Le nombre de succès n’est pas entier dans un GLM binomial !",
+  "models.lmer-anova.generic-names": "Impossible de trouver les noms des modèles ; des noms génériques ont été attribués",
+  "models.lmer-anova.mixed-reml": "Certains modèles ont été ajustés avec REML = TRUE et d’autres non",
+  "models.multinom.separation-no-maximum": "Les probabilités ajustées valent numériquement 0 ou 1 : le maximum de vraisemblance n’existe pas (données séparées).",
+  "models.multinom.newton-nonconvergence": "Les itérations de Newton n’ont pas convergé : le maximum de vraisemblance peut ne pas exister (données séparées).",
 };
