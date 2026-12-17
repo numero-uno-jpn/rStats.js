@@ -389,4 +389,9 @@ export const ptWarnings: Readonly<Record<string, string>> = {
   "smoothing.supsmu.nonfinite-observation-deleted": "Foi removida 1 observação com NA, NaN ou Inf",
   "multivariate.cmdscale.insufficient-positive-eigenvalues": "apenas {count} dos primeiros {total} valores próprios são superiores a {value}",
   "meta.discomb.components-not-identifiable": "Os seguintes componentes não são identificáveis de forma única: {names}",
+  "numerics.integrate.nan-replaced-positive": "NA/NaN foi substituído pelo valor positivo máximo",
+  "numerics.integrate.inf-replaced-positive": "Inf foi substituído pelo valor positivo máximo",
+  "numerics.integrate.neg-inf-replaced-negative": "-Inf foi substituído pelo valor negativo mínimo",
+  "numerics.integrate.not-converged-one-iteration": "_NOT_ não convergiu em 1 iteração",
+  "numerics.integrate.not-converged-iterations": "_NOT_ não convergiu em {count} iterações",
 };
