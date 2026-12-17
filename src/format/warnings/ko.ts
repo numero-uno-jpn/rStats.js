@@ -364,4 +364,11 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "timeseries.structts.optim-convergence-problem": "수렴 문제가 있을 수 있습니다: 'optim'이 코드 {code}, 메시지 ‘{message}’를 반환했습니다",
   "descriptive.omega.ultra-heywood": "ultra-Heywood 사례가 감지되었습니다. 결과를 주의 깊게 확인하십시오",
   "descriptive.omega.one-factor-not-meaningful": "요인이 하나인 경우 Omega_h와 Omega_asymptotic은 의미가 없습니다",
+  "meta.metagen.zero-seTE-replaced": "seTE의 0 값을 NA로 대체했습니다",
+  "models.nls.iteration-limit": "반복 횟수 한도를 초과했습니다. 비선형 적합이 수렴하지 않았습니다",
+  "models.nls.step-factor-minimum": "스텝 계수가 minFactor보다 작아졌습니다",
+  "multivariate.princomp.x-and-covmat": "'x'와 'covmat'이 모두 제공되어 'x'를 무시합니다",
+  "models.polr.rank-deficient-design": "설계 행렬의 계수가 부족한 것으로 보여 일부 계수를 제거합니다",
+  "meta.rma.mv.v-not-positive-definite": "'V'가 양의 정부호가 아닌 것으로 보입니다",
+  "models.survreg.exponential-fixed-scale": "지수분포의 척도는 고정되어 있으며 사용자가 지정한 값은 무시됩니다",
 };
