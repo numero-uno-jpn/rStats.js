@@ -42,8 +42,10 @@ describe("1.47.0 format display additions", () => {
     expect(result.est.every((row) => Number.isNaN(row[3]!))).toBe(true);
     expect(result.var.every((row) => Number.isNaN(row[3]!))).toBe(true);
     expect(result.est.every((row) => Number.isNaN(row[0]!) === false)).toBe(true);
+    // NA at 20 for every curve and at 10 for group A's curves (A's last observed time is 9; R's timepoints gives NA
+    // beyond a curve's observation): 6 in est and 6 in var (Claude, check-7)
     const expectedNa = [...result.est, ...result.var].flat().filter(Number.isNaN).length;
-    expect(expectedNa).toBe(8);
+    expect(expectedNa).toBe(12);
     expect(format(result).match(/NA/g)).toHaveLength(expectedNa);
     const tables = toBlocks(result).filter((block) => block.type === "table");
     expect(tables).toHaveLength(2);
