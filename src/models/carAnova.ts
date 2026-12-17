@@ -76,6 +76,7 @@ function addedSS(fit: LmFormulaResult, base: number[], added: number[], k: numbe
  * warning.
  *
  * @param fit A fit from {@link lm} with a formula.
+ *
  * @param options See {@link AnovaOptions}.
  *
  * @example

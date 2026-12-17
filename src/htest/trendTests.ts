@@ -294,6 +294,7 @@ function tiedVariance(groupSizes: readonly number[], all: readonly number[]): nu
  *
  * @param x The values.
  * @param g Group labels, parallel to `x`, in the order of the alternative.
+ *
  * @param options See {@link JonckheereTestOptions}.
  *
  * @example

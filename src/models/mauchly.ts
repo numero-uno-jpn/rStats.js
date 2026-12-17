@@ -120,6 +120,7 @@ export function contrastCrossprod(S: DDMatrix, mcols: number[][], xcols: number[
  * `mauchly.test(lm(y ~ 1), X = ~1)` and its variants (`group` for `lm(y ~ group)`, `M`, `X`, `idata`).
  *
  * @param y One row per subject, one column per measurement.
+ *
  * @param options See {@link MauchlyTestOptions}.
  *
  * @example

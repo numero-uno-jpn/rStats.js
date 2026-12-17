@@ -245,6 +245,7 @@ export function checkPooledVariance(df: number, ssWithin: number): void {
  *
  * @param x Response values.
  * @param g Group labels, parallel to `x` (groups in the order of the sorted labels).
+ *
  * @param options See {@link KwAllPairsDunnTestOptions}.
  *
  * @example
