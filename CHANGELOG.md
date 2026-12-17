@@ -1,5 +1,12 @@
 # Changelog
 
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
+they are listed under **Breaking** for each release. From 1.0.0 the project follows
+[Semantic Versioning](https://semver.org/).
+
 ## 1.47.0 - Unreleased
 
 ### Added
@@ -13,14 +20,6 @@
 - `format()` displays `timepoints()` results as separate estimate and variance tables, preserving the numeric result and rendering its NaN cells as `NA` only in the display.
 - `metainf()` and `metacum()` results retain the actual usable-study count for each step; `format()` uses it in cumulative labels and prints heterogeneity fields as `.` when fewer than two studies are usable.
 - `CoxphResult` retains the confidence level used to calculate its exponentiated coefficient intervals so `report()` does not assume 95%.
-
-
-All notable changes to this project are documented here. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
-
-While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
-they are listed under **Breaking** for each release. From 1.0.0 the project follows
-[Semantic Versioning](https://semver.org/).
 
 ## 1.46.0 - 2026-12-17
 
