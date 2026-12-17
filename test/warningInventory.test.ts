@@ -88,6 +88,20 @@ describe("warning inventory baseline (WA6)", () => {
       "'rlm' failed to converge in {iterations} steps",
     ]);
     expect(Object.values(warningTemplates).every((message) => sourceMessages.has(message) || concatenatedMessages.has(message))).toBe(true);
+
+    const sourceFragments = new Set([
+      "Propensity scores numerically equal to 0 or 1 were estimated, indicating perfect separation. These ",
+      'accuracy loss in conversion from "',
+      "geeglm did not converge in ",
+      "profile confidence limits are unavailable for parameter '",
+      "profile confidence limit could not be found for '",
+      "'rlm' failed to converge in ",
+    ]);
+    const unclassifiedLiterals = [...sourceMessages].filter(
+      (message) => !Object.values(warningTemplates).includes(message) && !sourceFragments.has(message),
+    );
+    expect(unclassifiedLiterals).toEqual([]);
+    expect([...sourceFragments].filter((message) => !sourceMessages.has(message))).toEqual([]);
   });
 
   it("keeps the audited source-position inventory complete and internally consistent", () => {
