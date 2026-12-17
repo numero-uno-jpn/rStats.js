@@ -926,3 +926,13 @@
 - TypeScript / Vitest は未実施。累計59 IDを登録し、残り56 shape・168種類は未登録。A は未完了。
 - 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
 - クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/descriptive/omega.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-98: NLS / meta / multivariate 警告を追加
+
+- `src/meta/metagen.ts` (行 363) の seTE ゼロ値置換警告、`src/models/nls.ts` (行 586・690) の反復上限・step factor 下限警告を固定文として追加した。
+- `src/multivariate/princomp.ts` (行 301) の x / covmat 同時指定警告、`src/models/polr.ts` (行 746) の rank-deficient design 警告、`src/meta/rmaMv.ts` (行 1195) の V 非正定値警告、`src/models/survreg.ts` (行 1530) の Exponential 固定尺度警告を追加した。
+- 7 ID を8辞書に追加し、`test/formatWarnings.test.ts` に7つの固定文の全 locale 試験を追加した。runtime 監査由来 ID は66件。
+- TypeScript / Vitest は未実施。累計66 IDを登録し、残り49 shape・161種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/meta/metagen.ts`、`src/models/nls.ts`、`src/multivariate/princomp.ts`、`src/models/polr.ts`、`src/meta/rmaMv.ts`、`src/models/survreg.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
