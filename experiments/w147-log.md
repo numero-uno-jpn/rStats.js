@@ -83,3 +83,10 @@
 - 監査 2 回目 (7c565e82 の前、af235c07): 全試験 Node 24 1148 ファイル 13428 件すべて通過、TSDoc の例 748 個実行・4 個除外・失敗 0、照合は未登録 227 種類で失敗 (① 待ち)。
 - 全体の試験 Node 22: 既知の precleanroomBits の 4 件だけ失敗 (1146 ファイル通過)。
 - Linux (Node 24・22): forecastFromArimaStats・tsEdge120・format-w147・report-w147・guide12・formatWarnings・warningInventory・forecastArima の 8 ファイル通過。differences check ok、demo-examples --check ok、api-ja stale 0。README (英日)・llms.txt・手引きの目次に 1.47.0 の機能。
+
+## 2026-12-18 — 完成版の計画 (セッション 87 の続き)
+
+- ユーザー: 1.47.x を当面の完成版に。分かっていてやっていない所・保留をすべて。棚卸し (Explore 3 体) から計画 briefs/w147/completion-plan.ja.md (W0〜W10)。
+  範囲: 誤り・文書・訳 + UNRESOLVED 50 + 網羅の残り + spec の欄 + rstats-ui、決定済みはすべて見直す、小さな機能と R への報告は入れ、大きな新分野は入れない、
+  全部まとめて 1.47.0 (rstats-ui 0.3.0 と)、担当は分担。見直しの表 briefs/w147/completion-triage.ja.md は推奨どおりに決定。
+- W0: chatgpt/w147-a2 (cc84f39f) を push、① への依頼文 experiments/w147/request-audit-a.ja.md。

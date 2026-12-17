@@ -2,7 +2,7 @@
 
 計画 [completion-plan.ja.md](completion-plan.ja.md) の W7 (決定済みの項目の見直し) と W8 (決定で外した小さな機能) のうち、
 入れるか外すかの判断が要るものの表。大きさは S (1 時間まで)・M (半日〜1 日)・L (数日)。**推奨**の欄が Claude の案で、
-ユーザーの確認の後にこの表を決定とする。
+**ユーザーの確認 (2026-12-18): 推奨どおりに決定。**
 
 ## 1. 差異の DB の「対応しない」35 件 (differences/ の classification = unsupported)
 
