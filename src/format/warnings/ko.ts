@@ -371,4 +371,11 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "models.polr.rank-deficient-design": "설계 행렬의 계수가 부족한 것으로 보여 일부 계수를 제거합니다",
   "meta.rma.mv.v-not-positive-definite": "'V'가 양의 정부호가 아닌 것으로 보입니다",
   "models.survreg.exponential-fixed-scale": "지수분포의 척도는 고정되어 있으며 사용자가 지정한 값은 무시됩니다",
+  "distributions.multivariate.corr-and-sigma": "'corr'와 'sigma'가 모두 지정되어 'sigma'를 무시합니다",
+  "htest.polyserial.y-fewer-than-two-levels": "y의 수준이 2개보다 적습니다",
+  "io.sasxpt.trailing-blanks-padding": "파일 끝의 공백은 패딩 또는 빈 문자열 행일 수 있으며, 패딩으로 읽었습니다",
+  "models.rlm.minimum-c": "'c'는 {value} 이상이어야 하므로 지정된 값을 무시했습니다",
+  "meta.rma-glmm.model-not-relevant": "이 결과 측정값에는 'model' 인수가 관련되지 않습니다",
+  "meta.rma-glmm.experimental-measure": "'measure'의 사용은 실험적입니다. 결과를 주의해서 해석하십시오",
+  "meta.rma-mv.nonpositive-sampling-variance": "표본 분산이 0 이하인 결과가 있습니다",
 };
