@@ -305,4 +305,9 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "models.clm.singular-hessian-relative-not-met": "(1) Hessian 在数值上是奇异的：参数无法唯一确定\n附加信息：满足了绝对收敛标准，但未满足相对标准",
   "models.glm-nb.alternation-limit": "已达到交替迭代上限",
   "models.clm.non-increasing-thresholds": "并非所有阈值都递增：拟合结果无效。",
+  "models.clm.scale-gradient-nonconvergence": "{term}: 模型未能收敛 (最大 |grad| = {value}, 容差 = {ratio})",
+  "models.levels.unknown-key": "levels 的键 '{parameter}' 既不是数据列，也不是公式变量，因此未使用",
+  "htest.chisq.approximation-may-be-incorrect": "卡方近似可能不正确",
+  "htest.fisher.mean-relative-difference": "平均相对差异: {value}",
+  "htest.fisher.mean-absolute-difference": "平均绝对差异: {value}",
 };
