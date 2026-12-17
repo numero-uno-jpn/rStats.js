@@ -330,4 +330,10 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "models.rq.non-positive-fis": "{count} fis non positifs",
   "models.rlm.deterministic-search-incomplete": "la recherche S déterministe a examiné {fields} des {total} sous-ensembles élémentaires ; un point de départ à haut point de rupture n’est pas certifié",
   "meta.observations-dropped-missing": "{count} observations ont été supprimées en raison de valeurs manquantes",
+  "linalg.chol.rank-deficient-not-positive": "la matrice est de rang déficient ou n’est pas définie positive",
+  "multivariate.class-intervals.jittering": "ajout de jitter dans bclust",
+  "meta.netmeta.missing-te": "Les comparaisons avec TE / seTE manquant ou seTE égal à 0 ne sont pas prises en compte dans la méta-analyse en réseau.",
+  "multivariate.dist.na-coercion": "Des NA ont été introduits lors de la coercition",
+  "timeseries.ets.frequency-too-high": "Impossible de traiter des données dont la fréquence dépasse {count}. La saisonnalité sera ignorée. Essayez stlf() pour des prévisions saisonnières.",
+  "timeseries.ets.not-enough-data-for-damping": "Données insuffisantes pour utiliser l’amortissement",
 };
