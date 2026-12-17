@@ -145,7 +145,8 @@
     "spec:coverage": "npm run spec:inventory && node scripts/rstats-cs/report-public-api-coverage.mjs",
     "spec:scaffold": "npm run spec:ui-metadata && node scripts/rstats-cs/scaffold.mjs",
     "spec:ui-metadata": "npm run spec:inventory && node scripts/rstats-cs/ajv-validate.mjs spec/rstats-cs/schema/ui-presets.schema.json spec/rstats-cs/ui-presets.json && node scripts/rstats-cs/build-ui-metadata.mjs && node scripts/rstats-cs/ajv-validate.mjs spec/rstats-cs/schema/ui-api-metadata.schema.json spec/rstats-cs/generated/ui-api-metadata.json",
-    "spec:ui-gaps": "npm run spec:ui-metadata && node scripts/rstats-cs/report-ui-metadata-gaps.mjs"
+    "spec:ui-gaps": "npm run spec:ui-metadata && node scripts/rstats-cs/report-ui-metadata-gaps.mjs",
+    "warning:audit": "node scripts/warnings/collect-runtime.mjs"
   },
   "engines": {
     "node": ">=22"
