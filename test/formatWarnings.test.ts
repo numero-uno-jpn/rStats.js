@@ -527,6 +527,16 @@ describe("translateWarning", () => {
     }
   });
 
+  it("translates left and right spline boundary-knot warnings", () => {
+    for (const message of [
+      "all interior knots match left boundary knot",
+      "all interior knots match right boundary knot",
+    ]) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) expect(translateWarning(message, locale)).not.toBe(message);
+    }
+  });
+
   it("translates a catalogued warning in every built-in locale", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
