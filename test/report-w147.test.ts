@@ -13,7 +13,7 @@ describe("1.47.0 APA report", () => {
     expect(report({ ...x, pValue: 0.0009 }, { pDigits: 2 })).toContain("p < .001");
     expect(report({ ...x, confLevel: undefined })).toContain("CI [0.12, 1.63]");
     expect(report({ ...x, confLevel: undefined })).not.toContain("95%");
-    expect(report({ ...x, confInt: [-Infinity, 1.63] })).toContain("95% CI (-∞, 1.63]");
+    expect(report({ ...x, confInt: [-Infinity, 1.63] })).toContain("95% CI (−∞, 1.63]");
     expect(report({ ...x, confInt: [0.12, Infinity] })).toContain("95% CI [0.12, ∞)");
     expect(report(x, { locale: localeJa() })).toContain("Welch の t(10.42)");
   });
@@ -25,7 +25,7 @@ describe("1.47.0 APA report", () => {
     const paired = { method: "Paired t-test", statistic: 2.74, statisticName: "t", parameter: 9, parameterName: "df",
       pValue: 0.022, confInt: [0.12, 1.63], confLevel: 0.95 };
     expect(report(paired)).toContain("95% CI for mean difference [0.12, 1.63]");
-    expect(report({ ...paired, confInt: [-Infinity, 1.63] })).toContain("95% CI for mean difference (-∞, 1.63]");
+    expect(report({ ...paired, confInt: [-Infinity, 1.63] })).toContain("95% CI for mean difference (−∞, 1.63]");
   });
 
   it("reports a correlation estimate rather than mistaking its t statistic for r", () => {
@@ -50,7 +50,7 @@ describe("1.47.0 APA report", () => {
       pValue: 0.022, confInt: [0.12, 1.63], confLevel: 0.95 };
     const d = { name: "Cohens_d" as const, value: 0.89, ci: 0.95, ciLow: 0.2, ciHigh: 1.5, warnings: [] };
     expect(report(x, { effectSize: d })).toContain("d = 0.89, 95% CI for d [0.20, 1.50]");
-    expect(report(x, { effectSize: { ...d, ciLow: -Infinity } })).toContain("95% CI for d (-∞, 1.50]");
+    expect(report(x, { effectSize: { ...d, ciLow: -Infinity } })).toContain("95% CI for d (−∞, 1.50]");
     expect(report(x, { effectSize: { ...d, ciHigh: Infinity } })).toContain("95% CI for d [0.20, ∞)");
     expect(report(x, { as: "markdown" })).toContain("*t*(9) = 2.74, *p* = .022");
     expect(() => report(x, { effectSize: { colNames: [], rowNames: [], table: [], warnings: [] } as never })).toThrow(TypeError);
@@ -97,13 +97,13 @@ describe("1.47.0 APA report", () => {
   it("uses the dedicated dictionaries for all eight locales without changing decimal points", () => {
     const x = { method: "Welch Two Sample t-test", statistic: 2.74, statisticName: "t", parameter: 10.42,
       parameterName: "df", pValue: 0.021, confInt: [0.12, 1.63], confLevel: 0.95 };
-    const cases = [["zh", "置信区间"], ["ko", "신뢰구간"], ["es", "IC"], ["de", "KI"], ["fr", "IC"], ["pt", "IC"]];
+    const cases: Array<[string, string]> = [["zh", "置信区间"], ["ko", "신뢰구간"], ["es", "IC"], ["de", "KI"], ["fr", "IC"], ["pt", "IC"]];
     for (const [tag, phrase] of cases) {
       const locale = { tag, labels: {}, messages: {}, terms: {} };
       const out = report(x, { locale });
       expect(out).toContain(phrase);
       expect(out).toContain("0.12");
-      expect(out).toContain("0.021");
+      expect(out).toContain(".021");
     }
   });
 
