@@ -305,4 +305,9 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "models.clm.singular-hessian-relative-not-met": "(1) Die Hesse-Matrix ist numerisch singulär: Parameter sind nicht eindeutig bestimmbar\nZusätzlich: Das absolute Konvergenzkriterium wurde erfüllt, das relative jedoch nicht",
   "models.glm-nb.alternation-limit": "Die Grenze der alternierenden Iterationen wurde erreicht",
   "models.clm.non-increasing-thresholds": "Nicht alle Schwellenwerte steigen an: Die Anpassung ist ungültig.",
+  "models.clm.scale-gradient-nonconvergence": "{term}: Das Modell ist nicht konvergiert (maximales |grad| = {value}, Toleranz = {ratio})",
+  "models.levels.unknown-key": "Der Schlüssel '{parameter}' in levels ist weder eine Datenspalte noch eine Formelvariable und wird daher nicht verwendet",
+  "htest.chisq.approximation-may-be-incorrect": "Die Chi-Quadrat-Approximation ist möglicherweise ungenau",
+  "htest.fisher.mean-relative-difference": "Mittlere relative Differenz: {value}",
+  "htest.fisher.mean-absolute-difference": "Mittlere absolute Differenz: {value}",
 };
