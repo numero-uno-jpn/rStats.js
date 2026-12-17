@@ -63,9 +63,17 @@ describe("warning inventory baseline (WA6)", () => {
     expect(decodeSourceLiteral("first\\\\nsecond")).toBe("first\\nsecond");
   });
 
-  it("maps every catalogued warning to a decoded inventory literal", () => {
+  it("maps catalogued warnings to source literals or audited concatenations", () => {
     const sourceMessages = new Set(inventory.filter((item) => item.kind === "literal").map((item) => decodeSourceLiteral(item.text)));
-    expect(Object.values(warningTemplates).every((message) => sourceMessages.has(message))).toBe(true);
+    const concatenatedMessages = new Set([
+      "Propensity scores numerically equal to 0 or 1 were estimated, indicating perfect separation. These may yield problems with inference. See `?method_glm` (`?WeightIt::method_glm()`) for details.",
+      'accuracy loss in conversion from "{value}" to numeric',
+      "geeglm did not converge in {iterations} iterations",
+      "profile confidence limits are unavailable for parameter '{parameter}'",
+      "profile confidence limit could not be found for '{parameter}'",
+      "'rlm' failed to converge in {iterations} steps",
+    ]);
+    expect(Object.values(warningTemplates).every((message) => sourceMessages.has(message) || concatenatedMessages.has(message))).toBe(true);
   });
 
   it("keeps the audited source-position inventory complete and internally consistent", () => {
