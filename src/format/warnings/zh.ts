@@ -271,8 +271,6 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "models.mixed-bootstrap.extreme-order-statistics": "使用极端顺序统计量作为端点",
   "models.glm-nb.no-overdispersion": "没有过度离散：似然增加至 Poisson 极限，theta 的估计值为无穷大",
   "models.glm-nb.truncated-at-zero": "估计值截断为零",
-  "models.glmer.optimisation-failed": "glmer：偏差最小化未能收敛",
-  "models.glmer.singular-fit": "边界（奇异）拟合：请参阅 help('isSingular')",
   "models.glmer.vcov-fallback": "由有限差分 Hessian 计算的方差-协方差矩阵\n不是正定矩阵或包含 NA 值：改用由 RX 估计的方差-协方差矩阵",
   "models.glmer.separation-warning": "glmer：拟合均值在数值上为 0 或 1：数据可能分离（不存在有限的最大似然估计）",
   "models.glmnet.grouped-enforced": "由于每折的观测数少于 3，cv.glmnet 强制使用 grouped=FALSE",
