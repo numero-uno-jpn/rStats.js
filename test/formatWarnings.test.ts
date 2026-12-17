@@ -592,6 +592,35 @@ describe("translateWarning", () => {
     }
   });
 
+  it("translates remaining variable-origin warnings and polycor/CLM branches", () => {
+    const messages = [
+      "se.fit computation uses an approximation to estimate the sampling distribution of the parameters",
+      "Solution may be nonunique",
+      "no konvergence after 40 iterations",
+      "1 row with zero marginal removed",
+      "3 rows with zero marginals removed",
+      "1 column with zero marginal removed",
+      "2 columns with zero marginals removed",
+      "inadmissible correlation set to 0.9999",
+      "inadmissible correlation set to -0.9999",
+      "(1) Hessian is numerically singular: parameters are not uniquely determined",
+      "(1) Hessian is numerically singular: parameters are not uniquely determined \nIn addition: Absolute convergence criterion was met, but relative criterion was not met",
+      "fitting to calculate the null deviance did not converge -- increase 'maxit'?",
+      "alternation limit reached",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        if (message.includes("40")) expect(translated).toContain("40");
+        if (message.includes("3 rows")) expect(translated).toContain("3");
+        if (message.includes("2 columns")) expect(translated).toContain("2");
+        if (message.includes("0.9999")) expect(translated).toContain("0.9999");
+      }
+    }
+  });
+
   it("translates a catalogued warning in every built-in locale", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
