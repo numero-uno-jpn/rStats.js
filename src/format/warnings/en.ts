@@ -271,8 +271,6 @@ export const enWarnings: Readonly<Record<string, string>> = {
   "models.mixed-bootstrap.extreme-order-statistics": "extreme order statistics used as endpoints",
   "models.glm-nb.no-overdispersion": "no overdispersion: the likelihood increases to the Poisson limit, and the estimate of theta is infinite",
   "models.glm-nb.truncated-at-zero": "estimate truncated at zero",
-  "models.glmer.optimisation-failed": "glmer: the minimisation of the deviance did not converge",
-  "models.glmer.singular-fit": "boundary (singular) fit: see help('isSingular')",
   "models.glmer.vcov-fallback": "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX",
   "models.glmer.separation-warning": "glmer: fitted means numerically 0 or 1 occurred: the data may be separated (no finite maximum likelihood estimates)",
   "models.glmnet.grouped-enforced": "Option grouped=FALSE enforced in cv.glmnet, since < 3 observations per fold",
