@@ -567,3 +567,13 @@
 - `intentionalEnglish` の例外条件をこの3つの source 名に厳密化し、iteration-limit suffix は `clm` でも除外する。直接試験で許可する2形式と拒否する誤った source / suffix を確認するようにした。
 - tsc / Vitest / runtime collector は未実行。A / WA6 は未完了。
 - クリーンルーム確認: 根拠は本リポジトリの `reportWarnings`、`reported`、CLM public function の実装と試験のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
+
+
+### 区切り A-59: TSDoc 実例の subprocess 隔離と check-6 の再評価
+
+- 設計書 5.7 の「@example 1件ごとに隔離 Node subprocess で実行」を満たすため、新規 `test/warningTSDoc.test.ts` を追加した。既存の `scripts/` は書込禁止なので変更していない。runtime audit の環境変数がある場合だけ動作し、dist の公開 API を各 child process で読み込み、実例の warning collector を設定してから実行する。
+- 1つの `@example` に含まれる対応 fence は同一 child 内で実行する。未対応 fence language は黙って無視せず、テスト失敗として場所と language を報告する。各 child は最大60秒、テスト全体は最大600秒とした。通常の `npm test` では環境変数がないため skip する。
+- check-6 は土台 `979480a6b17d0ca6945cdb177ef0dac155625151` の結果で、5つの pattern ID が当時の `warningTemplates` の型に存在せず、同じ5 ID が英語辞書にも不足していたため、tsc 5件・辞書初期化由来の試験14件が失敗していた。
+- 現行 HEAD では当該5 ID が `warningTemplates` に存在し、305 catalog ID と8辞書のキー集合はすべて一致することを静的に再確認した。これは check-6 の失敗原因が現行ソースでは解消されていることの確認であり、現行 HEAD の tsc / Vitest 合格を意味しない。
+- runtime audit / TSDoc runner の実行結果はまだない。新しい subprocess 試験を含め、次の check で tsc・全 Vitest・warning audit を確認する。A / WA6 は未完了。
+- クリーンルーム確認: 根拠は本リポジトリの設計書、TSDoc、dist の公開 API、warning collector と既存 runner のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
