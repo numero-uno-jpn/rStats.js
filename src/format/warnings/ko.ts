@@ -383,4 +383,5 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "meta.rma.redundant-predictors-dropped": "모델에서 중복 예측 변수를 제거했습니다",
   "meta.rma.intercept-coerced": "모델에는 절편 및/또는 조절 변수가 포함되어야 합니다.\n절편을 모델에 강제로 추가했습니다.",
   "htest.cronbach.items-negatively-correlated": "일부 항목은 첫 번째 주성분과 음의 상관을 보이므로 역채점해야 할 수 있습니다.\n이렇게 하려면 'check.keys=TRUE' 옵션으로 함수를 다시 실행하십시오",
+  "htest.logtost.equivalence-interval-excludes-one": "동등성 구간에 1이 포함되지 않습니다",
 };
