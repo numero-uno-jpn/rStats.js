@@ -33,7 +33,7 @@ const api = Object.assign(Object.create(null), ...modules);
 api.api = api;
 const warnings = await import(pathToFileURL(resolve(process.cwd(), "dist/internal/warnings.js")).href);
 warnings.setWarningAuditCollector((message, source) => {
-  appendFileSync(`${auditPath}.${process.pid}.jsonl`, JSON.stringify({ message, source }) + "\n", "utf8");
+  appendFileSync(auditPath + "." + process.pid + ".jsonl", JSON.stringify({ message, source }) + "\n", "utf8");
 });
 
 const parsed = ts.createSourceFile(file, code, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
