@@ -897,3 +897,13 @@
 - TypeScript / Vitest は未実施。累計53 IDを登録し、残り62 shape・174種類は未登録。A は未完了。
 - 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
 - クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/multivariate/lda.ts`、`src/linalg/ops.ts`、`src/models/aovEz.ts`、`src/timeseries/forecastSimple.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-95: kappa norm fallback と AOV-EZ 集約警告を追加
+
+- `src/linalg/kappa.ts` の `kappa` は、指定 norm が未対応の場合に norm 名を保持して `norm="…" not available here; using norm="1"` と警告する。`linalg.kappa.norm-fallback` を追加し、norm 名を identifier として保持する。
+- `src/models/aovEz.ts` (行 310) の複数観測値を `fun_aggregate = mean` で集約する警告を追加した。改行と引数名・式を保持する固定文 ID とした。
+- 2 ID を8辞書に追加し、`test/formatWarnings.test.ts` に norm 名と `fun_aggregate = mean` の保持試験を追加した。runtime 監査由来 ID は55件。
+- TypeScript / Vitest は未実施。累計55 IDを登録し、残り60 shape・172種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/linalg/kappa.ts`、`src/models/aovEz.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
