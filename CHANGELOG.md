@@ -4,11 +4,15 @@
 
 ### Added
 
+- `report(result, options)` creates APA-style result sentences for hypothesis tests, ANOVA, linear/GLM coefficients, meta-analysis, log-rank tests and Cox models. It supports eight locales, text/Markdown, explicit effect-size results, and explicit common/random pooling for meta-analysis.
 - `format()`, `toBlocks()` and `print()` accept `exponentiate: "auto" | "always" | "never"` for meta-analysis effect estimates and confidence limits. The deprecated `backtransf` option remains an alias; specifying both is an error.
 
 ### Changed
 
-- `glmSummary` retains the fitted family, null and residual deviances, their degrees of freedom, AIC and iteration count; `format()` prints these fit statistics after the coefficient table.
+- `glmSummary` retains the fitted family, null and residual deviances, their degrees of freedom, AIC and iteration count; `format()` prints these fit statistics after the coefficient table, with quasi-family AIC shown as `NA`.
+- `format()` displays `timepoints()` results as separate estimate and variance tables, preserving the numeric result and rendering its NaN cells as `NA` only in the display.
+- `metainf()` and `metacum()` results retain the actual usable-study count for each step; `format()` uses it in cumulative labels and prints heterogeneity fields as `.` when fewer than two studies are usable.
+- `CoxphResult` retains the confidence level used to calculate its exponentiated coefficient intervals so `report()` does not assume 95%.
 
 
 All notable changes to this project are documented here. The format follows
