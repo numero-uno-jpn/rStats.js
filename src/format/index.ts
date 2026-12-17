@@ -57,7 +57,7 @@ function checkValues(options: FormatOptions, fn: string): void {
 }
 
 /**
- * The language-neutral blocks of a result (headings, lines, fields, tables), for a renderer of your own.
+ * The blocks of a result (headings, lines, fields, tables and lists), for a renderer of your own. Warning-list items are translated when a locale is supplied.
  * Not an R function.
  * How to use it and how its text differs from R's print: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).
  *
