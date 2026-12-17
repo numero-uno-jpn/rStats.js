@@ -377,7 +377,6 @@ export const ptWarnings: Readonly<Record<string, string>> = {
   "models.rlm.minimum-c": "'{argument}' tem de ser pelo menos {value}; o valor especificado foi ignorado",
   "meta.rma-glmm.model-not-relevant": "O argumento '{argument}' não é relevante para esta medida de resultado.",
   "meta.rma-glmm.experimental-measure": "A utilização de '{measure}' é experimental; interprete os resultados com cautela.",
-  "meta.rma-mv.nonpositive-sampling-variance": "Existem resultados com variâncias amostrais não positivas.",
   "descriptive.medpolish.nonconvergence-one-iteration": "medpolish() não convergiu em {count} iteração",
   "descriptive.medpolish.nonconvergence-iterations": "medpolish() não convergiu em {count} iterações",
   "meta.rma.redundant-predictors-dropped": "Os preditores redundantes foram removidos do modelo.",
