@@ -310,4 +310,6 @@ export const ptWarnings: Readonly<Record<string, string>> = {
   "htest.chisq.approximation-may-be-incorrect": "A aproximação do qui-quadrado pode estar incorreta",
   "htest.fisher.mean-relative-difference": "Diferença relativa média: {value}",
   "htest.fisher.mean-absolute-difference": "Diferença absoluta média: {value}",
+  "models.mixed.bootstrap-runs-failed": "algumas execuções de bootstrap falharam ({count}/{total})",
+  "linalg.lu.exact-singular-matrix": "A rotina LAPACK '{method}' encontrou uma matriz exatamente singular: U[i,i]={value}, i={iteration}",
 };
