@@ -166,4 +166,11 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "htest.wilcox.conf-level-unachievable": "指定された conf.level は達成できません",
   "htest.williams.two-sided-for-lookup": "alternative が 'two.sided' のため、method を 'boot' に設定しました。",
   "htest.williams.two-sided-for-bootstrap": "method が 'boot' のため、alternative を 'two.sided' に設定しました。",
+  "io.readxl.coerce-boolean-to-numeric": "セル {cell} の論理値を数値に変換しています",
+  "io.readxl.expect-numeric-date": "セル {cell} は数値を想定していますが、日付が得られました",
+  "io.readxl.expect-numeric-other": "セル {cell} は数値を想定していますが、{value} が得られました",
+  "io.readxl.coerce-text-to-numeric": "セル {cell} のテキスト '{text}' を数値に変換しています",
+  "io.readxl.coerce-numeric-to-date": "セル {cell} の数値を日付に変換しています",
+  "io.readxl.expect-date-other": "セル {cell} は日付を想定していますが、{value} が得られました",
+  "io.readxl.expect-logical-other": "セル {cell} は論理値を想定していますが、{value} が得られました",
 };
