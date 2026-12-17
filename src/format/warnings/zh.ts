@@ -173,4 +173,7 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "io.readxl.coerce-numeric-to-date": "正在将单元格 {cell} 中的数值转换为日期",
   "io.readxl.expect-date-other": "单元格 {cell} 预期为日期，但得到 {value}",
   "io.readxl.expect-logical-other": "单元格 {cell} 预期为逻辑值，但得到 {value}",
+  "meta.vcalc.nonpositive-definite-cluster": "群集 {cluster} 的方差-协方差矩阵似乎不是正定的。",
+  "meta.vcalc.rvars-ignored-arguments": "指定了 'rvars'，因此忽略参数 '{arguments}'。",
+  "meta.vcalc.missing-rvals-cluster": "群集 {cluster} 的 'rvals' 中存在缺失值。",
 };
