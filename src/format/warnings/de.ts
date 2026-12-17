@@ -314,4 +314,9 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "linalg.lu.exact-singular-matrix": "LAPACK-Routine '{method}': Matrix ist exakt singulär, U[i,i]={value}, i={iteration}",
   "models.warning.counted": "{count} Warnung(en): {message}",
   "models.mixed.predictor-scale-warning": "Einige Prädiktorvariablen haben sehr unterschiedliche Skalen: Eine Reskalierung wird empfohlen.\nFür eine bessere numerische Stabilität können Sie auch (g)lmerControl(autoscale = TRUE) verwenden.",
+  "linalg.matrix.length-rows": "Die Datenlänge [{value}] ist weder ein Teiler noch ein Vielfaches der Zeilenzahl [{count}]",
+  "linalg.matrix.length-columns": "Die Datenlänge [{value}] ist weder ein Teiler noch ein Vielfaches der Spaltenzahl [{count}]",
+  "linalg.matrix.length-dimensions": "Die Datenlänge stimmt nicht mit der Matrixgröße überein: [{value} != {count} x {total}]",
+  "linalg.bind.rows-length-mismatch": "Die Zeilenzahl des Ergebnisses ist kein Vielfaches der Vektorlänge (Argument {iteration})",
+  "linalg.bind.columns-length-mismatch": "Die Spaltenzahl des Ergebnisses ist kein Vielfaches der Vektorlänge (Argument {iteration})",
 };
