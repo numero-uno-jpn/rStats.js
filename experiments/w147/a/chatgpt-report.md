@@ -387,3 +387,12 @@
 - カタログは307 ID。inventory の固定文・template literal・定数警告と、variable 由来の動的警告を実装した。88 variable 位置の残りは警告配列 / Warning collector 間の受け渡し・集約経路であり、新たな英文テンプレートを作らないことをソースで確認していく。365位置全体の ledger、runtime/TSDoc collector は未完了。A 完了とは扱わない。
 - tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、辞書キー、pattern の重複・優先順位、全翻訳試験を確認する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、TypeScript の警告定義・集約経路、既存辞書とテストのみ。
+
+
+### 区切り A-39: CLM の閾値順序警告の取りこぼし修正
+
+- `src/models/clm.ts` の `clmFit` が動的変数 `message` 経由で `warnings` に追加する「Not all thresholds are increasing: fit is invalid」を確認した。inventory の variable 位置（line 661）は A-38 の記録時点でカタログ照合から漏れていた。
+- 固定文 ID `models.clm.non-increasing-thresholds` を追加し、英語原文を保持したうえで ja / zh-Hans / ko / es / de / fr / pt-BR に翻訳した。
+- `test/formatWarnings.test.ts` に全 locale の照合試験を追加した。辞書キー完全一致の初期化検査も適用される。
+- この変更後の tsc / Vitest は未実行。次の check で構文・型・辞書キー・翻訳試験を確認する。WA6 および A は未完了。
+- クリーンルーム確認: 根拠は本リポジトリの inventory、`src/models/clm.ts`、既存辞書とテストのみ。
