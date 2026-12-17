@@ -98,6 +98,7 @@ const labels: Record<string, string> = {
   rows: "行",
   names: "名前",
   columns: "列",
+  colNames: "列名",
   model: "モデル",
   table: "表",
   fit: "当てはめ",
