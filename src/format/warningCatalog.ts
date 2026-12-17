@@ -340,6 +340,12 @@ export const warningTemplates = {
   "models.rq.non-positive-fis": "{count} non-positive fis",
   "models.rlm.deterministic-search-incomplete": "deterministic S search examined {fields} of {total} elemental subsets; a high-breakdown start is not certified",
   "meta.observations-dropped-missing": "{count} observation(s) dropped due to missing values",
+  "linalg.chol.rank-deficient-not-positive": "the matrix is either rank-deficient or not positive definite",
+  "multivariate.class-intervals.jittering": "jittering in bclust",
+  "meta.netmeta.missing-te": "Comparison with missing TE / seTE or zero seTE not considered in network meta-analysis.",
+  "multivariate.dist.na-coercion": "NAs introduced by coercion",
+  "timeseries.ets.frequency-too-high": "I can't handle data with frequency greater than {count}. Seasonality will be ignored. Try stlf() if you need seasonal forecasts.",
+  "timeseries.ets.not-enough-data-for-damping": "Not enough data to use damping",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
@@ -964,6 +970,7 @@ const warningPatterns: readonly WarningPattern[] = [
   { id: "models.rq.non-positive-fis", expression: /^(\d+) non-positive fis$/, placeholders: [{ name: "count", kind: "integer" }] },
   { id: "models.rlm.deterministic-search-incomplete", expression: /^deterministic S search examined (\d+) of (\d+) elemental subsets; a high-breakdown start is not certified$/, placeholders: [{ name: "fields", kind: "integer" }, { name: "total", kind: "integer" }] },
   { id: "meta.observations-dropped-missing", expression: /^(\d+) observation\(s\) dropped due to missing values$/, placeholders: [{ name: "count", kind: "integer" }] },
+  { id: "timeseries.ets.frequency-too-high", expression: /^I can't handle data with frequency greater than (\d+)\. Seasonality will be ignored\. Try stlf\(\) if you need seasonal forecasts\.$/, placeholders: [{ name: "count", kind: "integer" }] },
 ];
 
 export function warningPatternMatchCountForTest(message: string): number {
