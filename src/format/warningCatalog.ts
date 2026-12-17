@@ -56,7 +56,7 @@ for (const [tag, dictionary] of Object.entries(dictionaries)) {
   }
 }
 for (const id of expectedIds as WarningId[]) {
-  if (dictionaries.en[id] !== warningTemplates[id]) {
+  if (dictionaries.en![id] !== warningTemplates[id]) {
     throw new Error(`English warning dictionary differs from template for "${id}"`);
   }
 }
