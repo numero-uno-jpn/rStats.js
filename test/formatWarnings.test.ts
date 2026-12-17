@@ -200,6 +200,24 @@ describe("translateWarning", () => {
     }
   });
 
+  it("translates concatenated warnings with typed placeholders in every built-in locale", () => {
+    const cases = [
+      ['accuracy loss in conversion from "1234567890123456" to numeric', "1234567890123456"],
+      ["geeglm did not converge in 25 iterations", "25"],
+      ["profile confidence limits are unavailable for parameter 'sigma'", "sigma"],
+      ["profile confidence limit could not be found for 'beta[2]'", "beta[2]"],
+      ["'rlm' failed to converge in 80 steps", "80"],
+    ] as const;
+    for (const [message, value] of cases) {
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        expect(translated).toContain(value);
+      }
+    }
+    expect(translateWarning("geeglm did not converge in 2.5 iterations", localeJa())).toBe("geeglm did not converge in 2.5 iterations");
+  });
+
   it("translates a catalogued warning in every built-in locale", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
