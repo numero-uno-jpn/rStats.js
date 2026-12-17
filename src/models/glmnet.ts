@@ -1136,7 +1136,11 @@ function glmnetMultinomial(
       if (intercept) for (let j = 0; j < p; j++) interceptValue -= xMean[j]! * row[j]!;
       return [interceptValue, ...row];
     });
-    for (let k = 0; k < kCount; k++) a0[k]!.push(originalByClass[k]![0]!);
+    // the intercepts are not penalised, so any constant may be added to all of them without changing the
+    // probabilities: R's glmnet reports the ones that sum to 0 (experiments/w147/w1/02-glmnet.txt; before 1.47.0 they
+    // were the optimiser's, about -0.33 apart from R's in the 1.45.1 review)
+    const interceptMean = intercept ? originalByClass.reduce((sum, row) => sum + row[0]!, 0) / kCount : 0;
+    for (let k = 0; k < kCount; k++) a0[k]!.push(originalByClass[k]![0]! - interceptMean);
     for (let k = 0; k < kCount; k++) for (let j = 0; j < p; j++) betaByClass[classes[k]!]![j]!.push(originalByClass[k]![j + 1]!);
     for (let k = 0; k < kCount; k++) dfmat[k]!.push(classDf[k]!);
     const fittedDev = 2 * multinomialObjective(xs, y, w, fit.a0, fit.beta, 0, alpha, penalty, grouped, ridgePenalty);

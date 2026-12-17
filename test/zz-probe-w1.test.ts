@@ -1,0 +1,20 @@
+import { test } from "vitest";
+import { writeFileSync } from "node:fs";
+import * as R from "../src/index.js";
+import * as Reg from "../src/entries/regression.js";
+const A: any = { ...R, ...Reg };
+test("p", () => {
+  const out: Record<string, unknown> = {};
+  const t = (k: string, f: () => unknown) => { try { out[k] = f(); } catch (e) { out[k] = "ERROR " + (e as Error).message; } };
+  t("kmeans 2.5", () => { A.setSeed(2); return A.kmeans([[1], [1.2], [0.8], [5], [5.3], [4.9], [9], [9.1], [8.7], [1.1]], 2.5).size.length; });
+  t("metamean MLN", () => { const m = A.metamean({ n: [10, 12, 15, 9], mean: [2.1, 0, 3.4, 2.8], sd: [1, 0.8, 1.2, 1.1] }, { sm: "MLN" }); return { k: m.k, kAll: m.kAll, TE: m.TE, common: m.TEcommon ?? m.common?.TE, random: m.TErandom ?? m.random?.TE }; });
+  t("metagen NA", () => { const m = A.metagen([0.2, NaN, 0.5, 0.1], [0.1, 0.2, NaN, 0.15]); return { k: m.k, kAll: m.kAll }; });
+  const X = [[0.5, 1.0], [1.2, -0.4], [-0.3, 0.8], [2.1, 0.3], [0.7, -1.2], [-1.1, 0.6], [1.8, -0.7], [0.2, 1.5], [-0.6, 0.1], [1.4, -0.9], [0.9, 0.4], [-0.2, 1.1]];
+  const y = ["a", "b", "c", "a", "b", "c", "a", "b", "c", "a", "b", "c"];
+  t("glmnet multinomial", () => { const f = A.glmnet(X, y, { family: "multinomial", lambda: [0.05] }); return { a0: f.a0, beta: f.beta }; });
+  t("dnbinom", () => A.dnbinom(1e100, 1e300, { mu: 1e100, log: true }));
+  t("dnbinom2", () => A.dnbinom(1e100, { size: 1e300, mu: 1e100, log: true }));
+  const d6 = { y: [2, 3, 6, 7, 8, 9, 10, 12, 15], x: [1, 2, 3, 4, 5, 6, 7, 8, 9] };
+  for (const s of [1, 1e-10, 1e100]) t("confint x" + s, () => { const f = A.glm("y ~ x", d6, { family: "poisson", weights: new Array(9).fill(s) }); const c = A.glmConfint(f); return c; });
+  writeFileSync(process.env.PROBE_OUT!, JSON.stringify(out, null, 1));
+});
