@@ -36,3 +36,9 @@
   "Adding <studlab> (k=…)")。私が直して該当 2 ファイル 24 件通過 (86e09f98)。**B・C はレビューの所見まで済み。**
 - **B を dev/w-1.47 に merge** (ユーザーの了承、A を待たずに。76eb5dea、衝突なし)。CHANGELOG の 1.47.0 の項を前書きの後ろへ (ff227f0c)。
   取り込み後: tsc 0、関係する 75 ファイル 1350 件通過 (Node 24)。
+- ① が A を「終えた」(ab477d00)。カタログ 305 ID・pattern 108・8 言語。ただし ① 自身は、全試験と TSDoc の例の実行の監査 (WA6 の 6〜8) は実行できないので
+  「未完了」としている (この実行は Claude の担当、collector は scripts/warnings/ に ① が作った。指示書の書き込み範囲の外 (scripts/・package.json の
+  warning:audit) だが、設計書 6・7 節の道具なので受け入れる)。check-7 (68c3e66b): tsc 8 (試験の中: warningTSDoc の typescript の import、
+  warningInventory の型)・試験 4/1186 失敗 (翻訳 2、台帳の照合 2)。① に返した。
+- A・C4 のレビューを用意 (chatgpt/w147-review-a 9f9d1d10、指示書 briefs/w147/chatgpt-review-a.ja.md、差分は辞書を除く src・scripts、依頼文
+  experiments/w147/request-review-a.ja.md)。check-7 の直しと並行して、空いている会話に頼む。
