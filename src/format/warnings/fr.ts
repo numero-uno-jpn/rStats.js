@@ -354,4 +354,8 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "htest.tost.standardized-difference-undefined": "l’erreur standard et l’intervalle de la différence standardisée sont NaN : la corrélation des paires est indéfinie lorsque x ou y est constant",
   "models.loglin.nonconvergence": "l’algorithme n’a pas convergé",
   "htest.multiple-comparisons.ties-z-quantiles-corrected": "Des ex æquo sont présents. Les quantiles z ont été corrigés pour les ex æquo.",
+  "multivariate.lda.empty-group": "le groupe {group} est vide",
+  "linalg.matrix.nonempty-zero-extent": "des données non vides ont été fournies pour une matrice de dimension nulle",
+  "models.aov-ez.singular-error-ssp": "la matrice SSP d’erreur de {term} vaut {value} (ou est au niveau d’arrondi des données) : aucune correction de sphéricité (les valeurs p ne sont pas corrigées)",
+  "timeseries.holt.damped-requires-optimal-init": "La méthode de Holt amortie nécessite une initialisation optimale",
 };
