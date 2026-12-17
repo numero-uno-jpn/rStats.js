@@ -3,7 +3,9 @@ import { arima, forecast, forecastFromArima } from "../src/entries/timeseries.js
 
 const y = [112, 118, 132, 129, 121, 135, 148, 148, 136, 119, 104, 118, 115, 126, 141, 135, 125, 149, 170, 170, 158, 133, 114, 140];
 
-const fitTolerance = 3e-5 * Math.max(...y.map(Math.abs)); // ARIMA ML fits can stop short of the optimum; see forecastArima.test.ts.
+// This tolerance covers ARIMA maximum-likelihood fit differences, not forecast arithmetic: the stats reference
+// coefficients are rounded, and forecastFromArima shares the already-checked forecast ARIMA prediction path.
+const fitTolerance = 3e-5 * Math.max(...y.map(Math.abs));
 
 function expectClose(actual: readonly number[], expected: readonly number[], tolerance: number): void {
   expect(actual).toHaveLength(expected.length);
@@ -16,7 +18,7 @@ function expectMatrixClose(actual: readonly (readonly number[])[], expected: rea
 }
 
 describe("forecastFromArima with stats arima fits", () => {
-  it("matches the 17-digit stats arima AR(1) reference", () => {
+  it("matches the stats arima reference within the fit tolerance", () => {
     const fit = arima(y, { order: [1, 0, 0] });
     const direct = forecastFromArima(fit, { h: 3, level: [95] });
     const dispatched = forecast(fit, { h: 3, level: [95] });
