@@ -256,7 +256,17 @@ describe("warning inventory baseline (WA6)", () => {
       [item.file, item.line, item.function, item.kind, item.text].join("\\0"),
     );
     expect(new Set(keys).size).toBe(keys.length);
+    const baselineKeys = new Set(sourceClassification.records.map((item) =>
+      [item.file, item.line, item.function, item.kind, item.text].join("\\0"),
+    ));
+    expect(keys.filter((key) => baselineKeys.has(key))).toEqual([]);
+    const allowed = new Set([
+      "typed-template",
+      "constant-warning-reference",
+      "dynamic-warning-reference",
+    ]);
     for (const item of warningSupplement.records) {
+      expect(allowed.has(item.classification)).toBe(true);
       expect(item.rationale.length).toBeGreaterThan(0);
       expect(item.targetWarningIds.length).toBeGreaterThan(0);
       const source = readFileSync(new URL(`../${item.file}`, import.meta.url), "utf8").split(/\r?\n/);
