@@ -1,22 +1,19 @@
-# 1.47.0 A / C4 独立コードレビュー
+# 1.47.0 A / C4 独立コードレビュー（再検証版）
 
-対象ブランチ: `chatgpt/w147-review-a`
+対象実装: `ab477d00f222857c1628e2275172c901bf3a6251`
+対象ブランチ: `chatgpt/w147-a`
 土台: `9f9d1d10bd55d05d761c0e2ba772bc5faa0c9e5b`
-実装先端として依頼文に示された SHA: `ab477d00f`
+報告ブランチ: `chatgpt/w147-review-a`
+
+## 結論
+
+前回報告の RA1 は、実際の警告生成経路を確認した結果、実装不具合としては撤回する。追加で、警告監査スクリプトの並列実行設定と C4 の数値比較許容差に問題を確認した。
+
+### RA1（撤回）
+
+前回は `numeric-text` が `Inf`・`Infinity`・`NaN` を受け入れることを、設計書の `finite-number` 契約違反として報告した。しかし、対象の Williams 警告は `src/htest/williams.ts` で `w = d.n[0] / d.n[i]` を使い、`w` が [1, 6] の範囲外なら警告を生成する。指定された水準に観測がない場合、分母が 0 となり `w` は `Infinity` になり得る。実際の警告文に `Inf` が入る経路があるため、これを拒否すると正当な警告が未翻訳になる。したがって、`Inf` を許す実装は誤りとは判定しない。設計書の placeholder 型を実際の生成域に合わせて改訂すべきである。`NaN` の到達可能性は今回確定できず、別途確認事項とする。
 
 ## 所見
-
-### RA1
-
-| 項目 | 内容 |
-|---|---|
-| ID | RA1 |
-| 重さ | low |
-| 場所 | `src/format/warningCatalog.ts:954` |
-| 要約 | `numeric-text` の検証が有限数に限定されず、`Inf`・`Infinity`・`NaN` も有効値として受け入れます。 |
-| 再現 | `translateWarning('Ratio n0 / n1 is Inf and outside the range.\\n\\n                       Test results may not be accurate.', { tag: 'ja', labels: {}, messages: {}, terms: {} })` |
-| 期待と、起きると考える結果 | 設計書 6 節の placeholder 境界値は有限数を要求しています。非有限値は型不一致として原文 fallback にすべきですが、現在の正規表現は `Inf` を通し、警告を日本語へ翻訳します。値自体は保持されますが、placeholder の型契約より広い受け入れです。 |
-| 確かさ | 確実 |
 
 ### RA2
 
@@ -24,10 +21,10 @@
 |---|---|
 | ID | RA2 |
 | 重さ | low |
-| 場所 | `src/format/warnings/ja.ts:14,17-18` |
-| 要約 | 日本語訳で半角語・数値と日本語の間に必要な半角スペースが複数箇所で欠けています。 |
-| 再現 | `timeseries.auto-arima.guerrero-positive` の「Guerrero法」「Box-Coxパラメータ」、`alpha-below-minimum` の「alphaが」「alpha=0.01に」など。 |
-| 期待と、起きると考える結果 | 指示書 3 節の日本語表記規則では、半角の語・数と日本語の間に空白を 1 つ置きます。現状の訳文は既存 format 辞書の表記規則と一致せず、画面表示で語境界が詰まります。 |
+| 場所 | `src/format/warnings/ja.ts:14-18` |
+| 要約 | 日本語訳で半角英数字と和文の間の空白が複数箇所で欠けている。 |
+| 再現 | `Guerrero法`、`Box-Coxパラメータ`、`alphaが`、`alpha=0.01に`、`1回`、`3回以上`。 |
+| 期待と、起きる結果 | `docs/ja/api-glossary.md` の表記規則 6・7 は、和文と半角英数字の間、および数字と助数詞の間に半角スペースを置くよう定めている。現在の訳文はこの規則に合わず、既存の日本語 API 文書の表記と不統一になる。 |
 | 確かさ | 確実 |
 
 ### RA3
@@ -35,23 +32,54 @@
 | 項目 | 内容 |
 |---|---|
 | ID | RA3 |
-| 重さ | medium |
+| 重さ | low |
 | 場所 | `scripts/warnings/collect-tsdoc.mjs:32-35,116-119` |
-| 要約 | 実行対象外の言語タグの fenced block を黙って除外し、その `@example` を未検査のまま通します。 |
-| 再現 | `@example` に ```r または ```bash のコードブロックだけを置くと、`codeBlocks()` は空配列を返し、`if (!blocks.length) continue` で失敗にも除外記録にもなりません。 |
-| 期待と、起きると考える結果 | 設計書 5 節 7 項は、実行できない例を黙って skip せず、理由の解消または明示的な除外レビューを要求しています。現在の collector は対象外言語の例を集計数にも失敗一覧にも含めないため、「全 TSDoc example を監査した」という結果を過大に見せる可能性があります。 |
+| 要約 | TSDoc collector 単体では、未対応言語タグの fenced block を黙って除外する。 |
+| 再現 | `@example` に ```r または ```bash の block だけを置くと、`codeBlocks()` は空配列を返し、`if (!blocks.length) continue` で未実行・未記録になる。 |
+| 期待と、起きる結果 | WA6 の手順 7 は実行不能な例を黙って skip せず、理由の解消または明示的な除外レビューを要求している。collector を単独実行した場合、対象外言語の例が集計から消える。 |
+| 限定 | `test/warningTSDoc.test.ts` は未対応 fenced language を失敗として扱い、現在の `warning:audit` は先に `npm test` を実行するため、通常の一連の監査ではこの穴を検出できる。したがって公式手順全体で現に見逃すとは断定しないが、collector 自体の契約は不完全である。 |
+| 確かさ | 確実 |
+
+### RA4
+
+| 項目 | 内容 |
+|---|---|
+| ID | RA4 |
+| 重さ | medium |
+| 場所 | `scripts/warnings/collect-runtime.mjs:17-22`、`package.json` の `test` script、`vitest.config.ts` |
+| 要約 | runtime audit が、設計書で要求された単一 worker・非並列の Vitest 実行を強制していない。 |
+| 再現 | `collect-runtime.mjs` は `run(["test"])` を呼び、`package.json` の `test` は `vitest run`。`vitest.config.ts` に worker 数・file parallelism を制限する設定はない。 |
+| 期待と、起きる結果 | WA6 の手順 6 は collector の記録順と共有 capture file を安定させるため、Vitest を単一 worker・非並列で実行するよう明記している。現状は複数 worker が同じ JSONL ファイルへ `appendFileSync` し得る。順序が非決定的になり、同時 append の整合性にも依存するため、監査の再現性を保証できない。 |
+| 確かさ | 確実 |
+
+### RC4-1
+
+| 項目 | 内容 |
+|---|---|
+| ID | RC4-1 |
+| 重さ | low |
+| 場所 | `test/forecastFromArimaStats.test.ts:5,18-28` |
+| 要約 | 17 桁の R 参照値を使う試験の許容差が大きく、17 桁精度の一致を検証していない。 |
+| 再現 | `fitTolerance = 3e-5 * Math.max(...y.map(Math.abs))` はこのデータで 0.0051。ARIMA(1,0,0) の17桁 mean/lower/upper、および ARIMA(2,1,1) の mean/区間を、この絶対許容差で比較している。 |
+| 期待と、起きる結果 | 17 桁参照値との比較を精度根拠にするなら、許容差はモデル推定誤差と予測計算誤差を分けて定めるべきである。現在の 0.0051 は、表示された参照値の末尾桁より大幅に大きく、予測計算の小さな回帰を検出できない。現状の試験は NaN や大きな誤差の検出には役立つが、17 桁一致の裏付けにはならない。 |
 | 確かさ | 確実 |
 
 ## 指示書 3 節の確認
 
-1. **訳の照合の誤り:** RA1 を確認。完全一致を先に引き、pattern は anchored regex の全体一致で候補数が 1 の場合だけ使う実装を確認しました。placeholder 名の辞書間一致は module 初期化時と試験で検査されています。一方、placeholder の値域検査は kind ごとに異なり、RA1 のとおり有限数の境界が仕様より広いです。
-2. **台帳と実際の文の食い違い:** 読んだが所見なし。inventory 365 レコード、source classification / supplement、warning catalog、文字列連結・テンプレート用 pattern、および `test/warningInventory.test.ts` の照合を確認しました。固定文・テンプレート・variable の分類と ID 参照が試験で検査される構造を確認しました。
-3. **8 言語の訳:** RA2 を確認。8 辞書の ID 集合・空訳・placeholder 名の一致を確認し、代表として固定文、数値・識別子 placeholder、改行を含む警告、CLM の意図的 passthrough を照合しました。日本語の空白規則に不一致があります。全翻訳文の自然さを全言語で校閲したという意味ではありません。
-4. **既存の表示との互換:** 読んだが所見なし。英語辞書と template の一致、未知文 fallback、warnings list のみの変換、`toBlocks` / `format` / `print` の経路、元の warning 配列を変更しない実装を確認しました。
-5. **`src/internal/warnings.ts` の監査の口:** 読んだが所見なし。collector は内部モジュールの export で、公開 entry の再 export や package exports への追加は見当たりません。collector は `reportWarnings` の depth 判定後に呼ばれ、handler と同じ distinct message / 初出順の配列を受けます。通常の handler は collector 未設定時に従来どおりです。
-6. **監査の道具:** RA3 を確認。`collect-runtime.mjs` と Vitest setup helper の collector 接続、全 test 実行後の検証、TSDoc 抽出・実行・失敗記録を確認しました。対象外言語の example を黙って除外する穴があります。
-7. **C4:** 読んだが所見なし。`forecastFromArima` の stats `ArimaResult` 正規化、state-space 次元・値の検証、xreg の列数・horizon 検査、予測・区間計算、`forecast()` の dispatch 差分を確認しました。`print-reference.txt` の ARIMA(1,0,0) 17 桁値と ARIMA(2,1,1) の平均・区間を、新規試験の期待値と照合しました。stats fit 用 adapter は forecast 専用の値を捏造せず、既存 forecast fit の経路は共通計算へ集約されています。
+1. **訳の照合:** 完全一致を先に引き、pattern は anchored expression の全体一致で候補が1件の場合だけ採用する。複数候補は原文 fallback。placeholder 名の辞書間一致も検査される。RA1 は仕様と生成域の不一致であり、実装バグとは判定しない。
+2. **台帳と実際の文:** inventory 365 records (literal 189 / template 88 / variable 88)、literal 166 distinct、template 84 distinct の件数検査、source-position の一意性、分類レコードの一意性と ID 参照を確認した。テストは分類の構造的一貫性を検査するが、分類理由の意味的正しさを機械的に証明するものではない。
+3. **8言語の訳:** 8辞書の ID 集合・空訳・placeholder 名の整合性を確認する試験がある。日本語の表記規則違反 RA2 を確認。各言語の全訳文について母語話者相当の自然さを全件校閲したとは主張しない。
+4. **既存表示との互換:** warning list 項目だけを翻訳し、未知文 fallback、通常の messages/notes の非翻訳、元の result.warnings の非変更、format / print / toBlocks の経路を確認。handler は英語のまま。
+5. **内部監査口:** collector は `src/internal/warnings.ts` 内にあり、entry point や package exports から公開されていない。collector 未設定時の handler 経路も維持されている。
+6. **監査ツール:** TSDoc 単独 collector の未対応 language skip (RA3) と、runtime collector の Vitest 並列実行 (RA4) を確認。公式 audit は full Vitest の後に TSDoc collector を実行するが、Vitest を単一 worker に固定していない。
+7. **C4:** stats `ArimaResult` の正規化は `series = x.slice()`, `lambda = null`, `biasadj = false`, `drift = false` とし、forecast 専用の統計量を捏造しない。state-space の次元・有限値、学習時 xreg の列長、将来 xreg の列数・horizon・有限値を検査する。AR(1)、差分あり ARIMA(2,1,1)、xreg、警告伝播、fit 非変更、極端スケールの試験を確認した。実装の明白な計算誤りは今回確認できなかった。一方、参照値との試験許容差は RC4-1 のとおり緩い。
+
+## 検査結果・限界
+
+- 対象 SHA は `ab477d00f222857c1628e2275172c901bf3a6251`。レビュー報告ブランチの HEAD はこの実装 SHA ではなく、報告ファイルのみを追加する専用ブランチである。
+- 今回のレビュー環境から npm / Vitest / tsc を実行していない。GitHub 上で確認できた check-6 は古い土台 SHA `979480a6b` の結果 (tsc 5 errors、対象試験 280 件中 14 failures) であり、今回の対象 SHA の合否として流用しない。後続ブランチ `chatgpt/w147-a` の check-8 も対象 SHA と異なるため、今回の合否根拠にしない。
+- したがって、本報告はソース・設計・試験コードの独立レビューであり、対象 SHA の実行試験合格を保証しない。
 
 ## クリーンルームの確認
 
-R、R のパッケージ、GPL のソースは読んでいません。関数本体の表示・ミラー・引用も行っていません。R の実装を思い出して補うこともしていません。確認に使ったのは、このリポジトリ内の TypeScript、試験、設計書、inventory、分類台帳、および `print-reference.txt` に記録された公開呼び出しと print 出力だけです。ウェブ検索は行っていません。
+R、R のパッケージ、GPL のソースは読んでいない。関数本体の表示・ミラー・引用も行っていない。R の実装を思い出して補っていない。根拠は本リポジトリ内の TypeScript、テスト、設計書、inventory、分類台帳、および `experiments/w147/c-studio/print-reference.txt` の公開呼び出しと print 出力のみ。ウェブ検索は行っていない。
