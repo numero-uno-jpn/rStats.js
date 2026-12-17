@@ -1047,4 +1047,27 @@ describe("translateWarning", () => {
     }
   });
 
+
+  it("translates multivariate, polyserial, XPT, RLM, and meta warnings", () => {
+    const messages = [
+      "both 'corr' and 'sigma' specified: ignoring 'sigma'",
+      "y has fewer than 2 levels",
+      "the blanks at the end of the file could be padding or rows of blank strings; they were read as padding",
+      "'c' must be at least 1.548 and has been ignored",
+      "Argument 'model' not relevant for this outcome measure.",
+      "The use of this 'measure' is experimental - treat results with caution.",
+      "There are outcomes with non-positive sampling variances.",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        if (message.includes("1.548")) expect(translated).toContain("1.548");
+        if (message.includes("corr")) expect(translated).toContain("corr");
+        if (message.includes("sigma")) expect(translated).toContain("sigma");
+      }
+    }
+  });
+
 });
