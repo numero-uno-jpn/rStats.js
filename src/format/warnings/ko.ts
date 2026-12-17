@@ -271,8 +271,6 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "models.mixed-bootstrap.extreme-order-statistics": "극단 순서통계량을 끝점으로 사용했습니다",
   "models.glm-nb.no-overdispersion": "과산포가 없습니다. 우도가 포아송 한계까지 증가하며 theta 추정값은 무한대입니다",
   "models.glm-nb.truncated-at-zero": "추정값을 0에서 절단했습니다",
-  "models.glmer.optimisation-failed": "glmer: 편차 최소화가 수렴하지 않았습니다",
-  "models.glmer.singular-fit": "경계(특이) 적합입니다. help('isSingular')을 참조하세요",
   "models.glmer.vcov-fallback": "유한 차분 헤시안에서 계산한 분산-공분산 행렬이\n양의 정부호가 아니거나 NA 값을 포함하여 RX에서 추정한 분산-공분산 행렬로 대체합니다",
   "models.glmer.separation-warning": "glmer: 적합 평균이 수치상 0 또는 1입니다. 데이터가 분리되었을 수 있습니다(유한한 최대우도 추정값 없음)",
   "models.glmnet.grouped-enforced": "각 fold의 관측치가 3개 미만이므로 cv.glmnet에서 grouped=FALSE를 강제했습니다",
