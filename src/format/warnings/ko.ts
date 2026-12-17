@@ -173,4 +173,7 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "io.readxl.coerce-numeric-to-date": "셀 {cell}의 숫자를 날짜로 변환하고 있습니다",
   "io.readxl.expect-date-other": "셀 {cell}에는 날짜가 필요하지만 {value}이(가) 입력되었습니다",
   "io.readxl.expect-logical-other": "셀 {cell}에는 논리값이 필요하지만 {value}이(가) 입력되었습니다",
+  "meta.vcalc.nonpositive-definite-cluster": "클러스터 {cluster}의 분산-공분산 행렬이 양의 정부호가 아닌 것으로 보입니다.",
+  "meta.vcalc.rvars-ignored-arguments": "'rvars'가 지정되어 인수 '{arguments}'를 무시했습니다.",
+  "meta.vcalc.missing-rvals-cluster": "클러스터 {cluster}의 'rvals'에 결측값이 있습니다.",
 };
