@@ -401,4 +401,6 @@ export const enWarnings: Readonly<Record<string, string>> = {
   "htest.equivalence.true-difference-null-side": "the true difference is on the null side: no sample size reaches the power",
   "meta.escalc.large-smd": "One or more SMD values are unusually large (i.e., abs(yi) > {value}).\nMaybe SEs were used in place of SDs to compute them?",
   "htest.kendallw.coefficient-ties": "Coefficient may be incorrect due to ties",
+  "models.anova.perfect-fit-unreliable": "ANOVA F-tests on an essentially perfect fit are unreliable",
+  "smoothing.supsmu.nonfinite-observations-deleted": "{count} observations with NAs, NaNs and/or Infs deleted",
 };
