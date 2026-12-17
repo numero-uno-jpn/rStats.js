@@ -179,4 +179,10 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "io.delim.utf16-bom-encoding": "Le texte a été lu en {encoding} selon son indicateur d’ordre des octets",
   "io.delim.shift-jis-read-auto": "Le texte a été lu en Shift_JIS (il n’est pas valide en UTF-8) ; s’il n’est pas japonais (par exemple chinois ou coréen), indiquez son encodage (\"GB18030\", \"Big5\", \"EUC-KR\").",
   "io.delim.euc-jp-read-auto": "Le texte a été lu en EUC-JP (il n’est pas valide en UTF-8 et correspond mieux à EUC-JP qu’à Shift_JIS) ; s’il n’est pas japonais (par exemple chinois ou coréen), indiquez son encodage (\"GB18030\", \"Big5\", \"EUC-KR\").",
+  "meta.rma-mv.r-matrix-extra-levels": "Certaines lignes/colonnes de la matrice 'R' pour '{term}' ne correspondent à aucune donnée.",
+  "meta.rma-mv.single-level-random-factor": "Des facteurs à un seul niveau ont été trouvés dans l’argument 'random'. Les valeurs 'sigma2' correspondantes ont été fixées à 0.",
+  "meta.rma-mv.one-row-na-omitted": "1 ligne contenant des NA a été exclue de l’ajustement du modèle.",
+  "meta.rma-mv.rows-na-omitted": "{count} lignes contenant des NA ont été exclues de l’ajustement du modèle.",
+  "meta.rma-mh.one-study-na-omitted": "1 étude contenant des NA a été exclue de l’ajustement du modèle.",
+  "meta.rma-mh.studies-na-omitted": "{count} études contenant des NA ont été exclues de l’ajustement du modèle.",
 };
