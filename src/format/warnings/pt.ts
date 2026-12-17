@@ -327,4 +327,7 @@ export const ptWarnings: Readonly<Record<string, string>> = {
   "models.sandwich.hc-unstable-hat-values": "as covariâncias {type} são numericamente instáveis quando os valores hat estão próximos de {value} (não definidas se forem exatamente {value}); observações: {observations}",
   "models.lmer.zero-eigenvalues": "O modelo pode não ter convergido: {count} valores próprios estão próximos de zero: {message}",
   "models.lmer.zero-eigenvalue": "O modelo pode não ter convergido: {count} valor próprio está próximo de zero: {message}",
+  "models.rq.non-positive-fis": "{count} fis não positivos",
+  "models.rlm.deterministic-search-incomplete": "a pesquisa S determinística examinou {fields} de {total} subconjuntos elementares; um início com alto ponto de ruptura não está certificado",
+  "meta.observations-dropped-missing": "{count} observações foram removidas devido a valores ausentes",
 };
