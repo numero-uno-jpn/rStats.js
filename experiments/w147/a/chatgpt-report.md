@@ -442,3 +442,13 @@
 - `src/format/warningCatalog.ts` の初期化時検査に空訳・placeholder 集合の検査を追加し、`test/warningInventory.test.ts` に全8辞書・全308 IDの試験を追加した。
 - 変更後の tsc / Vitest は未実行。全 runtime warning collector と TSDoc example の網羅は未完了。A / WA6 完了とは扱わない。
 - クリーンルーム確認: 根拠は本リポジトリの warningTemplates、8 locale 辞書、型付き pattern とテストのみ。
+
+
+### 区切り A-45: Vitest 全実行時の warning runtime collector
+
+- `src/internal/warnings.ts` に、通常の `setWarningHandler` と独立した内部監査 collector を追加した。テスト時に有効化した場合、handler の差し替えに影響されず、公開関数から実際に報告された各 warning を source 名とともに一度ずつ収集する。
+- `test/helpers/warningAudit.ts` を Vitest setupFiles に追加。環境変数 `RSTATS_WARNING_AUDIT_PATH` がある場合だけ JSONL に追記し、通常のテスト・製品動作には影響しない。
+- `scripts/warnings/collect-runtime.mjs` と `npm run warning:audit` を追加。全 Vitest を collector 有効で実行した後、収集結果を検査する専用テストを別プロセスで実行する。
+- `test/warningAudit.validate.test.ts` は全 source/message の組を8 localeで照合し、未翻訳警告を検出する。さらに各警告について `toBlocks`、`format`、`print` の表示が同じ翻訳文になることを検査する。CLM の任意例外文 wrapper と optimizer の任意メッセージだけは、source の仕様に沿って原文維持を許容する。
+- ここでは実際の Vitest / tsc は実行していない。collector が全テストで稼働したこと、未登録 runtime 警告がないことは `npm run warning:audit` の実行結果で初めて判定する。TSDoc examples の実行時収集は未完了。A / WA6 完了とは扱わない。
+- クリーンルーム確認: 根拠は本リポジトリの warning handler / collector、Vitest 設定、formatter の表示経路と既存テストのみ。
