@@ -1206,4 +1206,23 @@ describe("translateWarning", () => {
     }
   });
 
+
+  it("translates cov2cor, equivalence, SMD, and Kendall warnings", () => {
+    const messages = [
+      "diag(V) had non-positive or NA entries; the non-finite result may be dubious",
+      "the true difference is on the null side: no sample size reaches the power",
+      "One or more SMD values are unusually large (i.e., abs(yi) > 5).\nMaybe SEs were used in place of SDs to compute them?",
+      "Coefficient may be incorrect due to ties",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        if (message.includes("abs(yi)")) expect(translated).toContain("abs(yi)");
+        if (message.includes("> 5")) expect(translated).toContain("5");
+      }
+    }
+  });
+
 });
