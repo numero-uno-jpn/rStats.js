@@ -211,4 +211,10 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "io.stata.alias-variable-singular": "别名变量 ({names})：Stata 18 链接到另一数据框中的变量，但文件中不包含其值；按缺失值读取",
   "io.stata.alias-variables-plural": "有 {count} 个别名变量 ({names})：Stata 18 链接到另一数据框中的变量，但文件中不包含其值；按缺失值读取",
   "io.stata.strl-format-release": "strL 引用按 format 118（haven 2.5.5 将 format {release} 写为 2 + 6 字节）写入，而非 Stata 文档所述的 {release} 格式（3 + 5）；已按该格式读取",
+  "io.haven.shift-jis-undeclared": "文件未声明字符编码；字符串已按 Shift_JIS 读取（不是有效的 UTF-8）",
+  "io.haven.shift-jis-declared": "字符串已按 Shift_JIS 读取（不是有效的 UTF-8）",
+  "io.haven.euc-jp-undeclared": "文件未声明字符编码；字符串已按 EUC-JP 读取（既不是有效的 UTF-8，也不是有效的 Shift_JIS）",
+  "io.haven.euc-jp-declared": "字符串已按 EUC-JP 读取（既不是有效的 UTF-8，也不是有效的 Shift_JIS）",
+  "io.haven.invalid-sequence-singular": "字符串已按最匹配的 {encoding} 读取；其中有 1 个无效序列，已按 \"�\" 读取",
+  "io.haven.invalid-sequences-plural": "字符串已按最匹配的 {encoding} 读取；其中有 {count} 个无效序列，已按 \"�\" 读取",
 };
