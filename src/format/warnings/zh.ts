@@ -217,4 +217,13 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "io.haven.euc-jp-declared": "字符串已按 EUC-JP 读取（既不是有效的 UTF-8，也不是有效的 Shift_JIS）",
   "io.haven.invalid-sequence-singular": "字符串已按最匹配的 {encoding} 读取；其中有 1 个无效序列，已按 \"�\" 读取",
   "io.haven.invalid-sequences-plural": "字符串已按最匹配的 {encoding} 读取；其中有 {count} 个无效序列，已按 \"�\" 读取",
+  "models.coxph.infinite-coefficient-list": "对数似然在变量 {variables} 之前收敛；系数可能为无穷大。",
+  "models.coxph.infinite-coefficient-kind": "对数似然在变量 {variables} 之前收敛；{what} 可能为无穷大。",
+  "models.glm.no-informative-observations": "在第 {iteration} 次迭代中没有提供信息的观测值",
+  "models.glm.nonfinite-coefficients-iteration": "第 {iteration} 次迭代中系数不是有限值",
+  "models.glm-anova.model-nonconvergence": "模型 {model} 尚未收敛：其偏差并非最大似然拟合的偏差",
+  "models.glm-anova.f-test-family-inappropriate": "对 '{family}' family 使用 F 检验并不合适",
+  "models.formula.term-no-columns": "model.matrix 中的项 {term} 有问题：未分配任何列",
+  "models.formula-expr.df-too-small": "'df' 太小；已使用 {df}",
+  "models.glm-family.noninteger-poisson-response": "x 不是整数：{value}",
 };
