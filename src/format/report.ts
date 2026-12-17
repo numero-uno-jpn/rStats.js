@@ -53,10 +53,11 @@ function number(v: number, digits: number, omitZero = false): string {
 function pText(p: number, digits: number, d: Dict): string {
   return p < 0.001 ? d.pLess : d.pEqual + number(p, digits, true);
 }
-function ciText(lo: number, hi: number, level: number | undefined, digits: number): string {
+function ciText(lo: number, hi: number, level: number | undefined, digits: number, d: Dict): string {
   const lower = number(lo, digits), upper = number(hi, digits);
   const interval = (lo === -Infinity ? "(" : "[") + lower + ", " + upper + (hi === Infinity ? ")" : "]");
-  return level === undefined ? "CI " + interval : number(level * 100, 0) + "% CI " + interval;
+  return level === undefined ? d.ciNoLevel.replace("{lower}", lower).replace("{upper}", upper) :
+    d.ci.replace("{level}", number(level * 100, 0)).replace("{lower}", lower).replace("{upper}", upper);
 }
 function statName(raw: string, markdown: boolean): string {
   const names: Record<string, string> = { "X-squared": "χ²", "Chi-squared": "χ²", F: "F", t: "t", z: "z", W: "W", V: "V", U: "U", Q: "Q", rho: "ρ", tau: "τ", r: "r" };
@@ -86,7 +87,7 @@ function effectText(effect: unknown, digits: number, markdown: boolean): string[
   if ((effect.name === "Cohens_d" || effect.name === "Hedges_g") && isNum(effect.value)) {
     const name = effect.name === "Cohens_d" ? "d" : "g";
     const out = [italic(name, markdown) + " = " + number(effect.value, digits)];
-    if (isNum(effect.ciLow) && isNum(effect.ciHigh)) out.push(ciText(effect.ciLow, effect.ciHigh, get(effect, "ci"), digits) + " for " + name);
+    if (isNum(effect.ciLow) && isNum(effect.ciHigh)) out.push(ciText(effect.ciLow, effect.ciHigh, get(effect, "ci"), digits, d) + " for " + name);
     return out;
   }
   if (isStrings(effect.colNames) && isStrings(effect.rowNames) && Array.isArray(effect.table)) return [];
@@ -101,7 +102,7 @@ function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
   const method = typeof x.method === "string" && /welch/i.test(x.method) ? d.welch : "";
   let sentence = method + symbol + dfs + " = " + number(x.statistic, digits);
   sentence = withP(sentence, x.pValue, pDigits, d);
-  if (isNums(x.confInt) && x.confInt.length === 2) sentence += d.comma + ciText(x.confInt[0]!, x.confInt[1]!, get(x, "confLevel"), digits);
+  if (isNums(x.confInt) && x.confInt.length === 2) sentence += d.comma + ciText(x.confInt[0]!, x.confInt[1]!, get(x, "confLevel"), digits, d);
   const effects = o.effectSize === undefined ? [] : effectText(o.effectSize, digits, markdown);
   if (effects.length) sentence += d.comma + effects.join(d.comma);
   return finish(sentence, d);
@@ -163,7 +164,7 @@ function meta(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: number
   let s = label + " = " + number(conv(te!), digits) + d.comma + "SE = " + number(se!, digits) +
     d.comma + statName(stat, markdown) + " = " + number(statistic!, digits);
   s = withP(s, pv!, pDigits, d);
-  s += d.comma + ciText(conv(lo!), conv(hi!), level, digits);
+  s += d.comma + ciText(conv(lo!), conv(hi!), level, digits, d);
   return finish(s, d);
 }
 
@@ -183,7 +184,7 @@ function cox(x: Obj, d: Dict, digits: number, pDigits: number, markdown: boolean
   return names.map((name, i) => {
     let s = d.regression.replace("{term}", name) + "HR = " + number(Math.exp(coef[i]!), digits) +
       d.comma + "SE = " + number(se[i]!, digits);
-    if (isNum(x.confLevel)) s += d.comma + ciText(lo[i]!, hi[i]!, x.confLevel, digits);
+    if (isNum(x.confLevel)) s += d.comma + ciText(lo[i]!, hi[i]!, x.confLevel, digits, d);
     s += d.comma + statName("z", markdown) + " = " + number(z[i]!, digits);
     return finish(withP(s, p[i]!, pDigits, d), d);
   }).join(" ");
