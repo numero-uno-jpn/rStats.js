@@ -134,20 +134,22 @@ describe("TSDoc warning coverage (one isolated Node process per example)", () =>
           if (code.supported.length === 0) continue;
           exampleCount++;
           blockCount += code.supported.length;
-          const result = spawnSync(process.execPath, ["--input-type=module", "-e", worker], {
-            cwd: root,
-            env: process.env,
-            input: JSON.stringify({
-              code: code.supported.join("\n\n"),
-              file,
-              auditPath,
-            }),
-            encoding: "utf8",
-            maxBuffer: 8 * 1024 * 1024,
-            timeout: 60_000,
-          });
-          if (result.error || result.status !== 0) {
-            failures.push(`${label}: ${result.error?.message ?? (result.stderr || result.stdout || `exit ${result.status}`)}`);
+          for (let blockIndex = 0; blockIndex < code.supported.length; blockIndex++) {
+            const result = spawnSync(process.execPath, ["--input-type=module", "-e", worker], {
+              cwd: root,
+              env: process.env,
+              input: JSON.stringify({
+                code: code.supported[blockIndex],
+                file,
+                auditPath,
+              }),
+              encoding: "utf8",
+              maxBuffer: 8 * 1024 * 1024,
+              timeout: 60_000,
+            });
+            if (result.error || result.status !== 0) {
+              failures.push(`${label} example ${blockIndex + 1}: ${result.error?.message ?? (result.stderr || result.stdout || `exit ${result.status}`)}`);
+            }
           }
         }
         for (const child of node.getChildren(parsed)) visit(child);
