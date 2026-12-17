@@ -360,4 +360,6 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "timeseries.holt.damped-requires-optimal-init": "減衰 Holt 法には最適な初期化が必要です",
   "linalg.kappa.norm-fallback": "norm=\"{norm}\" はここでは使用できません。norm=\"1\" を使用します",
   "models.aov-ez.multiple-observations-aggregated": "設計セルに複数の観測値があるため、fun_aggregate = mean を使用して集約します。\nこの警告を無効にするには、fun_aggregate = mean を明示的に指定してください。",
+  "optim.nlminb.na-function-evaluation": "NA/NaN の関数評価",
+  "timeseries.structts.optim-convergence-problem": "収束に問題がある可能性があります: 'optim' はコード {code}、メッセージ ‘{message}’ を返しました",
 };
