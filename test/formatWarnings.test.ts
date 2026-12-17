@@ -775,4 +775,23 @@ describe("translateWarning", () => {
     }
   });
 
+
+  it("translates counted warning wrappers and their nested warning text", () => {
+    const messages = [
+      "1 warning(s): Some predictor variables are on very different scales: consider rescaling. \nYou may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability.",
+      "1 warning(s): variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        expect(translated).toContain("1");
+        expect(translated).not.toContain("Some predictor variables");
+        expect(translated).not.toContain("variance-covariance matrix computed");
+        expect(translated).toContain("(g)lmerControl");
+      }
+    }
+  });
+
 });
