@@ -11,6 +11,7 @@
 
 import { formatR } from "../htest/core/simulate.js";
 import { numberLevels, type LevelsOption } from "../internal/levels.js";
+import { currentUsage } from "../internal/dataUsage.js";
 import { INVALID_STATUS, readEvent, SURV_EVENT_TYPE } from "../internal/eventCode.js";
 import { dotColumns, expandDot, formulaVariables, parseFormula, termsOf, type FormulaNode, type ParsedFormula } from "./formula.js";
 import { evalExpr, deparseExpr, type Expr, type Value } from "./formulaExpr.js";
@@ -21,10 +22,10 @@ import { attachFormulaInfo, formulaModelInfo } from "./formulaPredict.js";
 type Call = Extract<Expr, { t: "call" }>;
 
 /** The value labels of a value, and its rows' level indices (−1 missing), levels sorted as R's factor() */
-export function levelsOf(v: Value): { levels: string[]; codes: number[] } {
+export function levelsOf(v: Value): { levels: string[]; codes: number[]; unlisted?: boolean[] } {
   switch (v.k) {
     case "fac":
-      return { levels: v.levels, codes: v.codes };
+      return { levels: v.levels, codes: v.codes, ...(v.unlisted === undefined ? {} : { unlisted: v.unlisted }) };
     case "str": {
       const levels = [...new Set(v.v.filter((s): s is string => s !== null))].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
       const pos = new Map(levels.map((l, i) => [l, i]));
@@ -73,16 +74,19 @@ export function crossLabels(parts: readonly { prefix: string; levels: string[]; 
 }
 
 /** strata(a, b): the crossing labelled "a=1, b=x" (R's strata() levels) */
-function strataValue(e: Call, data: DataFrame, n: number, levels?: LevelsOption): { levels: string[]; codes: number[] } {
+function strataValue(e: Call, data: DataFrame, n: number, levels?: LevelsOption): { levels: string[]; codes: number[]; unlisted?: boolean[] } {
   const ctx = { data: data as Record<string, ArrayLike<unknown>>, n, state: {}, predicting: false, warnings: [] as string[], ...(levels === undefined ? {} : { levels }) };
   const parts = e.args.filter((a) => a.name === undefined).map((a) => ({ prefix: `${deparseExpr(a.value)}=`, ...levelsOf(evalExpr(a.value, ctx)) }));
   if (parts.length === 0) throw new RangeError("strata() needs at least one variable");
   const { codes, names } = crossLabels(parts, n);
-  return { levels: names, codes };
+  // a row is "notInLevels" when a value of one of the crossed variables is not among its given levels
+  const flagged = parts.filter((q) => q.unlisted !== undefined);
+  const unlisted = flagged.length === 0 ? undefined : Array.from({ length: n }, (_, i) => flagged.some((q) => q.unlisted![i]!));
+  return { levels: names, codes, ...(unlisted === undefined ? {} : { unlisted }) };
 }
 
 /** The (time, status, start) of a Surv() call on the data, status 0/1 (NaN missing) */
-function survValues(e: Call, data: DataFrame, n: number, warnings: string[] = [], levels?: LevelsOption): { time: number[]; status: number[]; start?: number[] } {
+function survValues(e: Call, data: DataFrame, n: number, warnings: string[] = [], levels?: LevelsOption): { time: number[]; status: number[]; start?: number[]; statusUnlisted?: boolean[] } {
   const ctx = { data: data as Record<string, ArrayLike<unknown>>, n, state: {}, predicting: false, warnings: [] as string[], ...(levels === undefined ? {} : { levels }) };
   const named: Record<string, Expr> = {};
   const positional: Expr[] = [];
@@ -119,6 +123,7 @@ function survValues(e: Call, data: DataFrame, n: number, warnings: string[] = []
   const time = num(named.time, "time");
   const ev = evalExpr(named.event, ctx);
   let status: number[];
+  let statusUnlisted: boolean[] | undefined;
   const eventName = named.event.t === "name" ? named.event.v : undefined;
   if (ev.k === "lgl") status = ev.v.map((b) => (b === null ? NaN : b ? 1 : 0));
   else if (ev.k === "fac" && eventName !== undefined && levels !== undefined && Object.hasOwn(levels, eventName)) {
@@ -129,6 +134,7 @@ function survValues(e: Call, data: DataFrame, n: number, warnings: string[] = []
       throw new RangeError(`Surv(): levels.${eventName} must have exactly two values, [<censored value>, <event value>]; it has ${ev.levels.length}`);
     }
     status = ev.codes.map((c) => (c < 0 ? NaN : c));
+    if (ev.unlisted !== undefined) statusUnlisted = ev.unlisted;
   } else if (ev.k === "num") {
     // the 1/2 coding (2 the event) when the largest value is 2, else 0/1; other values are missing with R's warning
     // (log 5; the rule of src/internal/eventCode.ts, experiments/levels-log.md)
@@ -136,8 +142,9 @@ function survValues(e: Call, data: DataFrame, n: number, warnings: string[] = []
     if (r.invalid) warnings.push(INVALID_STATUS);
     status = r.status;
   } else throw new TypeError(SURV_EVENT_TYPE);
-  if (named.time2 !== undefined) return { start: time, time: num(named.time2, "stop time"), status };
-  return { time, status };
+  const flag = statusUnlisted === undefined ? {} : { statusUnlisted };
+  if (named.time2 !== undefined) return { start: time, time: num(named.time2, "stop time"), status, ...flag };
+  return { time, status, ...flag };
 }
 
 /** The summands of a right-hand side, split into strata() terms, cluster() terms and the rest */
@@ -276,13 +283,18 @@ export function survFrame(formula: string, data: DataFrame, options: SurvFrameOp
   const sv = survValues(lhs, data, n, survWarnings, options.levels);
 
   const extra: DataFrame = { [SYN.time]: sv.time, [SYN.status]: sv.status };
+  // the rows of the inner columns (Surv's event, strata(), cluster(), frailty()) whose value is not among the levels
+  // given: the model frame records them as "notInLevels" (dataUsage), not as missing
+  const notInLevels: Record<string, boolean[]> = {};
+  if (sv.statusUnlisted !== undefined) notInLevels[SYN.status] = sv.statusUnlisted;
   if (sv.start !== undefined) extra[SYN.start] = sv.start;
-  let strataValue_: { levels: string[]; codes: number[] } | undefined;
+  let strataValue_: { levels: string[]; codes: number[]; unlisted?: boolean[] } | undefined;
   if (strata.length > 0) {
     // several strata() terms cross, as one strata() of all their variables
     const all: Call = { t: "call", fn: "strata", args: strata.flatMap((s) => s.args.filter((a) => a.name === undefined)) };
     strataValue_ = strataValue(all, data, n, options.levels);
     extra[SYN.strata] = strataValue_.codes.map((c) => (c < 0 ? null : String(c)));
+    if (strataValue_.unlisted !== undefined) notInLevels[SYN.strata] = strataValue_.unlisted;
   }
   let clusterLevels: string[] | undefined;
   const levelsCtx = options.levels === undefined ? {} : { levels: options.levels };
@@ -290,17 +302,19 @@ export function survFrame(formula: string, data: DataFrame, options: SurvFrameOp
     const ctx = { data: data as Record<string, ArrayLike<unknown>>, n, state: {}, predicting: false, warnings: [] as string[], ...levelsCtx };
     const a = cluster[0]!.args;
     if (a.length !== 1) throw new RangeError("cluster() takes one variable");
-    const { levels, codes } = levelsOf(evalExpr(a[0]!.value, ctx));
+    const { levels, codes, unlisted } = levelsOf(evalExpr(a[0]!.value, ctx));
     extra[SYN.cluster] = codes.map((c) => (c < 0 ? null : levels[c]!));
+    if (unlisted !== undefined) notInLevels[SYN.cluster] = unlisted;
     clusterLevels = levels;
   }
-  let frailtyLevels: { levels: string[]; codes: number[] } | undefined;
+  let frailtyLevels: { levels: string[]; codes: number[]; unlisted?: boolean[] } | undefined;
   if (frailty.length > 0) {
     const ctx = { data: data as Record<string, ArrayLike<unknown>>, n, state: {}, predicting: false, warnings: [] as string[], ...levelsCtx };
     const a = frailty[0]!.call.args;
     if (a.length < 1 || a[0]!.name !== undefined) throw new RangeError("frailty() needs the grouping variable as its first argument");
     frailtyLevels = levelsOf(evalExpr(a[0]!.value, ctx));
     extra[SYN.frailty] = frailtyLevels.codes.map((c) => (c < 0 ? null : String(c)));
+    if (frailtyLevels.unlisted !== undefined) notInLevels[SYN.frailty] = frailtyLevels.unlisted;
   }
   if (options.weights !== undefined) {
     const w = typeof options.weights === "string" ? data[options.weights] : options.weights;
@@ -319,6 +333,7 @@ export function survFrame(formula: string, data: DataFrame, options: SurvFrameOp
   for (const c of inner) {
     const v = strataValue(c.call, data, n, options.levels);
     extra[c.label] = v.codes.map((k) => (k < 0 ? null : v.levels[k]!));
+    if (v.unlisted !== undefined) notInLevels[c.label] = v.unlisted;
     innerLevels[c.label] = v.levels;
   }
   for (const k of Object.keys(extra)) if (Object.hasOwn(data, k)) throw new RangeError(`the data may not have a column named '${k}'`);
@@ -332,6 +347,7 @@ export function survFrame(formula: string, data: DataFrame, options: SurvFrameOp
     ...(inner.length === 0 && options.levels === undefined ? {} : { levels: { ...options.levels, ...innerLevels } }),
     ...(options.contrasts === undefined ? {} : { contrasts: options.contrasts }),
     ...(options.weights === undefined ? {} : { weights: SYN.weights }),
+    ...(Object.keys(notInLevels).length === 0 ? {} : { notInLevels }),
   });
   const vi = (name: string): number => [...d.terms.variables, ...extraVariables.filter((v) => !d.terms.variables.includes(v))].indexOf(name);
   const col = (name: string): number[] => {
@@ -422,7 +438,19 @@ export function survfitGroups(formula: string, data: DataFrame, levels?: LevelsO
   const groupCodes = parts.length === 0 ? undefined : crossLabels(parts, n);
   const frame = survFrame(`${formula.slice(0, formula.indexOf("~"))} ~ 1`, data, levels === undefined ? {} : { levels });
   if (groupCodes === undefined) return { frame };
-  // rows kept: those with a group too
+  // rows kept: those with a group too. The rows left out for their group go to dataUsage with the variable: "notInLevels"
+  // for a value not among the levels given, else "missing" (before 1.47.0 they had neither reason nor variable)
+  const sink = currentUsage();
+  if (sink !== undefined && (sink.nInput === n || sink.nInput < 0)) {
+    if (sink.nInput < 0) sink.nInput = n;
+    for (const r of frame.rows) {
+      if (groupCodes.codes[r]! >= 0) continue;
+      for (const q of parts) {
+        if (q.unlisted?.[r] === true) sink.drop(r, "notInLevels", q.prefix.slice(0, -1));
+        else if (q.codes[r]! < 0) sink.drop(r, "missing", q.prefix.slice(0, -1));
+      }
+    }
+  }
   const keep = frame.rows.filter((r) => groupCodes.codes[r]! >= 0);
   const pick = <T,>(a: T[]): T[] => frame.rows.flatMap((r, k) => (groupCodes.codes[r]! >= 0 ? [a[k]!] : []));
   const used = [...new Set(keep.map((r) => groupCodes.codes[r]!))].sort((a, b) => a - b);

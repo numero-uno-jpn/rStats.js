@@ -78,7 +78,7 @@ function factorOf(name: string, labels: GroupingLabels, given?: unknown, fn = ""
       return { levels: [...(given as GroupingLevel[])], codes: codes.map((c) => (Number.isNaN(c) ? -1 : c)) };
     }
     const pos = new Map(levels.map((l, i) => [l, i]));
-    // TODO(1.46.0 b): dataUsage notInLevels
+    // (no dataUsage here: aggregate's result is a data frame, which has none; the row is left out of every cell, as R)
     return { levels: [...(given as GroupingLevel[])], codes: Array.from(labels as ArrayLike<unknown>, (v) => { const t = levelKey(v); return t == null ? -1 : (pos.get(t) ?? -1); }) };
   }
   const vals = numberLevels(labels as ArrayLike<Label>); // numbers by their text; -0 is the label 0

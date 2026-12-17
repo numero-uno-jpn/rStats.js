@@ -214,7 +214,7 @@ export type Value =
   | { k: "num"; v: number[] }
   | { k: "lgl"; v: (boolean | null)[] }
   | { k: "str"; v: (string | null)[] }
-  | { k: "fac"; levels: string[]; codes: number[] }
+  | { k: "fac"; levels: string[]; codes: number[]; /** rows missing because the value is not among the levels given (dataUsage "notInLevels") */ unlisted?: boolean[] }
   | { k: "mat"; cols: number[][]; names: string[] };
 
 /**
@@ -293,14 +293,18 @@ function givenFactor(name: string, vals: readonly unknown[], given: readonly Lev
   const kinds = new Set(vals.filter((x) => levelKey(x) !== null).map((x) => typeof x));
   if (kinds.size > 1) throw new TypeError(`column '${name}' mixes ${[...kinds].join(" and ")} values`);
   const pos = new Map(levels.map((l, i) => [l, i]));
-  // a value not among the levels is missing, as in R (its row is dropped)
-  // TODO(1.46.0 b): dataUsage notInLevels
-  const codes = vals.map((x) => {
+  // a value not among the levels is missing, as in R (its row is dropped); `unlisted` keeps which rows, for the reason
+  // "notInLevels" of dataUsage (the survival formulas pass it to the model frame)
+  const unlisted = new Array<boolean>(vals.length).fill(false);
+  const codes = vals.map((x, i) => {
     const t = levelKey(x);
     if (t === undefined) throw new TypeError(`column '${name}' has values of an unsupported type`);
-    return t === null ? -1 : (pos.get(t) ?? -1);
+    if (t === null) return -1;
+    const c = pos.get(t);
+    if (c === undefined) unlisted[i] = true;
+    return c ?? -1;
   });
-  return { k: "fac", levels, codes };
+  return { k: "fac", levels, codes, unlisted };
 }
 
 const lengthOf = (v: Value): number => (v.k === "mat" ? (v.cols[0]?.length ?? 0) : v.k === "fac" ? v.codes.length : v.v.length);

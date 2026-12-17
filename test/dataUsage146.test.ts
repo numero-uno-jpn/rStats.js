@@ -314,3 +314,32 @@ describe("dataUsage: emmeans and emtrends lists", () => {
     expect(trends.emtrends!.dataUsage).toEqual(expected);
   });
 });
+
+describe("notInLevels in the survival formulas' inner columns (1.47.0, the TODO of 1.46.0 b)", () => {
+  // the rows of Surv's event, strata(), cluster() and frailty() whose value is not among the levels given were recorded
+  // as "missing" (their value became null before the model frame saw it)
+  const d = {
+    time: [5, 8, 3, 12, 7, 9, 4, 11, 6, 10],
+    st: ["dead", "alive", "dead", "dead", "lost", "alive", "dead", "dead", "alive", "dead"],
+    g: ["a", "b", "a", "b", "a", "z", "b", "a", "b", "a"],
+    x: [1.2, 0.4, 2.2, 1.9, 0.7, 1.1, 2.8, 0.3, 1.5, 2.0],
+  };
+  it("the event column (row 4, 'lost') and a strata() variable (row 5, 'z')", () => {
+    const u = usage(survfit("Surv(time, st) ~ strata(g)", d, { levels: { st: ["alive", "dead"], g: ["a", "b"] } }));
+    expect(rowsOf(u, "notInLevels")).toEqual([4, 5]);
+    expect(rowsOf(u, "missing")).toEqual([]);
+  });
+  it("coxph with strata(): the same rows", () => {
+    const u = usage(coxph("Surv(time, st) ~ x + strata(g)", d, { levels: { st: ["alive", "dead"], g: ["a", "b"] } }));
+    expect(rowsOf(u, "notInLevels")).toEqual([4, 5]);
+  });
+});
+
+describe("survfit's formula form: the rows left out for a group or an id have their variable (1.47.0)", () => {
+  const d = { start: [0, 0, 0, 0, 0, 0], time: [5, 8, 3, 12, 7, 9], st: [1, 0, 1, 1, 0, 1], g: ["a", "b", null, "b", "z", "a"], id: [1, 2, 3, null, 5, 6] };
+  it("a group not among the levels, a missing group, a missing id (counting-process data, which id needs)", () => {
+    const u = usage(survfit("Surv(start, time, st) ~ g", d, { levels: { g: ["a", "b"] }, id: "id" }));
+    expect(u.dropped.filter((x) => x.reason === "notInLevels").map((x) => [x.variable, x.rows])).toEqual([["g", [4]]]);
+    expect(u.dropped.filter((x) => x.reason === "missing").map((x) => [x.variable, x.rows])).toEqual([["g", [2]], ["(id)", [3]]]);
+  });
+});

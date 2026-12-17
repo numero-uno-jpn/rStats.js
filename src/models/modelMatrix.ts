@@ -190,6 +190,8 @@ export interface DesignOptions extends Omit<ModelMatrixOptions, "contrasts"> {
   contrasts?: Record<string, DesignContrast>;
   weights?: Sample | string;
   dropUnusedLevels?: boolean;
+  /** Rows not among the given levels of an inner column, by variable (the model frame's option notInLevels) */
+  notInLevels?: Readonly<Record<string, readonly boolean[]>>;
   /** Contrast used for every factor instead of `contrasts` (the error model of aov) */
   allContrasts?: DesignContrast;
   /** The intercept flag to use instead of the formula's (the error model of aov) */
@@ -313,6 +315,7 @@ export function design(parsed: ParsedFormula, data: DataFrame, options: DesignOp
   if (levelsGiven !== undefined) frameOptions.levels = levelsGiven;
   if (options.weights !== undefined) frameOptions.weights = options.weights;
   if (options.dropUnusedLevels !== undefined) frameOptions.dropUnusedLevels = options.dropUnusedLevels;
+  if (options.notInLevels !== undefined) frameOptions.notInLevels = options.notInLevels;
   const matrices = evaluated === undefined ? options.matrices : { ...options.matrices, ...evaluated.matrices };
   if (matrices !== undefined) frameOptions.matrices = matrices;
   const frame = modelFrame(frameData, frameNames, frameOptions);
