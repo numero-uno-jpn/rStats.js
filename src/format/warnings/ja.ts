@@ -201,7 +201,7 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "models.step.add1-quasi-family": "F 検定は quasi{family} family を仮定します",
   "causal.weightit.stabilize-unsupported-method": "`stabilize` は {method} では使用できないため、無視します。",
   "causal.weightit.constant-weights": "すべての重みが {weight} です。推定に失敗した可能性があります。",
-  "causal.weightit.too-many-trim-focal-units": "`at` 必须小于处理值不为 {focal} 的单位数 {count}。权重不会被修剪。",
+  "causal.weightit.too-many-trim-focal-units": "`at` は treat の値が {focal} ではない単位数 {count} 未満でなければなりません。重みはトリミングされません。",
   "multivariate.kmeans.quick-transfer-limit": "Quick-TRANSfer 段階のステップ数が上限（= {steps}）を超えました",
   "multivariate.kmeans.nonconvergence-one": "1 回の反復で収束しませんでした",
   "multivariate.kmeans.nonconvergence-many": "{iterations} 回の反復で収束しませんでした",
