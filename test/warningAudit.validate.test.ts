@@ -26,7 +26,7 @@ describe("runtime warning audit", () => {
     if (auditPath === undefined) throw new Error("RSTATS_WARNING_AUDIT_PATH is required");
     const records = readFileSync(auditPath, "utf8").split(/\r?\n/).filter(Boolean).map((line) => JSON.parse(line) as RuntimeWarning);
     expect(records.length).toBeGreaterThan(0);
-    const unique = [...new Map(records.map((r) => [JSON.stringify([r.source, r.message]), r])).values()];
+    const unique = [...new Map(records.map((r) => [JSON.stringify([r.source, r.message]), r] as const)).values()];
     const untranslated: string[] = [];
     const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
     try {
