@@ -377,7 +377,6 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "models.rlm.minimum-c": "'{argument}' は {value} 以上でなければならないため、指定値は無視されました",
   "meta.rma-glmm.model-not-relevant": "引数 '{argument}' はこのアウトカム指標では関係ありません",
   "meta.rma-glmm.experimental-measure": "'{measure}' の使用は実験的です。結果の解釈には注意してください",
-  "meta.rma-mv.nonpositive-sampling-variance": "標本分散が正でないアウトカムがあります",
   "descriptive.medpolish.nonconvergence-one-iteration": "medpolish() は {count} 回の反復で収束しませんでした",
   "descriptive.medpolish.nonconvergence-iterations": "medpolish() は {count} 回の反復で収束しませんでした",
   "meta.rma.redundant-predictors-dropped": "モデルから冗長な説明変数を削除しました",
