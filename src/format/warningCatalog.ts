@@ -364,6 +364,10 @@ export const warningTemplates = {
   "htest.tost.standardized-difference-undefined": "the standard error and interval of the standardised difference are NaN: the correlation of the pairs is undefined where x or y is constant",
   "models.loglin.nonconvergence": "algorithm did not converge",
   "htest.multiple-comparisons.ties-z-quantiles-corrected": "Ties are present. z-quantiles were corrected for ties.",
+  "multivariate.lda.empty-group": "group {group} is empty",
+  "linalg.matrix.nonempty-zero-extent": "non-empty data for zero-extent matrix",
+  "models.aov-ez.singular-error-ssp": "The error SSP matrix of {term} is {value} (or at the rounding level of the data): no sphericity corrections (the p-values are uncorrected)",
+  "timeseries.holt.damped-requires-optimal-init": "Damped Holt's method requires optimal initialization",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
@@ -991,6 +995,8 @@ const warningPatterns: readonly WarningPattern[] = [
   { id: "timeseries.ets.frequency-too-high", expression: /^I can't handle data with frequency greater than (\d+)\. Seasonality will be ignored\. Try stlf\(\) if you need seasonal forecasts\.$/, placeholders: [{ name: "count", kind: "integer" }] },
   { id: "htest.mcreg.resampling-x-identical", expression: /^Resampling ([A-Za-z][A-Za-z0-9]*) regression: all x coordinates in subsample identical - regression coefficients undetermined!$/, placeholders: [{ name: "method", kind: "identifier" }] },
   { id: "htest.mcreg.resampling-x-or-y-identical", expression: /^Resampling ([A-Za-z][A-Za-z0-9]*) regression: x or y coordinates of all data points in subsample identical - regression coefficients undetermined!$/, placeholders: [{ name: "method", kind: "identifier" }] },
+  { id: "multivariate.lda.empty-group", expression: /^group (.+) is empty$/, placeholders: [{ name: "group", kind: "identifier" }] },
+  { id: "models.aov-ez.singular-error-ssp", expression: /^The error SSP matrix of (.+) is (.+) \(or at the rounding level of the data\): no sphericity corrections \(the p-values are uncorrected\)$/, placeholders: [{ name: "term", kind: "text" }, { name: "value", kind: "numeric-text" }] },
 ];
 
 export function warningPatternMatchCountForTest(message: string): number {
