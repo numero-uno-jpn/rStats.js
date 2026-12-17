@@ -31,4 +31,13 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "io.readxl.impossible-1900-leap-day": "存在しない 1900-02-29 の日時を NA に置き換えました",
   "io.readxl.date-out-of-range": "日時の表現可能範囲を超える日付を NA に置き換えました",
   "io.haven.windows1252-fallback": "文字列は UTF-8、Shift_JIS、EUC-JP のいずれとしても無効なバイトが多いため、windows-1252 として読み込みました",
+  "multivariate.ckmeans.min-exceeds-unique": "クラスターの最小数が入力ベクトルの一意な要素数を超えています。k.min と k.max を入力値の一意な個数に設定しました。\n",
+  "multivariate.ckmeans.max-exceeds-unique": "クラスターの最大数が入力ベクトルの一意な要素数を超えています。k.max を入力値の一意な個数に設定しました。\n",
+  "multivariate.ckmeans.min-at-bound": "最小のクラスター数が選ばれました。k を小さくすることを検討してください。\n",
+  "multivariate.ckmeans.max-at-bound": "最大のクラスター数が選ばれました。k を大きくすることを検討してください。\n",
+  "multivariate.class-intervals.missing-values": "var に欠損値があるため、クラスの決定から除外しました",
+  "multivariate.class-intervals.n-exceeds-distinct": "n が有限な異なる値の個数を超えています\\nn を有限な異なる値の個数にリセットしました",
+  "multivariate.class-intervals.n-equals-distinct": "n が有限な異なる値の個数と同じです\\n異なる値ごとに独立したクラスを作成します",
+  "multivariate.class-intervals.range-exceeds-breaks": "変数の範囲が fixedBreaks の範囲を超えています",
+  "multivariate.class-intervals.large-n-sampling": "N が大きいため、一部の方式は非常に遅くなります。サンプリングを適用しました",
 };
