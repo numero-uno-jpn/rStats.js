@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { report, localeJa } from "../src/entries/format.js";
-import { lm } from "../src/index.js";
+import { lm, anova, etaSquared, omegaSquared, epsilonSquared, varTest, onewayTest, quadeTest } from "../src/index.js";
 
 describe("1.47.0 APA report", () => {
   it("formats a Welch test and keeps the exact p-value threshold", () => {
@@ -10,12 +10,18 @@ describe("1.47.0 APA report", () => {
     expect(report({ ...x, pValue: 0.0009 })).toContain("p < .001");
     expect(report({ ...x, pValue: 0.001 })).toContain("p = .001");
     expect(report({ ...x, pValue: 0.0095 }, { pDigits: 2 })).toContain("p = .01");
+    expect(report({ ...x, pValue: 0.001 }, { pDigits: 2 })).toContain("p = .001");
+    expect(report({ ...x, pValue: 0.0014 }, { pDigits: 2 })).toContain("p = .001");
+    expect(report({ ...x, pValue: 0.004 }, { pDigits: 2 })).toContain("p = .004");
     expect(report({ ...x, pValue: 0.0009 }, { pDigits: 2 })).toContain("p < .001");
     expect(report({ ...x, confLevel: undefined })).toContain("CI [0.12, 1.63]");
     expect(report({ ...x, confLevel: undefined })).not.toContain("95%");
     expect(report({ ...x, confInt: [-Infinity, 1.63] })).toContain("95% CI (−∞, 1.63]");
     expect(report({ ...x, confInt: [0.12, Infinity] })).toContain("95% CI [0.12, ∞)");
     expect(report(x, { locale: localeJa() })).toContain("Welch の t(10.42)");
+    expect(report(x, { locale: { tag: "es", labels: {}, messages: {}, terms: {} } })).toContain("t de Welch(10.42)");
+    expect(report(x, { locale: { tag: "fr", labels: {}, messages: {}, terms: {} } })).toContain("t de Welch(10.42)");
+    expect(report(x, { locale: { tag: "pt", labels: {}, messages: {}, terms: {} } })).toContain("t de Welch(10.42)");
   });
 
   it("formats Fisher odds ratios and labels paired intervals as mean differences", () => {
@@ -26,12 +32,14 @@ describe("1.47.0 APA report", () => {
       pValue: 0.022, confInt: [0.12, 1.63], confLevel: 0.95 };
     expect(report(paired)).toContain("95% CI for mean difference [0.12, 1.63]");
     expect(report({ ...paired, confInt: [-Infinity, 1.63] })).toContain("95% CI for mean difference (−∞, 1.63]");
+    expect(report({ ...paired, confLevel: 0.925 })).toContain("92.5% CI for mean difference");
+    expect(report({ ...paired, confLevel: 0.999 })).toContain("99.9% CI for mean difference");
   });
 
   it("reports a correlation estimate rather than mistaking its t statistic for r", () => {
     const x = { method: "Pearson's product-moment correlation", statistic: 2.5, statisticName: "t",
       parameter: 28, parameterName: "df", pValue: 0.024, estimate: 0.42, estimateNames: "cor", confInt: [0.08, 0.67], confLevel: 0.95 };
-    expect(report(x)).toContain("r(28) = .42, p = .024");
+    expect(report(x)).toContain("r(28) = .42, p = .024, 95% CI [.08, .67]");
   });
 
   it("formats ANOVA terms and explicitly associated effect-size columns", () => {
@@ -39,7 +47,7 @@ describe("1.47.0 APA report", () => {
       rowNames: ["group", "Residuals"], table: [[2, 20, 10, 4.31, 0.03], [18, 42, 2.33, NaN, NaN]] };
     const es = { colNames: ["Eta2_partial", "CI", "CI_low", "CI_high"], rowNames: ["group"], table: [[0.32, 0.95, 0.10, 0.55]], warnings: [] };
     expect(report(x, { effectSize: es })).toContain("F(2, 18) = 4.31, p = .030, η²p = .32");
-    expect(report(x, { effectSize: es })).toContain("95% CI for η²p [0.10, 0.55]");
+    expect(report(x, { effectSize: es })).toContain("95% CI for η²p [.10, .55]");
     const alternateDf = { colNames: ["numDF", "denDF", "F value", "Pr(>F)"],
       rowNames: ["group"], table: [[2, 18, 4.31, 0.03]] };
     expect(report(alternateDf)).toContain("F(2, 18) = 4.31");
@@ -50,6 +58,7 @@ describe("1.47.0 APA report", () => {
       pValue: 0.022, confInt: [0.12, 1.63], confLevel: 0.95 };
     const d = { name: "Cohens_d" as const, value: 0.89, ci: 0.95, ciLow: 0.2, ciHigh: 1.5, warnings: [] };
     expect(report(x, { effectSize: d })).toContain("d = 0.89, 95% CI for d [0.20, 1.50]");
+    expect(report(x, { effectSize: { ...d, ci: 0.925 } })).toContain("92.5% CI for d [0.20, 1.50]");
     expect(report(x, { effectSize: { ...d, ciLow: -Infinity } })).toContain("95% CI for d (−∞, 1.50]");
     expect(report(x, { effectSize: { ...d, ciHigh: Infinity } })).toContain("95% CI for d [0.20, ∞)");
     expect(report(x, { as: "markdown" })).toContain("*t*(9) = 2.74, *p* = .022");
@@ -105,6 +114,66 @@ describe("1.47.0 APA report", () => {
       expect(out).toContain("0.12");
       expect(out).toContain(".021");
     }
+  });
+
+  it("preserves decimal confidence levels in every interval path", () => {
+    const h = { method: "t test", statistic: 2.1, statisticName: "t", parameter: 9, parameterName: "df",
+      pValue: 0.02, confInt: [0.1, 0.8], confLevel: 0.925 };
+    expect(report(h)).toContain("92.5% CI [0.10, 0.80]");
+    const meanDiff = { ...h, method: "Paired t-test" };
+    expect(report(meanDiff)).toContain("92.5% CI for mean difference");
+    const d = { name: "Cohens_d" as const, value: 0.89, ci: 0.999, ciLow: 0.2, ciHigh: 1.5, warnings: [] };
+    expect(report(h, { effectSize: d })).toContain("99.9% CI for d");
+    const a = { colNames: ["Df", "F value", "Pr(>F)"], rowNames: ["A", "Residuals"],
+      table: [[1, 2, 0.2], [10, NaN, NaN]] };
+    const es = { colNames: ["Eta2_partial", "CI", "CI_low", "CI_high"], rowNames: ["A"],
+      table: [[0.2, 0.925, 0.1, 0.4]], warnings: [] };
+    expect(report(a, { effectSize: es })).toContain("92.5% CI for η²p [.10, .40]");
+  });
+
+  it("formats actual ANOVA effect-size result columns from all three public functions", () => {
+    const fit = lm("y ~ g", { y: [2.1, 3.9, 6.2, 7.8, 10.1, 11.8], g: ["a", "a", "b", "b", "c", "c"] });
+    const a = anova(fit);
+    const eta = etaSquared(a, { generalized: true });
+    const omega = omegaSquared(a);
+    const epsilon = epsilonSquared(a);
+    expect(eta.colNames[0]).toBe("Eta2_generalized");
+    expect(omega.colNames[0]).toBe("Omega2_partial");
+    expect(epsilon.colNames[0]).toBe("Epsilon2_partial");
+    expect(report(a, { effectSize: eta })).toContain("η²G = ");
+    expect(report(a, { effectSize: omega })).toContain("ω²p = ");
+    expect(report(a, { effectSize: epsilon })).toContain("ε²p = ");
+    expect(report(a, { effectSize: omega })).toContain("95% CI for ω²p [");
+  });
+
+  it("keeps repeated ANOVA effects unattached when the primary rows have no stratum identity", () => {
+    const a = { colNames: ["Df", "F value", "Pr(>F)"], rowNames: ["W", "W", "Residuals"],
+      table: [[1, 2, 0.2], [1, 3, 0.1], [10, NaN, NaN]] };
+    const es = { colNames: ["Eta2_partial"], rowNames: ["W", "W"], groups: ["id", "id:W"],
+      table: [[0.2], [0.3]], warnings: [] };
+    const out = report(a, { effectSize: es });
+    expect(out.match(/For W,/g)).toHaveLength(2);
+    expect(out).not.toContain("η²p");
+  });
+
+  it("formats the two degrees of freedom from actual F-test result objects", () => {
+    const variance = varTest([1, 3, 2, 5, 4], [2, 9, 4, 12, 7, 1]);
+    expect(variance.parameterName).toEqual(["num df", "denom df"]);
+    expect(report(variance)).toContain("F(4, 5) = 0.14");
+    const oneway = onewayTest([[2.9, 3.0, 2.5, 2.6, 3.2], [3.8, 2.7, 4.0, 2.4], [2.8, 3.4, 3.7, 2.2, 2.0]]);
+    expect(oneway.parameterName).toEqual(["num df", "denom df"]);
+    expect(report(oneway)).toContain("F(");
+    const quade = quadeTest([[5.4, 5.5, 5.55], [5.85, 5.7, 5.75], [5.2, 5.6, 5.5], [5.55, 5.5, 5.4], [5.9, 5.85, 5.7]]);
+    expect(quade.parameterName).toEqual(["num df", "denom df"]);
+    expect(report(quade)).toContain("F(");
+  });
+
+  it("uses Japanese spacing between Latin confidence labels and Japanese text", () => {
+    const paired = { method: "Paired t-test", statistic: 2.74, statisticName: "t", parameter: 9, parameterName: "df",
+      pValue: 0.022, confInt: [0.12, 1.63], confLevel: 0.95 };
+    expect(report(paired, { locale: localeJa() })).toContain("平均差の 95% 信頼区間");
+    const d = { name: "Cohens_d" as const, value: 0.89, ci: 0.95, ciLow: 0.2, ciHigh: 1.5, warnings: [] };
+    expect(report(paired, { locale: localeJa(), effectSize: d })).toContain("d の 95% 信頼区間");
   });
 
   it("rejects unsupported shapes and invalid precision options", () => {

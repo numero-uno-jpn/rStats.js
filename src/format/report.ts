@@ -67,17 +67,20 @@ function number(v: number, digits: number, omitZero = false): string {
   return s;
 }
 function dfNumber(v: number): string { return Number.isInteger(v) ? String(v) : number(v, 2); }
+function percent(level: number): string {
+  return (level * 100).toFixed(10).replace(/\\.?0+$/, "");
+}
 function pText(p: number, digits: number, d: Dict, markdown = false): string {
   const prefix = (v: string): string => markdown ? v.replace(/^p/, "*p*") : v;
-  return p < 0.001 ? prefix(d.pLess) : prefix(d.pEqual) + number(p, digits, true);
+  return p < 0.001 ? prefix(d.pLess) : prefix(d.pEqual) + number(p, p < 0.005 && digits === 2 ? 3 : digits, true);
 }
-function ciText(lo: number, hi: number, level: number | undefined, digits: number, d: Dict): string {
-  const lower = number(lo, digits), upper = number(hi, digits);
+function ciText(lo: number, hi: number, level: number | undefined, digits: number, d: Dict, omitZero = false): string {
+  const lower = number(lo, digits, omitZero), upper = number(hi, digits, omitZero);
   const left = lo === -Infinity ? "(" : "[";
   const right = hi === Infinity ? ")" : "]";
   return level === undefined
     ? d.ciNoLevel.replace("[", left).replace("]", right).replace("{lower}", lower).replace("{upper}", upper)
-    : d.ci.replace("{level}", number(level * 100, 0)).replace("[", left).replace("]", right).replace("{lower}", lower).replace("{upper}", upper);
+    : d.ci.replace("{level}", percent(level)).replace("[", left).replace("]", right).replace("{lower}", lower).replace("{upper}", upper);
 }
 function statName(raw: string, markdown: boolean): string {
   const names: Record<string, string> = { "X-squared": "χ²", "Chi-squared": "χ²", F: "F", t: "t", z: "z", W: "W", V: "V", U: "U", Q: "Q", rho: "ρ", tau: "τ", r: "r" };
@@ -111,7 +114,7 @@ function effectText(effect: unknown, digits: number, markdown: boolean, d: Dict)
       const level = get(effect, "ci");
       const lower = number(effect.ciLow, digits), upper = number(effect.ciHigh, digits);
       let interval = (level === undefined ? d.effectCiNoLevel : d.effectCi).replace("{name}", name)
-        .replace("{level}", number((level ?? 0) * 100, 0)).replace("{lower}", lower).replace("{upper}", upper);
+        .replace("{level}", level === undefined ? "" : percent(level)).replace("{lower}", lower).replace("{upper}", upper);
       // One-sided effect-size intervals are open at the infinite endpoint.
       if (effect.ciLow === -Infinity) interval = interval.replace("[", "(");
       if (effect.ciHigh === Infinity) interval = interval.replace(/\]$/, ")");
@@ -129,7 +132,7 @@ function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
       isNum(x.estimate) && isPValue(x.pValue)) {
     let s = "OR = " + number(x.estimate, digits);
     s = withP(s, x.pValue, pDigits, d, markdown);
-    if (isNums(x.confInt) && x.confInt.length === 2 && !Number.isNaN(x.confInt[0]!) && !Number.isNaN(x.confInt[1]!)) s += d.comma + ciText(x.confInt[0]!, x.confInt[1]!, get(x, "confLevel"), digits, d);
+    if (isNums(x.confInt) && x.confInt.length === 2 && !Number.isNaN(x.confInt[0]!) && !Number.isNaN(x.confInt[1]!)) s += d.comma + ciText(x.confInt[0]!, x.confInt[1]!, get(x, "confLevel"), digits, d, true);
     return finish(s, d);
   }
   if (!isNum(x.statistic) || !Number.isFinite(x.statistic) || typeof x.statisticName !== "string" || !isPValue(x.pValue)) throw new TypeError(d.unsupported);
@@ -148,9 +151,9 @@ function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
   const rawParameters = Array.isArray(x.parameter) ? x.parameter.filter(isNum) : isNum(x.parameter) ? [x.parameter] : [];
   const rawNames = Array.isArray(x.parameterName) ? x.parameterName : [x.parameterName];
   const parametersAreDfs = rawParameters.length > 0 && rawNames.length === rawParameters.length &&
-    rawNames.every((name) => typeof name === "string" && /^(df|df1|df2|numerator df|denominator df)$/i.test(name));
+    rawNames.every((name) => typeof name === "string" && /^(df|df1|df2|num df|denom df|numerator df|denominator df)$/i.test(name));
   const dfs = parametersAreDfs ? "(" + rawParameters.map(dfNumber).join(", ") + ")" : "";
-  const method = typeof x.method === "string" && /welch/i.test(x.method) ? d.welch : "";
+  const method = typeof x.method === "string" && /welch/i.test(x.method) ? d.welch.replace("{symbol}", symbol) : "";
   let sentence = method + symbol + dfs + " = " + number(x.statistic, digits);
   sentence = withP(sentence, x.pValue, pDigits, d, markdown);
   if (isNums(x.confInt) && x.confInt.length === 2 && !Number.isNaN(x.confInt[0]!) && !Number.isNaN(x.confInt[1]!)) {
@@ -158,7 +161,7 @@ function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
     const meanDifference = paired || /difference/i.test(estimateName);
     if (meanDifference) {
       let interval = (get(x, "confLevel") === undefined ? d.meanDiffCiNoLevel : d.meanDiffCi)
-        .replace("{level}", number((get(x, "confLevel") ?? 0) * 100, 0))
+        .replace("{level}", get(x, "confLevel") === undefined ? "" : percent(get(x, "confLevel")!))
         .replace("[", x.confInt[0] === -Infinity ? "(" : "[")
         .replace("]", x.confInt[1] === Infinity ? ")" : "]")
         .replace("{lower}", number(x.confInt[0]!, digits)).replace("{upper}", number(x.confInt[1]!, digits));
@@ -199,14 +202,15 @@ function anova(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
       const matches = effect.rowNames.map((v, j) => v === term ? j : -1).filter((j) => j >= 0);
       if (matches.length === 1) {
         const row = effect.table[matches[0]!]!;
-        for (const pair of [["Eta2_partial", "η²p"], ["Eta2", "η²"], ["Omega2", "ω²"], ["Epsilon2", "ε²"]] as const) {
+        for (const pair of [["Eta2_partial", "η²p"], ["Eta2_generalized", "η²G"], ["Eta2", "η²"],
+          ["Omega2_partial", "ω²p"], ["Omega2", "ω²"], ["Epsilon2_partial", "ε²p"], ["Epsilon2", "ε²"]] as const) {
           const k = effect.colNames.indexOf(pair[0]);
           if (k >= 0 && isNum(row[k]) && Number.isFinite(row[k])) {
             s += d.comma + pair[1] + " = " + number(row[k]!, digits, true);
             const levelCol = effect.colNames.indexOf("CI"), lowCol = effect.colNames.indexOf("CI_low"), highCol = effect.colNames.indexOf("CI_high");
             if (levelCol >= 0 && lowCol >= 0 && highCol >= 0 && isNum(row[levelCol]) && Number.isFinite(row[levelCol]) && isNum(row[lowCol]) && !Number.isNaN(row[lowCol]) && isNum(row[highCol]) && !Number.isNaN(row[highCol])) {
-              const lower = number(row[lowCol]!, digits), upper = number(row[highCol]!, digits);
-              s += d.comma + d.effectCi.replace("{name}", pair[1]).replace("{level}", number(row[levelCol]! * 100, 0))
+              const lower = number(row[lowCol]!, digits, true), upper = number(row[highCol]!, digits, true);
+              s += d.comma + d.effectCi.replace("{name}", pair[1]).replace("{level}", percent(row[levelCol]!))
                 .replace("[", row[lowCol] === -Infinity ? "(" : "[").replace("]", row[highCol] === Infinity ? ")" : "]")
                 .replace("{lower}", lower).replace("{upper}", upper);
             }
