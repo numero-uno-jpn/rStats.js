@@ -1018,4 +1018,16 @@ describe("translateWarning", () => {
     }
   });
 
+
+  it("translates omega diagnostic warnings", () => {
+    const messages = [
+      "An ultra-Heywood case was detected.  Examine the results carefully",
+      "Omega_h and Omega_asymptotic are not meaningful with one factor",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) expect(translateWarning(message, locale)).not.toBe(message);
+    }
+  });
+
 });
