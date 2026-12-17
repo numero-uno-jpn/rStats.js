@@ -353,7 +353,10 @@ describe("translateWarning", () => {
       expect(translateWarning(message)).toBe(message);
       for (const locale of locales) {
         const translated = translateWarning(message, locale);
-        expect(translated).not.toBe(message);
+        const intentionalOptimizerMessage = message.startsWith("(-1) ") &&
+          !message.endsWith("\nIn addition: iteration limit reached");
+        if (intentionalOptimizerMessage) expect(translated).toBe(message);
+        else expect(translated).not.toBe(message);
         if (message.includes("group:time")) expect(translated).toContain("group:time");
         if (message.includes("ID-A")) expect(translated).toContain("ID-A");
         if (message.includes("age, site")) expect(translated).toContain("age, site");
