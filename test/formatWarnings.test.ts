@@ -1030,4 +1030,21 @@ describe("translateWarning", () => {
     }
   });
 
+
+  it("translates NLS, meta-analysis, and multivariate warnings", () => {
+    const messages = [
+      "Zero values in seTE replaced by NAs.",
+      "number of iterations exceeded; nonlinear fit did not converge",
+      "step factor reduced below minFactor",
+      "both 'x' and 'covmat' were supplied: 'x' will be ignored",
+      "design appears to be rank-deficient, so dropping some coefs",
+      "'V' appears to be not positive definite.",
+      "Exponential has a fixed scale, user specified value ignored",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) expect(translateWarning(message, locale)).not.toBe(message);
+    }
+  });
+
 });
