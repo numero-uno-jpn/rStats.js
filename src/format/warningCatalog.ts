@@ -374,6 +374,13 @@ export const warningTemplates = {
   "timeseries.structts.optim-convergence-problem": "possible convergence problem: 'optim' gave code = {code} and message ‘{message}’",
   "descriptive.omega.ultra-heywood": "An ultra-Heywood case was detected.  Examine the results carefully",
   "descriptive.omega.one-factor-not-meaningful": "Omega_h and Omega_asymptotic are not meaningful with one factor",
+  "meta.metagen.zero-seTE-replaced": "Zero values in seTE replaced by NAs.",
+  "models.nls.iteration-limit": "number of iterations exceeded; nonlinear fit did not converge",
+  "models.nls.step-factor-minimum": "step factor reduced below minFactor",
+  "multivariate.princomp.x-and-covmat": "both 'x' and 'covmat' were supplied: 'x' will be ignored",
+  "models.polr.rank-deficient-design": "design appears to be rank-deficient, so dropping some coefs",
+  "meta.rma.mv.v-not-positive-definite": "'V' appears to be not positive definite.",
+  "models.survreg.exponential-fixed-scale": "Exponential has a fixed scale, user specified value ignored",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
