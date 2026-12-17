@@ -207,6 +207,6 @@
 - translateWarning に完全一致を先に試し、その後で専用 pattern を照合する経路を追加。integer は数字列に限定し、identifier は空値を拒否し、numeric-text は元の表記を変換せず保持する。捕捉値は翻訳文にそのまま戻す。
 - 8 locale の辞書と formatWarnings.test.ts を更新し、5動的文の値保持・全 locale 翻訳・整数以外の反復回数を拒否する試験を追加した。
 - これらは inventory の literal fragment として記録されていたが、実際の表示文は連結後の全文である。以後の coverage はソース表記ではなく実行時メッセージを対象にする。
-- カタログは131 ID。残る固定文41件のうち実際の固定文、template literal 84 distinct、その他の variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
+- カタログは131 ID。残る固定文35 distinct、template literal 84 distinct と連結式由来 template 5 distinct、その他の variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
 - tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、pattern の曖昧一致、辞書キー、翻訳試験を確認する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory 生成スクリプト、TypeScript の警告生成箇所、既存辞書とテストのみ。
