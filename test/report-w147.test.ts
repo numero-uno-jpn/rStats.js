@@ -46,7 +46,7 @@ describe("1.47.0 APA report", () => {
   });
 
   it("attaches only an explicitly supplied standardized effect size and italicizes APA symbols in Markdown", () => {
-    const x = { method: "Paired t-test", statistic: 2.74, statisticName: "t", parameter: 9,
+    const x = { method: "Paired t-test", statistic: 2.74, statisticName: "t", parameter: 9, parameterName: "df",
       pValue: 0.022, confInt: [0.12, 1.63], confLevel: 0.95 };
     const d = { name: "Cohens_d" as const, value: 0.89, ci: 0.95, ciLow: 0.2, ciHigh: 1.5, warnings: [] };
     expect(report(x, { effectSize: d })).toContain("d = 0.89, 95% CI for d [0.20, 1.50]");
