@@ -53,6 +53,11 @@ describe("1.47.0 format display additions", () => {
       expect(table.cells).toHaveLength(4);
       expect(table.cells.every((row) => row[3] === "NA")).toBe(true);
     }
+    const outside = timepoints(fit, [-1, 20]);
+    expect(outside.times).toEqual([-1, 20]);
+    expect(outside.est.every((row) => row.every(Number.isNaN))).toBe(true);
+    expect(outside.var.every((row) => row.every(Number.isNaN))).toBe(true);
+    expect(format(outside).match(/NA/g)).toHaveLength(16);
     const empty = timepoints(fit, []);
     expect(empty.times).toEqual([]);
     expect(format(empty)).toContain("Estimates:");
