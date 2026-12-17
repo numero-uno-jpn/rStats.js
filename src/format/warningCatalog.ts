@@ -110,6 +110,16 @@ export const warningTemplates = {
   "models.clm.intercept-assumed": "an intercept is needed and assumed in 'formula'",
   "models.clm.class-se-interval-disabled": "se.fit and interval set to FALSE for type = 'class'",
   "models.clm.rank-deficient-prediction": "predictions from column rank-deficient fit may be misleading",
+  "models.coxph.cluster-ignored-robust-false": "cluster specified with robust=FALSE, cluster ignored",
+  "models.survival.iteration-nonconvergence": "Ran out of iterations and did not converge",
+  "models.coxph.infinite-coefficients": "one or more coefficients may be infinite",
+  "models.meta-analysis.variance-ni-small": "Cannot estimate the sampling variance when ni <= 3.",
+  "models.meta-analysis.infinite-yi-vi-recoded": "Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs.",
+  "models.splines.all-knots-left-boundary": "all interior knots match left boundary knot",
+  "models.splines.shoved-boundary-knots": "shoving 'interior' knots matching boundary knots to inside",
+  "models.splines.outside-boundary-knots": "some 'x' values beyond boundary knots may cause ill-conditioned bases",
+  "models.survreg.invalid-status-na": "Invalid status value, converted to NA",
+  "models.survreg.invalid-interval-na": "Invalid interval: start > stop, NA created",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
