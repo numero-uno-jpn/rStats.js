@@ -195,6 +195,15 @@ export const warningTemplates = {
   "meta.rma-mv.rows-na-omitted": "{count} rows with NAs omitted from model fitting.",
   "meta.rma-mh.one-study-na-omitted": "1 study with NAs omitted from model fitting.",
   "meta.rma-mh.studies-na-omitted": "{count} studies with NAs omitted from model fitting.",
+  "models.aov-ez.missing-ids": "Missing values for {count} ID(s), which were removed before analysis:\n{ids}",
+  "models.aov-ez.hf-epsilon-undefined": "The Huynh-Feldt epsilon of {term} is undefined (d - p GG <= 0)",
+  "models.aov-ez.hf-epsilon-undefined-corrected": "The Huynh-Feldt epsilon of {term} is undefined (d - p GG <= 0): corrected with GG",
+  "models.aov-ez.error-ssp-singular": "The error SSP matrix of {term} is singular: no Mauchly test (the epsilons are still defined)",
+  "models.aov-tables.non-factors-ignored": "non-factors ignored: {variables}",
+  "models.clm.iteration-warning": "(-1) {message}",
+  "models.clm.iteration-limit-warning": "(-1) {message}\n追加情報: 反復上限に達しました",
+  "models.clm.profile-upper-limit": "the profile of {term} does not reach the upper limit",
+  "models.clm.profile-lower-limit": "the profile of {term} does not reach the lower limit",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
