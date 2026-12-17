@@ -600,8 +600,6 @@ export function extractAIC(fit: StepModel, options: ExtractAicOptions = {}): [nu
  *
  * @param fit A fit of {@link lm} or {@link glm} with a formula.
  * @param data The data frame the fit was made from.
- * @param options See {@link StepOptions}.
- *
  * @param options See {@link AddDropOptions}.
  *
  * @example
@@ -796,6 +794,8 @@ const cmp = (a: number, b: number): number => (Number.isNaN(a) ? (Number.isNaN(b
  * @param fit The start model: a fit of {@link lm} or {@link glm} with a formula.
  * @param data The data frame the fit was made from.
  *
+ * @param options See {@link StepOptions}.
+ *
  * @example
  * ```ts
  * const data = { y: [1.2, 2.3, 2.9, 4.1, 5.2, 5.8, 7.1, 7.9], x: [1, 2, 3, 4, 5, 6, 7, 8], z: [5, 3, 8, 1, 9, 2, 7, 4] };
@@ -819,6 +819,8 @@ export function step<F extends StepModel>(fit: F, data: DataFrame, options: Step
  *
  * @param fit The start model: a fit of {@link lm} or {@link glm} with a formula.
  * @param data The data frame the fit was made from.
+ *
+ * @param options See {@link StepOptions}.
  *
  * @example
  * ```ts
