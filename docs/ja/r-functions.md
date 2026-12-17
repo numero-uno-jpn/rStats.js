@@ -49,8 +49,10 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | (R にない) | `localeEn` | format と print の英語の辞書 (既定)。toBlocks で独自の描画を書くとき、または独自の言語の出発点に |
 | (R にない) | `localeJa` | format と print の日本語の辞書 |
 | (R にない) | `print` | format の文字をコンソールに書く |
+| (R にない) | `report` | 結果を APA の書式の 1 文に (論文の本文用、8 言語)。結果の数を書くだけで、何も計算しない |
 | (R にない) | `resolveText` | toBlocks のブロックの文字を、locale の言葉にして format と同じように書く |
 | (R にない) | `toBlocks` | 結果の言語に依らない中間の形 (見出し・行・項目・表)。独自の描画に |
+| (R にない) | `translateWarning` | 結果の警告 (英語) を 1 つ、カタログから locale の言語に訳す。カタログにない文はそのまま |
 
 ## データファイルの読み込み (`rStats.js/io`)
 

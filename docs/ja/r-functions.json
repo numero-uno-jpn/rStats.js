@@ -910,6 +910,8 @@
   "print": "format の文字をコンソールに書く",
   "resolveText": "toBlocks のブロックの文字を、locale の言葉にして format と同じように書く",
   "toBlocks": "結果の言語に依らない中間の形 (見出し・行・項目・表)。独自の描画に",
+  "report": "結果を APA の書式の 1 文に (論文の本文用、8 言語)。結果の数を書くだけで、何も計算しない",
+  "translateWarning": "結果の警告 (英語) を 1 つ、カタログから locale の言語に訳す。カタログにない文はそのまま",
   "localeJa": "format と print の日本語の辞書",
   "localeEn": "format と print の英語の辞書 (既定)。toBlocks で独自の描画を書くとき、または独自の言語の出発点に",
   "localeZh": "format と print の中国語 (簡体字) の辞書 (rStats.js/locales)",

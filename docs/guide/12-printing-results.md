@@ -365,7 +365,77 @@ p 値        検定の p 値です。
 推定値      検定の対象となる母数の推定値です。
 ```
 
-## 12. The options
+## 12. Warnings in other languages
+
+A result keeps its warnings in `warnings`, in English and as the program wrote them, so that they can be compared and
+searched as they are. With a `locale`, `format`, `print` and `toBlocks` show them in that language (1.47.0), and
+`translateWarning` translates one message. A warning that is not in the catalogue is shown as it is, in English; the
+values in a warning (numbers, names) are kept as they are.
+
+```js
+import { corTest } from "@numero-uno-jpn/rstats";
+import { translateWarning } from "@numero-uno-jpn/rstats/format";
+const r = corTest([1, 2, 2, 3, 4, 5], [2, 1, 3, 3, 5, 4], { method: "spearman" });
+JSON.stringify(r.warnings);
+translateWarning(r.warnings[0], localeJa());
+format(r, { locale: localeJa() });
+```
+
+```text
+["cannot compute exact p-value with ties"]
+```
+
+```text
+同順位があるため、正確な p 値を計算できません
+```
+
+```text
+	Spearman の順位相関 rho
+
+S = 6.691, p 値 = 0.05133
+対立仮説: 真のrhoは 0 と等しくない
+推定値:
+rho  0.8088
+n = 6 (除外なし)
+警告
+  - 同順位があるため、正確な p 値を計算できません
+```
+
+## 13. A sentence for a paper: report
+
+`report` writes a result as a sentence in the style of the APA (7th edition): the statistic with its degrees of freedom,
+the p-value without the leading zero (".079", "< .001") and the confidence interval. It writes the result's own numbers
+and computes nothing; in particular it does not guess an effect size from the test: pass one (`cohensD`) as
+`effectSize`. It takes tests, ANOVA tables, the coefficients of `lm` and `glm`, meta-analyses, the log-rank test and Cox
+models; another result is a TypeError.
+
+```js
+import { cohensD } from "@numero-uno-jpn/rstats";
+import { report } from "@numero-uno-jpn/rstats/format";
+report(t);
+report(t, { locale: localeJa() });
+const p = tTest(extra1, extra2, { paired: true });
+report(p, { effectSize: cohensD(extra1, extra2, { paired: true }) });
+```
+
+```text
+Welch's t(17.78) = -1.86, p = .079, 95% CI [-3.37, 0.21].
+```
+
+```text
+Welch の t(17.78) = -1.86、p = .079、95% 信頼区間 [-3.37, 0.21]。
+```
+
+```text
+t(9) = -4.06, p = .003, 95% CI for mean difference [-2.46, -0.70], d = -1.28, 95% CI for d [-2.12, -0.41].
+```
+
+Its options: `locale` (the eight languages of `format`), `as` (`"text"`, or `"markdown"` with the symbols in italics),
+`digits` (decimal places, default 2), `pDigits` (2 or 3, default 3; a p-value that would round to .00 keeps three),
+`effectSize`, `pooled` (`"common"` or `"random"`, required for a meta-analysis) and `exponentiate` (as `format`'s,
+below). The confidence level is the result's own (a 90% interval is written "90% CI").
+
+## 14. The options
 
 The same options for the three functions.
 
@@ -376,11 +446,13 @@ The same options for the three functions.
 | `digits` | a whole number from 1 to 22 | `4` | significant digits of the numbers |
 | `full` | `true` or `false` | `false` | also the long vectors, the internal parts and all the rows of long tables |
 | `explain` | `true` or `false` | `false` | what each part of a test means |
+| `exponentiate` | `"auto"`, `"always"` or `"never"` | `"auto"` | a meta-analysis's estimates and limits on the exponential scale: `"auto"` for the ratio measures (OR, RR, HR, IRR, ROM) only (1.47.0) |
+| `backtransf` | `true` or `false` | | the former name: `true` is `"auto"`, `false` is `"never"`; not with `exponentiate` |
 
 A `digits` outside 1 to 22 or not whole is a RangeError, and a `locale` given as a string (`"ja"`) is a TypeError: pass
 `localeJa()`.
 
-## 13. What differs from R's print
+## 15. What differs from R's print
 
 | | R | rStats.js |
 |---|---|---|
@@ -396,7 +468,7 @@ A `digits` outside 1 to 22 or not whole is a RangeError, and a `locale` given as
 | Numbers | R's own formatting (`format`, `formatC`) | the same significant digits for every number of a table cell by cell; scientific notation below 1e-4 and from 1e6 |
 | What `print` returns | the object, invisibly | nothing (`format` returns the text) |
 
-## 14. Questions
+## 16. Questions
 
 **Where is the exact p-value?** In the result: `t.pValue`, `fit.coefTable.pValue`. `format` rounds it, and writes one
 below 0.0001 as "< 0.0001".

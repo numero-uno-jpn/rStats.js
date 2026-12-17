@@ -359,7 +359,75 @@ p 値        検定の p 値です。
 推定値      検定の対象となる母数の推定値です。
 ```
 
-## 12. 選択肢
+## 12. 警告をほかの言語で
+
+結果は警告を `warnings` に、英語のまま、プログラムが書いたとおりに持ちます (そのまま比べたり探したりできるように)。
+`locale` を渡すと、`format`・`print`・`toBlocks` は警告をその言語で出し (1.47.0)、`translateWarning` は 1 つの文を訳します。
+カタログにない警告は、英語のままで出ます。警告の中の値 (数や名前) は、そのまま残ります。
+
+```js
+import { corTest } from "@numero-uno-jpn/rstats";
+import { translateWarning } from "@numero-uno-jpn/rstats/format";
+const r = corTest([1, 2, 2, 3, 4, 5], [2, 1, 3, 3, 5, 4], { method: "spearman" });
+JSON.stringify(r.warnings);
+translateWarning(r.warnings[0], localeJa());
+format(r, { locale: localeJa() });
+```
+
+```text
+["cannot compute exact p-value with ties"]
+```
+
+```text
+同順位があるため、正確な p 値を計算できません
+```
+
+```text
+	Spearman の順位相関 rho
+
+S = 6.691, p 値 = 0.05133
+対立仮説: 真のrhoは 0 と等しくない
+推定値:
+rho  0.8088
+n = 6 (除外なし)
+警告
+  - 同順位があるため、正確な p 値を計算できません
+```
+
+## 13. 論文の書式の 1 文: report
+
+`report` は結果を APA (第 7 版) の書式の 1 文にします: 統計量とその自由度、先頭の 0 を省いた p 値 (".079"、"< .001")、
+信頼区間です。書くのは結果が持つ数だけで、何も計算しません。とくに、検定から効果量を推し量ることはしません。効果量は
+`effectSize` に渡してください (`cohensD`)。受けるのは検定、ANOVA の表、`lm` と `glm` の係数、メタ分析、ログランク検定、
+Cox モデルで、ほかの結果は TypeError です。
+
+```js
+import { cohensD } from "@numero-uno-jpn/rstats";
+import { report } from "@numero-uno-jpn/rstats/format";
+report(t);
+report(t, { locale: localeJa() });
+const p = tTest(extra1, extra2, { paired: true });
+report(p, { effectSize: cohensD(extra1, extra2, { paired: true }) });
+```
+
+```text
+Welch's t(17.78) = -1.86, p = .079, 95% CI [-3.37, 0.21].
+```
+
+```text
+Welch の t(17.78) = -1.86、p = .079、95% 信頼区間 [-3.37, 0.21]。
+```
+
+```text
+t(9) = -4.06, p = .003, 95% CI for mean difference [-2.46, -0.70], d = -1.28, 95% CI for d [-2.12, -0.41].
+```
+
+選択肢は `locale` (`format` と同じ 8 言語)、`as` (`"text"`、または記号を斜体にする `"markdown"`)、`digits` (小数の桁数、
+既定 2)、`pDigits` (2 か 3、既定 3。丸めると .00 になる p 値は 3 桁で書く)、`effectSize`、`pooled` (`"common"` か
+`"random"`。メタ分析では必須)、`exponentiate` (下の `format` のものと同じ) です。信頼水準は結果のものを使います
+(90% の区間は "90% CI")。
+
+## 14. 選択肢
 
 3 つの関数で同じです。
 
@@ -370,11 +438,13 @@ p 値        検定の p 値です。
 | `digits` | 1 から 22 までの整数 | `4` | 数の有効桁数 |
 | `full` | `true` または `false` | `false` | 長いベクトル、内部の部分、長い表のすべての行も出す |
 | `explain` | `true` または `false` | `false` | 検定の各部分の意味を出す |
+| `exponentiate` | `"auto"`・`"always"`・`"never"` | `"auto"` | メタ分析の推定値と区間を指数の尺度で出す: `"auto"` は比の指標 (OR・RR・HR・IRR・ROM) だけ (1.47.0) |
+| `backtransf` | `true` または `false` | | 以前の名前: `true` は `"auto"`、`false` は `"never"`。`exponentiate` と一緒には使えない |
 
 `digits` が 1〜22 の外か整数でなければ RangeError、`locale` を文字列 (`"ja"`) で渡すと TypeError になります。
 `localeJa()` を渡してください。
 
-## 13. R の print と違う点
+## 15. R の print と違う点
 
 | | R | rStats.js |
 |---|---|---|
@@ -390,7 +460,7 @@ p 値        検定の p 値です。
 | 数 | R の書式 (`format`・`formatC`) | 表のどの数も同じ有効桁数で 1 つずつ。1e-4 未満と 1e6 以上は指数表記 |
 | `print` が返すもの | オブジェクト (見えない形で) | なし (`format` は文字を返す) |
 
-## 14. よくある質問
+## 16. よくある質問
 
 **正確な p 値はどこにありますか。** 結果の中です (`t.pValue`・`fit.coefTable.pValue`)。`format` は丸め、0.0001 未満を
 「< 0.0001」と書きます。

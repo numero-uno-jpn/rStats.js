@@ -80,7 +80,7 @@ export interface VcalcResult {
  * @returns The matrix and the warnings for blocks that are not positive definite.
  * @example
  * ```ts
- * vcalc([0.1, 0.2, 0.3], { cluster: [1, 1, 2], obs: [1, 2, 1], rho: 0.6 }).V[0][1]; // 0.6 * sqrt(0.1 * 0.2)
+ * vcalc([0.1, 0.2, 0.3], { cluster: [1, 1, 2], obs: [1, 2, 1], rho: 0.6 }).V[0][1]; // 0.08485281374238572 (0.6 * sqrt(0.1 * 0.2))
  * ```
  * @category Meta-analysis
  */

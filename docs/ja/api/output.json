@@ -74,6 +74,11 @@
     "en": "The words to use: English by default, `localeJa()`, or a locale of your own.",
     "ja": "使う語: 既定は英語。`localeJa()` または独自の言語の辞書。"
   },
+  "ReportEffectSize#summary": {
+    "hash": "73d5204d6434",
+    "en": "An explicitly supplied effect-size result; never inferred from the primary test.",
+    "ja": "呼び出し側が明示して渡す効果量の結果です。主な検定から推し量ることはしません。"
+  },
   "ReportOptions#summary": {
     "hash": "fd09000faa13",
     "en": "Options of {@link report}.",
@@ -118,6 +123,11 @@
     "hash": "33f352de5165",
     "en": "APA 7 result wording and number conventions. Default \"apa\".",
     "ja": "APA 第 7 版に準拠した結果の文言と数値表記です。既定は \"apa\" です。"
+  },
+  "ReportStyle#summary": {
+    "hash": "034e8092f1ad",
+    "en": "The citation style used to format statistical results.",
+    "ja": "統計の結果を整える書式 (引用の様式) です。"
   },
   "Text#summary": {
     "hash": "68316416d5cf",
@@ -230,9 +240,9 @@
     "ja": "結果の形式がサポートされていない場合、または正確なレポートに必要なフィールドが不足している場合に TypeError を投げます。"
   },
   "report#summary": {
-    "hash": "3587757bcd5e",
-    "en": "Turn a supported statistical result into an APA-style sentence. This function formats stored results only; it never\ninfers an effect size from a test estimate or recomputes a statistic.",
-    "ja": "サポートされている統計結果を APA 形式の文に変換します。この関数は保存済みの結果を整形するだけで、検定の推定値から効果量を推測したり、統計量を再計算したりしません。"
+    "hash": "dbd1c7baae97",
+    "en": "Turn a supported statistical result into an APA-style sentence. This function formats stored results only; it never\ninfers an effect size from a test estimate or recomputes a statistic.\nNot an R function.\nHow to use it: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).",
+    "ja": "対応する統計の結果を、APA の書式の 1 文にします。結果が持つ値を整えるだけで、検定の推定値から効果量を推し量ったり、統計量を計算し直したりはしません。\nR の関数ではありません。\n使い方: 分析の手引きの 12 章 (docs/ja/guide/12-printing-results.md)。"
   },
   "resolveText#@example": {
     "hash": "f2167be5edf2",
@@ -285,8 +295,8 @@
     "ja": "翻訳後の警告文。カタログにない場合は元の文を返します。"
   },
   "translateWarning#summary": {
-    "hash": "8f9e1ca381da",
-    "en": "Translates a complete warning from the built-in catalogue; unknown text is returned unchanged.",
-    "ja": "組み込みカタログに登録された警告文を翻訳します。未登録の文は変更せず返します。"
+    "hash": "88de40f4c222",
+    "en": "Translates a complete warning from the built-in catalogue; unknown text is returned unchanged.\nNot an R function.\nHow to use it: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).",
+    "ja": "組み込みのカタログにある警告の文を、まるごと訳します。カタログにない文は、そのまま返します。\nR の関数ではありません。\n使い方: 分析の手引きの 12 章 (docs/ja/guide/12-printing-results.md)。"
   }
 }

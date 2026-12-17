@@ -1,4 +1,4 @@
-import * as ts from "typescript";
+import ts from "@typescript/typescript6";
 import { appendFileSync, readdirSync, readFileSync } from "node:fs";
 import { relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -94,7 +94,7 @@ function importsAndBody(code, file) {
 async function runExample(code, file, line) {
   const { scope, body } = importsAndBody(code, file);
   const transpiled = ts.transpileModule(body, {
-    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None, strict: false },
+    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None, strict: false, ignoreDeprecations: "6.0" },
     reportDiagnostics: true,
     fileName: file,
   });

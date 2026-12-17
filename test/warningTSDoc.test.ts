@@ -61,7 +61,7 @@ for (const statement of parsed.statements) {
 let body = code;
 for (const [start, end] of removals.reverse()) body = body.slice(0, start) + body.slice(end);
 const transpiled = ts.transpileModule(body, {
-  compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None, strict: false },
+  compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None, strict: false, ignoreDeprecations: "6.0" },
   reportDiagnostics: true,
   fileName: file,
 });

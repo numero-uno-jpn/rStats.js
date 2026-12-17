@@ -3,8 +3,8 @@
 // PlantGrowth.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { lm, tTest, TukeyHSD } from "../src/index.js";
-import { format, localeJa, resolveText, toBlocks, type FormatLocale, type Text } from "../src/entries/format.js";
+import { cohensD, corTest, lm, tTest, TukeyHSD } from "../src/index.js";
+import { format, localeJa, report, resolveText, toBlocks, translateWarning, type FormatLocale, type Text } from "../src/entries/format.js";
 import { localeDe } from "../src/entries/locales.js";
 
 const extra1 = [0.7, -1.6, -0.2, -1.2, -0.1, 3.4, 3.7, 0.8, 0.0, 2.0];
@@ -15,6 +15,8 @@ const group = [...Array<string>(10).fill("ctrl"), ...Array<string>(10).fill("trt
 
 const t = tTest(extra1, extra2);
 const fit = lm("weight ~ height", women);
+const spearman = corTest([1, 2, 2, 3, 4, 5], [2, 1, 3, 3, 5, 4], { method: "spearman" });
+const paired = tTest(extra1, extra2, { paired: true });
 /** The chapter's small renderer to HTML (section 10), as written there */
 function html(): string {
   const ja = localeJa();
@@ -40,6 +42,14 @@ const outputs = [
   JSON.stringify(toBlocks(t).slice(0, 2)),
   html(),
   format(t, { locale: localeJa(), explain: true }),
+  // section 12: warnings in other languages (1.47.0)
+  JSON.stringify(spearman.warnings),
+  translateWarning(spearman.warnings[0]!, localeJa()),
+  format(spearman, { locale: localeJa() }),
+  // section 13: report (1.47.0)
+  report(t),
+  report(t, { locale: localeJa() }),
+  report(paired, { effectSize: cohensD(extra1, extra2, { paired: true }) }),
 ];
 
 const blocks = (path: string, lang: string): string[] =>

@@ -26,6 +26,8 @@ export { localeJa } from "./ja.js";
 export { localeEn } from "./locale.js";
 export { report, type ReportOptions, type ReportStyle, type ReportEffectSize } from "./report.js";
 /** Translates a complete warning from the built-in catalogue; unknown text is returned unchanged.
+ * Not an R function.
+ * How to use it: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).
  *
  * @param message The original English warning.
  * @param locale The locale whose translation is requested. Defaults to English.
