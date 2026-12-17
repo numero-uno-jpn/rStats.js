@@ -535,3 +535,11 @@
 - `test/formatWarnings.test.ts` に `Coercing text to numeric in A1: ''` の全7 locale 翻訳と引用符の保持を検査する試験を追加した。
 - tsc / Vitest は未実行。A / WA6 は未完了。
 - クリーンルーム確認: 根拠は本リポジトリの readxl warning pattern、placeholder 定義と既存試験のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
+
+
+### 区切り A-55: CLM optimizer passthrough の試験期待値を整合
+
+- `models.clm.iteration-warning` は任意の optimizer 文面を `(-1) ` の後ろに保持するため、全 locale の辞書値が意図的に同一である。既存の `test/formatWarnings.test.ts` はこの文型にも一律 `translated !== message` を要求しており、A-52 の方針と矛盾していた。
+- 該当試験だけ、code -1 の任意 optimizer message は原文維持を期待し、`In addition: iteration limit reached` suffix を含む別 pattern は翻訳されることを引き続き要求するよう修正した。
+- tsc / Vitest は未実行。A / WA6 は未完了。
+- クリーンルーム確認: 根拠は本リポジトリの CLM 警告生成箇所、warning catalog、8 locale 辞書と試験のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
