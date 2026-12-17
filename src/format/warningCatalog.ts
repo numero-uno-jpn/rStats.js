@@ -923,6 +923,11 @@ export export function warningPatternMatchCountForTest(message: string): number 
   return warningPatterns.filter((pattern) => pattern.expression.test(message)).length;
 }
 
+export function warningPatternMatchIdForTest(message: string): string | null {
+  const matches = warningPatterns.filter((pattern) => pattern.expression.test(message));
+  return matches.length === 1 ? matches[0]!.id : null;
+}
+
 export function warningPatternCaptureCountForTest(message: string): number {
   const matches = warningPatterns.filter((pattern) => pattern.expression.test(message));
   if (matches.length !== 1) return -1;
