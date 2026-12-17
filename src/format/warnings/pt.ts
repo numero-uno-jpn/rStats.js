@@ -40,4 +40,11 @@ export const ptWarnings: Readonly<Record<string, string>> = {
   "multivariate.class-intervals.n-equals-distinct": "n é igual ao número de valores finitos distintos\\nCada valor finito distinto constitui uma classe separada",
   "multivariate.class-intervals.range-exceeds-breaks": "O intervalo da variável excede fixedBreaks",
   "multivariate.class-intervals.large-n-sampling": "N é grande e alguns métodos seriam muito lentos; foi aplicada amostragem",
+  "smoothing.loess.span-and-enp-target": "'span' e 'enp.target' foram especificados; 'span' será usado",
+  "smoothing.spline.cv-nonunique-x": "A validação cruzada parece duvidosa quando há valores 'x' não exclusivos",
+  "optim.nlm.gradient-ignored": "O gradiente fornecido tem comprimento ou modo incorreto e foi ignorado",
+  "optim.optim.bounds-method": "bounds só pode ser usado com o método L-BFGS-B (ou Brent)",
+  "optim.optim.nelder-mead-1d": "A otimização unidimensional de Nelder-Mead não é confiável:\nuse \"Brent\" ou chame optimize() diretamente",
+  "optim.optim.lbfgsb-control-ignored": "O método L-BFGS-B usa 'factr' (e 'pgtol') em vez de 'reltol' e 'abstol'",
+  "optim.optim.integer-range-na": "Foram introduzidos NA ao converter para o intervalo de inteiros",
 };
