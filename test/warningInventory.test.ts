@@ -28,6 +28,20 @@ const variableClassification = JSON.parse(
   readFileSync(new URL("../experiments/w147/a/warning-variable-classification.json", import.meta.url), "utf8"),
 ) as { recordCount: number; records: VariableClassification[] };
 
+type SourceClassificationRecord = InventoryRecord & {
+  classification: string;
+  targetWarningIds: string[];
+  rationale: string;
+};
+const sourceClassification = JSON.parse(
+  readFileSync(new URL("../experiments/w147/a/warning-source-classification.json", import.meta.url), "utf8"),
+) as {
+  recordCount: number;
+  kindCounts: Record<string, number>;
+  classificationCounts: Record<string, number>;
+  records: SourceClassificationRecord[];
+};
+
 function decodeSourceLiteral(text: string): string {
   let out = "";
   for (let i = 0; i < text.length; i++) {
@@ -144,6 +158,41 @@ describe("warning inventory baseline (WA6)", () => {
       if (item.classification === "forwarded-warning") expect(item.targetWarningIds).toHaveLength(0);
       if (item.classification.startsWith("non-warning")) expect(item.targetWarningIds).toHaveLength(0);
       expect(item.rationale.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("classifies all 365 warning inventory source positions exactly once", () => {
+    const actual = sourceClassification.records;
+    expect(sourceClassification.recordCount).toBe(365);
+    expect(actual).toHaveLength(365);
+    expect(sourceClassification.kindCounts).toEqual({ literal: 189, template: 88, variable: 88 });
+    const key = (item: InventoryRecord) =>
+      [item.file, item.line, item.function, item.kind, item.text].join("\\0");
+    expect(new Set(actual.map(key)).size).toBe(365);
+    expect(actual.map(key).sort()).toEqual(inventory.map(key).sort());
+    const allowed = new Set([
+      "catalogued-literal",
+      "concatenated-source-fragment",
+      "typed-template",
+      "intentional-passthrough",
+      "forwarded-warning",
+      "constant-warning-reference",
+      "dynamic-warning-reference",
+      "branch-selector",
+      "variable-held-fixed-warning",
+      "non-warning-documentation",
+      "non-warning-api-parameter",
+    ]);
+    for (const item of actual) {
+      expect(allowed.has(item.classification)).toBe(true);
+      expect(item.rationale.length).toBeGreaterThan(0);
+      for (const id of item.targetWarningIds) expect(Object.hasOwn(warningTemplates, id)).toBe(true);
+      if (item.classification === "intentional-passthrough" ||
+          item.classification.startsWith("non-warning")) {
+        expect(item.targetWarningIds).toHaveLength(0);
+      } else {
+        expect(item.targetWarningIds.length).toBeGreaterThan(0);
+      }
     }
   });
 
