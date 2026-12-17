@@ -337,6 +337,9 @@ export const warningTemplates = {
   "models.sandwich.hc-unstable-hat-values": "{type} covariances are numerically unstable for hat values close to {value} (and undefined if exactly {value}) as for observation(s) {observations}",
   "models.lmer.zero-eigenvalues": "Model may not have converged with {count} eigenvalues close to zero: {message}",
   "models.lmer.zero-eigenvalue": "Model may not have converged with {count} eigenvalue close to zero: {message}",
+  "models.rq.non-positive-fis": "{count} non-positive fis",
+  "models.rlm.deterministic-search-incomplete": "deterministic S search examined {fields} of {total} elemental subsets; a high-breakdown start is not certified",
+  "meta.observations-dropped-missing": "{count} observation(s) dropped due to missing values",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
@@ -958,6 +961,9 @@ const warningPatterns: readonly WarningPattern[] = [
   { id: "models.sandwich.hc-unstable-hat-values", expression: /^(HC[0-5]) covariances are numerically unstable for hat values close to (.+) \(and undefined if exactly \2\) as for observation\(s\) (.+)$/, placeholders: [{ name: "type", kind: "identifier" }, { name: "value", kind: "numeric-text" }, { name: "observations", kind: "list" }] },
   { id: "models.lmer.zero-eigenvalues", expression: /^Model may not have converged with (\d+) eigenvalues close to zero: (.+)$/, placeholders: [{ name: "count", kind: "integer" }, { name: "message", kind: "text" }] },
   { id: "models.lmer.zero-eigenvalue", expression: /^Model may not have converged with (\d+) eigenvalue close to zero: (.+)$/, placeholders: [{ name: "count", kind: "integer" }, { name: "message", kind: "text" }] },
+  { id: "models.rq.non-positive-fis", expression: /^(\d+) non-positive fis$/, placeholders: [{ name: "count", kind: "integer" }] },
+  { id: "models.rlm.deterministic-search-incomplete", expression: /^deterministic S search examined (\d+) of (\d+) elemental subsets; a high-breakdown start is not certified$/, placeholders: [{ name: "fields", kind: "integer" }, { name: "total", kind: "integer" }] },
+  { id: "meta.observations-dropped-missing", expression: /^(\d+) observation\(s\) dropped due to missing values$/, placeholders: [{ name: "count", kind: "integer" }] },
 ];
 
 export function warningPatternMatchCountForTest(message: string): number {
