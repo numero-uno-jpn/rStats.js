@@ -285,7 +285,6 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "htest.trend.ties": "同順位のあるデータです。\np 値は正規近似に基づきます。置換検定の p 値には nperm を指定してください。",
   "descriptive.qcc.geometric-skew": "幾何分布はかなり歪んでいます。sigma の倍率ではなく、必要な信頼水準（0 < conf < 1）を conf に指定する方が適切です。",
   "htest.tost.smd-bound-warning": "警告: bound type を SMD に設定すると、偏った結果になります。",
-  "htest.tost.extreme-order-statistics": "極端な順序統計量を端点として使用しました",
   "models.survival.infinite-restricted-mean": "制限平均が NaN です。最大時刻が無限大です（有限の 'rmean' を指定してください）",
   "internal.event.invalid-status": "無効な status 値を NA に変換しました",
   "causal.weightit.all-same-weights": "重みがすべて同じため、トリミングしません。",
