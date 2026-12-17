@@ -254,4 +254,11 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "io.delim.wide-record-many": "{lines} tienen más campos que las {columns} columnas: se añadieron las columnas {added}",
   "io.delim.short-record-one": "{lines} tiene menos de {columns} campos: los demás se leyeron como ausentes (como hace fill)",
   "io.delim.short-record-many": "{lines} tienen menos de {columns} campos: los demás se leyeron como ausentes (como hace fill)",
+  "io.delim.bad-column-value-one": "columna {column}: 1 valor no es {type} ({lines}); se leyó como NA",
+  "io.delim.bad-column-values-many": "columna {column}: {count} valores no son {type} ({lines}); se leyeron como NA",
+  "io.delim.missing-row-names": "Faltan los nombres de fila de {lines}: se leyeron como \"NA\"",
+  "io.delim.repeated-row-names-no-more": "Los nombres de fila están repetidos: se hicieron únicos ({changes})",
+  "io.delim.repeated-row-names-more": "Los nombres de fila están repetidos: se hicieron únicos ({changes} y {more} más)",
+  "io.delim.unicode-twin-column-names": "Los nombres de columna que parecen iguales difieren en su forma Unicode (NFC y NFD): {names}; se mantienen separados",
+  "io.delim.unicode-twin-column-values": "columna '{column}': los valores que parecen iguales difieren en su forma Unicode (NFC y NFD): {values}; se mantienen separados",
 };
