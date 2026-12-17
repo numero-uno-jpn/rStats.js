@@ -335,6 +335,8 @@ export const warningTemplates = {
   "models.clm.degenerate-hessian": "Model failed to converge: degenerate Hessian with negative eigenvalues",
   "models.sandwich.hc-singular-hat-values": "{type} covariances become (close to) singular if hat values are (close to) {value} as for observation(s) {observations}",
   "models.sandwich.hc-unstable-hat-values": "{type} covariances are numerically unstable for hat values close to {value} (and undefined if exactly {value}) as for observation(s) {observations}",
+  "models.lmer.zero-eigenvalues": "Model may not have converged with {count} eigenvalues close to zero: {message}",
+  "models.lmer.zero-eigenvalue": "Model may not have converged with {count} eigenvalue close to zero: {message}",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
@@ -954,6 +956,8 @@ const warningPatterns: readonly WarningPattern[] = [
   { id: "models.clm.gradient-nonconvergence", expression: /^Model failed to converge with max\|grad\| = ([^ ]+) \(tol = ([^)]+)\)$/, placeholders: [{ name: "value", kind: "numeric-text" }, { name: "ratio", kind: "numeric-text" }] },
   { id: "models.sandwich.hc-singular-hat-values", expression: /^(HC[0-5]) covariances become \(close to\) singular if hat values are \(close to\) (.+) as for observation\(s\) (.+)$/, placeholders: [{ name: "type", kind: "identifier" }, { name: "value", kind: "numeric-text" }, { name: "observations", kind: "list" }] },
   { id: "models.sandwich.hc-unstable-hat-values", expression: /^(HC[0-5]) covariances are numerically unstable for hat values close to (.+) \(and undefined if exactly \2\) as for observation\(s\) (.+)$/, placeholders: [{ name: "type", kind: "identifier" }, { name: "value", kind: "numeric-text" }, { name: "observations", kind: "list" }] },
+  { id: "models.lmer.zero-eigenvalues", expression: /^Model may not have converged with (\d+) eigenvalues close to zero: (.+)$/, placeholders: [{ name: "count", kind: "integer" }, { name: "message", kind: "text" }] },
+  { id: "models.lmer.zero-eigenvalue", expression: /^Model may not have converged with (\d+) eigenvalue close to zero: (.+)$/, placeholders: [{ name: "count", kind: "integer" }, { name: "message", kind: "text" }] },
 ];
 
 export function warningPatternMatchCountForTest(message: string): number {
