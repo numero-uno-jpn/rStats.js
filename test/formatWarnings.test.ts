@@ -152,6 +152,18 @@ describe("translateWarning", () => {
     }
   });
 
+  it("translates audited glmnet, mixed-model, ANOVA, and ordinal-model warnings in every built-in locale", () => {
+    const messages = ["Only deviance, class, mse, mae available as type.measure for Multinomial models; deviance used instead","Only mse, deviance, mae available as type.measure for Gaussian models; mse used instead","Only deviance, mse, mae available as type.measure for Poisson models; deviance used instead","Too few (< 10) observations per fold for type.measure='auc' in cv.lognet; changed to type.measure='deviance'. Alternatively, use smaller value for nfolds","NAs detected in profiling","the profile interval of the dispersion (.sigma) is not computed","Design is unbalanced - use se.contrast() for se's","SEs for type 'means' are not implemented","an intercept is needed and assumed in 'formula'","se.fit and interval set to FALSE for type = 'class'","predictions from column rank-deficient fit may be misleading"];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        expect(translated.length).toBeGreaterThan(0);
+      }
+    }
+  });
+
   it("translates a catalogued warning in every built-in locale", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
