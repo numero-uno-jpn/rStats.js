@@ -201,7 +201,7 @@ export const enWarnings: Readonly<Record<string, string>> = {
   "models.step.add1-quasi-family": "F test assumes quasi{family} family",
   "causal.weightit.stabilize-unsupported-method": "`stabilize` cannot be used with {method} and will be ignored.",
   "causal.weightit.constant-weights": "All weights are {weight}, possibly indicating an estimation failure.",
-  "causal.weightit.too-many-trim-focal-units": "`at` は treat の値が {focal} ではない単位数 {count} 未満でなければなりません。重みはトリミングされません。",
+  "causal.weightit.too-many-trim-focal-units": "`at` must be less than {count}, the number of units for which treat is not {focal}. Weights will not be trimmed.",
   "multivariate.kmeans.quick-transfer-limit": "Quick-TRANSfer stage steps exceeded maximum (= {steps})",
   "multivariate.kmeans.nonconvergence-one": "did not converge in 1 iteration",
   "multivariate.kmeans.nonconvergence-many": "did not converge in {iterations} iterations",
