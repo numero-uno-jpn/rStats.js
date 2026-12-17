@@ -21,4 +21,8 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "causal.match.unequal-control-treated": "replace==FALSE ですが、（重み付き）対照群の観測数が処置群より多いため、一部の対照群はマッチされません。代わりにATTを推定することを検討してください。",
   "causal.match.no-valid-matches": "有効なマッチがありません（caliper または exact オプションが原因の可能性があります）。",
   "causal.mediate.robust-se-ignored": "ノンパラメトリック・ブートストラップでは 'robustSE' は無視されます。",
+  "io.delim.iso2022jp": "テキストは ISO-2022-JP として読み込みました（エスケープシーケンスに基づく）",
+  "io.delim.incomplete-final-line": "末尾に不完全な行が見つかりました",
+  "io.delim.eof-in-quoted-string": "引用符で囲まれた文字列の途中でファイル末尾に達しました",
+  "io.delim.header-colnames-length": "ヘッダーと 'col.names' の長さが異なります",
 };
