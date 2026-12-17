@@ -176,4 +176,7 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "meta.vcalc.nonpositive-definite-cluster": "클러스터 {cluster}의 분산-공분산 행렬이 양의 정부호가 아닌 것으로 보입니다.",
   "meta.vcalc.rvars-ignored-arguments": "'rvars'가 지정되어 인수 '{arguments}'를 무시했습니다.",
   "meta.vcalc.missing-rvals-cluster": "클러스터 {cluster}의 'rvals'에 결측값이 있습니다.",
+  "io.delim.utf16-bom-encoding": "바이트 순서 표시를 기준으로 텍스트를 {encoding}로 읽었습니다",
+  "io.delim.shift-jis-read-auto": "텍스트를 Shift_JIS로 읽었습니다(유효한 UTF-8이 아님). 일본어가 아닌 경우(예: 중국어 또는 한국어) 인코딩(\"GB18030\", \"Big5\", \"EUC-KR\")을 지정하세요.",
+  "io.delim.euc-jp-read-auto": "텍스트를 EUC-JP로 읽었습니다(유효한 UTF-8이 아니며 Shift_JIS보다 EUC-JP에 더 적합함). 일본어가 아닌 경우(예: 중국어 또는 한국어) 인코딩(\"GB18030\", \"Big5\", \"EUC-KR\")을 지정하세요.",
 };
