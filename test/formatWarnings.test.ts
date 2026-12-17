@@ -164,6 +164,18 @@ describe("translateWarning", () => {
     }
   });
 
+  it("translates audited Cox, meta-analysis, spline, and survival warnings in every built-in locale", () => {
+    const messages = ["cluster specified with robust=FALSE, cluster ignored","Ran out of iterations and did not converge","one or more coefficients may be infinite","Cannot estimate the sampling variance when ni <= 3.","Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs.","all interior knots match left boundary knot","shoving 'interior' knots matching boundary knots to inside","some 'x' values beyond boundary knots may cause ill-conditioned bases","Invalid status value, converted to NA","Invalid interval: start > stop, NA created"];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        expect(translated.length).toBeGreaterThan(0);
+      }
+    }
+  });
+
   it("translates a catalogued warning in every built-in locale", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
