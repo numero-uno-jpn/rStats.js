@@ -115,3 +115,16 @@ Branch dev/w147-num (worktree .claude/worktrees/w147num), from dd0b8ce94. Scratc
 - Not fixed: the grid's covariance comes from each model as an explicit matrix (vcov), and l'Vl cancels (1e16 times
   the variances); a fix needs the models to hand emmeans their covariance in a centred basis (or the R factor), for
   every model type. The entry already states it precisely (R loses digits there too); left as it is.
+
+### D1120 (pmvt in two dimensions)
+- New bivariateT in mvtProbabilityN (finite df, k = 2, |rho| < 1): E[Phi2(aS, bS; rho)] over t = log S by dqagse
+  (epsrel 1e-13) on the range where the density of log S is within e^-745 of its peak, divided by the quadrature of
+  the density alone (no constant; its terms of size nu log nu cancel). Applies to pmvt, qmvt and emmeans's mvt
+  adjustment in two dimensions (mvtnorm computes those exactly too).
+- mpmath references c5-bvt.py (orthants by Sheppard's integral, the outer integral on log S): every case agrees to
+  1e-16 .. 5e-9 (negative rho: pbvnorm's absolute 1e-24). R (06-pmvt.R) is off: 3.9397688e-11 for 3.9397709e-11,
+  2.29e-16 for 2.19e-16 (rho -0.8), and 1e-13 .. 6e-12 relative with df 1e5 .. 1e6 (five fuzz cases now flagged:
+  a new KNOWN reason in fuzzDistributionsMisc, D1120 rewritten r-inaccurate; D1119's rStats.js value updated).
+- Found: pmvt's TSDoc example said "≈ 0.8807"; the value is 0.872810465108267 (R 0.87281046510826743, a Monte Carlo
+  check 0.87278 ± 0.00017): the example corrected.
+- The lattice rule with maxpts 64..100 is no longer used in two dimensions; the old KNOWN (D1120) removed.
