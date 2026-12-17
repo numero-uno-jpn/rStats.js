@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { warningTemplates } from "../src/format/warningCatalog.js";
+import { warningPatternMatchCountForTest, warningTemplates } from "../src/format/warningCatalog.js";
 import { enWarnings } from "../src/format/warnings/en.js";
 import { jaWarnings } from "../src/format/warnings/ja.js";
 import { zhWarnings } from "../src/format/warnings/zh.js";
@@ -215,6 +215,16 @@ describe("warning inventory baseline (WA6)", () => {
         expect(dictionary[id]?.trim().length).toBeGreaterThan(0);
         expect(names(dictionary[id]!)).toEqual(names(warningTemplates[id as keyof typeof warningTemplates]));
       }
+    }
+  });
+
+
+  it("requires every typed warning template to match exactly one pattern", () => {
+    const typedTemplates = Object.values(warningTemplates).filter((message) => /\{[A-Za-z][A-Za-z0-9]*\}/.test(message));
+    expect(typedTemplates.length).toBeGreaterThan(0);
+    for (const template of typedTemplates) {
+      const sample = template.replace(/\{[A-Za-z][A-Za-z0-9]*\}/g, "2");
+      expect(warningPatternMatchCountForTest(sample)).toBe(1);
     }
   });
 
