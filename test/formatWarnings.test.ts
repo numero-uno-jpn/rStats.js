@@ -733,4 +733,28 @@ describe("translateWarning", () => {
     }
   });
 
+
+  it("translates WA6 runtime warnings with exact dynamic-value preservation", () => {
+    const cases = [
+      "x1: Model failed to converge with max|grad| = 0.012549 (tol = 1e-06)",
+      "levels has the key 'zz', which is not a column of the data (nor a variable of the formula): it is not used",
+      "Chi-squared approximation may be incorrect",
+      "'x' has been rounded to integer: Mean relative difference: 0.0625",
+      "'x' has been rounded to integer: Mean absolute difference: 0.125",
+    ];
+    for (const message of cases) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        for (const value of ["x1", "0.012549", "1e-06", "zz", "0.0625", "0.125"]) {
+          if (message.includes(value)) expect(translated).toContain(value);
+        }
+      }
+    }
+    const fisher = translateWarning("'x' has been rounded to integer: Mean relative difference: 0.0625", locales[0]);
+    expect(fisher).not.toContain("Mean relative difference");
+    expect(fisher).toContain("0.0625");
+  });
+
 });
