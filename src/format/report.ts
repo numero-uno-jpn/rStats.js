@@ -107,7 +107,7 @@ function effectText(effect: unknown, digits: number, markdown: boolean, d: Dict)
         .replace("{level}", number((level ?? 0) * 100, 0)).replace("{lower}", lower).replace("{upper}", upper);
       // One-sided effect-size intervals are open at the infinite endpoint.
       if (effect.ciLow === -Infinity) interval = interval.replace("[", "(");
-      if (effect.ciHigh === Infinity) interval = interval.replace(/\\]$/, ")");
+      if (effect.ciHigh === Infinity) interval = interval.replace(/\]$/, ")");
       out.push(interval);
     }
     return out;
