@@ -1,6 +1,6 @@
-import ts from "typescript";
+import * as ts from "typescript";
 import { appendFileSync, readdirSync, readFileSync } from "node:fs";
-import { dirname, relative, resolve } from "node:path";
+import { relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const root = process.cwd();
@@ -13,7 +13,7 @@ function sourceFiles(directory) {
     const path = resolve(directory, entry.name);
     if (entry.isDirectory()) return sourceFiles(path);
     return entry.isFile() && path.endsWith(".ts") && !path.endsWith(".d.ts") ? [path] : [];
-  });
+  }).sort();
 }
 
 const modulePaths = [
@@ -145,6 +145,7 @@ for (const file of sourceFiles(sourceRoot)) {
 }
 
 process.stdout.write(`Executed ${exampleCount} TSDoc examples (${codeBlockCount} code blocks).\n`);
+if (exampleCount === 0) failures.push({ file: "src", line: 1, message: "No executable TSDoc examples were found", excerpt: "" });
 if (failures.length) {
   process.stderr.write(JSON.stringify(failures, null, 2) + "\n");
   process.exitCode = 1;
