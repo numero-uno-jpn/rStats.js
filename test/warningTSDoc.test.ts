@@ -131,7 +131,10 @@ describe("TSDoc warning coverage (one isolated Node process per example)", () =>
           if (code.unsupported.length > 0) {
             failures.push(`${label}: unsupported fenced language(s): ${code.unsupported.join(", ")}`);
           }
-          if (code.supported.length === 0) continue;
+          if (code.supported.length === 0) {
+            failures.push(`${label}: @example has no executable TypeScript/JavaScript fenced block`);
+            continue;
+          }
           exampleCount++;
           blockCount += code.supported.length;
           for (let blockIndex = 0; blockIndex < code.supported.length; blockIndex++) {
