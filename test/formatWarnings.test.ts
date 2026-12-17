@@ -1082,4 +1082,21 @@ describe("translateWarning", () => {
     }
   });
 
+
+  it("translates meta regression and Cronbach warnings", () => {
+    const messages = [
+      "Redundant predictors dropped from the model.",
+      "Must either include an intercept and/or moderators in the model.\nCoerced an intercept into the model.",
+      "Some items were negatively correlated with the first principal component and probably \nshould be reversed.  \nTo do this, run the function again with the 'check.keys=TRUE' option",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        if (message.includes("check.keys=TRUE")) expect(translated).toContain("check.keys=TRUE");
+      }
+    }
+  });
+
 });
