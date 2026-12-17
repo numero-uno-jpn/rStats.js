@@ -179,4 +179,10 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "io.delim.utf16-bom-encoding": "根据字节顺序标记，文本已按 {encoding} 读取",
   "io.delim.shift-jis-read-auto": "文本已按 Shift_JIS 读取（不是有效的 UTF-8）；如果文本不是日文（例如中文或韩文），请指定其编码（\"GB18030\"、\"Big5\"、\"EUC-KR\"）",
   "io.delim.euc-jp-read-auto": "文本已按 EUC-JP 读取（不是有效的 UTF-8，且比 Shift_JIS 更符合 EUC-JP）；如果文本不是日文（例如中文或韩文），请指定其编码（\"GB18030\"、\"Big5\"、\"EUC-KR\"）",
+  "meta.rma-mv.r-matrix-extra-levels": "'R' 矩阵中 '{term}' 的某些行/列没有对应数据。",
+  "meta.rma-mv.single-level-random-factor": "在 'random' 参数中发现单水平因子。相应的 'sigma2' 值已固定为 0。",
+  "meta.rma-mv.one-row-na-omitted": "已从模型拟合中省略 1 行含 NA 的数据。",
+  "meta.rma-mv.rows-na-omitted": "已从模型拟合中省略 {count} 行含 NA 的数据。",
+  "meta.rma-mh.one-study-na-omitted": "已从模型拟合中省略 1 项含 NA 的研究。",
+  "meta.rma-mh.studies-na-omitted": "已从模型拟合中省略 {count} 项含 NA 的研究。",
 };
