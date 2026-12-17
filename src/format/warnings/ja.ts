@@ -310,4 +310,6 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "htest.chisq.approximation-may-be-incorrect": "カイ二乗近似が不正確である可能性があります",
   "htest.fisher.mean-relative-difference": "平均相対差: {value}",
   "htest.fisher.mean-absolute-difference": "平均絶対差: {value}",
+  "models.mixed.bootstrap-runs-failed": "ブートストラップの実行に失敗しました ({count}/{total})",
+  "linalg.lu.exact-singular-matrix": "LAPACK ルーチン '{method}' で行列が特異です。U[i,i] = {value}, i = {iteration}",
 };
