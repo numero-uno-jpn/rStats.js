@@ -708,3 +708,13 @@
 - check-7 の指摘箇所と試験期待を修正した。次の check で tsc / Vitest の再検査を受ける。runtime warning collector と全TSDoc例の実行監査は引き続き未確認であり、A / WA6 は未完了。
 - 書込禁止の `package.json`、`scripts/`、`spec/`、`vitest.config.ts`、他ブランチは変更していない。
 - クリーンルーム確認: 根拠は本リポジトリの check-7、brief、設計書、TypeScript test harness、warning catalog / locale 辞書 / inventory / classification のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
+
+
+### 区切り A-77: print の通常試験を追加し、静的監査を再実施
+
+- 通常の `formatWarnings.test.ts` には `translateWarning` / `format` / `toBlocks` の検査があったが、`print` の翻訳確認は runtime audit 環境変数がある場合に限られていた。通常の試験でも表示境界を回帰検査できるよう、7つの非英語 locale で `print({ warnings: [...] })` の出力が `format` と完全一致することを追加した。console spy は finally で必ず復元する。
+- `vitest.config.ts` の setupFiles に `test/helpers/warningAudit.ts` が登録され、runtime collector は public handler と独立していることを再確認した。runtime audit の最終 validator は、採取した各 warning を全localeで `translateWarning` / `toBlocks` / `format` / `print` に通す設計である。実際の全テスト・runtime audit は未実行。
+- 静的監査を再実施した。8 locale の非英語辞書は、各305件のうち英語と同一の項目が意図的 passthrough の `models.clm.iteration-warning` のみ。placeholder名集合の不一致0。305 catalog template の代表値は108 patternのうち正しい ID に一意に一致し、capture数と8 locale辞書への値代入の不一致0。
+- 台帳は literal 189 / template 88 / variable 88 の365位置。variable classification 88件はinventoryと完全一致し、重複0・未知ID0・理由空欄0。source classification 365件の分類数合計365、重複位置0・未知ID0・理由空欄0。補足13件のsource位置・IDも再照合し、不一致0。
+- ここまでの検査はGitHub上のソースと台帳に対する静的検査であり、tsc / Vitest / build / TSDoc runner の実行結果ではない。check-7 の修正結果は次のcheckで確認を受ける。A / WA6 は未完了。
+- クリーンルーム確認: 根拠は本リポジトリの設計書、Vitest setup、warning collector / validator、warning catalog、8 locale辞書、inventoryとclassificationのみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
