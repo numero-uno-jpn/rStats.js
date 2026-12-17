@@ -234,4 +234,13 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "htest.sample-size.too-few-designs": "n 不超过 {nmax} 的设计只有 {count} 个",
   "descriptive.pivot.extra-pieces-discarded": "预期 {count} 个部分。在 {rows} 中丢弃了多余部分。",
   "descriptive.pivot.missing-pieces-filled": "预期 {count} 个部分。在 {rows} 中用 `NA` 填补了缺失部分。",
+  "timeseries.arima.optim-code": "可能存在收敛问题：optim 返回代码 = {code}",
+  "plot.emmeans.comparison-discrepancy": "组 \"{group}\" 中的比较存在差异（{first} - {second}）：\n    目标重叠 = {target}，图上重叠 = {graph}",
+  "smoothing.spline.invalid-df": "不使用无效的 df；必须满足 1 < df <= n := #{unique x} = {n}",
+  "models.anova-sequential.removed-responses": "由于响应变量与模型 1 不同，已删除响应变量为 {responses} 的模型",
+  "models.competing-risks.omitted-cases": "因缺失值省略了 {count} 个案例",
+  "models.mixed-confint.nothing-selected": "'which=\"{which}\"' 未选择任何项目",
+  "htest.fisher.rounded-counts": "'x' 已四舍五入为整数：{rounding}",
+  "htest.polycor.initial-correlation-bounded": "初始相关 {initial} 不可接受，已设为 {bounded}",
+  "htest.tost-extra.bootstrap-no-statistic": "{total} 次重复中有 {omitted} 次没有统计量（在观测差处无离散度的重采样）；已从 p 值中排除",
 };
