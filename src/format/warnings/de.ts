@@ -325,4 +325,6 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "models.clm.degenerate-hessian": "Das Modell ist nicht konvergiert, da die Hesse-Matrix entartet ist und negative Eigenwerte aufweist",
   "models.sandwich.hc-singular-hat-values": "Die {type}-Kovarianzen sind (nahezu) singulär, da die Hat-Werte nahe bei {value} liegen (Beobachtungen: {observations})",
   "models.sandwich.hc-unstable-hat-values": "Die {type}-Kovarianzen sind numerisch instabil, wenn die Hat-Werte nahe bei {value} liegen (bei genau {value} undefiniert); Beobachtungen: {observations}",
+  "models.lmer.zero-eigenvalues": "Das Modell ist möglicherweise nicht konvergiert: {count} Eigenwerte liegen nahe null: {message}",
+  "models.lmer.zero-eigenvalue": "Das Modell ist möglicherweise nicht konvergiert: {count} Eigenwert liegt nahe null: {message}",
 };
