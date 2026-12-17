@@ -116,6 +116,18 @@ describe("translateWarning", () => {
     }
   });
 
+  it("translates audited GLM iteration and convergence warnings in every built-in locale", () => {
+    const messages = ["step size truncated due to divergence","step size truncated: out of bounds","step size truncated due to increasing deviance","inner loop 3; cannot correct step size","glm.fit: the linear predictor was still changing at convergence: the data may be separated (no finite maximum likelihood estimates)","glm.fit: algorithm stopped at boundary value","fitting to calculate the null deviance did not converge -- increase 'maxit'?"];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        expect(translated.length).toBeGreaterThan(0);
+      }
+    }
+  });
+
   it("translates a catalogued warning in every built-in locale", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
