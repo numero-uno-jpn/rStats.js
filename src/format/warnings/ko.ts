@@ -226,4 +226,12 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "models.formula.term-no-columns": "model.matrix의 항 {term}에 문제가 있습니다. 열이 할당되지 않았습니다",
   "models.formula-expr.df-too-small": "'df'가 너무 작아 {df}를 사용했습니다",
   "models.glm-family.noninteger-poisson-response": "x가 정수가 아닙니다: {value}",
+  "htest.multiclass-roc.missing-decision-values": "다음 클래스의 판정값이 제공되지 않았습니다: {classes}.",
+  "htest.multiclass-roc.unknown-response-classes": "다음 클래스는 'response'에서 찾을 수 없습니다: {classes}.",
+  "htest.roc-var.bootstrap-na-count": "부트스트랩 중 생성된 NA 값 {count}개를 무시했습니다.",
+  "htest.roc-var.ignored-arguments": "다음 인수를 무시했습니다: {arguments}",
+  "htest.sample-size.optimal-near-nmax": "  최적 표본 크기가 nmax에 너무 가깝습니다.\n  nmax를 늘리세요(현재 값 = {nmax})\n",
+  "htest.sample-size.too-few-designs": "n이 {nmax} 이하인 설계는 {count}개뿐입니다",
+  "descriptive.pivot.extra-pieces-discarded": "{count}개의 조각이 예상되었습니다. {rows}에서 추가 조각을 버렸습니다.",
+  "descriptive.pivot.missing-pieces-filled": "{count}개의 조각이 예상되었습니다. {rows}에서 누락된 부분을 `NA`로 채웠습니다.",
 };
