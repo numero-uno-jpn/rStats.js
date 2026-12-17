@@ -7,6 +7,12 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.47.0 - Unreleased
+
+### Fixed
+
+- **`forecastFromArima` accepts stats `arima` fits directly.** The forecast-only Box-Cox fields are normalised to no transformation for stats fits, and `forecast()` uses the same path; this prevents an omitted `lambda` from being treated as a transformation and producing `NaN`.
+
 ## 1.46.0 - 2026-12-17
 
 ### Added
