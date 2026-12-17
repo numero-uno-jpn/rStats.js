@@ -506,7 +506,7 @@ const glmSummary: Family = {
           rowNames: [...names],
           cells: names.map((_, i) => [ctx.num(estimate[i]!), ctx.num(se[i]!), ctx.num(statistic[i]!), ctx.pval(p[i]!)]),
         },
-        line(msg(x.statisticName === "t value" ? "glmDispersionEstimated" : "glmDispersionFixed", {
+        line(msg(x.statisticName === "t value" ? "glmDispersionEstimated" : (x.family === "binomial" || x.family === "poisson") ? "glmDispersionFixed" : "glmDispersionGiven", {
           family: String(x.family),
           value: ctx.num(x.dispersion as number),
         })),
@@ -564,6 +564,33 @@ const forecast: Family = {
   },
 };
 
+
+// ---------------------------------------------------------------------------------------------------------------
+// Cumulative-incidence estimates at requested times (timepoints)
+
+const timepoints: Family = {
+  name: "timepoints",
+  test: (x) => {
+    if (!isStrArray(x.curveNames) || !isNumArray(x.times) || !isMatrix(x.est) || !isMatrix(x.var)) return false;
+    const rows = x.curveNames.length, cols = x.times.length;
+    return x.est.length === rows && x.var.length === rows &&
+      (x.est as number[][]).every((r) => r.length === cols) &&
+      (x.var as number[][]).every((r) => r.length === cols);
+  },
+  layout(x, ctx) {
+    const names = x.curveNames as string[];
+    const times = x.times as number[];
+    const table = (key: "est" | "var", title: string): Block => ({
+      type: "table", title: msg(title), columns: times.map(String), rowNames: [...names],
+      cells: (x[key] as number[][]).map((row) => row.map((v) => Number.isNaN(v) ? "NA" : ctx.num(v))),
+    });
+    return {
+      head: [table("est", "timepointsEstimates"), table("var", "timepointsVariances")],
+      tail: warningBlocks(x),
+      used: new Set(["curveNames", "times", "est", "var", "warnings"]),
+    };
+  },
+};
 
 const cuminc: Family = {
   name: "cuminc",
@@ -746,9 +773,9 @@ const metaInfluence: Family = {
     const ratio=backtransforms(x,ctx);
     const trans=(v:number)=>ratio?Math.exp(v):v;
     return { head:[{type:"table",columns:[{term:measure},{label:"stdError"},{label:"confInt"},{label:"pValue"},{label:"tau2"},{label:"tau"},{label:"I2"}],
-      rowNames:names.map((name,i)=>x.action==="omit"?msg("omittingStudy",{study:name}):msg("addingStudy",{study:name,k:String(i+1)})),
-      cells:names.map((_,i)=>{const tau2=(x.tau2 as ArrayLike<number>)[i]!,i2=(x.I2 as ArrayLike<number>)[i]!;return [ctx.num(trans((x.TE as ArrayLike<number>)[i]!)),ctx.num((x.seTE as ArrayLike<number>)[i]!),
-        `[${ctx.num(trans((x.lower as ArrayLike<number>)[i]!))}; ${ctx.num(trans((x.upper as ArrayLike<number>)[i]!))}]`,ctx.pval((x.pval as ArrayLike<number>)[i]!),ctx.num(tau2),ctx.num(Math.sqrt(tau2)),`${ctx.num(100*i2)}%`];})}],
+      rowNames:names.map((name,i)=>x.action==="omit"?msg("omittingStudy",{study:name}):isNumArray(x.k)?msg("addingStudy",{study:name,k:ctx.num((x.k as ArrayLike<number>)[i]!)}):msg("addingStudyNoK",{study:name})),
+      cells:names.map((_,i)=>{const tau2=(x.tau2 as ArrayLike<number>)[i]!,i2=(x.I2 as ArrayLike<number>)[i]!;const k=isNumArray(x.k)?(x.k as ArrayLike<number>)[i]:undefined;const showHet=typeof k==="number"&&k>=2;return [ctx.num(trans((x.TE as ArrayLike<number>)[i]!)),ctx.num((x.seTE as ArrayLike<number>)[i]!),
+        `[${ctx.num(trans((x.lower as ArrayLike<number>)[i]!))}; ${ctx.num(trans((x.upper as ArrayLike<number>)[i]!))}]`,ctx.pval((x.pval as ArrayLike<number>)[i]!),showHet?ctx.num(tau2):".",showHet?ctx.num(Math.sqrt(tau2)):" . ".trim(),showHet?`${ctx.num(100*i2)}%`:"." ];})}],
       tail:warningBlocks(x),used:new Set(Object.keys(x))};
   },
 };
@@ -766,4 +793,4 @@ const trimfill: Family = {
   },
 };
 
-export const FAMILIES: readonly Family[] = [power, htest, glmSummary, forecast, cuminc, metaSubgroup, trimfill, metaInfluence, meta, mixed, coxph, survfit, survdiff, rma, emmGrid, emmSummary, arima, prcomp, rArray, medpolish, model];
+export const FAMILIES: readonly Family[] = [power, htest, glmSummary, forecast, timepoints, cuminc, metaSubgroup, trimfill, metaInfluence, meta, mixed, coxph, survfit, survdiff, rma, emmGrid, emmSummary, arima, prcomp, rArray, medpolish, model];
