@@ -1,0 +1,59 @@
+import { describe, expect, it } from "vitest";
+import { format, localeJa, toBlocks, translateWarning, type FormatLocale } from "../src/entries/format.js";
+
+const warning = "glm.fit: algorithm did not converge";
+const unknown = "a warning introduced by an application";
+
+const locales: FormatLocale[] = [
+  localeJa(),
+  { tag: "zh-Hans", labels: {}, messages: {}, terms: {} },
+  { tag: "ko", labels: {}, messages: {}, terms: {} },
+  { tag: "es", labels: {}, messages: {}, terms: {} },
+  { tag: "de", labels: {}, messages: {}, terms: {} },
+  { tag: "fr", labels: {}, messages: {}, terms: {} },
+  { tag: "pt-BR", labels: {}, messages: {}, terms: {} },
+];
+
+describe("translateWarning", () => {
+  it("keeps the original message in English and for unknown messages", () => {
+    expect(translateWarning(warning)).toBe(warning);
+    expect(translateWarning(unknown, localeJa())).toBe(unknown);
+    expect(translateWarning("", localeJa())).toBe("");
+  });
+
+  it("translates a catalogued warning in every built-in locale", () => {
+    const translations = locales.map((locale) => translateWarning(warning, locale));
+    expect(translations).toEqual([
+      "glm.fit: アルゴリズムが収束しませんでした",
+      "glm.fit：算法未能收敛",
+      "glm.fit: 알고리즘이 수렴하지 않았습니다",
+      "glm.fit: el algoritmo no convergió",
+      "glm.fit: Der Algorithmus ist nicht konvergiert",
+      "glm.fit : l’algorithme n’a pas convergé",
+      "glm.fit: o algoritmo não convergiu",
+    ]);
+    expect(new Set(translations).size).toBe(translations.length);
+  });
+
+  it("translates only warning lists in toBlocks and format, without mutating the result", () => {
+    const result = { warnings: [warning, unknown, ""] };
+    const before = structuredClone(result);
+    const blocks = toBlocks(result, { locale: localeJa() });
+    const list = blocks.find((block) => block.type === "list" && typeof block.title === "object" && "label" in block.title && block.title.label === "warnings");
+    expect(list?.type).toBe("list");
+    if (list?.type === "list") expect(list.items).toEqual(["glm.fit: アルゴリズムが収束しませんでした", unknown]);
+    expect(format(result, { locale: localeJa() })).toContain("glm.fit: アルゴリズムが収束しませんでした");
+    expect(result).toEqual(before);
+  });
+
+  it("leaves warning lists in English when toBlocks has no locale", () => {
+    const blocks = toBlocks({ warnings: [warning] });
+    const list = blocks.find((block) => block.type === "list" && typeof block.title === "object" && "label" in block.title && block.title.label === "warnings");
+    if (list?.type === "list") expect(list.items).toEqual([warning]);
+  });
+
+  it("does not translate messages lists or arbitrary text", () => {
+    const blocks = toBlocks({ messages: [warning], note: warning }, { locale: localeJa() });
+    expect(JSON.stringify(blocks)).toContain(warning);
+  });
+});
