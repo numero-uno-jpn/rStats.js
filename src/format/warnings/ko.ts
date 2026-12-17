@@ -323,4 +323,6 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "models.warning.prefixed": "{term}: {message}",
   "models.clm.gradient-nonconvergence": "모델이 수렴하지 않았습니다 (최대 |grad| = {value}, 허용값 = {ratio})",
   "models.clm.degenerate-hessian": "헤세 행렬이 퇴화하고 음의 고유값을 가져 모델이 수렴하지 않았습니다",
+  "models.sandwich.hc-singular-hat-values": "{type} 공분산 행렬은 햇값이 {value}에 가까워 (거의) 특이합니다 (관측 번호: {observations})",
+  "models.sandwich.hc-unstable-hat-values": "{type} 공분산 행렬은 햇값이 {value}에 가까우면 수치적으로 불안정합니다 ({value}와 같으면 정의되지 않습니다). 관측 번호: {observations}",
 };
