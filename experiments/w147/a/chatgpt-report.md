@@ -801,3 +801,14 @@
 - 累計9 IDを登録した。監査の115 shape中、残り106 shape・227種類中218種類は未登録であり、A は未完了。
 - 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
 - クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/models/mixedBoot.ts`、`src/models/mixedStructure.ts`、既存の Fisher 実装、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-86: matrix / cbind / rbind の長さ警告を追加
+
+- `src/linalg/ops.ts` の `matrixWarnings` (行 542–556) と bind の vector recycling 判定 (行 448–451) を確認した。監査 group 2・4・7 の matrix の行数・列数・寸法不一致、group 18・22 の cbind / rbind の行数・列数警告を5 IDに分類した。
+- `linalg.matrix.length-rows` / `length-columns` / `length-dimensions` は各データ長・行数・列数を integer placeholder として捕捉する。`linalg.bind.rows-length-mismatch` / `columns-length-mismatch` は `arg` の番号を保持する。値は文字列のまま置換し、数値として再整形しない。
+- 5 ID を8辞書に追加し、`test/formatWarnings.test.ts` に5つの実例を追加した。`test/warningInventory.test.ts` の runtime 監査由来 ID は14件に更新した。
+- `warningSampleValues.value` は全ての数値 placeholder の代表値として整数 `37` に変更した。既存の数値文字列 pattern も整数を許すため、catalog 全体の代表値照合に整合する。
+- TypeScript / Vitest は未実行。累計14 IDを登録し、残り101 shape・213種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/linalg/ops.ts`、既存 catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
