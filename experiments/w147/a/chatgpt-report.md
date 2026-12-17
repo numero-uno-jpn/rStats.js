@@ -84,3 +84,12 @@
 - warningCatalog.ts の欠落カンマは直前の修正コミットで補った。今回の追加を含む tsc / Vitest は未実行であり、次の check で確認する。
 - 進捗: カタログ36 ID。365 inventory の全件分類、全固定文・テンプレート、variable 由来の完成文、型付き placeholder、runtime/TSDoc collector は未完了。A 完了とは扱わない。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、設計書、TypeScript の警告生成箇所、既存辞書とテストのみ。
+
+
+### 区切り A-7: 文字コード・表計算日付の固定警告
+
+- inventory の src/io/delim.ts、src/io/haven.ts、src/io/readxl.ts から固定文6 distinct を追加した。文字コード判定の windows-1252 fallback はテキスト本体と統計ファイル内文字列で意味の異なる2 IDに分け、readTableHeader の不完全行警告と readxl の日付警告3件を登録した。
+- 8 locale の辞書を同一 ID 集合に更新し、formatWarnings.test.ts に6文 × 7非英語 locale の翻訳照合を追加した。
+- 現在のカタログは42 ID。固定文のうち残りの未登録分、84 distinct template の型付き照合、variable 由来完成文、365位置の一意分類、全 runtime/TSDoc coverage は未完了。A 完了とは扱わない。
+- この環境では tsc / Vitest を実行できないため、合格は主張しない。次の check でカタログ構文・型・辞書集合・翻訳テストを確認する。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、設計書、TypeScript の警告生成箇所、既存辞書とテストのみ。
