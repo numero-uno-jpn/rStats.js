@@ -410,7 +410,7 @@ export function forecastFromArima(fit: ForecastArimaResult | ArimaResult, option
     mean = invBoxCox(p.pred, lam, { biasadj, fvar: p.se.map((s) => s * s) });
     lower = lower.map((row) => invBoxCox(row, lam)); upper = upper.map((row) => invBoxCox(row, lam));
   }
-  return { mean, lower, upper, level, method: arimaMethodName(fit), se: p.se, warnings: input.warnings.slice() };
+  return { mean, lower, upper, level, method: arimaMethodName(input), se: p.se, warnings: input.warnings.slice() };
 }
 
 function arimaMethodName(fit: ForecastInput): string {
