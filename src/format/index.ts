@@ -39,7 +39,6 @@ export interface FormatOptions {
   full?: boolean;
   /** Add explanations of what is shown (where the locale has them). Default `false`. */
   explain?: boolean;
-  /** Keep logarithmic effect measures on their original scale instead of exponentiating ratio measures. Default `true`. */
   /** Meta-analysis effect scale: auto, always exponentiate, or never. Default auto. */
   exponentiate?: "auto" | "always" | "never";
   /** @deprecated Use exponentiate instead. */
