@@ -789,3 +789,15 @@
 - ここまでの登録は累計7 ID / 115 shape 中の残り108 shape。227種類中、監査で確認された警告文のうち今回の7型のみが翻訳対象として登録済みであり、A は未完了。
 - 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
 - クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/models/mixedBoot.ts`、`src/linalg/lu.ts`、既存 catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-85: 入れ子の counted warning を再帰翻訳
+
+- `src/models/mixedBoot.ts` の `counted` は、内側の警告を `N warning(s): ...` としてまとめる。`src/models/mixedStructure.ts` には predictor scale の警告本文があり、監査 group 5 の `1 warning(s): ...` はこの2段階で構成される。
+- `models.warning.counted` を追加し、`warning` placeholder を導入した。内側の全文を同じ locale の catalog / pattern で再翻訳し、外側の件数は integer として原文の文字列を保持する。既存の Fisher `rounding` placeholder も `warning` 型に変更し、名前依存の特例をなくした。
+- `models.mixed.predictor-scale-warning` を追加し、説明変数の尺度差と `lmerControl(autoscale = TRUE)` の固定文を8 localeに翻訳した。counted wrapper は、同じ形の group 17 / 34 にも適用できる。
+- `test/formatWarnings.test.ts` に predictor scale の入れ子警告と既存の共分散行列警告を含む counted wrapper の試験を追加した。Fisher の内側警告も再帰経路で翻訳される。
+- 静的照合では warning template 314件、8辞書すべて314 key、辞書の不足・余剰0、重複ID0を確認した。TypeScript / Vitest の実行は未実施。
+- 累計9 IDを登録した。監査の115 shape中、残り106 shape・227種類中218種類は未登録であり、A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/models/mixedBoot.ts`、`src/models/mixedStructure.ts`、既存の Fisher 実装、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
