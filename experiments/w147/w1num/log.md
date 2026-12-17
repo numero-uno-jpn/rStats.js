@@ -172,3 +172,16 @@ Branch dev/w147-num (worktree .claude/worktrees/w147num), from dd0b8ce94. Scratc
   above each pass's centre; the q-Pascal recurrence needs m times the range in memory, 0.9 GB here; FFT of the
   generating function loses the relative accuracy of the smaller entries; exact BigInt or modular passes are 1e8 to
   4e9 operations). The RangeError (with wilcoxTest's "use exact: false") is kept; D0208 now records R's NaN.
+
+## 7. The model matrix of a factor with 300 levels on 3000 rows
+
+- c7-mm.mts: modelMatrix itself 29 ms; lm("y ~ f + x") 5.0 s. CPU profile: the double-double Householder QR
+  (ddLeastSquaresMulti) 80% (its reflect 56%, ddMul 19%, the garbage collector 15%), the double QR (linpackQR) 6%.
+  The intercept's reflection fills every column in, so the indicator columns' sparsity cannot be used without
+  another pivot order (other results).
+- First try: the kernels as functions writing module-level variables (no arrays): slower (7.3 s).
+- Then: the columns held as Float64Array high and low parts and the loops of the dot product and the update written
+  out with the operations of ddMul, ddAdd and ddSub in the same order (the non-finite branches as there): 2.84 s.
+  c7-same.mts hashes the coefficients, residuals, effects and anova tables of 10 fits (300 levels; a covariate of
+  1e8 + x, 1e-150 x, 1e150 x, 1e12 + x; weights; interactions): the same hash before and after (bit-identical).
+  With double-double switched off (RSTATS_PRECISION=double) the old code runs unchanged.
