@@ -14,6 +14,20 @@ const inventory = JSON.parse(
   readFileSync(new URL("../experiments/w147/warnings-inventory.json", import.meta.url), "utf8"),
 ) as InventoryRecord[];
 
+type VariableClassification = {
+  file: string;
+  line: number;
+  function: string | null;
+  kind: "variable";
+  text: string;
+  classification: string;
+  targetWarningIds: string[];
+  rationale: string;
+};
+const variableClassification = JSON.parse(
+  readFileSync(new URL("../experiments/w147/a/warning-variable-classification.json", import.meta.url), "utf8"),
+) as { recordCount: number; records: VariableClassification[] };
+
 function decodeSourceLiteral(text: string): string {
   let out = "";
   for (let i = 0; i < text.length; i++) {
@@ -92,4 +106,31 @@ describe("warning inventory baseline (WA6)", () => {
     expect(distinct("literal")).toBe(166);
     expect(distinct("template")).toBe(84);
   });
+  it("classifies every variable-origin inventory position exactly once", () => {
+    const expected = inventory.filter((item) => item.kind === "variable");
+    const actual = variableClassification.records;
+    expect(variableClassification.recordCount).toBe(expected.length);
+    expect(actual).toHaveLength(expected.length);
+    const key = (item: { file: string; line: number; function: string | null; text: string }) =>
+      [item.file, item.line, item.function, item.text].join("\\0");
+    expect(new Set(actual.map(key)).size).toBe(actual.length);
+    expect(actual.map(key).sort()).toEqual(expected.map(key).sort());
+    const allowed = new Set([
+      "forwarded-warning",
+      "constant-warning-reference",
+      "dynamic-warning-reference",
+      "branch-selector",
+      "variable-held-fixed-warning",
+      "non-warning-documentation",
+      "non-warning-api-parameter",
+    ]);
+    for (const item of actual) {
+      expect(allowed.has(item.classification)).toBe(true);
+      for (const id of item.targetWarningIds) expect(Object.hasOwn(warningTemplates, id)).toBe(true);
+      if (item.classification === "forwarded-warning") expect(item.targetWarningIds).toHaveLength(0);
+      if (item.classification.startsWith("non-warning")) expect(item.targetWarningIds).toHaveLength(0);
+      expect(item.rationale.length).toBeGreaterThan(0);
+    }
+  });
+
 });
