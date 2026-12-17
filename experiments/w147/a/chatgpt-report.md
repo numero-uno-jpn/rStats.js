@@ -718,3 +718,12 @@
 - 台帳は literal 189 / template 88 / variable 88 の365位置。variable classification 88件はinventoryと完全一致し、重複0・未知ID0・理由空欄0。source classification 365件の分類数合計365、重複位置0・未知ID0・理由空欄0。補足13件のsource位置・IDも再照合し、不一致0。
 - ここまでの検査はGitHub上のソースと台帳に対する静的検査であり、tsc / Vitest / build / TSDoc runner の実行結果ではない。check-7 の修正結果は次のcheckで確認を受ける。A / WA6 は未完了。
 - クリーンルーム確認: 根拠は本リポジトリの設計書、Vitest setup、warning collector / validator、warning catalog、8 locale辞書、inventoryとclassificationのみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
+
+
+### 区切り A-78: 分類台帳の集計値も試験で固定
+
+- source classification と variable classification は、各レコードの位置・重複・許可分類・target ID・理由を検査していたが、JSONに記録した `classificationCounts` と実レコードの分類別件数を直接比較していなかった。
+- `test/warningInventory.test.ts` に両台帳の分類別件数を再計算し、保存済み `classificationCounts` と完全一致させる検査を追加した。variable 7分類・source 11分類の全件を比較する。
+- 現在の台帳では variable 88件、source 365件の分類別件数がJSONの集計値と一致することを静的に確認した。これはVitest実行結果ではない。
+- これにより、分類レコードを追加・削除・移動した際に、recordCount / kindCounts だけでなく分類内訳の更新漏れも試験で検出する。
+- クリーンルーム確認: 根拠は本リポジトリのwarning inventory、2つのclassification JSONと既存試験のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
