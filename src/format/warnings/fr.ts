@@ -305,4 +305,9 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "models.clm.singular-hessian-relative-not-met": "(1) La hessienne est numériquement singulière : les paramètres ne sont pas déterminés de manière unique\nEn outre : le critère de convergence absolue a été satisfait, mais pas le critère relatif",
   "models.glm-nb.alternation-limit": "La limite des itérations alternées a été atteinte",
   "models.clm.non-increasing-thresholds": "Les seuils ne sont pas tous croissants : l’ajustement n’est pas valide.",
+  "models.clm.scale-gradient-nonconvergence": "{term} : le modèle n’a pas convergé (|grad| maximal = {value}, tolérance = {ratio})",
+  "models.levels.unknown-key": "la clé '{parameter}' de levels n’est ni une colonne des données ni une variable de la formule ; elle n’est pas utilisée",
+  "htest.chisq.approximation-may-be-incorrect": "L’approximation du khi-deux peut être incorrecte",
+  "htest.fisher.mean-relative-difference": "Différence relative moyenne : {value}",
+  "htest.fisher.mean-absolute-difference": "Différence absolue moyenne : {value}",
 };
