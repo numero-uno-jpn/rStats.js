@@ -467,3 +467,13 @@
 - `npm run warning:audit` は build → 全 Vitest → 全 TSDoc example → runtime warning の翻訳・表示検証の順で実行する構成にした。
 - TSDoc runner は実行不能な import / transpile / runtime example をファイル・行番号付きで報告し、例が一件も見つからない場合も失敗する。
 - まだこの環境では build / Vitest / TSDoc を実行していない。TSDoc example がすべて実行可能か、collector が全警告を捕捉するか、未登録 warning が残るかは `npm run warning:audit` の結果で確認が必要。A / WA6 完了とは扱わない。
+
+
+### 区切り A-48: 型付き警告パターンの衝突監査
+
+- 107 個の動的警告パターンを静的に監査し、具体的な警告文を包含する広い正規表現が重なる箇所を修正した。readxl の「got a date」と一般の「got {value}」、CLM の iteration-limit suffix と一般の optimizer message、Cox の coefficient と beta、区切りテキストの row-name singular/plural の各パターンを相互に重ならない形にした。
+- 変換処理を「最初に一致したパターン」方式から「一致数がちょうど1件の場合だけ翻訳」へ変更した。0件または複数件なら原文を返す。将来パターンが重なっても登録順で誤訳しない。
+- `test/warningInventory.test.ts` に、全カタログ値から動的 placeholder を代表値で置換した文を作り、placeholder を持つ文および pattern に一致する文がちょうど1パターンに一致することを検査する試験を追加した。enum placeholder は UTF-16LE、Cox の `what` は beta を使う。
+- 独立した静的照合では 107 パターンすべてについて代表文の一致数が1件であることを確認した。これは Vitest の実行結果ではない。変更後の tsc / Vitest / `npm run warning:audit` はこの環境では実行していない。
+- 次の check では型検査・全試験・pattern collision 試験を確認する。runtime/TSDoc collector の実行結果もまだないため、A / WA6 は未完了。
+- クリーンルーム確認: 根拠は本リポジトリの warningTemplates、pattern、警告生成コードと既存試験のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
