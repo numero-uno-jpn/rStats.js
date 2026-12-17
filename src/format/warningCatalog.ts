@@ -917,7 +917,7 @@ const warningPatterns: readonly WarningPattern[] = [
   },
 ];
 
-function warningPatternMatchCountForTest(message: string): number {
+export function warningPatternMatchCountForTest(message: string): number {
   return warningPatterns.filter((pattern) => pattern.expression.test(message)).length;
 }
 
