@@ -373,15 +373,15 @@ interface ForecastFromArimaOptions {
 export function forecastFromArima(fit: ForecastArimaResult | ArimaResult, options: ForecastFromArimaOptions = {}): ForecastResult {
   checkOptions(options, FORECAST_FROM_ARIMA_KEYS, "forecastFromArima"); // generated: option-keys.mjs
   options = naOptions(options, ["level", "xreg"]); // generated: na-normalize.mjs
-  fit = asForecastInput(fit);
-  validateForecastInput(fit);
+  const input = asForecastInput(fit);
+  validateForecastInput(input);
   // a horizon below 1 is an error (R: "non-conformable arguments" for 0 and 0.5, experiments/fuzz1351-timeseries-fcarima.json), a fraction truncated
-  const h0 = options.h ?? (fit.arma[4] > 1 ? 2 * fit.arma[4] : 10);
+  const h0 = options.h ?? (input.arma[4] > 1 ? 2 * input.arma[4] : 10);
   if (!(h0 >= 1)) throw new RangeError("forecastFromArima: 'h' must be at least 1");
   const h = Math.floor(h0); const level = [...(options.level ?? [80, 95])];
   if (!Number.isFinite(h) || h < 1) throw new RangeError("forecastFromArima: 'h' must be a finite positive horizon");
   const suppliedXreg = options.xreg ?? [];
-  const expectedXreg = fit.xreg.length - (fit.drift ? 1 : 0);
+  const expectedXreg = input.xreg.length - (input.drift ? 1 : 0);
   if (suppliedXreg.length !== expectedXreg) {
     throw new RangeError(`forecastFromArima: expected ${expectedXreg} future xreg columns, got ${suppliedXreg.length}`);
   }
@@ -394,23 +394,23 @@ export function forecastFromArima(fit: ForecastArimaResult | ArimaResult, option
     throw new RangeError("forecastFromArima: future xreg values must be finite");
   }
   const newx = suppliedXreg.map((c) => c.slice());
-  if (fit.drift) newx.unshift(Array.from({ length: h }, (_, i) => fit.series.length + i + 1));
+  if (input.drift) newx.unshift(Array.from({ length: h }, (_, i) => input.series.length + i + 1));
   // a fit far from unit scale: from its standardised fit (forecast's sigma2 may be out of range as a square)
-  const sc = scaledArima(fit);
+  const sc = scaledArima(input);
   const p = sc
     ? (({ pred, se }) => ({ pred: pred.map((v) => v * sc.c), se: se.map((v) => v * sc.c) }))(unreported(() => predictArima(sc.fit, h, { ...(newx.length ? { newxreg: newx } : {}), sigma2: sc.fit.sigma2 })))
-    : predictArima(fit, h, { ...(newx.length ? { newxreg: newx } : {}), sigma2: fit.sigma2 });
+    : predictArima(input, h, { ...(newx.length ? { newxreg: newx } : {}), sigma2: input.sigma2 });
   const q = level.map((l) => qnorm(0.5 + l / 200));
   let lower = p.pred.map((m, i) => q.map((qq) => m - qq * p.se[i]!));
   let upper = p.pred.map((m, i) => q.map((qq) => m + qq * p.se[i]!));
   let mean = p.pred;
-  const lam = fit.lambda;
+  const lam = input.lambda;
   if (lam !== null) {
-    const biasadj = options.biasadj ?? fit.biasadj;
+    const biasadj = options.biasadj ?? input.biasadj;
     mean = invBoxCox(p.pred, lam, { biasadj, fvar: p.se.map((s) => s * s) });
     lower = lower.map((row) => invBoxCox(row, lam)); upper = upper.map((row) => invBoxCox(row, lam));
   }
-  return { mean, lower, upper, level, method: arimaMethodName(fit), se: p.se, warnings: fit.warnings.slice() };
+  return { mean, lower, upper, level, method: arimaMethodName(fit), se: p.se, warnings: input.warnings.slice() };
 }
 
 function arimaMethodName(fit: ForecastInput): string {
