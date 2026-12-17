@@ -291,4 +291,7 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "causal.weightit.not-converged-cbps": "Les conditions d’équilibrage des covariables n’ont pas pu être résolues ; les covariables ne seront donc pas parfaitement équilibrées.",
   "causal.weightit.not-converged-ipt": "L’optimisation n’a pas convergé ; envisagez d’utiliser moins de covariables ou une autre fonction de lien.",
   "causal.weightit.not-converged-ebal": "Les poids estimés n’équilibrent pas les covariables, ce qui indique que l’optimisation a atteint une solution dégénérée. Essayez de réduire le nombre de variables fournies à l’optimisation.",
+  "causal.weightit.too-many-trim-units": "`at` doit être inférieur au nombre d’unités ({count}). Les poids ne seront pas tronqués.",
+  "models.glmnet.pmax-exceeded": "Avertissement du code C++ de glmnet (code d’erreur -{errorCode}) : le nombre de coefficients non nuls dépasse pmax={pmax} à la valeur lambda {lambda} ; les solutions pour des lambdas plus grands sont renvoyées.",
+  "htest.williams.ratio-outside-range": "Le rapport n0 / n{dose} vaut {ratio} et se situe hors plage.\n\n                       Les résultats du test peuvent être inexacts.",
 };
