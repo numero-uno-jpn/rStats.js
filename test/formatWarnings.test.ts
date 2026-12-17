@@ -430,6 +430,30 @@ describe("translateWarning", () => {
     }
   });
 
+  it("translates Cox, GLM, ANOVA, and formula templates with typed captures", () => {
+    const messages = [
+      "Loglik converged before variable  2,4 ; coefficient may be infinite. ",
+      "Loglik converged before variable  3 ; beta may be infinite. ",
+      "no observations informative at iteration 12",
+      "non-finite coefficients at iteration 5",
+      "model 2 has not converged: its deviance is not that of the maximum likelihood fit",
+      "using F test with a 'quasipoisson' family is inappropriate",
+      "problem with term 3 in model.matrix: no columns are assigned",
+      "'df' was too small; have used 4",
+      "non-integer x = 1.234567",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        for (const value of ["2,4", "3", "12", "5", "2", "quasipoisson", "4", "1.234567"]) {
+          if (message.includes(value)) expect(translated).toContain(value);
+        }
+      }
+    }
+  });
+
   it("translates a catalogued warning in every built-in locale", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
