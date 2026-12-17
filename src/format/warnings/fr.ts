@@ -17,4 +17,8 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "timeseries.auto-arima.excessive-differences": "Trois différenciations ou plus ne sont pas recommandées. Envisagez de réduire le nombre total de différenciations.",
   "timeseries.auto-arima.alpha-below-minimum": "La valeur alpha indiquée est inférieure au minimum ; alpha=0.01 est utilisé.",
   "timeseries.auto-arima.alpha-above-maximum": "La valeur alpha indiquée est supérieure au maximum ; alpha=0.1 est utilisé.",
+  "causal.match.unequal-treated-control": "replace==FALSE, mais il y a davantage d’observations traitées (pondérées) que d’observations témoins. Certaines observations traitées ne seront pas appariées. Vous pouvez envisager d’estimer l’ATC à la place.",
+  "causal.match.unequal-control-treated": "replace==FALSE, mais il y a davantage d’observations témoins (pondérées) que d’observations traitées. Certaines observations témoins ne seront pas appariées. Vous pouvez envisager d’estimer l’ATT à la place.",
+  "causal.match.no-valid-matches": "L’objet 'Match' ne contient aucun appariement valide (probablement à cause de l’option caliper ou exact).",
+  "causal.mediate.robust-se-ignored": "'robustSE' est ignoré pour le bootstrap non paramétrique.",
 };
