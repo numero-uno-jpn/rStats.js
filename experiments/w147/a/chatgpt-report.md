@@ -346,3 +346,13 @@
 - カタログは243 ID。template literal 84 distinct のうち67 distinct と連結式由来5 distinctを処理した。残る template literal 17 distinct、variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
 - tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、pattern の重複・優先順位、辞書キー、翻訳試験を確認する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、対象 TypeScript の警告生成箇所、既存辞書とテストのみ。
+
+
+### 区切り A-34: 区切りテキストの文字コード・行形状警告
+
+- src/io/delim.ts の残りの警告11 distinct を追加した。文字コード不正シーケンスの自動 / 明示指定・単数 / 複数、全角数字列、閉じない引用符、ヘッダー名不足、列数過多 / 不足の行番号・列名を保持する。
+- 行番号一覧と生成列名一覧は text placeholder として原形を保持し、行数・列数・不正シーケンス数は integer、encoding は限定された encoding placeholder とした。
+- 8 locale の辞書・pattern と formatWarnings.test.ts を更新し、11種類の警告で行番号・列番号・列名・encoding・件数が翻訳後も保持されることを試験対象に加えた。
+- カタログは254 ID。template literal 84 distinct のうち78 distinct と連結式由来5 distinctを処理した。残る template literal 6 distinct、variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
+- tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、pattern の優先順位、辞書キー、翻訳試験を確認する。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、src/io/delim.ts、既存辞書とテストのみ。
