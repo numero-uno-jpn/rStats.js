@@ -378,4 +378,6 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "meta.rma-glmm.model-not-relevant": "이 결과 측정값에는 'model' 인수가 관련되지 않습니다",
   "meta.rma-glmm.experimental-measure": "'measure'의 사용은 실험적입니다. 결과를 주의해서 해석하십시오",
   "meta.rma-mv.nonpositive-sampling-variance": "표본 분산이 0 이하인 결과가 있습니다",
+  "descriptive.medpolish.nonconvergence-one-iteration": "medpolish()가 1회 반복에서 수렴하지 않았습니다",
+  "descriptive.medpolish.nonconvergence-iterations": "medpolish()가 {count}회 반복에서 수렴하지 않았습니다",
 };
