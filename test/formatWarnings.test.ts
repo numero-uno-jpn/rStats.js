@@ -361,6 +361,35 @@ describe("translateWarning", () => {
     }
   });
 
+  it("translates multinomial, model-selection, causal, clustering, and smoothing templates", () => {
+    const messages = [
+      "group ‘case’ is empty",
+      "group ‘control’ has only rows of weight 0: its coefficients are not identified",
+      "design appears to be rank-deficient, so dropping some coefs: beta2, beta3",
+      "using the 42/50 rows from a combined fit",
+      "F test assumes 'quasiPoisson' family",
+      "F test assumes quasiBinomial family",
+      "`stabilize` cannot be used with CBPS and will be ignored.",
+      "All weights are 1.25, possibly indicating an estimation failure.",
+      "Quick-TRANSfer stage steps exceeded maximum (= 100)",
+      "did not converge in 1 iteration",
+      "did not converge in 12 iterations",
+      "Type mismatch between training and new data for variable 'age'. Did you use factors with numeric labels for training, and numeric values for new data?",
+      "'k' must be odd!  Changing 'k' to 5",
+      "'k' is bigger than 'n'!  Changing 'k' to 7",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        for (const value of ["case", "control", "beta2", "42", "50", "Poisson", "Binomial", "CBPS", "1.25", "100", "12", "age", "5", "7"]) {
+          if (message.includes(value)) expect(translated).toContain(value);
+        }
+      }
+    }
+  });
+
   it("translates a catalogued warning in every built-in locale", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
