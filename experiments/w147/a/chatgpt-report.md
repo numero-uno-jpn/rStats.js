@@ -543,3 +543,11 @@
 - 該当試験だけ、code -1 の任意 optimizer message は原文維持を期待し、`In addition: iteration limit reached` suffix を含む別 pattern は翻訳されることを引き続き要求するよう修正した。
 - tsc / Vitest は未実行。A / WA6 は未完了。
 - クリーンルーム確認: 根拠は本リポジトリの CLM 警告生成箇所、warning catalog、8 locale 辞書と試験のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
+
+
+### 区切り A-56: GLMER の messages / failure を警告試験から分離
+
+- A-53 で warning catalog から除外した GLMER の最適化 failure text と singular-fit message が、既存の `test/formatWarnings.test.ts` では警告として翻訳される前提の配列に残っていたため、試験を整理した。
+- これらは警告ではないことを確認する専用試験へ移し、`translateWarning` が全 locale で原文を維持することを検査する。GLMER の実際の separated-data / vcov warning は引き続き警告翻訳試験に残した。
+- tsc / Vitest は未実行。A / WA6 は未完了。
+- クリーンルーム確認: 根拠は本リポジトリの GLMER result 型、failure property、messages / warnings の生成箇所と試験のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
