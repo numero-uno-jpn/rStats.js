@@ -380,4 +380,7 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "meta.rma-mv.nonpositive-sampling-variance": "存在抽样方差非正的结局。",
   "descriptive.medpolish.nonconvergence-one-iteration": "medpolish() 在 1 次迭代内未能收敛",
   "descriptive.medpolish.nonconvergence-iterations": "medpolish() 在 {count} 次迭代内未能收敛",
+  "meta.rma.redundant-predictors-dropped": "已从模型中删除冗余预测变量。",
+  "meta.rma.intercept-coerced": "模型必须包含截距和/或调节变量。\n已将截距强制加入模型。",
+  "htest.cronbach.items-negatively-correlated": "部分条目与第一主成分呈负相关，可能需要反向计分。\n如需执行此操作，请使用 'check.keys=TRUE' 选项重新运行函数",
 };
