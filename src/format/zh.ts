@@ -131,6 +131,7 @@ const labels: Record<string, string> = {
   nrow: "行",
   cols: "列",
   columns: "列",
+  colNames: "列名",
   linearPredictors: "线性预测值",
   linearPredictor: "线性预测值",
   sigma2: "sigma²",
