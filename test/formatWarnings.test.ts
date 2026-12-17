@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { format, localeJa, toBlocks, translateWarning, type FormatLocale } from "../src/entries/format.js";
+import { describe, expect, it, vi } from "vitest";
+import { format, localeJa, print, toBlocks, translateWarning, type FormatLocale } from "../src/entries/format.js";
 
 const warning = "glm.fit: algorithm did not converge";
 const unknown = "a warning introduced by an application";
@@ -649,6 +649,22 @@ describe("translateWarning", () => {
     const blocks = toBlocks({ warnings: [warning] });
     const list = blocks.find((block) => block.type === "list" && typeof block.title === "object" && "label" in block.title && block.title.label === "warnings");
     if (list?.type === "list") expect(list.items).toEqual([warning]);
+  });
+
+  it("translates warning items in print through the same display path as format", () => {
+    const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
+    try {
+      for (const locale of locales) {
+        const result = { warnings: [warning] };
+        const formatted = format(result, { locale });
+        print(result, { locale });
+        expect(log).toHaveBeenCalledTimes(1);
+        expect(log).toHaveBeenCalledWith(formatted);
+        log.mockClear();
+      }
+    } finally {
+      log.mockRestore();
+    }
   });
 
   it("does not translate messages lists or arbitrary text", () => {
