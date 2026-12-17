@@ -323,4 +323,6 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "models.warning.prefixed": "{term} : {message}",
   "models.clm.gradient-nonconvergence": "le modèle n’a pas convergé (|grad| maximal = {value}, tolérance = {ratio})",
   "models.clm.degenerate-hessian": "le modèle n’a pas convergé : la matrice hessienne est dégénérée et possède des valeurs propres négatives",
+  "models.sandwich.hc-singular-hat-values": "les covariances {type} sont (presque) singulières car les valeurs hat sont proches de {value} (observations : {observations})",
+  "models.sandwich.hc-unstable-hat-values": "les covariances {type} sont numériquement instables lorsque les valeurs hat sont proches de {value} (non définies si elles valent exactement {value}) ; observations : {observations}",
 };
