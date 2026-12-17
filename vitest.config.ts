@@ -11,7 +11,7 @@ export default defineConfig({
     include: ["test/**/*.test.ts"],
     exclude: [...configDefaults.exclude, ...heavy],
     // With RSTATS_PRECISION (dd / double) set, write accuracy summaries; does nothing when unset
-    setupFiles: ["test/helpers/precision.ts"],
+    setupFiles: ["test/helpers/precision.ts", "test/helpers/warningAudit.ts"],
     // A single fixture runs thousands to 20,000 cases, so allow plenty of time for slow CI machines
     // (qbeta takes about 6 s on GitHub Actions; qnchisq, qnt and pnt about 10 s locally)
     testTimeout: 120_000,
