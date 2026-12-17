@@ -125,4 +125,10 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "descriptive.qcc.poisson-rounded-arl": "由于 Poisson 分布的离散性，部分 II 类错误计算值已被舍入。因此，某些 ARL 值可能没有意义。",
   "descriptive.qcc.target-outside-specification": "目标值不在规格限值范围内...",
   "descriptive.qcc.default-chart-type": "未指定图表 'type'，假定为 \"xbar\"",
+  "causal.weightit.perfect-separation": "估计的倾向得分在数值上等于 0 或 1，表明存在完全分离。这可能导致推断问题。详情请参阅 `?method_glm`（`?WeightIt::method_glm()`）。",
+  "io.delim.lossy-numeric-conversion": "从 \"{value}\" 转换为数值时会损失精度",
+  "models.gee.nonconvergence-iterations": "geeglm 在 {iterations} 次迭代内未能收敛",
+  "models.nls.profile-limits-unavailable": "参数 '{parameter}' 的剖面置信限不可用",
+  "models.nls.profile-limit-not-found": "未能找到 '{parameter}' 的剖面置信限",
+  "models.rlm.nonconvergence-steps": "'rlm' 在 {iterations} 步内未能收敛",
 };
