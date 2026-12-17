@@ -198,3 +198,15 @@
 - カタログは125 ID。残る固定文・テンプレート・variable 由来完成文の全件分類と照合、runtime/TSDoc collector は未完了。A 完了とは扱わない。
 - tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、辞書キー、翻訳試験を確認する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、設計書、TypeScript の警告生成箇所、既存辞書とテストのみ。
+
+
+### 区切り A-19: 連結式で組み立てられる警告の分類と型付き照合
+
+- inventory 生成スクリプトは warning 呼び出しの第1引数の先頭 token だけを記録するため、文字列連結で後続文字列や変数を足す警告の一部を literal fragment として分類していた。src/causal/weightit.ts、src/io/delim.ts、src/models/gee.ts、nls.ts、rlm.ts を確認し、静的連結で完成する WeightIt 警告1件と、動的値を含むテンプレート5件を区別した。
+- WeightIt は2つの静的文字列を結合した完全な警告文をカタログに登録。精度損失の数値文字列、GEE / rlm の反復回数、NLS のパラメータ名は型付き placeholder として登録した。
+- translateWarning に完全一致を先に試し、その後で専用 pattern を照合する経路を追加。integer は数字列に限定し、identifier は空値を拒否し、numeric-text は元の表記を変換せず保持する。捕捉値は翻訳文にそのまま戻す。
+- 8 locale の辞書と formatWarnings.test.ts を更新し、5動的文の値保持・全 locale 翻訳・整数以外の反復回数を拒否する試験を追加した。
+- これらは inventory の literal fragment として記録されていたが、実際の表示文は連結後の全文である。以後の coverage はソース表記ではなく実行時メッセージを対象にする。
+- カタログは131 ID。残る固定文41件のうち実際の固定文、template literal 84 distinct、その他の variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
+- tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、pattern の曖昧一致、辞書キー、翻訳試験を確認する。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory 生成スクリプト、TypeScript の警告生成箇所、既存辞書とテストのみ。
