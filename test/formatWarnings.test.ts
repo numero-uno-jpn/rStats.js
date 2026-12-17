@@ -836,4 +836,22 @@ describe("translateWarning", () => {
     }
   });
 
+
+  it("translates HC covariance warnings and preserves observation lists", () => {
+    const messages = [
+      "HC0 covariances become (close to) singular if hat values are (close to) 1 as for observation(s) 1, 2",
+      "HC5 covariances are numerically unstable for hat values close to 1 (and undefined if exactly 1) as for observation(s) 3, 4, 5",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        for (const value of ["HC0", "HC5", "1", "1, 2", "3, 4, 5"]) {
+          if (message.includes(value)) expect(translated).toContain(value);
+        }
+      }
+    }
+  });
+
 });
