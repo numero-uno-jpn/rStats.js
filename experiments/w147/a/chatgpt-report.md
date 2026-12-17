@@ -727,3 +727,11 @@
 - 現在の台帳では variable 88件、source 365件の分類別件数がJSONの集計値と一致することを静的に確認した。これはVitest実行結果ではない。
 - これにより、分類レコードを追加・削除・移動した際に、recordCount / kindCounts だけでなく分類内訳の更新漏れも試験で検出する。
 - クリーンルーム確認: 根拠は本リポジトリのwarning inventory、2つのclassification JSONと既存試験のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
+
+
+### 区切り A-79: catalog と source literal の対応を直接照合
+
+- A-76 の provenance 試験は、typed template / variable / supplement の監査済み target ID を使って網羅性を確認する形に修正した。さらに catalogued-literal の source text と catalog template の完全一致を直接検証するよう強化した。
+- 183件の catalogued-literal record について、source escape を復元した文面が各 target ID の warning template と一致することを確認する。非literal側の監査IDは template / variable / concatenated-source-fragment と supplement に限定し、literalの不一致を別分類のID参照で隠せないようにした。
+- 現在の台帳では literal 183件に文面不一致0、残る catalog ID も非literal source record または supplement によってすべて参照されることを静的に確認した。Vitest実行結果ではない。
+- クリーンルーム確認: 根拠は本リポジトリの warning catalog、source inventory、source classification、supplement と試験のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
