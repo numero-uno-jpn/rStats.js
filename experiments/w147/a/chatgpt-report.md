@@ -697,3 +697,14 @@
 - 現HEADの GitHub Actions は CI workflow が main への push / pull request / workflow_dispatch を対象としており、このブランチへの push は対象外。現HEAD SHAに対応する push workflow run と commit status はいずれも0件。利用可能な GitHub 操作にも workflow_dispatch 実行機能がないため、ここからCIを起動できない。PRは作成していない。
 - 現時点で確認できたことは、旧check-6の失敗原因が現HEADの静的なソース上では解消していることまで。現HEADの TypeScript / Vitest / build / runtime warning audit / TSDoc実行結果は未確認であり、A / WA6 は未完了。
 - クリーンルーム確認: 根拠は本リポジトリの warning catalog、8 locale辞書、check-6記録、GitHub Actions workflow定義と commit metadata のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
+
+
+### 区切り A-76: check-7 の型エラー8件・試験失敗4件を修正
+
+- check-7 は土台 `ab477d00f`。報告された型エラー8件を個別に確認し、`test/warningTSDoc.test.ts` の TypeScript AST import を、既存 devDependency の `@typescript/typescript6` に切り替えた。TypeScript 7 の `typescript` package root が version namespace を解決して AST API を公開しないためである。Node worker 側も同じ互換 API を使う。加えて fenced block の `match[2]` が undefined となる型を `?? ""` で処理した。
+- `test/warningInventory.test.ts` は catalog ID の集合を `ReadonlySet<string>` として明示し、string の ID を安全に照合するよう修正した。
+- check-7 の試験失敗4件を修正した。① Quick-TRANSfer の `stage` に含まれる部分文字列 `age` を placeholder と誤認していた試験を、各文の実際の保持値を列挙する検査に変更。② readxl の text placeholder は空文字も正当な捕捉値なので、空値拒否から `text` を除外し、identifier / cell-location / list / encoding の空値拒否は維持。③ warning provenance 試験は typed template と監査済み参照 ID を考慮。④ forwarded-warning は既存警告の伝播で独立した target ID を持たないため、source classification 試験の no-target 分類に追加した。
+- 現HEADで静的に再照合した。catalog 305 ID、8 locale 各305 key、重複・不足・余剰・空訳・placeholder名不一致はすべて0。英語辞書は305件すべて原文 template と一致。108 pattern はすべて一意・full-match anchored・既知IDで、305 template の代表値照合とcapture数に不一致0。inventory 365位置、classification 365件、source position重複0、全catalog IDの参照漏れ0。これらは静的照合であり、tsc / Vitest 実行結果ではない。
+- check-7 の指摘箇所と試験期待を修正した。次の check で tsc / Vitest の再検査を受ける。runtime warning collector と全TSDoc例の実行監査は引き続き未確認であり、A / WA6 は未完了。
+- 書込禁止の `package.json`、`scripts/`、`spec/`、`vitest.config.ts`、他ブランチは変更していない。
+- クリーンルーム確認: 根拠は本リポジトリの check-7、brief、設計書、TypeScript test harness、warning catalog / locale 辞書 / inventory / classification のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
