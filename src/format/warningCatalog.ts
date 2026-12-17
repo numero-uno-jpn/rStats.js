@@ -301,6 +301,9 @@ export const warningTemplates = {
   "causal.weightit.not-converged-cbps": "The covariate balancing conditions could not be solved, so the covariates will not be exactly balanced.",
   "causal.weightit.not-converged-ipt": "The optimization failed to converge; consider using fewer covariates or a different link function.",
   "causal.weightit.not-converged-ebal": "The estimated weights do not balance the covariates, indicating the optimization arrived at a degenerate solution. Try decreasing the number of variables supplied to the optimization.",
+  "causal.weightit.too-many-trim-units": "`at` must be less than {count}, the number of units. Weights will not be trimmed.",
+  "models.glmnet.pmax-exceeded": "from glmnet C++ code (error code -{errorCode}); Number of nonzero coefficients along the path exceeds pmax={pmax} at {lambda}th lambda value; solutions for larger lambdas returned",
+  "htest.williams.ratio-outside-range": "Ratio n0 / n{dose} is {ratio} and outside the range.\n\n                       Test results may not be accurate.",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
