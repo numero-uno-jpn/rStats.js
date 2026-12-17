@@ -234,4 +234,13 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "htest.sample-size.too-few-designs": "n이 {nmax} 이하인 설계는 {count}개뿐입니다",
   "descriptive.pivot.extra-pieces-discarded": "{count}개의 조각이 예상되었습니다. {rows}에서 추가 조각을 버렸습니다.",
   "descriptive.pivot.missing-pieces-filled": "{count}개의 조각이 예상되었습니다. {rows}에서 누락된 부분을 `NA`로 채웠습니다.",
+  "timeseries.arima.optim-code": "수렴 문제가 있을 수 있습니다: optim 코드 = {code}",
+  "plot.emmeans.comparison-discrepancy": "그룹 \"{group}\"의 비교에 불일치가 있습니다({first} - {second}):\n    목표 중첩 = {target}, 그래프 중첩 = {graph}",
+  "smoothing.spline.invalid-df": "유효하지 않은 df를 사용하지 않습니다. 1 < df <= n := #{unique x} = {n}이어야 합니다",
+  "models.anova-sequential.removed-responses": "모형 1과 반응 변수가 달라 반응 변수 {responses}인 모형을 제외했습니다",
+  "models.competing-risks.omitted-cases": "결측값으로 인해 {count}개 사례를 제외했습니다",
+  "models.mixed-confint.nothing-selected": "'which=\"{which}\"'에서 선택된 항목이 없습니다",
+  "htest.fisher.rounded-counts": "'x'를 정수로 반올림했습니다: {rounding}",
+  "htest.polycor.initial-correlation-bounded": "초기 상관 {initial}이 허용되지 않아 {bounded}(으)로 설정했습니다",
+  "htest.tost-extra.bootstrap-no-statistic": "전체 {total}회 반복 중 {omitted}회에서 통계량이 없습니다(관측된 차이에서 퍼짐이 없는 재표본). p값 계산에서 제외했습니다.",
 };
