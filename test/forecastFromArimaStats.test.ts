@@ -31,6 +31,12 @@ describe("forecastFromArima with stats arima fits", () => {
     expect(result.mean.every(Number.isFinite)).toBe(true);
   });
 
+  it("rejects malformed state-space dimensions instead of returning NaNs", () => {
+    const fit = arima(y, { order: [1, 0, 0] });
+    const malformed = { ...fit, model: { ...fit.model, P: [] } };
+    expect(() => forecastFromArima(malformed, { h: 2 })).toThrow(TypeError);
+  });
+
   it("does not mutate the fitted stats result", () => {
     const fit = arima(y, { order: [1, 0, 0] });
     const before = { x: fit.x.slice(), warnings: fit.warnings.slice(), sigma2: fit.sigma2 };
