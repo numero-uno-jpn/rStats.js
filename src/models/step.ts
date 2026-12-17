@@ -575,6 +575,8 @@ function checkNumber(v: unknown, name: string, positive = false): number {
  *
  * @param fit A fit of {@link lm} or {@link glm} with a formula.
  *
+ * @param options See {@link ExtractAicOptions}.
+ *
  * @example
  * ```ts
  * const data = { y: [1.2, 2.3, 2.9, 4.1, 5.2, 5.8], x: [1, 2, 3, 4, 5, 6] };
@@ -598,6 +600,8 @@ export function extractAIC(fit: StepModel, options: ExtractAicOptions = {}): [nu
  *
  * @param fit A fit of {@link lm} or {@link glm} with a formula.
  * @param data The data frame the fit was made from.
+ *
+ * @param options See {@link AddDropOptions}.
  *
  * @example
  * ```ts
@@ -638,6 +642,8 @@ export function drop1(fit: StepModel, data: DataFrame, options: AddDropOptions =
  *
  * @param fit A fit of {@link lm} or {@link glm} with a formula.
  * @param data The data frame the fit was made from.
+ *
+ * @param options See {@link AddDropOptions}.
  *
  * @example
  * ```ts
