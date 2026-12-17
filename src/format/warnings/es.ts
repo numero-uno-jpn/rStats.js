@@ -185,4 +185,13 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "meta.rma-mv.rows-na-omitted": "Se omitieron {count} filas con NA del ajuste del modelo.",
   "meta.rma-mh.one-study-na-omitted": "Se omitió 1 estudio con NA del ajuste del modelo.",
   "meta.rma-mh.studies-na-omitted": "Se omitieron {count} estudios con NA del ajuste del modelo.",
+  "models.aov-ez.missing-ids": "Se eliminaron {count} ID con valores ausentes antes del análisis:\n{ids}",
+  "models.aov-ez.hf-epsilon-undefined": "El epsilon de Huynh-Feldt de {term} no está definido (d - p GG <= 0)",
+  "models.aov-ez.hf-epsilon-undefined-corrected": "El epsilon de Huynh-Feldt de {term} no está definido (d - p GG <= 0); se corrigió con GG",
+  "models.aov-ez.error-ssp-singular": "La matriz SSP del error de {term} es singular: no se realiza la prueba de Mauchly (los epsilon siguen definidos)",
+  "models.aov-tables.non-factors-ignored": "Se ignoraron las variables que no son factores: {variables}",
+  "models.clm.iteration-warning": "(-1) {message}",
+  "models.clm.iteration-limit-warning": "(-1) {message}\nInformación adicional: se alcanzó el límite de iteraciones",
+  "models.clm.profile-upper-limit": "El perfil de {term} no alcanza el límite superior",
+  "models.clm.profile-lower-limit": "El perfil de {term} no alcanza el límite inferior",
 };
