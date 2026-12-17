@@ -459,3 +459,11 @@
 - `test/warningAuditCollector.test.ts` を追加し、公開 `setWarningHandler` が未設定でも collector が動作すること、重複警告を順序を保って一度だけ受け取ること、既存 collector をラップ・復元できることを検査する。
 - テスト中の警告は既存カタログに登録済みの文を使い、フル runtime audit でも通常のカタログ照合対象となる。
 - Vitest 実行は未実施。全テストの収集結果・未登録警告・表示経路の合否は `npm run warning:audit` 実行後に確定する。TSDoc examples の実行時収集は未完了。
+
+
+### 区切り A-47: TSDoc example の実行時収集を追加
+
+- `scripts/warnings/collect-tsdoc.mjs` を追加。TypeScript AST から public source の `@example` code fence を抽出し、公開 entry point の API 名を利用可能にしたうえで実行する。実行中に発生した warning は Vitest と同じ JSONL collector に source 名付きで追記する。
+- `npm run warning:audit` は build → 全 Vitest → 全 TSDoc example → runtime warning の翻訳・表示検証の順で実行する構成にした。
+- TSDoc runner は実行不能な import / transpile / runtime example をファイル・行番号付きで報告し、例が一件も見つからない場合も失敗する。
+- まだこの環境では build / Vitest / TSDoc を実行していない。TSDoc example がすべて実行可能か、collector が全警告を捕捉するか、未登録 warning が残るかは `npm run warning:audit` の結果で確認が必要。A / WA6 完了とは扱わない。
