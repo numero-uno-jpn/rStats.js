@@ -37,6 +37,9 @@ describe("1.47.0 APA report", () => {
     const es = { colNames: ["Eta2_partial", "CI", "CI_low", "CI_high"], rowNames: ["group"], table: [[0.32, 0.95, 0.10, 0.55]], warnings: [] };
     expect(report(x, { effectSize: es })).toContain("F(2, 18) = 4.31, p = .030, η²p = .32");
     expect(report(x, { effectSize: es })).toContain("95% CI for η²p [0.10, 0.55]");
+    const alternateDf = { colNames: ["numDF", "denDF", "F value", "Pr(>F)"],
+      rowNames: ["group"], table: [[2, 18, 4.31, 0.03]] };
+    expect(report(alternateDf)).toContain("F(2, 18) = 4.31");
   });
 
   it("attaches only an explicitly supplied standardized effect size and italicizes APA symbols in Markdown", () => {
