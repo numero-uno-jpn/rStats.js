@@ -310,4 +310,6 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "htest.chisq.approximation-may-be-incorrect": "L’approximation du khi-deux peut être incorrecte",
   "htest.fisher.mean-relative-difference": "Différence relative moyenne : {value}",
   "htest.fisher.mean-absolute-difference": "Différence absolue moyenne : {value}",
+  "models.mixed.bootstrap-runs-failed": "certains rééchantillonnages bootstrap ont échoué ({count}/{total})",
+  "linalg.lu.exact-singular-matrix": "Routine LAPACK '{method}' : la matrice est exactement singulière, U[i,i]={value}, i={iteration}",
 };
