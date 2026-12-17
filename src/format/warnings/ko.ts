@@ -217,4 +217,13 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "io.haven.euc-jp-declared": "문자열을 EUC-JP로 읽었습니다(유효한 UTF-8 또는 Shift_JIS가 아님)",
   "io.haven.invalid-sequence-singular": "문자열을 가장 적합한 {encoding}으로 읽었습니다. 유효하지 않은 시퀀스가 1개 있어 \"�\"로 읽었습니다.",
   "io.haven.invalid-sequences-plural": "문자열을 가장 적합한 {encoding}으로 읽었습니다. 유효하지 않은 시퀀스가 {count}개 있어 \"�\"로 읽었습니다.",
+  "models.coxph.infinite-coefficient-list": "로그 우도가 변수 {variables} 이전에 수렴했습니다. 계수가 무한대일 수 있습니다.",
+  "models.coxph.infinite-coefficient-kind": "로그 우도가 변수 {variables} 이전에 수렴했습니다. {what}이 무한대일 수 있습니다.",
+  "models.glm.no-informative-observations": "{iteration}회 반복에서 정보가 있는 관측치가 없습니다",
+  "models.glm.nonfinite-coefficients-iteration": "{iteration}회 반복에서 계수가 유한하지 않습니다",
+  "models.glm-anova.model-nonconvergence": "모형 {model}이 수렴하지 않았습니다. 편차가 최대우도 적합의 편차가 아닙니다",
+  "models.glm-anova.f-test-family-inappropriate": "'{family}' family에서 F 검정을 사용하는 것은 적절하지 않습니다",
+  "models.formula.term-no-columns": "model.matrix의 항 {term}에 문제가 있습니다. 열이 할당되지 않았습니다",
+  "models.formula-expr.df-too-small": "'df'가 너무 작아 {df}를 사용했습니다",
+  "models.glm-family.noninteger-poisson-response": "x가 정수가 아닙니다: {value}",
 };
