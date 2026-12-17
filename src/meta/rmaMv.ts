@@ -983,6 +983,7 @@ function maximise(model: MvModel, start: number[], lower: number[], upper: numbe
  * @param options Moderators, random effects, structures, method, tests and fixed components.
  * @returns Coefficients with tests and intervals, the components, Q tests and fit statistics.
  * @example
+ * ```ts
  * const data = { district: [1, 1, 1, 2, 2, 2, 3, 3], school: [1, 2, 3, 1, 2, 3, 1, 2] };
  * const f = rmaMv([0.1, 0.3, 0.2, -0.1, 0.0, 0.1, 0.5, 0.4], [0.02, 0.03, 0.02, 0.04, 0.02, 0.03, 0.05, 0.02],
  *   { random: "~ 1 | district/school", data });
@@ -991,6 +992,7 @@ function maximise(model: MvModel, start: number[], lower: number[], upper: numbe
  * const g = rmaMv([0.2, 0.5, 0.4, 0.1, 0.6, 0.3], [0.02, 0.03, 0.02, 0.04, 0.02, 0.03],
  *   { random: "~ x + y | all", struct: "SPEXP", data: { x: [0, 1, 2, 5, 6, 9], y: [0, 2, 1, 4, 3, 1], all: [1, 1, 1, 1, 1, 1] } });
  * g.rho; // the range
+ * ```
  * @category Meta-analysis
  */
 export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (readonly number[])[], options: RmaMvOptions = {}): RmaMvResult {
