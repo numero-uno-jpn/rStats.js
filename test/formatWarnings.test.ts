@@ -80,6 +80,18 @@ describe("translateWarning", () => {
     }
   });
 
+  it("translates audited clustering and class-interval warnings in every built-in locale", () => {
+    const messages = ["Min number of clusters is greater than the unique number of elements in\nthe input vector, both k.min and k.max are set to the number of\nunique number of input values.\n","Max number of clusters is greater than the unique number of\nelements in the input vector, and k.max is set to the number of\nunique number of input values.\n","Min number of clusters used. Consider decreasing k!\n","Max number of clusters used. Consider increasing k!\n","var has missing values, omitted in finding classes","n greater than number of different finite values\\nn reset to number of different finite values","n same as number of different finite values\\neach different finite value is a separate class","variable range greater than fixedBreaks","N is large, and some styles will run very slowly; sampling imposed"];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        expect(translated.length).toBeGreaterThan(0);
+      }
+    }
+  });
+
   it("translates a catalogued warning in every built-in locale", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
