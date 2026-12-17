@@ -32,3 +32,5 @@
   直しは ② に (依頼文 experiments/w147/request-fix-b.ja.md)。
 - ② の直し (6fac373b): RB1・RB3〜RB6・RB8・RB9 を修正、RB2 は層の情報がないので今のまま (試験を足した)。**RB7 は未着手。** check-8 (536ceb58):
   tsc 0・試験 1/1327 失敗 (項が 1 つの表では omegaSquared が partial でない Omega2 を返すのに、試験が Omega2_partial を期待)。RB7 と一緒に ② に返した。
+- ② の直し (c3b21e1e): RB7 と試験の期待 (項 2 つのモデル)。check-9 (70fda851): 1/1328 失敗 = 試験の期待のラベルの誤り ("Adding study …" → 実際は
+  "Adding <studlab> (k=…)")。私が直して該当 2 ファイル 24 件通過 (86e09f98)。**B・C はレビューの所見まで済み。**
