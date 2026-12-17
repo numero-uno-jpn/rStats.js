@@ -261,4 +261,6 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "io.delim.repeated-row-names-more": "Les noms de ligne sont répétés : rendus uniques ({changes} et {more} autres)",
   "io.delim.unicode-twin-column-names": "Des noms de colonnes visuellement identiques diffèrent par leur forme Unicode (NFC et NFD) : {names} ; ils restent distincts",
   "io.delim.unicode-twin-column-values": "colonne '{column}' : les valeurs visuellement identiques diffèrent par leur forme Unicode (NFC et NFD) : {values} ; elles restent distinctes",
+  "models.splines.interior-knots-left-boundary": "Tous les nœuds intérieurs coïncident avec le nœud de bord gauche",
+  "models.splines.interior-knots-right-boundary": "Tous les nœuds intérieurs coïncident avec le nœud de bord droit",
 };
