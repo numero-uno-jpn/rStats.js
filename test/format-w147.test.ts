@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { format, localeJa, toBlocks } from "../src/entries/format.js";
 import { resolve } from "../src/format/render.js";
+import { en } from "../src/format/locale.js";
 import { glm } from "../src/index.js";
 import { glmSummary } from "../src/models/glm.js";
 import { metagen } from "../src/meta/metagen.js";
@@ -14,7 +15,7 @@ describe("1.47.0 format display additions", () => {
     expect(resolve(message, locale)).toBe("対立仮説: 真の rho は 0 と等しくない");
     expect(resolve({ ...message, params: { name: "平均の差", value: "0" } }, locale))
       .toBe("対立仮説: 真の平均の差は 0 と等しくない");
-    expect(resolve(message, { ...locale, tag: "en" })).toBe("alternative: true rho is not equal to 0");
+    expect(resolve(message, en)).toBe("alternative hypothesis: true rho is not equal to 0");
     expect(resolve({ ...message, params: { name: "rho の平均", value: "0" } }, locale))
       .toBe("対立仮説: 真の rho の平均は 0 と等しくない");
   });
