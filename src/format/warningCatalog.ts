@@ -186,6 +186,9 @@ export const warningTemplates = {
   "meta.vcalc.nonpositive-definite-cluster": "The var-cov matrix appears to be not positive definite in cluster {cluster}.",
   "meta.vcalc.rvars-ignored-arguments": "Arguments '{arguments}' ignored for when 'rvars' is specified.",
   "meta.vcalc.missing-rvals-cluster": "There are missing values in 'rvals' for cluster {cluster}.",
+  "io.delim.utf16-bom-encoding": "the text was read as {encoding} (its byte-order mark)",
+  "io.delim.shift-jis-read-auto": "the text was read as Shift_JIS (it is not valid UTF-8); if the text is not Japanese (Chinese or Korean, say), give its encoding (\"GB18030\", \"Big5\", \"EUC-KR\")",
+  "io.delim.euc-jp-read-auto": "the text was read as EUC-JP (it is not valid UTF-8, and EUC-JP fits it better than Shift_JIS); if the text is not Japanese (Chinese or Korean, say), give its encoding (\"GB18030\", \"Big5\", \"EUC-KR\")",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
