@@ -138,7 +138,6 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "models.coxme.integrated-likelihood-nonconvergence": "La maximización de la verosimilitud integrada no convergió",
   "models.formula.response-dropped": "La respuesta apareció en el lado derecho de la fórmula y se eliminó",
   "models.glm-anova.theta-not-reestimated": "Las pruebas se realizaron sin volver a estimar 'theta'",
-  "models.glmnb.alternation-limit": "Se alcanzó el límite de alternancia",
   "models.lmer-test.rank-deficient-contrast": "El contraste tiene rango deficiente y la prueba puede verse afectada",
   "models.mixed-simulate.parameters-unspecified": "Algunos parámetros no se especificaron en setParams()",
   "models.mle.start-outside-constraints": "Los valores iniciales no satisfacen las restricciones",
@@ -305,7 +304,6 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "htest.polycor.inadmissible-negative-correlation": "La correlación no admisible se estableció en -0.9999",
   "models.clm.singular-hessian": "(1) El Hessiano es numéricamente singular: los parámetros no se determinan de forma única",
   "models.clm.singular-hessian-relative-not-met": "(1) El Hessiano es numéricamente singular: los parámetros no se determinan de forma única\nAdemás: se cumplió el criterio de convergencia absoluta, pero no el relativo",
-  "models.glm.null-deviance-no-convergence": "El ajuste para calcular la devianza nula no convergió; aumente 'maxit'.",
   "models.glm-nb.alternation-limit": "Se alcanzó el límite de alternancia",
   "models.clm.non-increasing-thresholds": "No todos los umbrales son crecientes: el ajuste no es válido.",
 };
