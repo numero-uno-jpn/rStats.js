@@ -585,6 +585,9 @@ export function qccGroups(data: readonly number[], sample: readonly (number | st
   // NaN label was a group, review of 1.44.1 D2)
   const missing = (v: number | string | null | undefined): boolean => v === null || v === undefined || (typeof v === "number" && Number.isNaN(v));
   const kept = sample.map((_, i) => i).filter((i) => !missing(sample[i]));
+  // every label missing: an error, as R's (whose message is an accident of its code: "invalid 'type' (list) of
+  // argument", 04-qcc-groups.txt); before 1.47.0 an empty result that the charts then failed on
+  if (kept.length === 0 && sample.length > 0) throw new RangeError("qccGroups: every sample label is missing");
   const keys = [...new Set(kept.map((i) => sample[i]!))];
   keys.sort((a, b) => (typeof a === "number" && typeof b === "number" ? a - b : String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0));
   const rows = keys.map((k) => kept.filter((i) => sample[i] === k).map((i) => data[i]!));

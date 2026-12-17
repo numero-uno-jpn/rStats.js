@@ -85,6 +85,7 @@ export function ranktest(x: readonly number[] | RmaResult, options: RanktestOpti
   const z = y.map((t, i) => (t - est) / Math.sqrt(v[i]! - vEst));
   // exact whenever cor.test can (no ties), whatever k (experiment 5: k = 60 has the exact p)
   const ct = unreported(() => corTest(z, v, { method: "kendall", exact: true }));
-  // with ties the normal approximation, without cor.test's warning (R's ranktest gives none: experiment 5)
-  return attachUsage(reported("ranktest", { tau: ct.estimate, pval: ct.pValue, pValue: ct.pValue, exact: ct.statisticName === "T", warnings: [] }, ct), usage);
+  // with ties the normal approximation, without cor.test's warning (R's ranktest gives none: experiment 5). The
+  // "given" of reported() is what the function received (the fit, when one was given), not the inner rank correlation
+  return attachUsage(reported("ranktest", { tau: ct.estimate, pval: ct.pValue, pValue: ct.pValue, exact: ct.statisticName === "T", warnings: [] }, ...(Array.isArray(x) ? [] : [x])), usage);
 }
