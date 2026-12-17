@@ -92,3 +92,16 @@
 - W0: chatgpt/w147-a2 (cc84f39f) を push、① への依頼文 experiments/w147/request-audit-a.ja.md。
 - ② (W5 の TSDoc の説明 632 か所) と ③ (W2 の文書と訳、W6 の小さなもの) の指示書 briefs/w147/chatgpt-completion.ja.md、ブランチ chatgpt/w147-spec・-docs・rstats-ui の chatgpt/ui-147 (d75a6d01・63e613fe) を push。
 - spec の判断の欄は llm-fill (claude-haiku-5.5) で (ユーザーの決定)。
+
+## 2026-12-18 — 段階 1: W1 (Claude)
+
+- precleanroomBits: 記録の Node の主版も比べる (Node 22 では飛ばす)。dataUsage の TODO 3 件: 生存の式の Surv の事象・strata・cluster・frailty の
+  水準にない行を notInLevels に、survfit の式の形で群と id の欠測の行に変数名、aggregate と survSplit はデータフレームを返すので記録先がない (コメント)。
+- qccGroups のラベルがすべて欠測はエラー (R もエラー)。ranktest の reported() に受け取った当てはめを渡す。
+- R の probe experiments/w147/w1/01-batch (kmeans・metamean・metagen・glmnet・dnbinom・glmConfint):
+  - kmeans の centers 2.5 は R も 2 (同じ、直しなし)
+  - metamean の MLN で平均 0: R は k = 4 (重み 0 の研究を数える)、こちらは k = 3 (dataUsage に nonFinite)。統合値は同じ → 差異の DB に記録する
+  - metagen の欠測の TE: R は除いて k = 2 (k.all 4)、こちらはエラー (D1425、1.43.0 の決定)。**見直すかユーザーに聞く**
+  - glmnet の多項: R の切片は和 0 (02-glmnet)。こちらも和 0 にした。係数の 1e-4 の差は R の既定の閾値 1e-7 (1e-14 の R とは 2e-5)
+  - dnbinom(1e100, 1e300, mu 1e100, log): こちら -3.6e34 → Poisson の極限で -116.048 に直した (R は +5e-101 で誤り → 差異の DB)
+  - glmConfint の重み ×1e-10・×1e100: R はどちらもエラー、こちらは NaN (未直し、エージェントに)
