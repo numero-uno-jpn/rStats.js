@@ -288,6 +288,42 @@ function forecastArimaCore(y: readonly number[], options: ForecastArimaOptions, 
   return out;
 }
 
+/** The minimal ARIMA fit state needed by the forecasting calculation. */
+type ForecastInput = ArimaResult & {
+  series: readonly number[];
+  lambda: number | null;
+  biasadj: boolean;
+  drift: boolean;
+};
+
+/** Rejects malformed state-space fits before they can turn a forecast into silent NaNs. */
+function validateForecastInput(fit: ForecastInput): void {
+  if (!Array.isArray(fit.arma) || fit.arma.length !== 7 || fit.arma.some((v) => !Number.isSafeInteger(v) || v < 0)) {
+    throw new TypeError("forecastFromArima: invalid ARIMA order metadata");
+  }
+  if (!Array.isArray(fit.x) || !Array.isArray(fit.xreg) || fit.xreg.some((c) => !Array.isArray(c) || c.length !== fit.x.length)) {
+    throw new TypeError("forecastFromArima: invalid fitted series or regressor dimensions");
+  }
+  if (!Number.isFinite(fit.sigma2) || fit.sigma2 < 0) throw new RangeError("forecastFromArima: sigma2 must be finite and non-negative");
+  const m = fit.model;
+  if (!m || !Array.isArray(m.phi) || !Array.isArray(m.theta) || !Array.isArray(m.delta) ||
+      !Array.isArray(m.a) || !Array.isArray(m.P)) {
+    throw new TypeError("forecastFromArima: invalid ARIMA state-space dimensions");
+  }
+  const stateSize = Math.max(m.phi.length, m.theta.length + 1) + m.delta.length;
+  if (m.a.length !== stateSize || m.P.length !== stateSize ||
+      m.P.some((row) => !Array.isArray(row) || row.length !== stateSize) ||
+      [...m.phi, ...m.theta, ...m.delta, ...m.a, ...m.P.flat()].some((v) => !Number.isFinite(v))) {
+    throw new TypeError("forecastFromArima: invalid ARIMA state-space dimensions or values");
+  }
+}
+
+/** Normalises stats::arima fits without inventing forecast-only fit statistics. */
+function asForecastInput(fit: ForecastArimaResult | ArimaResult): ForecastInput {
+  if ("lambda" in fit) return fit;
+  return { ...fit, series: fit.x.slice(), lambda: null, biasadj: false, drift: false };
+}
+
 /**
  * Result of {@link forecast}.
  *
@@ -326,42 +362,58 @@ interface ForecastFromArimaOptions {
 }
 
 /**
- * Point forecasts and prediction intervals from a {@link forecastArima} fit (forecast's `forecast.Arima()`). A horizon
+ * Point forecasts and prediction intervals from a {@link forecastArima} or stats {@link arima} fit. A horizon
  * `h` below 1 is an error (as R's) and a fractional one is truncated.
  * Equivalent to `forecast::forecast()` in R.
  *
- * @param fit Fitted ARIMA result returned by {@link forecastArima}.
+ * @param fit Fitted ARIMA result returned by {@link forecastArima} or {@link arima}.
  * @param options Forecast horizon, interval levels, future external regressors, and Box-Cox bias adjustment.
  * @category Time series
  */
-export function forecastFromArima(fit: ForecastArimaResult, options: ForecastFromArimaOptions = {}): ForecastResult {
+export function forecastFromArima(fit: ForecastArimaResult | ArimaResult, options: ForecastFromArimaOptions = {}): ForecastResult {
   checkOptions(options, FORECAST_FROM_ARIMA_KEYS, "forecastFromArima"); // generated: option-keys.mjs
   options = naOptions(options, ["level", "xreg"]); // generated: na-normalize.mjs
+  const input = asForecastInput(fit);
+  validateForecastInput(input);
   // a horizon below 1 is an error (R: "non-conformable arguments" for 0 and 0.5, experiments/fuzz1351-timeseries-fcarima.json), a fraction truncated
-  const h0 = options.h ?? (fit.arma[4] > 1 ? 2 * fit.arma[4] : 10);
+  const h0 = options.h ?? (input.arma[4] > 1 ? 2 * input.arma[4] : 10);
   if (!(h0 >= 1)) throw new RangeError("forecastFromArima: 'h' must be at least 1");
   const h = Math.floor(h0); const level = [...(options.level ?? [80, 95])];
-  const newx = [...(options.xreg ?? []).map((c) => c.slice())];
-  if (fit.drift) newx.unshift(Array.from({ length: h }, (_, i) => fit.series.length + i + 1));
+  if (!Number.isFinite(h) || h < 1) throw new RangeError("forecastFromArima: 'h' must be a finite positive horizon");
+  const suppliedXreg = options.xreg ?? [];
+  const expectedXreg = input.xreg.length - (input.drift ? 1 : 0);
+  if (suppliedXreg.length !== expectedXreg) {
+    throw new RangeError(`forecastFromArima: expected ${expectedXreg} future xreg columns, got ${suppliedXreg.length}`);
+  }
+  for (let i = 0; i < suppliedXreg.length; i++) {
+    if (suppliedXreg[i]!.length !== h) {
+      throw new RangeError(`forecastFromArima: xreg column ${i + 1} must have length h (${h})`);
+    }
+  }
+  if (suppliedXreg.some((column) => column.some((value) => !Number.isFinite(value)))) {
+    throw new RangeError("forecastFromArima: future xreg values must be finite");
+  }
+  const newx = suppliedXreg.map((c) => c.slice());
+  if (input.drift) newx.unshift(Array.from({ length: h }, (_, i) => input.series.length + i + 1));
   // a fit far from unit scale: from its standardised fit (forecast's sigma2 may be out of range as a square)
-  const sc = scaledArima(fit);
+  const sc = scaledArima(input);
   const p = sc
     ? (({ pred, se }) => ({ pred: pred.map((v) => v * sc.c), se: se.map((v) => v * sc.c) }))(unreported(() => predictArima(sc.fit, h, { ...(newx.length ? { newxreg: newx } : {}), sigma2: sc.fit.sigma2 })))
-    : predictArima(fit, h, { ...(newx.length ? { newxreg: newx } : {}), sigma2: fit.sigma2 });
+    : predictArima(input, h, { ...(newx.length ? { newxreg: newx } : {}), sigma2: input.sigma2 });
   const q = level.map((l) => qnorm(0.5 + l / 200));
   let lower = p.pred.map((m, i) => q.map((qq) => m - qq * p.se[i]!));
   let upper = p.pred.map((m, i) => q.map((qq) => m + qq * p.se[i]!));
   let mean = p.pred;
-  const lam = fit.lambda;
+  const lam = input.lambda;
   if (lam !== null) {
-    const biasadj = options.biasadj ?? fit.biasadj;
+    const biasadj = options.biasadj ?? input.biasadj;
     mean = invBoxCox(p.pred, lam, { biasadj, fvar: p.se.map((s) => s * s) });
     lower = lower.map((row) => invBoxCox(row, lam)); upper = upper.map((row) => invBoxCox(row, lam));
   }
-  return { mean, lower, upper, level, method: arimaMethodName(fit), se: p.se, warnings: fit.warnings.slice() };
+  return { mean, lower, upper, level, method: arimaMethodName(input), se: p.se, warnings: input.warnings.slice() };
 }
 
-function arimaMethodName(fit: ForecastArimaResult): string {
+function arimaMethodName(fit: ForecastInput): string {
   const [p, q, P, Q, s, d, D] = fit.arma;
   let name = `ARIMA(${p},${d},${q})`;
   if (P + D + Q > 0) name += `(${P},${D},${Q})[${s}]`;

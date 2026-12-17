@@ -79,7 +79,9 @@ export interface VcalcResult {
  * @param options The clusters, the structure and the correlations.
  * @returns The matrix and the warnings for blocks that are not positive definite.
  * @example
+ * ```ts
  * vcalc([0.1, 0.2, 0.3], { cluster: [1, 1, 2], obs: [1, 2, 1], rho: 0.6 }).V[0][1]; // 0.6 * sqrt(0.1 * 0.2)
+ * ```
  * @category Meta-analysis
  */
 export function vcalc(vi: readonly number[], options: VcalcOptions): VcalcResult {

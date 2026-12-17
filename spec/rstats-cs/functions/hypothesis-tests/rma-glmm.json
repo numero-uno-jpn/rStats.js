@@ -1908,7 +1908,7 @@
         "Meta-analysis"
       ],
       "examples": [
-        "const f = rmaGlmm({ measure: \"OR\", ai: [4, 6, 3, 62], bi: [119, 300, 228, 13536], ci: [11, 29, 11, 248], di: [128, 274, 209, 12619] });\nf.tau2;"
+        "```ts\nconst f = rmaGlmm({ measure: \"OR\", ai: [4, 6, 3, 62], bi: [119, 300, 228, 13536], ci: [11, 29, 11, 248], di: [128, 274, 209, 12619] });\nf.tau2;\n```"
       ],
       "returns": [
         "The coefficients with their tests and intervals, tau² (and sigma² for UM.RS), the tests, I² and H²."

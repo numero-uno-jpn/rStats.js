@@ -1,0 +1,161 @@
+{
+  "recordCount": 13,
+  "records": [
+    {
+      "file": "src/models/lm.ts",
+      "line": 814,
+      "function": "predict",
+      "kind": "variable",
+      "text": "WEIGHTED_PREDICTION_WARNING",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.lm.weighted-prediction-variance"
+      ],
+      "rationale": "predict() includes the fixed weighted-fit prediction-variance warning in its result when a prediction interval is requested."
+    },
+    {
+      "file": "src/models/glmNb.ts",
+      "line": 453,
+      "function": "thetaMl",
+      "kind": "variable",
+      "text": "TRUNCATED_AT_ZERO",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.glm-nb.truncated-at-zero"
+      ],
+      "rationale": "thetaMl() returns this fixed warning when the maximum-likelihood estimate is zero."
+    },
+    {
+      "file": "src/models/glmNb.ts",
+      "line": 463,
+      "function": "increasingRoot",
+      "kind": "variable",
+      "text": "TRUNCATED_AT_ZERO",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.glm-nb.truncated-at-zero"
+      ],
+      "rationale": "The shared increasing-root helper returns the same fixed warning when the root is below representable doubles."
+    },
+    {
+      "file": "src/models/glmnet.ts",
+      "line": 770,
+      "function": "glmnetScalar",
+      "kind": "variable",
+      "text": "FEW_IN_CLASS",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.glmnet.few-in-class"
+      ],
+      "rationale": "The scalar binomial path returns the fixed warning when either class has fewer than eight observations."
+    },
+    {
+      "file": "src/models/glmnet.ts",
+      "line": 1156,
+      "function": "glmnetMultinomial",
+      "kind": "variable",
+      "text": "FEW_IN_CLASS",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.glmnet.few-in-class"
+      ],
+      "rationale": "The multinomial path returns the same fixed warning when a class has fewer than eight observations."
+    },
+    {
+      "file": "src/causal/weightit.ts",
+      "line": 469,
+      "function": null,
+      "kind": "template",
+      "text": "`at` must be less than ${n}, the number of units. Weights will not be trimmed.",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "causal.weightit.too-many-trim-units"
+      ],
+      "rationale": "The tooMany() builder formats the unit count for the generic trim-limit warning."
+    },
+    {
+      "file": "src/causal/weightit.ts",
+      "line": 504,
+      "function": "trimWeights",
+      "kind": "variable",
+      "text": "ALL_SAME",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "causal.weightit.all-same-weights"
+      ],
+      "rationale": "The vector overload reports the fixed warning when all weights are equal."
+    },
+    {
+      "file": "src/causal/weightit.ts",
+      "line": 504,
+      "function": "trimWeights",
+      "kind": "variable",
+      "text": "ALL_SAME_GROUPS",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "causal.weightit.all-same-group-weights"
+      ],
+      "rationale": "The vector overload with treatment groups reports the groupwise equal-weight warning."
+    },
+    {
+      "file": "src/causal/weightit.ts",
+      "line": 508,
+      "function": "trimWeights",
+      "kind": "variable",
+      "text": "tooMany(v.length)",
+      "classification": "dynamic-warning-reference",
+      "targetWarningIds": [
+        "causal.weightit.too-many-trim-units"
+      ],
+      "rationale": "The vector overload calls the shared count-formatting builder when the requested trim count is too large."
+    },
+    {
+      "file": "src/causal/weightit.ts",
+      "line": 516,
+      "function": "trimWeights",
+      "kind": "variable",
+      "text": "tooMany(rows.length)",
+      "classification": "dynamic-warning-reference",
+      "targetWarningIds": [
+        "causal.weightit.too-many-trim-units"
+      ],
+      "rationale": "The fit overload uses the shared generic warning when there is no focal treatment group."
+    },
+    {
+      "file": "src/causal/weightit.ts",
+      "line": 517,
+      "function": "trimWeights",
+      "kind": "template",
+      "text": "`at` must be less than ${rows.length}, the number of units for which treat is not ${fit.focal}. Weights will not be trimmed.",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "causal.weightit.too-many-trim-focal-units"
+      ],
+      "rationale": "The fit overload with a focal group adds the focal treatment value to the trim-limit warning."
+    },
+    {
+      "file": "src/causal/weightit.ts",
+      "line": 521,
+      "function": "trimWeights",
+      "kind": "variable",
+      "text": "ALL_SAME",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "causal.weightit.all-same-weights"
+      ],
+      "rationale": "The fit overload returns the fixed equal-weight warning when all non-focal weights are equal."
+    },
+    {
+      "file": "src/causal/weightit.ts",
+      "line": 524,
+      "function": "trimWeights",
+      "kind": "variable",
+      "text": "tooMany(rows.length)",
+      "classification": "dynamic-warning-reference",
+      "targetWarningIds": [
+        "causal.weightit.too-many-trim-units"
+      ],
+      "rationale": "The fit overload uses the shared generic warning when the requested trim count is too large."
+    }
+  ]
+}

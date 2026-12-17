@@ -1,0 +1,988 @@
+// Exact-match warning catalogue. IDs are stable; source warnings remain English in results and handlers.
+import { enWarnings } from "./warnings/en.js";
+import { jaWarnings } from "./warnings/ja.js";
+import { zhWarnings } from "./warnings/zh.js";
+import { koWarnings } from "./warnings/ko.js";
+import { esWarnings } from "./warnings/es.js";
+import { deWarnings } from "./warnings/de.js";
+import { frWarnings } from "./warnings/fr.js";
+import { ptWarnings } from "./warnings/pt.js";
+import type { FormatLocale } from "./locale.js";
+
+export const warningTemplates = {
+  "timeseries.arima.fixed-parameters": "some AR parameters were fixed: setting transform.pars = FALSE",
+  "optim.glm-fit.non-convergence": "glm.fit: algorithm did not converge",
+  "optim.glm-fit.probabilities-boundary": "glm.fit: fitted probabilities numerically 0 or 1 occurred",
+  "optim.glm-fit.rates-zero": "glm.fit: fitted rates numerically 0 occurred",
+  "models.fisher-scoring.non-convergence": "the Fisher scoring did not converge",
+  "models.newton-raphson.non-convergence": "the Newton-Raphson iterations did not converge: a coefficient may be infinite",
+  "multivariate.lda.collinear": "variables are collinear",
+  "multivariate.kmeans.empty-cluster": "empty cluster: try a better set of initial centers",
+  "numerics.non-finite-as-na": "treating non-finite values as NA",
+  "meta.nan-produced": "NaNs produced",
+  "statistics.zero-standard-deviation": "the standard deviation is zero",
+  "timeseries.dm.negative-variance": "Variance is negative. Try varestimator = bartlett. Proceeding with horizon h=1.",
+  "timeseries.auto-arima.guerrero-positive": "Guerrero's method for selecting a Box-Cox parameter (lambda) is given for strictly positive data.",
+  "timeseries.auto-arima.multiple-seasonal-differences": "Having more than one seasonal differences is not recommended. Please consider using only one seasonal difference.",
+  "timeseries.auto-arima.excessive-differences": "Having 3 or more differencing operations is not recommended. Please consider reducing the total number of differences.",
+  "timeseries.auto-arima.alpha-below-minimum": "Specified alpha value is less than the minimum, setting alpha=0.01",
+  "timeseries.auto-arima.alpha-above-maximum": "Specified alpha value is larger than the maximum, setting alpha=0.1",
+  "causal.match.unequal-treated-control": "replace==FALSE, but there are more (weighted) treated obs than control obs.  Some treated obs will not be matched.  You may want to estimate ATC instead.",
+  "causal.match.unequal-control-treated": "replace==FALSE, but there are more (weighted) control obs than treated obs.  Some control obs will not be matched.  You may want to estimate ATT instead.",
+  "causal.match.no-valid-matches": "'Match' object contains no valid matches (probably because of the caliper or the exact option).",
+  "causal.mediate.robust-se-ignored": "'robustSE' is ignored for nonparametric bootstrap",
+  "io.delim.iso2022jp": "the text was read as ISO-2022-JP (its escape sequences)",
+  "io.delim.incomplete-final-line": "incomplete final line found",
+  "io.delim.eof-in-quoted-string": "EOF within quoted string",
+  "io.delim.header-colnames-length": "header and 'col.names' are of different lengths",
+  "io.delim.windows1252-fallback": "the text is not UTF-8, Shift_JIS or EUC-JP (too many bytes invalid in each); it was read as windows-1252",
+  "io.delim.incomplete-header-line": "incomplete final line found by readTableHeader",
+  "io.readxl.date-before-1900": "NA inserted for an unsupported date prior to 1900",
+  "io.readxl.impossible-1900-leap-day": "NA inserted for impossible 1900-02-29 datetime",
+  "io.readxl.date-out-of-range": "NA inserted for a date beyond the range of date-times",
+  "io.haven.windows1252-fallback": "the strings are not UTF-8, Shift_JIS or EUC-JP (too many bytes invalid in each); they were read as windows-1252",
+  "multivariate.ckmeans.min-exceeds-unique": "Min number of clusters is greater than the unique number of elements in\nthe input vector, both k.min and k.max are set to the number of\nunique number of input values.\n",
+  "multivariate.ckmeans.max-exceeds-unique": "Max number of clusters is greater than the unique number of\nelements in the input vector, and k.max is set to the number of\nunique number of input values.\n",
+  "multivariate.ckmeans.min-at-bound": "Min number of clusters used. Consider decreasing k!\n",
+  "multivariate.ckmeans.max-at-bound": "Max number of clusters used. Consider increasing k!\n",
+  "multivariate.class-intervals.missing-values": "var has missing values, omitted in finding classes",
+  "multivariate.class-intervals.n-exceeds-distinct": "n greater than number of different finite values\\nn reset to number of different finite values",
+  "multivariate.class-intervals.n-equals-distinct": "n same as number of different finite values\\neach different finite value is a separate class",
+  "multivariate.class-intervals.range-exceeds-breaks": "variable range greater than fixedBreaks",
+  "multivariate.class-intervals.large-n-sampling": "N is large, and some styles will run very slowly; sampling imposed",
+  "smoothing.loess.span-and-enp-target": "both 'span' and 'enp.target' specified: 'span' will be used",
+  "smoothing.spline.cv-nonunique-x": "cross-validation with non-unique 'x' values seems doubtful",
+  "optim.nlm.gradient-ignored": "gradient supplied is of the wrong length or mode, so ignored",
+  "optim.optim.bounds-method": "bounds can only be used with method L-BFGS-B (or Brent)",
+  "optim.optim.nelder-mead-1d": "one-dimensional optimization by Nelder-Mead is unreliable:\nuse \"Brent\" or optimize() directly",
+  "optim.optim.lbfgsb-control-ignored": "method L-BFGS-B uses 'factr' (and 'pgtol') instead of 'reltol' and 'abstol'",
+  "optim.optim.integer-range-na": "NAs introduced by coercion to integer range",
+  "causal.match.unequal-control-dropped": "replace==FALSE, but there are more (weighted) control obs than treated obs.  Some obs will be dropped.  You may want to estimate ATC instead",
+  "meta.metabin.q-cochrane-ignored": "Argument 'Q.Cochrane' only considered for Mantel-Haenszel method in combination with DerSimonian-Laird estimator.",
+  "meta.metabin.peto-no-continuity-correction": "Note, no continuity correction considered for method = \"Peto\".",
+  "meta.metacont.nonpositive-sd-e-c": "Note, studies with non-positive values for sd.e or sd.c get no weight in meta-analysis.",
+  "meta.metamean.nonpositive-sd": "Studies with non-positive standard deviation get no weight in meta-analysis.",
+  "meta.rma-glmm.na-studies-omitted": "Studies with NAs omitted from model fitting.",
+  "meta.rma-glmm.umrs-nagq": "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.",
+  "meta.rma-glmm.saturated-model-failed": "Cannot fit saturated model (set 'verbose=TRUE' to obtain further details).",
+  "meta.rma-mh.some-yi-vi-na": "Some yi/vi values are NA.",
+  "meta.rma-mv.r-not-in-random": "Argument 'R' specified, but list name(s) not in 'random'.",
+  "meta.rma-mv.nonpositive-sampling-variance": "There are outcomes with non-positive sampling variances.",
+  "meta.rma-mv.inner-factor-single-level": "Inner factor has only a single level, so fixed value of rho to 0.",
+  "meta.rma-robust.levels-ignored": "Arguments 'tau2.levels' and 'gamma2.levels' ignored when obtaining fitted values.",
+  "optim.glm.irls-step-divergence": "step size truncated due to divergence",
+  "optim.glm.irls-step-out-of-bounds": "step size truncated: out of bounds",
+  "optim.glm.irls-step-increasing-deviance": "step size truncated due to increasing deviance",
+  "optim.glm.irls-inner-loop-3": "inner loop 3; cannot correct step size",
+  "optim.glm.separation-at-convergence": "glm.fit: the linear predictor was still changing at convergence: the data may be separated (no finite maximum likelihood estimates)",
+  "optim.glm.boundary-stop": "glm.fit: algorithm stopped at boundary value",
+  "optim.glm.null-deviance-nonconvergence": "fitting to calculate the null deviance did not converge -- increase 'maxit'?",
+  "htest.ansari.exact-p-ties": "cannot compute exact p-value with ties",
+  "htest.ansari.exact-ci-ties": "cannot compute exact confidence interval with ties",
+  "htest.ansari.no-confidence-set": "cannot compute confidence set, returning NA",
+  "htest.ansari.location-difference-no-set": "samples differ in location: cannot compute confidence set, returning NA",
+  "htest.ansari.no-asymptotic-set-estimate": "cannot compute asymptotic confidence set or estimator",
+  "htest.ansari.no-estimate": "cannot compute estimate, returning NA",
+  "htest.roc.ci-perfect-auc": "ci.auc() of a ROC curve with AUC == 1 is always 1-1 and can be misleading.",
+  "htest.roc.bootstrap-na-ignored": "NA value(s) produced during bootstrap were ignored.",
+  "htest.roc.test-perfect-auc": "roc.test() of two ROC curves with AUC == 1 has always p.value = 1 and can be misleading.",
+  "htest.roc.curves-seem-paired": "The ROC curves seem to be paired. Consider performing a paired roc.test.",
+  "htest.roc.delong-different-direction": "DeLong's test should not be applied to ROC curves with a different direction.",
+  "htest.roc.venkatraman-different-direction": "Venkatraman's test should not be applied to ROC curves with different directions.",
+  "htest.free1way.mu-length": "incompatible length of argument 'mu' in free1way",
+  "htest.free1way.penalized-flat-unbounded": "the penalised likelihood is flat or unbounded where two steps meet: the estimate depends on the optimiser (as R's)",
+  "htest.free1way.separated-groups": "the estimate is not finite (the groups are separated)",
+  "htest.free1way.exact-permutation-unavailable": "cannot compute exact permutation distribution in free1way",
+  "htest.power.no-significance-level": "No significance level [0, 1] can be found to achieve the desired power",
+  "htest.power.no-p1": "No p1 in [0, p2] can be found to achieve the desired power",
+  "htest.power.no-p2": "No p2 in [p1, 1] can be found to achieve the desired power",
+  "htest.roc.variance-perfect-auc": "var() of a ROC curve with AUC == 1 is always 0 and can be misleading.",
+  "htest.roc.unpaired-curves": "ROC curves are unpaired.",
+  "htest.roc.cov-perfect-auc": "cov() of two ROC curves with AUC == 1 is always 0 and can be misleading.",
+  "models.glmnet.multinomial-measure": "Only deviance, class, mse, mae available as type.measure for Multinomial models; deviance used instead",
+  "models.glmnet.gaussian-measure": "Only mse, deviance, mae available as type.measure for Gaussian models; mse used instead",
+  "models.glmnet.poisson-measure": "Only deviance, mse, mae available as type.measure for Poisson models; deviance used instead",
+  "models.glmnet.auc-fold-size": "Too few (< 10) observations per fold for type.measure='auc' in cv.lognet; changed to type.measure='deviance'. Alternatively, use smaller value for nfolds",
+  "models.mixed-confint.profile-na": "NAs detected in profiling",
+  "models.mixed-confint.dispersion-profile-unavailable": "the profile interval of the dispersion (.sigma) is not computed",
+  "models.aov.unbalanced-se": "Design is unbalanced - use se.contrast() for se's",
+  "models.aov.means-se-unimplemented": "SEs for type 'means' are not implemented",
+  "models.clm.intercept-assumed": "an intercept is needed and assumed in 'formula'",
+  "models.clm.class-se-interval-disabled": "se.fit and interval set to FALSE for type = 'class'",
+  "models.clm.rank-deficient-prediction": "predictions from column rank-deficient fit may be misleading",
+  "models.coxph.cluster-ignored-robust-false": "cluster specified with robust=FALSE, cluster ignored",
+  "models.survival.iteration-nonconvergence": "Ran out of iterations and did not converge",
+  "models.coxph.infinite-coefficients": "one or more coefficients may be infinite",
+  "models.meta-analysis.variance-ni-small": "Cannot estimate the sampling variance when ni <= 3.",
+  "models.meta-analysis.infinite-yi-vi-recoded": "Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs.",
+  "models.splines.all-knots-left-boundary": "all interior knots match left boundary knot",
+  "models.splines.shoved-boundary-knots": "shoving 'interior' knots matching boundary knots to inside",
+  "models.splines.outside-boundary-knots": "some 'x' values beyond boundary knots may cause ill-conditioned bases",
+  "models.survreg.invalid-status-na": "Invalid status value, converted to NA",
+  "models.survreg.invalid-interval-na": "Invalid interval: start > stop, NA created",
+  "models.bradley-terry.saturated-abilities": "Player ability saturated - equivalent to fitting separate abilities.",
+  "models.bradley-terry.predictors-no-random-effects": "Ability modelled by predictors but no random effects",
+  "models.glm-family.noninteger-binomial-counts": "non-integer counts in a binomial glm!",
+  "models.glm-family.noninteger-binomial-successes": "non-integer #successes in a binomial glm!",
+  "models.lmer-anova.generic-names": "failed to find model names, assigning generic names",
+  "models.lmer-anova.mixed-reml": "some models fit with REML = TRUE, some not",
+  "models.multinom.separation-no-maximum": "fitted probabilities numerically 0 or 1 occurred: the maximum of the likelihood does not exist (separated data)",
+  "models.multinom.newton-nonconvergence": "the Newton iterations did not converge: the maximum of the likelihood may not exist (separated data)",
+  "descriptive.density.weights-not-normalized": "sum(weights) != 1  -- will not get true density",
+  "descriptive.density.bandwidth-ignores-weights": "Selecting bandwidth *not* using 'weights'",
+  "descriptive.density.collapse-duplicate-grid": "collapsing to unique 'x' values",
+  "descriptive.qcc.binomial-rounded-arl": "Some computed values for the type II error have been rounded due to the discreteness of the binomial distribution. Thus, some ARL values might be meaningless.",
+  "descriptive.qcc.poisson-rounded-arl": "Some computed values for the type II error have been rounded due to the discreteness of the Poisson distribution. Thus, some ARL values might be meaningless.",
+  "descriptive.qcc.target-outside-specification": "target value is not within specification limits...",
+  "descriptive.qcc.default-chart-type": "chart 'type' not specified, assuming \"xbar\"",
+  "causal.weightit.perfect-separation": "Propensity scores numerically equal to 0 or 1 were estimated, indicating perfect separation. These may yield problems with inference. See `?method_glm` (`?WeightIt::method_glm()`) for details.",
+  "io.delim.lossy-numeric-conversion": "accuracy loss in conversion from \"{value}\" to numeric",
+  "models.gee.nonconvergence-iterations": "geeglm did not converge in {iterations} iterations",
+  "models.nls.profile-limits-unavailable": "profile confidence limits are unavailable for parameter '{parameter}'",
+  "models.nls.profile-limit-not-found": "profile confidence limit could not be found for '{parameter}'",
+  "models.rlm.nonconvergence-steps": "'rlm' failed to converge in {iterations} steps",
+  "models.aov.hf-epsilon-clamped": "HF eps > 1 treated as 1",
+  "models.aov-strata.singular-error-model": "Error() model is singular",
+  "models.car-anova.intercept-type3": "the model contains only an intercept: Type III test substituted",
+  "models.clmm.variance-bound-zero": "a variance parameter is at its bound 0; it is left out of the covariance",
+  "models.coxme.integrated-likelihood-nonconvergence": "the maximisation of the integrated likelihood did not converge",
+  "models.formula.response-dropped": "the response appeared on the right-hand side and was dropped",
+  "models.glm-anova.theta-not-reestimated": "tests made without re-estimating 'theta'",
+  "models.lmer-test.rank-deficient-contrast": "Contrast is rank deficient and test may be affected",
+  "models.mixed-simulate.parameters-unspecified": "some parameters not specified in setParams()",
+  "models.mle.start-outside-constraints": "start values do not satisfy constraints",
+  "models.rq.nonconvergence-limit": "quantile regression did not converge within the iteration limit",
+  "models.step.perfect-fit-selection": "attempting model selection on an essentially perfect fit is nonsense",
+  "models.nls.exact-fit-ci-unavailable": "confidence intervals are unavailable for an exact fit",
+  "models.rlm.majority-exact-fit": "more than half of the observations lie exactly on the fitted line; scale and inference are undefined",
+  "htest.agreement.constant-item": "Item =  had no variance and was deleted but still is counted in the score",
+  "htest.bland-altman.nonpositive-sd": "the standard deviation of the differences is not positive at some of the means: the limits cross there",
+  "htest.bland-altman.negative-between-variance": "the between-subject variance of the differences is negative: set to 0",
+  "htest.chisq.zero-marginal-simulation": "cannot compute simulated p-value with zero marginals",
+  "htest.roc.coords-perfect-auc": "ci.coords() of a ROC curve with AUC == 1 is always a null interval and can be misleading.",
+  "htest.icc.perfect-fit": "essentially perfect fit for ‘1’: summary may be unreliable",
+  "htest.mcreg.passing-bablok-too-few-points": "the Passing-Bablok interval is not defined for so few points: its limits are -Inf and Inf",
+  "htest.normality.pvalue-floor": "p-value is smaller than 7.37e-10, cannot be computed more accurately",
+  "io.delim.ambiguous-utf8-shift-jis": "the text was read as UTF-8, but it has no Japanese as UTF-8 and is also valid Shift_JIS: give encoding: \"CP932\" if it looks garbled",
+  "io.haven.ambiguous-utf8-shift-jis": "the strings were read as UTF-8, but they have no Japanese as UTF-8 and are also valid Shift_JIS: give encoding: \"CP932\" if they look garbled",
+  "htest.polycor.fewer-than-two-rows": "the table has fewer than 2 rows",
+  "htest.polycor.fewer-than-two-columns": "the table has fewer than 2 columns",
+  "htest.roc.response-more-than-two-levels": "'response' has more than two levels. Consider setting 'levels' explicitly or using 'multiclass.roc' instead",
+  "htest.ttost.unequal-pairs": "Unequal number of pairs; using smallest n",
+  "htest.tost.equivalence-interval-excludes-zero": "Equivalence interval does not include zero.",
+  "htest.tost.met-higher-error-rate": "MET test may have higher error rates than a nil two-tailed test. Consider wider equivalence bounds.",
+  "htest.wilcox.zero-or-tied-ci-unavailable": "cannot compute confidence interval when all observations are zero or tied",
+  "htest.wilcox.conf-level-unachievable": "requested conf.level not achievable",
+  "htest.williams.two-sided-for-lookup": "As alternative is 'two.sided', method was set to 'boot'.",
+  "htest.williams.two-sided-for-bootstrap": "As method is 'boot', alternative was set to 'two.sided'.",
+  "io.readxl.coerce-boolean-to-numeric": "Coercing boolean to numeric in {cell}",
+  "io.readxl.expect-numeric-date": "Expecting numeric in {cell}: got a date",
+  "io.readxl.expect-numeric-other": "Expecting numeric in {cell}: got {value}",
+  "io.readxl.coerce-text-to-numeric": "Coercing text to numeric in {cell}: '{text}'",
+  "io.readxl.coerce-numeric-to-date": "Coercing numeric to date in {cell}",
+  "io.readxl.expect-date-other": "Expecting date in {cell}: got {value}",
+  "io.readxl.expect-logical-other": "Expecting logical in {cell}: got {value}",
+  "meta.vcalc.nonpositive-definite-cluster": "The var-cov matrix appears to be not positive definite in cluster {cluster}.",
+  "meta.vcalc.rvars-ignored-arguments": "Arguments '{arguments}' ignored for when 'rvars' is specified.",
+  "meta.vcalc.missing-rvals-cluster": "There are missing values in 'rvals' for cluster {cluster}.",
+  "io.delim.utf16-bom-encoding": "the text was read as {encoding} (its byte-order mark)",
+  "io.delim.shift-jis-read-auto": "the text was read as Shift_JIS (it is not valid UTF-8); if the text is not Japanese (Chinese or Korean, say), give its encoding (\"GB18030\", \"Big5\", \"EUC-KR\")",
+  "io.delim.euc-jp-read-auto": "the text was read as EUC-JP (it is not valid UTF-8, and EUC-JP fits it better than Shift_JIS); if the text is not Japanese (Chinese or Korean, say), give its encoding (\"GB18030\", \"Big5\", \"EUC-KR\")",
+  "meta.rma-mv.r-matrix-extra-levels": "There are rows/columns in the 'R' matrix for '{term}' for which there are no data.",
+  "meta.rma-mv.single-level-random-factor": "Single-level factor(s) found in 'random' argument. Corresponding 'sigma2' value(s) fixed to 0.",
+  "meta.rma-mv.one-row-na-omitted": "1 row with NAs omitted from model fitting.",
+  "meta.rma-mv.rows-na-omitted": "{count} rows with NAs omitted from model fitting.",
+  "meta.rma-mh.one-study-na-omitted": "1 study with NAs omitted from model fitting.",
+  "meta.rma-mh.studies-na-omitted": "{count} studies with NAs omitted from model fitting.",
+  "models.aov-ez.missing-ids": "Missing values for {count} ID(s), which were removed before analysis:\n{ids}",
+  "models.aov-ez.hf-epsilon-undefined": "The Huynh-Feldt epsilon of {term} is undefined (d - p GG <= 0)",
+  "models.aov-ez.hf-epsilon-undefined-corrected": "The Huynh-Feldt epsilon of {term} is undefined (d - p GG <= 0): corrected with GG",
+  "models.aov-ez.error-ssp-singular": "The error SSP matrix of {term} is singular: no Mauchly test (the epsilons are still defined)",
+  "models.aov-tables.non-factors-ignored": "non-factors ignored: {variables}",
+  "models.clm.iteration-warning": "(-1) {message}",
+  "models.clm.iteration-limit-warning": "(-1) {message}\nIn addition: iteration limit reached",
+  "models.clm.profile-upper-limit": "the profile of {term} does not reach the upper limit",
+  "models.clm.profile-lower-limit": "the profile of {term} does not reach the lower limit",
+  "models.multinom.empty-group": "group ‘{group}’ is empty",
+  "models.multinom.zero-weight-group": "group ‘{group}’ has only rows of weight 0: its coefficients are not identified",
+  "models.multinom.rank-deficient-design": "design appears to be rank-deficient, so dropping some coefs: {coefficients}",
+  "models.step.combined-fit-rows": "using the {complete}/{total} rows from a combined fit",
+  "models.step.drop1-quasi-family": "F test assumes 'quasi{family}' family",
+  "models.step.add1-quasi-family": "F test assumes quasi{family} family",
+  "causal.weightit.stabilize-unsupported-method": "`stabilize` cannot be used with {method} and will be ignored.",
+  "causal.weightit.constant-weights": "All weights are {weight}, possibly indicating an estimation failure.",
+  "causal.weightit.too-many-trim-focal-units": "`at` must be less than {count}, the number of units for which treat is not {focal}. Weights will not be trimmed.",
+  "multivariate.kmeans.quick-transfer-limit": "Quick-TRANSfer stage steps exceeded maximum (= {steps})",
+  "multivariate.kmeans.nonconvergence-one": "did not converge in 1 iteration",
+  "multivariate.kmeans.nonconvergence-many": "did not converge in {iterations} iterations",
+  "multivariate.naive-bayes.type-mismatch": "Type mismatch between training and new data for variable '{variable}'. Did you use factors with numeric labels for training, and numeric values for new data?",
+  "smoothing.runmed.k-made-odd": "'k' must be odd!  Changing 'k' to {k}",
+  "smoothing.runmed.k-larger-than-n": "'k' is bigger than 'n'!  Changing 'k' to {k}",
+  "io.stata.alias-variable-singular": "an alias variable ({names}): Stata 18's links to a variable in another frame, whose values are not in the file; read as missing",
+  "io.stata.alias-variables-plural": "{count} alias variables ({names}): Stata 18's links to a variable in another frame, whose values are not in the file; read as missing",
+  "io.stata.strl-format-release": "the strL references are written as in format 118 (2 + 6 bytes, as haven 2.5.5 writes format {release}), not as Stata's documentation of {release} says (3 + 5); read that way",
+  "io.haven.shift-jis-undeclared": "the file does not declare its character encoding; its strings were read as Shift_JIS (they are not valid UTF-8)",
+  "io.haven.shift-jis-declared": "its strings were read as Shift_JIS (they are not valid UTF-8)",
+  "io.haven.euc-jp-undeclared": "the file does not declare its character encoding; its strings were read as EUC-JP (they are neither valid UTF-8 nor valid Shift_JIS)",
+  "io.haven.euc-jp-declared": "its strings were read as EUC-JP (they are neither valid UTF-8 nor valid Shift_JIS)",
+  "io.haven.invalid-sequence-singular": "the strings were read as {encoding}, the encoding they fit best; 1 sequence is not valid in it: read as \"�\"",
+  "io.haven.invalid-sequences-plural": "the strings were read as {encoding}, the encoding they fit best; {count} sequences are not valid in it: read as \"�\"",
+  "models.coxph.infinite-coefficient-list": "Loglik converged before variable  {variables} ; coefficient may be infinite. ",
+  "models.coxph.infinite-coefficient-kind": "Loglik converged before variable  {variables} ; beta may be infinite. ",
+  "models.glm.no-informative-observations": "no observations informative at iteration {iteration}",
+  "models.glm.nonfinite-coefficients-iteration": "non-finite coefficients at iteration {iteration}",
+  "models.glm-anova.model-nonconvergence": "model {model} has not converged: its deviance is not that of the maximum likelihood fit",
+  "models.glm-anova.f-test-family-inappropriate": "using F test with a '{family}' family is inappropriate",
+  "models.formula.term-no-columns": "problem with term {term} in model.matrix: no columns are assigned",
+  "models.formula-expr.df-too-small": "'df' was too small; have used {df}",
+  "models.glm-family.noninteger-poisson-response": "non-integer x = {value}",
+  "htest.multiclass-roc.missing-decision-values": "You did not provide decision values for the following classes: {classes}.",
+  "htest.multiclass-roc.unknown-response-classes": "The following classes were not found in 'response': {classes}.",
+  "htest.roc-var.bootstrap-na-count": "{count} NA value(s) produced during bootstrap were ignored.",
+  "htest.roc-var.ignored-arguments": "The following arguments were ignored: {arguments}",
+  "htest.sample-size.optimal-near-nmax": "  Optimal sample size too close to nmax. \n  Try increasing nmax (current value = {nmax})\n",
+  "htest.sample-size.too-few-designs": "only {count} designs with n at most {nmax}",
+  "descriptive.pivot.extra-pieces-discarded": "Expected {count} pieces. Additional pieces discarded in {rows}.",
+  "descriptive.pivot.missing-pieces-filled": "Expected {count} pieces. Missing pieces filled with `NA` in {rows}.",
+  "timeseries.arima.optim-code": "possible convergence problem: optim gave code = {code}",
+  "plot.emmeans.comparison-discrepancy": "Comparison discrepancy in group \"{group}\", {first} - {second}:\n    Target overlap = {target}, overlap on graph = {graph}",
+  "smoothing.spline.invalid-df": "not using invalid df; must have 1 < df <= n := #{unique x} = {n}",
+  "models.anova-sequential.removed-responses": "models with response {responses} removed because response differs from model 1",
+  "models.competing-risks.omitted-cases": "{count} cases omitted due to missing values",
+  "models.mixed-confint.nothing-selected": "Nothing selected by 'which=\"{which}\"'",
+  "htest.fisher.rounded-counts": "'x' has been rounded to integer: {rounding}",
+  "htest.polycor.initial-correlation-bounded": "initial correlation inadmissible, {initial}, set to {bounded}",
+  "htest.tost-extra.bootstrap-no-statistic": "{omitted} of the {total} replicates have no statistic (a resample with no spread at the observed difference): left out of the p-values",
+  "io.delim.invalid-sequence-auto-one": "the text was read as {encoding}, the encoding it fits best; 1 sequence is not valid {encoding} ({lines}): read as \"�\"",
+  "io.delim.invalid-sequence-auto-many": "the text was read as {encoding}, the encoding it fits best; {count} sequences are not valid {encoding} ({lines}): read as \"�\"",
+  "io.delim.invalid-sequence-manual-one": "1 sequence is not valid {encoding} ({lines}): read as \"�\"",
+  "io.delim.invalid-sequence-manual-many": "{count} sequences are not valid {encoding} ({lines}): read as \"�\"",
+  "io.delim.fullwidth-column-digits": "column '{column}': full-width digits read as numbers",
+  "io.delim.unclosed-quote-lines": "a quote is never closed ({lines}): it was read as a character",
+  "io.delim.header-field-count": "the first lines have {fields} fields but there are {namesCount} names: the other columns were named {missing}",
+  "io.delim.wide-record-one": "{lines} has more fields than the {columns} columns: the columns {added} were added",
+  "io.delim.wide-record-many": "{lines} have more fields than the {columns} columns: the columns {added} were added",
+  "io.delim.short-record-one": "{lines} has fewer than {columns} fields: the others were read as missing (as fill does)",
+  "io.delim.short-record-many": "{lines} have fewer than {columns} fields: the others were read as missing (as fill does)",
+  "io.delim.bad-column-value-one": "column {column}: 1 value is not {type} ({lines}): read as NA",
+  "io.delim.bad-column-values-many": "column {column}: {count} values are not {type} ({lines}): read as NA",
+  "io.delim.missing-row-names": "the row names of {lines} are missing: read as \"NA\"",
+  "io.delim.repeated-row-names-no-more": "row names are repeated: made unique ({changes})",
+  "io.delim.repeated-row-names-more": "row names are repeated: made unique ({changes}, and {more} more)",
+  "io.delim.unicode-twin-column-names": "column names that look the same differ in their Unicode form (NFC and NFD): {names}; they are kept apart",
+  "io.delim.unicode-twin-column-values": "column '{column}': values that look the same differ in their Unicode form (NFC and NFD): {values}; they are kept apart",
+  "models.splines.interior-knots-right-boundary": "all interior knots match right boundary knot",
+  "causal.mediate.rank-deficient-prediction": "prediction from rank-deficient fit; attr(*, \"non-estim\") has doubtful cases",
+  "io.haven.declared-utf8-invalid": "the file declares UTF-8 but its strings are not valid UTF-8; the encoding was found from the strings (encoding: \"UTF-8\" reads them as declared)",
+  "multivariate.class-intervals.coarse-grid": "Binning grid too coarse for current (small) bandwidth: consider increasing 'gridsize'",
+  "models.emmeans.no-valid-sigma": "Bias adjustment skipped: No valid 'sigma' provided\n(And perhaps bias.adjust should NOT be used; see ? summary.emmGrid)",
+  "models.emmeans.recycle-length": "longer object length is not a multiple of shorter object length",
+  "models.lm.perfect-fit": "essentially perfect fit: summary may be unreliable",
+  "models.lm.weighted-prediction-variance": "Assuming constant prediction variance even though model fit is weighted\n",
+  "models.mixed-bootstrap.extreme-order-statistics": "extreme order statistics used as endpoints",
+  "models.glm-nb.no-overdispersion": "no overdispersion: the likelihood increases to the Poisson limit, and the estimate of theta is infinite",
+  "models.glm-nb.truncated-at-zero": "estimate truncated at zero",
+  "models.glmer.vcov-fallback": "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX",
+  "models.glmer.separation-warning": "glmer: fitted means numerically 0 or 1 occurred: the data may be separated (no finite maximum likelihood estimates)",
+  "models.glmnet.grouped-enforced": "Option grouped=FALSE enforced in cv.glmnet, since < 3 observations per fold",
+  "models.glmnet.few-in-class": "one multinomial or binomial class has fewer than 8  observations; dangerous ground",
+  "htest.effect-size.missing-values": "Missing values detected. NAs dropped.",
+  "htest.effect-size.two-unique-values": "'y' is numeric but has only 2 unique values.\n  If this is a grouping variable, convert it to a factor.",
+  "htest.trend.not-exact": "Sample size > 100 or data with ties \n p-value based on normal approximation. Specify nperm for permutation p-value",
+  "htest.trend.ties": "Sample data with ties \n p-value based on normal approximation. Specify nperm for permutation p-value.",
+  "descriptive.qcc.geometric-skew": "The Geometric distribution is quite skewed, it is better to set conf at the required confidence level (0 < conf < 1) instead of as a multiplier of sigma.",
+  "htest.tost.smd-bound-warning": "Warning: setting bound type to SMD produces biased results!",
+  "models.survival.infinite-restricted-mean": "the restricted mean is NaN: the largest time is infinite (give a finite 'rmean')",
+  "causal.weightit.all-same-weights": "Weights are all the same and will not be trimmed.",
+  "causal.weightit.all-same-group-weights": "Weights are all the same in each treatment group and will not be trimmed.",
+  "causal.weightit.not-converged-glm": "(from `glm()`): glm.fit: algorithm did not converge.",
+  "causal.weightit.not-converged-cbps": "The covariate balancing conditions could not be solved, so the covariates will not be exactly balanced.",
+  "causal.weightit.not-converged-ipt": "The optimization failed to converge; consider using fewer covariates or a different link function.",
+  "causal.weightit.not-converged-ebal": "The estimated weights do not balance the covariates, indicating the optimization arrived at a degenerate solution. Try decreasing the number of variables supplied to the optimization.",
+  "causal.weightit.too-many-trim-units": "`at` must be less than {count}, the number of units. Weights will not be trimmed.",
+  "models.glmnet.pmax-exceeded": "from glmnet C++ code (error code -{errorCode}); Number of nonzero coefficients along the path exceeds pmax={pmax} at {lambda}th lambda value; solutions for larger lambdas returned",
+  "htest.williams.ratio-outside-range": "Ratio n0 / n{dose} is {ratio} and outside the range.\n\n                       Test results may not be accurate.",
+  "models.mixed-predict.se-approximation": "se.fit computation uses an approximation to estimate the sampling distribution of the parameters",
+  "models.rq.nonunique-solution": "Solution may be nonunique",
+  "htest.mcreg.nonconvergence-iterations": "no konvergence after {iterations} iterations",
+  "htest.polycor.one-row-zero-marginal": "1 row with zero marginal removed",
+  "htest.polycor.rows-zero-marginals": "{count} rows with zero marginals removed",
+  "htest.polycor.one-column-zero-marginal": "1 column with zero marginal removed",
+  "htest.polycor.columns-zero-marginals": "{count} columns with zero marginals removed",
+  "htest.polycor.inadmissible-positive-correlation": "inadmissible correlation set to 0.9999",
+  "htest.polycor.inadmissible-negative-correlation": "inadmissible correlation set to -0.9999",
+  "models.clm.singular-hessian": "(1) Hessian is numerically singular: parameters are not uniquely determined",
+  "models.clm.singular-hessian-relative-not-met": "(1) Hessian is numerically singular: parameters are not uniquely determined \nIn addition: Absolute convergence criterion was met, but relative criterion was not met",
+  "models.glm-nb.alternation-limit": "alternation limit reached",
+  "models.clm.non-increasing-thresholds": "Not all thresholds are increasing: fit is invalid",
+} as const;
+
+export type WarningId = keyof typeof warningTemplates;
+
+const warningIds = new Map<string, WarningId>();
+for (const id of Object.keys(warningTemplates) as WarningId[]) {
+  const template = warningTemplates[id];
+  if (warningIds.has(template)) throw new Error(`Duplicate warning template: ${template}`);
+  warningIds.set(template, id);
+}
+
+const dictionaries: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  en: enWarnings,
+  ja: jaWarnings,
+  "zh-Hans": zhWarnings,
+  ko: koWarnings,
+  es: esWarnings,
+  de: deWarnings,
+  fr: frWarnings,
+  "pt-BR": ptWarnings,
+};
+
+const expectedIds = Object.keys(warningTemplates).sort();
+for (const [tag, dictionary] of Object.entries(dictionaries)) {
+  const actualIds = Object.keys(dictionary).sort();
+  if (actualIds.length !== expectedIds.length || actualIds.some((id, i) => id !== expectedIds[i])) {
+    throw new Error(`Warning dictionary "${tag}" does not have the complete catalogue key set`);
+  }
+}
+for (const id of expectedIds as WarningId[]) {
+  if (dictionaries.en![id] !== warningTemplates[id]) {
+    throw new Error(`English warning dictionary differs from template for "${id}"`);
+  }
+}
+
+const placeholderNames = (message: string): string[] =>
+  [...new Set([...message.matchAll(/\{([A-Za-z][A-Za-z0-9]*)\}/g)].map((match) => match[1]!))].sort();
+for (const id of expectedIds as WarningId[]) {
+  const expectedPlaceholders = placeholderNames(warningTemplates[id]);
+  for (const [tag, dictionary] of Object.entries(dictionaries)) {
+    const translated = dictionary[id]!;
+    if (translated.trim().length === 0) {
+      throw new Error(`Warning translation "${id}" is empty in "${tag}"`);
+    }
+    const actualPlaceholders = placeholderNames(translated);
+    if (actualPlaceholders.length !== expectedPlaceholders.length ||
+        actualPlaceholders.some((name, i) => name !== expectedPlaceholders[i])) {
+      throw new Error(`Warning translation "${id}" has different placeholders in "${tag}"`);
+    }
+  }
+}
+
+type WarningPlaceholderKind = "numeric-text" | "integer" | "identifier" | "cell-location" | "cell-content" | "text" | "list" | "encoding";
+type WarningPattern = {
+  id: WarningId;
+  expression: RegExp;
+  placeholders: readonly { name: string; kind: WarningPlaceholderKind }[];
+};
+
+// These patterns cover warnings assembled from string concatenation rather than a template literal.
+// Captures are preserved verbatim; numeric-text is deliberately not parsed or reformatted.
+const warningPatterns: readonly WarningPattern[] = [
+  {
+    id: "io.delim.lossy-numeric-conversion",
+    expression: /^accuracy loss in conversion from "([^"]+)" to numeric$/,
+    placeholders: [{ name: "value", kind: "numeric-text" }],
+  },
+  {
+    id: "models.gee.nonconvergence-iterations",
+    expression: /^geeglm did not converge in (\d+) iterations$/,
+    placeholders: [{ name: "iterations", kind: "integer" }],
+  },
+  {
+    id: "models.nls.profile-limits-unavailable",
+    expression: /^profile confidence limits are unavailable for parameter '([^']+)'$/,
+    placeholders: [{ name: "parameter", kind: "identifier" }],
+  },
+  {
+    id: "models.nls.profile-limit-not-found",
+    expression: /^profile confidence limit could not be found for '([^']+)'$/,
+    placeholders: [{ name: "parameter", kind: "identifier" }],
+  },
+  {
+    id: "models.rlm.nonconvergence-steps",
+    expression: /^'rlm' failed to converge in (\d+) steps$/,
+    placeholders: [{ name: "iterations", kind: "integer" }],
+  },
+  {
+    id: "io.readxl.coerce-boolean-to-numeric",
+    expression: /^Coercing boolean to numeric in (.+)$/,
+    placeholders: [{ name: "cell", kind: "cell-location" }],
+  },
+  {
+    id: "io.readxl.expect-numeric-date",
+    expression: /^Expecting numeric in (.+): got a date$/,
+    placeholders: [{ name: "cell", kind: "cell-location" }],
+  },
+  {
+    id: "io.readxl.expect-numeric-other",
+    expression: /^Expecting numeric in (.+): got (?!a date$)(.+)$/,
+    placeholders: [{ name: "cell", kind: "cell-location" }, { name: "value", kind: "cell-content" }],
+  },
+  {
+    id: "io.readxl.coerce-text-to-numeric",
+    expression: /^Coercing text to numeric in (.+): '([\s\S]*)'$/,
+    placeholders: [{ name: "cell", kind: "cell-location" }, { name: "text", kind: "text" }],
+  },
+  {
+    id: "io.readxl.coerce-numeric-to-date",
+    expression: /^Coercing numeric to date in (.+)$/,
+    placeholders: [{ name: "cell", kind: "cell-location" }],
+  },
+  {
+    id: "io.readxl.expect-date-other",
+    expression: /^Expecting date in (.+): got (.+)$/,
+    placeholders: [{ name: "cell", kind: "cell-location" }, { name: "value", kind: "cell-content" }],
+  },
+  {
+    id: "io.readxl.expect-logical-other",
+    expression: /^Expecting logical in (.+): got (.+)$/,
+    placeholders: [{ name: "cell", kind: "cell-location" }, { name: "value", kind: "cell-content" }],
+  },
+  {
+    id: "meta.vcalc.nonpositive-definite-cluster",
+    expression: /^The var-cov matrix appears to be not positive definite in cluster (.+)\.$/,
+    placeholders: [{ name: "cluster", kind: "identifier" }],
+  },
+  {
+    id: "meta.vcalc.rvars-ignored-arguments",
+    expression: /^Arguments '([^']+)' ignored for when 'rvars' is specified\.$/,
+    placeholders: [{ name: "arguments", kind: "list" }],
+  },
+  {
+    id: "meta.vcalc.missing-rvals-cluster",
+    expression: /^There are missing values in 'rvals' for cluster (.+)\.$/,
+    placeholders: [{ name: "cluster", kind: "identifier" }],
+  },
+  {
+    id: "io.delim.utf16-bom-encoding",
+    expression: /^the text was read as (UTF-16LE|UTF-16BE) \(its byte-order mark\)$/,
+    placeholders: [{ name: "encoding", kind: "encoding" }],
+  },
+  {
+    id: "io.delim.shift-jis-read-auto",
+    expression: /^the text was read as Shift_JIS \(it is not valid UTF-8\); if the text is not Japanese \(Chinese or Korean, say\), give its encoding \("GB18030", "Big5", "EUC-KR"\)$/,
+    placeholders: [],
+  },
+  {
+    id: "io.delim.euc-jp-read-auto",
+    expression: /^the text was read as EUC-JP \(it is not valid UTF-8, and EUC-JP fits it better than Shift_JIS\); if the text is not Japanese \(Chinese or Korean, say\), give its encoding \("GB18030", "Big5", "EUC-KR"\)$/,
+    placeholders: [],
+  },
+  {
+    id: "meta.rma-mv.r-matrix-extra-levels",
+    expression: /^There are rows\/columns in the 'R' matrix for '(.+)' for which there are no data\.$/,
+    placeholders: [{ name: "term", kind: "identifier" }],
+  },
+  {
+    id: "meta.rma-mv.one-row-na-omitted",
+    expression: /^1 row with NAs omitted from model fitting\.$/,
+    placeholders: [],
+  },
+  {
+    id: "meta.rma-mv.rows-na-omitted",
+    expression: /^(\d+) rows with NAs omitted from model fitting\.$/,
+    placeholders: [{ name: "count", kind: "integer" }],
+  },
+  {
+    id: "meta.rma-mh.one-study-na-omitted",
+    expression: /^1 study with NAs omitted from model fitting\.$/,
+    placeholders: [],
+  },
+  {
+    id: "meta.rma-mh.studies-na-omitted",
+    expression: /^(\d+) studies with NAs omitted from model fitting\.$/,
+    placeholders: [{ name: "count", kind: "integer" }],
+  },
+  {
+    id: "models.aov-ez.missing-ids",
+    expression: /^Missing values for (\d+) ID\(s\), which were removed before analysis:\n([\s\S]+)$/,
+    placeholders: [{ name: "count", kind: "integer" }, { name: "ids", kind: "list" }],
+  },
+  {
+    id: "models.aov-ez.hf-epsilon-undefined",
+    expression: /^The Huynh-Feldt epsilon of (.+) is undefined \(d - p GG <= 0\)$/,
+    placeholders: [{ name: "term", kind: "identifier" }],
+  },
+  {
+    id: "models.aov-ez.hf-epsilon-undefined-corrected",
+    expression: /^The Huynh-Feldt epsilon of (.+) is undefined \(d - p GG <= 0\): corrected with GG$/,
+    placeholders: [{ name: "term", kind: "identifier" }],
+  },
+  {
+    id: "models.aov-ez.error-ssp-singular",
+    expression: /^The error SSP matrix of (.+) is singular: no Mauchly test \(the epsilons are still defined\)$/,
+    placeholders: [{ name: "term", kind: "identifier" }],
+  },
+  {
+    id: "models.aov-tables.non-factors-ignored",
+    expression: /^non-factors ignored: (.+)$/,
+    placeholders: [{ name: "variables", kind: "list" }],
+  },
+  {
+    id: "models.clm.iteration-limit-warning",
+    expression: /^\(-1\) ([\s\S]+)\nIn addition: iteration limit reached$/,
+    placeholders: [{ name: "message", kind: "text" }],
+  },
+  {
+    id: "models.clm.iteration-warning",
+    expression: /^\(-1\) (?![\s\S]*\nIn addition: iteration limit reached$)([\s\S]+)$/,
+    placeholders: [{ name: "message", kind: "text" }],
+  },
+  {
+    id: "models.clm.profile-upper-limit",
+    expression: /^the profile of (.+) does not reach the upper limit$/,
+    placeholders: [{ name: "term", kind: "identifier" }],
+  },
+  {
+    id: "models.clm.profile-lower-limit",
+    expression: /^the profile of (.+) does not reach the lower limit$/,
+    placeholders: [{ name: "term", kind: "identifier" }],
+  },
+  {
+    id: "models.multinom.empty-group",
+    expression: /^group ‘(.+)’ is empty$/,
+    placeholders: [{ name: "group", kind: "identifier" }],
+  },
+  {
+    id: "models.multinom.zero-weight-group",
+    expression: /^group ‘(.+)’ has only rows of weight 0: its coefficients are not identified$/,
+    placeholders: [{ name: "group", kind: "identifier" }],
+  },
+  {
+    id: "models.multinom.rank-deficient-design",
+    expression: /^design appears to be rank-deficient, so dropping some coefs: (.+)$/,
+    placeholders: [{ name: "coefficients", kind: "list" }],
+  },
+  {
+    id: "models.step.combined-fit-rows",
+    expression: /^using the (\d+)\/(\d+) rows from a combined fit$/,
+    placeholders: [{ name: "complete", kind: "integer" }, { name: "total", kind: "integer" }],
+  },
+  {
+    id: "models.step.drop1-quasi-family",
+    expression: /^F test assumes 'quasi(.+)' family$/,
+    placeholders: [{ name: "family", kind: "identifier" }],
+  },
+  {
+    id: "models.step.add1-quasi-family",
+    expression: /^F test assumes quasi(.+) family$/,
+    placeholders: [{ name: "family", kind: "identifier" }],
+  },
+  {
+    id: "causal.weightit.stabilize-unsupported-method",
+    expression: /^\x60stabilize\x60 cannot be used with (.+) and will be ignored\.$/,
+    placeholders: [{ name: "method", kind: "identifier" }],
+  },
+  {
+    id: "causal.weightit.constant-weights",
+    expression: /^All weights are (.+), possibly indicating an estimation failure\.$/,
+    placeholders: [{ name: "weight", kind: "numeric-text" }],
+  },
+  {
+    id: "multivariate.kmeans.quick-transfer-limit",
+    expression: /^Quick-TRANSfer stage steps exceeded maximum \(= (\d+)\)$/,
+    placeholders: [{ name: "steps", kind: "integer" }],
+  },
+  {
+    id: "multivariate.kmeans.nonconvergence-one",
+    expression: /^did not converge in 1 iteration$/,
+    placeholders: [],
+  },
+  {
+    id: "multivariate.kmeans.nonconvergence-many",
+    expression: /^did not converge in (\d+) iterations$/,
+    placeholders: [{ name: "iterations", kind: "integer" }],
+  },
+  {
+    id: "multivariate.naive-bayes.type-mismatch",
+    expression: /^Type mismatch between training and new data for variable '([^']+)'. Did you use factors with numeric labels for training, and numeric values for new data\?$/,
+    placeholders: [{ name: "variable", kind: "identifier" }],
+  },
+  {
+    id: "smoothing.runmed.k-made-odd",
+    expression: /^'k' must be odd!  Changing 'k' to (\d+)$/,
+    placeholders: [{ name: "k", kind: "integer" }],
+  },
+  {
+    id: "smoothing.runmed.k-larger-than-n",
+    expression: /^'k' is bigger than 'n'!  Changing 'k' to (\d+)$/,
+    placeholders: [{ name: "k", kind: "integer" }],
+  },
+  {
+    id: "io.stata.alias-variable-singular",
+    expression: /^an alias variable \((.+)\): Stata 18's links to a variable in another frame, whose values are not in the file; read as missing$/,
+    placeholders: [{ name: "names", kind: "list" }],
+  },
+  {
+    id: "io.stata.alias-variables-plural",
+    expression: /^(\d+) alias variables \((.+)\): Stata 18's links to a variable in another frame, whose values are not in the file; read as missing$/,
+    placeholders: [{ name: "count", kind: "integer" }, { name: "names", kind: "list" }],
+  },
+  {
+    id: "io.stata.strl-format-release",
+    expression: /^the strL references are written as in format 118 \(2 \+ 6 bytes, as haven 2\.5\.5 writes format (.+)\), not as Stata's documentation of \1 says \(3 \+ 5\); read that way$/,
+    placeholders: [{ name: "release", kind: "identifier" }],
+  },
+  {
+    id: "io.haven.shift-jis-undeclared",
+    expression: /^the file does not declare its character encoding; its strings were read as Shift_JIS \(they are not valid UTF-8\)$/,
+    placeholders: [],
+  },
+  {
+    id: "io.haven.shift-jis-declared",
+    expression: /^its strings were read as Shift_JIS \(they are not valid UTF-8\)$/,
+    placeholders: [],
+  },
+  {
+    id: "io.haven.euc-jp-undeclared",
+    expression: /^the file does not declare its character encoding; its strings were read as EUC-JP \(they are neither valid UTF-8 nor valid Shift_JIS\)$/,
+    placeholders: [],
+  },
+  {
+    id: "io.haven.euc-jp-declared",
+    expression: /^its strings were read as EUC-JP \(they are neither valid UTF-8 nor valid Shift_JIS\)$/,
+    placeholders: [],
+  },
+  {
+    id: "io.haven.invalid-sequence-singular",
+    expression: /^the strings were read as (.+), the encoding they fit best; 1 sequence is not valid in it: read as "�"$/,
+    placeholders: [{ name: "encoding", kind: "encoding" }],
+  },
+  {
+    id: "io.haven.invalid-sequences-plural",
+    expression: /^the strings were read as (.+), the encoding they fit best; (\d+) sequences are not valid in it: read as "�"$/,
+    placeholders: [{ name: "encoding", kind: "encoding" }, { name: "count", kind: "integer" }],
+  },
+  {
+    id: "io.delim.invalid-sequence-auto-one",
+    expression: /^the text was read as (.+), the encoding it fits best; 1 sequence is not valid \1 \((.+)\): read as "�"$/,
+    placeholders: [{ name: "encoding", kind: "encoding" }, { name: "lines", kind: "text" }],
+  },
+  {
+    id: "io.delim.invalid-sequence-auto-many",
+    expression: /^the text was read as (.+), the encoding it fits best; (\d+) sequences are not valid \1 \((.+)\): read as "�"$/,
+    placeholders: [{ name: "encoding", kind: "encoding" }, { name: "count", kind: "integer" }, { name: "lines", kind: "text" }],
+  },
+  {
+    id: "io.delim.invalid-sequence-manual-one",
+    expression: /^1 sequence is not valid (.+) \((.+)\): read as "�"$/,
+    placeholders: [{ name: "encoding", kind: "encoding" }, { name: "lines", kind: "text" }],
+  },
+  {
+    id: "io.delim.invalid-sequence-manual-many",
+    expression: /^(\d+) sequences are not valid (.+) \((.+)\): read as "�"$/,
+    placeholders: [{ name: "count", kind: "integer" }, { name: "encoding", kind: "encoding" }, { name: "lines", kind: "text" }],
+  },
+  {
+    id: "io.delim.fullwidth-column-digits",
+    expression: /^column '(.+)': full-width digits read as numbers$/,
+    placeholders: [{ name: "column", kind: "identifier" }],
+  },
+  {
+    id: "io.delim.unclosed-quote-lines",
+    expression: /^a quote is never closed \((.+)\): it was read as a character$/,
+    placeholders: [{ name: "lines", kind: "text" }],
+  },
+  {
+    id: "io.delim.header-field-count",
+    expression: /^the first lines have (\d+) fields but there are (\d+) names: the other columns were named (.+)$/,
+    placeholders: [{ name: "fields", kind: "integer" }, { name: "namesCount", kind: "integer" }, { name: "missing", kind: "text" }],
+  },
+  {
+    id: "io.delim.wide-record-one",
+    expression: /^(.+) has more fields than the (\d+) columns: the columns (.+) were added$/,
+    placeholders: [{ name: "lines", kind: "text" }, { name: "columns", kind: "integer" }, { name: "added", kind: "text" }],
+  },
+  {
+    id: "io.delim.wide-record-many",
+    expression: /^(.+) have more fields than the (\d+) columns: the columns (.+) were added$/,
+    placeholders: [{ name: "lines", kind: "text" }, { name: "columns", kind: "integer" }, { name: "added", kind: "text" }],
+  },
+  {
+    id: "io.delim.short-record-one",
+    expression: /^(.+) has fewer than (\d+) fields: the others were read as missing \(as fill does\)$/,
+    placeholders: [{ name: "lines", kind: "text" }, { name: "columns", kind: "integer" }],
+  },
+  {
+    id: "io.delim.short-record-many",
+    expression: /^(.+) have fewer than (\d+) fields: the others were read as missing \(as fill does\)$/,
+    placeholders: [{ name: "lines", kind: "text" }, { name: "columns", kind: "integer" }],
+  },
+  {
+    id: "io.delim.bad-column-value-one",
+    expression: /^column (.+): 1 value is not (.+) \((.+)\): read as NA$/,
+    placeholders: [{ name: "column", kind: "identifier" }, { name: "type", kind: "identifier" }, { name: "lines", kind: "text" }],
+  },
+  {
+    id: "io.delim.bad-column-values-many",
+    expression: /^column (.+): (\d+) values are not (.+) \((.+)\): read as NA$/,
+    placeholders: [{ name: "column", kind: "identifier" }, { name: "count", kind: "integer" }, { name: "type", kind: "identifier" }, { name: "lines", kind: "text" }],
+  },
+  {
+    id: "io.delim.missing-row-names",
+    expression: /^the row names of (.+) are missing: read as "NA"$/,
+    placeholders: [{ name: "lines", kind: "text" }],
+  },
+  {
+    id: "io.delim.repeated-row-names-more",
+    expression: /^row names are repeated: made unique \((.+), and (\d+) more\)$/,
+    placeholders: [{ name: "changes", kind: "text" }, { name: "more", kind: "integer" }],
+  },
+  {
+    id: "io.delim.repeated-row-names-no-more",
+    expression: /^row names are repeated: made unique \((?!.*?, and \d+ more\)$)(.+)\)$/,
+    placeholders: [{ name: "changes", kind: "text" }],
+  },
+  {
+    id: "io.delim.unicode-twin-column-names",
+    expression: /^column names that look the same differ in their Unicode form \(NFC and NFD\): (.+); they are kept apart$/,
+    placeholders: [{ name: "names", kind: "list" }],
+  },
+  {
+    id: "io.delim.unicode-twin-column-values",
+    expression: /^column '(.+)': values that look the same differ in their Unicode form \(NFC and NFD\): (.+); they are kept apart$/,
+    placeholders: [{ name: "column", kind: "identifier" }, { name: "values", kind: "list" }],
+  },
+  {
+    id: "models.coxph.infinite-coefficient-list",
+    expression: /^Loglik converged before variable  (.+) ; coefficient may be infinite\.\s*$/,
+    placeholders: [{ name: "variables", kind: "list" }],
+  },
+  {
+    id: "models.coxph.infinite-coefficient-kind",
+    expression: /^Loglik converged before variable  (.+) ; beta may be infinite\.\s*$/,
+    placeholders: [{ name: "variables", kind: "list" }],
+  },
+  {
+    id: "models.glm.no-informative-observations",
+    expression: /^no observations informative at iteration (\d+)$/,
+    placeholders: [{ name: "iteration", kind: "integer" }],
+  },
+  {
+    id: "models.glm.nonfinite-coefficients-iteration",
+    expression: /^non-finite coefficients at iteration (\d+)$/,
+    placeholders: [{ name: "iteration", kind: "integer" }],
+  },
+  {
+    id: "models.glm-anova.model-nonconvergence",
+    expression: /^model (\d+) has not converged: its deviance is not that of the maximum likelihood fit$/,
+    placeholders: [{ name: "model", kind: "integer" }],
+  },
+  {
+    id: "models.glm-anova.f-test-family-inappropriate",
+    expression: /^using F test with a '([^']+)' family is inappropriate$/,
+    placeholders: [{ name: "family", kind: "identifier" }],
+  },
+  {
+    id: "models.formula.term-no-columns",
+    expression: /^problem with term (\d+) in model\.matrix: no columns are assigned$/,
+    placeholders: [{ name: "term", kind: "integer" }],
+  },
+  {
+    id: "models.formula-expr.df-too-small",
+    expression: /^'df' was too small; have used (\d+)$/,
+    placeholders: [{ name: "df", kind: "integer" }],
+  },
+  {
+    id: "models.glm-family.noninteger-poisson-response",
+    expression: /^non-integer x = ([+-]?(?:\d+(?:\.\d*)?|\.\d+))$/,
+    placeholders: [{ name: "value", kind: "numeric-text" }],
+  },
+  {
+    id: "causal.weightit.too-many-trim-units",
+    expression: /^\x60at\x60 must be less than (\d+), the number of units\. Weights will not be trimmed\.$/,
+    placeholders: [{ name: "count", kind: "integer" }],
+  },
+  {
+    id: "causal.weightit.too-many-trim-focal-units",
+    expression: /^\x60at\x60 must be less than (\d+), the number of units for which treat is not (.+)\. Weights will not be trimmed\.$/,
+    placeholders: [{ name: "count", kind: "integer" }, { name: "focal", kind: "text" }],
+  },
+  {
+    id: "models.glmnet.pmax-exceeded",
+    expression: /^from glmnet C\+\+ code \(error code -(\d+)\); Number of nonzero coefficients along the path exceeds pmax=(\d+) at (\d+)th lambda value; solutions for larger lambdas returned$/,
+    placeholders: [{ name: "errorCode", kind: "integer" }, { name: "pmax", kind: "integer" }, { name: "lambda", kind: "integer" }],
+  },
+  {
+    id: "htest.williams.ratio-outside-range",
+    expression: /^Ratio n0 \/ n(\d+) is (.+) and outside the range\.\n\n                       Test results may not be accurate\.$/,
+    placeholders: [{ name: "dose", kind: "integer" }, { name: "ratio", kind: "numeric-text" }],
+  },
+  {
+    id: "htest.mcreg.nonconvergence-iterations",
+    expression: /^no konvergence after (\d+) iterations$/,
+    placeholders: [{ name: "iterations", kind: "integer" }],
+  },
+  {
+    id: "htest.polycor.rows-zero-marginals",
+    expression: /^(\d+) rows with zero marginals removed$/,
+    placeholders: [{ name: "count", kind: "integer" }],
+  },
+  {
+    id: "htest.polycor.columns-zero-marginals",
+    expression: /^(\d+) columns with zero marginals removed$/,
+    placeholders: [{ name: "count", kind: "integer" }],
+  },
+  {
+    id: "htest.polycor.inadmissible-positive-correlation",
+    expression: /^inadmissible correlation set to 0\.9999$/,
+    placeholders: [],
+  },
+  {
+    id: "htest.polycor.inadmissible-negative-correlation",
+    expression: /^inadmissible correlation set to -0\.9999$/,
+    placeholders: [],
+  },
+  {
+    id: "htest.multiclass-roc.missing-decision-values",
+    expression: /^You did not provide decision values for the following classes: (.+)\.$/,
+    placeholders: [{ name: "classes", kind: "list" }],
+  },
+  {
+    id: "htest.multiclass-roc.unknown-response-classes",
+    expression: /^The following classes were not found in 'response': (.+)\.$/,
+    placeholders: [{ name: "classes", kind: "list" }],
+  },
+  {
+    id: "htest.roc-var.bootstrap-na-count",
+    expression: /^(\d+) NA value\(s\) produced during bootstrap were ignored\.$/,
+    placeholders: [{ name: "count", kind: "integer" }],
+  },
+  {
+    id: "htest.roc-var.ignored-arguments",
+    expression: /^The following arguments were ignored: (.+)$/,
+    placeholders: [{ name: "arguments", kind: "list" }],
+  },
+  {
+    id: "htest.sample-size.optimal-near-nmax",
+    expression: /^  Optimal sample size too close to nmax\. \n  Try increasing nmax \(current value = (\d+)\)\n$/,
+    placeholders: [{ name: "nmax", kind: "integer" }],
+  },
+  {
+    id: "htest.sample-size.too-few-designs",
+    expression: /^only (\d+) designs with n at most (\d+)$/,
+    placeholders: [{ name: "count", kind: "integer" }, { name: "nmax", kind: "integer" }],
+  },
+  {
+    id: "descriptive.pivot.extra-pieces-discarded",
+    expression: /^Expected (\d+) pieces\. Additional pieces discarded in (.+)\.$/,
+    placeholders: [{ name: "count", kind: "integer" }, { name: "rows", kind: "text" }],
+  },
+  {
+    id: "descriptive.pivot.missing-pieces-filled",
+    expression: /^Expected (\d+) pieces\. Missing pieces filled with \x60NA\x60 in (.+)\.$/,
+    placeholders: [{ name: "count", kind: "integer" }, { name: "rows", kind: "text" }],
+  },
+  {
+    id: "timeseries.arima.optim-code",
+    expression: /^possible convergence problem: optim gave code = (\d+)$/,
+    placeholders: [{ name: "code", kind: "integer" }],
+  },
+  {
+    id: "plot.emmeans.comparison-discrepancy",
+    expression: /^Comparison discrepancy in group "([^"]+)", (.+?) - (.+?):\n    Target overlap = (.+?), overlap on graph = (.+)$/,
+    placeholders: [{ name: "group", kind: "identifier" }, { name: "first", kind: "text" }, { name: "second", kind: "text" }, { name: "target", kind: "numeric-text" }, { name: "graph", kind: "numeric-text" }],
+  },
+  {
+    id: "smoothing.spline.invalid-df",
+    expression: /^not using invalid df; must have 1 < df <= n := #\{unique x\} = (\d+)$/,
+    placeholders: [{ name: "n", kind: "integer" }],
+  },
+  {
+    id: "models.anova-sequential.removed-responses",
+    expression: /^models with response (.+) removed because response differs from model 1$/,
+    placeholders: [{ name: "responses", kind: "list" }],
+  },
+  {
+    id: "models.competing-risks.omitted-cases",
+    expression: /^(\d+) cases omitted due to missing values$/,
+    placeholders: [{ name: "count", kind: "integer" }],
+  },
+  {
+    id: "models.mixed-confint.nothing-selected",
+    expression: /^Nothing selected by 'which="(.+)"'$/,
+    placeholders: [{ name: "which", kind: "text" }],
+  },
+  {
+    id: "htest.fisher.rounded-counts",
+    expression: /^'x' has been rounded to integer: (.+)$/,
+    placeholders: [{ name: "rounding", kind: "text" }],
+  },
+  {
+    id: "htest.polycor.initial-correlation-bounded",
+    expression: /^initial correlation inadmissible, (.+), set to (.+)$/,
+    placeholders: [{ name: "initial", kind: "numeric-text" }, { name: "bounded", kind: "numeric-text" }],
+  },
+  {
+    id: "htest.tost-extra.bootstrap-no-statistic",
+    expression: /^(\d+) of the (\d+) replicates have no statistic \(a resample with no spread at the observed difference\): left out of the p-values$/,
+    placeholders: [{ name: "omitted", kind: "integer" }, { name: "total", kind: "integer" }],
+  },
+];
+
+export function warningPatternMatchCountForTest(message: string): number {
+  return warningPatterns.filter((pattern) => pattern.expression.test(message)).length;
+}
+
+export function warningPatternMatchIdForTest(message: string): string | null {
+  const matches = warningPatterns.filter((pattern) => pattern.expression.test(message));
+  return matches.length === 1 ? matches[0]!.id : null;
+}
+
+export function warningPatternCaptureCountForTest(message: string): number {
+  const matches = warningPatterns.filter((pattern) => pattern.expression.test(message));
+  if (matches.length !== 1) return -1;
+  return (matches[0]!.expression.exec(message)?.length ?? 0) - 1;
+}
+
+function translatePatternWithPatterns(
+  message: string,
+  dictionary: Readonly<Record<string, string>> | undefined,
+  patterns: readonly WarningPattern[],
+): string {
+  if (dictionary === undefined) return message;
+  const matches = patterns.filter((pattern) => pattern.expression.test(message));
+  if (matches.length !== 1) return message;
+  const pattern = matches[0]!;
+  const match = pattern.expression.exec(message);
+  if (match === null) return message;
+  let translated = dictionary[pattern.id];
+  if (translated === undefined) return message;
+  for (let i = 0; i < pattern.placeholders.length; i++) {
+    const placeholder = pattern.placeholders[i]!;
+    const value = match[i + 1]!;
+    if (placeholder.kind === "integer" && !/^[+-]?\d+$/.test(value)) return message;
+    if (placeholder.kind === "numeric-text" && !/^[ \t]*[+-]?(?:(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|Inf(?:inity)?|NaN)[ \t]*$/.test(value)) return message;
+    if ((placeholder.kind === "identifier" || placeholder.kind === "cell-location" || placeholder.kind === "list" || placeholder.kind === "encoding") && value.length === 0) return message;
+    translated = translated.split(`{${placeholder.name}}`).join(value);
+  }
+  return translated;
+}
+
+function translatePattern(message: string, dictionary: Readonly<Record<string, string>> | undefined): string {
+  return translatePatternWithPatterns(message, dictionary, warningPatterns);
+}
+
+export function translatePatternForTest(
+  message: string,
+  dictionary: Readonly<Record<string, string>> | undefined,
+  patterns: readonly WarningPattern[],
+): string {
+  return translatePatternWithPatterns(message, dictionary, patterns);
+}
+
+/**
+ * Translates a complete warning from the built-in catalogue. Unknown or ambiguous text is returned unchanged.
+ * The warning passed to this function is not modified in the result or in the warning handler.
+ *
+ * @param message The original English warning.
+ * @param locale The locale whose translation is requested. Defaults to English.
+ * @returns The translated warning, or the original message when it is not catalogued.
+ * @category Output
+ */
+export function translateWarning(message: string, locale?: FormatLocale): string {
+  if (typeof message !== "string" || message.length === 0) return message;
+  const dictionary = dictionaries[locale?.tag ?? "en"];
+  const id = warningIds.get(message);
+  if (id !== undefined) return dictionary?.[id] ?? message;
+  return translatePattern(message, dictionary);
+}

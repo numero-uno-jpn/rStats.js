@@ -234,9 +234,7 @@ export function forecast(
   if (isEts(o)) { const fc = forecastEts(o, { h: hFor(o.spec.m), level }); return { mean: fc.mean, lower: fc.lower, upper: fc.upper, level, method: fc.method, warnings: fc.warnings }; }
   if (isForecastArima(o)) { const fc = forecastFromArima(o, { h: hFor(o.arma[4]), level }); return { mean: fc.mean, lower: fc.lower, upper: fc.upper, level, method: fc.method, warnings: fc.warnings }; }
   if (isArima(o)) {
-    // a stats arima: no transformation or drift, its MLE variance
-    const fa: ForecastArimaResult = { ...o, sigma2Mle: o.sigma2, aicc: NaN, bic: NaN, lambda: null, biasadj: false, fitted: o.x.map((v, i) => v - o.residuals[i]!), series: o.x.slice(), drift: false };
-    const fc = forecastFromArima(fa, { h: hFor(o.arma[4]), level });
+    const fc = forecastFromArima(o, { h: hFor(o.arma[4]), level });
     return { mean: fc.mean, lower: fc.lower, upper: fc.upper, level, method: fc.method, warnings: fc.warnings };
   }
   if (isHoltWinters(o)) {

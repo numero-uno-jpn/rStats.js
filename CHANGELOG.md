@@ -13,6 +13,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 - `report(result, options)` creates APA-style result sentences for hypothesis tests, ANOVA, linear/GLM coefficients, meta-analysis, log-rank tests and Cox models. It supports eight locales, text/Markdown, explicit effect-size results, and explicit common/random pooling for meta-analysis.
 - `format()`, `toBlocks()` and `print()` accept `exponentiate: "auto" | "always" | "never"` for meta-analysis effect estimates and confidence limits. The deprecated `backtransf` option remains an alias; specifying both is an error.
+- **Warning translation at the display boundary.** `translateWarning()` translates exact catalogued warning messages in the eight built-in locales; `format()`, `print()` and `toBlocks()` translate only warning lists. Unknown messages and all source result/handler warnings remain unchanged.
 
 ### Changed
 
@@ -20,6 +21,10 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 - `format()` displays `timepoints()` results as separate estimate and variance tables, preserving the numeric result and rendering its NaN cells as `NA` only in the display.
 - `metainf()` and `metacum()` results retain the actual usable-study count for each step; `format()` uses it in cumulative labels and prints heterogeneity fields as `.` when fewer than two studies are usable.
 - `CoxphResult` retains the confidence level used to calculate its exponentiated coefficient intervals so `report()` does not assume 95%.
+
+### Fixed
+
+- **`forecastFromArima` accepts stats `arima` fits directly.** The forecast-only Box-Cox fields are normalised to no transformation for stats fits, and `forecast()` uses the same path; this prevents an omitted `lambda` from being treated as a transformation and producing `NaN`.
 
 ## 1.46.0 - 2026-12-17
 

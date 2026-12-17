@@ -385,7 +385,7 @@
         "Meta-analysis"
       ],
       "examples": [
-        "const f = rma([0.1, 0.3, -0.2, 0.4, 0.2, 0.0], [0.02, 0.03, 0.04, 0.02, 0.05, 0.03]);\nrobustRma(f, [1, 1, 2, 2, 3, 3]).se;"
+        "```ts\nconst f = rma([0.1, 0.3, -0.2, 0.4, 0.2, 0.0], [0.02, 0.03, 0.04, 0.02, 0.05, 0.03]);\nrobustRma(f, [1, 1, 2, 2, 3, 3]).se;\n```"
       ],
       "returns": [
         "The coefficients with the robust standard errors, t tests on n - p degrees of freedom and the F test."

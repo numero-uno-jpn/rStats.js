@@ -175,7 +175,7 @@
         "Linear models and ANOVA"
       ],
       "examples": [
-        "const fit = lm(\"y ~ x\", { x: [1, 2, 3, 4], y: [2, NaN, 5, 8] }, { naAction: \"exclude\" });\nnaResid(fit, [0.1, -0.2, 0.1]); // [0.1, NaN, -0.2, 0.1]"
+        "```ts\nconst fit = lm(\"y ~ x\", { x: [1, 2, 3, 4], y: [2, NaN, 5, 8] }, { naAction: \"exclude\" });\nnaResid(fit, [0.1, -0.2, 0.1]); // [0.1, NaN, -0.2, 0.1]\n\n```"
       ],
       "returns": [
         "One value per input row."

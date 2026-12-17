@@ -3035,9 +3035,9 @@
     "ja": "{@link ets} の当てはめから点予測と予測区間を求めます (forecast の `forecast.ets()`): クラス 1 と 2 では解析的な分散、クラス 3 (MNM、MAM、MAdM) では正確なモーメント、それ以外ではシミュレーションを使用します (npaths 個の経路を rStats.js の R 互換乱数生成器で生成し、`seed` で初期化します。`set.seed(seed)` の後の R と同じ乱数で、区間は forecast と同じく経路のタイプ 8 の分位点です)。R の forecast.ets とは 2 点で異なります (モデルの式を使用します): 減衰したクラス 3 の予測では h = 1 において l + phi b を使用し、ANA / MNA では c_j の季節項を j mod m = 0 に配置します。\nR の `forecast::forecast()` と同等です。"
   },
   "forecastFromArima#@param fit": {
-    "hash": "52bda75f7794",
-    "en": "Fitted ARIMA result returned by {@link forecastArima}.",
-    "ja": "{@link forecastArima} が返す、当てはめ済みの ARIMA の結果。"
+    "hash": "28927e039ff3",
+    "en": "Fitted ARIMA result returned by {@link forecastArima} or {@link arima}.",
+    "ja": "{@link forecastArima} または {@link arima} が返す ARIMA の当てはめ結果。"
   },
   "forecastFromArima#@param options": {
     "hash": "45de41713f9c",
@@ -3045,8 +3045,8 @@
     "ja": "予測期間、予測区間の水準、将来の外生回帰変数、Box-Cox のバイアス補正。"
   },
   "forecastFromArima#summary": {
-    "hash": "f80f4984c554",
-    "en": "Point forecasts and prediction intervals from a {@link forecastArima} fit (forecast's `forecast.Arima()`). A horizon\n`h` below 1 is an error (as R's) and a fractional one is truncated.\nEquivalent to `forecast::forecast()` in R.",
+    "hash": "fccd4e1e5745",
+    "en": "Point forecasts and prediction intervals from a {@link forecastArima} or stats {@link arima} fit. A horizon\n`h` below 1 is an error (as R's) and a fractional one is truncated.\nEquivalent to `forecast::forecast()` in R.",
     "ja": "{@link forecastArima} の当てはめから点予測と予測区間を求めます (forecast の `forecast.Arima()`)。1 未満の予測期間 `h` は (R と同じく) エラーで、小数は切り捨てられます。\nR の `forecast::forecast()` と同等です。"
   },
   "forecastStlm#@param fit": {

@@ -755,7 +755,7 @@
         "Meta-analysis"
       ],
       "examples": [
-        "const f = rmaPeto({ ai: [4, 6, 3], bi: [119, 300, 228], ci: [11, 29, 11], di: [128, 274, 209] });\nMath.exp(f.beta); // Peto's pooled odds ratio"
+        "```ts\nconst f = rmaPeto({ ai: [4, 6, 3], bi: [119, 300, 228], ci: [11, 29, 11], di: [128, 274, 209] });\nMath.exp(f.beta); // Peto's pooled odds ratio\n```"
       ],
       "returns": [
         "The pooled log odds ratio, its test and interval, and the test of heterogeneity."

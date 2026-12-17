@@ -49,7 +49,9 @@ export interface RanktestResult extends DataUsageResult {
  * @param options The variances or standard errors (when x is a vector).
  * @returns Kendall's tau and its p-value.
  * @example
+ * ```ts
  * ranktest([0.1, 0.4, -0.2, 0.5, 0.3], { vi: [0.01, 0.04, 0.02, 0.09, 0.05] }).tau;
+ * ```
  * @category Meta-analysis
  */
 export function ranktest(x: readonly number[] | RmaResult, options: RanktestOptions = {}): RanktestResult {

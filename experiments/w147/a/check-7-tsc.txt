@@ -1,0 +1,9 @@
+test/warningInventory.test.ts(163,62): error TS2345: Argument of type 'string' is not assignable to parameter of type '"NaNs produced" | "some 'x' values beyond boundary knots may cause ill-conditioned bases" | "the response appeared on the right-hand side and was dropped" | "No significance level [0, 1] can be found to achieve the desired power" | ... 300 more ... | "inadmissible correlation set to -0.9999"'.
+test/warningTSDoc.test.ts(95,34): error TS2694: Namespace '"/Users/umetaninaoyuki/repos/EMUYN/rStats.js/node_modules/typescript/lib/version"' has no exported member 'JSDocTag'.
+test/warningTSDoc.test.ts(109,58): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+test/warningTSDoc.test.ts(123,25): error TS2339: Property 'createSourceFile' does not exist on type 'typeof import("/Users/umetaninaoyuki/repos/EMUYN/rStats.js/node_modules/typescript/lib/version")'.
+test/warningTSDoc.test.ts(123,59): error TS2339: Property 'ScriptTarget' does not exist on type 'typeof import("/Users/umetaninaoyuki/repos/EMUYN/rStats.js/node_modules/typescript/lib/version")'.
+test/warningTSDoc.test.ts(123,89): error TS2339: Property 'ScriptKind' does not exist on type 'typeof import("/Users/umetaninaoyuki/repos/EMUYN/rStats.js/node_modules/typescript/lib/version")'.
+test/warningTSDoc.test.ts(124,31): error TS2694: Namespace '"/Users/umetaninaoyuki/repos/EMUYN/rStats.js/node_modules/typescript/lib/version"' has no exported member 'Node'.
+test/warningTSDoc.test.ts(125,30): error TS2339: Property 'getJSDocTags' does not exist on type 'typeof import("/Users/umetaninaoyuki/repos/EMUYN/rStats.js/node_modules/typescript/lib/version")'.

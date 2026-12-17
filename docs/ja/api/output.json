@@ -265,8 +265,28 @@
     "ja": "{@link toBlocks} のブロックの文字を、locale の言葉にして {@link format} と同じように書きます。ラベル・語・差し込みのある文・つなぎ・説明を locale で引き、locale にない語は英語から取ります。\nR の関数ではありません。{@link toBlocks} とあわせて、独自の描画 (HTML・表計算) に必要なものです。"
   },
   "toBlocks#summary": {
-    "hash": "72d241c0d86b",
-    "en": "The language-neutral blocks of a result (headings, lines, fields, tables), for a renderer of your own.\nNot an R function.\nHow to use it and how its text differs from R's print: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).",
-    "ja": "結果の、言語に依らないブロック (見出し・行・項目・表)。独自の描画に使います。\nR の関数ではありません。\n使い方と、表示の文字が R の print と違う点: 分析の手引きの 12 章 (docs/ja/guide/12-printing-results.md)。"
+    "hash": "44f3634b9198",
+    "en": "The blocks of a result (headings, lines, fields, tables and lists), for a renderer of your own. Warning-list items are translated when a locale is supplied.\nNot an R function.\nHow to use it and how its text differs from R's print: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).",
+    "ja": "結果のブロック (見出し・行・項目・表・リスト) を返します。独自の描画に使います。言語を指定すると、警告リストの項目は翻訳されます。\nR の関数ではありません。\n使い方と、表示の文字が R の print と違う点: 分析の手引きの 12 章 (docs/ja/guide/12-printing-results.md)。"
+  },
+  "translateWarning#@param locale": {
+    "hash": "8ea4606a7949",
+    "en": "The locale whose translation is requested. Defaults to English.",
+    "ja": "翻訳先の言語。省略時は英語です。"
+  },
+  "translateWarning#@param message": {
+    "hash": "f4da54eb5034",
+    "en": "The original English warning.",
+    "ja": "元の英語の警告文。"
+  },
+  "translateWarning#@returns": {
+    "hash": "45b19ab562b8",
+    "en": "The translated warning, or the original message when it is not catalogued.",
+    "ja": "翻訳後の警告文。カタログにない場合は元の文を返します。"
+  },
+  "translateWarning#summary": {
+    "hash": "8f9e1ca381da",
+    "en": "Translates a complete warning from the built-in catalogue; unknown text is returned unchanged.",
+    "ja": "組み込みカタログに登録された警告文を翻訳します。未登録の文は変更せず返します。"
   }
 }

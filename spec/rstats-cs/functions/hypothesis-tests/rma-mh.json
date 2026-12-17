@@ -1010,7 +1010,7 @@
         "Meta-analysis"
       ],
       "examples": [
-        "const f = rmaMh({ measure: \"OR\", ai: [4, 6, 3], bi: [119, 300, 228], ci: [11, 29, 11], di: [128, 274, 209] });\nMath.exp(f.beta); // the pooled odds ratio"
+        "```ts\nconst f = rmaMh({ measure: \"OR\", ai: [4, 6, 3], bi: [119, 300, 228], ci: [11, 29, 11], di: [128, 274, 209] });\nMath.exp(f.beta); // the pooled odds ratio\n```"
       ],
       "returns": [
         "The pooled estimate (on the log scale for ratios), its test and interval, Q, I², H² and the tests."

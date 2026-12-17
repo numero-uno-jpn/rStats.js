@@ -1050,6 +1050,7 @@
       "test/degenerate134-ts.test.ts",
       "test/degenerate134c-ts2.test.ts",
       "test/fitState.test.ts",
+      "test/forecastFromArimaStats.test.ts",
       "test/forecastSimple.test.ts",
       "test/format.test.ts",
       "test/fuzz1351-timeseries-arima.test.ts",

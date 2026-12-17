@@ -1,0 +1,4343 @@
+{
+  "schemaVersion": 1,
+  "sourceInventory": "experiments/w147/warnings-inventory.json",
+  "recordCount": 365,
+  "kindCounts": {
+    "literal": 189,
+    "template": 88,
+    "variable": 88
+  },
+  "classificationCounts": {
+    "catalogued-literal": 183,
+    "typed-template": 87,
+    "forwarded-warning": 44,
+    "constant-warning-reference": 30,
+    "concatenated-source-fragment": 6,
+    "non-warning-documentation": 1,
+    "non-warning-api-parameter": 1,
+    "branch-selector": 1,
+    "variable-held-fixed-warning": 1,
+    "intentional-passthrough": 1,
+    "dynamic-warning-reference": 10
+  },
+  "records": [
+    {
+      "file": "src/timeseries/arima.ts",
+      "line": 664,
+      "function": "arimaFit",
+      "kind": "literal",
+      "text": "some AR parameters were fixed: setting transform.pars = FALSE",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "timeseries.arima.fixed-parameters"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/timeseries/arima.ts",
+      "line": 847,
+      "function": "arimaFit",
+      "kind": "template",
+      "text": "possible convergence problem: optim gave code = ${code}",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "timeseries.arima.optim-code"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/timeseries/autoArima.ts",
+      "line": 183,
+      "function": "autoArima",
+      "kind": "literal",
+      "text": "Guerrero's method for selecting a Box-Cox parameter (lambda) is given for strictly positive data.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "timeseries.auto-arima.guerrero-positive"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/timeseries/autoArima.ts",
+      "line": 193,
+      "function": "autoArima",
+      "kind": "literal",
+      "text": "Having more than one seasonal differences is not recommended. Please consider using only one seasonal difference.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "timeseries.auto-arima.multiple-seasonal-differences"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/timeseries/autoArima.ts",
+      "line": 194,
+      "function": "autoArima",
+      "kind": "literal",
+      "text": "Having 3 or more differencing operations is not recommended. Please consider reducing the total number of differences.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "timeseries.auto-arima.excessive-differences"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/timeseries/autoArima.ts",
+      "line": 200,
+      "function": "autoArima",
+      "kind": "literal",
+      "text": "Specified alpha value is less than the minimum, setting alpha=0.01",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "timeseries.auto-arima.alpha-below-minimum"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/timeseries/autoArima.ts",
+      "line": 201,
+      "function": "autoArima",
+      "kind": "literal",
+      "text": "Specified alpha value is larger than the maximum, setting alpha=0.1",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "timeseries.auto-arima.alpha-above-maximum"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/timeseries/forecastUtils.ts",
+      "line": 496,
+      "function": "dmTest",
+      "kind": "literal",
+      "text": "Variance is negative. Try varestimator = bartlett. Proceeding with horizon h=1.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "timeseries.dm.negative-variance"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/plot/emmeans.ts",
+      "line": 365,
+      "function": "addArrows",
+      "kind": "template",
+      "text": "Comparison discrepancy in group \"${g}\", ${String(means[rows[dsc.i]!]![\"pri.fac\"])} - ${String(means[rows[dsc.j]!]![\"pri.fac\"])}:\\n    Target overlap = ${round4(dsc.target)}, overlap on graph = ${round4(dsc.overlap)}",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "plot.emmeans.comparison-discrepancy"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/causal/match.ts",
+      "line": 228,
+      "function": "match",
+      "kind": "literal",
+      "text": "replace==FALSE, but there are more (weighted) treated obs than control obs.  Some treated obs will not be matched.  You may want to estimate ATC instead.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "causal.match.unequal-treated-control"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/causal/match.ts",
+      "line": 230,
+      "function": "match",
+      "kind": "literal",
+      "text": "replace==FALSE, but there are more (weighted) control obs than treated obs.  Some control obs will not be matched.  You may want to estimate ATT instead.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "causal.match.unequal-control-treated"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/causal/match.ts",
+      "line": 233,
+      "function": "match",
+      "kind": "literal",
+      "text": "replace==FALSE, but there are more (weighted) control obs than treated obs.  Some obs will be dropped.  You may want to estimate ATC instead",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "causal.match.unequal-control-dropped"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/causal/match.ts",
+      "line": 236,
+      "function": "match",
+      "kind": "literal",
+      "text": "'Match' object contains no valid matches (probably because of the caliper or the exact option).",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "causal.match.no-valid-matches"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/causal/mediate.ts",
+      "line": 385,
+      "function": "mediate",
+      "kind": "literal",
+      "text": "'robustSE' is ignored for nonparametric bootstrap",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "causal.mediate.robust-se-ignored"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/causal/mediate.ts",
+      "line": 412,
+      "function": "mediate",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/causal/mediate.ts",
+      "line": 514,
+      "function": "aligned",
+      "kind": "variable",
+      "text": "RANK_DEFICIENT",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "causal.mediate.rank-deficient-prediction"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/causal/weightit.ts",
+      "line": 340,
+      "function": "weightit",
+      "kind": "template",
+      "text": "\\`stabilize\\` cannot be used with ${METHOD_NAME[method as \"cbps\"]} and will be ignored.",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "causal.weightit.stabilize-unsupported-method"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/causal/weightit.ts",
+      "line": 367,
+      "function": "weightit",
+      "kind": "literal",
+      "text": "Propensity scores numerically equal to 0 or 1 were estimated, indicating perfect separation. These ",
+      "classification": "concatenated-source-fragment",
+      "targetWarningIds": [
+        "causal.weightit.perfect-separation"
+      ],
+      "rationale": "Source literal is part of a runtime warning assembled by concatenation; linked typed pattern translates the complete message."
+    },
+    {
+      "file": "src/causal/weightit.ts",
+      "line": 405,
+      "function": "weightit",
+      "kind": "variable",
+      "text": "NOT_CONVERGED",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "causal.weightit.not-converged-glm",
+        "causal.weightit.not-converged-cbps",
+        "causal.weightit.not-converged-ipt",
+        "causal.weightit.not-converged-ebal"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/causal/weightit.ts",
+      "line": 413,
+      "function": "weightit",
+      "kind": "template",
+      "text": "All weights are ${formatDigits(weights[0]!, 15)}, possibly indicating an estimation failure.",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "causal.weightit.constant-weights"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/multivariate/ckmeans.ts",
+      "line": 117,
+      "function": "ckmeans",
+      "kind": "literal",
+      "text": "Min number of clusters is greater than the unique number of elements in\\nthe input vector, both k.min and k.max are set to the number of\\nunique number of input values.\\n",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "multivariate.ckmeans.min-exceeds-unique"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/multivariate/ckmeans.ts",
+      "line": 120,
+      "function": "ckmeans",
+      "kind": "literal",
+      "text": "Max number of clusters is greater than the unique number of\\nelements in the input vector, and k.max is set to the number of\\nunique number of input values.\\n",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "multivariate.ckmeans.max-exceeds-unique"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/multivariate/ckmeans.ts",
+      "line": 249,
+      "function": "ckmeans",
+      "kind": "literal",
+      "text": "Min number of clusters used. Consider decreasing k!\\n",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "multivariate.ckmeans.min-at-bound"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/multivariate/ckmeans.ts",
+      "line": 250,
+      "function": "ckmeans",
+      "kind": "literal",
+      "text": "Max number of clusters used. Consider increasing k!\\n",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "multivariate.ckmeans.max-at-bound"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/multivariate/classIntervals.ts",
+      "line": 226,
+      "function": "classIntervals",
+      "kind": "literal",
+      "text": "var has missing values, omitted in finding classes",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "multivariate.class-intervals.missing-values"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/multivariate/classIntervals.ts",
+      "line": 244,
+      "function": "classIntervals",
+      "kind": "literal",
+      "text": "n greater than number of different finite values\\\\nn reset to number of different finite values",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "multivariate.class-intervals.n-exceeds-distinct"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/multivariate/classIntervals.ts",
+      "line": 248,
+      "function": "classIntervals",
+      "kind": "literal",
+      "text": "n same as number of different finite values\\\\neach different finite value is a separate class",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "multivariate.class-intervals.n-equals-distinct"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/multivariate/classIntervals.ts",
+      "line": 262,
+      "function": "classIntervals",
+      "kind": "literal",
+      "text": "variable range greater than fixedBreaks",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "multivariate.class-intervals.range-exceeds-breaks"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/multivariate/classIntervals.ts",
+      "line": 323,
+      "function": "classIntervals",
+      "kind": "literal",
+      "text": "N is large, and some styles will run very slowly; sampling imposed",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "multivariate.class-intervals.large-n-sampling"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/multivariate/classIntervals.ts",
+      "line": 444,
+      "function": "dpihWidth",
+      "kind": "variable",
+      "text": "COARSE",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "multivariate.class-intervals.coarse-grid"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/multivariate/dist.ts",
+      "line": 216,
+      "function": "dist",
+      "kind": "literal",
+      "text": "treating non-finite values as NA",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "numerics.non-finite-as-na"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/multivariate/kmeans.ts",
+      "line": 374,
+      "function": "kmeans",
+      "kind": "literal",
+      "text": "empty cluster: try a better set of initial centers",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "multivariate.kmeans.empty-cluster"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/multivariate/kmeans.ts",
+      "line": 393,
+      "function": "kmeans",
+      "kind": "template",
+      "text": "Quick-TRANSfer stage steps exceeded maximum (= ${stalled})",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "multivariate.kmeans.quick-transfer-limit"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/multivariate/kmeans.ts",
+      "line": 394,
+      "function": "kmeans",
+      "kind": "template",
+      "text": "did not converge in ${maxIterations} ${maxIterations === 1 ? \"iteration\" : \"iterations\"}",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "multivariate.kmeans.nonconvergence-one",
+        "multivariate.kmeans.nonconvergence-many"
+      ],
+      "rationale": "Conditional/plural or composed branches are covered by the linked typed pattern IDs."
+    },
+    {
+      "file": "src/multivariate/lda.ts",
+      "line": 289,
+      "function": "fitCore",
+      "kind": "literal",
+      "text": "variables are collinear",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "multivariate.lda.collinear"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/multivariate/lda.ts",
+      "line": 399,
+      "function": "lda",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/multivariate/naiveBayes.ts",
+      "line": 301,
+      "function": "naiveBayesPredict",
+      "kind": "template",
+      "text": "Type mismatch between training and new data for variable '${missing}'. Did you use factors with numeric labels for training, and numeric values for new data?",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "multivariate.naive-bayes.type-mismatch"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/multivariate/naiveBayes.ts",
+      "line": 323,
+      "function": "naiveBayesPredict",
+      "kind": "template",
+      "text": "Type mismatch between training and new data for variable '${v}'. Did you use factors with numeric labels for training, and numeric values for new data?",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "multivariate.naive-bayes.type-mismatch"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/smoothing/loess.ts",
+      "line": 401,
+      "function": "loess",
+      "kind": "literal",
+      "text": "both 'span' and 'enp.target' specified: 'span' will be used",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "smoothing.loess.span-and-enp-target"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/smoothing/runmed.ts",
+      "line": 148,
+      "function": "runmed",
+      "kind": "template",
+      "text": "'k' must be odd!  Changing 'k' to ${kk}",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "smoothing.runmed.k-made-odd"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/smoothing/runmed.ts",
+      "line": 153,
+      "function": "runmed",
+      "kind": "template",
+      "text": "'k' is bigger than 'n'!  Changing 'k' to ${kk}",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "smoothing.runmed.k-larger-than-n"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/smoothing/smoothSpline.ts",
+      "line": 296,
+      "function": "smoothSpline",
+      "kind": "literal",
+      "text": "cross-validation with non-unique 'x' values seems doubtful",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "smoothing.spline.cv-nonunique-x"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/smoothing/smoothSpline.ts",
+      "line": 299,
+      "function": "smoothSpline",
+      "kind": "template",
+      "text": "not using invalid df; must have 1 < df <= n := #{unique x} = ${nx}",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "smoothing.spline.invalid-df"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/io/delim.ts",
+      "line": 194,
+      "function": "textOf",
+      "kind": "template",
+      "text": "the text was read as ${bom16 === \"utf-16le\" ? \"UTF-16LE\" : \"UTF-16BE\"} (its byte-order mark)",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "io.delim.utf16-bom-encoding"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/io/delim.ts",
+      "line": 199,
+      "function": "textOf",
+      "kind": "literal",
+      "text": "the text was read as ISO-2022-JP (its escape sequences)",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "io.delim.iso2022jp"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/io/delim.ts",
+      "line": 204,
+      "function": "textOf",
+      "kind": "literal",
+      "text": "the text was read as UTF-8, but it has no Japanese as UTF-8 and is also valid Shift_JIS: give encoding: \\\"CP932\\\" if it looks garbled",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "io.delim.ambiguous-utf8-shift-jis"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/io/delim.ts",
+      "line": 205,
+      "function": "textOf",
+      "kind": "template",
+      "text": "the text was read as Shift_JIS (it is not valid UTF-8); ${not}",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "io.delim.shift-jis-read-auto"
+      ],
+      "rationale": "Conditional/plural or composed branches are covered by the linked typed pattern IDs."
+    },
+    {
+      "file": "src/io/delim.ts",
+      "line": 207,
+      "function": "textOf",
+      "kind": "template",
+      "text": "the text was read as EUC-JP (it is not valid UTF-8, and EUC-JP fits it better than Shift_JIS); ${not}",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "io.delim.euc-jp-read-auto"
+      ],
+      "rationale": "Conditional/plural or composed branches are covered by the linked typed pattern IDs."
+    },
+    {
+      "file": "src/io/delim.ts",
+      "line": 208,
+      "function": "textOf",
+      "kind": "literal",
+      "text": "the text is not UTF-8, Shift_JIS or EUC-JP (too many bytes invalid in each); it was read as windows-1252",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "io.delim.windows1252-fallback"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/io/delim.ts",
+      "line": 222,
+      "function": "textOf",
+      "kind": "template",
+      "text": "${how}${invalid} ${invalid === 1 ? \"sequence is\" : \"sequences are\"} not valid ${encodingName(enc)} (${lineList(badLines(text))}): read as \"\\ufffd\"",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "io.delim.invalid-sequence-auto-one",
+        "io.delim.invalid-sequence-auto-many",
+        "io.delim.invalid-sequence-manual-one",
+        "io.delim.invalid-sequence-manual-many"
+      ],
+      "rationale": "Conditional/plural or composed branches are covered by the linked typed pattern IDs."
+    },
+    {
+      "file": "src/io/delim.ts",
+      "line": 536,
+      "function": "convert",
+      "kind": "literal",
+      "text": "accuracy loss in conversion from \\\"",
+      "classification": "concatenated-source-fragment",
+      "targetWarningIds": [
+        "io.delim.lossy-numeric-conversion"
+      ],
+      "rationale": "Source literal is part of a runtime warning assembled by concatenation; linked typed pattern translates the complete message."
+    },
+    {
+      "file": "src/io/delim.ts",
+      "line": 549,
+      "function": "convert",
+      "kind": "template",
+      "text": "column '${name}': full-width digits read as numbers",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "io.delim.fullwidth-column-digits"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/io/delim.ts",
+      "line": 646,
+      "function": "read",
+      "kind": "literal",
+      "text": "incomplete final line found",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "io.delim.incomplete-final-line"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/io/delim.ts",
+      "line": 662,
+      "function": "read",
+      "kind": "template",
+      "text": "a quote is never closed (${lineList(opened)}): it was read as a character",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "io.delim.unclosed-quote-lines"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/io/delim.ts",
+      "line": 676,
+      "function": "read",
+      "kind": "literal",
+      "text": "incomplete final line found by readTableHeader",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "io.delim.incomplete-header-line"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/io/delim.ts",
+      "line": 681,
+      "function": "read",
+      "kind": "literal",
+      "text": "EOF within quoted string",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "io.delim.eof-in-quoted-string"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/io/delim.ts",
+      "line": 684,
+      "function": "read",
+      "kind": "literal",
+      "text": "incomplete final line found by readTableHeader",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "io.delim.incomplete-header-line"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/io/delim.ts",
+      "line": 732,
+      "function": "read",
+      "kind": "literal",
+      "text": "header and 'col.names' are of different lengths",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "io.delim.header-colnames-length"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/io/delim.ts",
+      "line": 744,
+      "function": "read",
+      "kind": "template",
+      "text": "the first lines have ${ncol} fields but there are ${k} names: the other columns were named ${nameMissing(k, ncol)}",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "io.delim.header-field-count"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/io/delim.ts",
+      "line": 766,
+      "function": "read",
+      "kind": "template",
+      "text": "${lineList(wide)} ${wide.length === 1 ? \"has\" : \"have\"} more fields than the ${ncol} columns: the columns ${nameMissing(ncol, most)} were added",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "io.delim.wide-record-one",
+        "io.delim.wide-record-many"
+      ],
+      "rationale": "Conditional/plural or composed branches are covered by the linked typed pattern IDs."
+    },
+    {
+      "file": "src/io/delim.ts",
+      "line": 794,
+      "function": "read",
+      "kind": "template",
+      "text": "${lineList(short)} ${short.length === 1 ? \"has\" : \"have\"} fewer than ${ncol} fields: the others were read as missing (as fill does)",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "io.delim.short-record-one",
+        "io.delim.short-record-many"
+      ],
+      "rationale": "Conditional/plural or composed branches are covered by the linked typed pattern IDs."
+    },
+    {
+      "file": "src/io/delim.ts",
+      "line": 831,
+      "function": "read",
+      "kind": "template",
+      "text": "column ${names[j]}: ${bad.length} ${bad.length === 1 ? \"value is\" : \"values are\"} not ${what} (${lineList(bad)}): read as NA",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "io.delim.bad-column-value-one",
+        "io.delim.bad-column-values-many"
+      ],
+      "rationale": "Conditional/plural or composed branches are covered by the linked typed pattern IDs."
+    },
+    {
+      "file": "src/io/delim.ts",
+      "line": 871,
+      "function": "read",
+      "kind": "template",
+      "text": "the row names of ${lineList(missing)} are missing: read as \"NA\"",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "io.delim.missing-row-names"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/io/delim.ts",
+      "line": 878,
+      "function": "read",
+      "kind": "template",
+      "text": "row names are repeated: made unique (${changed.slice(0, 5).join(\", \")}${changed.length > 5 ? ",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "io.delim.repeated-row-names-no-more",
+        "io.delim.repeated-row-names-more"
+      ],
+      "rationale": "Conditional/plural or composed branches are covered by the linked typed pattern IDs."
+    },
+    {
+      "file": "src/io/delim.ts",
+      "line": 885,
+      "function": "read",
+      "kind": "template",
+      "text": "column names that look the same differ in their Unicode form (NFC and NFD): ${twinNames.map((t) => ",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "io.delim.unicode-twin-column-names"
+      ],
+      "rationale": "Conditional/plural or composed branches are covered by the linked typed pattern IDs."
+    },
+    {
+      "file": "src/io/delim.ts",
+      "line": 899,
+      "function": "read",
+      "kind": "template",
+      "text": "column '${name}': values that look the same differ in their Unicode form (NFC and NFD): ${twins.slice(0, 5).map((t) => ",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "io.delim.unicode-twin-column-values"
+      ],
+      "rationale": "Conditional/plural or composed branches are covered by the linked typed pattern IDs."
+    },
+    {
+      "file": "src/io/haven.ts",
+      "line": 412,
+      "function": "redecode",
+      "kind": "literal",
+      "text": "the strings are not UTF-8, Shift_JIS or EUC-JP (too many bytes invalid in each); they were read as windows-1252",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "io.haven.windows1252-fallback"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/io/haven.ts",
+      "line": 415,
+      "function": "redecode",
+      "kind": "literal",
+      "text": "the strings were read as UTF-8, but they have no Japanese as UTF-8 and are also valid Shift_JIS: give encoding: \\\"CP932\\\" if they look garbled",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "io.haven.ambiguous-utf8-shift-jis"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/io/haven.ts",
+      "line": 417,
+      "function": "redecode",
+      "kind": "template",
+      "text": "${why}its strings were read as Shift_JIS (they are not valid UTF-8)",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "io.haven.shift-jis-undeclared",
+        "io.haven.shift-jis-declared"
+      ],
+      "rationale": "Conditional/plural or composed branches are covered by the linked typed pattern IDs."
+    },
+    {
+      "file": "src/io/haven.ts",
+      "line": 418,
+      "function": "redecode",
+      "kind": "template",
+      "text": "${why}its strings were read as EUC-JP (they are neither valid UTF-8 nor valid Shift_JIS)",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "io.haven.euc-jp-undeclared",
+        "io.haven.euc-jp-declared"
+      ],
+      "rationale": "Conditional/plural or composed branches are covered by the linked typed pattern IDs."
+    },
+    {
+      "file": "src/io/haven.ts",
+      "line": 421,
+      "function": "redecode",
+      "kind": "template",
+      "text": "the strings were read as ${encodingName(enc)}, the encoding they fit best; ${invalid} ${invalid === 1 ? \"sequence is\" : \"sequences are\"} not valid in it: read as \"\\ufffd\"",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "io.haven.invalid-sequence-singular",
+        "io.haven.invalid-sequences-plural"
+      ],
+      "rationale": "Conditional/plural or composed branches are covered by the linked typed pattern IDs."
+    },
+    {
+      "file": "src/io/haven.ts",
+      "line": 483,
+      "function": "readSas",
+      "kind": "variable",
+      "text": "WRONG_UTF8",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "io.haven.declared-utf8-invalid"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/io/haven.ts",
+      "line": 610,
+      "function": "readSav",
+      "kind": "variable",
+      "text": "WRONG_UTF8",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "io.haven.declared-utf8-invalid"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/io/haven.ts",
+      "line": 733,
+      "function": "readDta",
+      "kind": "variable",
+      "text": "WRONG_UTF8",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "io.haven.declared-utf8-invalid"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/io/readxl.ts",
+      "line": 340,
+      "function": "readXlsx",
+      "kind": "literal",
+      "text": "NA inserted for an unsupported date prior to 1900",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "io.readxl.date-before-1900"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/io/readxl.ts",
+      "line": 345,
+      "function": "readXlsx",
+      "kind": "literal",
+      "text": "NA inserted for impossible 1900-02-29 datetime",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "io.readxl.impossible-1900-leap-day"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/io/readxl.ts",
+      "line": 350,
+      "function": "readXlsx",
+      "kind": "literal",
+      "text": "NA inserted for a date beyond the range of date-times",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "io.readxl.date-out-of-range"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/io/readxl.ts",
+      "line": 389,
+      "function": "readXlsx",
+      "kind": "template",
+      "text": "Coercing boolean to numeric in ${where(row, col)}",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "io.readxl.coerce-boolean-to-numeric"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/io/readxl.ts",
+      "line": 392,
+      "function": "readXlsx",
+      "kind": "template",
+      "text": "Expecting numeric in ${where(row, col)}: got a date",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "io.readxl.expect-numeric-date"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/io/readxl.ts",
+      "line": 398,
+      "function": "readXlsx",
+      "kind": "template",
+      "text": "Expecting numeric in ${where(row, col)}: got ${got}",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "io.readxl.expect-numeric-other"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/io/readxl.ts",
+      "line": 401,
+      "function": "readXlsx",
+      "kind": "template",
+      "text": "Coercing text to numeric in ${where(row, col)}: '${t}'",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "io.readxl.coerce-text-to-numeric"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/io/readxl.ts",
+      "line": 409,
+      "function": "readXlsx",
+      "kind": "template",
+      "text": "Coercing numeric to date in ${where(row, col)}",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "io.readxl.coerce-numeric-to-date"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/io/readxl.ts",
+      "line": 412,
+      "function": "readXlsx",
+      "kind": "template",
+      "text": "Expecting date in ${where(row, col)}: got ${got}",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "io.readxl.expect-date-other"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/io/readxl.ts",
+      "line": 421,
+      "function": "readXlsx",
+      "kind": "template",
+      "text": "Expecting logical in ${where(row, col)}: got ${got}",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "io.readxl.expect-logical-other"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/io/stata-dta.ts",
+      "line": 453,
+      "function": "readStataDta",
+      "kind": "template",
+      "text": "${aliases === 1 ? \"an alias variable\" : ",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "io.stata.alias-variable-singular",
+        "io.stata.alias-variables-plural"
+      ],
+      "rationale": "Conditional/plural or composed branches are covered by the linked typed pattern IDs."
+    },
+    {
+      "file": "src/io/stata-dta.ts",
+      "line": 513,
+      "function": "readStataDta",
+      "kind": "template",
+      "text": "the strL references are written as in format 118 (2 + 6 bytes, as haven 2.5.5 writes format ${release}), not as Stata's documentation of ${release} says (3 + 5); read that way",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "io.stata.strl-format-release"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/internal/warnings.ts",
+      "line": 49,
+      "function": "currentHandler",
+      "kind": "variable",
+      "text": "source",
+      "classification": "non-warning-documentation",
+      "targetWarningIds": [],
+      "rationale": "JSDoc example token naming the handler source argument; no warning value is emitted here."
+    },
+    {
+      "file": "src/internal/warnings.ts",
+      "line": 146,
+      "function": "warn",
+      "kind": "variable",
+      "text": "message",
+      "classification": "non-warning-api-parameter",
+      "targetWarningIds": [],
+      "rationale": "The message parameter of warn(); this token is not a warning value."
+    },
+    {
+      "file": "src/optim/constrOptim.ts",
+      "line": 139,
+      "function": "constrOptim",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/optim/nlm.ts",
+      "line": 118,
+      "function": "nlm",
+      "kind": "literal",
+      "text": "gradient supplied is of the wrong length or mode, so ignored",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "optim.nlm.gradient-ignored"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/optim/optim.ts",
+      "line": 698,
+      "function": "optim",
+      "kind": "literal",
+      "text": "bounds can only be used with method L-BFGS-B (or Brent)",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "optim.optim.bounds-method"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/optim/optim.ts",
+      "line": 713,
+      "function": "optim",
+      "kind": "literal",
+      "text": "one-dimensional optimization by Nelder-Mead is unreliable:\\nuse \"Brent\" or optimize() directly",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "optim.optim.nelder-mead-1d"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/optim/optim.ts",
+      "line": 715,
+      "function": "optim",
+      "kind": "literal",
+      "text": "method L-BFGS-B uses 'factr' (and 'pgtol') instead of 'reltol' and 'abstol'",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "optim.optim.lbfgsb-control-ignored"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/optim/optim.ts",
+      "line": 747,
+      "function": "optim",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/optim/optim.ts",
+      "line": 762,
+      "function": "optim",
+      "kind": "literal",
+      "text": "NAs introduced by coercion to integer range",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "optim.optim.integer-range-na"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/meta/metabin.ts",
+      "line": 165,
+      "function": "metabin",
+      "kind": "literal",
+      "text": "Argument 'Q.Cochrane' only considered for Mantel-Haenszel method in combination with DerSimonian-Laird estimator.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "meta.metabin.q-cochrane-ignored"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/meta/metabin.ts",
+      "line": 166,
+      "function": "metabin",
+      "kind": "literal",
+      "text": "Note, no continuity correction considered for method = \"Peto\".",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "meta.metabin.peto-no-continuity-correction"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/meta/metaextra.ts",
+      "line": 172,
+      "function": "metaSubgroup",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/meta/metaother.ts",
+      "line": 139,
+      "function": "metacont",
+      "kind": "literal",
+      "text": "Note, studies with non-positive values for sd.e or sd.c get no weight in meta-analysis.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "meta.metacont.nonpositive-sd-e-c"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/meta/metaother.ts",
+      "line": 259,
+      "function": "metamean",
+      "kind": "literal",
+      "text": "NaNs produced",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "meta.nan-produced"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/meta/metaother.ts",
+      "line": 260,
+      "function": "metamean",
+      "kind": "literal",
+      "text": "Studies with non-positive standard deviation get no weight in meta-analysis.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "meta.metamean.nonpositive-sd"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/meta/rmaGlmm.ts",
+      "line": 237,
+      "function": "prepare",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/meta/rmaGlmm.ts",
+      "line": 242,
+      "function": "prepare",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/meta/rmaGlmm.ts",
+      "line": 251,
+      "function": "prepare",
+      "kind": "literal",
+      "text": "Studies with NAs omitted from model fitting.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "meta.rma-glmm.na-studies-omitted"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/meta/rmaGlmm.ts",
+      "line": 445,
+      "function": "rmaGlmm",
+      "kind": "variable",
+      "text": "m",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/meta/rmaGlmm.ts",
+      "line": 455,
+      "function": "rmaGlmm",
+      "kind": "literal",
+      "text": "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "meta.rma-glmm.umrs-nagq"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/meta/rmaGlmm.ts",
+      "line": 477,
+      "function": "rmaGlmm",
+      "kind": "variable",
+      "text": "m",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/meta/rmaGlmm.ts",
+      "line": 495,
+      "function": "rmaGlmm",
+      "kind": "literal",
+      "text": "Cannot fit saturated model (set 'verbose=TRUE' to obtain further details).",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "meta.rma-glmm.saturated-model-failed"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/meta/rmaGlmm.ts",
+      "line": 509,
+      "function": "rmaGlmm",
+      "kind": "variable",
+      "text": "m",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/meta/rmaMh.ts",
+      "line": 235,
+      "function": "prepare",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/meta/rmaMh.ts",
+      "line": 312,
+      "function": "finish",
+      "kind": "template",
+      "text": "${omitted} ${omitted === 1 ? \"study\" : \"studies\"} with NAs omitted from model fitting.",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "meta.rma-mh.one-study-na-omitted",
+        "meta.rma-mh.studies-na-omitted"
+      ],
+      "rationale": "Conditional/plural or composed branches are covered by the linked typed pattern IDs."
+    },
+    {
+      "file": "src/meta/rmaMh.ts",
+      "line": 313,
+      "function": "finish",
+      "kind": "literal",
+      "text": "Some yi/vi values are NA.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "meta.rma-mh.some-yi-vi-na"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/meta/rmaMv.ts",
+      "line": 555,
+      "function": "parseRandom",
+      "kind": "template",
+      "text": "There are rows/columns in the 'R' matrix for '${key}' for which there are no data.",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "meta.rma-mv.r-matrix-extra-levels"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/meta/rmaMv.ts",
+      "line": 570,
+      "function": "parseRandom",
+      "kind": "literal",
+      "text": "Argument 'R' specified, but list name(s) not in 'random'.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "meta.rma-mv.r-not-in-random"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/meta/rmaMv.ts",
+      "line": 1033,
+      "function": "rmaMv",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/meta/rmaMv.ts",
+      "line": 1040,
+      "function": "rmaMv",
+      "kind": "template",
+      "text": "${kAll - keepIdx.length} row${kAll - keepIdx.length === 1 ? \"\" : \"s\"} with NAs omitted from model fitting.",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "meta.rma-mv.one-row-na-omitted",
+        "meta.rma-mv.rows-na-omitted"
+      ],
+      "rationale": "Conditional/plural or composed branches are covered by the linked typed pattern IDs."
+    },
+    {
+      "file": "src/meta/rmaMv.ts",
+      "line": 1056,
+      "function": "rmaMv",
+      "kind": "literal",
+      "text": "There are outcomes with non-positive sampling variances.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "meta.rma-mv.nonpositive-sampling-variance"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/meta/rmaMv.ts",
+      "line": 1077,
+      "function": "rmaMv",
+      "kind": "template",
+      "text": "Single-level factor(s) found in 'random' argument. Corresponding 'sigma2' value(s) fixed to 0.",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "meta.rma-mv.single-level-random-factor"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/meta/rmaMv.ts",
+      "line": 1107,
+      "function": "rmaMv",
+      "kind": "literal",
+      "text": "Inner factor has only a single level, so fixed value of rho to 0.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "meta.rma-mv.inner-factor-single-level"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/meta/rmaRobust.ts",
+      "line": 396,
+      "function": "predictRmaMv",
+      "kind": "literal",
+      "text": "Arguments 'tau2.levels' and 'gamma2.levels' ignored when obtaining fitted values.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "meta.rma-robust.levels-ignored"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/meta/vcalc.ts",
+      "line": 160,
+      "function": "vcalc",
+      "kind": "template",
+      "text": "The var-cov matrix appears to be not positive definite in cluster ${label}.",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "meta.vcalc.nonpositive-definite-cluster"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/meta/vcalc.ts",
+      "line": 197,
+      "function": "vcalcRvars",
+      "kind": "template",
+      "text": "Arguments '${ignored.join(\",\")}' ignored for when 'rvars' is specified.",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "meta.vcalc.rvars-ignored-arguments"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/meta/vcalc.ts",
+      "line": 215,
+      "function": "vcalcRvars",
+      "kind": "template",
+      "text": "There are missing values in 'rvals' for cluster ${label}.",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "meta.vcalc.missing-rvals-cluster"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/meta/vcalc.ts",
+      "line": 217,
+      "function": "vcalcRvars",
+      "kind": "template",
+      "text": "The var-cov matrix appears to be not positive definite in cluster ${label}.",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "meta.vcalc.nonpositive-definite-cluster"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/models/anovaSequential.ts",
+      "line": 301,
+      "function": "anova",
+      "kind": "template",
+      "text": "models with response ${removed.map((r) => ",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.anova-sequential.removed-responses"
+      ],
+      "rationale": "Conditional/plural or composed branches are covered by the linked typed pattern IDs."
+    },
+    {
+      "file": "src/models/aovEz.ts",
+      "line": 318,
+      "function": "aovEz",
+      "kind": "template",
+      "text": "Missing values for ${missing.length} ID(s), which were removed before analysis:\\n${shown}",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.aov-ez.missing-ids"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/models/aovEz.ts",
+      "line": 461,
+      "function": "aovEz",
+      "kind": "template",
+      "text": "The Huynh-Feldt epsilon of ${term} is undefined (d - p GG <= 0)${correction === \"HF\" ? \": corrected with GG\" : \"\"}",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.aov-ez.hf-epsilon-undefined",
+        "models.aov-ez.hf-epsilon-undefined-corrected"
+      ],
+      "rationale": "Conditional/plural or composed branches are covered by the linked typed pattern IDs."
+    },
+    {
+      "file": "src/models/aovEz.ts",
+      "line": 471,
+      "function": "aovEz",
+      "kind": "template",
+      "text": "The error SSP matrix of ${term} is singular: no Mauchly test (the epsilons are still defined)",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.aov-ez.error-ssp-singular"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/models/aovEz.ts",
+      "line": 515,
+      "function": "aovEz",
+      "kind": "literal",
+      "text": "HF eps > 1 treated as 1",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.aov.hf-epsilon-clamped"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/aovStrata.ts",
+      "line": 194,
+      "function": "aovStrataFit",
+      "kind": "literal",
+      "text": "Error() model is singular",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.aov-strata.singular-error-model"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/aovTables.ts",
+      "line": 290,
+      "function": "modelTables",
+      "kind": "template",
+      "text": "non-factors ignored: ${nonFactor.join(\", \")}",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.aov-tables.non-factors-ignored"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/models/aovTables.ts",
+      "line": 321,
+      "function": "modelTables",
+      "kind": "literal",
+      "text": "Design is unbalanced - use se.contrast() for se's",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.aov.unbalanced-se"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/aovTables.ts",
+      "line": 354,
+      "function": "modelTablesStrata",
+      "kind": "template",
+      "text": "non-factors ignored: ${nonFactor.join(\", \")}",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.aov-tables.non-factors-ignored"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/models/aovTables.ts",
+      "line": 382,
+      "function": "modelTablesStrata",
+      "kind": "literal",
+      "text": "SEs for type 'means' are not implemented",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.aov.means-se-unimplemented"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/aovTables.ts",
+      "line": 383,
+      "function": "modelTablesStrata",
+      "kind": "literal",
+      "text": "Design is unbalanced - use se.contrast() for se's",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.aov.unbalanced-se"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/aovTables.ts",
+      "line": 544,
+      "function": "replications",
+      "kind": "template",
+      "text": "non-factors ignored: ${nonFactor.join(\", \")}",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.aov-tables.non-factors-ignored"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/models/betareg.ts",
+      "line": 542,
+      "function": "betaregFit",
+      "kind": "literal",
+      "text": "the Fisher scoring did not converge",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.fisher-scoring.non-convergence"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/bradleyterry.ts",
+      "line": 277,
+      "function": "btm",
+      "kind": "literal",
+      "text": "Player ability saturated - equivalent to fitting separate abilities.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.bradley-terry.saturated-abilities"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/bradleyterry.ts",
+      "line": 278,
+      "function": "btm",
+      "kind": "literal",
+      "text": "Ability modelled by predictors but no random effects",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.bradley-terry.predictors-no-random-effects"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/bradleyterry.ts",
+      "line": 316,
+      "function": "btm",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/bradleyterry.ts",
+      "line": 349,
+      "function": "btm",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/carAnova.ts",
+      "line": 131,
+      "function": "Anova",
+      "kind": "literal",
+      "text": "the model contains only an intercept: Type III test substituted",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.car-anova.intercept-type3"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/clm.ts",
+      "line": 444,
+      "function": "clmFit",
+      "kind": "literal",
+      "text": "an intercept is needed and assumed in 'formula'",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.clm.intercept-assumed"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/clm.ts",
+      "line": 617,
+      "function": "clmFit",
+      "kind": "template",
+      "text": "(-1) ${message}${fit.status === 1 ? \" \\nIn addition: iteration limit reached\" : \"\"}",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.clm.iteration-warning",
+        "models.clm.iteration-limit-warning"
+      ],
+      "rationale": "Conditional/plural or composed branches are covered by the linked typed pattern IDs."
+    },
+    {
+      "file": "src/models/clm.ts",
+      "line": 618,
+      "function": "clmFit",
+      "kind": "variable",
+      "text": "relativeNotMet",
+      "classification": "branch-selector",
+      "targetWarningIds": [
+        "models.clm.singular-hessian",
+        "models.clm.singular-hessian-relative-not-met"
+      ],
+      "rationale": "Boolean selector chooses one of two fixed warning strings; it is not displayed."
+    },
+    {
+      "file": "src/models/clm.ts",
+      "line": 661,
+      "function": "clmFit",
+      "kind": "variable",
+      "text": "message",
+      "classification": "variable-held-fixed-warning",
+      "targetWarningIds": [
+        "models.clm.non-increasing-thresholds"
+      ],
+      "rationale": "Variable holds a fixed warning emitted when thresholds are not increasing."
+    },
+    {
+      "file": "src/models/clm.ts",
+      "line": 1035,
+      "function": "clmPredictRows",
+      "kind": "literal",
+      "text": "se.fit and interval set to FALSE for type = 'class'",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.clm.class-se-interval-disabled"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/clm.ts",
+      "line": 1036,
+      "function": "clmPredictRows",
+      "kind": "literal",
+      "text": "predictions from column rank-deficient fit may be misleading",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.clm.rank-deficient-prediction"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/clm.ts",
+      "line": 1374,
+      "function": "clmConfint",
+      "kind": "template",
+      "text": "the profile of ${c.label} does not reach the ${dir > 0 ? \"upper\" : \"lower\"} limit",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.clm.profile-upper-limit",
+        "models.clm.profile-lower-limit"
+      ],
+      "rationale": "Conditional/plural or composed branches are covered by the linked typed pattern IDs."
+    },
+    {
+      "file": "src/models/clm.ts",
+      "line": 1463,
+      "function": "ordinalTestTable",
+      "kind": "template",
+      "text": "${term}: ${(e as Error).message}",
+      "classification": "intentional-passthrough",
+      "targetWarningIds": [],
+      "rationale": "Arbitrary exception text is prefixed with a term; partial translation could corrupt runtime/user text, so it remains unchanged."
+    },
+    {
+      "file": "src/models/clmm.ts",
+      "line": 710,
+      "function": "clmmFit",
+      "kind": "literal",
+      "text": "a variance parameter is at its bound 0; it is left out of the covariance",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.clmm.variance-bound-zero"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/clogit.ts",
+      "line": 297,
+      "function": "clogit",
+      "kind": "literal",
+      "text": "Ran out of iterations and did not converge",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.survival.iteration-nonconvergence"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/competingRisks.ts",
+      "line": 211,
+      "function": "cuminc",
+      "kind": "template",
+      "text": "${omitted} cases omitted due to missing values",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.competing-risks.omitted-cases"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/models/coxZph.ts",
+      "line": 154,
+      "function": "transformTimes",
+      "kind": "literal",
+      "text": "NaNs produced",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "meta.nan-produced"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/coxme.ts",
+      "line": 808,
+      "function": "fitCoxme",
+      "kind": "variable",
+      "text": "wm",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/coxme.ts",
+      "line": 1006,
+      "function": "fitCoxme",
+      "kind": "literal",
+      "text": "the maximisation of the integrated likelihood did not converge",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.coxme.integrated-likelihood-nonconvergence"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/coxme.ts",
+      "line": 1023,
+      "function": "fitCoxme",
+      "kind": "template",
+      "text": "Loglik converged before variable  ${fit.diverging.map((j) => j + 1).join(\",\")} ; coefficient may be infinite. ",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.coxph.infinite-coefficient-list"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/models/coxme.ts",
+      "line": 1025,
+      "function": "fitCoxme",
+      "kind": "literal",
+      "text": "Ran out of iterations and did not converge",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.survival.iteration-nonconvergence"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/coxme.ts",
+      "line": 1026,
+      "function": "fitCoxme",
+      "kind": "literal",
+      "text": "the Newton-Raphson iterations did not converge: a coefficient may be infinite",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.newton-raphson.non-convergence"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/coxme.ts",
+      "line": 1060,
+      "function": "fitCoxme",
+      "kind": "template",
+      "text": "Loglik converged before variable  ${flagged.join(\",\")} ; coefficient may be infinite. ",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.coxph.infinite-coefficient-list"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/models/coxph.ts",
+      "line": 1331,
+      "function": "fitCoxph",
+      "kind": "literal",
+      "text": "cluster specified with robust=FALSE, cluster ignored",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.coxph.cluster-ignored-robust-false"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/coxph.ts",
+      "line": 1559,
+      "function": "fitCoxph",
+      "kind": "literal",
+      "text": "Ran out of iterations and did not converge",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.survival.iteration-nonconvergence"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/coxph.ts",
+      "line": 1561,
+      "function": "fitCoxph",
+      "kind": "literal",
+      "text": "one or more coefficients may be infinite",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.coxph.infinite-coefficients"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/coxph.ts",
+      "line": 1579,
+      "function": "fitCoxph",
+      "kind": "template",
+      "text": "Loglik converged before variable  ${flagged.join(\",\")} ; ${what} may be infinite. ",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.coxph.infinite-coefficient-kind"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/models/emmeans.ts",
+      "line": 1380,
+      "function": "biasOf",
+      "kind": "variable",
+      "text": "NO_SIGMA",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.emmeans.no-valid-sigma"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/models/emmeans.ts",
+      "line": 1385,
+      "function": "biasOf",
+      "kind": "variable",
+      "text": "RECYCLE",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.emmeans.recycle-length"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/models/formula.ts",
+      "line": 602,
+      "function": "termsOf",
+      "kind": "literal",
+      "text": "the response appeared on the right-hand side and was dropped",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.formula.response-dropped"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/formula.ts",
+      "line": 603,
+      "function": "termsOf",
+      "kind": "template",
+      "text": "problem with term ${responseTerm + 1} in model.matrix: no columns are assigned",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.formula.term-no-columns"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/models/formulaExpr.ts",
+      "line": 262,
+      "function": "exprVariables",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/formulaExpr.ts",
+      "line": 939,
+      "function": "evalSpline",
+      "kind": "template",
+      "text": "'df' was too small; have used ${used}",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.formula-expr.df-too-small"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/models/gee.ts",
+      "line": 839,
+      "function": "geeglmFit",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/gee.ts",
+      "line": 841,
+      "function": "geeglmFit",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/gee.ts",
+      "line": 879,
+      "function": "geeglmFit",
+      "kind": "literal",
+      "text": "geeglm did not converge in ",
+      "classification": "concatenated-source-fragment",
+      "targetWarningIds": [
+        "models.gee.nonconvergence-iterations"
+      ],
+      "rationale": "Source literal is part of a runtime warning assembled by concatenation; linked typed pattern translates the complete message."
+    },
+    {
+      "file": "src/models/glm.ts",
+      "line": 484,
+      "function": "irls",
+      "kind": "template",
+      "text": "no observations informative at iteration ${iter}",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.glm.no-informative-observations"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/models/glm.ts",
+      "line": 500,
+      "function": "irls",
+      "kind": "template",
+      "text": "non-finite coefficients at iteration ${iter}",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.glm.nonfinite-coefficients-iteration"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/models/glm.ts",
+      "line": 512,
+      "function": "irls",
+      "kind": "literal",
+      "text": "step size truncated due to divergence",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "optim.glm.irls-step-divergence"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/glm.ts",
+      "line": 526,
+      "function": "irls",
+      "kind": "literal",
+      "text": "step size truncated: out of bounds",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "optim.glm.irls-step-out-of-bounds"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/glm.ts",
+      "line": 551,
+      "function": "irls",
+      "kind": "literal",
+      "text": "step size truncated due to increasing deviance",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "optim.glm.irls-step-increasing-deviance"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/glm.ts",
+      "line": 561,
+      "function": "irls",
+      "kind": "literal",
+      "text": "inner loop 3; cannot correct step size",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "optim.glm.irls-inner-loop-3"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/glm.ts",
+      "line": 599,
+      "function": "irls",
+      "kind": "literal",
+      "text": "glm.fit: the linear predictor was still changing at convergence: the data may be separated (no finite maximum likelihood estimates)",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "optim.glm.separation-at-convergence"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/glm.ts",
+      "line": 639,
+      "function": "finalWarnings",
+      "kind": "literal",
+      "text": "glm.fit: algorithm did not converge",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "optim.glm-fit.non-convergence"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/glm.ts",
+      "line": 640,
+      "function": "finalWarnings",
+      "kind": "literal",
+      "text": "glm.fit: algorithm stopped at boundary value",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "optim.glm.boundary-stop"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/glm.ts",
+      "line": 642,
+      "function": "finalWarnings",
+      "kind": "literal",
+      "text": "glm.fit: fitted probabilities numerically 0 or 1 occurred",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "optim.glm-fit.probabilities-boundary"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/glm.ts",
+      "line": 644,
+      "function": "finalWarnings",
+      "kind": "literal",
+      "text": "glm.fit: fitted rates numerically 0 occurred",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "optim.glm-fit.rates-zero"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/glm.ts",
+      "line": 951,
+      "function": "fitModel",
+      "kind": "variable",
+      "text": "m",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/glm.ts",
+      "line": 964,
+      "function": "fitModel",
+      "kind": "variable",
+      "text": "m",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/glm.ts",
+      "line": 966,
+      "function": "fitModel",
+      "kind": "literal",
+      "text": "fitting to calculate the null deviance did not converge -- increase 'maxit'?",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "optim.glm.null-deviance-nonconvergence"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/glmAnova.ts",
+      "line": 88,
+      "function": "rowOf",
+      "kind": "variable",
+      "text": "m",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/glmAnova.ts",
+      "line": 181,
+      "function": "glmAnovaScaled",
+      "kind": "literal",
+      "text": "tests made without re-estimating 'theta'",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.glm-anova.theta-not-reestimated"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/glmAnova.ts",
+      "line": 257,
+      "function": "glmAnovaScaled",
+      "kind": "template",
+      "text": "model ${i + 1} has not converged: its deviance is not that of the maximum likelihood fit",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.glm-anova.model-nonconvergence"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/models/glmAnova.ts",
+      "line": 261,
+      "function": "glmAnovaScaled",
+      "kind": "variable",
+      "text": "m",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/glmAnova.ts",
+      "line": 281,
+      "function": "glmAnovaScaled",
+      "kind": "template",
+      "text": "using F test with a '${fam.family}' family is inappropriate",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.glm-anova.f-test-family-inappropriate"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/models/glmFamily.ts",
+      "line": 144,
+      "function": "sqrtWarn",
+      "kind": "literal",
+      "text": "NaNs produced",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "meta.nan-produced"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/glmFamily.ts",
+      "line": 153,
+      "function": "logWarn",
+      "kind": "literal",
+      "text": "NaNs produced",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "meta.nan-produced"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/glmFamily.ts",
+      "line": 667,
+      "function": "prepareResponse",
+      "kind": "literal",
+      "text": "non-integer counts in a binomial glm!",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.glm-family.noninteger-binomial-counts"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/glmFamily.ts",
+      "line": 694,
+      "function": "prepareResponse",
+      "kind": "literal",
+      "text": "non-integer #successes in a binomial glm!",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.glm-family.noninteger-binomial-successes"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/glmFamily.ts",
+      "line": 759,
+      "function": "familyAic",
+      "kind": "template",
+      "text": "non-integer x = ${y[i]!.toFixed(6)}",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.glm-family.noninteger-poisson-response"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/models/glmNb.ts",
+      "line": 794,
+      "function": "glmNb",
+      "kind": "variable",
+      "text": "m",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/glmNb.ts",
+      "line": 796,
+      "function": "glmNb",
+      "kind": "variable",
+      "text": "NO_OVERDISPERSION",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.glm-nb.no-overdispersion"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/models/glmNb.ts",
+      "line": 798,
+      "function": "glmNb",
+      "kind": "literal",
+      "text": "alternation limit reached",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.glm-nb.alternation-limit"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/glmer.ts",
+      "line": 698,
+      "function": "fitGlmer",
+      "kind": "variable",
+      "text": "m",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/glmer.ts",
+      "line": 699,
+      "function": "fitGlmer",
+      "kind": "variable",
+      "text": "m",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/glmer.ts",
+      "line": 708,
+      "function": "fitGlmer",
+      "kind": "variable",
+      "text": "SEPARATION_WARNING",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.glmer.separation-warning"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/models/glmer.ts",
+      "line": 716,
+      "function": "fitGlmer",
+      "kind": "variable",
+      "text": "VCOV_FALLBACK",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.glmer.vcov-fallback"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/models/glmerStructure.ts",
+      "line": 162,
+      "function": "glmerStructure",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/glmnet.ts",
+      "line": 771,
+      "function": "glmnetScalar",
+      "kind": "variable",
+      "text": "pastPmax",
+      "classification": "dynamic-warning-reference",
+      "targetWarningIds": [
+        "models.glmnet.pmax-exceeded"
+      ],
+      "rationale": "Helper/variable constructs the warning text; target IDs identify exact or typed-pattern translations."
+    },
+    {
+      "file": "src/models/glmnet.ts",
+      "line": 1157,
+      "function": "glmnetMultinomial",
+      "kind": "variable",
+      "text": "pastPmax",
+      "classification": "dynamic-warning-reference",
+      "targetWarningIds": [
+        "models.glmnet.pmax-exceeded"
+      ],
+      "rationale": "Helper/variable constructs the warning text; target IDs identify exact or typed-pattern translations."
+    },
+    {
+      "file": "src/models/glmnet.ts",
+      "line": 1345,
+      "function": "cvGlmnetMultinomial",
+      "kind": "literal",
+      "text": "Only deviance, class, mse, mae available as type.measure for Multinomial models; deviance used instead",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.glmnet.multinomial-measure"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/glmnet.ts",
+      "line": 1361,
+      "function": "cvGlmnetMultinomial",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/glmnet.ts",
+      "line": 1374,
+      "function": "cvGlmnetMultinomial",
+      "kind": "variable",
+      "text": "GROUPED_ENFORCED",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.glmnet.grouped-enforced"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/models/glmnet.ts",
+      "line": 1482,
+      "function": "cvGlmnet",
+      "kind": "literal",
+      "text": "Only mse, deviance, mae available as type.measure for Gaussian models; mse used instead",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.glmnet.gaussian-measure"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/glmnet.ts",
+      "line": 1485,
+      "function": "cvGlmnet",
+      "kind": "literal",
+      "text": "Only deviance, mse, mae available as type.measure for Poisson models; deviance used instead",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.glmnet.poisson-measure"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/glmnet.ts",
+      "line": 1500,
+      "function": "cvGlmnet",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/glmnet.ts",
+      "line": 1514,
+      "function": "cvGlmnet",
+      "kind": "literal",
+      "text": "Too few (< 10) observations per fold for type.measure='auc' in cv.lognet; changed to type.measure='deviance'. Alternatively, use smaller value for nfolds",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.glmnet.auc-fold-size"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/glmnet.ts",
+      "line": 1523,
+      "function": "cvGlmnet",
+      "kind": "variable",
+      "text": "GROUPED_ENFORCED",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.glmnet.grouped-enforced"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/models/lm.ts",
+      "line": 214,
+      "function": "lmFormulaFit",
+      "kind": "variable",
+      "text": "PERFECT_FIT",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.lm.perfect-fit"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/models/lmerAnova.ts",
+      "line": 159,
+      "function": "anovaOfFit",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/lmerAnova.ts",
+      "line": 286,
+      "function": "compareModels",
+      "kind": "literal",
+      "text": "failed to find model names, assigning generic names",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.lmer-anova.generic-names"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/lmerAnova.ts",
+      "line": 294,
+      "function": "compareModels",
+      "kind": "literal",
+      "text": "some models fit with REML = TRUE, some not",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.lmer-anova.mixed-reml"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/lmerTest.ts",
+      "line": 286,
+      "function": "fTestOf",
+      "kind": "literal",
+      "text": "Contrast is rank deficient and test may be affected",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.lmer-test.rank-deficient-contrast"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/lmerTest.ts",
+      "line": 566,
+      "function": "lmerContest",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/metaAnalysis.ts",
+      "line": 1016,
+      "function": "escalc",
+      "kind": "literal",
+      "text": "Cannot estimate the sampling variance when ni <= 3.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.meta-analysis.variance-ni-small"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/metaAnalysis.ts",
+      "line": 1115,
+      "function": "escalc",
+      "kind": "literal",
+      "text": "Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.meta-analysis.infinite-yi-vi-recoded"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/metaAnalysis.ts",
+      "line": 1238,
+      "function": "escalcCounts",
+      "kind": "literal",
+      "text": "Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.meta-analysis.infinite-yi-vi-recoded"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/metaAnalysis.ts",
+      "line": 1827,
+      "function": "regtest",
+      "kind": "literal",
+      "text": "NaNs produced",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "meta.nan-produced"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/mixedBoot.ts",
+      "line": 324,
+      "function": "bootInterval",
+      "kind": "literal",
+      "text": "NaNs produced",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "meta.nan-produced"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/mixedBoot.ts",
+      "line": 338,
+      "function": "bootInterval",
+      "kind": "variable",
+      "text": "EXTREME_ORDER_WARNING",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.mixed-bootstrap.extreme-order-statistics"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/models/mixedBoot.ts",
+      "line": 341,
+      "function": "bootInterval",
+      "kind": "literal",
+      "text": "NaNs produced",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "meta.nan-produced"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/mixedConfint.ts",
+      "line": 212,
+      "function": "selectParameters",
+      "kind": "template",
+      "text": "Nothing selected by 'which=\"${String(item)}\"'",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.mixed-confint.nothing-selected"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/models/mixedConfint.ts",
+      "line": 509,
+      "function": "profileIntervals",
+      "kind": "literal",
+      "text": "NAs detected in profiling",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.mixed-confint.profile-na"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/mixedConfint.ts",
+      "line": 526,
+      "function": "profileIntervals",
+      "kind": "literal",
+      "text": "NAs detected in profiling",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.mixed-confint.profile-na"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/mixedConfint.ts",
+      "line": 537,
+      "function": "profileIntervals",
+      "kind": "literal",
+      "text": "NAs detected in profiling",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.mixed-confint.profile-na"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/mixedConfint.ts",
+      "line": 555,
+      "function": "finish",
+      "kind": "literal",
+      "text": "NaNs produced",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "meta.nan-produced"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/mixedConfint.ts",
+      "line": 635,
+      "function": "confintLmerImpl",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/mixedConfint.ts",
+      "line": 762,
+      "function": "confintGlmer",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/mixedConfint.ts",
+      "line": 843,
+      "function": "confintGlmer",
+      "kind": "literal",
+      "text": "the profile interval of the dispersion (.sigma) is not computed",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.mixed-confint.dispersion-profile-unavailable"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/mixedPredict.ts",
+      "line": 466,
+      "function": "predictModel",
+      "kind": "variable",
+      "text": "SE_WARNING",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.mixed-predict.se-approximation"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/models/mixedSimulate.ts",
+      "line": 352,
+      "function": "parameters",
+      "kind": "literal",
+      "text": "some parameters not specified in setParams()",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.mixed-simulate.parameters-unspecified"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/mle.ts",
+      "line": 145,
+      "function": "mle",
+      "kind": "literal",
+      "text": "start values do not satisfy constraints",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.mle.start-outside-constraints"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/mle.ts",
+      "line": 152,
+      "function": "mle",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/modelMatrix.ts",
+      "line": 420,
+      "function": "design",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/modelMatrix.ts",
+      "line": 421,
+      "function": "design",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/multinom.ts",
+      "line": 303,
+      "function": "multinomFit",
+      "kind": "template",
+      "text": "group ‘${levels[k]}’ is empty",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.multinom.empty-group"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/models/multinom.ts",
+      "line": 312,
+      "function": "multinomFit",
+      "kind": "template",
+      "text": "group ‘${levels[k]}’ has only rows of weight 0: its coefficients are not identified",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.multinom.zero-weight-group"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/models/multinom.ts",
+      "line": 334,
+      "function": "multinomFit",
+      "kind": "template",
+      "text": "design appears to be rank-deficient, so dropping some coefs: ${dropped.join(\", \")}",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.multinom.rank-deficient-design"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/models/multinom.ts",
+      "line": 374,
+      "function": "multinomFit",
+      "kind": "literal",
+      "text": "fitted probabilities numerically 0 or 1 occurred: the maximum of the likelihood does not exist (separated data)",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.multinom.separation-no-maximum"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/multinom.ts",
+      "line": 375,
+      "function": "multinomFit",
+      "kind": "literal",
+      "text": "the Newton iterations did not converge: the maximum of the likelihood may not exist (separated data)",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.multinom.newton-nonconvergence"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/nls.ts",
+      "line": 1206,
+      "function": "nlsConfint",
+      "kind": "literal",
+      "text": "confidence intervals are unavailable for an exact fit",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.nls.exact-fit-ci-unavailable"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/nls.ts",
+      "line": 1211,
+      "function": "nlsConfint",
+      "kind": "literal",
+      "text": "profile confidence limits are unavailable for parameter '",
+      "classification": "concatenated-source-fragment",
+      "targetWarningIds": [
+        "models.nls.profile-limits-unavailable"
+      ],
+      "rationale": "Source literal is part of a runtime warning assembled by concatenation; linked typed pattern translates the complete message."
+    },
+    {
+      "file": "src/models/nls.ts",
+      "line": 1217,
+      "function": "nlsConfint",
+      "kind": "literal",
+      "text": "profile confidence limit could not be found for '",
+      "classification": "concatenated-source-fragment",
+      "targetWarningIds": [
+        "models.nls.profile-limit-not-found"
+      ],
+      "rationale": "Source literal is part of a runtime warning assembled by concatenation; linked typed pattern translates the complete message."
+    },
+    {
+      "file": "src/models/polr.ts",
+      "line": 1227,
+      "function": "polrConfint",
+      "kind": "template",
+      "text": "profile confidence limit could not be found for '${names[index]}'",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.nls.profile-limit-not-found"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/models/rlm.ts",
+      "line": 952,
+      "function": "rlmFit",
+      "kind": "literal",
+      "text": "more than half of the observations lie exactly on the fitted line; scale and inference are undefined",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.rlm.majority-exact-fit"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/rlm.ts",
+      "line": 953,
+      "function": "rlmFit",
+      "kind": "literal",
+      "text": "'rlm' failed to converge in ",
+      "classification": "concatenated-source-fragment",
+      "targetWarningIds": [
+        "models.rlm.nonconvergence-steps"
+      ],
+      "rationale": "Source literal is part of a runtime warning assembled by concatenation; linked typed pattern translates the complete message."
+    },
+    {
+      "file": "src/models/rmst2.ts",
+      "line": 467,
+      "function": "rmst2",
+      "kind": "variable",
+      "text": "INVALID_STATUS",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.survreg.invalid-status-na"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/models/rq.ts",
+      "line": 760,
+      "function": "rqFit",
+      "kind": "literal",
+      "text": "quantile regression did not converge within the iteration limit",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.rq.nonconvergence-limit"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/rq.ts",
+      "line": 761,
+      "function": "rqFit",
+      "kind": "variable",
+      "text": "NONUNIQUE",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.rq.nonunique-solution"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/models/splines.ts",
+      "line": 203,
+      "function": "makeBasis",
+      "kind": "literal",
+      "text": "all interior knots match left boundary knot",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.splines.all-knots-left-boundary"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/splines.ts",
+      "line": 209,
+      "function": "makeBasis",
+      "kind": "template",
+      "text": "'df' was too small; have used ${kind === \"ns\" ? 1 + (intercept ? 1 : 0) : degree + (intercept ? 1 : 0)}",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.formula-expr.df-too-small"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/models/splines.ts",
+      "line": 230,
+      "function": "makeBasis",
+      "kind": "template",
+      "text": "all interior knots match ${side === 0 ? \"left\" : \"right\"} boundary knot",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.splines.all-knots-left-boundary",
+        "models.splines.interior-knots-right-boundary"
+      ],
+      "rationale": "Conditional/plural or composed branches are covered by the linked typed pattern IDs."
+    },
+    {
+      "file": "src/models/splines.ts",
+      "line": 238,
+      "function": "makeBasis",
+      "kind": "literal",
+      "text": "shoving 'interior' knots matching boundary knots to inside",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.splines.shoved-boundary-knots"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/splines.ts",
+      "line": 247,
+      "function": "makeBasis",
+      "kind": "literal",
+      "text": "some 'x' values beyond boundary knots may cause ill-conditioned bases",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.splines.outside-boundary-knots"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/step.ts",
+      "line": 404,
+      "function": "perfectFitCheck",
+      "kind": "literal",
+      "text": "attempting model selection on an essentially perfect fit is nonsense",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.step.perfect-fit-selection"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/step.ts",
+      "line": 409,
+      "function": "addWarnings",
+      "kind": "variable",
+      "text": "m",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/step.ts",
+      "line": 478,
+      "function": "dropRows",
+      "kind": "variable",
+      "text": "m",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/models/step.ts",
+      "line": 501,
+      "function": "addRows",
+      "kind": "template",
+      "text": "using the ${complete.length}/${rows.length} rows from a combined fit",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.step.combined-fit-rows"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/models/step.ts",
+      "line": 627,
+      "function": "drop1",
+      "kind": "template",
+      "text": "F test assumes 'quasi${fit.family}' family",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.step.drop1-quasi-family"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/models/step.ts",
+      "line": 663,
+      "function": "add1",
+      "kind": "template",
+      "text": "F test assumes quasi${fit.family} family",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.step.add1-quasi-family"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/models/survival.ts",
+      "line": 843,
+      "function": "survfitArrays",
+      "kind": "variable",
+      "text": "INFINITE_RMEAN",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.survival.infinite-restricted-mean"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/models/survivalFormula.ts",
+      "line": 136,
+      "function": "survValues",
+      "kind": "variable",
+      "text": "INVALID_STATUS",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.survreg.invalid-status-na"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/models/survreg.ts",
+      "line": 1242,
+      "function": "survregArraysAsIs",
+      "kind": "literal",
+      "text": "Invalid status value, converted to NA",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.survreg.invalid-status-na"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/survreg.ts",
+      "line": 1246,
+      "function": "survregArraysAsIs",
+      "kind": "literal",
+      "text": "Invalid interval: start > stop, NA created",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.survreg.invalid-interval-na"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/survreg.ts",
+      "line": 1255,
+      "function": "survregArraysAsIs",
+      "kind": "literal",
+      "text": "Invalid interval: start > stop, NA created",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "models.survreg.invalid-interval-na"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/models/survreg.ts",
+      "line": 1279,
+      "function": "survregArraysAsIs",
+      "kind": "literal",
+      "text": "NaNs produced",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "meta.nan-produced"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/agreement.ts",
+      "line": 477,
+      "function": "alphaWarnings",
+      "kind": "literal",
+      "text": "Item =  had no variance and was deleted but still is counted in the score",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.agreement.constant-item"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/ansariTest.ts",
+      "line": 158,
+      "function": "ansariTest",
+      "kind": "literal",
+      "text": "cannot compute exact p-value with ties",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.ansari.exact-p-ties"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/ansariTest.ts",
+      "line": 160,
+      "function": "ansariTest",
+      "kind": "literal",
+      "text": "cannot compute exact confidence interval with ties",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.ansari.exact-ci-ties"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/ansariTest.ts",
+      "line": 311,
+      "function": "exactInterval",
+      "kind": "literal",
+      "text": "cannot compute confidence set, returning NA",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.ansari.no-confidence-set"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/ansariTest.ts",
+      "line": 330,
+      "function": "exactInterval",
+      "kind": "literal",
+      "text": "samples differ in location: cannot compute confidence set, returning NA",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.ansari.location-difference-no-set"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/ansariTest.ts",
+      "line": 383,
+      "function": "normalInterval",
+      "kind": "literal",
+      "text": "cannot compute asymptotic confidence set or estimator",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.ansari.no-asymptotic-set-estimate"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/ansariTest.ts",
+      "line": 391,
+      "function": "normalInterval",
+      "kind": "literal",
+      "text": "samples differ in location: cannot compute confidence set, returning NA",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.ansari.location-difference-no-set"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/ansariTest.ts",
+      "line": 401,
+      "function": "normalInterval",
+      "kind": "literal",
+      "text": "samples differ in location: cannot compute confidence set, returning NA",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.ansari.location-difference-no-set"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/ansariTest.ts",
+      "line": 410,
+      "function": "normalInterval",
+      "kind": "literal",
+      "text": "cannot compute estimate, returning NA",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.ansari.no-estimate"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/blandAltmanMore.ts",
+      "line": 203,
+      "function": "blandAltmanRegression",
+      "kind": "literal",
+      "text": "the standard deviation of the differences is not positive at some of the means: the limits cross there",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.bland-altman.nonpositive-sd"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/blandAltmanMore.ts",
+      "line": 503,
+      "function": "blandAltmanRepeated",
+      "kind": "literal",
+      "text": "the between-subject variance of the differences is negative: set to 0",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.bland-altman.negative-between-variance"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/chisqTest.ts",
+      "line": 430,
+      "function": "contingency",
+      "kind": "literal",
+      "text": "cannot compute simulated p-value with zero marginals",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.chisq.zero-marginal-simulation"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/ciCoords.ts",
+      "line": 147,
+      "function": "ciCoords",
+      "kind": "literal",
+      "text": "ci.coords() of a ROC curve with AUC == 1 is always a null interval and can be misleading.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.roc.coords-perfect-auc"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/ciCoords.ts",
+      "line": 188,
+      "function": "ciCoords",
+      "kind": "literal",
+      "text": "NA value(s) produced during bootstrap were ignored.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.roc.bootstrap-na-ignored"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/effectSize.ts",
+      "line": 118,
+      "function": "standardizedDifference",
+      "kind": "variable",
+      "text": "TWO_VALUES_WARNING",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "htest.effect-size.two-unique-values"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/htest/effectSize.ts",
+      "line": 119,
+      "function": "standardizedDifference",
+      "kind": "variable",
+      "text": "NA_WARNING",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "htest.effect-size.missing-values"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/htest/fisherTest.ts",
+      "line": 167,
+      "function": "fisherTest",
+      "kind": "template",
+      "text": "'x' has been rounded to integer: ${rounding}",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "htest.fisher.rounded-counts"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/htest/free1way.ts",
+      "line": 678,
+      "function": "free1way",
+      "kind": "literal",
+      "text": "incompatible length of argument 'mu' in free1way",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.free1way.mu-length"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/free1way.ts",
+      "line": 742,
+      "function": "free1way",
+      "kind": "literal",
+      "text": "the penalised likelihood is flat or unbounded where two steps meet: the estimate depends on the optimiser (as R's)",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.free1way.penalized-flat-unbounded"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/free1way.ts",
+      "line": 746,
+      "function": "free1way",
+      "kind": "literal",
+      "text": "the estimate is not finite (the groups are separated)",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.free1way.separated-groups"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/free1way.ts",
+      "line": 832,
+      "function": "free1way",
+      "kind": "literal",
+      "text": "cannot compute exact permutation distribution in free1way",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.free1way.exact-permutation-unavailable"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/free1way.ts",
+      "line": 835,
+      "function": "free1way",
+      "kind": "literal",
+      "text": "cannot compute exact permutation distribution in free1way",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.free1way.exact-permutation-unavailable"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/iccPsych.ts",
+      "line": 538,
+      "function": "ICC",
+      "kind": "literal",
+      "text": "essentially perfect fit for ‘1’: summary may be unreliable",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.icc.perfect-fit"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/mcreg.ts",
+      "line": 1152,
+      "function": "mcreg",
+      "kind": "variable",
+      "text": "noConvergence",
+      "classification": "dynamic-warning-reference",
+      "targetWarningIds": [
+        "htest.mcreg.nonconvergence-iterations"
+      ],
+      "rationale": "Helper/variable constructs the warning text; target IDs identify exact or typed-pattern translations."
+    },
+    {
+      "file": "src/htest/mcreg.ts",
+      "line": 1196,
+      "function": "mcreg",
+      "kind": "variable",
+      "text": "noConvergence",
+      "classification": "dynamic-warning-reference",
+      "targetWarningIds": [
+        "htest.mcreg.nonconvergence-iterations"
+      ],
+      "rationale": "Helper/variable constructs the warning text; target IDs identify exact or typed-pattern translations."
+    },
+    {
+      "file": "src/htest/mcreg.ts",
+      "line": 1267,
+      "function": "mcreg",
+      "kind": "literal",
+      "text": "the Passing-Bablok interval is not defined for so few points: its limits are -Inf and Inf",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.mcreg.passing-bablok-too-few-points"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/multiclassRoc.ts",
+      "line": 142,
+      "function": "multiclassRoc",
+      "kind": "variable",
+      "text": "m",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/htest/multiclassRoc.ts",
+      "line": 153,
+      "function": "multiclassRoc",
+      "kind": "template",
+      "text": "You did not provide decision values for the following classes: ${noScores.join(\", \")}.",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "htest.multiclass-roc.missing-decision-values"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/htest/multiclassRoc.ts",
+      "line": 155,
+      "function": "multiclassRoc",
+      "kind": "template",
+      "text": "The following classes were not found in 'response': ${notClasses.join(\", \")}.",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "htest.multiclass-roc.unknown-response-classes"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/htest/normalityTests.ts",
+      "line": 126,
+      "function": "cvmTest",
+      "kind": "literal",
+      "text": "p-value is smaller than 7.37e-10, cannot be computed more accurately",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.normality.pvalue-floor"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/pairwise.ts",
+      "line": 247,
+      "function": "pairwiseWilcoxTest",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/htest/pairwise.ts",
+      "line": 312,
+      "function": "pairwisePropTest",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/htest/polycor.ts",
+      "line": 517,
+      "function": "polychor",
+      "kind": "variable",
+      "text": "removedWarning",
+      "classification": "dynamic-warning-reference",
+      "targetWarningIds": [
+        "htest.polycor.one-row-zero-marginal",
+        "htest.polycor.rows-zero-marginals",
+        "htest.polycor.one-column-zero-marginal",
+        "htest.polycor.columns-zero-marginals"
+      ],
+      "rationale": "Helper/variable constructs the warning text; target IDs identify exact or typed-pattern translations."
+    },
+    {
+      "file": "src/htest/polycor.ts",
+      "line": 523,
+      "function": "polychor",
+      "kind": "variable",
+      "text": "removedWarning",
+      "classification": "dynamic-warning-reference",
+      "targetWarningIds": [
+        "htest.polycor.one-row-zero-marginal",
+        "htest.polycor.rows-zero-marginals",
+        "htest.polycor.one-column-zero-marginal",
+        "htest.polycor.columns-zero-marginals"
+      ],
+      "rationale": "Helper/variable constructs the warning text; target IDs identify exact or typed-pattern translations."
+    },
+    {
+      "file": "src/htest/polycor.ts",
+      "line": 529,
+      "function": "polychor",
+      "kind": "literal",
+      "text": "the table has fewer than 2 rows",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.polycor.fewer-than-two-rows"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/polycor.ts",
+      "line": 530,
+      "function": "polychor",
+      "kind": "literal",
+      "text": "the table has fewer than 2 columns",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.polycor.fewer-than-two-columns"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/polycor.ts",
+      "line": 560,
+      "function": "polychor",
+      "kind": "variable",
+      "text": "inadmissibleWarning",
+      "classification": "dynamic-warning-reference",
+      "targetWarningIds": [
+        "htest.polycor.inadmissible-positive-correlation",
+        "htest.polycor.inadmissible-negative-correlation",
+        "htest.polycor.initial-correlation-bounded"
+      ],
+      "rationale": "Helper/variable constructs the warning text; target IDs identify exact or typed-pattern translations."
+    },
+    {
+      "file": "src/htest/polycor.ts",
+      "line": 674,
+      "function": "polyserial",
+      "kind": "template",
+      "text": "initial correlation inadmissible, ${formatR(rho)}, set to ${formatR(bounded)}",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "htest.polycor.initial-correlation-bounded"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/htest/polycor.ts",
+      "line": 685,
+      "function": "polyserial",
+      "kind": "variable",
+      "text": "inadmissibleWarning",
+      "classification": "dynamic-warning-reference",
+      "targetWarningIds": [
+        "htest.polycor.inadmissible-positive-correlation",
+        "htest.polycor.inadmissible-negative-correlation",
+        "htest.polycor.initial-correlation-bounded"
+      ],
+      "rationale": "Helper/variable constructs the warning text; target IDs identify exact or typed-pattern translations."
+    },
+    {
+      "file": "src/htest/power.ts",
+      "line": 196,
+      "function": "powerTTest",
+      "kind": "literal",
+      "text": "No significance level [0, 1] can be found to achieve the desired power",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.power.no-significance-level"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/power.ts",
+      "line": 331,
+      "function": "powerPropTest",
+      "kind": "literal",
+      "text": "No p1 in [0, p2] can be found to achieve the desired power",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.power.no-p1"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/power.ts",
+      "line": 336,
+      "function": "powerPropTest",
+      "kind": "literal",
+      "text": "No p2 in [p1, 1] can be found to achieve the desired power",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.power.no-p2"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/power.ts",
+      "line": 339,
+      "function": "powerPropTest",
+      "kind": "literal",
+      "text": "No significance level [0, 1] can be found to achieve the desired power",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.power.no-significance-level"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/roc.ts",
+      "line": 337,
+      "function": "rocFromResponse",
+      "kind": "literal",
+      "text": "'response' has more than two levels. Consider setting 'levels' explicitly or using 'multiclass.roc' instead",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.roc.response-more-than-two-levels"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/rocTest.ts",
+      "line": 256,
+      "function": "ciAuc",
+      "kind": "literal",
+      "text": "ci.auc() of a ROC curve with AUC == 1 is always 1-1 and can be misleading.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.roc.ci-perfect-auc"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/rocTest.ts",
+      "line": 293,
+      "function": "ciAuc",
+      "kind": "literal",
+      "text": "NA value(s) produced during bootstrap were ignored.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.roc.bootstrap-na-ignored"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/rocTest.ts",
+      "line": 505,
+      "function": "rocTest",
+      "kind": "variable",
+      "text": "m",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/htest/rocTest.ts",
+      "line": 531,
+      "function": "rocTest",
+      "kind": "literal",
+      "text": "roc.test() of two ROC curves with AUC == 1 has always p.value = 1 and can be misleading.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.roc.test-perfect-auc"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/rocTest.ts",
+      "line": 538,
+      "function": "rocTest",
+      "kind": "literal",
+      "text": "The ROC curves seem to be paired. Consider performing a paired roc.test.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.roc.curves-seem-paired"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/rocTest.ts",
+      "line": 564,
+      "function": "rocTest",
+      "kind": "literal",
+      "text": "DeLong's test should not be applied to ROC curves with a different direction.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.roc.delong-different-direction"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/rocTest.ts",
+      "line": 621,
+      "function": "rocTest",
+      "kind": "literal",
+      "text": "Venkatraman's test should not be applied to ROC curves with different directions.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.roc.venkatraman-different-direction"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/rocTest.ts",
+      "line": 693,
+      "function": "rocTest",
+      "kind": "template",
+      "text": "${failed} NA value(s) produced during bootstrap were ignored.",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "htest.roc-var.bootstrap-na-count"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/htest/rocVar.ts",
+      "line": 121,
+      "function": "bootAucs",
+      "kind": "template",
+      "text": "${failed} NA value(s) produced during bootstrap were ignored.",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "htest.roc-var.bootstrap-na-count"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/htest/rocVar.ts",
+      "line": 238,
+      "function": "varRoc",
+      "kind": "literal",
+      "text": "var() of a ROC curve with AUC == 1 is always 0 and can be misleading.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.roc.variance-perfect-auc"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/rocVar.ts",
+      "line": 285,
+      "function": "covRoc",
+      "kind": "literal",
+      "text": "ROC curves are unpaired.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.roc.unpaired-curves"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/rocVar.ts",
+      "line": 290,
+      "function": "covRoc",
+      "kind": "literal",
+      "text": "cov() of two ROC curves with AUC == 1 is always 0 and can be misleading.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.roc.cov-perfect-auc"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/rocVar.ts",
+      "line": 329,
+      "function": "covRoc",
+      "kind": "literal",
+      "text": "NA value(s) produced during bootstrap were ignored.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.roc.bootstrap-na-ignored"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/rocVar.ts",
+      "line": 636,
+      "function": "fromParameters",
+      "kind": "template",
+      "text": "The following arguments were ignored: ${ignored.join(\", \")}",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "htest.roc-var.ignored-arguments"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/htest/rocVar.ts",
+      "line": 673,
+      "function": "twoCurves",
+      "kind": "variable",
+      "text": "m",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/htest/sampleSize.ts",
+      "line": 1227,
+      "function": "ph2simon",
+      "kind": "template",
+      "text": "  Optimal sample size too close to nmax. \\n  Try increasing nmax (current value = ${nmax})\\n",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "htest.sample-size.optimal-near-nmax"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/htest/sampleSize.ts",
+      "line": 1344,
+      "function": "ph2single",
+      "kind": "template",
+      "text": "only ${designs.length} designs with n at most ${nmax}",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "htest.sample-size.too-few-designs"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/htest/tTOST.ts",
+      "line": 448,
+      "function": "tostCore",
+      "kind": "variable",
+      "text": "SMD_NOTE",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "htest.tost.smd-bound-warning"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/htest/tTOST.ts",
+      "line": 449,
+      "function": "tostCore",
+      "kind": "variable",
+      "text": "ZERO_NOTE",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "htest.tost.equivalence-interval-excludes-zero"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/htest/tTOST.ts",
+      "line": 471,
+      "function": "tostCore",
+      "kind": "variable",
+      "text": "MET_NOTE",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "htest.tost.met-higher-error-rate"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/htest/tTOST.ts",
+      "line": 698,
+      "function": "tsumTOST",
+      "kind": "literal",
+      "text": "Unequal number of pairs; using smallest n",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.ttost.unequal-pairs"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/testFormula.ts",
+      "line": 53,
+      "function": "plainTerms",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/htest/tostExtra.ts",
+      "line": 210,
+      "function": "logTOST",
+      "kind": "variable",
+      "text": "metNote",
+      "classification": "dynamic-warning-reference",
+      "targetWarningIds": [
+        "htest.tost.met-higher-error-rate"
+      ],
+      "rationale": "Helper/variable constructs the warning text; target IDs identify exact or typed-pattern translations."
+    },
+    {
+      "file": "src/htest/tostExtra.ts",
+      "line": 214,
+      "function": "logTOST",
+      "kind": "literal",
+      "text": "the standard deviation is zero",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "statistics.zero-standard-deviation"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/tostExtra.ts",
+      "line": 474,
+      "function": "wilcoxTOST",
+      "kind": "literal",
+      "text": "Equivalence interval does not include zero.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.tost.equivalence-interval-excludes-zero"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/tostExtra.ts",
+      "line": 476,
+      "function": "wilcoxTOST",
+      "kind": "literal",
+      "text": "MET test may have higher error rates than a nil two-tailed test. Consider wider equivalence bounds.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.tost.met-higher-error-rate"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/tostExtra.ts",
+      "line": 488,
+      "function": "wilcoxTOST",
+      "kind": "variable",
+      "text": "w",
+      "classification": "forwarded-warning",
+      "targetWarningIds": [],
+      "rationale": "Existing warning string(s) are relayed from a nested fit/helper/collector without changing text; translation is resolved at the origin, otherwise English fallback remains."
+    },
+    {
+      "file": "src/htest/tostExtra.ts",
+      "line": 872,
+      "function": "bootTTOSTCore",
+      "kind": "variable",
+      "text": "MET_NOTE",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "htest.tost.met-higher-error-rate"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/htest/tostExtra.ts",
+      "line": 874,
+      "function": "bootTTOSTCore",
+      "kind": "template",
+      "text": "${B - valid} of the ${B} replicates have no statistic (a resample with no spread at the observed difference): left out of the p-values",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "htest.tost-extra.bootstrap-no-statistic"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/htest/tostExtra.ts",
+      "line": 876,
+      "function": "bootTTOSTCore",
+      "kind": "variable",
+      "text": "EXTREME_NOTE",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "models.mixed-bootstrap.extreme-order-statistics"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/htest/trendTests.ts",
+      "line": 345,
+      "function": "jonckheereTest",
+      "kind": "variable",
+      "text": "TIES",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "htest.trend.ties"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/htest/trendTests.ts",
+      "line": 347,
+      "function": "jonckheereTest",
+      "kind": "variable",
+      "text": "NOT_EXACT",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "htest.trend.not-exact"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/htest/wilcoxTest.ts",
+      "line": 785,
+      "function": "signedRankNormalCI",
+      "kind": "literal",
+      "text": "cannot compute confidence interval when all observations are zero or tied",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.wilcox.zero-or-tied-ci-unavailable"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/wilcoxTest.ts",
+      "line": 806,
+      "function": "signedRankNormalCI",
+      "kind": "literal",
+      "text": "requested conf.level not achievable",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.wilcox.conf-level-unachievable"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/williams.ts",
+      "line": 245,
+      "function": "williamsTest",
+      "kind": "variable",
+      "text": "ratioWarning",
+      "classification": "dynamic-warning-reference",
+      "targetWarningIds": [
+        "htest.williams.ratio-outside-range"
+      ],
+      "rationale": "Helper/variable constructs the warning text; target IDs identify exact or typed-pattern translations."
+    },
+    {
+      "file": "src/htest/williams.ts",
+      "line": 331,
+      "function": "shirleyWilliamsTest",
+      "kind": "literal",
+      "text": "As alternative is 'two.sided', method was set to 'boot'.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.williams.two-sided-for-lookup"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/htest/williams.ts",
+      "line": 334,
+      "function": "shirleyWilliamsTest",
+      "kind": "literal",
+      "text": "As method is 'boot', alternative was set to 'two.sided'.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "htest.williams.two-sided-for-bootstrap"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/descriptive/density.ts",
+      "line": 245,
+      "function": "density",
+      "kind": "literal",
+      "text": "sum(weights) != 1  -- will not get true density",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "descriptive.density.weights-not-normalized"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/descriptive/density.ts",
+      "line": 257,
+      "function": "density",
+      "kind": "literal",
+      "text": "Selecting bandwidth *not* using 'weights'",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "descriptive.density.bandwidth-ignores-weights"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/descriptive/density.ts",
+      "line": 307,
+      "function": "density",
+      "kind": "literal",
+      "text": "collapsing to unique 'x' values",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "descriptive.density.collapse-duplicate-grid"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/descriptive/pivot.ts",
+      "line": 215,
+      "function": "separated",
+      "kind": "template",
+      "text": "Expected ${count} pieces. Additional pieces discarded in ${rows(extra)}.",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "descriptive.pivot.extra-pieces-discarded"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/descriptive/pivot.ts",
+      "line": 216,
+      "function": "separated",
+      "kind": "template",
+      "text": "Expected ${count} pieces. Missing pieces filled with \\`NA\\` in ${rows(short)}.",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "descriptive.pivot.missing-pieces-filled"
+      ],
+      "rationale": "Static text and placeholder positions match the canonical typed warning template."
+    },
+    {
+      "file": "src/descriptive/qcc.ts",
+      "line": 347,
+      "function": "centerAndSd",
+      "kind": "literal",
+      "text": "NaNs produced",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "meta.nan-produced"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/descriptive/qcc.ts",
+      "line": 528,
+      "function": "fitQcc",
+      "kind": "literal",
+      "text": "chart 'type' not specified, assuming \\\"xbar\\\"",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "descriptive.qcc.default-chart-type"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/descriptive/qcc.ts",
+      "line": 578,
+      "function": "fitQcc",
+      "kind": "variable",
+      "text": "GEOM_WARNING",
+      "classification": "constant-warning-reference",
+      "targetWarningIds": [
+        "descriptive.qcc.geometric-skew"
+      ],
+      "rationale": "Named warning constant; target IDs identify its translated message(s)."
+    },
+    {
+      "file": "src/descriptive/qccTools.ts",
+      "line": 115,
+      "function": "ocCurves",
+      "kind": "literal",
+      "text": "Some computed values for the type II error have been rounded due to the discreteness of the binomial distribution. Thus, some ARL values might be meaningless.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "descriptive.qcc.binomial-rounded-arl"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/descriptive/qccTools.ts",
+      "line": 121,
+      "function": "ocCurves",
+      "kind": "literal",
+      "text": "Some computed values for the type II error have been rounded due to the discreteness of the Poisson distribution. Thus, some ARL values might be meaningless.",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "descriptive.qcc.poisson-rounded-arl"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    },
+    {
+      "file": "src/descriptive/qccTools.ts",
+      "line": 218,
+      "function": "processCapability",
+      "kind": "literal",
+      "text": "target value is not within specification limits...",
+      "classification": "catalogued-literal",
+      "targetWarningIds": [
+        "descriptive.qcc.target-outside-specification"
+      ],
+      "rationale": "Source literal exactly matches the English catalogue template."
+    }
+  ]
+}

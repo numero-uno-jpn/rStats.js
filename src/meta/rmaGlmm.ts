@@ -333,8 +333,10 @@ function linkStart(X: number[][], y: number[], w: number[], link: "log" | "ident
  * @param options The data, the measure, the model type, the method, moderators and the quadrature.
  * @returns The coefficients with their tests and intervals, tau² (and sigma² for UM.RS), the tests, I² and H².
  * @example
+ * ```ts
  * const f = rmaGlmm({ measure: "OR", ai: [4, 6, 3, 62], bi: [119, 300, 228, 13536], ci: [11, 29, 11, 248], di: [128, 274, 209, 12619] });
  * f.tau2;
+ * ```
  * @category Meta-analysis
  */
 export function rmaGlmm(options: RmaGlmmOptions): RmaGlmmResult {

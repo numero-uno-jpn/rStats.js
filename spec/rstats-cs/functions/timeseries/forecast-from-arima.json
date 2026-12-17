@@ -20,8 +20,8 @@
             "position": 1,
             "type": "typescript-type",
             "required": true,
-            "tsType": "ForecastArimaResult",
-            "description": "Fitted ARIMA result returned by {@link forecastArima}.",
+            "tsType": "ArimaResult | ForecastArimaResult",
+            "description": "Fitted ARIMA result returned by {@link forecastArima} or {@link arima}.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
@@ -144,7 +144,7 @@
             }
           }
         ],
-        "tsSignature": "(fit: ForecastArimaResult, options?: ForecastFromArimaOptions): ForecastResult",
+        "tsSignature": "(fit: ArimaResult | ForecastArimaResult, options?: ForecastFromArimaOptions): ForecastResult",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -154,7 +154,7 @@
     ]
   },
   "semantics": {
-    "summary": "Point forecasts and prediction intervals from a {@link forecastArima} fit (forecast's `forecast.Arima()`). A horizon\n`h` below 1 is an error (as R's) and a fractional one is truncated.\nEquivalent to `forecast::forecast()` in R.",
+    "summary": "Point forecasts and prediction intervals from a {@link forecastArima} or stats {@link arima} fit. A horizon\n`h` below 1 is an error (as R's) and a fractional one is truncated.\nEquivalent to `forecast::forecast()` in R.",
     "details": [
       "The horizon h is checked before use; a value below 1 or NaN fails the check, and a fractional h is truncated to an integer.",
       "fit must be the result of forecastArima; the forecast is computed from that fitted model.",
@@ -480,6 +480,7 @@
     "tests": [
       "test/check1351Fixes-p2f.test.ts",
       "test/forecastArima.test.ts",
+      "test/forecastFromArimaStats.test.ts",
       "test/tsEdge120.test.ts"
     ],
     "fixtures": [

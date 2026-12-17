@@ -18,7 +18,7 @@ type TableBlock = Extract<Block, { type: "table" }>;
 /** Names of properties that only label others (shown through them) */
 const LABEL_KEYS = new Set([...NAME_ARRAYS, "statisticName", "parameterName", "nullValueName", "colNames", "columnNames"]);
 /** Pairs that hold the same scalar under two names (the second is not shown when it equals the first) */
-const ALIASES: Readonly<Record<string, string>> = { stdError: "stdErr", stdErr: "stdError", PVAL: "pValue", STATISTIC: "statistic", nObs: "nobs", AIC: "aic", BIC: "bic", logLik: "loglik" };
+const ALIASES: Readonly<Record<string, string>> = { stdError: "stdErr", stdErr: "stdError", PVAL: "pValue", STATISTIC: "statistic", nObs: "nobs", AIC: "aic", BIC: "bic", logLik: "loglik", pAdjusted: "pAdj" };
 /** Lists of sentences shown as lists */
 export const LIST_KEYS = new Set(["warnings", "messages", "notes"]);
 /** Vectors shown on one line up to this length; tables up to `MAX_ROWS` rows (more with `full`) */
@@ -391,7 +391,14 @@ export function objectTable(v: Obj, ctx: Ctx, title?: string): TableBlock | unde
   if (cols !== undefined && cols.keys.some((k) => isNumArray(v[k]) || isStrArray(v[k]))) {
     // (in the user's data a column "names" or "levels" is a column, not the row names; 1.44.2)
     const names = isMarkedData(v) ? undefined : namesByLength(v).get(cols.n);
-    const keys = names !== undefined ? cols.keys.filter((k) => k !== names.key) : cols.keys;
+    const namedKeys = names !== undefined ? cols.keys.filter((k) => k !== names.key) : cols.keys;
+    // Public result aliases (for example TukeyHSD's pAdjusted of pAdj) are one value, not two table columns.
+    // Keep both when they differ; omit only the declared alias when its primary column is present and identical.
+    const keys = namedKeys.filter((k) => {
+      const primary = ALIASES[k];
+      return primary === undefined || !namedKeys.includes(primary) ||
+        !isNumArray(v[k]) || !isNumArray(v[primary]) || !sameArray(v[k] as ArrayLike<number>, v[primary] as ArrayLike<number>);
+    });
     if (keys.length === 0) return undefined;
     return columnsBlock(v, keys, cols.n, names?.names, ctx, t);
   }

@@ -240,7 +240,7 @@
     ]
   },
   "semantics": {
-    "summary": "The language-neutral blocks of a result (headings, lines, fields, tables), for a renderer of your own.\nNot an R function.\nHow to use it and how its text differs from R's print: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).",
+    "summary": "The blocks of a result (headings, lines, fields, tables and lists), for a renderer of your own. Warning-list items are translated when a locale is supplied.\nNot an R function.\nHow to use it and how its text differs from R's print: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).",
     "details": [
       "The result is an array of language-neutral blocks (headings, lines, fields and tables) for a renderer of your own; it is not an R function.",
       "The default options.as is \"text\"; \"markdown\" produces the same blocks formatted for Markdown.",
@@ -618,7 +618,9 @@
       "test/formatB2146-stage4.test.ts",
       "test/formatDataUsage146.test.ts",
       "test/formatDictionaries.test.ts",
-      "test/guide12.test.ts"
+      "test/formatWarnings.test.ts",
+      "test/guide12.test.ts",
+      "test/warningAudit.validate.test.ts"
     ],
     "fixtures": [],
     "oracle": [],
