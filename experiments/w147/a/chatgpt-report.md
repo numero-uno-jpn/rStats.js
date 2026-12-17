@@ -477,3 +477,12 @@
 - 独立した静的照合では 107 パターンすべてについて代表文の一致数が1件であることを確認した。これは Vitest の実行結果ではない。変更後の tsc / Vitest / `npm run warning:audit` はこの環境では実行していない。
 - 次の check では型検査・全試験・pattern collision 試験を確認する。runtime/TSDoc collector の実行結果もまだないため、A / WA6 は未完了。
 - クリーンルーム確認: 根拠は本リポジトリの warningTemplates、pattern、警告生成コードと既存試験のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
+
+
+### 区切り A-49: runtime audit の例外条件を厳格化・TSDoc runner の残課題確認
+
+- runtime audit の未翻訳例外を見直した。CLM の反復警告 `(-1) ...` は登録済みの型付き pattern で翻訳されるべきなので、例外扱いから外した。例外として残すのは `clm.ts` が任意の例外文を `term: message` 形式で包む passthrough のみとし、行をまたぐ term や空の本文を許さない形にした。
+- TSDoc collector の実装を設計書 5.7 と照合したところ、現状の `collect-tsdoc.mjs` は複数例を同一 Node process 内の `AsyncFunction` で実行しており、要求される「1例ずつ隔離 Node subprocess」と一致しない。また、対応外 fence language の例を無言で除外する。したがって、現状では TSDoc runtime coverage を完了とみなせない。
+- この runner の修正先は `scripts/` だが、依頼指示書 0 節では `scripts/` が書込禁止であるため、この区切りでは変更していない。許可範囲を守り、制約違反の変更を追加しない。
+- 変更後の tsc / Vitest / `npm run warning:audit` は未実行。107 pattern の代表文一意照合は独立した静的監査で確認済みだが、runtime collector と TSDoc runner の実行合格は未確認。A / WA6 は未完了。
+- クリーンルーム確認: 根拠は本リポジトリの CLM 警告生成箇所、warning catalog、runtime audit test と runner の実装のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
