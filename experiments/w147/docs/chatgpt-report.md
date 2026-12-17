@@ -66,5 +66,5 @@
 
 - Neither `experiments/w147/docs/check-1.md` nor `experiments/ui-147/check-1.md` is present on its branch. As instructed, no test pass is claimed; the owner-side typecheck and test runs remain outstanding.
 - W6-8 cannot be safely changed until the missing `prop.mjs` (or its exact assertion and intended behavior) is available.
-- Final branch heads at this report update: rStats.js `chatgpt/w147-docs` — `d91f97a8de0cc20e8acffbdf9435fc3a6ace44e0`; rstats-ui `chatgpt/ui-147` — `ed0d1ac8c8154957ee5a00ff13d26f6372ce2be4`.
+- rstats-ui branch head at this report update: `ed0d1ac8c8154957ee5a00ff13d26f6372ce2be4`.
 - Clean-room confirmation: no R, R package, or GPL source was read, recalled, copied, displayed, or quoted.
