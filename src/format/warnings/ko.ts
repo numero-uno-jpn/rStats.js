@@ -377,7 +377,6 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "models.rlm.minimum-c": "'{argument}'는 {value} 이상이어야 하므로 지정된 값을 무시했습니다",
   "meta.rma-glmm.model-not-relevant": "'{argument}' 인수는 이 결과 측정값에 관련되지 않습니다",
   "meta.rma-glmm.experimental-measure": "'{measure}'의 사용은 실험적입니다. 결과를 주의해서 해석하십시오",
-  "meta.rma-mv.nonpositive-sampling-variance": "표본 분산이 0 이하인 결과가 있습니다",
   "descriptive.medpolish.nonconvergence-one-iteration": "medpolish()가 {count}회 반복에서 수렴하지 않았습니다",
   "descriptive.medpolish.nonconvergence-iterations": "medpolish()가 {count}회 반복에서 수렴하지 않았습니다",
   "meta.rma.redundant-predictors-dropped": "모델에서 중복 예측 변수를 제거했습니다",
