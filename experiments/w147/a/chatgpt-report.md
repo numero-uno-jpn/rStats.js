@@ -229,3 +229,13 @@
 - カタログは154 ID。残る固定文と動的 template、variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
 - tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、辞書キー、翻訳試験を確認する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、TypeScript の警告生成箇所、既存辞書とテストのみ。
+
+
+### 区切り A-22: 文字コード・ROC・同等性・順位検定の固定警告
+
+- inventory と src/io/delim.ts / haven.ts、src/htest/polycor.ts、roc.ts、tTOST.ts、tostExtra.ts、wilcoxTest.ts、williams.ts の発生箇所を確認し、固定警告12 distinct を追加した。
+- UTF-8 / Shift_JIS の曖昧判定は delim のテキストと haven の文字列で別 ID とし、polycor の行数・列数、ROC response の多水準、ペア数不一致、同等性区間・MET 検定、Wilcoxon 信頼区間、Williams の method / alternative 自動切替を含む。
+- 8 locale の辞書を166 IDで完全一致させ、formatWarnings.test.ts に12文の原文照合と翻訳試験を追加した。
+- inventory の literal 領域はここで一旦区切り。166 distinct のうち、5件は連結式由来の動的テンプレート、1件は静的連結で完成する WeightIt 警告である。固定文はすべて登録済みと判断する。ただし template literal 84 distinct、variable 由来88箇所、365位置全体の分類・runtime/TSDoc collector は未完了であり、A 完了とは扱わない。
+- tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、全辞書キー、翻訳試験を確認する。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory 生成スクリプト、TypeScript の警告生成箇所、既存辞書とテストのみ。
