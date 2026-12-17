@@ -94,9 +94,9 @@ describe("1.47.0 format display additions", () => {
       pval: [0.04, 0.02, 0.01], tau2: [NaN, NaN, 0.02], I2: [NaN, NaN, 0.25],
     };
     const out = format(x);
-    expect(out).toContain("Adding study no usable studies (k=0)");
-    expect(out).toContain("Adding study one usable study (k=1)");
-    expect(out).toContain("Adding study two usable studies (k=2)");
+    expect(out).toContain("Adding no usable studies (k=0)");
+    expect(out).toContain("Adding one usable study (k=1)");
+    expect(out).toContain("Adding two usable studies (k=2)");
     const table = toBlocks(x).find((block) => block.type === "table");
     expect(table?.type).toBe("table");
     if (table?.type === "table") {
