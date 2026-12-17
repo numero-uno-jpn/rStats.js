@@ -261,4 +261,6 @@ export const ptWarnings: Readonly<Record<string, string>> = {
   "io.delim.repeated-row-names-more": "Os nomes de linha estão repetidos: foram tornados únicos ({changes} e mais {more})",
   "io.delim.unicode-twin-column-names": "Nomes de coluna visualmente iguais diferem na forma Unicode (NFC e NFD): {names}; são mantidos separados",
   "io.delim.unicode-twin-column-values": "coluna '{column}': valores visualmente iguais diferem na forma Unicode (NFC e NFD): {values}; são mantidos separados",
+  "models.splines.interior-knots-left-boundary": "Todos os nós internos coincidem com o nó de limite esquerdo",
+  "models.splines.interior-knots-right-boundary": "Todos os nós internos coincidem com o nó de limite direito",
 };
