@@ -179,4 +179,10 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "io.delim.utf16-bom-encoding": "Der Text wurde anhand seiner Byte-Reihenfolge-Markierung als {encoding} gelesen",
   "io.delim.shift-jis-read-auto": "Der Text wurde als Shift_JIS gelesen (kein gültiges UTF-8). Falls der Text nicht japanisch ist (z. B. chinesisch oder koreanisch), geben Sie die Codierung an (\"GB18030\", \"Big5\", \"EUC-KR\").",
   "io.delim.euc-jp-read-auto": "Der Text wurde als EUC-JP gelesen (kein gültiges UTF-8 und besser passend zu EUC-JP als zu Shift_JIS). Falls der Text nicht japanisch ist (z. B. chinesisch oder koreanisch), geben Sie die Codierung an (\"GB18030\", \"Big5\", \"EUC-KR\").",
+  "meta.rma-mv.r-matrix-extra-levels": "Für einige Zeilen/Spalten der 'R'-Matrix zu '{term}' sind keine Daten vorhanden.",
+  "meta.rma-mv.single-level-random-factor": "Im Argument 'random' wurden Faktoren mit nur einer Stufe gefunden. Die entsprechenden 'sigma2'-Werte wurden auf 0 fixiert.",
+  "meta.rma-mv.one-row-na-omitted": "1 Zeile mit NAs wurde von der Modellanpassung ausgeschlossen.",
+  "meta.rma-mv.rows-na-omitted": "{count} Zeilen mit NAs wurden von der Modellanpassung ausgeschlossen.",
+  "meta.rma-mh.one-study-na-omitted": "1 Studie mit NAs wurde von der Modellanpassung ausgeschlossen.",
+  "meta.rma-mh.studies-na-omitted": "{count} Studien mit NAs wurden von der Modellanpassung ausgeschlossen.",
 };
