@@ -928,8 +928,8 @@ const warningPatterns: readonly WarningPattern[] = [
   { id: "models.levels.unknown-key", expression: /^levels has the key '([^']+)', which is not a column of the data \(nor a variable of the formula\): it is not used$/, placeholders: [{ name: "parameter", kind: "identifier" }] },
   { id: "htest.fisher.mean-relative-difference", expression: /^Mean relative difference: (.+)$/, placeholders: [{ name: "value", kind: "numeric-text" }] },
   { id: "htest.fisher.mean-absolute-difference", expression: /^Mean absolute difference: (.+)$/, placeholders: [{ name: "value", kind: "numeric-text" }] },
-  { id: "models.mixed.bootstrap-runs-failed", expression: /^some bootstrap runs failed \\(\\d+\\/\\d+\\)$/, placeholders: [{ name: "count", kind: "integer" }, { name: "total", kind: "integer" }] },
-  { id: "linalg.lu.exact-singular-matrix", expression: /^LAPACK routine '([^']+)': matrix is exactly singular, U\\[i,i\\]=([^,]+), i=(\\d+)$/, placeholders: [{ name: "method", kind: "identifier" }, { name: "value", kind: "numeric-text" }, { name: "iteration", kind: "integer" }] },
+  { id: "models.mixed.bootstrap-runs-failed", expression: /^some bootstrap runs failed \((\d+)\/(\d+)\)$/, placeholders: [{ name: "count", kind: "integer" }, { name: "total", kind: "integer" }] },
+  { id: "linalg.lu.exact-singular-matrix", expression: /^LAPACK routine '([^']+)': matrix is exactly singular, U\[i,i\]=([^,]+), i=(\d+)$/, placeholders: [{ name: "method", kind: "identifier" }, { name: "value", kind: "numeric-text" }, { name: "iteration", kind: "integer" }] },
 ];
 
 export function warningPatternMatchCountForTest(message: string): number {
