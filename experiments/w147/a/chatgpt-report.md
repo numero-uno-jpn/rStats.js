@@ -239,3 +239,13 @@
 - inventory の literal 領域はここで一旦区切り。166 distinct のうち、5件は連結式由来の動的テンプレート、1件は静的連結で完成する WeightIt 警告である。固定文はすべて登録済みと判断する。ただし template literal 84 distinct、variable 由来88箇所、365位置全体の分類・runtime/TSDoc collector は未完了であり、A 完了とは扱わない。
 - tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、全辞書キー、翻訳試験を確認する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory 生成スクリプト、TypeScript の警告生成箇所、既存辞書とテストのみ。
+
+
+### 区切り A-23: readxl のセル位置・型変換テンプレート
+
+- src/io/readxl.ts のセル単位の警告7 distinct を追加した。セル座標、期待型、実際のセル値、テキスト内容を別々の placeholder として保持し、セル位置は A1 / R1C1 形式の位置文字列、実値は表示文字列として扱う。
+- 型付き pattern を追加し、セル位置・セル内容・テキスト値を空でない捕捉として検証した。text の値に引用符が含まれても最終引用符までを保持する。
+- 8 locale の辞書と formatWarnings.test.ts を更新し、7種類のメッセージでセル座標と実値が翻訳後も保持されることを試験対象に加えた。
+- カタログは173 ID。readxl 以外の template literal 77 distinct と variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
+- tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、pattern の優先順位、辞書キー、翻訳試験を確認する。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、src/io/readxl.ts、既存辞書とテストのみ。
