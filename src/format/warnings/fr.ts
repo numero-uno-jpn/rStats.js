@@ -383,4 +383,5 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "meta.rma.redundant-predictors-dropped": "Les prédicteurs redondants ont été supprimés du modèle.",
   "meta.rma.intercept-coerced": "Le modèle doit inclure une constante et/ou des modérateurs.\nUne constante a été ajoutée au modèle.",
   "htest.cronbach.items-negatively-correlated": "Certains items sont négativement corrélés à la première composante principale et devraient probablement être inversés.\nPour cela, relancez la fonction avec l’option 'check.keys=TRUE'",
+  "htest.logtost.equivalence-interval-excludes-one": "L’intervalle d’équivalence ne contient pas 1.",
 };
