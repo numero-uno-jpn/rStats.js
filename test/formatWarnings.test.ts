@@ -794,4 +794,25 @@ describe("translateWarning", () => {
     }
   });
 
+
+  it("translates matrix recycling and dimension warnings without changing integer values", () => {
+    const messages = [
+      "data length [14] is not a sub-multiple or multiple of the number of rows [4]",
+      "data length [15] is not a sub-multiple or multiple of the number of columns [4]",
+      "data length differs from size of matrix: [11 != 1 x 1]",
+      "number of rows of result is not a multiple of vector length (arg 2)",
+      "number of columns of result is not a multiple of vector length (arg 1)",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        for (const value of ["14", "15", "11", "4", "1", "2"]) {
+          if (message.includes(value)) expect(translated).toContain(value);
+        }
+      }
+    }
+  });
+
 });
