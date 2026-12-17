@@ -380,4 +380,7 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "meta.rma-mv.nonpositive-sampling-variance": "Es gibt Ergebnisse mit nicht positiven Stichprobenvarianzen.",
   "descriptive.medpolish.nonconvergence-one-iteration": "medpolish() ist nach 1 Iteration nicht konvergiert",
   "descriptive.medpolish.nonconvergence-iterations": "medpolish() ist nach {count} Iterationen nicht konvergiert",
+  "meta.rma.redundant-predictors-dropped": "Redundante Prädiktoren wurden aus dem Modell entfernt.",
+  "meta.rma.intercept-coerced": "Das Modell muss einen Achsenabschnitt und/oder Moderatoren enthalten.\nEin Achsenabschnitt wurde dem Modell hinzugefügt.",
+  "htest.cronbach.items-negatively-correlated": "Einige Items korrelieren negativ mit der ersten Hauptkomponente und sollten wahrscheinlich umgepolt werden.\nFühren Sie dazu die Funktion erneut mit der Option 'check.keys=TRUE' aus",
 };
