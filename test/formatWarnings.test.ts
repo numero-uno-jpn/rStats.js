@@ -1139,4 +1139,26 @@ describe("translateWarning", () => {
     }
   });
 
+
+  it("translates integrate non-finite replacement and convergence warnings", () => {
+    const messages = [
+      "NA/NaN replaced by maximum positive value",
+      "Inf replaced by maximum positive value",
+      "-Inf replaced by maximally negative value",
+      "_NOT_ converged in 1 iteration",
+      "_NOT_ converged in 3 iterations",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        if (message.includes("NA/NaN")) expect(translated).toContain("NA/NaN");
+        if (message.includes("Inf")) expect(translated).toContain("Inf");
+        if (message.includes("_NOT_")) expect(translated).toContain("_NOT_");
+        if (message.includes("3")) expect(translated).toContain("3");
+      }
+    }
+  });
+
 });
