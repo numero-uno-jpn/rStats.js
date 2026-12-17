@@ -211,4 +211,10 @@ export const enWarnings: Readonly<Record<string, string>> = {
   "io.stata.alias-variable-singular": "an alias variable ({names}): Stata 18's links to a variable in another frame, whose values are not in the file; read as missing",
   "io.stata.alias-variables-plural": "{count} alias variables ({names}): Stata 18's links to a variable in another frame, whose values are not in the file; read as missing",
   "io.stata.strl-format-release": "the strL references are written as in format 118 (2 + 6 bytes, as haven 2.5.5 writes format {release}), not as Stata's documentation of {release} says (3 + 5); read that way",
+  "io.haven.shift-jis-undeclared": "the file does not declare its character encoding; its strings were read as Shift_JIS (they are not valid UTF-8)",
+  "io.haven.shift-jis-declared": "its strings were read as Shift_JIS (they are not valid UTF-8)",
+  "io.haven.euc-jp-undeclared": "the file does not declare its character encoding; its strings were read as EUC-JP (they are neither valid UTF-8 nor valid Shift_JIS)",
+  "io.haven.euc-jp-declared": "its strings were read as EUC-JP (they are neither valid UTF-8 nor valid Shift_JIS)",
+  "io.haven.invalid-sequence-singular": "the strings were read as {encoding}, the encoding they fit best; 1 sequence is not valid in it: read as \"�\"",
+  "io.haven.invalid-sequences-plural": "the strings were read as {encoding}, the encoding they fit best; {count} sequences are not valid in it: read as \"�\"",
 };
