@@ -4,6 +4,7 @@ export const messages = {
   pEqual: "p = ",
   pLess: "p < .001",
   ci: "{level}% 信頼区間 [{lower}, {upper}]",
+  meanDiffCi: "平均差の{level}% 信頼区間 [{lower}, {upper}]",
   ciNoLevel: "信頼区間 [{lower}, {upper}]",
   forTerm: "{term} では",
   welch: "Welch の ",
