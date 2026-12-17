@@ -3034,6 +3034,11 @@
     "en": "Point forecasts and prediction intervals from an {@link ets} fit (forecast's `forecast.ets()`): the analytic\nvariances of classes 1 and 2, the exact moments of class 3 (MNM, MAM, MAdM), and simulation otherwise (npaths\npaths with rStats.js's R-compatible generator, seeded by `seed`: the same draws as R after `set.seed(seed)`, and\nthe intervals the type 8 quantiles of the paths, as forecast). Two departures from R's forecast.ets (the\nmodel's formulas are used): damped class 3 forecasts use l + phi b at h = 1, and ANA / MNA put the seasonal term\nof c_j at j mod m = 0.\nEquivalent to `forecast::forecast()` in R.",
     "ja": "{@link ets} の当てはめから点予測と予測区間を求めます (forecast の `forecast.ets()`): クラス 1 と 2 では解析的な分散、クラス 3 (MNM、MAM、MAdM) では正確なモーメント、それ以外ではシミュレーションを使用します (npaths 個の経路を rStats.js の R 互換乱数生成器で生成し、`seed` で初期化します。`set.seed(seed)` の後の R と同じ乱数で、区間は forecast と同じく経路のタイプ 8 の分位点です)。R の forecast.ets とは 2 点で異なります (モデルの式を使用します): 減衰したクラス 3 の予測では h = 1 において l + phi b を使用し、ANA / MNA では c_j の季節項を j mod m = 0 に配置します。\nR の `forecast::forecast()` と同等です。"
   },
+  "forecastFromArima#@param fit": {
+    "hash": "28927e039ff3",
+    "en": "Fitted ARIMA result returned by {@link forecastArima} or {@link arima}.",
+    "ja": ""
+  },
   "forecastFromArima#@param options": {
     "hash": "45de41713f9c",
     "en": "Forecast horizon, interval levels, future external regressors, and Box-Cox bias adjustment.",
