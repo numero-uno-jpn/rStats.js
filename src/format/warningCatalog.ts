@@ -556,6 +556,51 @@ const warningPatterns: readonly WarningPattern[] = [
     expression: /^the strings were read as (.+), the encoding they fit best; (\d+) sequences are not valid in it: read as "�"$/,
     placeholders: [{ name: "encoding", kind: "encoding" }, { name: "count", kind: "integer" }],
   },
+  {
+    id: "models.coxph.infinite-coefficient-list",
+    expression: /^Loglik converged before variable  (.+) ; coefficient may be infinite\.\s*$/,
+    placeholders: [{ name: "variables", kind: "list" }],
+  },
+  {
+    id: "models.coxph.infinite-coefficient-kind",
+    expression: /^Loglik converged before variable  (.+) ; (coefficient|beta) may be infinite\.\s*$/,
+    placeholders: [{ name: "variables", kind: "list" }, { name: "what", kind: "identifier" }],
+  },
+  {
+    id: "models.glm.no-informative-observations",
+    expression: /^no observations informative at iteration (\d+)$/,
+    placeholders: [{ name: "iteration", kind: "integer" }],
+  },
+  {
+    id: "models.glm.nonfinite-coefficients-iteration",
+    expression: /^non-finite coefficients at iteration (\d+)$/,
+    placeholders: [{ name: "iteration", kind: "integer" }],
+  },
+  {
+    id: "models.glm-anova.model-nonconvergence",
+    expression: /^model (\d+) has not converged: its deviance is not that of the maximum likelihood fit$/,
+    placeholders: [{ name: "model", kind: "integer" }],
+  },
+  {
+    id: "models.glm-anova.f-test-family-inappropriate",
+    expression: /^using F test with a '([^']+)' family is inappropriate$/,
+    placeholders: [{ name: "family", kind: "identifier" }],
+  },
+  {
+    id: "models.formula.term-no-columns",
+    expression: /^problem with term (\d+) in model\.matrix: no columns are assigned$/,
+    placeholders: [{ name: "term", kind: "integer" }],
+  },
+  {
+    id: "models.formula-expr.df-too-small",
+    expression: /^'df' was too small; have used (\d+)$/,
+    placeholders: [{ name: "df", kind: "integer" }],
+  },
+  {
+    id: "models.glm-family.noninteger-poisson-response",
+    expression: /^non-integer x = ([+-]?(?:\d+(?:\.\d*)?|\.\d+))$/,
+    placeholders: [{ name: "value", kind: "numeric-text" }],
+  },
 ];
 
 function translatePattern(message: string, dictionary: Readonly<Record<string, string>> | undefined): string {
