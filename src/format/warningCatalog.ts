@@ -411,7 +411,6 @@ export const warningTemplates = {
   "htest.equivalence.true-difference-null-side": "the true difference is on the null side: no sample size reaches the power",
   "meta.escalc.large-smd": "One or more SMD values are unusually large (i.e., abs(yi) > {value}).\nMaybe SEs were used in place of SDs to compute them?",
   "htest.kendallw.coefficient-ties": "Coefficient may be incorrect due to ties",
-  "models.lm.modulus-accuracy-loss": "probable complete loss of accuracy in modulus",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
