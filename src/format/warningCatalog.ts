@@ -224,7 +224,7 @@ for (const id of expectedIds as WarningId[]) {
   }
 }
 
-type WarningPlaceholderKind = "numeric-text" | "integer" | "identifier" | "cell-location" | "cell-content" | "text" | "list";
+type WarningPlaceholderKind = "numeric-text" | "integer" | "identifier" | "cell-location" | "cell-content" | "text" | "list" | "encoding";
 type WarningPattern = {
   id: WarningId;
   expression: RegExp;
@@ -309,6 +309,21 @@ const warningPatterns: readonly WarningPattern[] = [
     expression: /^There are missing values in 'rvals' for cluster (.+)\.$/,
     placeholders: [{ name: "cluster", kind: "identifier" }],
   },
+  {
+    id: "io.delim.utf16-bom-encoding",
+    expression: /^the text was read as (UTF-16LE|UTF-16BE) \(its byte-order mark\)$/,
+    placeholders: [{ name: "encoding", kind: "encoding" }],
+  },
+  {
+    id: "io.delim.shift-jis-read-auto",
+    expression: /^the text was read as Shift_JIS \(it is not valid UTF-8\); if the text is not Japanese \(Chinese or Korean, say\), give its encoding \("GB18030", "Big5", "EUC-KR"\)$/,
+    placeholders: [],
+  },
+  {
+    id: "io.delim.euc-jp-read-auto",
+    expression: /^the text was read as EUC-JP \(it is not valid UTF-8, and EUC-JP fits it better than Shift_JIS\); if the text is not Japanese \(Chinese or Korean, say\), give its encoding \("GB18030", "Big5", "EUC-KR"\)$/,
+    placeholders: [],
+  },
 ];
 
 function translatePattern(message: string, dictionary: Readonly<Record<string, string>> | undefined): string {
@@ -322,7 +337,7 @@ function translatePattern(message: string, dictionary: Readonly<Record<string, s
       const placeholder = pattern.placeholders[i]!;
       const value = match[i + 1]!;
       if (placeholder.kind === "integer" && !/^\d+$/.test(value)) return message;
-      if ((placeholder.kind === "identifier" || placeholder.kind === "cell-location" || placeholder.kind === "cell-content" || placeholder.kind === "text" || placeholder.kind === "list") && value.length === 0) return message;
+      if ((placeholder.kind === "identifier" || placeholder.kind === "cell-location" || placeholder.kind === "cell-content" || placeholder.kind === "text" || placeholder.kind === "list" || placeholder.kind === "encoding") && value.length === 0) return message;
       translated = translated.split(`{${placeholder.name}}`).join(value);
     }
     return translated;
