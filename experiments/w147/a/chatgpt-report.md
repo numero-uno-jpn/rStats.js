@@ -845,3 +845,14 @@
 - TypeScript / Vitest は未実施。累計22 IDを登録し、残り93 shape・205種類は未登録。A は未完了。
 - 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
 - クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/models/lmerTest.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-90: RQ / RLM / meta の件数警告を追加
+
+- `src/models/rq.ts` の `rqSummary` / `rqAnova` 系 (行 967) が `N non-positive fis` を出力することを確認し、`models.rq.non-positive-fis` を追加した。
+- `src/models/rlm.ts` の deterministic S search (行 742) は調査済み部分集合数・全体数を文字列連結して警告する。`models.rlm.deterministic-search-incomplete` は両方を integer として保持する。
+- `src/meta/metaextra.ts` の `observationDropWarning` (行 46) が `N observation(s) dropped due to missing values` を生成する。`meta.observations-dropped-missing` を追加した。
+- 3 ID を8辞書に追加し、`test/formatWarnings.test.ts` に3つの実例と数値保持試験を追加した。runtime 監査由来 ID は25件。
+- TypeScript / Vitest は未実施。累計25 IDを登録し、残り90 shape・202種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/models/rq.ts`、`src/models/rlm.ts`、`src/meta/metaextra.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
