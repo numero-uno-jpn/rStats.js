@@ -1,6 +1,14 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { warningTemplates } from "../src/format/warningCatalog.js";
+import { enWarnings } from "../src/format/warnings/en.js";
+import { jaWarnings } from "../src/format/warnings/ja.js";
+import { zhWarnings } from "../src/format/warnings/zh.js";
+import { koWarnings } from "../src/format/warnings/ko.js";
+import { esWarnings } from "../src/format/warnings/es.js";
+import { deWarnings } from "../src/format/warnings/de.js";
+import { frWarnings } from "../src/format/warnings/fr.js";
+import { ptWarnings } from "../src/format/warnings/pt.js";
 
 type InventoryRecord = {
   file: string;
@@ -192,6 +200,20 @@ describe("warning inventory baseline (WA6)", () => {
         expect(item.targetWarningIds).toHaveLength(0);
       } else {
         expect(item.targetWarningIds.length).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("preserves every typed warning placeholder in all eight locale dictionaries", () => {
+    const dictionaries = [enWarnings, jaWarnings, zhWarnings, koWarnings, esWarnings, deWarnings, frWarnings, ptWarnings];
+    const ids = Object.keys(warningTemplates).sort();
+    const names = (message: string) =>
+      [...new Set([...message.matchAll(/\\{([A-Za-z][A-Za-z0-9]*)\\}/g)].map((match) => match[1]!))].sort();
+    for (const dictionary of dictionaries) {
+      expect(Object.keys(dictionary).sort()).toEqual(ids);
+      for (const id of ids) {
+        expect(dictionary[id]?.trim().length).toBeGreaterThan(0);
+        expect(names(dictionary[id]!)).toEqual(names(warningTemplates[id as keyof typeof warningTemplates]));
       }
     }
   });
