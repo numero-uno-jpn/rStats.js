@@ -287,3 +287,13 @@
 - カタログは194 ID。template literal 84 distinct のうち22 distinct と連結式由来5 distinctを処理した。残る template literal 62 distinct、variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
 - tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、pattern の優先順位、辞書キー、翻訳試験を確認する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、src/models/aovEz.ts / aovTables.ts / clm.ts、既存辞書とテストのみ。
+
+
+### 区切り A-28: 多項モデル・モデル選択・因果推論・クラスタリング・平滑化
+
+- src/models/multinom.ts、step.ts、src/causal/weightit.ts、src/multivariate/kmeans.ts / naiveBayes.ts、src/smoothing/runmed.ts のテンプレート14 distinct を追加した。
+- group / variable / family / method は識別子、係数一覧は list、反復数・行数・Quick-TRANSfer 上限・k は整数、weight は表示用数値文字列として扱い、原値を再フォーマットせずに戻す。
+- 8 locale の辞書と typed pattern を更新し、14出力例で値保持と翻訳を確認する試験を追加した。
+- カタログは208 ID。template literal 84 distinct のうち36 distinct と連結式由来5 distinctを処理した。残る template literal 48 distinct、variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
+- tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、pattern の重複・優先順位、辞書キー、翻訳試験を確認する。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、各 TypeScript の警告生成箇所、既存辞書とテストのみ。
