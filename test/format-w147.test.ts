@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { format, localeJa } from "../src/entries/format.js";
 import { glm } from "../src/index.js";
 import { glmSummary } from "../src/models/glm.js";
+import { metagen } from "../src/meta/metagen.js";
+import { metacum } from "../src/meta/metaextra.js";
 
 describe("1.47.0 format display additions", () => {
   it("prints timepoints as two named tables and confines NA conversion to those cells", () => {
@@ -49,6 +51,15 @@ describe("1.47.0 format display additions", () => {
     expect(out.match(/Coefficients:/g)).toHaveLength(1);
     expect(out.match(/Null deviance:/g)).toHaveLength(1);
     expect(out).toContain("Fisher scoring iterations:");
+  });
+
+  it("uses the refitted usable-study count for cumulative meta-analysis labels", () => {
+    const fit = metagen([0.1, 0.2, NaN], [0.1, 0.2, 0.3]);
+    const cumulative = metacum(fit);
+    expect(cumulative.k).toEqual([1, 2, 2]);
+    const out = format(cumulative);
+    expect(out).toContain("(k=1)");
+    expect(out).toContain("(k=2)");
   });
 
   it("keeps old serialized GLM summaries printable without fabricating new fit statistics", () => {
