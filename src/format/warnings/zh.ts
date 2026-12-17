@@ -12,4 +12,9 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "meta.nan-produced": "产生了 NaN",
   "statistics.zero-standard-deviation": "标准差为零",
   "timeseries.dm.negative-variance": "方差为负。请尝试 varestimator = bartlett。继续使用预测期 h=1。",
+  "timeseries.auto-arima.guerrero-positive": "使用 Guerrero 方法选择 Box-Cox 参数（lambda）要求数据严格为正数。",
+  "timeseries.auto-arima.multiple-seasonal-differences": "不建议进行多次季节差分。请考虑只进行一次季节差分。",
+  "timeseries.auto-arima.excessive-differences": "不建议进行 3 次或更多差分操作。请考虑减少差分总次数。",
+  "timeseries.auto-arima.alpha-below-minimum": "指定的 alpha 小于最小值，已将 alpha 设置为 0.01。",
+  "timeseries.auto-arima.alpha-above-maximum": "指定的 alpha 大于最大值，已将 alpha 设置为 0.1。",
 };
