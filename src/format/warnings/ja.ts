@@ -323,4 +323,6 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "models.warning.prefixed": "{term}: {message}",
   "models.clm.gradient-nonconvergence": "モデルが収束しませんでした (最大 |grad| = {value}, 許容値 = {ratio})",
   "models.clm.degenerate-hessian": "ヘッセ行列が退化しているため、モデルが収束しませんでした",
+  "models.sandwich.hc-singular-hat-values": "{type} の共分散行列は、ハット値が {value} に近いため (ほぼ) 特異です (観測番号: {observations})",
+  "models.sandwich.hc-unstable-hat-values": "{type} の共分散行列は、ハット値が {value} に近い場合に数値的に不安定です ({value} と等しい場合は未定義です)。観測番号: {observations}",
 };
