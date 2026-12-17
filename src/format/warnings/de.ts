@@ -234,4 +234,13 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "htest.sample-size.too-few-designs": "Es gibt nur {count} Designs mit n höchstens {nmax}",
   "descriptive.pivot.extra-pieces-discarded": "{count} Teile wurden erwartet. Zusätzliche Teile wurden in {rows} verworfen.",
   "descriptive.pivot.missing-pieces-filled": "{count} Teile wurden erwartet. Fehlende Teile wurden in {rows} mit `NA` aufgefüllt.",
+  "timeseries.arima.optim-code": "Mögliches Konvergenzproblem: optim lieferte Code = {code}",
+  "plot.emmeans.comparison-discrepancy": "Vergleichsabweichung in Gruppe \"{group}\", {first} - {second}:\n    Zielüberlappung = {target}, Überlappung im Diagramm = {graph}",
+  "smoothing.spline.invalid-df": "Ungültiges df wird nicht verwendet; es muss 1 < df <= n := #{unique x} = {n} gelten",
+  "models.anova-sequential.removed-responses": "Modelle mit Antwortvariable {responses} wurden entfernt, da sie von Modell 1 abweicht",
+  "models.competing-risks.omitted-cases": "{count} Fälle wurden wegen fehlender Werte ausgeschlossen",
+  "models.mixed-confint.nothing-selected": "Mit 'which=\"{which}\"' wurde nichts ausgewählt",
+  "htest.fisher.rounded-counts": "'x' wurde auf eine ganze Zahl gerundet: {rounding}",
+  "htest.polycor.initial-correlation-bounded": "Die Anfangskorrelation {initial} ist unzulässig und wurde auf {bounded} gesetzt",
+  "htest.tost-extra.bootstrap-no-statistic": "{omitted} von {total} Replikaten haben keine Statistik (Resampling ohne Streuung bei der beobachteten Differenz); sie wurden aus den p-Werten ausgeschlossen.",
 };
