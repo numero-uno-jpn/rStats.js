@@ -872,4 +872,23 @@ describe("translateWarning", () => {
     }
   });
 
+
+  it("translates RQ, robust-regression, and meta count warnings", () => {
+    const messages = [
+      "2 non-positive fis",
+      "deterministic S search examined 10000 of 30876 elemental subsets; a high-breakdown start is not certified",
+      "3 observation(s) dropped due to missing values",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        for (const value of ["2", "10000", "30876", "3"]) {
+          if (message.includes(value)) expect(translated).toContain(value);
+        }
+      }
+    }
+  });
+
 });
