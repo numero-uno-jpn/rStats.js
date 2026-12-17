@@ -140,6 +140,18 @@ describe("translateWarning", () => {
     }
   });
 
+  it("translates audited free1way, power, and ROC variance warnings in every built-in locale", () => {
+    const messages = ["incompatible length of argument 'mu' in free1way","the penalised likelihood is flat or unbounded where two steps meet: the estimate depends on the optimiser (as R's)","the estimate is not finite (the groups are separated)","cannot compute exact permutation distribution in free1way","No significance level [0, 1] can be found to achieve the desired power","No p1 in [0, p2] can be found to achieve the desired power","No p2 in [p1, 1] can be found to achieve the desired power","var() of a ROC curve with AUC == 1 is always 0 and can be misleading.","ROC curves are unpaired.","cov() of two ROC curves with AUC == 1 is always 0 and can be misleading."];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        expect(translated.length).toBeGreaterThan(0);
+      }
+    }
+  });
+
   it("translates a catalogued warning in every built-in locale", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
