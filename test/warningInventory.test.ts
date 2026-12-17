@@ -231,4 +231,13 @@ describe("warning inventory baseline (WA6)", () => {
     }
   });
 
+
+  it("limits intentional English-only warning templates to the arbitrary CLM optimizer message", () => {
+    const dictionaries = [jaWarnings, zhWarnings, koWarnings, esWarnings, deWarnings, frWarnings, ptWarnings];
+    for (const dictionary of dictionaries) {
+      const unchanged = Object.keys(enWarnings).filter((id) => dictionary[id] === enWarnings[id]).sort();
+      expect(unchanged).toEqual(["models.clm.iteration-warning"]);
+    }
+  });
+
 });
