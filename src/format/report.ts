@@ -130,8 +130,8 @@ function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
   let sentence = method + symbol + dfs + " = " + number(x.statistic, digits);
   sentence = withP(sentence, x.pValue, pDigits, d, markdown);
   if (isNums(x.confInt) && x.confInt.length === 2) {
-    const pairedOrTwoSample = typeof x.method === "string" && /paired|two sample/i.test(x.method);
-    const meanDifference = pairedOrTwoSample || /difference/i.test(estimateName);
+    const paired = typeof x.method === "string" && /paired/i.test(x.method);
+    const meanDifference = paired || /difference/i.test(estimateName);
     sentence += d.comma + (meanDifference && get(x, "confLevel") !== undefined
       ? d.meanDiffCi.replace("{level}", number(get(x, "confLevel")! * 100, 0)).replace("{lower}", number(x.confInt[0]!, digits)).replace("{upper}", number(x.confInt[1]!, digits))
       : ciText(x.confInt[0]!, x.confInt[1]!, get(x, "confLevel"), digits, d));
