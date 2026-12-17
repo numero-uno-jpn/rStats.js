@@ -274,7 +274,7 @@
 - src/meta/rmaMv.ts と rmaMh.ts の警告を確認し、R 行列の余剰行列、random の単一水準因子、NA による除外件数（row / study の単数・複数）を登録した。
 - 単数・複数を別 pattern として扱い、count は整数 placeholder とした。これにより各言語で語形を翻訳しつつ、件数を保持する。
 - 8 locale の辞書・pattern と formatWarnings.test.ts を更新し、クラスター名と除外件数の保持を試験対象に加えた。
-- カタログは185 ID。template literal 84 distinct のうち18件と連結式由来5件を処理した。残る template literal 66 distinct、variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
+- カタログは185 ID。template literal 84 distinct のうち17件と連結式由来5件を処理した。残る template literal 66 distinct、variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
 - tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、pattern の優先順位、辞書キー、翻訳試験を確認する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、src/meta/rmaMv.ts / rmaMh.ts、既存辞書とテストのみ。
 
@@ -284,7 +284,7 @@
 - src/models/aovEz.ts、aovTables.ts、clm.ts の警告を確認し、欠損 ID の件数・一覧、Huynh-Feldt epsilon の未定義と GG 補正分岐、誤差 SSP 行列の特異性、非因子変数の一覧、CLM の収束メッセージと反復上限追記、プロファイル上下限未到達を登録した。
 - count は整数、ID / 変数一覧は list、term は識別子、solver message は text として捕捉し、原文の動的部分を翻訳後も保持する。CLM の ordinalTestTable が例外文をそのまま付加する警告は、例外の種類が任意であるため未登録・原文維持とした。
 - 8 locale の辞書・pattern と formatWarnings.test.ts を更新し、9出力分岐の翻訳と placeholder 保持を試験対象に加えた。
-- カタログは194 ID。template literal 84 distinct のうち22 distinct と連結式由来5 distinctを処理した。残る template literal 62 distinct、variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
+- カタログは194 ID。template literal 84 distinct のうち23 distinct と連結式由来5 distinctを処理した。残る template literal 62 distinct、variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
 - tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、pattern の優先順位、辞書キー、翻訳試験を確認する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、src/models/aovEz.ts / aovTables.ts / clm.ts、既存辞書とテストのみ。
 
@@ -304,7 +304,7 @@
 - src/io/stata-dta.ts の alias 変数（単数・複数）と strL 参照形式の警告3 distinct を追加した。alias 件数・変数名一覧、release 番号を保持する。
 - 単数と複数を別 pattern とし、件数は整数、変数名一覧は list、release は識別子として照合する。
 - 8 locale の辞書・pattern と formatWarnings.test.ts を更新し、alias 名・件数・release 番号の保持を試験対象に加えた。
-- カタログは211 ID。template literal 84 distinct のうち39 distinct と連結式由来5 distinctを処理した。残る template literal 45 distinct、variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
+- カタログは211 ID。template literal 84 distinct のうち38 distinct と連結式由来5 distinctを処理した。残る template literal 45 distinct、variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
 - tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、pattern の優先順位、辞書キー、翻訳試験を確認する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、src/io/stata-dta.ts、既存辞書とテストのみ。
 
@@ -313,6 +313,16 @@
 
 - src/io/haven.ts の文字コード宣言有無による Shift_JIS / EUC-JP 警告と、不正シーケンス数・採用文字コードの警告を登録した。declaredWrong の有無、encoding 名、1件 / 複数件の分岐を別 pattern として保持した。
 - 8 locale の辞書・pattern と formatWarnings.test.ts を更新し、宣言有無・encoding・件数・置換文字 U+FFFD の保持を試験対象に加えた。
-- カタログは217 ID。template literal 84 distinct のうち45 distinct と連結式由来5 distinctを処理した。残る template literal 39 distinct、variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
+- カタログは217 ID。template literal 84 distinct のうち41 distinct と連結式由来5 distinctを処理した。残る template literal 39 distinct、variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
 - tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、pattern の優先順位、辞書キー、翻訳試験を確認する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、src/io/haven.ts、既存辞書とテストのみ。
+
+
+### 区切り A-31: Cox / GLM / ANOVA / formula の数値テンプレート
+
+- src/models/coxme.ts / coxph.ts、glm.ts、glmAnova.ts、formula.ts、formulaExpr.ts、glmFamily.ts の template 9 distinct を追加した。変数番号一覧、coefficient / beta、反復番号、モデル番号、family 名、formula 項番号、df、非整数応答値を保持する。
+- 変数一覧は list、各種番号は integer、family 名は identifier、応答値は numeric-text として照合し、数値文字列を再フォーマットしない。coxph / coxme の trailing space は入力側の照合で許容する。
+- 8 locale の辞書・pattern と formatWarnings.test.ts を更新し、9文の動的値保持と翻訳を試験対象に加えた。
+- カタログは226 ID。template literal 84 distinct のうち50 distinct と連結式由来5 distinctを処理した。残る template literal 34 distinct、variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
+- tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、pattern の重複・優先順位、辞書キー、翻訳試験を確認する。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、対象 TypeScript の警告生成箇所、既存辞書とテストのみ。
