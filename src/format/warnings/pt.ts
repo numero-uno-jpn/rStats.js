@@ -17,4 +17,8 @@ export const ptWarnings: Readonly<Record<string, string>> = {
   "timeseries.auto-arima.excessive-differences": "Não são recomendadas 3 ou mais operações de diferenciação. Considere reduzir o número total de diferenças.",
   "timeseries.auto-arima.alpha-below-minimum": "O valor de alpha especificado é menor que o mínimo; alpha=0.01 foi definido.",
   "timeseries.auto-arima.alpha-above-maximum": "O valor de alpha especificado é maior que o máximo; alpha=0.1 foi definido.",
+  "causal.match.unequal-treated-control": "replace==FALSE, mas há mais observações tratadas (ponderadas) do que observações de controle. Algumas observações tratadas não serão pareadas. Considere estimar ATC em vez disso.",
+  "causal.match.unequal-control-treated": "replace==FALSE, mas há mais observações de controle (ponderadas) do que observações tratadas. Algumas observações de controle não serão pareadas. Considere estimar ATT em vez disso.",
+  "causal.match.no-valid-matches": "O objeto 'Match' não contém correspondências válidas (provavelmente devido à opção caliper ou exact).",
+  "causal.mediate.robust-se-ignored": "'robustSE' é ignorado no bootstrap não paramétrico.",
 };
