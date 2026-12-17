@@ -327,6 +327,20 @@ describe("warning inventory baseline (WA6)", () => {
     expect(translatePatternForTest(message, dictionary, [patterns[0]])).toBe("first translation");
   });
 
+  it("validates signed integer placeholders without changing their text", () => {
+    const pattern = {
+      id: "models.gee.nonconvergence-iterations",
+      expression: /^integer: (.+)$/ ,
+      placeholders: [{ name: "iterations", kind: "integer" }],
+    } as const;
+    const dictionary = { "models.gee.nonconvergence-iterations": "iterations = {iterations}" };
+    expect(translatePatternForTest("integer: 0", dictionary, [pattern])).toBe("iterations = 0");
+    expect(translatePatternForTest("integer: 1", dictionary, [pattern])).toBe("iterations = 1");
+    expect(translatePatternForTest("integer: -2", dictionary, [pattern])).toBe("iterations = -2");
+    expect(translatePatternForTest("integer: +3", dictionary, [pattern])).toBe("iterations = +3");
+    expect(translatePatternForTest("integer: 1.5", dictionary, [pattern])).toBe("integer: 1.5");
+  });
+
   it("translates every catalog entry in all eight locales and preserves every placeholder value", () => {
     for (const [id, template] of Object.entries(warningTemplates)) {
       const values: Record<string, string> = Object.create(null) as Record<string, string>;
