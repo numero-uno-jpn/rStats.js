@@ -2,6 +2,9 @@
 
 ## C4: stats の arima fit からの予測
 
+- check-2: **合格**。型検査 0 件、関連試験 274 件すべて成功、日本語 API は翻訳 1 件を除き stale 0。仕様検査の5件の fail/error は依頼者側で扱うため変更しない。
+- 日本語 API: `forecastFromArima#@param fit` を「{@link forecastArima} または {@link arima} が返す ARIMA の当てはめ結果。」と翻訳。
+
 - check: **check-1 を確認・修正済み。check-2 待ち**。check-1 の失敗 2 件は、ARIMA fit 自体の最適化誤差を予測計算の誤差として扱っていた過度に厳しい許容差が原因。既存の `forecastArima.test.ts` と同じ 3e-5 × 系列スケールを適用し、17 桁の基準値は保持した。次の check で再確認するまで A には進まない。
 - check-1 の API 仕様検査は、意図した公開型拡張 (`ForecastArimaResult | ArimaResult`) が旧 scaffold (`ForecastArimaResult` のみ) と異なるため 2 mismatch が残る。仕様ファイルは指示書 0 節で書込禁止かつ Claude が scaffold を追随させる担当なので変更していない。引数名 `given` は既存契約に合わせ `fit` に戻した。
 - check-1 の日本語 API 検査で stale だった `forecastFromArima#summary` は、現行英文に対応する既存訳を保持したまま stale を解除した。
