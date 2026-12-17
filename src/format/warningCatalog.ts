@@ -148,7 +148,6 @@ export const warningTemplates = {
   "models.coxme.integrated-likelihood-nonconvergence": "the maximisation of the integrated likelihood did not converge",
   "models.formula.response-dropped": "the response appeared on the right-hand side and was dropped",
   "models.glm-anova.theta-not-reestimated": "tests made without re-estimating 'theta'",
-  "models.glmnb.alternation-limit": "alternation limit reached",
   "models.lmer-test.rank-deficient-contrast": "Contrast is rank deficient and test may be affected",
   "models.mixed-simulate.parameters-unspecified": "some parameters not specified in setParams()",
   "models.mle.start-outside-constraints": "start values do not satisfy constraints",
@@ -315,7 +314,6 @@ export const warningTemplates = {
   "htest.polycor.inadmissible-negative-correlation": "inadmissible correlation set to -0.9999",
   "models.clm.singular-hessian": "(1) Hessian is numerically singular: parameters are not uniquely determined",
   "models.clm.singular-hessian-relative-not-met": "(1) Hessian is numerically singular: parameters are not uniquely determined \nIn addition: Absolute convergence criterion was met, but relative criterion was not met",
-  "models.glm.null-deviance-no-convergence": "fitting to calculate the null deviance did not converge -- increase 'maxit'?",
   "models.glm-nb.alternation-limit": "alternation limit reached",
   "models.clm.non-increasing-thresholds": "Not all thresholds are increasing: fit is invalid",
 } as const;
