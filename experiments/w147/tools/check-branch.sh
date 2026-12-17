@@ -7,7 +7,8 @@
 # JSON reporter; --full runs the whole suite), scripts/api-ja-extract.mjs (its updates of docs/ja/api are committed, so
 # that new TSDoc entries reach ChatGPT to translate) and npm run spec:validate. Writes <dir>/check-<n>.md with the
 # counts and <dir>/check-<n>-failures.json (failed tests: name, message without stack lines) and check-<n>-tsc.txt,
-# commits them with the api-ja updates and pushes to origin/<branch>. Prints one line: the check, the counts, the new
+# commits them with the api-ja updates and the regenerated option-key checks (scripts/option-keys.mjs --write) and pushes
+# to origin/<branch>. Prints one line: the check, the counts, the new
 # HEAD. Node: fnm exec --using=v24.19.0.
 set -u
 branch=${1:?branch}; dir=${2:?dir}; shift 2
@@ -29,6 +30,8 @@ head=$(git rev-parse --short HEAD)
 mkdir -p "$dir"
 k=1; while [[ -e $dir/check-$k.md ]]; do k=$((k + 1)); done
 out=$dir/check-$k
+# the generated checks of option keys follow the option types (scripts/option-keys.mjs; ChatGPT cannot run it)
+n node scripts/option-keys.mjs --write > /dev/null 2>&1
 n npx tsc --noEmit > "$out-tsc.txt" 2>&1; tscErrors=$(grep -c "error TS" "$out-tsc.txt")
 if (( full )); then n npx vitest run --reporter=json --outputFile="$out-vitest.json" > /dev/null 2>&1
 elif (( ${#tests} )); then n npx vitest run ${=tests} --reporter=json --outputFile="$out-vitest.json" > /dev/null 2>&1
@@ -70,6 +73,6 @@ Claude がこのブランチの先端で流した検査の結果です (experime
 
 失敗があれば、それぞれのファイルを読んで直し、push してください。直す必要のない失敗 (試験の期待が古いなど) は、報告に理由を書いてください。
 MD
-git add -A "$dir" docs/ja/api > /dev/null 2>&1
+git add -A "$dir" docs/ja/api src > /dev/null 2>&1
 git commit -q -m "check-$k: tsc $tscErrors, tests $failed of $total failed, api-ja ${apija:-?}, spec:validate $specExit" && git push -q origin "HEAD:refs/heads/$branch" 2>&1 | grep -v '^remote:'
 echo "check-$k on $branch@$head: tsc $tscErrors, tests $failed/$total failed, api-ja ${apija:-?}, spec $specExit -> pushed $(git rev-parse --short HEAD)"
