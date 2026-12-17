@@ -118,4 +118,11 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "models.lmer-anova.mixed-reml": "REML = TRUE で当てはめたモデルと、そうでないモデルが混在しています",
   "models.multinom.separation-no-maximum": "当てはめ確率が数値的に 0 または 1 となりました。データが分離しており、尤度の最大値は存在しません。",
   "models.multinom.newton-nonconvergence": "Newton 反復が収束しませんでした。データが分離しており、尤度の最大値が存在しない可能性があります。",
+  "descriptive.density.weights-not-normalized": "sum(weights) != 1  -- 真の密度推定にはなりません",
+  "descriptive.density.bandwidth-ignores-weights": "'weights' を使用せずに帯域幅を選択しています",
+  "descriptive.density.collapse-duplicate-grid": "重複する 'x' 値を一意な値にまとめています",
+  "descriptive.qcc.binomial-rounded-arl": "二項分布の離散性により、第 II 種過誤の計算値の一部を丸めました。そのため、一部の ARL 値は意味を持たない可能性があります。",
+  "descriptive.qcc.poisson-rounded-arl": "Poisson 分布の離散性により、第 II 種過誤の計算値の一部を丸めました。そのため、一部の ARL 値は意味を持たない可能性があります。",
+  "descriptive.qcc.target-outside-specification": "目標値が規格限界の範囲内にありません...",
+  "descriptive.qcc.default-chart-type": "チャートの 'type' が指定されていないため、\"xbar\" と仮定します",
 };
