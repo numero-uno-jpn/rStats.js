@@ -307,3 +307,12 @@
 - カタログは211 ID。template literal 84 distinct のうち39 distinct と連結式由来5 distinctを処理した。残る template literal 45 distinct、variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
 - tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、pattern の優先順位、辞書キー、翻訳試験を確認する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、src/io/stata-dta.ts、既存辞書とテストのみ。
+
+
+### 区切り A-30: haven の文字コード・不正バイト警告
+
+- src/io/haven.ts の文字コード宣言有無による Shift_JIS / EUC-JP 警告と、不正シーケンス数・採用文字コードの警告を登録した。declaredWrong の有無、encoding 名、1件 / 複数件の分岐を別 pattern として保持した。
+- 8 locale の辞書・pattern と formatWarnings.test.ts を更新し、宣言有無・encoding・件数・置換文字 U+FFFD の保持を試験対象に加えた。
+- カタログは217 ID。template literal 84 distinct のうち45 distinct と連結式由来5 distinctを処理した。残る template literal 39 distinct、variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
+- tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、pattern の優先順位、辞書キー、翻訳試験を確認する。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、src/io/haven.ts、既存辞書とテストのみ。
