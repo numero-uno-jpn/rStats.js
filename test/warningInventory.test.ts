@@ -162,6 +162,13 @@ const runtimeAuditWarningIds = new Set([
   "htest.conover.ties-quantiles-corrected",
   "htest.nemenyi.ties-pvalues-uncorrected",
   "htest.nemenyi.ties-chisq-corrected",
+  "htest.mcreg.resampling-x-identical",
+  "htest.mcreg.resampling-x-or-y-identical",
+  "htest.mcreg.analytical-intercept-undefined",
+  "htest.mcreg.analytical-slope-undefined",
+  "htest.tost.standardized-difference-undefined",
+  "models.loglin.nonconvergence",
+  "htest.multiple-comparisons.ties-z-quantiles-corrected",
 ]);
 const warningTemplatesById: Readonly<Record<string, string>> = warningTemplates;
 
@@ -169,7 +176,7 @@ const warningSampleValues: Readonly<Record<string, string>> = {
   value: "37", iterations: "7", parameter: "parameter_x", cell: "A1", text: "text_x",
   cluster: "cluster_x", arguments: "arg_a, arg_b", encoding: "UTF-16LE", term: "23", count: "13",
   ids: "id_a, id_b", variables: "var_a, var_b", message: "message_x", group: "group_x",
-  coefficients: "coef_a, coef_b", complete: "17", total: "19", family: "family_x", method: "method_x",
+  coefficients: "coef_a, coef_b", complete: "17", total: "19", family: "family_x", method: "methodX",
   weight: "0.375", steps: "29", variable: "variable_x", k: "31", names: "name_a, name_b",
   release: "18", lines: "line_x", column: "column_x", fields: "37", namesCount: "41",
   missing: "missing_x", columns: "43", added: "added_x", type: "HC0", observations: "1, 2", changes: "changes_x",
@@ -228,7 +235,7 @@ describe("warning inventory baseline (WA6)", () => {
   });
 
   it("registers the first WA6 runtime-audit warning families", () => {
-    expect(runtimeAuditWarningIds.size).toBe(42);
+    expect(runtimeAuditWarningIds.size).toBe(49);
     for (const id of runtimeAuditWarningIds) expect(warningTemplateIds.has(id)).toBe(true);
     expect(warningTemplates["models.levels.unknown-key"]).toContain("'{parameter}'");
     expect(warningTemplates["models.clm.scale-gradient-nonconvergence"]).toContain("{value}");
