@@ -60,4 +60,11 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "meta.rma-mv.nonpositive-sampling-variance": "存在抽样方差非正的结局。",
   "meta.rma-mv.inner-factor-single-level": "内层因子只有一个水平，因此将 rho 固定为 0。",
   "meta.rma-robust.levels-ignored": "获取拟合值时忽略参数 'tau2.levels' 和 'gamma2.levels'。",
+  "optim.glm.irls-step-divergence": "由于发散，步长已缩短",
+  "optim.glm.irls-step-out-of-bounds": "步长超出范围，已缩短",
+  "optim.glm.irls-step-increasing-deviance": "由于偏差增加，步长已缩短",
+  "optim.glm.irls-inner-loop-3": "内部循环 3：无法校正步长",
+  "optim.glm.separation-at-convergence": "glm.fit：收敛时线性预测量仍在变化；数据可能存在分离（不存在有限的最大似然估计）",
+  "optim.glm.boundary-stop": "glm.fit：算法在边界值处停止",
+  "optim.glm.null-deviance-nonconvergence": "用于计算零模型偏差的拟合未能收敛；请增大 'maxit'。",
 };
