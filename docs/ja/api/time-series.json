@@ -3037,7 +3037,7 @@
   "forecastFromArima#@param fit": {
     "hash": "28927e039ff3",
     "en": "Fitted ARIMA result returned by {@link forecastArima} or {@link arima}.",
-    "ja": ""
+    "ja": "{@link forecastArima} または {@link arima} が返す ARIMA の当てはめ結果。"
   },
   "forecastFromArima#@param options": {
     "hash": "45de41713f9c",
