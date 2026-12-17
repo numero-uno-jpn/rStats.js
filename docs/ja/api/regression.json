@@ -5752,7 +5752,7 @@
   "mleConfint#summary": {
     "hash": "47ce79f74ee2",
     "en": "Profile-likelihood confidence intervals of the free parameters of an mle fit. Equivalent to `stats4::confint()` in\nR. With the exact roots of the profile likelihood by default (R interpolates its profile grid: `method:\n\"spline\"` gives R's values; R's are about 1e-4 relative off the roots on smooth likelihoods, more near a bound). NaN\nwhere the profile does not reach the level (R: NA).",
-    "ja": "mle の当てはめにおける、自由なパラメータのプロファイル尤度による信頼区間です。R の `stats4::confint()` と同等です。既定では、プロファイル尤度の厳密な根を用います (R はプロファイルの格子を補間します。`method: \"spline\"` で R の値になります。R の値は、滑らかな尤度では根から相対で約 1e-4 ずれ、境界の近くではさらにずれます)。プロファイルが水準に達しない場合は NaN です (R: NA)。"
+    "ja": "mle の当てはめにおける、自由なパラメータのプロファイル尤度による信頼区間です。R の `stats4::confint()` と同等です。既定では、プロファイル尤度の厳密な根を用います (R はプロファイルの格子を補間します。`method:\n\"spline\"` で R の値になります。R の値は、滑らかな尤度では根から相対で約 1e-4 ずれ、境界の近くではさらにずれます)。プロファイルが水準に達しない場合は NaN です (R: NA)。"
   },
   "mleConfint.lower#summary": {
     "hash": "edaaa1355547",
