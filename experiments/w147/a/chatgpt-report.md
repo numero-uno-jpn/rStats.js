@@ -663,3 +663,10 @@
 - helper は `warningCatalog.ts` 内の test 用 export であり、公開 entry point / package export には追加していない。実際の public API は `translateWarning` のみ。
 - 変更後の tsc / Vitest は未実行。A / WA6 は未完了。
 - クリーンルーム確認: 根拠は本リポジトリの warning pattern 実装、catalog と test fixture のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
+### 区切り A-71: integer placeholder の符号と境界値を検証
+
+- 設計書 6 節が要求する整数の0・1・負数を再確認し、共通 validator が `^\\d+$` で負数と明示的な正符号を拒否していた点を修正した。integer は `^[+-]?\\d+$` とし、数値へ変換・再整形せず原文の文字列を保持する。
+- `test/warningInventory.test.ts` に synthetic pattern を使い、0、1、-2、+3 はそのまま翻訳し、小数 1.5 は原文 fallback する境界試験を追加した。
+- 現在の catalog の個別 pattern は件数・反復回数などに `\\d+` を指定しているものが多く、各警告の実際の許容値域は引き続き pattern 側で制約する。共通 validator の signed integer 対応は、符号を許す pattern に対してのみ有効になる。
+- 変更後の tsc / Vitest は未実行。A / WA6 は未完了。
+- クリーンルーム確認: 根拠は本リポジトリの placeholder 型、warning pattern と設計書6節のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
