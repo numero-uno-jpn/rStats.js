@@ -154,6 +154,16 @@ export const warningTemplates = {
   "models.mle.start-outside-constraints": "start values do not satisfy constraints",
   "models.rq.nonconvergence-limit": "quantile regression did not converge within the iteration limit",
   "models.step.perfect-fit-selection": "attempting model selection on an essentially perfect fit is nonsense",
+  "models.nls.exact-fit-ci-unavailable": "confidence intervals are unavailable for an exact fit",
+  "models.rlm.majority-exact-fit": "more than half of the observations lie exactly on the fitted line; scale and inference are undefined",
+  "htest.agreement.constant-item": "Item =  had no variance and was deleted but still is counted in the score",
+  "htest.bland-altman.nonpositive-sd": "the standard deviation of the differences is not positive at some of the means: the limits cross there",
+  "htest.bland-altman.negative-between-variance": "the between-subject variance of the differences is negative: set to 0",
+  "htest.chisq.zero-marginal-simulation": "cannot compute simulated p-value with zero marginals",
+  "htest.roc.coords-perfect-auc": "ci.coords() of a ROC curve with AUC == 1 is always a null interval and can be misleading.",
+  "htest.icc.perfect-fit": "essentially perfect fit for ‘1’: summary may be unreliable",
+  "htest.mcreg.passing-bablok-too-few-points": "the Passing-Bablok interval is not defined for so few points: its limits are -Inf and Inf",
+  "htest.normality.pvalue-floor": "p-value is smaller than 7.37e-10, cannot be computed more accurately",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
