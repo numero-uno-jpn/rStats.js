@@ -21,4 +21,8 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "causal.match.unequal-control-treated": "replace==FALSE, aber es gibt mehr (gewichtete) Kontrollbeobachtungen als behandelte Beobachtungen. Einige Kontrollbeobachtungen werden nicht zugeordnet. Erwägen Sie stattdessen die Schätzung von ATT.",
   "causal.match.no-valid-matches": "Das 'Match'-Objekt enthält keine gültigen Zuordnungen (wahrscheinlich aufgrund der Option caliper oder exact).",
   "causal.mediate.robust-se-ignored": "'robustSE' wird beim nichtparametrischen Bootstrap ignoriert.",
+  "io.delim.iso2022jp": "Der Text wurde anhand seiner Escape-Sequenzen als ISO-2022-JP gelesen",
+  "io.delim.incomplete-final-line": "Unvollständige letzte Zeile gefunden",
+  "io.delim.eof-in-quoted-string": "Dateiende innerhalb einer Zeichenkette in Anführungszeichen",
+  "io.delim.header-colnames-length": "Kopfzeile und 'col.names' haben unterschiedliche Längen",
 };
