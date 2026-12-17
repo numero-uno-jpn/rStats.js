@@ -217,4 +217,13 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "io.haven.euc-jp-declared": "Les chaînes ont été lues en EUC-JP (elles ne sont valides ni en UTF-8 ni en Shift_JIS)",
   "io.haven.invalid-sequence-singular": "Les chaînes ont été lues en {encoding}, l’encodage le mieux adapté ; 1 séquence y est invalide et a été lue comme \"�\".",
   "io.haven.invalid-sequences-plural": "Les chaînes ont été lues en {encoding}, l’encodage le mieux adapté ; {count} séquences y sont invalides et ont été lues comme \"�\".",
+  "models.coxph.infinite-coefficient-list": "La log-vraisemblance a convergé avant la variable {variables} ; le coefficient peut être infini.",
+  "models.coxph.infinite-coefficient-kind": "La log-vraisemblance a convergé avant la variable {variables} ; {what} peut être infini.",
+  "models.glm.no-informative-observations": "Aucune observation informative à l’itération {iteration}",
+  "models.glm.nonfinite-coefficients-iteration": "Coefficients non finis à l’itération {iteration}",
+  "models.glm-anova.model-nonconvergence": "Le modèle {model} n’a pas convergé : sa déviance n’est pas celle de l’ajustement du maximum de vraisemblance",
+  "models.glm-anova.f-test-family-inappropriate": "L’utilisation du test F avec la famille '{family}' est inappropriée",
+  "models.formula.term-no-columns": "Problème avec le terme {term} dans model.matrix : aucune colonne n’est attribuée",
+  "models.formula-expr.df-too-small": "'df' était trop petit ; {df} a été utilisé",
+  "models.glm-family.noninteger-poisson-response": "x n’est pas un entier : {value}",
 };
