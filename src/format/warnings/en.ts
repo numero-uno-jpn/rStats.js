@@ -360,4 +360,6 @@ export const enWarnings: Readonly<Record<string, string>> = {
   "timeseries.holt.damped-requires-optimal-init": "Damped Holt's method requires optimal initialization",
   "linalg.kappa.norm-fallback": "norm=\"{norm}\" not available here; using norm=\"1\"",
   "models.aov-ez.multiple-observations-aggregated": "More than one observation per design cell, aggregating data using `fun_aggregate = mean`.\nTo turn off this warning, pass `fun_aggregate = mean` explicitly.",
+  "optim.nlminb.na-function-evaluation": "NA/NaN function evaluation",
+  "timeseries.structts.optim-convergence-problem": "possible convergence problem: 'optim' gave code = {code} and message ‘{message}’",
 };
