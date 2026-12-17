@@ -211,4 +211,10 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "io.stata.alias-variable-singular": "Aliasvariable ({names}): Die Verknüpfungen von Stata 18 zu einer Variable in einem anderen Frame enthalten keine Werte in der Datei; als fehlend gelesen",
   "io.stata.alias-variables-plural": "{count} Aliasvariablen ({names}): Die Verknüpfungen von Stata 18 zu einer Variable in einem anderen Frame enthalten keine Werte in der Datei; als fehlend gelesen",
   "io.stata.strl-format-release": "Die strL-Referenzen sind im Format 118 geschrieben (2 + 6 Bytes, wie haven 2.5.5 das Format {release} schreibt), nicht wie in der Stata-Dokumentation für {release} angegeben (3 + 5); entsprechend gelesen.",
+  "io.haven.shift-jis-undeclared": "Die Datei deklariert keine Zeichenkodierung; die Zeichenfolgen wurden als Shift_JIS gelesen (kein gültiges UTF-8)",
+  "io.haven.shift-jis-declared": "Die Zeichenfolgen wurden als Shift_JIS gelesen (kein gültiges UTF-8)",
+  "io.haven.euc-jp-undeclared": "Die Datei deklariert keine Zeichenkodierung; die Zeichenfolgen wurden als EUC-JP gelesen (weder gültiges UTF-8 noch Shift_JIS)",
+  "io.haven.euc-jp-declared": "Die Zeichenfolgen wurden als EUC-JP gelesen (weder gültiges UTF-8 noch Shift_JIS)",
+  "io.haven.invalid-sequence-singular": "Die Zeichenfolgen wurden als am besten passende Kodierung {encoding} gelesen; 1 Sequenz ist darin ungültig und wurde als \"�\" gelesen.",
+  "io.haven.invalid-sequences-plural": "Die Zeichenfolgen wurden als am besten passende Kodierung {encoding} gelesen; {count} Sequenzen sind darin ungültig und wurden als \"�\" gelesen.",
 };
