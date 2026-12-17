@@ -119,6 +119,13 @@ const warningAuditDictionaries: Readonly<Record<string, string>>[] = [
 ];
 
 const warningTemplateIds: ReadonlySet<string> = new Set(Object.keys(warningTemplates));
+const runtimeAuditWarningIds = new Set([
+  "models.clm.scale-gradient-nonconvergence",
+  "models.levels.unknown-key",
+  "htest.chisq.approximation-may-be-incorrect",
+  "htest.fisher.mean-relative-difference",
+  "htest.fisher.mean-absolute-difference",
+]);
 const warningTemplatesById: Readonly<Record<string, string>> = warningTemplates;
 
 const warningSampleValues: Readonly<Record<string, string>> = {
@@ -165,7 +172,7 @@ describe("warning inventory baseline (WA6)", () => {
       ...warningSupplement.records.flatMap((item) => item.targetWarningIds),
     ]);
     expect(Object.entries(warningTemplates).every(([id, message]) =>
-      sourceMessages.has(message) || concatenatedMessages.has(message) || auditedSourceIds.has(id),
+      sourceMessages.has(message) || concatenatedMessages.has(message) || auditedSourceIds.has(id) || runtimeAuditWarningIds.has(id),
     )).toBe(true);
 
     const sourceFragments = new Set([
@@ -181,6 +188,13 @@ describe("warning inventory baseline (WA6)", () => {
     );
     expect(unclassifiedLiterals).toEqual([]);
     expect([...sourceFragments].filter((message) => !sourceMessages.has(message))).toEqual([]);
+  });
+
+  it("registers the first WA6 runtime-audit warning families", () => {
+    expect(runtimeAuditWarningIds.size).toBe(5);
+    for (const id of runtimeAuditWarningIds) expect(warningTemplateIds.has(id)).toBe(true);
+    expect(warningTemplates["models.levels.unknown-key"]).toContain("'{parameter}'");
+    expect(warningTemplates["models.clm.scale-gradient-nonconvergence"]).toContain("{value}");
   });
 
   it("keeps the audited source-position inventory complete and internally consistent", () => {
