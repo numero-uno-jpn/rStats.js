@@ -42,3 +42,5 @@
   warningInventory の型)・試験 4/1186 失敗 (翻訳 2、台帳の照合 2)。① に返した。
 - A・C4 のレビューを用意 (chatgpt/w147-review-a 9f9d1d10、指示書 briefs/w147/chatgpt-review-a.ja.md、差分は辞書を除く src・scripts、依頼文
   experiments/w147/request-review-a.ja.md)。check-7 の直しと並行して、空いている会話に頼む。
+- ① の直し (b2bbed3b)。check-8 (b56cbf0a): tsc 1 (warningInventory.test.ts の includes の型)・試験 0/1187 失敗。tsc は私が直した (44e0d317、tsc 0)。
+  **A は check の上では完了。** 残り: A・C4 のレビュー、WA6 の実行の監査 (npm run warning:audit = build + 全試験 + TSDoc の例、collector つき)。
