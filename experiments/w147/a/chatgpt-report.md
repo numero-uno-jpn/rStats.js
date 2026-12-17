@@ -326,3 +326,13 @@
 - カタログは226 ID。template literal 84 distinct のうち50 distinct と連結式由来5 distinctを処理した。残る template literal 34 distinct、variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
 - tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、pattern の重複・優先順位、辞書キー、翻訳試験を確認する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、対象 TypeScript の警告生成箇所、既存辞書とテストのみ。
+
+
+### 区切り A-32: multiclass ROC・bootstrap・サンプルサイズ・pivot
+
+- src/htest/multiclassRoc.ts、rocVar.ts、sampleSize.ts、src/descriptive/pivot.ts の template 8 distinct を追加した。クラス名一覧、無視した引数一覧、bootstrap の NA 件数、nmax / 設計件数、pivot の行位置一覧を保持する。
+- 行位置情報は元の `rows()` が生成する文字列を一つの text placeholder として保持し、内容を再解釈しない。sampleSize の改行・先頭空白・末尾改行、pivot の `NA` 表記も照合対象に含めた。
+- 8 locale の辞書・pattern と formatWarnings.test.ts を更新し、8種類の警告の翻訳と動的値保持を試験対象に加えた。
+- カタログは234 ID。template literal 84 distinct のうち58 distinct と連結式由来5 distinctを処理した。残る template literal 26 distinct、variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
+- tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、pattern の優先順位、辞書キー、翻訳試験を確認する。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、対象 TypeScript の警告生成箇所、既存辞書とテストのみ。
