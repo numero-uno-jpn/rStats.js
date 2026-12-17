@@ -423,3 +423,13 @@
 - 既存の順方向検査（カタログ値が inventory / 既知連結文に由来すること）と合わせ、literal の過不足を双方向で検出できる。
 - この変更後の tsc / Vitest は未実行。template 84 distinct の個別対応、pattern の曖昧性、runtime/TSDoc collector は引き続き未完了。A / WA6 完了とは扱わない。
 - クリーンルーム確認: 根拠は repository 内の inventory、warningCatalog.ts、警告生成元と既存テストのみ。
+
+
+### 区切り A-43: 365 source-position 全件分類台帳
+
+- literal 189、template 88、variable 88 の全365位置について、カタログ ID または例外分類を対応付けた `experiments/w147/a/warning-source-classification.json` を作成した。
+- 分類内訳: catalogued-literal 183、concatenated-source-fragment 6、typed-template 87、intentional-passthrough 1、forwarded-warning 44、constant-warning-reference 30、dynamic-warning-reference 10、branch-selector 1、variable-held-fixed-warning 1、non-warning-documentation 1、non-warning-api-parameter 1。
+- すべての参照 ID が warningTemplates に存在することを確認。唯一の passthrough は CLM が任意の例外文を付加する wrapper で、部分一致翻訳による破損を避けるため原文維持とした。
+- `test/warningInventory.test.ts` に、365位置が元 inventory と一対一で一致し、重複・未分類・不明 ID・理由欠落がないことを検査する試験を追加した。
+- これは静的な source-position 分類の網羅であり、実行時に発生する全警告の collector 網羅を証明するものではない。全 Vitest / TSDoc 例の runtime collector、pattern の曖昧一致監査、変更後の tsc / Vitest は未完了。A / WA6 完了とは扱わない。
+- クリーンルーム確認: 根拠は repository 内の inventory、TypeScript の警告生成・集約箇所、warning catalog、locale 辞書とテストのみ。
