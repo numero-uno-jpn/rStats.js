@@ -401,4 +401,6 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "htest.equivalence.true-difference-null-side": "Die wahre Differenz liegt auf der Nullhypothesenseite: Keine Stichprobengröße erreicht die Teststärke",
   "meta.escalc.large-smd": "Ein oder mehrere SMD-Werte sind ungewöhnlich groß (abs(yi) > {value}).\nMöglicherweise wurden SE statt SD zur Berechnung verwendet.",
   "htest.kendallw.coefficient-ties": "Der Koeffizient ist aufgrund von Bindungen möglicherweise falsch",
+  "models.anova.perfect-fit-unreliable": "ANOVA-F-Tests sind bei einer nahezu perfekten Anpassung unzuverlässig",
+  "smoothing.supsmu.nonfinite-observations-deleted": "{count} Beobachtungen mit NA, NaN oder Inf wurden entfernt",
 };
