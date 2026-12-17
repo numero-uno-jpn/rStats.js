@@ -125,4 +125,10 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "descriptive.qcc.poisson-rounded-arl": "포아송 분포의 이산성으로 인해 제2종 오류의 일부 계산값을 반올림했습니다. 따라서 일부 ARL 값은 의미가 없을 수 있습니다.",
   "descriptive.qcc.target-outside-specification": "목표값이 규격 한계 내에 있지 않습니다...",
   "descriptive.qcc.default-chart-type": "차트 'type'이 지정되지 않아 \"xbar\"로 가정합니다",
+  "causal.weightit.perfect-separation": "성향 점수가 수치상 0 또는 1로 추정되어 완전 분리가 나타났습니다. 추론에 문제가 생길 수 있습니다. 자세한 내용은 `?method_glm`(`?WeightIt::method_glm()`)을 참조하세요.",
+  "io.delim.lossy-numeric-conversion": "\"{value}\"을 숫자로 변환하면 정밀도가 손실됩니다",
+  "models.gee.nonconvergence-iterations": "geeglm이 {iterations}회 반복 내에 수렴하지 않았습니다",
+  "models.nls.profile-limits-unavailable": "모수 '{parameter}'의 프로파일 신뢰한계를 사용할 수 없습니다",
+  "models.nls.profile-limit-not-found": "'{parameter}'의 프로파일 신뢰한계를 찾을 수 없습니다",
+  "models.rlm.nonconvergence-steps": "'rlm'이 {iterations}단계 내에 수렴하지 않았습니다",
 };
