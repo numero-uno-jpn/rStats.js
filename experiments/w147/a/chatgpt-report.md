@@ -886,3 +886,14 @@
 - TypeScript / Vitest は未実施。累計49 IDを登録し、残り66 shape・178種類は未登録。A は未完了。
 - 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
 - クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/htest/mcreg.ts`、`src/htest/tTOST.ts`、`src/models/loglin.ts`、`src/htest/multipleComparisons.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-94: LDA / matrix / AOV-EZ / Holt 警告を追加
+
+- `src/multivariate/lda.ts` の LDA は空の group 名をそのまま含めて警告するため、`multivariate.lda.empty-group` を追加した。group 名は identifier として保持する。
+- `src/linalg/ops.ts` の matrix はゼロ要素行列に非空データが与えられた場合の固定警告を出すため、`linalg.matrix.nonempty-zero-extent` を追加した。
+- `src/models/aovEz.ts` (行 464) は誤差 SSP 行列の term と数値を含む警告を生成する。W / W:V / cond を1つの pattern で扱い、term と数値を原文のまま保持する。
+- `src/timeseries/forecastSimple.ts` (行 307) の Damped Holt 初期化警告を追加した。4 ID を8辞書に登録し、`test/formatWarnings.test.ts` に空 group 2例、matrix 1例、AOV-EZ 3例、Holt 1例を追加した。runtime 監査由来 ID は53件。
+- TypeScript / Vitest は未実施。累計53 IDを登録し、残り62 shape・174種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/multivariate/lda.ts`、`src/linalg/ops.ts`、`src/models/aovEz.ts`、`src/timeseries/forecastSimple.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
