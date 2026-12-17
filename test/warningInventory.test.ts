@@ -13,7 +13,56 @@ const inventory = JSON.parse(
   readFileSync(new URL("../experiments/w147/warnings-inventory.json", import.meta.url), "utf8"),
 ) as InventoryRecord[];
 
+function decodeSourceLiteral(text: string): string {
+  let out = "";
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] !== "\\\\") { out += text[i]!; continue; }
+    const escaped = text[++i];
+    if (escaped === undefined) { out += "\\\\"; break; }
+    switch (escaped) {
+      case "n": out += "\\n"; break;
+      case "r": out += "\\r"; break;
+      case "t": out += "\\t"; break;
+      case "b": out += "\\b"; break;
+      case "f": out += "\\f"; break;
+      case "v": out += "\\v"; break;
+      case "0": out += "\\0"; break;
+      case "\\\\": out += "\\\\"; break;
+      case "\\'": out += "'"; break;
+      case '\\"': out += '\\"'; break;
+      case "\\n": break;
+      case "\\r": if (text[i + 1] === "\\n") i++; break;
+      case "x": {
+        const hex = text.slice(i + 1, i + 3);
+        if (/^[0-9a-fA-F]{2}$/.test(hex)) { out += String.fromCharCode(Number.parseInt(hex, 16)); i += 2; }
+        else out += "x";
+        break;
+      }
+      case "u": {
+        if (text[i + 1] === "{") {
+          const end = text.indexOf("}", i + 2);
+          const hex = end < 0 ? "" : text.slice(i + 2, end);
+          if (end >= 0 && /^[0-9a-fA-F]{1,6}$/.test(hex)) { out += String.fromCodePoint(Number.parseInt(hex, 16)); i = end; }
+          else out += "u";
+        } else {
+          const hex = text.slice(i + 1, i + 5);
+          if (/^[0-9a-fA-F]{4}$/.test(hex)) { out += String.fromCharCode(Number.parseInt(hex, 16)); i += 4; }
+          else out += "u";
+        }
+        break;
+      }
+      default: out += escaped;
+    }
+  }
+  return out;
+}
+
 describe("warning inventory baseline (WA6)", () => {
+  it("decodes source escapes without conflating escaped backslashes", () => {
+    expect(decodeSourceLiteral("first\\\\nsecond")).toBe("first\\nsecond");
+    expect(decodeSourceLiteral("first\\\\\\\\nsecond")).toBe("first\\\\nsecond");
+  });
+
   it("keeps the audited source-position inventory complete and internally consistent", () => {
     expect(inventory).toHaveLength(365);
     expect(inventory.filter((item) => item.kind === "literal")).toHaveLength(189);
