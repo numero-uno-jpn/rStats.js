@@ -456,7 +456,7 @@ t(9) = -4.06, p = .003, 95% CI for mean difference [-2.46, -0.70], d = -1.28, 95
 | 言葉 | 英語 (一部のメッセージは訳あり) | 英語・日本語・ほかの 6 言語・独自の言語 |
 | 長い部分 | メソッドによる (summary.lm は残差の四分位) | 長いベクトルと内部の部分は出さず、`print` が名前を挙げる (「Not shown: ...」)。`{ full: true }` で出る |
 | 長い表 | すべての行 (`max.print` まで) | 最初の 50 行と「… ほか n 行」。`{ full: true }` ですべて |
-| 推定できない (aliased な) 係数 | `NA` の行と「(1 not defined because of singularities)」 | `NaN` の行。ほかの行はふつうに出る |
+| 推定できない (aliased な) 係数 | `NA` の行と「(1 not defined because of singularities)」 | `NA` の行。ほかの行はふつうに出る |
 | 数 | R の書式 (`format`・`formatC`) | 表のどの数も同じ有効桁数で 1 つずつ。1e-4 未満と 1e6 以上は指数表記 |
 | `print` が返すもの | オブジェクト (見えない形で) | なし (`format` は文字を返す) |
 
