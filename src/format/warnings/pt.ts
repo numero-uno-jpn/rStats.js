@@ -330,4 +330,10 @@ export const ptWarnings: Readonly<Record<string, string>> = {
   "models.rq.non-positive-fis": "{count} fis não positivos",
   "models.rlm.deterministic-search-incomplete": "a pesquisa S determinística examinou {fields} de {total} subconjuntos elementares; um início com alto ponto de ruptura não está certificado",
   "meta.observations-dropped-missing": "{count} observações foram removidas devido a valores ausentes",
+  "linalg.chol.rank-deficient-not-positive": "a matriz é deficiente em posto ou não é definida positiva",
+  "multivariate.class-intervals.jittering": "a adicionar jitter em bclust",
+  "meta.netmeta.missing-te": "Comparações com TE / seTE em falta ou seTE igual a 0 não são consideradas na meta-análise em rede.",
+  "multivariate.dist.na-coercion": "foram introduzidos NA durante a coerção",
+  "timeseries.ets.frequency-too-high": "Não é possível processar dados com frequência superior a {count}. A sazonalidade será ignorada. Experimente stlf() para previsões sazonais.",
+  "timeseries.ets.not-enough-data-for-damping": "Dados insuficientes para utilizar amortecimento",
 };
