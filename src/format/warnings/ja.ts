@@ -362,4 +362,6 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "models.aov-ez.multiple-observations-aggregated": "設計セルに複数の観測値があるため、fun_aggregate = mean を使用して集約します。\nこの警告を無効にするには、fun_aggregate = mean を明示的に指定してください。",
   "optim.nlminb.na-function-evaluation": "NA/NaN の関数評価",
   "timeseries.structts.optim-convergence-problem": "収束に問題がある可能性があります: 'optim' はコード {code}、メッセージ ‘{message}’ を返しました",
+  "descriptive.omega.ultra-heywood": "ultra-Heywood ケースが検出されました。結果を慎重に確認してください",
+  "descriptive.omega.one-factor-not-meaningful": "Omega_h と Omega_asymptotic は1因子の場合、意味を持ちません",
 };
