@@ -394,4 +394,7 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "numerics.integrate.not-converged-one-iteration": "_NOT_ は {count} 回の反復で収束しませんでした",
   "numerics.integrate.not-converged-iterations": "_NOT_ は {count} 回の反復で収束しませんでした",
   "smoothing.spline.endpoint-y-mismatch": "{function}: 最初と最後の y 値が異なるため、両方に y[{index}] を使用します",
+  "models.lm.complete-loss-accuracy-modulus": "絶対値での精度がほぼ完全に失われている可能性があります",
+  "htest.diagnostic.no-nonmissing-max": "max に渡された欠損値でない引数がありません。-Inf を返します",
+  "tests.some-test.single-letter-token": "{token}",
 };
