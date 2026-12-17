@@ -387,4 +387,6 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "timeseries.arima.na-delta-disabled": "NA가 있어 'delta'를 -1로 설정합니다",
   "timeseries.nsdiffs.frequency-too-low": "빈도가 1보다 작은 데이터는 처리할 수 없습니다. 계절성을 무시합니다",
   "smoothing.supsmu.nonfinite-observation-deleted": "NA, NaN 또는 Inf가 있는 관측값 1개를 삭제했습니다",
+  "multivariate.cmdscale.insufficient-positive-eigenvalues": "처음 {total}개 고유값 중 {value}보다 큰 값은 {count}개뿐입니다",
+  "meta.discomb.components-not-identifiable": "다음 구성요소는 고유하게 식별할 수 없습니다: {names}",
 };
