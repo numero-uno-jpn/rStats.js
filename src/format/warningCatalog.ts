@@ -757,6 +757,21 @@ const warningPatterns: readonly WarningPattern[] = [
     placeholders: [{ name: "value", kind: "numeric-text" }],
   },
   {
+    id: "causal.weightit.too-many-trim-units",
+    expression: /^\x60at\x60 must be less than (\d+), the number of units\. Weights will not be trimmed\.$/,
+    placeholders: [{ name: "count", kind: "integer" }],
+  },
+  {
+    id: "models.glmnet.pmax-exceeded",
+    expression: /^from glmnet C\+\+ code \(error code -(\d+)\); Number of nonzero coefficients along the path exceeds pmax=(\d+) at (\d+)th lambda value; solutions for larger lambdas returned$/,
+    placeholders: [{ name: "errorCode", kind: "integer" }, { name: "pmax", kind: "integer" }, { name: "lambda", kind: "integer" }],
+  },
+  {
+    id: "htest.williams.ratio-outside-range",
+    expression: /^Ratio n0 \/ n(\d+) is (.+) and outside the range\.\n\n                       Test results may not be accurate\.$/,
+    placeholders: [{ name: "dose", kind: "integer" }, { name: "ratio", kind: "numeric-text" }],
+  },
+  {
     id: "htest.multiclass-roc.missing-decision-values",
     expression: /^You did not provide decision values for the following classes: (.+)\.$/,
     placeholders: [{ name: "classes", kind: "list" }],
