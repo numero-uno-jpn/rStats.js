@@ -29,7 +29,7 @@ function intentionalEnglish(source: string, message: string): boolean {
 describe("runtime warning audit", () => {
   it("exempts only the two intentional CLM passthrough forms", () => {
     expect(intentionalEnglish("clm", "(-1) arbitrary optimizer text")).toBe(true);
-    expect(intentionalEnglish("clm", "(-1) optimizer text\\nIn addition: iteration limit reached")).toBe(false);
+    expect(intentionalEnglish("clm", "(-1) optimizer text\nIn addition: iteration limit reached")).toBe(false);
     expect(intentionalEnglish("clmNominalTest", "x: refit failed")).toBe(true);
     expect(intentionalEnglish("clmScaleTest", "scale: refit failed")).toBe(true);
     expect(intentionalEnglish("clm", "x: refit failed")).toBe(false);
