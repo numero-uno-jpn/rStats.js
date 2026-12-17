@@ -637,3 +637,10 @@
 - 禁止範囲を変更せず最終 runtime 検証する場合は、build 後に audit path を設定して `npx vitest run --maxWorkers=1 --no-file-parallelism` を実行する。この実行では `test/warningTSDoc.test.ts` も各 fenced block を独立 subprocess で実行し、同じ collector に警告を記録する。続けて `RSTATS_WARNING_AUDIT_VALIDATE=1` と同じ audit path を設定して `test/warningAudit.validate.test.ts` を実行する必要がある。
 - この手順は未実行であり、実行合格を主張しない。全テスト・全TSDoc例・runtime warning の実データによる確認が残るため、A / WA6 は未完了。
 - クリーンルーム確認: 根拠は本リポジトリの設計書、check-branch.sh、collect-runtime.mjs、Vitest 設定と既存 collector/test harness のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
+### 区切り A-67: 型付き代表値で pattern の捕捉順も照合
+
+- A-65 の placeholder 名ごとの代表値を使い、翻訳の完全一致だけでなく、完成したサンプル警告文が正しい ID の pattern にちょうど1件だけ一致することを同じ全件試験内で確認するようにした。
+- capture 数が placeholder 名数と一致することも検査する。これにより、代表値の形式不正、pattern の衝突、誤った ID への一致、capture の順序・個数のずれを実際の代表値で検出する。
+- 静的に placeholder 名60種類すべてが代表値表に存在し、139 placeholder occurrence の値が各 kind の validator の文法を満たすことを再確認した。これは test runner の実行結果ではない。
+- 変更後の tsc / Vitest は未実行。A / WA6 は未完了。
+- クリーンルーム確認: 根拠は本リポジトリの warning pattern、placeholder 定義、8 locale 辞書と試験のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
