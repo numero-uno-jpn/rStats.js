@@ -166,4 +166,11 @@ export const ptWarnings: Readonly<Record<string, string>> = {
   "htest.wilcox.conf-level-unachievable": "Não é possível atingir o conf.level solicitado",
   "htest.williams.two-sided-for-lookup": "Como alternative é 'two.sided', method foi definido como 'boot'.",
   "htest.williams.two-sided-for-bootstrap": "Como method é 'boot', alternative foi definido como 'two.sided'.",
+  "io.readxl.coerce-boolean-to-numeric": "Convertendo o valor booleano da célula {cell} para numérico",
+  "io.readxl.expect-numeric-date": "Era esperado um valor numérico na célula {cell}: foi obtida uma data",
+  "io.readxl.expect-numeric-other": "Era esperado um valor numérico na célula {cell}: foi obtido {value}",
+  "io.readxl.coerce-text-to-numeric": "Convertendo o texto '{text}' da célula {cell} para numérico",
+  "io.readxl.coerce-numeric-to-date": "Convertendo o valor numérico da célula {cell} para data",
+  "io.readxl.expect-date-other": "Era esperada uma data na célula {cell}: foi obtido {value}",
+  "io.readxl.expect-logical-other": "Era esperado um valor lógico na célula {cell}: foi obtido {value}",
 };
