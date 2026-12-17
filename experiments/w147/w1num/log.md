@@ -1,0 +1,40 @@
+# W1 numerics (1.47.0): the log
+
+Branch dev/w147-num (worktree .claude/worktrees/w147num), from dd0b8ce94. Scratch TypeScript runs with
+`experiments/w147/w1num/run.sh <file.mts>` (esbuild bundle into $TMPDIR, Node 24). High-precision references with
+`uv run --with mpmath python3 -I <file.py>` (mpmath only; no R source).
+
+## 1. glmConfint with the prior weights scaled by s (2026-12-18)
+
+- Reproduced (c1-confint.mts, the 9-row poisson of experiments/w147/w1/01-batch section 6): s = 1 fine; s = 1e-10
+  lower [-113.5, NaN], upper [NaN, 15.49]; s = 1e100, 1e300, 1e-300 all NaN. R errors for 1e-10 and 1e100.
+- Analysis: the deviance of every fit is s times that of the weights / s, the estimated dispersion too (signed root
+  unchanged, so Gamma and quasi limits are invariant); a fixed dispersion of 1 makes the signed root sqrt(s) times
+  that of weights / s. For s = 1e100 the cutoff needs a deviance change of 3.84 next to a deviance of 1.5e100 (no
+  resolution): in units of the normalised profile the cutoff is 1.96e-50, below #179's C0 = 2^-9, so the
+  interpolated inverse profile (the existing small-level path) gives the limits (= the estimate to double precision).
+- Fix: weightExponent (even m, the largest weight in [1, 4), only where it is outside 2^+-20 so that ordinary fits
+  are computed as before, m bounded to keep the smallest weight normal); the profile with the weights 2^-m w; the
+  cutoffs times 2^(-m/2) under a fixed dispersion (exact), tiny path when the scaled cutoff is below C0.
+- s = 1e-10 then: the cutoff in normalised units is 2.6e5 (deviance change 6.6e10; the intercept's limit near
+  -8.7e8, the slope's near 1e8). c1-profile.mts: past an intercept of about -100 the restricted fits fail or
+  "converge" to points that are no maximum (fitted means 1e-44 .. 1e10: rows of tiny weight and huge working response
+  cancel in the Householder step, as in R's dqrdc2-based fit), deviances jump (3.7e10, 5147, 1.3e11 at -116, -116.7,
+  -117), and uniroot ended at a jump: -116.7.
+- Tried: a score check of every accepted fit (|sum W r x| / sum |W r x|, then the Newton decrement / |D|) to reject
+  such fits. Measured on the 13 glmConfint test files: thousands of accepted fits with relative score ~1 and huge
+  Newton decrements (separated binomial fits, flat profiles) in passing tests: not usable as a general criterion.
+- Tried: re-evaluating z at the root (|z(root) - c| <= 1e-6 |c|). In the same tests 36 accepted roots fail it
+  (fuzz135-models, degenerate134-models: separated cauchit/cloglog/binomial, exact fits with se 1e-17, z(root) = 0 or
+  far from c; zStat depends on the start of the last fit so a far-out root is path-dependent). Those are compared with
+  R (zl/zu to 1e-3) or listed as known; changing them was out of scope. Kept the check only where zScale > 0 (weights
+  below 2^-20 under a fixed dispersion: the new regime, which gave garbage or NaN before).
+  FINDING for the maintainer: those 36 roots are not roots of the profile (z(root) off the cutoff by 1e-6 .. 100%).
+- Closed forms (c1-closed.py/.txt, mpmath 1300 digits) for intercept-only fits: poisson y = 1..4,
+  20 s (e^t - 1 - t) = c^2; binomial y = 0,1,0,1, +-2 acosh(exp(c^2 / 8s)). Results (c1-closed.mts): poisson 1e100,
+  1e300 = log 2.5 to 2 ulp; 1e7 to 1.7e-14 (tiny path, 1e-10 of the offset); 1e-10 upper 22.29226159558821 (exact to
+  the last digit), lower NaN (true -1.92e9: exp(b) = 0); 1e-300 upper 690.0419385522117 exact, lower NaN (-1.9e299).
+  binomial 1e100: +-1.95996398430e-50 vs 1.95996398454e-50 (1.2e-10, tiny path). Gamma: unchanged for s = 1e-300 ..
+  1e300 (last bits). 9-row poisson 1e100: lower = upper = the converged estimate; 1e-10: all NaN (were -116.7 etc.).
+  Rao: the same (c1-rao.mts). quasipoisson invariant.
+- Tests: test/glmConfint.test.ts (3 cases). Related test files pass (13 files). Differences D1495 (r-fails).

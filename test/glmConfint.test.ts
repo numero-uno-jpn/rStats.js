@@ -1,6 +1,7 @@
 // Profile likelihood confidence intervals of glm (oracle/glmconfint.R). rStats.js computes the exact limits; R
 // interpolates a spline through the profile, so the limits are compared with the exact references of the fixture
 // (computed in R with fits converged to rounding), relative to the standard error of the coefficient.
+import { describe, expect, it } from "vitest";
 import { glm, glmConfint, glmSummary, type GlmResult } from "../src/index.js";
 import { glmArgs } from "./helpers/glm.js";
 import { arg, defined, htestSuite, type HTestCase } from "./helpers/htest.js";
@@ -37,4 +38,63 @@ htestSuite({
   },
   tolerance: 1e-10,
   scale: { confLower: seOf, confUpper: seOf },
+});
+
+// 1.47.0 (W1 numerics, experiments/w147/w1num): prior weights all multiplied by s. The profile is computed with the
+// weights divided by a power of 2 and the cutoff moved by its square root under a fixed dispersion. R stops with an
+// error for s = 1e-10 and 1e100 (experiments/w147/w1/01-batch.txt). Expected: the closed forms of intercept-only
+// fits (mpmath, experiments/w147/w1num/c1-closed.{py,txt}).
+describe("glmConfint with the prior weights scaled by a common factor", () => {
+  const rel = (a: number, b: number): number => Math.abs(a / b - 1);
+  const pois = (s: number) => glmConfint(glm([[], [], [], []], [1, 2, 3, 4], { family: "poisson", weights: [s, s, s, s] }));
+  it("gives the limits for weights far above 1 (were NaN)", () => {
+    // the cutoff needs a deviance change of 3.8e-100: the limits are the estimate log 2.5 to double precision
+    for (const s of [1e100, 1e300]) {
+      const r = pois(s);
+      expect(Math.abs(r.lower[0]! - Math.log(2.5))).toBeLessThan(5e-16);
+      expect(r.upper[0]).toBe(r.lower[0]);
+    }
+    // (the interpolated inverse profile of a small cutoff, #179: to 1e-10 of the distance from the estimate)
+    const r = pois(1e7);
+    expect(Math.abs(r.lower[0]! - 0.91609472907306054422)).toBeLessThan(1e-10 * 1.96e-4);
+    expect(Math.abs(r.upper[0]! - 0.91648672187038683957)).toBeLessThan(1e-10 * 1.96e-4);
+    const b = glmConfint(glm([[], [], [], []], [0, 1, 0, 1], { family: "binomial", weights: [1e100, 1e100, 1e100, 1e100] }));
+    expect(rel(b.lower[0]!, -1.9599639845400542355e-50)).toBeLessThan(1e-9);
+    expect(rel(b.upper[0]!, 1.9599639845400542355e-50)).toBeLessThan(1e-9);
+  });
+  it("gives the limits for weights far below 1 where the profile can be computed, NaN beyond", () => {
+    // the upper limits (22.3 and 690.0 from the estimate 0.916); the lower ones, -1.9e9 and -1.9e299, are where the
+    // fitted mean exp(b) is 0 in double precision
+    const a = pois(1e-10);
+    expect(rel(a.upper[0]!, 22.292261595588212514)).toBeLessThan(1e-14);
+    expect(a.lower[0]).toBeNaN();
+    const b = pois(1e-300);
+    expect(rel(b.upper[0]!, 690.0419385522117352)).toBeLessThan(1e-14);
+    expect(b.lower[0]).toBeNaN();
+    // the profile of each coefficient needs a deviance change of 3.8e10 (the intercept near -8.7e8): NaN, where the
+    // iterations far out stopped at a point that is no maximum and the lower limit of the intercept was -116.7
+    const y = [2, 3, 6, 7, 8, 9, 10, 12, 15];
+    const x = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+    const c = glmConfint(glm(x, y, { family: "poisson", weights: x.map(() => 1e-10) }));
+    expect([...c.lower, ...c.upper].every(Number.isNaN)).toBe(true);
+    const d = glmConfint(glm(x, y, { family: "poisson", weights: x.map(() => 1e100) }));
+    const f = glmConfint(glm(x, y, { family: "poisson" }));
+    for (let j = 0; j < 2; j++) {
+      expect(d.upper[j]).toBe(d.lower[j]);
+      // the estimate between the limits of weights 1, its distance from them 1e-50 times theirs
+      expect(d.lower[j]! > f.lower[j]! && d.lower[j]! < f.upper[j]!).toBe(true);
+    }
+  });
+  it("leaves the limits of an estimated dispersion unchanged", () => {
+    const x = [1, 2, 3, 4, 5, 6];
+    const y = [1.2, 2.3, 2.9, 4.4, 5.1, 6.8];
+    const ref = glmConfint(glm(x, y, { family: "Gamma" }));
+    for (const s of [1e-300, 1e-10, 1e100, 1e300]) {
+      const r = glmConfint(glm(x, y, { family: "Gamma", weights: x.map(() => s) }));
+      for (let j = 0; j < 2; j++) {
+        expect(rel(r.lower[j]!, ref.lower[j]!)).toBeLessThan(1e-13);
+        expect(rel(r.upper[j]!, ref.upper[j]!)).toBeLessThan(1e-13);
+      }
+    }
+  });
 });

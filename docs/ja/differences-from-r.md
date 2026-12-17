@@ -21,7 +21,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 計算した場合は真の値、rStats.js の値を書きます。
 
 - [R の誤り](#r-bug) (120)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (394)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (395)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (223)
 - [意図的な違い](#design-choice) (638)
 - [R に合わせた挙動](#matched) (51)
@@ -609,6 +609,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1410 | 1.42.0 | 過分散がない場合 | (`thetaMl`・`thetaMd`・`glmNb`・`glmNbAnova`、1.42.0): theta の尤度が Poisson 極限へ増え続けるとき (定数やPoisson に近い応答、少ない行)、R の theta.ml は負や NaN の theta へ進み、"missing value where TRUE/FALSE needed" で止まります(theta.md も。glm.nb と negbin の anova もそれを通して)。飽和モデルや過小分散では、反復の上限で止まった所の theta を返します(1005、126795、440692、2.3e8)。rStats.js は theta = Infinity (Poisson の当てはめ) を、警告 "no overdispersion: the likelihood increases to the Poisson limit, and the estimate of theta is infinite" とともに返します。 | R: MASS |
 | D1412 | 1.42.0 | 極端なデータ | (`glmNb`・`negativeBinomial`・`thetaMl`・`thetaMd`・`thetaMm`・`glmNbAnova`、1.42.0): 計数を 1e12 倍すると R の glm.nbは NaN、glm では 1e150 付近の計数で 1 回の反復の後に逸脱度 0 を返し、1e200 付近で失敗します ("NA/NaN/Inf in 'x'")。1e300 付近の応答と平均では theta.* が溢れます ("missing value where TRUE/FALSE needed")。重みを 1e-100 倍すると glm.nb は最初の反復で止まります(1.129 に対して theta 0.983)。x が 1e-300 や 1e300 の単位だと、summary で標準誤差を失う (Inf か 0、z は 0、p は 1 か 0) か、R の最初の一歩で止まります ("object of type 'closure' is not subsettable"、"NA/NaN/Inf in 'x'"、anova では "names() applied to a non-vector")。rStats.js は計数 1e153 まで当てはめ (その先は分散が溢れるのでエラー)、和と列の尺度を調整し、z 統計量は x の単位を変えた同じ当てはめと同じです。 | R: MASS |
 | D1413 | 1.42.0 | glm.nb の中の当てはめ直し | (`glmNb`、1.42.0): identity・sqrt・power の link、start を渡したとき、x が極端な単位のとき、新しいtheta での当てはめ直しが、前の当てはめの止まった所から有効な最初の一歩を持たないことがあり ("no valid set of coefficients has been found: please supply starting values"。D1013 の型)、極端なデータでは R が 30 秒以内に返らないこともあります。rStats.js は無効な一歩を半分にし、失敗した当てはめ直しを family の初期値からやり直して、当てはめを返します (収束しないときは glm の警告か"alternation limit reached" つき)。 | R: MASS |
+| D1495 | 1.47.0 | 事前の重みが 1 から遠いときの `glmConfint` | : 重みに共通の係数 s を掛けても、プロファイルの形は変わりません。分散が固定のとき (poisson、binomial) は、限界に要る逸脱度の変化が s で割られます。すべての重みが 1e100 の poisson の当てはめで R は "profiling has found a better solution, so original fit had not converged"、すべての重みが 1e-10 では "no valid set of coefficients has been found: please supply starting values" で止まります。rStats.js は重みを 2 のべきで割ってプロファイルを求め、限界を返します。重み 1e100 では限界は倍精度で推定値に等しく (逸脱度の変化 3.8e-100)、重み 1e-10 では当てはめが届く限界を返し (切片だけの poisson の当てはめの上限 22.29)、倍精度で当てはめを計算できる範囲の外にある限界は NaN です (その下限は約 -1.9e9 で、当てはめた平均 exp(b) が 0 になります)。分散を推定するとき (Gamma、quasi の族) は、どの s でも限界は同じです。 | R: R 本体 |
 
 <a id="r-fails-regression"></a>
 

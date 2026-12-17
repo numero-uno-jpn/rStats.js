@@ -9882,6 +9882,60 @@
       ]
     },
     {
+      "id": "D1495",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Generalized linear models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "一般化線形モデル"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **`glmConfint` with prior weights far from 1** (1.47.0): a common factor s of the weights leaves the profile's shape unchanged; with a fixed dispersion (poisson, binomial) the deviance change the limits need is divided by s. For a poisson fit with every weight 1e100 R stops with \"profiling has found a better solution, so original fit had not converged\", with every weight 1e-10 with \"no valid set of coefficients has been found: please supply starting values\". rStats.js profiles with the weights divided by a power of 2 and gives the limits: for weights of 1e100 they are the estimate to double precision (a deviance change of 3.8e-100), for weights of 1e-10 those the fits can reach (an intercept-only poisson fit's upper limit 22.29), and NaN where the limit lies beyond where the fits can be computed in double precision (its lower limit near -1.9e9, where the fitted mean exp(b) is 0). An estimated dispersion (Gamma, the quasi families) gives the same limits for every s.",
+        "ja": "- **事前の重みが 1 から遠いときの `glmConfint`** (1.47.0): 重みに共通の係数 s を掛けても、プロファイルの形は変わりません。分散が固定のとき (poisson、binomial) は、限界に要る逸脱度の変化が s で割られます。すべての重みが 1e100 の poisson の当てはめで R は \"profiling has found a better solution, so original fit had not converged\"、すべての重みが 1e-10 では \"no valid set of coefficients has been found: please supply starting values\" で止まります。rStats.js は重みを 2 のべきで割ってプロファイルを求め、限界を返します。重み 1e100 では限界は倍精度で推定値に等しく (逸脱度の変化 3.8e-100)、重み 1e-10 では当てはめが届く限界を返し (切片だけの poisson の当てはめの上限 22.29)、倍精度で当てはめを計算できる範囲の外にある限界は NaN です (その下限は約 -1.9e9 で、当てはめた平均 exp(b) が 0 になります)。分散を推定するとき (Gamma、quasi の族) は、どの s でも限界は同じです。"
+      },
+      "functions": [
+        "glmConfint"
+      ],
+      "rFunctions": [
+        "confint.glm"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w1/01-batch.txt",
+        "experiments/w147/w1num/c1-closed.txt",
+        "test/glmConfint.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:intervals",
+        "topic:scale",
+        "topic:weights"
+      ]
+    },
+    {
       "id": "D0515",
       "kind": "item",
       "section": {
