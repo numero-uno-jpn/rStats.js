@@ -211,4 +211,10 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "io.stata.alias-variable-singular": "별칭 변수 ({names}): Stata 18의 다른 프레임 변수에 대한 링크이지만 값은 파일에 없어 결측값으로 읽었습니다",
   "io.stata.alias-variables-plural": "별칭 변수가 {count}개 있습니다({names}): Stata 18의 다른 프레임 변수에 대한 링크이지만 값은 파일에 없어 결측값으로 읽었습니다",
   "io.stata.strl-format-release": "strL 참조가 format 118(haven 2.5.5가 format {release}를 2 + 6바이트로 기록하는 형식)으로 작성되었습니다. Stata 문서의 {release} 형식(3 + 5)이 아니라 해당 형식으로 읽었습니다.",
+  "io.haven.shift-jis-undeclared": "파일에 문자 인코딩 선언이 없습니다. 문자열을 Shift_JIS로 읽었습니다(유효한 UTF-8이 아님)",
+  "io.haven.shift-jis-declared": "문자열을 Shift_JIS로 읽었습니다(유효한 UTF-8이 아님)",
+  "io.haven.euc-jp-undeclared": "파일에 문자 인코딩 선언이 없습니다. 문자열을 EUC-JP로 읽었습니다(유효한 UTF-8 또는 Shift_JIS가 아님)",
+  "io.haven.euc-jp-declared": "문자열을 EUC-JP로 읽었습니다(유효한 UTF-8 또는 Shift_JIS가 아님)",
+  "io.haven.invalid-sequence-singular": "문자열을 가장 적합한 {encoding}으로 읽었습니다. 유효하지 않은 시퀀스가 1개 있어 \"�\"로 읽었습니다.",
+  "io.haven.invalid-sequences-plural": "문자열을 가장 적합한 {encoding}으로 읽었습니다. 유효하지 않은 시퀀스가 {count}개 있어 \"�\"로 읽었습니다.",
 };
