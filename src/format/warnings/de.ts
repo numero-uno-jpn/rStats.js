@@ -358,4 +358,6 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "linalg.matrix.nonempty-zero-extent": "Nichtleere Daten für eine Matrix mit Ausdehnung null",
   "models.aov-ez.singular-error-ssp": "Die Fehler-SSP-Matrix von {term} ist {value} (oder liegt auf dem Rundungsniveau der Daten): keine Sphärizitätskorrekturen (die p-Werte sind unkorrigiert)",
   "timeseries.holt.damped-requires-optimal-init": "Die gedämpfte Holt-Methode erfordert eine optimale Initialisierung",
+  "linalg.kappa.norm-fallback": "norm=\"{norm}\" ist hier nicht verfügbar; norm=\"1\" wird verwendet",
+  "models.aov-ez.multiple-observations-aggregated": "Mehr als eine Beobachtung pro Designzelle; die Daten werden mit fun_aggregate = mean aggregiert.\nUm diese Warnung auszuschalten, geben Sie fun_aggregate = mean explizit an.",
 };
