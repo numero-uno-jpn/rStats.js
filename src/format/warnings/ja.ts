@@ -320,7 +320,7 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "linalg.bind.rows-length-mismatch": "結果の行数はベクトル長の倍数ではありません (引数 {iteration})",
   "linalg.bind.columns-length-mismatch": "結果の列数はベクトル長の倍数ではありません (引数 {iteration})",
   "models.contrasts.variable-absent": "variable '{parameter}' は存在しないため、そのコントラストは無視されます",
-  "models.warning.prefixed": "{term}: {message}",
+  "models.warning.prefixed": "{variable}: {message}",
   "models.clm.gradient-nonconvergence": "モデルが収束しませんでした (最大 |grad| = {value}, 許容値 = {ratio})",
   "models.clm.degenerate-hessian": "ヘッセ行列が退化しているため、モデルが収束しませんでした",
   "models.sandwich.hc-singular-hat-values": "{type} の共分散行列は、ハット値が {value} に近いため (ほぼ) 特異です (観測番号: {observations})",
