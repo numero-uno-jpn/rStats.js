@@ -30,3 +30,5 @@
   RB4 num df・denom df、RB5 pDigits 2 で p = .00、RB6 信頼水準を整数に丸める、RB7 metacum の k = 0、RB8 日本語の空白 (半角の語と日本語の間に
   空白で統一、設計書の期待文のほうを誤りとした)、RB9 es・fr・pt の「de Welch t」。報告と確認・決定を chatgpt/w147-b に push (d8f23bf6)、
   直しは ② に (依頼文 experiments/w147/request-fix-b.ja.md)。
+- ② の直し (6fac373b): RB1・RB3〜RB6・RB8・RB9 を修正、RB2 は層の情報がないので今のまま (試験を足した)。**RB7 は未着手。** check-8 (536ceb58):
+  tsc 0・試験 1/1327 失敗 (項が 1 つの表では omegaSquared が partial でない Omega2 を返すのに、試験が Omega2_partial を期待)。RB7 と一緒に ② に返した。
