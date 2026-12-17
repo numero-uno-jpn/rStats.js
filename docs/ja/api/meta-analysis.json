@@ -312,7 +312,7 @@
   "MetaInfluenceResult.k#summary": {
     "hash": "6182beb12a5b",
     "en": "Number of studies with usable data in each refitted step.",
-    "ja": ""
+    "ja": "各再当てはめ段階で使用可能なデータを持つ研究の数です。"
   },
   "MetaInfluenceResult.lower#summary": {
     "hash": "7f9f7039c003",
