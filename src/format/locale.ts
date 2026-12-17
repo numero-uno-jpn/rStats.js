@@ -645,6 +645,7 @@ const labels: Record<string, string> = {
   assign: "assign",
   cases: "cases",
   columns: "columns",
+  colNames: "column names",
   contrast: "contrast",
   control: "control",
   convergence: "convergence",
