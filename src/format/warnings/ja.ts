@@ -40,4 +40,11 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "multivariate.class-intervals.n-equals-distinct": "n が有限な異なる値の個数と同じです\\n異なる値ごとに独立したクラスを作成します",
   "multivariate.class-intervals.range-exceeds-breaks": "変数の範囲が fixedBreaks の範囲を超えています",
   "multivariate.class-intervals.large-n-sampling": "N が大きいため、一部の方式は非常に遅くなります。サンプリングを適用しました",
+  "smoothing.loess.span-and-enp-target": "'span' と 'enp.target' の両方が指定されたため、'span' を使用します",
+  "smoothing.spline.cv-nonunique-x": "'x' に重複値があるため、交差検証の結果は信頼できない可能性があります",
+  "optim.nlm.gradient-ignored": "指定された gradient の長さまたは形式が正しくないため、無視しました",
+  "optim.optim.bounds-method": "bounds を指定できるのは method が L-BFGS-B（または Brent）の場合だけです",
+  "optim.optim.nelder-mead-1d": "1次元の Nelder-Mead 最適化は信頼性が低いため、'Brent' または optimize() を直接使用してください",
+  "optim.optim.lbfgsb-control-ignored": "method L-BFGS-B では 'reltol' と 'abstol' の代わりに 'factr'（および 'pgtol'）を使用します",
+  "optim.optim.integer-range-na": "整数の範囲への変換により NA が生じました",
 };
