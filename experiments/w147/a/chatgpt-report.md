@@ -559,3 +559,11 @@
 - 7つの非英語辞書で英語原文と同一の値は、意図的 passthrough の `models.clm.iteration-warning` だけである。365件の main ledger と13件の supplement の source mapping も静的に照合済み。
 - この結果はソースとデータの静的検査であり、TypeScript compiler / Vitest / runtime collector の実行合格を意味しない。次の実行 check を待たずに A 完了とは判定しない。A / WA6 は未完了。
 - クリーンルーム確認: 根拠は本リポジトリ内の catalog、8辞書、inventory、classification ledger、supplement と試験のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
+
+
+### 区切り A-58: CLM passthrough の source 名を実際の public function に一致
+
+- `reportWarnings(source, ...)` の source はモジュール名ではなく、警告を報告した public function 名であることを実装から再確認した。`(-1)` optimizer message は `clm`、refit error wrapper は `clmNominalTest` / `clmScaleTest` から報告される。
+- `intentionalEnglish` の例外条件をこの3つの source 名に厳密化し、iteration-limit suffix は `clm` でも除外する。直接試験で許可する2形式と拒否する誤った source / suffix を確認するようにした。
+- tsc / Vitest / runtime collector は未実行。A / WA6 は未完了。
+- クリーンルーム確認: 根拠は本リポジトリの `reportWarnings`、`reported`、CLM public function の実装と試験のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
