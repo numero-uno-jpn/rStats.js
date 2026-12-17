@@ -934,9 +934,13 @@ export function warningPatternCaptureCountForTest(message: string): number {
   return (matches[0]!.expression.exec(message)?.length ?? 0) - 1;
 }
 
-function translatePattern(message: string, dictionary: Readonly<Record<string, string>> | undefined): string {
+function translatePatternWithPatterns(
+  message: string,
+  dictionary: Readonly<Record<string, string>> | undefined,
+  patterns: readonly WarningPattern[],
+): string {
   if (dictionary === undefined) return message;
-  const matches = warningPatterns.filter((pattern) => pattern.expression.test(message));
+  const matches = patterns.filter((pattern) => pattern.expression.test(message));
   if (matches.length !== 1) return message;
   const pattern = matches[0]!;
   const match = pattern.expression.exec(message);
@@ -946,12 +950,24 @@ function translatePattern(message: string, dictionary: Readonly<Record<string, s
   for (let i = 0; i < pattern.placeholders.length; i++) {
     const placeholder = pattern.placeholders[i]!;
     const value = match[i + 1]!;
-    if (placeholder.kind === "integer" && !/^\d+$/.test(value)) return message;
-    if (placeholder.kind === "numeric-text" && !/^[ \t]*[+-]?(?:(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|Inf(?:inity)?|NaN)[ \t]*$/.test(value)) return message;
+    if (placeholder.kind === "integer" && !/^\\d+$/.test(value)) return message;
+    if (placeholder.kind === "numeric-text" && !/^[ \\t]*[+-]?(?:(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?|Inf(?:inity)?|NaN)[ \\t]*$/.test(value)) return message;
     if ((placeholder.kind === "identifier" || placeholder.kind === "cell-location" || placeholder.kind === "text" || placeholder.kind === "list" || placeholder.kind === "encoding") && value.length === 0) return message;
     translated = translated.split(`{${placeholder.name}}`).join(value);
   }
   return translated;
+}
+
+function translatePattern(message: string, dictionary: Readonly<Record<string, string>> | undefined): string {
+  return translatePatternWithPatterns(message, dictionary, warningPatterns);
+}
+
+export function translatePatternForTest(
+  message: string,
+  dictionary: Readonly<Record<string, string>> | undefined,
+  patterns: readonly WarningPattern[],
+): string {
+  return translatePatternWithPatterns(message, dictionary, patterns);
 }
 
 /**
