@@ -9,7 +9,8 @@
 - 表示境界: `toBlocks` が `warnings` list の項目だけを翻訳する。`messages` / `notes`、通常のフィールド文字列は変更しない。`format` / `print` は既存の `toBlocks` 経路を共有する。結果オブジェクトの `warnings` と `setWarningHandler` のメッセージは変更しない。
 - 新規ファイル: `src/format/warningCatalog.ts` と `src/format/warnings/{en,ja,zh,ko,es,de,fr,pt}.ts`。固定文 12 件を安定 ID で登録し、8 locale すべての辞書キーが完全一致すること、英語辞書が原文テンプレートと一致することを module initialization で検証する。重複する英文テンプレートも起動時エラーにする。
 - 試験: `test/formatWarnings.test.ts`。8 locale の訳、未知文の原文 fallback、空文字、`toBlocks` / `format` の警告 list のみの翻訳、messages への非適用、元オブジェクト非変更を確認する。
-- **進捗の範囲:** これは A の最初の実装区切りであり、A 完了ではない。inventory の literal 166 distinct + template 84 distinct のうち、現時点のカタログは固定文 12 件。残りの固定文・全 template・variable 由来の完成文、365 record の台帳分類、全 Vitest/TSDoc runtime coverage は次区切りで追加する。未登録文は安全側に倒して原文表示する。
+- **進捗の範囲:** これは A の最初の実装区切りであり、A 完了ではない。基準 inventory は開始時点の `5e54e7f45cb07054ea415405a6b5e85b4ecf9702` にある `experiments/w147/warnings-inventory.json` (blob `4e862d9a4afeb5d6698c9a626cc554bbedfb2668`)。literal 166 distinct + template 84 distinct のうち、現時点のカタログは固定文 12 件 (literal 12/166、template 0/84、variable 由来 0)。残りの固定文・全 template・variable 由来の完成文、365 record の台帳分類、全 Vitest/TSDoc runtime coverage は次区切りで追加する。未登録文は安全側に倒して原文表示する。
+- この区切りのテストは追加したが、この環境では実行していない。check-3 で型・試験・API 文書生成を確認する。
 - Choice WA1/WA2/WA3/WA4/WA5/WA7: 推奨どおり独立カタログ・完全一致・未知文原文 fallback・handler 英語維持・8 locale の辞書を採用。現段階で8辞書は同一12 ID集合。WA6 の静的/runtime 網羅は未完了であり、完了と報告しない。
 - 表示例: English `glm.fit: algorithm did not converge`; 日本語 `glm.fit: アルゴリズムが収束しませんでした`。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠はリポジトリの警告 inventory、TypeScript の表示経路、既存 locale の構造と設計書のみ。
