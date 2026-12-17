@@ -579,7 +579,7 @@
 - クリーンルーム確認: 根拠は本リポジトリの設計書、TSDoc、dist の公開 API、warning collector と既存 runner のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
 
 
-### 区切り A-59: Vitest 内 TSDoc example 監査の subprocess 隔離単位を修正
+### 区切り A-60: Vitest 内 TSDoc example 監査の subprocess 隔離単位を修正
 
 - A-47 / A-49 で追加した TSDoc runner の構成を再点検した。Vitest 側の `test/warningTSDoc.test.ts` は各 `@example` tag の複数 code fence を連結して1つの Node subprocess で実行しており、設計書 5.7 の「1例ずつ隔離」と一致していなかった。
 - 各 supported code fence を独立した `spawnSync` 呼び出しで実行するように変更した。ある example がグローバル状態・登録 handler・モジュール状態を変更しても、同じ `@example` 内の次の code fence に波及しない。失敗報告には source file、行番号、example 内の block 番号を含める。
@@ -588,3 +588,12 @@
 - **重要な制約:** `npm run warning:audit` が最後に呼ぶ `scripts/warnings/collect-tsdoc.mjs` は、複数 code fence を同一 process で実行し、対応外 fence language を無視する旧実装のままである。指示書 0 節で `scripts/` と `package.json` は書込禁止のため、ここは変更していない。Vitest 側の隔離試験は audit 環境変数がある場合に実行されるが、後段の旧 runner を置き換えるものではない。したがって、設計書 5.7 / WA6 の TSDoc 実行要件はまだ満たしたと判定できない。
 - `check-6` は土台 `979480a6b` の結果であり、現在の HEAD とは異なる。現行 HEAD に対する tsc / Vitest / runtime audit / TSDoc runner の実行結果はまだない。実行合格を主張しない。A / WA6 は未完了。
 - クリーンルーム確認: 根拠は本リポジトリの設計書、TSDoc runner、warning collector、catalog と locale 辞書のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
+
+
+### 区切り A-61: 現行 HEAD の静的整合性を再確認
+
+- 現行 HEAD `a32084d6f8f9955827ed0060b842ce5f5ca43174` の `test/warningTSDoc.test.ts` を読み直し、対応する各 fenced code block が個別の `spawnSync` で実行されること、child collector が JSONL の改行を保持すること、worker 内に親側 template interpolation が残っていないことを確認した。対応外 fence は失敗として報告する。
+- 現行カタログ305 IDと8辞書305 keyは完全一致。check-6 の5つの型エラー ID はすべてカタログに存在する。docs/ja/api の25 JSONは空の `ja` / `stale: true` とも0件。
+- これらは静的なファイル・キー照合である。現行 HEAD の TypeScript、Vitest、runtime warning collector、TSDoc example subprocess の実行合格は未確認。次の check の実行結果を待ち、A / WA6 は未完了とする。
+- 書込禁止の `scripts/`、`package.json`、`spec/`、他ブランチは変更していない。
+- クリーンルーム確認: 根拠は本リポジトリの catalog、locale 辞書、API JSON、TSDoc source、test harness と設計書のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
