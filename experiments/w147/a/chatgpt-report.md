@@ -34,3 +34,13 @@
 - Choice WC7: stats fit は Box-Cox 変換なしとして扱い、fit の sigma2 と状態を使用。lambda は null とし、逆 Box-Cox 経路に入れない。
 
 クリーンルーム確認: R・R パッケージ・GPL のソースは参照・想起・転記していない。根拠はリポジトリ内の型・実装と `experiments/w147/c-studio/print-reference.R/.txt` の公開呼び出し・print 出力のみ。R の実行や外部ソース検索は行っていない。
+
+### 区切り A-2: check-3 の修正
+
+- check-3 の型エラー 1 件を修正。8 言語の辞書を構築した後も TypeScript が `dictionaries.en` を未定義と扱うため、全辞書のキー集合を先に検証した制御フローに合わせて参照を明示的に絞り込んだ。
+- `test/formatAll.test.ts` と `test/formatDictionaries.test.ts`: 公開 API の宣言を `src/format/index.ts` に明示した。再 export のみでは既存の静的検査が要求する `export function translateWarning` を満たさなかったため、カタログ関数への薄い委譲関数に変更した。
+- `test/formatWarnings.test.ts`: `warnings` だけを持つオブジェクトが table 認識に先取りされ、warning list が生成されない経路を修正。table 判定から `warnings` / `messages` / `notes` を除き、これらを文の list block として扱う。
+- 変更ファイル: `src/format/warningCatalog.ts`、`src/format/index.ts`、`src/format/walk.ts`。
+- check-3 の失敗内容に対応するコード修正は完了。こちらでは指定環境の npm/Vitest/tsc を実行できないため、修正後の合格は未確認。次の check で再検証する。仕様検査の fail/error は指示どおり変更していない。
+- 日本語 API: check-3 の結果は「不明」で、抽出後の `docs/ja/api/output.json` に `translateWarning` の新規項目はまだ存在しない。新しい TSDoc 項目が生成された check で、翻訳対象と範囲を確認して処理する。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は本リポジトリの実装、既存試験、設計書、check-3 の出力のみ。
