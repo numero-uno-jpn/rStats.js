@@ -984,4 +984,21 @@ describe("translateWarning", () => {
     }
   });
 
+
+  it("translates kappa norm fallback and AOV-EZ aggregation warnings", () => {
+    const messages = [
+      'norm="E" not available here; using norm="1"',
+      "More than one observation per design cell, aggregating data using `fun_aggregate = mean`.\nTo turn off this warning, pass `fun_aggregate = mean` explicitly.",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        if (message.includes('norm="E"')) expect(translated).toContain('norm="E"');
+        if (message.includes("fun_aggregate")) expect(translated).toContain("fun_aggregate = mean");
+      }
+    }
+  });
+
 });
