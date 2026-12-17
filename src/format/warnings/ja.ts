@@ -305,4 +305,9 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "models.clm.singular-hessian-relative-not-met": "(1) ヘッセ行列が数値的に特異です。パラメータを一意に決定できません。\n追加情報: 絶対収束基準は満たしましたが、相対基準は満たしていません",
   "models.glm-nb.alternation-limit": "交互反復の上限に達しました",
   "models.clm.non-increasing-thresholds": "すべての閾値が増加していません。適合結果は無効です。",
+  "models.clm.scale-gradient-nonconvergence": "{term}: モデルが収束しませんでした (最大 |grad| = {value}, 許容値 = {ratio})",
+  "models.levels.unknown-key": "levels のキー '{parameter}' はデータの列でも formula の変数でもないため、使用されません",
+  "htest.chisq.approximation-may-be-incorrect": "カイ二乗近似が不正確である可能性があります",
+  "htest.fisher.mean-relative-difference": "平均相対差: {value}",
+  "htest.fisher.mean-absolute-difference": "平均絶対差: {value}",
 };
