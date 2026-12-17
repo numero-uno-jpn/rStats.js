@@ -304,7 +304,9 @@ function validateForecastInput(fit: ForecastInput): void {
   if (!Array.isArray(fit.x) || !Array.isArray(fit.xreg) || fit.xreg.some((c) => !Array.isArray(c) || c.length !== fit.x.length)) {
     throw new TypeError("forecastFromArima: invalid fitted series or regressor dimensions");
   }
-  if (!Number.isFinite(fit.sigma2) || fit.sigma2 < 0) throw new RangeError("forecastFromArima: sigma2 must be finite and non-negative");
+  // sigma2 is a square: far from unit scale (a series times 2^1000) it overflows to Infinity, and scaledArima then
+  // forecasts from the standardised fit, so only NaN and a negative value are rejected (test/tsEdge120.test.ts)
+  if (!(fit.sigma2 >= 0)) throw new RangeError("forecastFromArima: sigma2 must be non-negative");
   const m = fit.model;
   if (!m || !Array.isArray(m.phi) || !Array.isArray(m.theta) || !Array.isArray(m.delta) ||
       !Array.isArray(m.a) || !Array.isArray(m.P)) {
@@ -313,7 +315,9 @@ function validateForecastInput(fit: ForecastInput): void {
   const stateSize = Math.max(m.phi.length, m.theta.length + 1) + m.delta.length;
   if (m.a.length !== stateSize || m.P.length !== stateSize ||
       m.P.some((row) => !Array.isArray(row) || row.length !== stateSize) ||
-      [...m.phi, ...m.theta, ...m.delta, ...m.a, ...m.P.flat()].some((v) => !Number.isFinite(v))) {
+      [...m.phi, ...m.theta, ...m.delta].some((v) => !Number.isFinite(v)) ||
+      // the state and its covariance follow the series' scale (see sigma2 above): only NaN is malformed
+      [...m.a, ...m.P.flat()].some((v) => Number.isNaN(v))) {
     throw new TypeError("forecastFromArima: invalid ARIMA state-space dimensions or values");
   }
 }
