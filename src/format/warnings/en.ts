@@ -389,4 +389,9 @@ export const enWarnings: Readonly<Record<string, string>> = {
   "smoothing.supsmu.nonfinite-observation-deleted": "1 observation with NA, NaN or Inf deleted",
   "multivariate.cmdscale.insufficient-positive-eigenvalues": "only {count} of the first {total} eigenvalues are > {value}",
   "meta.discomb.components-not-identifiable": "The following components are not uniquely identifiable: {names}",
+  "numerics.integrate.nan-replaced-positive": "NA/NaN replaced by maximum positive value",
+  "numerics.integrate.inf-replaced-positive": "Inf replaced by maximum positive value",
+  "numerics.integrate.neg-inf-replaced-negative": "-Inf replaced by maximally negative value",
+  "numerics.integrate.not-converged-one-iteration": "_NOT_ converged in 1 iteration",
+  "numerics.integrate.not-converged-iterations": "_NOT_ converged in {count} iterations",
 };
