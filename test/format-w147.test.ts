@@ -31,7 +31,7 @@ describe("1.47.0 format display additions", () => {
     expect(out).toContain(".");
     expect(out).toContain("0.02");
     const legacy = { ...x, k: undefined };
-    expect(format(legacy)).toContain("Adding: study A");
+    expect(format(legacy)).toContain("Adding study A");
   });
 
   it("keeps old serialized GLM summaries printable without fabricating new fit statistics", () => {
