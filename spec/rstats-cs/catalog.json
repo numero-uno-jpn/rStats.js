@@ -6461,6 +6461,13 @@
       "area": "timeseries",
       "spec": "functions/timeseries/white-test.json",
       "status": "scaffold"
+    },
+    {
+      "id": "rstats.format.translate-warning",
+      "name": "translateWarning",
+      "area": "format",
+      "spec": "functions/format/translate-warning.json",
+      "status": "scaffold"
     }
   ]
 }

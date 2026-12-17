@@ -110,6 +110,7 @@
       "test/formatDataUsage146.test.ts",
       "test/formatDictionaries.test.ts",
       "test/formatLocales.test.ts",
+      "test/formatWarnings.test.ts",
       "test/guide12.test.ts",
       "test/guide14.test.ts"
     ],
