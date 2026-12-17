@@ -208,4 +208,7 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "multivariate.naive-bayes.type-mismatch": "Der Typ der Variable '{variable}' unterscheidet sich zwischen Trainings- und neuen Daten. Wurden beim Training Faktoren mit numerischen Labels und für neue Daten Zahlen verwendet?",
   "smoothing.runmed.k-made-odd": "'k' muss ungerade sein. 'k' wird auf {k} geändert",
   "smoothing.runmed.k-larger-than-n": "'k' ist größer als 'n'. 'k' wird auf {k} geändert",
+  "io.stata.alias-variable-singular": "Aliasvariable ({names}): Die Verknüpfungen von Stata 18 zu einer Variable in einem anderen Frame enthalten keine Werte in der Datei; als fehlend gelesen",
+  "io.stata.alias-variables-plural": "{count} Aliasvariablen ({names}): Die Verknüpfungen von Stata 18 zu einer Variable in einem anderen Frame enthalten keine Werte in der Datei; als fehlend gelesen",
+  "io.stata.strl-format-release": "Die strL-Referenzen sind im Format 118 geschrieben (2 + 6 Bytes, wie haven 2.5.5 das Format {release} schreibt), nicht wie in der Stata-Dokumentation für {release} angegeben (3 + 5); entsprechend gelesen.",
 };
