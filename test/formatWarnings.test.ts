@@ -337,6 +337,30 @@ describe("translateWarning", () => {
     }
   });
 
+  it("translates ANOVA and ordinal-model templates with lists, terms, and solver messages", () => {
+    const messages = [
+      "Missing values for 2 ID(s), which were removed before analysis:\nID-A, ID-B",
+      "The Huynh-Feldt epsilon of group:time is undefined (d - p GG <= 0)",
+      "The Huynh-Feldt epsilon of group:time is undefined (d - p GG <= 0): corrected with GG",
+      "The error SSP matrix of group:time is singular: no Mauchly test (the epsilons are still defined)",
+      "non-factors ignored: age, site",
+      "(-1) step size truncated due to divergence",
+      "(-1) step size truncated due to divergence\nIn addition: iteration limit reached",
+      "the profile of threshold[1] does not reach the upper limit",
+      "the profile of threshold[2] does not reach the lower limit",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        if (message.includes("group:time")) expect(translated).toContain("group:time");
+        if (message.includes("ID-A")) expect(translated).toContain("ID-A");
+        if (message.includes("age, site")) expect(translated).toContain("age, site");
+      }
+    }
+  });
+
   it("translates a catalogued warning in every built-in locale", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
