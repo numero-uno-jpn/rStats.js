@@ -735,3 +735,12 @@
 - 183件の catalogued-literal record について、source escape を復元した文面が各 target ID の warning template と一致することを確認する。非literal側の監査IDは template / variable / concatenated-source-fragment と supplement に限定し、literalの不一致を別分類のID参照で隠せないようにした。
 - 現在の台帳では literal 183件に文面不一致0、残る catalog ID も非literal source record または supplement によってすべて参照されることを静的に確認した。Vitest実行結果ではない。
 - クリーンルーム確認: 根拠は本リポジトリの warning catalog、source inventory、source classification、supplement と試験のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
+
+
+### 区切り A-80: TSDoc parser の型依存をさらに縮小
+
+- TypeScript 6 compatibility API への切替後、TSDoc comment の型注釈だけは `ts.JSDocTag` に依存していた。comment node は string または配列として実行時に判定しているため、関数引数を `unknown` とし、配列要素を安全に構造的に読む形に変更した。compiler API の公開型名への不要な依存をなくした。
+- TSDoc test と worker は既存依存 `@typescript/typescript6` を使用し、TypeScript 7 package root への import は残っていない。各 fenced block の独立 subprocess 実行と未対応言語の失敗扱いは維持。
+- 現HEADの変更ファイルを再点検し、check-7 で指摘された8型エラーに対応する箇所、4試験失敗の修正箇所、print の通常試験、分類件数・literal provenance の追加検査を確認した。静的なコード確認であり、tsc / Vitest の実行合格ではない。
+- 次のcheckで型・試験の結果を確認する。runtime collector / 全TSDoc例の実行監査も未確認のため、A / WA6 は未完了。
+- クリーンルーム確認: 根拠は本リポジトリの TypeScript dependency lock、TSDoc test harness、warning catalog と試験のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
