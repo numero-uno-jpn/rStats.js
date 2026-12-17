@@ -336,3 +336,13 @@
 - カタログは234 ID。template literal 84 distinct のうち58 distinct と連結式由来5 distinctを処理した。残る template literal 26 distinct、variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
 - tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、pattern の優先順位、辞書キー、翻訳試験を確認する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、対象 TypeScript の警告生成箇所、既存辞書とテストのみ。
+
+
+### 区切り A-33: 時系列・図表・スプライン・追加検定テンプレート
+
+- src/timeseries/arima.ts、src/plot/emmeans.ts、src/smoothing/smoothSpline.ts、src/models/anovaSequential.ts / competingRisks.ts / mixedConfint.ts、src/htest/fisherTest.ts / polycor.ts / tostExtra.ts の template 9 distinct を追加した。
+- 最適化コード・標本数・モデル項番号は整数、応答名・変数一覧は text/list、重なり率・相関値は numeric-text として保持する。行列・統計量の数値文字列を再丸めしない。
+- 8 locale の辞書・pattern と formatWarnings.test.ts を更新し、9種類の動的警告を全 locale で試験対象に加えた。
+- カタログは243 ID。template literal 84 distinct のうち67 distinct と連結式由来5 distinctを処理した。残る template literal 17 distinct、variable 由来警告、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
+- tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、pattern の重複・優先順位、辞書キー、翻訳試験を確認する。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、対象 TypeScript の警告生成箇所、既存辞書とテストのみ。
