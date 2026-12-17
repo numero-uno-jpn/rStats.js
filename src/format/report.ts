@@ -1,0 +1,213 @@
+// APA-style result sentences from values already present in rStats.js result objects.
+// This module formats only; it does not calculate tests, intervals, or effect sizes.
+import type { FormatLocale } from "./locale.js";
+import { localeEn } from "./locale.js";
+import { messages as en } from "./report/en.js";
+import { messages as ja } from "./report/ja.js";
+import { messages as zh } from "./report/zh.js";
+import { messages as ko } from "./report/ko.js";
+import { messages as es } from "./report/es.js";
+import { messages as de } from "./report/de.js";
+import { messages as fr } from "./report/fr.js";
+import { messages as pt } from "./report/pt.js";
+import type { CohensDResult, AnovaEffectSizeTable } from "../htest/effectSize.js";
+
+export type ReportStyle = "apa";
+export type ReportEffectSize = CohensDResult | AnovaEffectSizeTable;
+
+/** Options of {@link report}. */
+export interface ReportOptions {
+  style?: ReportStyle;
+  locale?: FormatLocale;
+  as?: "text" | "markdown";
+  /** Decimal places for statistics, estimates and confidence limits (1–8; default 2). */
+  digits?: number;
+  /** Decimal places for exact p-values (2 or 3; default 3). */
+  pDigits?: 2 | 3;
+  /** Required for MetaResult: choose the common- or random-effects estimate. */
+  pooled?: "common" | "random";
+  /** An effect-size result explicitly associated by the caller with the primary result. */
+  effectSize?: ReportEffectSize;
+  /** Exponentiation of meta-analysis TE and confidence limits. Default auto. */
+  exponentiate?: "auto" | "always" | "never";
+}
+
+type Dict = typeof en;
+type Obj = Record<string, unknown>;
+const dictionaries: Record<string, Dict> = { en, ja, zh, ko, es, de, fr, pt };
+const isObj = (x: unknown): x is Obj => typeof x === "object" && x !== null && !Array.isArray(x);
+const isNum = (x: unknown): x is number => typeof x === "number";
+const isNums = (x: unknown): x is number[] => Array.isArray(x) && x.every(isNum);
+const isStrings = (x: unknown): x is string[] => Array.isArray(x) && x.every((v) => typeof v === "string");
+const get = (x: Obj, key: string): number | undefined => isNum(x[key]) ? x[key] as number : undefined;
+
+function number(v: number, digits: number, omitZero = false): string {
+  if (Number.isNaN(v)) return "NA";
+  if (v === Infinity) return "∞";
+  if (v === -Infinity) return "−∞";
+  let s = v.toFixed(digits).replace(/(?:\.0+|(?:(\.\d*?)0+))$/, "$1");
+  if (omitZero && s.startsWith("0.")) s = s.slice(1);
+  if (omitZero && s.startsWith("-0.")) s = "-" + s.slice(2);
+  return s;
+}
+function pText(p: number, digits: number, d: Dict): string {
+  return p < 0.001 ? d.pLess : d.pEqual + number(p, digits, true);
+}
+function ciText(lo: number, hi: number, level: number | undefined, digits: number): string {
+  const lower = number(lo, digits), upper = number(hi, digits);
+  const interval = (lo === -Infinity ? "(" : "[") + lower + ", " + upper + (hi === Infinity ? ")" : "]");
+  return level === undefined ? "CI " + interval : number(level * 100, 0) + "% CI " + interval;
+}
+function statName(raw: string, markdown: boolean): string {
+  const names: Record<string, string> = { "X-squared": "χ²", "Chi-squared": "χ²", F: "F", t: "t", z: "z", W: "W", V: "V", U: "U", Q: "Q", rho: "ρ", tau: "τ", r: "r" };
+  const n = names[raw] ?? raw;
+  return markdown && !["χ²", "ρ", "τ"].includes(n) ? "*" + n + "*" : n;
+}
+function italic(name: string, markdown: boolean): string {
+  return markdown ? "*" + name + "*" : name;
+}
+function finish(s: string, d: Dict): string {
+  return s.trim().replace(/[.。]+$/, "") + d.period;
+}
+function withP(s: string, p: number, pDigits: number, d: Dict): string {
+  return s + d.comma + pText(p, pDigits, d);
+}
+function validate(o: ReportOptions): void {
+  if (o.style !== undefined && o.style !== "apa") throw new RangeError("report(): style must be apa");
+  if (o.as !== undefined && o.as !== "text" && o.as !== "markdown") throw new RangeError("report(): as must be text or markdown");
+  if (o.digits !== undefined && (!Number.isInteger(o.digits) || o.digits < 1 || o.digits > 8)) throw new RangeError("report(): digits must be an integer from 1 to 8");
+  if (o.pDigits !== undefined && o.pDigits !== 2 && o.pDigits !== 3) throw new RangeError("report(): pDigits must be 2 or 3");
+  if (o.pooled !== undefined && o.pooled !== "common" && o.pooled !== "random") throw new RangeError("report(): pooled must be common or random");
+  if (o.exponentiate !== undefined && !["auto", "always", "never"].includes(o.exponentiate)) throw new RangeError("report(): exponentiate must be auto, always, or never");
+  if (o.locale !== undefined && (!isObj(o.locale) || typeof o.locale.tag !== "string")) throw new TypeError("report(): locale must be a FormatLocale");
+}
+function effectText(effect: unknown, digits: number, markdown: boolean): string[] {
+  if (!isObj(effect)) throw new TypeError("report(): effectSize must be a CohensDResult or AnovaEffectSizeTable");
+  if ((effect.name === "Cohens_d" || effect.name === "Hedges_g") && isNum(effect.value)) {
+    const name = effect.name === "Cohens_d" ? "d" : "g";
+    const out = [italic(name, markdown) + " = " + number(effect.value, digits)];
+    if (isNum(effect.ciLow) && isNum(effect.ciHigh)) out.push(ciText(effect.ciLow, effect.ciHigh, get(effect, "ci"), digits) + " for " + name);
+    return out;
+  }
+  if (isStrings(effect.colNames) && isStrings(effect.rowNames) && Array.isArray(effect.table)) return [];
+  throw new TypeError("report(): effectSize must be a CohensDResult or AnovaEffectSizeTable");
+}
+
+function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: number, markdown: boolean): string {
+  if (!isNum(x.statistic) || typeof x.statisticName !== "string" || !isNum(x.pValue)) throw new TypeError(d.unsupported);
+  const symbol = statName(x.statisticName, markdown);
+  const parameters = Array.isArray(x.parameter) ? x.parameter.filter(isNum) : isNum(x.parameter) ? [x.parameter] : [];
+  const dfs = parameters.length ? "(" + parameters.map((v) => number(v, 2)).join(", ") + ")" : "";
+  const method = typeof x.method === "string" && /welch/i.test(x.method) ? d.welch : "";
+  let sentence = method + symbol + dfs + " = " + number(x.statistic, digits);
+  sentence = withP(sentence, x.pValue, pDigits, d);
+  if (isNums(x.confInt) && x.confInt.length === 2) sentence += d.comma + ciText(x.confInt[0]!, x.confInt[1]!, get(x, "confLevel"), digits);
+  const effects = o.effectSize === undefined ? [] : effectText(o.effectSize, digits, markdown);
+  if (effects.length) sentence += d.comma + effects.join(d.comma);
+  return finish(sentence, d);
+}
+
+function anova(x: Obj, d: Dict, digits: number, pDigits: number, markdown: boolean): string {
+  if (!isStrings(x.colNames) || !isStrings(x.rowNames) || !Array.isArray(x.table)) throw new TypeError(d.unsupported);
+  const cols = x.colNames as string[], rows = x.rowNames as string[], table = x.table as unknown[];
+  const dfCol = cols.indexOf("Df"), fCol = cols.indexOf("F value"), pCol = cols.indexOf("Pr(>F)");
+  const residual = rows.findIndex((r) => r.toLowerCase() === "residuals");
+  if (dfCol < 0 || fCol < 0 || pCol < 0 || residual < 0 || !Array.isArray(table[residual])) throw new TypeError(d.unsupported);
+  const df2 = (table[residual] as number[])[dfCol]!;
+  const sentences: string[] = [];
+  rows.forEach((term, i) => {
+    if (i === residual || !Array.isArray(table[i])) return;
+    const row = table[i] as number[], df1 = row[dfCol], f = row[fCol], p = row[pCol];
+    if (![df1, df2, f, p].every(isNum) || !Number.isFinite(f) || !Number.isFinite(p)) return;
+    let s = d.forTerm.replace("{term}", term) + "F(" + number(df1!, 2) + ", " + number(df2, 2) + ") = " + number(f!, digits);
+    s = withP(s, p!, pDigits, d);
+    sentences.push(finish(s, d));
+  });
+  if (!sentences.length) throw new TypeError(d.unsupported);
+  return sentences.join(" ");
+}
+
+function regression(x: Obj, d: Dict, digits: number, pDigits: number, markdown: boolean): string {
+  const names = isStrings(x.coefNames) ? x.coefNames : isStrings(x.names) ? x.names : undefined;
+  const estimates = isNums(x.estimate) ? x.estimate : isNums(x.coefficients) ? x.coefficients : undefined;
+  const ses = isNums(x.stdError) ? x.stdError : isNums(x.se) ? x.se : undefined;
+  const stats = isNums(x.statistic) ? x.statistic : isNums(x.z) ? x.z : undefined;
+  const ps = isNums(x.pValue) ? x.pValue : isNums(x.p) ? x.p : undefined;
+  if (!names || !estimates || !ses || !stats || !ps || ![estimates, ses, stats, ps].every((a) => a.length === names.length)) throw new TypeError(d.unsupported);
+  const kind = x.statisticName === "z value" || Array.isArray(x.z) ? "z" : "t";
+  const df = get(x, "dfResidual");
+  return names.map((name, i) => {
+    let s = d.regression.replace("{term}", name) + italic("b", markdown) + " = " + number(estimates[i]!, digits) +
+      d.comma + "SE = " + number(ses[i]!, digits) + d.comma +
+      statName(kind, markdown) + (kind === "t" && df !== undefined ? "(" + number(df, 2) + ")" : "") + " = " + number(stats[i]!, digits);
+    return finish(withP(s, ps[i]!, pDigits, d), d);
+  }).join(" ");
+}
+
+function meta(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: number, markdown: boolean): string {
+  if (o.pooled === undefined) throw new RangeError(d.pooledRequired);
+  const p = o.pooled, sm = typeof x.sm === "string" ? x.sm : undefined;
+  const ratio = new Set(["OR", "RR", "HR", "IRR", "ROM"]);
+  const knownNonRatio = new Set(["MD", "SMD", "RD", "PLOGIT", "PAS", "PFT", "IR", "PR", "MRAW", "MLN"]);
+  const mode = o.exponentiate ?? "auto";
+  const transform = mode === "always" || (mode === "auto" && sm !== undefined && ratio.has(sm));
+  const label = transform ? (sm && ratio.has(sm) ? sm : sm && knownNonRatio.has(sm) ? "exp(" + sm + ")" : "exp(TE)") :
+    sm && ratio.has(sm) ? "ln" + sm : sm ?? "TE";
+  const te = get(x, "TE." + p), se = get(x, "seTE." + p), lo = get(x, "lower." + p), hi = get(x, "upper." + p);
+  const statistic = get(x, "statistic." + p), pv = get(x, "pval." + p);
+  if ([te, se, lo, hi, statistic, pv].some((v) => v === undefined)) throw new TypeError(d.unsupported);
+  const conv = (v: number): number => transform ? Math.exp(v) : v;
+  const df = p === "random" ? x["df.random"] : null;
+  const stat = p === "random" && isNum(df) ? "t(" + number(df, 2) + ")" : "z";
+  const level = get(x, "levelMa");
+  let s = label + " = " + number(conv(te!), digits) + d.comma + "SE = " + number(se!, digits) +
+    d.comma + statName(stat, markdown) + " = " + number(statistic!, digits);
+  s = withP(s, pv!, pDigits, d);
+  s += d.comma + ciText(conv(lo!), conv(hi!), level, digits);
+  return finish(s, d);
+}
+
+function survival(x: Obj, d: Dict, digits: number, pDigits: number, markdown: boolean): string {
+  if (![x.chisq, x.df, x.pValue ?? x.pvalue].every(isNum)) throw new TypeError(d.unsupported);
+  return finish(d.logrank + statName("X-squared", markdown) + "(" + number(x.df as number, 2) + ") = " + number(x.chisq as number, digits) +
+    d.comma + pText((x.pValue ?? x.pvalue) as number, pDigits, d), d);
+}
+
+function cox(x: Obj, d: Dict, digits: number, pDigits: number, markdown: boolean): string {
+  const names = isStrings(x.coefNames) ? x.coefNames : isStrings(x.names) ? x.names : undefined;
+  const coef = isNums(x.coefficients) ? x.coefficients : undefined;
+  const se = isNums(x.robustSe) ? x.robustSe : isNums(x.se) ? x.se : undefined;
+  const z = isNums(x.z) ? x.z : undefined, p = isNums(x.p) ? x.p : undefined;
+  const lo = isNums(x.lower) ? x.lower : undefined, hi = isNums(x.upper) ? x.upper : undefined;
+  if (!names || !coef || !se || !z || !p || !lo || !hi || ![se,z,p,lo,hi].every((a) => a.length === names.length)) throw new TypeError(d.unsupported);
+  return names.map((name, i) => {
+    let s = d.regression.replace("{term}", name) + "HR = " + number(Math.exp(coef[i]!), digits) +
+      d.comma + "SE = " + number(se[i]!, digits);
+    if (isNum(x.confLevel)) s += d.comma + ciText(lo[i]!, hi[i]!, x.confLevel, digits);
+    s += d.comma + statName("z", markdown) + " = " + number(z[i]!, digits);
+    return finish(withP(s, p[i]!, pDigits, d), d);
+  }).join(" ");
+}
+
+/**
+ * Turn a supported statistical result into an APA-style sentence. This function formats stored results only; it never
+ * infers an effect size from a test estimate or recomputes a statistic.
+ *
+ * @throws RangeError for invalid options or a meta-analysis without an explicit pooled model.
+ * @throws TypeError when the result shape is unsupported or lacks the fields needed for a truthful report.
+ * @category Output
+ */
+export function report(result: unknown, options: ReportOptions = {}): string {
+  validate(options);
+  if (!isObj(result)) throw new TypeError("report(): result must be a supported result object");
+  const digits = options.digits ?? 2, pDigits = options.pDigits ?? 3, markdown = options.as === "markdown";
+  const locale = options.locale ?? localeEn();
+  const d = dictionaries[locale.tag.split("-")[0]!] ?? en;
+  if (typeof result.method === "string" && isNum(result.statistic) && isNum(result.pValue)) return htest(result, options, d, digits, pDigits, markdown);
+  if (isStrings(result.colNames) && isStrings(result.rowNames) && Array.isArray(result.table)) return anova(result, d, digits, pDigits, markdown);
+  if (isNum(result.chisq) && isNum(result.df) && (isNum(result.pValue) || isNum(result.pvalue))) return survival(result, d, digits, pDigits, markdown);
+  if (isNum(result["TE.common"]) || isNum(result["TE.random"])) return meta(result, options, d, digits, pDigits, markdown);
+  if (isNums(result.coefficients) && isNums(result.lower) && isNums(result.upper)) return cox(result, d, digits, pDigits, markdown);
+  if (isNums(result.estimate) || isNums(result.coefficients)) return regression(result, d, digits, pDigits, markdown);
+  throw new TypeError(d.unsupported);
+}
