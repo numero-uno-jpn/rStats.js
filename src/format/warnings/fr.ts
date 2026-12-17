@@ -31,4 +31,13 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "io.readxl.impossible-1900-leap-day": "NA a été inséré pour la date-heure impossible du 1900-02-29",
   "io.readxl.date-out-of-range": "NA a été inséré pour une date hors de la plage représentable des dates-heures",
   "io.haven.windows1252-fallback": "Les chaînes contiennent trop d’octets invalides en UTF-8, Shift_JIS et EUC-JP ; elles ont été lues en windows-1252",
+  "multivariate.ckmeans.min-exceeds-unique": "Le nombre minimal de groupes dépasse le nombre de valeurs distinctes du vecteur d’entrée ; k.min et k.max ont été définis sur ce nombre.\n",
+  "multivariate.ckmeans.max-exceeds-unique": "Le nombre maximal de groupes dépasse le nombre de valeurs distinctes du vecteur d’entrée ; k.max a été défini sur ce nombre.\n",
+  "multivariate.ckmeans.min-at-bound": "Le nombre minimal de groupes a été utilisé. Envisagez de diminuer k.\n",
+  "multivariate.ckmeans.max-at-bound": "Le nombre maximal de groupes a été utilisé. Envisagez d’augmenter k.\n",
+  "multivariate.class-intervals.missing-values": "var contient des valeurs manquantes, exclues de la détermination des classes",
+  "multivariate.class-intervals.n-exceeds-distinct": "n dépasse le nombre de valeurs finies distinctes\\nn a été réinitialisé à ce nombre",
+  "multivariate.class-intervals.n-equals-distinct": "n est égal au nombre de valeurs finies distinctes\\nChaque valeur finie distincte constitue une classe séparée",
+  "multivariate.class-intervals.range-exceeds-breaks": "L’étendue de la variable dépasse fixedBreaks",
+  "multivariate.class-intervals.large-n-sampling": "N est grand et certaines méthodes seraient très lentes ; un échantillonnage a été appliqué",
 };
