@@ -310,4 +310,6 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "htest.chisq.approximation-may-be-incorrect": "卡方近似可能不正确",
   "htest.fisher.mean-relative-difference": "平均相对差异: {value}",
   "htest.fisher.mean-absolute-difference": "平均绝对差异: {value}",
+  "models.mixed.bootstrap-runs-failed": "部分自助法运行失败 ({count}/{total})",
+  "linalg.lu.exact-singular-matrix": "LAPACK 例程 '{method}'：矩阵恰好为奇异矩阵，U[i,i]={value}，i={iteration}",
 };
