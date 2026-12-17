@@ -354,4 +354,8 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "htest.tost.standardized-difference-undefined": "el error estándar y el intervalo de la diferencia estandarizada son NaN: la correlación de los pares no está definida cuando x o y es constante",
   "models.loglin.nonconvergence": "el algoritmo no convergió",
   "htest.multiple-comparisons.ties-z-quantiles-corrected": "Hay empates. Se corrigieron los cuantiles z para los empates.",
+  "multivariate.lda.empty-group": "el grupo {group} está vacío",
+  "linalg.matrix.nonempty-zero-extent": "se proporcionaron datos no vacíos para una matriz de extensión cero",
+  "models.aov-ez.singular-error-ssp": "la matriz SSP del error de {term} es {value} (o está al nivel de redondeo de los datos): no se aplican correcciones de esfericidad (los valores p no están corregidos)",
+  "timeseries.holt.damped-requires-optimal-init": "El método Holt amortiguado requiere una inicialización óptima",
 };
