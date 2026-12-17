@@ -176,6 +176,13 @@ export const warningTemplates = {
   "htest.wilcox.conf-level-unachievable": "requested conf.level not achievable",
   "htest.williams.two-sided-for-lookup": "As alternative is 'two.sided', method was set to 'boot'.",
   "htest.williams.two-sided-for-bootstrap": "As method is 'boot', alternative was set to 'two.sided'.",
+  "io.readxl.coerce-boolean-to-numeric": "Coercing boolean to numeric in {cell}",
+  "io.readxl.expect-numeric-date": "Expecting numeric in {cell}: got a date",
+  "io.readxl.expect-numeric-other": "Expecting numeric in {cell}: got {value}",
+  "io.readxl.coerce-text-to-numeric": "Coercing text to numeric in {cell}: '{text}'",
+  "io.readxl.coerce-numeric-to-date": "Coercing numeric to date in {cell}",
+  "io.readxl.expect-date-other": "Expecting date in {cell}: got {value}",
+  "io.readxl.expect-logical-other": "Expecting logical in {cell}: got {value}",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
