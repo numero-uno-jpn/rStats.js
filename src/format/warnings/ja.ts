@@ -12,4 +12,9 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "meta.nan-produced": "NaN が生成されました",
   "statistics.zero-standard-deviation": "標準偏差が 0 です",
   "timeseries.dm.negative-variance": "分散が負です。varestimator = bartlett を試してください。予測期間 h = 1 で続行します",
+  "timeseries.auto-arima.guerrero-positive": "Guerrero法によるBox-Coxパラメータ（lambda）の選択には、データがすべて正である必要があります。",
+  "timeseries.auto-arima.multiple-seasonal-differences": "季節差分を複数回行うことは推奨されません。季節差分は1回だけにしてください。",
+  "timeseries.auto-arima.excessive-differences": "差分操作が3回以上になることは推奨されません。差分の合計回数を減らしてください。",
+  "timeseries.auto-arima.alpha-below-minimum": "指定されたalphaが最小値を下回ったため、alpha=0.01に設定しました。",
+  "timeseries.auto-arima.alpha-above-maximum": "指定されたalphaが最大値を上回ったため、alpha=0.1に設定しました。",
 };
