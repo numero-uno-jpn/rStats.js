@@ -960,4 +960,28 @@ describe("translateWarning", () => {
     }
   });
 
+
+  it("translates LDA, zero-extent matrix, AOV-EZ, and Holt warnings", () => {
+    const messages = [
+      "group none is empty",
+      "group z is empty",
+      "non-empty data for zero-extent matrix",
+      "The error SSP matrix of W is 0 (or at the rounding level of the data): no sphericity corrections (the p-values are uncorrected)",
+      "The error SSP matrix of W:V is 0 (or at the rounding level of the data): no sphericity corrections (the p-values are uncorrected)",
+      "The error SSP matrix of cond is 0 (or at the rounding level of the data): no sphericity corrections (the p-values are uncorrected)",
+      "Damped Holt's method requires optimal initialization",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        if (message.includes("W:V")) expect(translated).toContain("W:V");
+        if (message.includes("cond")) expect(translated).toContain("cond");
+        if (message.includes("group none")) expect(translated).toContain("none");
+        if (message.includes("group z")) expect(translated).toContain("z");
+      }
+    }
+  });
+
 });
