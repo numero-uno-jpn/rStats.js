@@ -234,4 +234,13 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "htest.sample-size.too-few-designs": "solo hay {count} diseños con n como máximo {nmax}",
   "descriptive.pivot.extra-pieces-discarded": "Se esperaban {count} partes. Se descartaron partes adicionales en {rows}.",
   "descriptive.pivot.missing-pieces-filled": "Se esperaban {count} partes. Las partes faltantes se rellenaron con `NA` en {rows}.",
+  "timeseries.arima.optim-code": "Posible problema de convergencia: optim devolvió el código = {code}",
+  "plot.emmeans.comparison-discrepancy": "Discrepancia de comparación en el grupo \"{group}\", {first} - {second}:\n    Superposición objetivo = {target}, superposición en el gráfico = {graph}",
+  "smoothing.spline.invalid-df": "No se utiliza el df no válido; debe cumplirse 1 < df <= n := #{unique x} = {n}",
+  "models.anova-sequential.removed-responses": "Se eliminaron los modelos con respuesta {responses} porque difiere de la del modelo 1",
+  "models.competing-risks.omitted-cases": "Se omitieron {count} casos debido a valores ausentes",
+  "models.mixed-confint.nothing-selected": "No se seleccionó nada con 'which=\"{which}\"'",
+  "htest.fisher.rounded-counts": "'x' se ha redondeado a entero: {rounding}",
+  "htest.polycor.initial-correlation-bounded": "La correlación inicial {initial} no es admisible; se estableció en {bounded}",
+  "htest.tost-extra.bootstrap-no-statistic": "{omitted} de las {total} réplicas no tienen estadístico (remuestreo sin dispersión en la diferencia observada): se excluyeron de los valores p.",
 };
