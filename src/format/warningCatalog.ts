@@ -388,6 +388,8 @@ export const warningTemplates = {
   "meta.rma-glmm.model-not-relevant": "Argument 'model' not relevant for this outcome measure.",
   "meta.rma-glmm.experimental-measure": "The use of this 'measure' is experimental - treat results with caution.",
   "meta.rma-mv.nonpositive-sampling-variance": "There are outcomes with non-positive sampling variances.",
+  "descriptive.medpolish.nonconvergence-one-iteration": "medpolish() did not converge in 1 iteration",
+  "descriptive.medpolish.nonconvergence-iterations": "medpolish() did not converge in {count} iterations",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
@@ -1020,6 +1022,7 @@ const warningPatterns: readonly WarningPattern[] = [
   { id: "linalg.kappa.norm-fallback", expression: /^norm="([^"]+)" not available here; using norm="1"$/, placeholders: [{ name: "norm", kind: "identifier" }] },
   { id: "timeseries.structts.optim-convergence-problem", expression: /^possible convergence problem: 'optim' gave code = (\d+) and message ‘(.+)’$/, placeholders: [{ name: "code", kind: "integer" }, { name: "message", kind: "text" }] },
   { id: "models.rlm.minimum-c", expression: /^'c' must be at least (.+) and has been ignored$/, placeholders: [{ name: "value", kind: "numeric-text" }] },
+  { id: "descriptive.medpolish.nonconvergence-iterations", expression: /^medpolish\(\) did not converge in (\d+) iterations$/, placeholders: [{ name: "count", kind: "integer" }] },
 ];
 
 export function warningPatternMatchCountForTest(message: string): number {
