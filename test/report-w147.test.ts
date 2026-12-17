@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { report, localeJa } from "../src/entries/format.js";
+import { lm } from "../src/index.js";
 
 describe("1.47.0 APA report", () => {
   it("formats a Welch test and keeps the exact p-value threshold", () => {
@@ -13,7 +14,7 @@ describe("1.47.0 APA report", () => {
 
   it("reports a correlation estimate rather than mistaking its t statistic for r", () => {
     const x = { method: "Pearson's product-moment correlation", statistic: 2.5, statisticName: "t",
-      parameter: 28, pValue: 0.024, estimate: 0.42, estimateNames: "correlation", confInt: [0.08, 0.67], confLevel: 0.95 };
+      parameter: 28, pValue: 0.024, estimate: 0.42, estimateNames: "cor", confInt: [0.08, 0.67], confLevel: 0.95 };
     expect(report(x)).toContain("r(28) = .42, p = .024");
   });
 
@@ -22,6 +23,23 @@ describe("1.47.0 APA report", () => {
       rowNames: ["group", "Residuals"], table: [[2, 20, 10, 4.31, 0.03], [18, 42, 2.33, NaN, NaN]] };
     const es = { colNames: ["Eta2_partial", "CI", "CI_low", "CI_high"], rowNames: ["group"], table: [[0.32, 0.95, 0.10, 0.55]], warnings: [] };
     expect(report(x, { effectSize: es })).toContain("F(2, 18) = 4.31, p = .030, η²p = .32");
+  });
+
+  it("attaches only an explicitly supplied standardized effect size and italicizes APA symbols in Markdown", () => {
+    const x = { method: "Paired t-test", statistic: 2.74, statisticName: "t", parameter: 9,
+      pValue: 0.022, confInt: [0.12, 1.63], confLevel: 0.95 };
+    const d = { name: "Cohens_d" as const, value: 0.89, ci: 0.95, ciLow: 0.2, ciHigh: 1.5, warnings: [] };
+    expect(report(x, { effectSize: d })).toContain("d = 0.89, 95% CI for d [0.20, 1.50]");
+    expect(report(x, { as: "markdown" })).toContain("*t*(9) = 2.74, *p* = .022");
+    expect(() => report(x, { effectSize: { colNames: [], rowNames: [], table: [], warnings: [] } as never })).toThrow(TypeError);
+  });
+
+  it("supports an actual lm formula result through its coefficient table", () => {
+    const fit = lm("y ~ x", { y: [1, 2, 4, 5, 7, 8], x: [1, 2, 3, 4, 5, 6] });
+    const out = report(fit);
+    expect(out).toContain("For x, b = ");
+    expect(out).toContain("SE = ");
+    expect(out).toContain("t(4) = ");
   });
 
   it("formats coefficient rows without deriving new statistics", () => {
