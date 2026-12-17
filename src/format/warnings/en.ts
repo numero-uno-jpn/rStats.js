@@ -125,4 +125,10 @@ export const enWarnings: Readonly<Record<string, string>> = {
   "descriptive.qcc.poisson-rounded-arl": "Some computed values for the type II error have been rounded due to the discreteness of the Poisson distribution. Thus, some ARL values might be meaningless.",
   "descriptive.qcc.target-outside-specification": "target value is not within specification limits...",
   "descriptive.qcc.default-chart-type": "chart 'type' not specified, assuming \"xbar\"",
+  "causal.weightit.perfect-separation": "Propensity scores numerically equal to 0 or 1 were estimated, indicating perfect separation. These may yield problems with inference. See `?method_glm` (`?WeightIt::method_glm()`) for details.",
+  "io.delim.lossy-numeric-conversion": "accuracy loss in conversion from \"{value}\" to numeric",
+  "models.gee.nonconvergence-iterations": "geeglm did not converge in {iterations} iterations",
+  "models.nls.profile-limits-unavailable": "profile confidence limits are unavailable for parameter '{parameter}'",
+  "models.nls.profile-limit-not-found": "profile confidence limit could not be found for '{parameter}'",
+  "models.rlm.nonconvergence-steps": "'rlm' failed to converge in {iterations} steps",
 };
