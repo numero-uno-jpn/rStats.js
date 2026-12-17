@@ -307,4 +307,5 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "models.clm.singular-hessian-relative-not-met": "(1) ヘッセ行列が数値的に特異です。パラメータを一意に決定できません。\n追加情報: 絶対収束基準は満たしましたが、相対基準は満たしていません",
   "models.glm.null-deviance-no-convergence": "帰無逸脱度を計算する当てはめが収束しませんでした。'maxit' を増やしてください。",
   "models.glm-nb.alternation-limit": "交互反復の上限に達しました",
+  "models.clm.non-increasing-thresholds": "すべての閾値が増加していません。適合結果は無効です。",
 };
