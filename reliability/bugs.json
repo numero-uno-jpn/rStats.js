@@ -1950,16 +1950,6 @@
     "area": "descriptive",
     "en": "qccGroups counted an observation whose sample id was NaN in a group of its own (\"NaN\"), while a null id left it out: the two ways of writing a missing id gave different groups (the contract audit's null-vs-nan, 10 cases). R's qcc.groups leaves out an NA id and makes only R's NaN a group; a NaN id is now missing, as null (D1494)",
     "ja": "qccGroups は、サンプルの id が NaN の観測値を 1 つの群 (\"NaN\") に数え、null の id は除いていた。欠測の id の 2 つの書き方で群が違った (契約の監査の null-vs-nan、10 件)。R の qcc.groups は NA の id を除き、R の NaN だけを群にする。今は NaN の id も null と同じく欠測 (D1494)"
-  },
-  {
-   "id": "TS1",
-   "since": null,
-   "fixed": "1.47.0",
-   "severity": "medium",
-   "foundBy": "review",
-   "area": "timeseries",
-   "en": "forecastFromArima accepted only forecastArima fits; passing a stats arima fit left lambda undefined, entered the inverse Box-Cox path and returned NaN forecasts silently. It now accepts stats arima fits with no transformation or drift, shares the adapter with forecast(), and checks future regressor dimensions",
-   "ja": "forecastFromArima が forecastArima の fit だけを受け、stats の arima の fit を渡すと lambda が undefined のまま逆 Box-Cox 変換に入り、予測値が黙って NaN になった。今は stats の arima の fit も変換・drift なしとして受け、forecast() と adapter を共有し、将来の回帰変数の次元を検査する"
   }
 ]
 }
