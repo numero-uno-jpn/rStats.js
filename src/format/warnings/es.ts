@@ -305,4 +305,9 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "models.clm.singular-hessian-relative-not-met": "(1) El Hessiano es numéricamente singular: los parámetros no se determinan de forma única\nAdemás: se cumplió el criterio de convergencia absoluta, pero no el relativo",
   "models.glm-nb.alternation-limit": "Se alcanzó el límite de alternancia",
   "models.clm.non-increasing-thresholds": "No todos los umbrales son crecientes: el ajuste no es válido.",
+  "models.clm.scale-gradient-nonconvergence": "{term}: el modelo no convergió (|grad| máximo = {value}, tolerancia = {ratio})",
+  "models.levels.unknown-key": "la clave '{parameter}' de levels no es una columna de los datos ni una variable de la fórmula; no se utiliza",
+  "htest.chisq.approximation-may-be-incorrect": "La aproximación de chi-cuadrado puede ser incorrecta",
+  "htest.fisher.mean-relative-difference": "Diferencia relativa media: {value}",
+  "htest.fisher.mean-absolute-difference": "Diferencia absoluta media: {value}",
 };
