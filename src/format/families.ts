@@ -663,11 +663,15 @@ const metaSubgroup: Family = {
 
 const RATIO_MEASURES = new Set(["OR","RR","HR","IRR","ROM"]);
 function measureLabel(x: Obj, ctx: Ctx): string {
-  const sm=typeof x.sm==="string"?x.sm:"TE";
-  return !ctx.o.backtransf && RATIO_MEASURES.has(sm)?`ln${sm}`:sm;
+  const sm = typeof x.sm === "string" ? x.sm : undefined;
+  if (ctx.o.exponentiate === "never") return sm !== undefined && RATIO_MEASURES.has(sm) ? "ln" + sm : sm ?? "TE";
+  if (ctx.o.exponentiate === "always" && (sm === undefined || !RATIO_MEASURES.has(sm))) return sm === undefined ? "exp(TE)" : "exp(" + sm + ")";
+  return sm ?? "TE";
 }
 function backtransforms(x: Obj, ctx: Ctx): boolean {
-  return ctx.o.backtransf && typeof x.sm==="string" && RATIO_MEASURES.has(x.sm);
+  if (ctx.o.exponentiate === "never") return false;
+  if (typeof x.sm !== "string") return ctx.o.exponentiate === "always";
+  return RATIO_MEASURES.has(x.sm) || ctx.o.exponentiate === "always";
 }
 
 function warningBlocks(x: Obj): Block[] {
