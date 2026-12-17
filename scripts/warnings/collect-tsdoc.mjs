@@ -55,9 +55,10 @@ function codeBlocks(comment) {
   const pattern = /```([A-Za-z0-9_-]*)[^\S\r\n]*[^\r\n]*\r?\n([\s\S]*?)\r?\n[ \t]*```/g;
   for (const match of clean.matchAll(pattern)) {
     const language = (match[1] ?? "").toLowerCase();
-    if (supportedLanguages.has(language)) blocks.push(match[2]);
+    if (supportedLanguages.has(language)) supported.push(match[2]);
+    else unsupported.push(language || "(unspecified)");
   }
-  return blocks;
+  return { supported, unsupported };
 }
 
 function importsAndBody(code, file) {
