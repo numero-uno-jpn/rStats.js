@@ -31,4 +31,13 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "io.readxl.impossible-1900-leap-day": "Für den unmöglichen Zeitstempel 1900-02-29 wurde NA eingefügt",
   "io.readxl.date-out-of-range": "Für ein Datum außerhalb des darstellbaren Datums-/Zeitbereichs wurde NA eingefügt",
   "io.haven.windows1252-fallback": "Die Zeichenfolgen enthalten in UTF-8, Shift_JIS und EUC-JP zu viele ungültige Bytes; sie wurden als windows-1252 gelesen",
+  "multivariate.ckmeans.min-exceeds-unique": "Die Mindestanzahl der Cluster ist größer als die Anzahl eindeutiger Werte im Eingabevektor; k.min und k.max wurden auf diese Anzahl gesetzt.\n",
+  "multivariate.ckmeans.max-exceeds-unique": "Die Höchstanzahl der Cluster ist größer als die Anzahl eindeutiger Werte im Eingabevektor; k.max wurde auf diese Anzahl gesetzt.\n",
+  "multivariate.ckmeans.min-at-bound": "Die Mindestanzahl an Clustern wurde verwendet. Erwägen Sie, k zu verringern.\n",
+  "multivariate.ckmeans.max-at-bound": "Die Höchstanzahl an Clustern wurde verwendet. Erwägen Sie, k zu erhöhen.\n",
+  "multivariate.class-intervals.missing-values": "var enthält fehlende Werte, die bei der Klassenbildung ausgelassen wurden",
+  "multivariate.class-intervals.n-exceeds-distinct": "n ist größer als die Anzahl unterschiedlicher endlicher Werte\\nn wurde auf diese Anzahl zurückgesetzt",
+  "multivariate.class-intervals.n-equals-distinct": "n entspricht der Anzahl unterschiedlicher endlicher Werte\\nJeder unterschiedliche endliche Wert bildet eine eigene Klasse",
+  "multivariate.class-intervals.range-exceeds-breaks": "Der Wertebereich der Variable überschreitet fixedBreaks",
+  "multivariate.class-intervals.large-n-sampling": "N ist groß und einige Verfahren wären sehr langsam; es wurde eine Stichprobe verwendet",
 };
