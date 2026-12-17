@@ -312,4 +312,6 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "htest.fisher.mean-absolute-difference": "Différence absolue moyenne : {value}",
   "models.mixed.bootstrap-runs-failed": "certains rééchantillonnages bootstrap ont échoué ({count}/{total})",
   "linalg.lu.exact-singular-matrix": "Routine LAPACK '{method}' : la matrice est exactement singulière, U[i,i]={value}, i={iteration}",
+  "models.warning.counted": "{count} avertissement(s) : {message}",
+  "models.mixed.predictor-scale-warning": "Certaines variables explicatives ont des échelles très différentes : envisagez de les remettre à l’échelle.\nVous pouvez également utiliser (g)lmerControl(autoscale = TRUE) pour améliorer la stabilité numérique.",
 };
