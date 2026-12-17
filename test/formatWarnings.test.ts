@@ -815,4 +815,25 @@ describe("translateWarning", () => {
     }
   });
 
+
+  it("translates variable-prefixed warnings and preserves the prefix", () => {
+    const messages = [
+      "variable 'B' is absent, its contrast will be ignored",
+      "g: Not all thresholds are increasing: fit is invalid",
+      "x1: Model failed to converge: degenerate Hessian with negative eigenvalues",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        if (message.startsWith("variable")) expect(translated).toContain("'B'");
+        if (message.startsWith("g:")) expect(translated).toMatch(/^g:/);
+        if (message.startsWith("x1:")) expect(translated).toMatch(/^x1:/);
+        expect(translated).not.toContain("Not all thresholds are increasing");
+        expect(translated).not.toContain("degenerate Hessian with negative eigenvalues");
+      }
+    }
+  });
+
 });
