@@ -788,6 +788,31 @@ const warningPatterns: readonly WarningPattern[] = [
     placeholders: [{ name: "dose", kind: "integer" }, { name: "ratio", kind: "numeric-text" }],
   },
   {
+    id: "htest.mcreg.nonconvergence-iterations",
+    expression: /^no konvergence after (\d+) iterations$/,
+    placeholders: [{ name: "iterations", kind: "integer" }],
+  },
+  {
+    id: "htest.polycor.rows-zero-marginals",
+    expression: /^(\d+) rows with zero marginals removed$/,
+    placeholders: [{ name: "count", kind: "integer" }],
+  },
+  {
+    id: "htest.polycor.columns-zero-marginals",
+    expression: /^(\d+) columns with zero marginals removed$/,
+    placeholders: [{ name: "count", kind: "integer" }],
+  },
+  {
+    id: "htest.polycor.inadmissible-positive-correlation",
+    expression: /^inadmissible correlation set to 0\.9999$/,
+    placeholders: [],
+  },
+  {
+    id: "htest.polycor.inadmissible-negative-correlation",
+    expression: /^inadmissible correlation set to -0\.9999$/,
+    placeholders: [],
+  },
+  {
     id: "htest.multiclass-roc.missing-decision-values",
     expression: /^You did not provide decision values for the following classes: (.+)\.$/,
     placeholders: [{ name: "classes", kind: "list" }],
