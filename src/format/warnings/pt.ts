@@ -401,4 +401,6 @@ export const ptWarnings: Readonly<Record<string, string>> = {
   "htest.equivalence.true-difference-null-side": "a diferença verdadeira está do lado da hipótese nula: nenhum tamanho amostral atinge a potência",
   "meta.escalc.large-smd": "Um ou mais valores SMD são invulgarmente grandes (abs(yi) > {value}).\nÉ possível que tenham sido utilizados erros padrão em vez de desvios padrão no cálculo.",
   "htest.kendallw.coefficient-ties": "O coeficiente pode estar incorreto devido aos empates",
+  "models.anova.perfect-fit-unreliable": "Os testes F da ANOVA não são fiáveis com um ajuste praticamente perfeito",
+  "smoothing.supsmu.nonfinite-observations-deleted": "Foram removidas {count} observações com NA, NaN ou Inf",
 };
