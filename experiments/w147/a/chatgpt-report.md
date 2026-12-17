@@ -1039,3 +1039,14 @@
 - これは静的照合であり、TypeScript / Vitest は未実施。最終の WA6 collector 監査は依頼者側で再実行してもらう。今回の登録は99 runtime IDs / 115 groups の全形状をカバーしたが、実行環境での最終確認はまだである。
 - 書込範囲は src/format/warningCatalog.ts、src/format/warnings/*.ts、警告試験2ファイル、experiments/w147/a/chatgpt-report.md のみ。scripts/、package.json、spec/ および他ブランチは変更していない。
 - クリーンルーム確認: 根拠は指定ブランチのソース、audit JSON、collector 出力、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-110: pattern の代表値照合と prefix / spline の競合を解消
+
+- variable-prefix pattern の placeholder を term から variable に変更し、代表値が identifier となるようにした。全8 locale のテンプレートも同じ placeholder 名に揃えた。
+- spline / splinefun の endpoint 警告は関数名 spline: が variable-prefix pattern とも一致していたため、prefix pattern 側に明示的な除外を加えた。これで二重一致による原文フォールバックを防ぐ。
+- 47 pattern すべてについて、各 template の placeholder が warningSampleValues に存在し、代表値で正規表現に一致し、他 pattern と重複一致しないことを静的に確認した。
+- 最終静的照合: audit 115 groups / 192 captured messages の未照合0。warning template 403件、8 locale 各403 key、重複 template key 0、locale の不足・余剰0、runtime audit IDs 99件で期待値と一致、runtime ID の catalog 欠落0。
+- TypeScript / Vitest は依頼者側の検査に委ね、未実施。WA6 collector による実行監査も依頼者側で再実行してもらう。
+- 書込範囲は src/format/warningCatalog.ts、src/format/warnings/*.ts、警告試験2ファイル、experiments/w147/a/chatgpt-report.md のみ。scripts/、package.json、spec/ および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON、collector 出力、指定ブランチの実装と warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
