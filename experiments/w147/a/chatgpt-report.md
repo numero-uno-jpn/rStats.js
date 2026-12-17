@@ -513,7 +513,7 @@
 
 - 8辞書を比較し、7つの非英語 locale で英語原文と完全一致する項目は `models.clm.iteration-warning` の1件だけであることを確認した。これは CLM が任意の optimizer message を `(-1) ` の後ろに保持する文型で、自然言語の固定部分がないため意図的に原文維持とする。
 - `test/warningInventory.test.ts` にこの例外を固定し、将来ほかの英語文が未翻訳のまま辞書へ混入した場合に失敗する試験を追加した。
-- runtime audit の例外判定も `source === "clm"` に限定し、`(-1)` の一般警告と `term: message` の任意例外 wrapper だけを許容する。iteration-limit suffix を含む文は例外から除外し、専用の翻訳 pattern の検査対象に残す。
+- runtime audit の例外判定は `clm` の `(-1)` optimizer message と、`clmNominalTest` / `clmScaleTest` の `term: message` refit-error wrapper に分けて限定した。iteration-limit suffix を含む文は例外から除外し、専用の翻訳 pattern の検査対象に残す。
 - tsc / Vitest / runtime audit は未実行。A / WA6 は未完了。
 - クリーンルーム確認: 根拠は本リポジトリの CLM 警告生成箇所、8 locale 辞書と audit test のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
 
