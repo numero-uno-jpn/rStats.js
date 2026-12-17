@@ -208,9 +208,11 @@ export function recordNaActionMask<T extends object>(fit: T, action: NaAction, u
  * @returns One value per input row.
  *
  * @example
+ * ```ts
  * const fit = lm("y ~ x", { x: [1, 2, 3, 4], y: [2, NaN, 5, 8] }, { naAction: "exclude" });
  * naResid(fit, [0.1, -0.2, 0.1]); // [0.1, NaN, -0.2, 0.1]
  *
+ * ```
  * @category Linear models and ANOVA
  */
 export function naResid<T>(fit: object, values: ArrayLike<T>): (T | number | null)[] {
