@@ -296,6 +296,23 @@ type ForecastInput = ArimaResult & {
   drift: boolean;
 };
 
+/** Rejects malformed state-space fits before they can turn a forecast into silent NaNs. */
+function validateForecastInput(fit: ForecastInput): void {
+  if (!Array.isArray(fit.arma) || fit.arma.length !== 7 || fit.arma.some((v) => !Number.isSafeInteger(v) || v < 0)) {
+    throw new TypeError("forecastFromArima: invalid ARIMA order metadata");
+  }
+  if (!Array.isArray(fit.x) || !Array.isArray(fit.xreg) || fit.xreg.some((c) => !Array.isArray(c) || c.length !== fit.x.length)) {
+    throw new TypeError("forecastFromArima: invalid fitted series or regressor dimensions");
+  }
+  if (!Number.isFinite(fit.sigma2) || fit.sigma2 < 0) throw new RangeError("forecastFromArima: sigma2 must be finite and non-negative");
+  const m = fit.model;
+  if (!m || !Array.isArray(m.phi) || !Array.isArray(m.theta) || !Array.isArray(m.delta) ||
+      !Array.isArray(m.a) || !Array.isArray(m.P) || m.a.length === 0 || m.P.length !== m.a.length ||
+      m.P.some((row) => !Array.isArray(row) || row.length !== m.a.length)) {
+    throw new TypeError("forecastFromArima: invalid ARIMA state-space dimensions");
+  }
+}
+
 /** Normalises stats::arima fits without inventing forecast-only fit statistics. */
 function asForecastInput(fit: ForecastArimaResult | ArimaResult): ForecastInput {
   if ("lambda" in fit) return fit;
@@ -352,6 +369,7 @@ export function forecastFromArima(given: ForecastArimaResult | ArimaResult, opti
   checkOptions(options, FORECAST_FROM_ARIMA_KEYS, "forecastFromArima"); // generated: option-keys.mjs
   options = naOptions(options, ["level", "xreg"]); // generated: na-normalize.mjs
   const fit = asForecastInput(given);
+  validateForecastInput(fit);
   // a horizon below 1 is an error (R: "non-conformable arguments" for 0 and 0.5, experiments/fuzz1351-timeseries-fcarima.json), a fraction truncated
   const h0 = options.h ?? (fit.arma[4] > 1 ? 2 * fit.arma[4] : 10);
   if (!(h0 >= 1)) throw new RangeError("forecastFromArima: 'h' must be at least 1");
