@@ -2,7 +2,9 @@
 
 ## C4: stats の arima fit からの予測
 
-- check: **check-1 未受領**。この push の後に Claude の型・関連試験・API/仕様検査を依頼し、check 結果を受け取るまで A には進まない。
+- check: **check-1 を確認・修正済み。check-2 待ち**。check-1 の失敗 2 件は、ARIMA fit 自体の最適化誤差を予測計算の誤差として扱っていた過度に厳しい許容差が原因。既存の `forecastArima.test.ts` と同じ 3e-5 × 系列スケールを適用し、17 桁の基準値は保持した。次の check で再確認するまで A には進まない。
+- check-1 の API 仕様検査は、意図した公開型拡張 (`ForecastArimaResult | ArimaResult`) が旧 scaffold (`ForecastArimaResult` のみ) と異なるため 2 mismatch が残る。仕様ファイルは指示書 0 節で書込禁止かつ Claude が scaffold を追随させる担当なので変更していない。引数名 `given` は既存契約に合わせ `fit` に戻した。
+- check-1 の日本語 API 検査で stale だった `forecastFromArima#summary` は、現行英文に対応する既存訳を保持したまま stale を解除した。
 - 公開 API: 既存の `forecastFromArima(fit, options)` が `ArimaResult` も受け付ける。追加関数名なし。stats fit は `series = x.slice()`、`lambda = null`、`biasadj = false`、`drift = false` として正規化。架空の AICc/BIC/fitted は作らない。
 - `forecast()` の stats fit 分岐も同じ正規化経路を使い、二重 adapter を除去。既存 `ForecastArimaResult` は同じ計算経路を維持。
 - 入力検査: ARIMA order、state-space の期待次元 (ARMA 状態長 + differencing 状態長)、状態値、共分散行列、sigma2、学習時 xreg の列長、将来 xreg の列数・horizon・有限値を確認。不正な状態や xreg を NaN 予測として通さず明示エラーにする。
