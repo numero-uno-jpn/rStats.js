@@ -13,6 +13,8 @@ describe("1.47.0 APA report", () => {
     expect(report({ ...x, pValue: 0.0009 }, { pDigits: 2 })).toContain("p < .001");
     expect(report({ ...x, confLevel: undefined })).toContain("CI [0.12, 1.63]");
     expect(report({ ...x, confLevel: undefined })).not.toContain("95%");
+    expect(report({ ...x, confInt: [-Infinity, 1.63] })).toContain("95% CI (-∞, 1.63]");
+    expect(report({ ...x, confInt: [0.12, Infinity] })).toContain("95% CI [0.12, ∞)");
     expect(report(x, { locale: localeJa() })).toContain("Welch の t(10.42)");
   });
 
@@ -23,6 +25,7 @@ describe("1.47.0 APA report", () => {
     const paired = { method: "Paired t-test", statistic: 2.74, statisticName: "t", parameter: 9, parameterName: "df",
       pValue: 0.022, confInt: [0.12, 1.63], confLevel: 0.95 };
     expect(report(paired)).toContain("95% CI for mean difference [0.12, 1.63]");
+    expect(report({ ...paired, confInt: [-Infinity, 1.63] })).toContain("95% CI for mean difference (-∞, 1.63]");
   });
 
   it("reports a correlation estimate rather than mistaking its t statistic for r", () => {
