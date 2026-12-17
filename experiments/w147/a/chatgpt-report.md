@@ -993,3 +993,13 @@
 - TypeScript / Vitest は未実施。累計84 IDを登録し、残り31 shape・143種類は未登録。A は未完了。
 - 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
 - クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/multivariate/cmdscale.ts`、discomb 実装の出力、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-105: integrate の非有限値置換・収束警告を追加
+
+- `src/numerics/integrate.ts` (行 388・398–400) は、NA/NaN・Inf・-Inf の置換と Brent 収束失敗を警告配列に追加する。3つの固定文と、反復数1の固定文・複数反復数の動的 pattern を登録した。
+- `_NOT_`、NA/NaN、Inf、-Inf の表記は変更せず、反復数は integer placeholder として保持する。
+- 5 ID を8辞書に追加し、`test/formatWarnings.test.ts` に5例と数値・トークン保持試験を追加した。runtime 監査由来 ID は89件。
+- TypeScript / Vitest は未実施。累計89 IDを登録し、残り26 shape・138種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/numerics/integrate.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
