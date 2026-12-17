@@ -180,3 +180,12 @@
 - これは inventory の件数を変える変更ではなく、coverage 判定の基準を正しくするための補正。template / variable の分類・照合は引き続き別工程とする。
 - tsc / Vitest はこの環境で実行できないため、試験合格は主張しない。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory 生成スクリプト、TypeScript の警告生成箇所、既存テストのみ。
+
+
+### 区切り A-17: Bradley–Terry・GLM family・混合モデル・多項ロジスティックの固定警告
+
+- inventory と src/models/bradleyterry.ts、glmFamily.ts、lmerAnova.ts、multinom.ts の発生箇所を確認し、固定警告8 distinct を追加した。Bradley–Terry の飽和能力・ランダム効果なし、二項 GLM の非整数度数・成功数、モデル名の汎用化、REML 設定の混在、多項ロジスティックの分離と Newton 非収束を含む。
+- 8 locale の辞書と formatWarnings.test.ts を更新し、8文の原文照合と非英語 locale 翻訳を追加した。
+- カタログは118 ID。literal inventory の未登録分、84 distinct template の型付き照合、variable 由来完成文、365位置の一意分類、runtime/TSDoc collector は未完了。A 完了とは扱わない。
+- tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、辞書キー、翻訳試験を確認する。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、設計書、TypeScript の警告生成箇所、既存辞書とテストのみ。
