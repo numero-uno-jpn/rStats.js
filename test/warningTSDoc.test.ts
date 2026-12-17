@@ -92,10 +92,10 @@ function sourceFiles(directory: string): string[] {
   }).sort();
 }
 
-function commentText(comment: ts.JSDocTag["comment"]): string {
+function commentText(comment: unknown): string {
   if (typeof comment === "string") return comment;
   if (!Array.isArray(comment)) return "";
-  return comment.map((part) => typeof part === "string" ? part : (part as unknown as { text?: string }).text ?? "").join("");
+  return comment.map((part: unknown) => typeof part === "string" ? part : (part as { text?: string }).text ?? "").join("");
 }
 
 function codeBlocks(comment: string): { supported: string[]; unsupported: string[] } {
