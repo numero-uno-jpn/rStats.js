@@ -234,4 +234,13 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "htest.sample-size.too-few-designs": "seulement {count} plans avec n inférieur ou égal à {nmax}",
   "descriptive.pivot.extra-pieces-discarded": "{count} éléments étaient attendus. Les éléments supplémentaires ont été supprimés dans {rows}.",
   "descriptive.pivot.missing-pieces-filled": "{count} éléments étaient attendus. Les éléments manquants ont été remplacés par `NA` dans {rows}.",
+  "timeseries.arima.optim-code": "Problème de convergence possible : optim a renvoyé le code = {code}",
+  "plot.emmeans.comparison-discrepancy": "Écart de comparaison dans le groupe \"{group}\", {first} - {second} :\n    Chevauchement cible = {target}, chevauchement sur le graphique = {graph}",
+  "smoothing.spline.invalid-df": "Le df invalide n’est pas utilisé ; il faut 1 < df <= n := #{unique x} = {n}",
+  "models.anova-sequential.removed-responses": "Les modèles avec la réponse {responses} ont été supprimés car elle diffère de celle du modèle 1",
+  "models.competing-risks.omitted-cases": "{count} cas ont été exclus en raison de valeurs manquantes",
+  "models.mixed-confint.nothing-selected": "Aucun élément sélectionné par 'which=\"{which}\"'",
+  "htest.fisher.rounded-counts": "'x' a été arrondi à l’entier : {rounding}",
+  "htest.polycor.initial-correlation-bounded": "La corrélation initiale {initial} est inadmissible ; elle a été fixée à {bounded}",
+  "htest.tost-extra.bootstrap-no-statistic": "{omitted} des {total} réplications n’ont pas de statistique (rééchantillonnage sans dispersion à la différence observée) : elles ont été exclues des valeurs p.",
 };
