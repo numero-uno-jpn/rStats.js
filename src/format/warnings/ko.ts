@@ -291,4 +291,7 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "causal.weightit.not-converged-cbps": "공변량 균형 조건을 풀 수 없어 공변량이 정확히 균형을 이루지 않습니다.",
   "causal.weightit.not-converged-ipt": "최적화가 수렴하지 않았습니다. 공변량을 줄이거나 다른 링크 함수를 사용해 보세요.",
   "causal.weightit.not-converged-ebal": "추정 가중치가 공변량의 균형을 맞추지 못했습니다. 최적화가 퇴화된 해에 도달했을 수 있습니다. 최적화에 제공하는 변수 수를 줄이세요.",
+  "causal.weightit.too-many-trim-units": "`at`은 단위 수 {count}보다 작아야 합니다. 가중치를 절단하지 않습니다.",
+  "models.glmnet.pmax-exceeded": "glmnet C++ 코드 경고(오류 코드 -{errorCode}): {lambda}번째 lambda 값에서 0이 아닌 계수 수가 pmax={pmax}를 초과했습니다. 더 큰 lambda의 해를 반환했습니다.",
+  "htest.williams.ratio-outside-range": "n0 / n{dose} 비율이 {ratio}로 범위를 벗어났습니다.\n\n                       검정 결과가 정확하지 않을 수 있습니다.",
 };
