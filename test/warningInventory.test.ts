@@ -16,22 +16,22 @@ const inventory = JSON.parse(
 function decodeSourceLiteral(text: string): string {
   let out = "";
   for (let i = 0; i < text.length; i++) {
-    if (text[i] !== "\\\\") { out += text[i]!; continue; }
+    if (text[i] !== "\\") { out += text[i]!; continue; }
     const escaped = text[++i];
-    if (escaped === undefined) { out += "\\\\"; break; }
+    if (escaped === undefined) { out += "\\"; break; }
     switch (escaped) {
-      case "n": out += "\\n"; break;
-      case "r": out += "\\r"; break;
-      case "t": out += "\\t"; break;
-      case "b": out += "\\b"; break;
-      case "f": out += "\\f"; break;
-      case "v": out += "\\v"; break;
-      case "0": out += "\\0"; break;
-      case "\\\\": out += "\\\\"; break;
-      case "\\'": out += "'"; break;
-      case '\\"': out += '\\"'; break;
-      case "\\n": break;
-      case "\\r": if (text[i + 1] === "\\n") i++; break;
+      case "n": out += "\n"; break;
+      case "r": out += "\r"; break;
+      case "t": out += "\t"; break;
+      case "b": out += "\b"; break;
+      case "f": out += "\f"; break;
+      case "v": out += "\v"; break;
+      case "0": out += "\0"; break;
+      case "\\": out += "\\"; break;
+      case "'": out += "'"; break;
+      case '"': out += '"'; break;
+      case "\n": break;
+      case "\r": if (text[i + 1] === "\n") i++; break;
       case "x": {
         const hex = text.slice(i + 1, i + 3);
         if (/^[0-9a-fA-F]{2}$/.test(hex)) { out += String.fromCharCode(Number.parseInt(hex, 16)); i += 2; }
@@ -56,11 +56,10 @@ function decodeSourceLiteral(text: string): string {
   }
   return out;
 }
-
 describe("warning inventory baseline (WA6)", () => {
   it("decodes source escapes without conflating escaped backslashes", () => {
+    expect(decodeSourceLiteral("first\\nsecond")).toBe("first\nsecond");
     expect(decodeSourceLiteral("first\\\\nsecond")).toBe("first\\nsecond");
-    expect(decodeSourceLiteral("first\\\\\\\\nsecond")).toBe("first\\\\nsecond");
   });
 
   it("keeps the audited source-position inventory complete and internally consistent", () => {
