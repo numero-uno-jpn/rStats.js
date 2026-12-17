@@ -310,4 +310,6 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "htest.chisq.approximation-may-be-incorrect": "Die Chi-Quadrat-Approximation ist möglicherweise ungenau",
   "htest.fisher.mean-relative-difference": "Mittlere relative Differenz: {value}",
   "htest.fisher.mean-absolute-difference": "Mittlere absolute Differenz: {value}",
+  "models.mixed.bootstrap-runs-failed": "Einige Bootstrap-Durchläufe sind fehlgeschlagen ({count}/{total})",
+  "linalg.lu.exact-singular-matrix": "LAPACK-Routine '{method}': Matrix ist exakt singulär, U[i,i]={value}, i={iteration}",
 };
