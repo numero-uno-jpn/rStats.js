@@ -208,12 +208,12 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `missing` | 149 | missing values (NA, NaN in data) | 1 | 54 | 11 | 73 | 5 | 2 | 3 |
 | `infinite-input` | 17 | infinite values in the data |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 212 | checking of the input: what is an error in one and accepted in the other | 5 | 27 | 12 | 157 | 9 | 1 | 1 |
-| `convergence` | 229 | iterations and optimisers: where they stop, maxima, starting values | 44 | 51 | 16 | 94 | 9 | 3 | 12 |
+| `convergence` | 228 | iterations and optimisers: where they stop, maxima, starting values | 44 | 51 | 16 | 93 | 9 | 3 | 12 |
 | `random` | 118 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 10 | 19 | 12 | 69 | 3 | 5 |  |
 | `exact` | 46 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 20 | 8 | 3 | 12 | 3 |  |  |
 | `large` | 68 | large sizes: performance, memory, limits on sizes | 8 | 11 | 9 | 39 | 1 |  |  |
 | `interface` | 99 | the interface: names, arguments, options, the shape of results | 1 | 18 | 5 | 68 | 4 | 3 |  |
-| `output` | 207 | messages, warnings, printing and labels | 7 | 40 | 16 | 127 | 8 | 1 | 8 |
+| `output` | 206 | messages, warnings, printing and labels | 7 | 40 | 16 | 126 | 8 | 1 | 8 |
 | `intervals` | 140 | confidence and prediction intervals | 16 | 35 | 17 | 58 | 7 | 5 | 2 |
 | `p-values` | 98 | p-values and test statistics | 18 | 15 | 12 | 47 | 6 |  |  |
 | `r-version` | 67 | depends on the version of R or of the package | 24 | 11 | 15 | 12 | 4 |  | 1 |

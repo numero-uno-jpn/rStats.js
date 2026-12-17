@@ -14339,8 +14339,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **A random-effects column beyond 2^±500 whose estimate overflows** (`lmer`, 1.35.1; a limitation): θ is minimised on the column rescaled, but where an element of θ near 2^±1000 overflows in the units of the data (y ~ x + (x | S) with x a constant near 4e-306) `lmer` stops with \"the estimate of theta overflows in the units of the data ... rescale that predictor\"; lme4 returns its start, θ (0, 0, 1), with convergence warnings (the slope's variance is not identified there).",
-        "ja": "- **推定値がオーバーフローする 2^±500 を超える変量効果の列** (`lmer`, 1.35.1; 制限事項): θ は再スケーリングした列で最小化されますが、θ の要素が 2^±1000 付近でデータの単位ではオーバーフローする場合 (x が 4e-306 付近の定数の y ~ x + (x | S))、`lmer` は \"the estimate of theta overflows in the units of the data ... rescale that predictor\" で停止します。lme4 は収束の警告つきで開始値 θ (0, 0, 1) を返します (傾きの分散はそこでは識別されません)。"
+        "en": "- **A random-effects column beyond 2^±500 whose estimate overflows** (`lmer`, 1.35.1; a limitation): θ is minimised on Z with its columns rescaled by powers of 2, and since 1.47.0 the solution at θ̂ (the criteria, the random effects, the variance components) is computed there too (in the units of the data Z'Z of a column of 1e-301 was 0 next to θ² of 1e600: for x a constant of 2^-1000 the REML criterion was 19.56 for 19.909, the ML deviance 71.13 for 19.80, the slope's SD Infinity). Where an element of θ in the data's units still overflows when squared (y ~ x + (x | S) with x a constant near 4e-306: the random slope on a constant column repeats the random intercept, θ is not identified, and the point of the ridge found is near 2^1015) `lmer` stops with \"the estimate of theta overflows in the units of the data ... rescale that predictor\", as the functions that take the fit work in the data's units; lme4 returns another point of the ridge with \"Hessian is numerically singular: parameters are not uniquely determined\" (experiments/w147/w1num/05-const-slope.R). A column near 1e300 is also such an error.",
+        "ja": "- **推定値が溢れる 2^±500 を超える変量効果の列** (`lmer`、1.35.1。限界): θ は Z の列を 2 のべきで縮尺し直して最小化し、1.47.0 からは θ̂ での解 (基準、変量効果、分散成分) もそこで計算します (データの単位では 1e-301 の列の Z'Z が θ² の 1e600 に対して 0 になり、x が定数 2^-1000 のとき REML 基準は 19.909 の所で 19.56、ML 逸脱度は 19.80 の所で 71.13、傾きの SD は Infinity でした)。データの単位での θ の要素の 2 乗がそれでも溢れるとき (x が 4e-306 付近の定数の y ~ x + (x | S): 定数の列の変量の傾きは変量切片の繰り返しで θ は識別されず、見つかる尾根の点は 2^1015 付近) は、当てはめを受け取る関数がデータの単位で計算するため、`lmer` は \"the estimate of theta overflows in the units of the data ... rescale that predictor\" で止まります。lme4 は \"Hessian is numerically singular: parameters are not uniquely determined\" とともに尾根の別の点を返します (experiments/w147/w1num/05-const-slope.R)。1e300 付近の列も同じエラーです。"
       },
       "functions": [
         "lmer"
@@ -14358,7 +14358,9 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/check1351-mpost-log.md"
+        "experiments/check1351-mpost-log.md",
+        "experiments/w147/w1num/05-const-slope.txt",
+        "test/lmerEdgeScale.test.ts"
       ],
       "followUp": [],
       "review": {
@@ -14370,9 +14372,7 @@
       "tags": [
         "area:mixed-models",
         "pkg:lme4",
-        "topic:convergence",
         "topic:degenerate",
-        "topic:output",
         "topic:overflow",
         "topic:random",
         "topic:scale"

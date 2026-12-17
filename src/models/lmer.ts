@@ -293,6 +293,16 @@ export function thetaColumnExponents(s: MixedModelStructure): { theta: number[];
   return { theta, z };
 }
 
+/** The structure with the columns of Z divided by 2^e (thetaColumnExponents): both Z and the terms' left-hand side
+ * matrices, from which the criterion forms its products */
+function zColumnsScaled(s: MixedModelStructure, e: { z: number[] }): MixedModelStructure {
+  return {
+    ...s,
+    z: s.z.map((col, j) => ({ rows: col.rows, values: col.values.map((v) => ldexp(v, -e.z[j]!)) })),
+    terms: s.terms.map((t) => ({ ...t, matrix: t.matrix.map((row) => row.map((v, i) => ldexp(v, -e.z[t.zOffset + i]!))) })),
+  };
+}
+
 /**
  * The minimiser over θ, computed on Z with its columns divided by powers of 2 (thetaColumnExponents) and returned in
  * the units of the given Z: a column of x times 1e6 (or 1e-5) made θ of the slope 1e-6 (1e5) and the minimisation, whose
@@ -304,12 +314,7 @@ function minimiseCriterionScaled(s: MixedModelStructure, reml: boolean, criterio
     const first = minimiseCriterion(s, reml, criterion);
     return (extraStart === undefined ? first : fromExtraStart(first, () => minimiseCriterion(s, reml, criterion, extraStart))).theta;
   }
-  // (both Z and the terms' left-hand side matrices, from which the criterion forms its products)
-  const scaled: MixedModelStructure = {
-    ...s,
-    z: s.z.map((col, j) => ({ rows: col.rows, values: col.values.map((v) => ldexp(v, -e.z[j]!)) })),
-    terms: s.terms.map((t) => ({ ...t, matrix: t.matrix.map((row) => row.map((v, i) => ldexp(v, -e.z[t.zOffset + i]!))) })),
-  };
+  const scaled = zColumnsScaled(s, e);
   let best = minimiseCriterion(scaled, reml, criterion);
   // A minimiser on the boundary (a diagonal element 0) can be a local minimum of its own, with a lower one inside that
   // the start in the units of the data (θ = 1, lme4's start) leads to: y ~ x + (x || S) with the intercept's term at 0
@@ -593,7 +598,17 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
   }
   if (large < found - 1e-6 * Math.max(1, Math.abs(found))) throw new Error(UNBOUNDED_ERROR);
 
-  const r = profiledDeviance(sScaled, theta, reml, { rxInverse: true });
+  // With a column of Z beyond 2^±500 (whose θ was minimised on Z rescaled) the solution at θ̂ on Z rescaled too, the
+  // random effects scaled back (b = b' / 2^e; the criterion, β and (R_X'R_X)⁻¹ are the same): in the units of the data
+  // Z'Z of a column of 1e-301 is subnormal or 0 next to θ² of 1e600, and the deviance came out wrong (y ~ 1 + (x | S)
+  // with x a constant of 2^-1000: 19.56 for the REML criterion of 19.909, 71.13 for the ML deviance of 19.80;
+  // experiments/w147/w1num/c5-tiny2.mts). Otherwise, as before, in the units of the data
+  const ze = thetaColumnExponents(sScaled);
+  const zExtreme = ze.z.some((v) => Math.abs(v) > 500);
+  const r0 = zExtreme
+    ? profiledDeviance(zColumnsScaled(sScaled, ze), theta.map((v, k) => ldexp(v, ze.theta[k]!)), reml, { rxInverse: true })
+    : profiledDeviance(sScaled, theta, reml, { rxInverse: true });
+  const r = zExtreme ? { ...r0, b: r0.b.map((v, j) => ldexp(v, -ze.z[j]!)) } : r0;
   const up = (v: number): number => ldexp(v, ky);
   const fixef = r.beta.map((b, k) => (xScaled ? ldexp(up(b), -xScale[k]!) : up(b)) + beta0[k]!);
   const twoPi = 2 * Math.PI;
@@ -617,6 +632,19 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
     const t: number[][] = Array.from({ length: nc }, () => new Array<number>(nc).fill(0));
     let k = term.thetaOffset;
     for (let j = 0; j < nc; j++) for (let i = j; i < nc; i++) t[i]![j] = theta[k++]!;
+    if (zExtreme) {
+      // (a column of Z beyond 2^±500: its row of T near 2^±1000, whose squares overflow or underflow; the standard
+      // deviations from the rows' norms and the correlations from the rows divided by them, the bits of the form
+      // below aside; it gave the slope's SD Infinity and its correlation 0 for -1, experiments/w147/w1num/c5-tiny3.mts)
+      const norms = t.map((ti) => {
+        const m = ti.reduce((a, v) => Math.max(a, Math.abs(v)), 0);
+        return m === 0 ? 0 : m * Math.sqrt(ti.reduce((a, v) => a + (v / m) ** 2, 0));
+      });
+      const units = t.map((ti, i) => ti.map((v) => v / norms[i]!));
+      const sd = norms.map((v) => up(Math.sqrt(sigma2) * v));
+      const corr = units.map((ui, i) => units.map((uj, j) => (i === j ? 1 : ui.reduce((a, v, m) => a + v * uj[m]!, 0))));
+      return { group: s.groups[term.group]!.name, columns: [...term.columns], sd, corr };
+    }
     const covScaled = t.map((ti) => t.map((tj) => sigma2 * ti.reduce((sum, v, m) => sum + v * tj[m]!, 0)));
     const sdScaled = covScaled.map((row, i) => Math.sqrt(row[i]!));
     const sd = sdScaled.map(up);

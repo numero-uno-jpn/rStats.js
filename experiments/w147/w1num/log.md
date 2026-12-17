@@ -88,3 +88,17 @@ Branch dev/w147-num (worktree .claude/worktrees/w147num), from dd0b8ce94. Scratc
   as "rStats.js's minimiser fails". Without the KNOWN entry: theta 1825.66349 vs R 1825.66787, no warnings vs R's
   two convergence warnings. c5-near.mts: the REML criterion at ours -28.56107810861318, at R's -28.561078108593506
   (ours 2e-11 lower: R stopped short). KNOWN reason and D1000 rewritten (r-inaccurate).
+
+### D1095 (lmer, a random slope on a constant near 4e-306)
+- The model is not identified (a random slope on a constant column repeats the random intercept). R probe
+  05-const-slope.R: lme4 returns ridge points with "unable to evaluate scaled gradient" and "Hessian is numerically
+  singular" (x = 1: REML 19.908997; x = 2^-1000 and 4e-306: 19.909008; the intercept-only model 19.908999).
+- Found on the way (c5-tiny2.mts): with a random-effects column of 2^-1000 (θ minimised on Z rescaled) the solution at
+  θ̂ was computed in the data's units, where Z'Z underflows next to θ² of 1e600: the REML criterion 19.56 for 19.909
+  (constant x), the ML deviance 71.13 for 19.80; with a varying x 19.90277 for 19.90467; the slope's SD Infinity and
+  its correlation 0 for -1 (c5-tiny3.mts). Fixed: where a Z column is beyond 2^±500, profiledDeviance at θ̂ on Z
+  rescaled (zColumnsScaled, shared with the minimiser), b scaled back; varCorr from the rows' norms. Ordinary fits:
+  unchanged (the same code path). 45 lmer/mixed test files pass.
+- The constant 4e-306 case still stops with the overflow error (θ of the ridge point near 2^1015, squares overflow in
+  the data's units where lmerTest, confint and predict work); a varying x near 4e-306 is fitted; a column near 1e300
+  is still the error (the data-unit check). D1095 and the KNOWN reason rewritten; test/lmerEdgeScale.test.ts.
