@@ -211,4 +211,10 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "io.stata.alias-variable-singular": "エイリアス変数 ({names}): Stata 18 の別フレーム内変数へのリンクですが、値はファイルに含まれないため欠損値として読み込みました",
   "io.stata.alias-variables-plural": "エイリアス変数が {count} 個あります ({names}): Stata 18 の別フレーム内変数へのリンクですが、値はファイルに含まれないため欠損値として読み込みました",
   "io.stata.strl-format-release": "strL 参照は format 118（haven 2.5.5 が format {release} を 2 + 6 バイトで書き込む形式）で記録されています。Stata の文書にある {release} の形式（3 + 5 バイト）ではなく、その形式で読み込みました。",
+  "io.haven.shift-jis-undeclared": "ファイルに文字コードの宣言がありません。文字列を Shift_JIS として読み込みました（UTF-8 としては無効です）",
+  "io.haven.shift-jis-declared": "文字列を Shift_JIS として読み込みました（UTF-8 としては無効です）",
+  "io.haven.euc-jp-undeclared": "ファイルに文字コードの宣言がありません。文字列を EUC-JP として読み込みました（UTF-8 としても Shift_JIS としても無効です）",
+  "io.haven.euc-jp-declared": "文字列を EUC-JP として読み込みました（UTF-8 としても Shift_JIS としても無効です）",
+  "io.haven.invalid-sequence-singular": "文字列は最も適合する {encoding} として読み込みました。無効なシーケンスが 1 件あります。該当箇所は \"�\" として読み込みました。",
+  "io.haven.invalid-sequences-plural": "文字列は最も適合する {encoding} として読み込みました。無効なシーケンスが {count} 件あります。該当箇所は \"�\" として読み込みました。",
 };
