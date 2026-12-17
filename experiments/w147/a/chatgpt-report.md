@@ -763,3 +763,18 @@
 - 変更ファイル: 上記9件の TSDoc を含む8つの `src` ファイル、`scripts/warnings/collect-tsdoc.mjs`、`scripts/warnings/collect-runtime.mjs`、`test/warningTSDoc.test.ts`、`test/helpers/warningAudit.ts`、`test/forecastFromArimaStats.test.ts`。
 - 実行検査: この編集環境では npm / tsc / Vitest を起動できていない。check-9 は変更前の基準結果であり、今回の変更後の合格とは扱わない。次の check で tsc、関連試験、runtime audit を必ず実行して確認する。
 - クリーンルーム確認: 根拠は本リポジトリのレビュー報告・確認記録・設計書・TSDoc・warning collector と既存試験のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
+
+
+### 区切り A-83: WA6 未登録警告の第1群を登録
+
+- 土台 `cc84f39f8688b5a3076f0aec434ac75620903c23` の `experiments/w147/a/audit-untranslated.json` を読み、2921 種類中 227 種類・115 shape の監査結果を確認した。今回の第1群では、実際の生成箇所を確認できた次の5 ID を追加した。
+  - `models.clm.scale-gradient-nonconvergence`: `clmScaleTest` の `x1: Model failed to converge with max|grad| = … (tol = …)`。項目名と数値2つを別 placeholder とし、文字列を数値変換せず保持する。
+  - `models.levels.unknown-key`: `src/internal/levels.ts` の `levelsKeyWarnings`。キー名を identifier として保持する。
+  - `htest.chisq.approximation-may-be-incorrect`: `src/htest/chisqTest.ts` の `APPROXIMATION` 定数。固定文として登録する。
+  - `htest.fisher.mean-relative-difference` / `htest.fisher.mean-absolute-difference`: `src/htest/fisherTest.ts` の `allEqualMessage` が生成する内側の警告。数値表現をそのまま保持する。
+- Fisher の外側の `'x' has been rounded to integer: …` は既存 ID を維持し、placeholder `rounding` の内容だけを同じ locale の警告 pattern で再翻訳するようにした。これにより `Mean relative difference: 0.0625` の数値を保持したまま、内側の文言も翻訳される。外側の警告との完全一致規則は変更していない。
+- 5 ID を英語・日本語・中国語・韓国語・スペイン語・ドイツ語・フランス語・ポルトガル語の8辞書に追加した。日本語は `docs/ja/api-glossary.md` の表記規則に合わせた。
+- `test/formatWarnings.test.ts` に5実例の8 locale 翻訳、x1・キー名・数値の保持、Fisher の入れ子部分の翻訳を追加した。`test/warningInventory.test.ts` に今回の runtime 監査由来 ID を catalog provenance の根拠として登録した。
+- 静的照合では catalog 310 ID、8辞書それぞれ310 key、今回追加した5 ID の存在を確認した。TypeScript / Vitest はこの環境で実行していない。WA6 の残り110 shape・222種類は未登録であり、A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。禁止された `scripts/`、`package.json`、`spec/` は変更していない。
+- クリーンルーム確認: 根拠は指定ブランチの監査 JSON、`src/internal/levels.ts`、`src/htest/chisqTest.ts`、`src/htest/fisherTest.ts`、既存の `warningCatalog.ts` と用語集のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
