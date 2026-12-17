@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { translateWarning, warningPatternCaptureCountForTest, warningPatternMatchCountForTest, warningPatternMatchIdForTest, warningTemplates } from "../src/format/warningCatalog.js";
+import { translatePatternForTest, translateWarning, warningPatternCaptureCountForTest, warningPatternMatchCountForTest, warningPatternMatchIdForTest, warningTemplates } from "../src/format/warningCatalog.js";
 import type { FormatLocale } from "../src/entries/format.js";
 import { enWarnings } from "../src/format/warnings/en.js";
 import { jaWarnings } from "../src/format/warnings/ja.js";
@@ -312,6 +312,20 @@ describe("warning inventory baseline (WA6)", () => {
     expect(Object.keys(warningTemplates).filter((id) => !referenced.has(id))).toEqual([]);
   });
 
+
+  it("returns the original warning when multiple patterns match", () => {
+    const message = "synthetic warning";
+    const patterns = [
+      { id: "io.delim.lossy-numeric-conversion", expression: /^synthetic warning$/, placeholders: [] },
+      { id: "models.gee.nonconvergence-iterations", expression: /^synthetic warning$/, placeholders: [] },
+    ] as const;
+    const dictionary = {
+      "io.delim.lossy-numeric-conversion": "first translation",
+      "models.gee.nonconvergence-iterations": "second translation",
+    };
+    expect(translatePatternForTest(message, dictionary, patterns)).toBe(message);
+    expect(translatePatternForTest(message, dictionary, [patterns[0]])).toBe("first translation");
+  });
 
   it("translates every catalog entry in all eight locales and preserves every placeholder value", () => {
     for (const [id, template] of Object.entries(warningTemplates)) {
