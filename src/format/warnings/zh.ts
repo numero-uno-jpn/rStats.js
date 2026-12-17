@@ -118,4 +118,11 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "models.lmer-anova.mixed-reml": "部分模型使用 REML = TRUE 拟合，部分模型则不是",
   "models.multinom.separation-no-maximum": "拟合概率在数值上为 0 或 1：似然最大值不存在（数据分离）。",
   "models.multinom.newton-nonconvergence": "Newton 迭代未能收敛：似然最大值可能不存在（数据分离）。",
+  "descriptive.density.weights-not-normalized": "sum(weights) != 1  -- 将无法得到真正的密度",
+  "descriptive.density.bandwidth-ignores-weights": "选择带宽时未使用 'weights'",
+  "descriptive.density.collapse-duplicate-grid": "将重复的 'x' 值合并为唯一值",
+  "descriptive.qcc.binomial-rounded-arl": "由于二项分布的离散性，部分 II 类错误计算值已被舍入。因此，某些 ARL 值可能没有意义。",
+  "descriptive.qcc.poisson-rounded-arl": "由于 Poisson 分布的离散性，部分 II 类错误计算值已被舍入。因此，某些 ARL 值可能没有意义。",
+  "descriptive.qcc.target-outside-specification": "目标值不在规格限值范围内...",
+  "descriptive.qcc.default-chart-type": "未指定图表 'type'，假定为 \"xbar\"",
 };
