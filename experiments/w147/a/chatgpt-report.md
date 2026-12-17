@@ -936,3 +936,13 @@
 - TypeScript / Vitest は未実施。累計66 IDを登録し、残り49 shape・161種類は未登録。A は未完了。
 - 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
 - クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/meta/metagen.ts`、`src/models/nls.ts`、`src/multivariate/princomp.ts`、`src/models/polr.ts`、`src/meta/rmaMv.ts`、`src/models/survreg.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-99: distribution / polyserial / XPT / RLM / meta 警告を追加
+
+- `src/distributions/mvt.ts` の corr / sigma 同時指定、`src/htest/polycor.ts` の polyserial における y の水準不足、`src/io/sas-xpt-v5.ts` の末尾空白を padding として読む警告を追加した。
+- `src/models/rlm.ts` (行 951) の c 下限警告は数値を保持する pattern とした。`src/meta/rmaGlmm.ts` の model 引数非関連・experimental measure、`src/meta/rmaMv.ts` の非正の sampling variance 警告を追加した。
+- 7 ID を8辞書に追加し、`test/formatWarnings.test.ts` に7例と c の閾値・corr / sigma の保持試験を追加した。runtime 監査由来 ID は73件。
+- TypeScript / Vitest は未実施。累計73 IDを登録し、残り42 shape・154種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/distributions/mvt.ts`、`src/htest/polycor.ts`、`src/io/sas-xpt-v5.ts`、`src/models/rlm.ts`、`src/meta/rmaGlmm.ts`、`src/meta/rmaMv.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
