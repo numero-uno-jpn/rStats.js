@@ -12,4 +12,9 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "meta.nan-produced": "des NaN ont été produits",
   "statistics.zero-standard-deviation": "l’écart-type est nul",
   "timeseries.dm.negative-variance": "La variance est négative. Essayez varestimator = bartlett. Poursuite avec un horizon h=1.",
+  "timeseries.auto-arima.guerrero-positive": "La méthode de Guerrero pour choisir un paramètre de Box-Cox (lambda) nécessite des données strictement positives.",
+  "timeseries.auto-arima.multiple-seasonal-differences": "Il n’est pas recommandé d’effectuer plusieurs différenciations saisonnières. Envisagez de n’en effectuer qu’une seule.",
+  "timeseries.auto-arima.excessive-differences": "Trois différenciations ou plus ne sont pas recommandées. Envisagez de réduire le nombre total de différenciations.",
+  "timeseries.auto-arima.alpha-below-minimum": "La valeur alpha indiquée est inférieure au minimum ; alpha=0.01 est utilisé.",
+  "timeseries.auto-arima.alpha-above-maximum": "La valeur alpha indiquée est supérieure au maximum ; alpha=0.1 est utilisé.",
 };
