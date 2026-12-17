@@ -286,6 +286,22 @@ describe("translateWarning", () => {
     }
   });
 
+  it("translates meta vcalc cluster and ignored-argument templates", () => {
+    const cases = [
+      ["The var-cov matrix appears to be not positive definite in cluster study-A.", "study-A"],
+      ["Arguments 'obs,type,rho' ignored for when 'rvars' is specified.", "obs,type,rho"],
+      ["There are missing values in 'rvals' for cluster site.2.", "site.2"],
+    ] as const;
+    for (const [message, value] of cases) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        expect(translated).toContain(value);
+      }
+    }
+  });
+
   it("translates a catalogued warning in every built-in locale", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
