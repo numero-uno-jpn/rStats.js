@@ -217,4 +217,13 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "io.haven.euc-jp-declared": "Die Zeichenfolgen wurden als EUC-JP gelesen (weder gültiges UTF-8 noch Shift_JIS)",
   "io.haven.invalid-sequence-singular": "Die Zeichenfolgen wurden als am besten passende Kodierung {encoding} gelesen; 1 Sequenz ist darin ungültig und wurde als \"�\" gelesen.",
   "io.haven.invalid-sequences-plural": "Die Zeichenfolgen wurden als am besten passende Kodierung {encoding} gelesen; {count} Sequenzen sind darin ungültig und wurden als \"�\" gelesen.",
+  "models.coxph.infinite-coefficient-list": "Die Log-Likelihood konvergierte vor Variable {variables}; der Koeffizient könnte unendlich sein.",
+  "models.coxph.infinite-coefficient-kind": "Die Log-Likelihood konvergierte vor Variable {variables}; {what} könnte unendlich sein.",
+  "models.glm.no-informative-observations": "In Iteration {iteration} gibt es keine informativen Beobachtungen",
+  "models.glm.nonfinite-coefficients-iteration": "Nicht-endliche Koeffizienten in Iteration {iteration}",
+  "models.glm-anova.model-nonconvergence": "Modell {model} ist nicht konvergiert: Seine Devianz entspricht nicht der Maximum-Likelihood-Anpassung",
+  "models.glm-anova.f-test-family-inappropriate": "Die Verwendung eines F-Tests mit der Familie '{family}' ist unangemessen",
+  "models.formula.term-no-columns": "Problem mit Term {term} in model.matrix: Es sind keine Spalten zugewiesen",
+  "models.formula-expr.df-too-small": "'df' war zu klein; {df} wurde verwendet",
+  "models.glm-family.noninteger-poisson-response": "x ist keine ganze Zahl: {value}",
 };
