@@ -483,7 +483,7 @@
 
 ### 区切り A-49: runtime audit の例外条件を厳格化・TSDoc runner の残課題確認
 
-- runtime audit の未翻訳例外を見直した。CLM の反復警告 `(-1) ...` は登録済みの型付き pattern で翻訳されるべきなので、例外扱いから外した。例外として残すのは `clm.ts` が任意の例外文を `term: message` 形式で包む passthrough のみとし、行をまたぐ term や空の本文を許さない形にした。
+- runtime audit の未翻訳例外を見直した。CLM の code -1 警告は任意の optimizer message を `(-1) ` の後ろにそのまま伝えるため、8 locale の辞書も自然言語部分を追加せず原文を保持する。この正確な prefix と、`clm.ts` が任意の例外文を `term: message` 形式で包む場合だけを intentional passthrough とし、CLM の全警告を一括免除しない。iteration-limit suffix は別の翻訳済み pattern であり、例外に依存しない。
 - TSDoc collector の実装を設計書 5.7 と照合したところ、現状の `collect-tsdoc.mjs` は複数例を同一 Node process 内の `AsyncFunction` で実行しており、要求される「1例ずつ隔離 Node subprocess」と一致しない。また、対応外 fence language の例を無言で除外する。したがって、現状では TSDoc runtime coverage を完了とみなせない。
 - この runner の修正先は `scripts/` だが、依頼指示書 0 節では `scripts/` が書込禁止であるため、この区切りでは変更していない。許可範囲を守り、制約違反の変更を追加しない。
 - 既存の A-45〜A-47 の差分には、0 節で書込禁止の `scripts/warnings/`、`package.json`、`vitest.config.ts` も含まれていることを確認した。この区切りではそれらを変更・取り消ししていないが、統合前に許可範囲との不整合を解消する必要がある。
