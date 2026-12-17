@@ -319,4 +319,8 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "linalg.matrix.length-dimensions": "la longitud de los datos no coincide con el tamaño de la matriz: [{value} != {count} x {total}]",
   "linalg.bind.rows-length-mismatch": "el número de filas del resultado no es múltiplo de la longitud del vector (argumento {iteration})",
   "linalg.bind.columns-length-mismatch": "el número de columnas del resultado no es múltiplo de la longitud del vector (argumento {iteration})",
+  "models.contrasts.variable-absent": "la variable '{parameter}' no está presente; se ignorará su contraste",
+  "models.warning.prefixed": "{term}: {message}",
+  "models.clm.gradient-nonconvergence": "el modelo no convergió (|grad| máximo = {value}, tolerancia = {ratio})",
+  "models.clm.degenerate-hessian": "el modelo no convergió porque la matriz hessiana es degenerada y tiene valores propios negativos",
 };
