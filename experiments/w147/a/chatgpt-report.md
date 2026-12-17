@@ -90,6 +90,16 @@
 
 - inventory の src/io/delim.ts、src/io/haven.ts、src/io/readxl.ts から固定文6 distinct を追加した。文字コード判定の windows-1252 fallback はテキスト本体と統計ファイル内文字列で意味の異なる2 IDに分け、readTableHeader の不完全行警告と readxl の日付警告3件を登録した。
 - 8 locale の辞書を同一 ID 集合に更新し、formatWarnings.test.ts に6文 × 7非英語 locale の翻訳照合を追加した。
-- 現在のカタログは42 ID。固定文のうち残りの未登録分、84 distinct template の型付き照合、variable 由来完成文、365位置の一意分類、全 runtime/TSDoc coverage は未完了。A 完了とは扱わない。
+- 現在のカタログは31 ID。固定文のうち残りの未登録分、84 distinct template の型付き照合、variable 由来完成文、365位置の一意分類、全 runtime/TSDoc coverage は未完了。A 完了とは扱わない。
 - この環境では tsc / Vitest を実行できないため、合格は主張しない。次の check でカタログ構文・型・辞書集合・翻訳テストを確認する。
+- クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、設計書、TypeScript の警告生成箇所、既存辞書とテストのみ。
+
+
+### 区切り A-8: クラスタリング・階級区分の固定警告
+
+- inventory の src/multivariate/ckmeans.ts と src/multivariate/classIntervals.ts をソース位置で確認し、固定警告9 distinct を登録した。クラスター数の入力上限補正・探索範囲端の助言、欠損値の除外、n の補正と各値を独立階級とする通知、fixedBreaks の範囲不足、大規模データのサンプリング通知を含む。
+- ckmeans の改行と classIntervals の文字どおりの backslash+n を区別して原文テンプレートに保持した。表示文の改行・エスケープを正規化して同一視していない。
+- 8 locale の辞書と formatWarnings.test.ts を更新し、9文の原文照合と各 locale の非空翻訳を試験対象に加えた。
+- カタログは40 ID。残る literal / template / variable の全件分類と、動的テンプレート照合、runtime/TSDoc collector は未完了。A 完了とは扱わない。
+- tsc / Vitest はこの環境で実行できないため、合格は主張しない。次の check で構文、型、全辞書キー、翻訳試験を確認する。
 - クリーンルーム確認: R・R パッケージ・GPL ソースは参照・想起・転記していない。根拠は repository 内の inventory、設計書、TypeScript の警告生成箇所、既存辞書とテストのみ。
