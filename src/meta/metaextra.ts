@@ -403,7 +403,7 @@ function sequenceOf(m: MetaResult, subsets: number[][], pooled: "common" | "rand
     const f = refit !== undefined && all.length > 0 ? refit(all, given) : metaCore(rows.map((i) => m.TE[i]!), rows.map((i) => m.seTE[i]!), { ...opt, noTauCi: true });
     const p = pooled === "common" ? "common" : "random";
     out.k.push(f.k); out.TE.push(f[`TE.${p}`]); out.seTE.push(f[`seTE.${p}`]); out.lower.push(f[`lower.${p}`]); out.upper.push(f[`upper.${p}`]); out.pval.push(f[`pval.${p}`]);
-    out.tau2.push(rows.length > 1 ? f.tau2 : NaN); out.I2.push(f.I2);
+    out.tau2.push(f.k > 1 ? f.tau2 : NaN); out.I2.push(f.k > 1 ? f.I2 : NaN);
   }
   return out;
 }
