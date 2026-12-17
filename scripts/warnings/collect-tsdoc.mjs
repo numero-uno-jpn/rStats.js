@@ -49,18 +49,25 @@ function commentText(comment) {
   return comment.map((part) => typeof part === "string" ? part : part.text ?? "").join("");
 }
 
+// A js block that the docs show without running it (as test/docExamples.test.ts, which runs the ts blocks only) says
+// why on its first line: "// (not run: it needs a file)". It is counted as excluded, not run.
+const NOT_RUN = /^\s*\/\/ \(not run: [^)]+\)/;
+let notRunCount = 0;
+
 function codeBlocks(comment) {
   const clean = comment.replace(/^\s*\* ?/gm, "");
   const supported = [];
   const unsupported = [];
+  let notRun = 0;
   const fence = String.fromCharCode(96).repeat(3);
   const pattern = new RegExp(fence + '([A-Za-z0-9_-]*)[^\\S\\r\\n]*[^\\r\\n]*\\r?\\n([\\s\\S]*?)\\r?\\n[ \\t]*' + fence, "g");
   for (const match of clean.matchAll(pattern)) {
     const language = (match[1] ?? "").toLowerCase();
-    if (supportedLanguages.has(language)) supported.push(match[2] ?? "");
+    if ((language === "js" || language === "javascript") && NOT_RUN.test(match[2] ?? "")) notRun++;
+    else if (supportedLanguages.has(language)) supported.push(match[2] ?? "");
     else unsupported.push(language || "(unspecified)");
   }
-  return { supported, unsupported };
+  return { supported, unsupported, notRun };
 }
 
 function importsAndBody(code, file) {
@@ -129,8 +136,9 @@ for (const file of sourceFiles(sourceRoot)) {
       const line = parsed.getLineAndCharacterOfPosition(tag.pos).line + 1;
       const label = relative(root, file).replaceAll("\\", "/");
       if (blocks.unsupported.length) failures.push({ file: label, line, message: `Unsupported @example fenced language(s): ${blocks.unsupported.join(", ")}`, excerpt: "" });
+      notRunCount += blocks.notRun;
       if (!blocks.supported.length) {
-        failures.push({ file: label, line, message: "@example has no executable TypeScript/JavaScript fenced block", excerpt: commentText(tag.comment).slice(0, 240) });
+        if (!blocks.notRun) failures.push({ file: label, line, message: "@example has no executable TypeScript/JavaScript fenced block", excerpt: commentText(tag.comment).slice(0, 240) });
         continue;
       }
       exampleCount++;
@@ -152,7 +160,7 @@ for (const file of sourceFiles(sourceRoot)) {
   await visit(parsed);
 }
 
-process.stdout.write(`Executed ${exampleCount} TSDoc examples (${codeBlockCount} code blocks).\n`);
+process.stdout.write(`Executed ${exampleCount} TSDoc examples (${codeBlockCount} code blocks); ${notRunCount} js block(s) marked "(not run: ...)" excluded.\n`);
 if (exampleCount === 0) failures.push({ file: "src", line: 1, message: "No executable TSDoc examples were found", excerpt: "" });
 if (failures.length) {
   process.stderr.write(JSON.stringify(failures, null, 2) + "\n");

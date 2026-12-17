@@ -58,3 +58,25 @@
   (QEdf・Wld・LRT・vb・struct・s.nlevels・s.names・g.nlevels・g.names・fixed・btt・mods・asymp.LCL・asymp.UCL) を 8 言語の辞書に、データの名前と識別子
   (district・school・alloc・R2・ML) と用語 (rma.peto・rma.mv・rma.glmm・UM.FS・PETO) を format-untranslated.json に。check-11 (18cc5712): tsc 0・試験 0/1292 失敗。
   **A はレビューの直しまで完了。**
+
+## 2026-12-18 — セッション 87 の続き (ユーザーの就寝中、自律)
+
+- A を dev/w-1.47 に merge (094294ba)。衝突は src/format/index.ts (report の export と translateWarning、toBlocks の exponentiate と警告の訳を両方)、
+  CHANGELOG (Added・Changed・Fixed にまとめた)、spec (scaffold で作り直し)。
+- 不要なブランチの整理 (ユーザーの指示): リモートの chatgpt/w147-design・-review-a・-review-b (中身は dev/w-1.47 に写した、レビュー B の指示書も)・
+  dev/check-1.35.1 (archive/check-1.35.1 に含まれる)、手元の archive/check-1.35・archive/features-1.35 (リモートと同じ)、検査用の一時 worktree 2 つを消した。
+  残した: chatgpt/w147-a・-b (公開の archive まで、作業のリモートの控え)、briefs/fit-state-fields (中身の指示書がほかのどこにもない)。
+- **監査 1 回目** (npm run warning:audit、全試験 924 秒): 落ちた試験 11 件と、訳されない警告。
+  - tsEdge120 の 2 件: C4 の入力の検査が、2^1000 倍で sigma2 が Infinity になるのを拒んでいた (scaledArima が扱う)。sigma2 は NaN と負だけ、状態と共分散は NaN だけを拒むように直した。
+  - report・translateWarning が台帳に未登録 (categories・rNames・comparisons・r-index・demo の 5 試験): @category、"Not an R function."、comparisons の免除、
+    対応表 (英日)、デモの例 2 つ (report-apa・translate-warning、R の値は DEMO_ONLY で作った) を足した。
+  - docExamples の vcalc: fence をつけた例の値の注釈が読めない形だった (値を書いて注釈は括弧に)。
+  - TSDoc の監査の道具: collect-tsdoc.mjs は `import * as ts from "typescript"` (TypeScript 7 には JS の API がない) → @typescript/typescript6、
+    試験と道具の transpile が module None の非推奨でエラー → ignoreDeprecations "6.0"。`// (not run: …)` で始まる js の例 4 個 (ファイルが要る) は、
+    docExamples と同じく流さず除外として数える。直した後: TSDoc の例 748 個を実行、4 個を除外、失敗 0。
+  - **訳されない警告: 捕まえた 2921 種類のうち 227 種類 (型 115)。** chisqTest の "Chi-squared approximation may be incorrect"、levels の警告、lmer 系の収束、
+    入れ子の "1 warning(s): …" など。一覧 experiments/w147/a/audit-untranslated.json、① への依頼文 experiments/w147/request-audit-a.ja.md
+    (作業ブランチ chatgpt/w147-a2 = dev/w-1.47、push はユーザーが戻ってから)。
+- 手引き 12 章 (英日) に「警告をほかの言語で」「論文の書式の 1 文: report」の節と exponentiate の行を足した (試験 guide12 に出力を追加)。
+- Studio への返事の文案: ~/.claude/plans/w147/reply-to-studio.ja.md (5 件への対応を決定として、ほかの変更も)。
+- 範囲外の小さな所見: format の日本語の対立仮説 "真の{name}は" が、name が英字 (rho) のとき「真のrhoは」と詰まる (1.47.0 の前からある)。

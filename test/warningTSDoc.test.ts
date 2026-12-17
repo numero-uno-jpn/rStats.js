@@ -98,18 +98,24 @@ function commentText(comment: unknown): string {
   return comment.map((part: unknown) => typeof part === "string" ? part : (part as { text?: string }).text ?? "").join("");
 }
 
-function codeBlocks(comment: string): { supported: string[]; unsupported: string[] } {
+/** A ```js block that the docs show without running it (as test/docExamples.test.ts, which runs the ```ts blocks only)
+ * must say why on its first line: `// (not run: it needs a file)` */
+const NOT_RUN = /^\s*\/\/ \(not run: [^)]+\)/;
+
+function codeBlocks(comment: string): { supported: string[]; unsupported: string[]; notRun: number } {
   const clean = comment.replace(/^\s*\* ?/gm, "");
   const supportedLanguages = new Set(["", "ts", "typescript", "js", "javascript"]);
   const supported: string[] = [];
   const unsupported: string[] = [];
+  let notRun = 0;
   const pattern = /```([A-Za-z0-9_-]*)[^\S\r\n]*[^\r\n]*\r?\n([\s\S]*?)\r?\n[ \t]*```/g;
   for (const match of clean.matchAll(pattern)) {
     const language = (match[1] ?? "").toLowerCase();
-    if (supportedLanguages.has(language)) supported.push(match[2] ?? "");
+    if ((language === "js" || language === "javascript") && NOT_RUN.test(match[2] ?? "")) notRun++;
+    else if (supportedLanguages.has(language)) supported.push(match[2] ?? "");
     else unsupported.push(language || "(unspecified)");
   }
-  return { supported, unsupported };
+  return { supported, unsupported, notRun };
 }
 
 describe("TSDoc warning coverage (one isolated Node process per example)", () => {
@@ -131,7 +137,7 @@ describe("TSDoc warning coverage (one isolated Node process per example)", () =>
             failures.push(`${label}: unsupported fenced language(s): ${code.unsupported.join(", ")}`);
           }
           if (code.supported.length === 0) {
-            failures.push(`${label}: @example has no executable TypeScript/JavaScript fenced block`);
+            if (code.notRun === 0) failures.push(`${label}: @example has no executable TypeScript/JavaScript fenced block`);
             continue;
           }
           exampleCount++;
