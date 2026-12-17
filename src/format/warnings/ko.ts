@@ -312,4 +312,6 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "htest.fisher.mean-absolute-difference": "평균 절대 차이: {value}",
   "models.mixed.bootstrap-runs-failed": "부트스트랩 실행에 실패했습니다 ({count}/{total})",
   "linalg.lu.exact-singular-matrix": "LAPACK 루틴 '{method}'에서 행렬이 정확히 특이합니다. U[i,i]={value}, i={iteration}",
+  "models.warning.counted": "경고 {count}개: {message}",
+  "models.mixed.predictor-scale-warning": "일부 예측 변수의 척도 차이가 매우 큽니다. 재조정을 고려하십시오.\n수치적 안정성을 높이려면 (g)lmerControl(autoscale = TRUE)를 사용할 수도 있습니다.",
 };
