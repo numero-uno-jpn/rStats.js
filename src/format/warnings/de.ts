@@ -40,4 +40,11 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "multivariate.class-intervals.n-equals-distinct": "n entspricht der Anzahl unterschiedlicher endlicher Werte\\nJeder unterschiedliche endliche Wert bildet eine eigene Klasse",
   "multivariate.class-intervals.range-exceeds-breaks": "Der Wertebereich der Variable überschreitet fixedBreaks",
   "multivariate.class-intervals.large-n-sampling": "N ist groß und einige Verfahren wären sehr langsam; es wurde eine Stichprobe verwendet",
+  "smoothing.loess.span-and-enp-target": "Sowohl 'span' als auch 'enp.target' wurden angegeben; 'span' wird verwendet",
+  "smoothing.spline.cv-nonunique-x": "Die Kreuzvalidierung ist bei nicht eindeutigen 'x'-Werten fragwürdig",
+  "optim.nlm.gradient-ignored": "Der angegebene Gradient hat eine falsche Länge oder einen falschen Modus und wurde daher ignoriert",
+  "optim.optim.bounds-method": "bounds können nur mit der Methode L-BFGS-B (oder Brent) verwendet werden",
+  "optim.optim.nelder-mead-1d": "Die eindimensionale Nelder-Mead-Optimierung ist unzuverlässig:\nVerwenden Sie \"Brent\" oder direkt optimize().",
+  "optim.optim.lbfgsb-control-ignored": "Die Methode L-BFGS-B verwendet 'factr' (und 'pgtol') statt 'reltol' und 'abstol'",
+  "optim.optim.integer-range-na": "Bei der Umwandlung in den Ganzzahlbereich wurden NAs erzeugt",
 };
