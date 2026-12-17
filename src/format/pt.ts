@@ -131,6 +131,7 @@ const labels: Record<string, string> = {
   nrow: "linhas",
   cols: "colunas",
   columns: "colunas",
+  colNames: "nomes das colunas",
   linearPredictors: "preditores lineares",
   linearPredictor: "preditor linear",
   sigma2: "sigma²",
