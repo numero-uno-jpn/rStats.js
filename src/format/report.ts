@@ -205,7 +205,10 @@ function anova(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
             s += d.comma + pair[1] + " = " + number(row[k]!, digits, true);
             const levelCol = effect.colNames.indexOf("CI"), lowCol = effect.colNames.indexOf("CI_low"), highCol = effect.colNames.indexOf("CI_high");
             if (levelCol >= 0 && lowCol >= 0 && highCol >= 0 && isNum(row[levelCol]) && Number.isFinite(row[levelCol]) && isNum(row[lowCol]) && !Number.isNaN(row[lowCol]) && isNum(row[highCol]) && !Number.isNaN(row[highCol])) {
-              s += d.comma + d.effectCi.replace("{name}", pair[1]).replace("{level}", number(row[levelCol]!, 0)).replace("{lower}", number(row[lowCol]!, digits)).replace("{upper}", number(row[highCol]!, digits));
+              const lower = number(row[lowCol]!, digits), upper = number(row[highCol]!, digits);
+              s += d.comma + d.effectCi.replace("{name}", pair[1]).replace("{level}", number(row[levelCol]! * 100, 0))
+                .replace("[", row[lowCol] === -Infinity ? "(" : "[").replace("]", row[highCol] === Infinity ? ")" : "]")
+                .replace("{lower}", lower).replace("{upper}", upper);
             }
           }
         }
@@ -220,8 +223,9 @@ function anova(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
 function regression(x: Obj, d: Dict, digits: number, pDigits: number, markdown: boolean): string {
   const rawNames = isStrings(x.coefNames) ? x.coefNames : isStrings(x.names) ? x.names : undefined;
   const table = isObj(x.coefTable) ? x.coefTable : undefined;
-  const names = table && rawNames && isNums(x.coefficients) && rawNames.length === x.coefficients.length
-    ? rawNames.filter((_, i) => Number.isFinite(x.coefficients![i]!))
+  const coefficients = isNums(x.coefficients) ? x.coefficients : undefined;
+  const names = table && rawNames && coefficients && rawNames.length === coefficients.length
+    ? rawNames.filter((_, i) => Number.isFinite(coefficients[i]!))
     : rawNames;
   const estimates = isNums(x.estimate) ? x.estimate : isNums(table?.estimate) ? table.estimate : isNums(x.coefficients) ? x.coefficients : undefined;
   const ses = isNums(x.stdError) ? x.stdError : isNums(table?.stdError) ? table.stdError : isNums(x.se) ? x.se : undefined;
