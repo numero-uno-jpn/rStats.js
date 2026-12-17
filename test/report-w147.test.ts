@@ -54,6 +54,9 @@ describe("1.47.0 APA report", () => {
     expect(out).toContain("For x, b = ");
     expect(out).toContain("SE = ");
     expect(out).toContain("t(4) = ");
+    const aliased = lm("y ~ x + z", { y: [1, 2, 4, 5, 7, 8], x: [1, 2, 3, 4, 5, 6], z: [2, 4, 6, 8, 10, 12] });
+    const aliasedOut = report(aliased);
+    expect(aliasedOut.split("For ").length - 1).toBe(aliased.coefTable.estimate.length);
   });
 
   it("formats coefficient rows without deriving new statistics", () => {
