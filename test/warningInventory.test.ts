@@ -138,6 +138,8 @@ const runtimeAuditWarningIds = new Set([
   "models.warning.prefixed",
   "models.clm.gradient-nonconvergence",
   "models.clm.degenerate-hessian",
+  "models.sandwich.hc-singular-hat-values",
+  "models.sandwich.hc-unstable-hat-values",
 ]);
 const warningTemplatesById: Readonly<Record<string, string>> = warningTemplates;
 
@@ -148,7 +150,7 @@ const warningSampleValues: Readonly<Record<string, string>> = {
   coefficients: "coef_a, coef_b", complete: "17", total: "19", family: "family_x", method: "method_x",
   weight: "0.375", steps: "29", variable: "variable_x", k: "31", names: "name_a, name_b",
   release: "18", lines: "line_x", column: "column_x", fields: "37", namesCount: "41",
-  missing: "missing_x", columns: "43", added: "added_x", type: "type_x", changes: "changes_x",
+  missing: "missing_x", columns: "43", added: "added_x", type: "HC0", observations: "1, 2", changes: "changes_x",
   more: "47", values: "value_a, value_b", iteration: "53", model: "59", df: "61",
   focal: "focal_x", errorCode: "67", pmax: "71", lambda: "73", dose: "79", ratio: "0.125",
   classes: "class_a, class_b", nmax: "83", rows: "rows_x", code: "89", first: "first_x",
@@ -204,7 +206,7 @@ describe("warning inventory baseline (WA6)", () => {
   });
 
   it("registers the first WA6 runtime-audit warning families", () => {
-    expect(runtimeAuditWarningIds.size).toBe(18);
+    expect(runtimeAuditWarningIds.size).toBe(20);
     for (const id of runtimeAuditWarningIds) expect(warningTemplateIds.has(id)).toBe(true);
     expect(warningTemplates["models.levels.unknown-key"]).toContain("'{parameter}'");
     expect(warningTemplates["models.clm.scale-gradient-nonconvergence"]).toContain("{value}");
