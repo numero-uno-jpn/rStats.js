@@ -261,4 +261,6 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "io.delim.repeated-row-names-more": "행 이름이 중복되어 고유하게 변경했습니다({changes}, 그 외 {more}개)",
   "io.delim.unicode-twin-column-names": "모양이 같은 열 이름의 유니코드 형식(NFC 및 NFD)이 다릅니다: {names}. 별도로 유지합니다.",
   "io.delim.unicode-twin-column-values": "열 '{column}': 모양이 같은 값의 유니코드 형식(NFC 및 NFD)이 다릅니다: {values}. 별도로 유지합니다.",
+  "models.splines.interior-knots-left-boundary": "모든 내부 매듭이 왼쪽 경계 매듭과 일치합니다",
+  "models.splines.interior-knots-right-boundary": "모든 내부 매듭이 오른쪽 경계 매듭과 일치합니다",
 };
