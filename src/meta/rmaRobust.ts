@@ -106,8 +106,10 @@ function inv(A: number[][]): number[][] {
  * @param options `adjust`: the small-sample factor n / (n - p); `clubSandwich`: the CR2 estimator and its tests.
  * @returns The coefficients with the robust standard errors, t tests on n - p degrees of freedom and the F test.
  * @example
+ * ```ts
  * const f = rma([0.1, 0.3, -0.2, 0.4, 0.2, 0.0], [0.02, 0.03, 0.04, 0.02, 0.05, 0.03]);
  * robustRma(f, [1, 1, 2, 2, 3, 3]).se;
+ * ```
  * @category Meta-analysis
  */
 export function robustRma(fit: RmaResult | RmaMvResult, cluster: readonly (number | string)[], options: RobustRmaOptions = {}): RobustRmaResult {
