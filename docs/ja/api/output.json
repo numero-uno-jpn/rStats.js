@@ -47,7 +47,7 @@
   "FormatOptions.backtransf#@deprecated": {
     "hash": "2b15decc6ac8",
     "en": "Alias: true means auto, false means never. Cannot be combined with exponentiate.",
-    "ja": "別名です: `true` は `auto`、`false` は `never` を意味します。`exponentiate` と同時には指定できません。"
+    "ja": "別名です: true は auto、false は never を意味します。exponentiate と同時には指定できません。"
   },
   "FormatOptions.digits#summary": {
     "hash": "fadfad5338ed",
@@ -62,7 +62,7 @@
   "FormatOptions.exponentiate#summary": {
     "hash": "67541a4f464a",
     "en": "Meta-analysis effect scale: auto exponentiates known ratio measures only; always exponentiates all TE and CI; never keeps the original scale. Default auto.",
-    "ja": "メタ分析の効果尺度です。`auto` は既知の比率尺度のみを指数変換し、`always` はすべての TE と信頼区間を指数変換し、`never` は元の尺度を維持します。既定は `auto` です。"
+    "ja": "メタ分析の効果尺度です。auto は既知の比率尺度のみを指数変換し、always はすべての TE と CI を指数変換し、never は元の尺度を維持します。既定は auto です。"
   },
   "FormatOptions.full#summary": {
     "hash": "0896df866d9b",
@@ -97,7 +97,7 @@
   "ReportOptions.exponentiate#summary": {
     "hash": "af051f17358c",
     "en": "Exponentiation of meta-analysis TE and confidence limits. Default auto.",
-    "ja": "メタ分析の TE と信頼限界を指数変換するかどうかです。既定は `auto` です。"
+    "ja": "メタ分析の TE と信頼限界を指数変換するかどうかです。既定は auto です。"
   },
   "ReportOptions.locale#summary": {
     "hash": "249be9347367",
@@ -117,7 +117,7 @@
   "ReportOptions.style#summary": {
     "hash": "33f352de5165",
     "en": "APA 7 result wording and number conventions. Default \"apa\".",
-    "ja": "APA 第 7 版に準拠した結果の文言と数値表記です。既定は `apa` です。"
+    "ja": "APA 第 7 版に準拠した結果の文言と数値表記です。既定は \"apa\" です。"
   },
   "Text#summary": {
     "hash": "68316416d5cf",
