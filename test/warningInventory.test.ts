@@ -140,6 +140,8 @@ const runtimeAuditWarningIds = new Set([
   "models.clm.degenerate-hessian",
   "models.sandwich.hc-singular-hat-values",
   "models.sandwich.hc-unstable-hat-values",
+  "models.lmer.zero-eigenvalues",
+  "models.lmer.zero-eigenvalue",
 ]);
 const warningTemplatesById: Readonly<Record<string, string>> = warningTemplates;
 
@@ -206,7 +208,7 @@ describe("warning inventory baseline (WA6)", () => {
   });
 
   it("registers the first WA6 runtime-audit warning families", () => {
-    expect(runtimeAuditWarningIds.size).toBe(20);
+    expect(runtimeAuditWarningIds.size).toBe(22);
     for (const id of runtimeAuditWarningIds) expect(warningTemplateIds.has(id)).toBe(true);
     expect(warningTemplates["models.levels.unknown-key"]).toContain("'{parameter}'");
     expect(warningTemplates["models.clm.scale-gradient-nonconvergence"]).toContain("{value}");
