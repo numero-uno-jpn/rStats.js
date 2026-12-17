@@ -7,6 +7,12 @@ import type { FormatLocale } from "./locale.js";
 import { copyLocale } from "./locale.js";
 
 const labels: Record<string, string> = {
+  rating: "评分",
+  treatment: "处理",
+  kept: "保留",
+  internal: "内部",
+  pivot: "透视",
+  spec: "规范",
   pValue: "p 值",
   pvalue: "p 值",
   pval: "p 值",
