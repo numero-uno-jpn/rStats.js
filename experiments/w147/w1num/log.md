@@ -140,3 +140,10 @@ Branch dev/w147-num (worktree .claude/worktrees/w147num), from dd0b8ce94. Scratc
   first with "the model's coefficient covariance is out of the double range" (the X:W coefficient's variance is
   subnormal there), so the overflow cannot be reached through the public functions; no test added, the change is
   for robustness only (no user-visible change: no CHANGELOG line).
+
+### (b) gamma for |x| > 33
+- Measured first (c6-gamma.py: mpmath at 50 digits on 616 doubles; c6-gamma.mts): already within 2 ulp for x > 33
+  (since 1.35.1's double-double exponent; the "1e-14" of the plan is the state before it) and within 4 ulp for x < -33.
+- stirf now wholly in double-double (ddExp of the exponent, a double-double sqrt(2 pi n), ddMul) and the reflection
+  pi / (q |sin pi z| Gamma(q)) in double-double: x > 33: 409 of 410 exact, 1 at 1 ulp; x < -33: at most 2 ulp
+  (sinpi's own rounding). Cost: 1.3 us a call (ddExp's series). Tests: test/special.test.ts (13 points, 1 or 2 ulp).
