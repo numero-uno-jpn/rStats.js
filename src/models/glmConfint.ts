@@ -68,10 +68,12 @@ const WEIGHT_WINDOW = 20;
  * weights divided by s, and so is the dispersion where it is estimated (the signed root is unchanged), while a fixed
  * dispersion of 1 scales the signed root by sqrt(s). The profile is computed with the weights 2^-m w, whose largest
  * is in [1, 4), and the cutoff moved accordingly (by 2^-m/2, exact as m is even): weights of 1e100 left a deviance of
- * 1e100 that could not resolve the change of 3.84 the limits need (NaN limits), weights of 1e-10 gave a deviance
- * near the underflow of the guard of the iteration (R stops with an error for both: experiments/w147/w1num). m is
- * bounded so that the smallest positive weight stays a normal double (weights spanning more than 2^1000 keep their
- * largest above 4)
+ * 1e100 that could not resolve the change of 3.84 the limits need (NaN limits; R stops with an error,
+ * experiments/w147/w1/01-batch); the cutoff of 1.96e-50 in the units of the weights divided by 2^m is then that of a
+ * small level (#179). Weights of 1e-10 put the cutoff 1e5 times farther out (see limitAt). The iterations of the fits
+ * do not depend on the scale of the weights otherwise, but for the guard of R's rule on the deviance (deviationGuard,
+ * below 2^-20). m is bounded so that the smallest positive weight stays a normal double (weights spanning more than
+ * 2^1000 keep their largest above 4)
  */
 function weightExponent(prior: readonly number[]): number {
   let max = 0;
