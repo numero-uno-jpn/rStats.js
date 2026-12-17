@@ -89,7 +89,13 @@ function effectText(effect: unknown, digits: number, markdown: boolean, d: Dict)
   if ((effect.name === "Cohens_d" || effect.name === "Hedges_g") && isNum(effect.value)) {
     const name = effect.name === "Cohens_d" ? "d" : "g";
     const out = [italic(name, markdown) + " = " + number(effect.value, digits)];
-    if (isNum(effect.ciLow) && isNum(effect.ciHigh)) out.push(ciText(effect.ciLow, effect.ciHigh, get(effect, "ci"), digits, d) + " for " + name);
+    if (isNum(effect.ciLow) && isNum(effect.ciHigh)) {
+      const level = get(effect, "ci");
+      const lower = number(effect.ciLow, digits), upper = number(effect.ciHigh, digits);
+      out.push(level === undefined
+        ? d.ciNoLevel.replace("{lower}", lower).replace("{upper}", upper) + " for " + name
+        : d.effectCi.replace("{name}", name).replace("{level}", number(level * 100, 0)).replace("{lower}", lower).replace("{upper}", upper));
+    }
     return out;
   }
   if (isStrings(effect.colNames) && isStrings(effect.rowNames) && Array.isArray(effect.table)) return [];
@@ -143,7 +149,13 @@ function anova(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
         const row = effect.table[matches[0]!]!;
         for (const pair of [["Eta2_partial", "η²p"], ["Eta2", "η²"], ["Omega2", "ω²"], ["Epsilon2", "ε²"]] as const) {
           const k = effect.colNames.indexOf(pair[0]);
-          if (k >= 0 && isNum(row[k])) s += d.comma + pair[1] + " = " + number(row[k]!, digits, true);
+          if (k >= 0 && isNum(row[k])) {
+            s += d.comma + pair[1] + " = " + number(row[k]!, digits, true);
+            const levelCol = effect.colNames.indexOf("CI"), lowCol = effect.colNames.indexOf("CI_low"), highCol = effect.colNames.indexOf("CI_high");
+            if (levelCol >= 0 && lowCol >= 0 && highCol >= 0 && isNum(row[levelCol]) && isNum(row[lowCol]) && isNum(row[highCol])) {
+              s += d.comma + ciText(row[lowCol]!, row[highCol]!, row[levelCol]!, digits, d) + " for " + pair[1];
+            }
+          }
         }
       }
     }
