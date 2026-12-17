@@ -20,17 +20,19 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 - 手引き 12 章 (英日) に警告の多言語化・report・exponentiate。Studio への返事の文案 ~/.claude/plans/w147/reply-to-studio.ja.md。
 - ブランチの整理 (ユーザーの指示): chatgpt/w147-design・-review-a・-review-b・dev/check-1.35.1 (リモート)、archive/check-1.35・features-1.35 (手元) を削除。
 
-**次にやること:**
-1. **① に、訳されない警告の登録を頼む。** 監査で捕まえた 2921 種類のうち 227 種類 (型 115) がカタログにない (一覧
-   experiments/w147/a/audit-untranslated.json)。依頼文 experiments/w147/request-audit-a.ja.md の `{BASE}` を、作業ブランチ
-   **chatgpt/w147-a2 (dev/w-1.47 の先端から作って push する。まだ push していない)** の SHA に置き換えてユーザーに渡す。
-2. ① の区切りごとに検査 (`zsh experiments/w147/tools/check-branch.sh chatgpt/w147-a2 experiments/w147/a <試験…>`)。終わったら dev/w-1.47 に
-   取り込み、監査をもう一度 (`fnm exec --using=v24.19.0 -- npm run warning:audit -- <出力>`。全試験と TSDoc の例、約 25 分。照合の試験が 0 件の未登録で通ること)。
-3. 全体の試験 Node 22、関係するファイルを Linux (`sh scripts/linux-test.sh 22|24 <files>`)、公開の手順 (下の「公開の手順」の 1〜7)。
-   CHANGELOG の見出しは今 "## 1.47.0 - Unreleased"。
-4. 公開の後: Studio への返事 (文案) をユーザーが渡す。chatgpt/w147-a・-b・-a2 は archive の push の後に消してよいか聞く。briefs/fit-state-fields
-   (1.41.0 の指示書、中身はこのブランチにしかない) を残すか聞く。rstats-ui での警告の表示は 0.3.0。
-5. 範囲外の小さな所見: format の日本語の対立仮説 "真の{name}は" が英字の name で「真のrhoは」と詰まる (前からある)。
+**次にやること (2026-12-18 からの計画: 1.47.0 を当面の完成版に):**
+計画 **briefs/w147/completion-plan.ja.md** (W0〜W10) と決定済みの見直しの表 briefs/w147/completion-triage.ja.md。範囲はユーザーの決定:
+誤り・文書・訳 + UNRESOLVED 50 + 網羅の残り (todo.json のオプションと値) + spec の未記入の欄 + rstats-ui、決定済みの項目はすべて見直す
+(表のとおり)、小さな機能 (W8) と R への報告の仕上げ (W9) は入れる、大きな新分野は入れない、**全部まとめて 1.47.0 と rstats-ui 0.3.0 を 1 回で**。
+- ChatGPT: ① = W0 (chatgpt/w147-a2、訳されない警告 227 種類)、② = W5 の TSDoc の説明 (chatgpt/w147-spec)、③ = W2 の文書と訳と W6 の
+  小さなもの (chatgpt/w147-docs と rstats-ui の chatgpt/ui-147)。指示書 briefs/w147/chatgpt-completion.ja.md、依頼文 experiments/w147/request-*.ja.md。
+  検査は `zsh experiments/w147/tools/check-branch.sh <ブランチ> experiments/w147/<a|spec|docs> <試験…>` (rstats-ui は別に typecheck・vitest)。
+- spec の判断の欄 (制約・条件など) は **llm-fill (claude-haiku-5.5、OpenRouter) で埋める** (ユーザーの決定 2026-12-18)。② の TSDoc を取り込んだ後に流す。
+  警告の欄と結果の欄は Claude がスクリプトで (監査で集めた警告と TypeScript の型から)。
+- Claude: W1 (誤り・数の違いを R で) → W3 (UNRESOLVED 50) → W4 (網羅) → W7・W8 の R の参照値 (イメージに statmod・sp・clubSandwich・
+  logcondens を足して新しいタグ) → W9 の文面 → 段階 4 (監査・全体の試験・Linux・独立レビュー・公開)。
+- 範囲外として残すもの (表): lme4 2.0 の共分散の構造・lsoda・omega のほかの因子法・mjca の JCA・survey の集落と層、複素数・描画・R にもないもの・
+  clm2/clmm2、非整数の y の逸脱度 (正しい式)、日付の iso の範囲外。
 
 ## 前の状態 (2026-12-17、セッション 86 の終わり: 1.46.0・rstats-ui 0.2.0 公開済み)
 

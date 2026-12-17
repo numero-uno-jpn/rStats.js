@@ -90,3 +90,5 @@
   範囲: 誤り・文書・訳 + UNRESOLVED 50 + 網羅の残り + spec の欄 + rstats-ui、決定済みはすべて見直す、小さな機能と R への報告は入れ、大きな新分野は入れない、
   全部まとめて 1.47.0 (rstats-ui 0.3.0 と)、担当は分担。見直しの表 briefs/w147/completion-triage.ja.md は推奨どおりに決定。
 - W0: chatgpt/w147-a2 (cc84f39f) を push、① への依頼文 experiments/w147/request-audit-a.ja.md。
+- ② (W5 の TSDoc の説明 632 か所) と ③ (W2 の文書と訳、W6 の小さなもの) の指示書 briefs/w147/chatgpt-completion.ja.md、ブランチ chatgpt/w147-spec・-docs・rstats-ui の chatgpt/ui-147 (d75a6d01・63e613fe) を push。
+- spec の判断の欄は llm-fill (claude-haiku-5.5) で (ユーザーの決定)。
