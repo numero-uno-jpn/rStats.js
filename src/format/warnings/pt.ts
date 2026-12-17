@@ -31,4 +31,13 @@ export const ptWarnings: Readonly<Record<string, string>> = {
   "io.readxl.impossible-1900-leap-day": "Foi inserido NA para a data e hora impossível 1900-02-29",
   "io.readxl.date-out-of-range": "Foi inserido NA para uma data fora do intervalo representável de datas e horas",
   "io.haven.windows1252-fallback": "As cadeias contêm bytes inválidos em excesso em UTF-8, Shift_JIS e EUC-JP; foram lidas como windows-1252",
+  "multivariate.ckmeans.min-exceeds-unique": "O número mínimo de grupos excede o número de elementos únicos do vetor de entrada; k.min e k.max foram definidos para essa quantidade.\n",
+  "multivariate.ckmeans.max-exceeds-unique": "O número máximo de grupos excede o número de elementos únicos do vetor de entrada; k.max foi definido para essa quantidade.\n",
+  "multivariate.ckmeans.min-at-bound": "Foi usado o número mínimo de grupos. Considere diminuir k.\n",
+  "multivariate.ckmeans.max-at-bound": "Foi usado o número máximo de grupos. Considere aumentar k.\n",
+  "multivariate.class-intervals.missing-values": "var contém valores ausentes, omitidos na definição das classes",
+  "multivariate.class-intervals.n-exceeds-distinct": "n é maior que o número de valores finitos distintos\\nn foi redefinido para esse número",
+  "multivariate.class-intervals.n-equals-distinct": "n é igual ao número de valores finitos distintos\\nCada valor finito distinto constitui uma classe separada",
+  "multivariate.class-intervals.range-exceeds-breaks": "O intervalo da variável excede fixedBreaks",
+  "multivariate.class-intervals.large-n-sampling": "N é grande e alguns métodos seriam muito lentos; foi aplicada amostragem",
 };
