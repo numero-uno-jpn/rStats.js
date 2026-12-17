@@ -320,6 +320,8 @@ export const warningTemplates = {
   "htest.chisq.approximation-may-be-incorrect": "Chi-squared approximation may be incorrect",
   "htest.fisher.mean-relative-difference": "Mean relative difference: {value}",
   "htest.fisher.mean-absolute-difference": "Mean absolute difference: {value}",
+  "models.mixed.bootstrap-runs-failed": "some bootstrap runs failed ({count}/{total})",
+  "linalg.lu.exact-singular-matrix": "LAPACK routine '{method}': matrix is exactly singular, U[i,i]={value}, i={iteration}",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
@@ -926,6 +928,8 @@ const warningPatterns: readonly WarningPattern[] = [
   { id: "models.levels.unknown-key", expression: /^levels has the key '([^']+)', which is not a column of the data \(nor a variable of the formula\): it is not used$/, placeholders: [{ name: "parameter", kind: "identifier" }] },
   { id: "htest.fisher.mean-relative-difference", expression: /^Mean relative difference: (.+)$/, placeholders: [{ name: "value", kind: "numeric-text" }] },
   { id: "htest.fisher.mean-absolute-difference", expression: /^Mean absolute difference: (.+)$/, placeholders: [{ name: "value", kind: "numeric-text" }] },
+  { id: "models.mixed.bootstrap-runs-failed", expression: /^some bootstrap runs failed \\(\\d+\\/\\d+\\)$/, placeholders: [{ name: "count", kind: "integer" }, { name: "total", kind: "integer" }] },
+  { id: "linalg.lu.exact-singular-matrix", expression: /^LAPACK routine '([^']+)': matrix is exactly singular, U\\[i,i\\]=([^,]+), i=(\\d+)$/, placeholders: [{ name: "method", kind: "identifier" }, { name: "value", kind: "numeric-text" }, { name: "iteration", kind: "integer" }] },
 ];
 
 export function warningPatternMatchCountForTest(message: string): number {
