@@ -876,3 +876,13 @@
 - TypeScript / Vitest は未実施。累計42 IDを登録し、残り73 shape・185種類は未登録。A は未完了。
 - 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
 - クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/timeseries/tseries.ts`、`src/htest/free1way.ts`、`src/models/glm.ts`、`src/linalg/kappa.ts`、`src/htest/ksTest.ts`、`src/htest/conoverNemenyi.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-93: mcreg / TOST / log-linear / z 分位点警告を追加
+
+- `src/htest/mcreg.ts` の resampling 警告 (行 1303・1309) は回帰法名を保持する2つの動的型であることを確認した。`method` を identifier として捕捉し、Deming / PBequi 等の名称をそのまま戻す。
+- 同じ `mcreg.ts` の解析区間 (行 1258) は切片・傾きで文言が異なるため別々の固定文 ID とした。`src/htest/tTOST.ts` の標準化差の標準誤差・区間が NaN となる警告、`src/models/loglin.ts` の非収束警告、`src/htest/multipleComparisons.ts` の z 分位点補正警告も追加した。
+- 7 ID を8辞書に追加し、`test/formatWarnings.test.ts` に7例の翻訳と回帰法名・無限大表記の保持試験を追加した。runtime 監査由来 ID は49件。
+- TypeScript / Vitest は未実施。累計49 IDを登録し、残り66 shape・178種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/htest/mcreg.ts`、`src/htest/tTOST.ts`、`src/models/loglin.ts`、`src/htest/multipleComparisons.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
