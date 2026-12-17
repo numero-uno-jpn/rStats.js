@@ -3,7 +3,7 @@ import { format, localeJa } from "../src/entries/format.js";
 import { glm } from "../src/index.js";
 import { glmSummary } from "../src/models/glm.js";
 import { metagen } from "../src/meta/metagen.js";
-import { metacum } from "../src/meta/metaextra.js";
+import { metacum, metainf } from "../src/meta/metaextra.js";
 import { cuminc, timepoints } from "../src/models/competingRisks.js";
 
 describe("1.47.0 format display additions", () => {
@@ -89,6 +89,8 @@ describe("1.47.0 format display additions", () => {
     const fit = metagen([0.1, 0.2, 0.3], [0.1, 0.2, 0.3]);
     const cumulative = metacum(fit);
     expect(cumulative.k).toEqual([1, 2, 3]);
+    const leaveOneOut = metainf(fit);
+    expect(leaveOneOut.k).toEqual([2, 2, 2]);
     const out = format(cumulative);
     expect(out).toContain("(k=1)");
     expect(out).toContain("(k=2)");
