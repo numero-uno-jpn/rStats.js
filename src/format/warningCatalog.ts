@@ -404,6 +404,9 @@ export const warningTemplates = {
   "numerics.integrate.not-converged-one-iteration": "_NOT_ converged in {count} iteration",
   "numerics.integrate.not-converged-iterations": "_NOT_ converged in {count} iterations",
   "smoothing.spline.endpoint-y-mismatch": "{function}: first and last y values differ - using y[{index}] for both",
+  "models.lm.complete-loss-accuracy-modulus": "probable complete loss of accuracy in modulus",
+  "htest.diagnostic.no-nonmissing-max": "no non-missing arguments to max; returning -Inf",
+  "tests.some-test.single-letter-token": "{token}",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
@@ -1050,6 +1053,7 @@ const warningPatterns: readonly WarningPattern[] = [
   { id: "descriptive.medpolish.nonconvergence-one-iteration", expression: /^medpolish\(\) did not converge in (\d+) iteration$/, placeholders: [{ name: "count", kind: "integer" }] },
   { id: "timeseries.nsdiffs.frequency-too-low", expression: /^I can't handle data with frequency less than (\d+)\. Seasonality will be ignored\.$/, placeholders: [{ name: "count", kind: "integer" }] },
   { id: "smoothing.spline.endpoint-y-mismatch", expression: /^(spline|splinefun): first and last y values differ - using y\[(\d+L?)\] for both$/, placeholders: [{ name: "function", kind: "identifier" }, { name: "index", kind: "numeric-text" }] },
+  { id: "tests.some-test.single-letter-token", expression: /^([abc])$/, placeholders: [{ name: "token", kind: "identifier" }] },
 ];
 
 export function warningPatternMatchCountForTest(message: string): number {
