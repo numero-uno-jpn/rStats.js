@@ -1,0 +1,64 @@
+import { describe, expect, it } from "vitest";
+import { format, localeJa } from "../src/entries/format.js";
+
+describe("1.47.0 format display additions", () => {
+  it("prints timepoints as two named tables and confines NA conversion to those cells", () => {
+    const x = {
+      curveNames: ["A 1", "B 1"], times: [2, 5, 20],
+      est: [[0.1, 0.2, NaN], [0.2, 0.3, NaN]],
+      var: [[0.01, 0.02, NaN], [0.02, 0.03, NaN]],
+      warnings: ["retained warning"],
+    };
+    const en = format(x);
+    const ja = format(x, { locale: localeJa() });
+    expect(en).toContain("Estimates:");
+    expect(en).toContain("Variances:");
+    expect(en.match(/NA/g)).toHaveLength(4);
+    expect(en).toContain("retained warning");
+    expect(ja).toContain("推定値:");
+    expect(ja).toContain("分散:");
+  });
+
+  it("shows actual cumulative study counts and dots for heterogeneity with fewer than two studies", () => {
+    const x = {
+      studlab: ["study A", "study B"], action: "add",
+      k: [1, 2], TE: [0.2, 0.3], seTE: [0.1, 0.1], lower: [0.0, 0.1], upper: [0.4, 0.5],
+      pval: [0.04, 0.01], tau2: [NaN, 0.02], I2: [NaN, 0.25],
+    };
+    const out = format(x);
+    expect(out).toContain("Adding study A (k=1)");
+    expect(out).toContain("Adding study B (k=2)");
+    expect(out).toContain(".");
+    expect(out).toContain("0.02");
+    const legacy = { ...x, k: undefined };
+    expect(format(legacy)).toContain("Adding: study A");
+  });
+
+  it("keeps old serialized GLM summaries printable without fabricating new fit statistics", () => {
+    const legacy = {
+      coefNames: ["(Intercept)", "x"], estimate: [1, 2], stdError: [0.1, 0.2],
+      statistic: [10, 10], pValue: [0.001, 0.001], statisticName: "z value",
+    };
+    const out = format(legacy);
+    expect(out).toContain("Coefficients:");
+    expect(out).not.toContain("undefined");
+    expect(out).not.toContain("Null deviance");
+  });
+
+  it("uses explicit exponentiation modes and rejects conflicting legacy options", () => {
+    const meta = {
+      sm: "MD", k: 2, TE: [0.1, 0.2], seTE: [0.1, 0.1],
+      "TE.common": 0.15, "seTE.common": 0.07, "lower.common": 0.01, "upper.common": 0.29,
+      "statistic.common": 2.1, "pval.common": 0.03,
+      "TE.random": 0.15, "seTE.random": 0.07, "lower.random": 0.01, "upper.random": 0.29,
+      "statistic.random": 2.1, "pval.random": 0.03, "df.random": null,
+      "seTE.predict": NaN, "lower.predict": NaN, "upper.predict": NaN,
+      warnings: [],
+    };
+    expect(format(meta, { exponentiate: "always" })).toContain("exp(MD)");
+    expect(format({ ...meta, sm: "unrecognized" }, { exponentiate: "always" })).toContain("exp(TE)");
+    expect(format({ ...meta, sm: "OR" }, { exponentiate: "never" })).toContain("lnOR");
+    expect(format({ ...meta, sm: "OR" }, { backtransf: false })).toContain("lnOR");
+    expect(() => format(meta, { exponentiate: "auto", backtransf: true })).toThrow(RangeError);
+  });
+});
