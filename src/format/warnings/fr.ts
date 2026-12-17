@@ -384,4 +384,7 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "meta.rma.intercept-coerced": "Le modèle doit inclure une constante et/ou des modérateurs.\nUne constante a été ajoutée au modèle.",
   "htest.cronbach.items-negatively-correlated": "Certains items sont négativement corrélés à la première composante principale et devraient probablement être inversés.\nPour cela, relancez la fonction avec l’option 'check.keys=TRUE'",
   "htest.logtost.equivalence-interval-excludes-one": "L’intervalle d’équivalence ne contient pas 1.",
+  "timeseries.arima.na-delta-disabled": "Présence de NA ; 'delta' est fixé à -1",
+  "timeseries.nsdiffs.frequency-too-low": "Impossible de traiter des données dont la fréquence est inférieure à 1. La saisonnalité sera ignorée.",
+  "smoothing.supsmu.nonfinite-observation-deleted": "1 observation contenant NA, NaN ou Inf a été supprimée",
 };
