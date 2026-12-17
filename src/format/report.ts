@@ -2,6 +2,7 @@
 // This module formats only; it does not calculate tests, intervals, or effect sizes.
 import type { FormatLocale } from "./locale.js";
 import { localeEn } from "./locale.js";
+import { exponentiatedMeasureLabel, shouldExponentiate } from "./exponentiation.js";
 import { messages as en } from "./report/en.js";
 import { messages as ja } from "./report/ja.js";
 import { messages as zh } from "./report/zh.js";
@@ -231,12 +232,9 @@ function regression(x: Obj, d: Dict, digits: number, pDigits: number, markdown: 
 function meta(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: number, markdown: boolean): string {
   if (o.pooled === undefined) throw new RangeError(d.pooledRequired);
   const p = o.pooled, sm = typeof x.sm === "string" ? x.sm : undefined;
-  const ratio = new Set(["OR", "RR", "HR", "IRR", "ROM"]);
-  const knownNonRatio = new Set(["MD", "SMD", "RD", "PLOGIT", "PAS", "PFT", "IR", "PR", "MRAW", "MLN"]);
   const mode = o.exponentiate ?? "auto";
-  const transform = mode === "always" || (mode === "auto" && sm !== undefined && ratio.has(sm));
-  const label = transform ? (sm && ratio.has(sm) ? sm : sm && knownNonRatio.has(sm) ? "exp(" + sm + ")" : "exp(TE)") :
-    sm && ratio.has(sm) ? "ln" + sm : sm ?? "TE";
+  const transform = shouldExponentiate(sm, mode);
+  const label = exponentiatedMeasureLabel(sm, mode);
   const te = get(x, "TE." + p), se = get(x, "seTE." + p), lo = get(x, "lower." + p), hi = get(x, "upper." + p);
   const statistic = get(x, "statistic." + p), pv = get(x, "pval." + p);
   if ([te, se, lo, hi, statistic, pv].some((v) => v === undefined) || !Number.isFinite(te!) || !Number.isFinite(se!) || Number.isNaN(lo!) || Number.isNaN(hi!) || !Number.isFinite(statistic!) || !isPValue(pv)) throw new TypeError(d.unsupported);
