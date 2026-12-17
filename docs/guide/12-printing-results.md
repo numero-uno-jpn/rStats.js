@@ -464,7 +464,7 @@ A `digits` outside 1 to 22 or not whole is a RangeError, and a `locale` given as
 | Words | English (some messages translated) | English, Japanese, six more languages or your own |
 | Long parts | as each method chooses (summary.lm: the residuals' quartiles) | long vectors and internal parts left out, listed by `print` ("Not shown: ..."); `{ full: true }` shows them |
 | Long tables | all rows (up to `max.print`) | the first 50 rows and "… n more rows"; `{ full: true }` shows all |
-| A coefficient not estimated (aliased) | a row of `NA` and "(1 not defined because of singularities)" | a row of `NaN`, the other rows as usual |
+| A coefficient not estimated (aliased) | a row of `NA` and "(1 not defined because of singularities)" | a row of `NA`, the other rows as usual |
 | Numbers | R's own formatting (`format`, `formatC`) | the same significant digits for every number of a table cell by cell; scientific notation below 1e-4 and from 1e6 |
 | What `print` returns | the object, invisibly | nothing (`format` returns the text) |
 
