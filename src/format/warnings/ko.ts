@@ -185,4 +185,13 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "meta.rma-mv.rows-na-omitted": "NA가 포함된 {count}개 행을 모형 적합에서 제외했습니다.",
   "meta.rma-mh.one-study-na-omitted": "NA가 포함된 연구 1건을 모형 적합에서 제외했습니다.",
   "meta.rma-mh.studies-na-omitted": "NA가 포함된 {count}건의 연구를 모형 적합에서 제외했습니다.",
+  "models.aov-ez.missing-ids": "분석 전에 결측값으로 제외된 ID가 {count}개 있습니다:\n{ids}",
+  "models.aov-ez.hf-epsilon-undefined": "{term}의 Huynh-Feldt epsilon이 정의되지 않습니다(d - p GG <= 0)",
+  "models.aov-ez.hf-epsilon-undefined-corrected": "{term}의 Huynh-Feldt epsilon이 정의되지 않아 GG로 보정했습니다(d - p GG <= 0)",
+  "models.aov-ez.error-ssp-singular": "{term}의 오차 SSP 행렬이 특이하여 Mauchly 검정을 수행하지 않습니다(epsilon은 여전히 정의됨)",
+  "models.aov-tables.non-factors-ignored": "요인이 아닌 변수를 무시했습니다: {variables}",
+  "models.clm.iteration-warning": "(-1) {message}",
+  "models.clm.iteration-limit-warning": "(-1) {message}\n추가 정보: 반복 한도에 도달했습니다",
+  "models.clm.profile-upper-limit": "{term}의 프로파일이 상한에 도달하지 않습니다",
+  "models.clm.profile-lower-limit": "{term}의 프로파일이 하한에 도달하지 않습니다",
 };
