@@ -552,8 +552,6 @@ describe("translateWarning", () => {
       "extreme order statistics used as endpoints",
       "no overdispersion: the likelihood increases to the Poisson limit, and the estimate of theta is infinite",
       "estimate truncated at zero",
-      "glmer: the minimisation of the deviance did not converge",
-      "boundary (singular) fit: see help('isSingular')",
       "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX",
       "glmer: fitted means numerically 0 or 1 occurred: the data may be separated (no finite maximum likelihood estimates)",
       "Option grouped=FALSE enforced in cv.glmnet, since < 3 observations per fold",
@@ -707,6 +705,17 @@ describe("translateWarning", () => {
       const translated = translateWarning(message, locale);
       expect(translated).not.toBe(message);
       expect(translated).toContain("''");
+    }
+  });
+
+
+  it("leaves GLMER messages and optimizer failure text outside warning translation", () => {
+    const messages = [
+      "glmer: the minimisation of the deviance did not converge",
+      "boundary (singular) fit: see help('isSingular')",
+    ];
+    for (const message of messages) {
+      for (const locale of locales) expect(translateWarning(message, locale)).toBe(message);
     }
   });
 
