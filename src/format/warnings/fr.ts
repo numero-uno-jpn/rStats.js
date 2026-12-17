@@ -307,4 +307,5 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "models.clm.singular-hessian-relative-not-met": "(1) La hessienne est numériquement singulière : les paramètres ne sont pas déterminés de manière unique\nEn outre : le critère de convergence absolue a été satisfait, mais pas le critère relatif",
   "models.glm.null-deviance-no-convergence": "L’ajustement pour calculer la déviance nulle n’a pas convergé — augmentez 'maxit'.",
   "models.glm-nb.alternation-limit": "La limite des itérations alternées a été atteinte",
+  "models.clm.non-increasing-thresholds": "Les seuils ne sont pas tous croissants : l’ajustement n’est pas valide.",
 };
