@@ -67,7 +67,7 @@ const transpiled = ts.transpileModule(body, {
 });
 const errors = (transpiled.diagnostics ?? []).filter((d) => d.category === ts.DiagnosticCategory.Error);
 if (errors.length) {
-  throw new Error(errors.map((d) => ts.flattenDiagnosticMessageText(d.messageText, "\\n")).join("\n"));
+  throw new Error(errors.map((d) => ts.flattenDiagnosticMessageText(d.messageText, "\n")).join("\n"));
 }
 const previousHandler = typeof api.setWarningHandler === "function" ? api.setWarningHandler(null) : null;
 const log = console.log;
@@ -147,7 +147,7 @@ describe("TSDoc warning coverage (one isolated Node process per example)", () =>
             timeout: 60_000,
           });
           if (result.error || result.status !== 0) {
-            failures.push(`${label}: ${result.error?.message ?? result.stderr ?? result.stdout ?? `exit ${result.status}`}`);
+            failures.push(`${label}: ${result.error?.message ?? (result.stderr || result.stdout || `exit ${result.status}`)}`);
           }
         }
         for (const child of node.getChildren(parsed)) visit(child);
