@@ -110,4 +110,12 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "models.splines.outside-boundary-knots": "Einige 'x'-Werte außerhalb der Randknoten können zu schlecht konditionierten Basen führen",
   "models.survreg.invalid-status-na": "Ungültiger status-Wert; in NA umgewandelt",
   "models.survreg.invalid-interval-na": "Ungültiges Intervall: start > stop; NA wurde erzeugt",
+  "models.bradley-terry.saturated-abilities": "Die Spielerfähigkeiten sind gesättigt; dies entspricht der separaten Anpassung jeder Fähigkeit.",
+  "models.bradley-terry.predictors-no-random-effects": "Die Fähigkeit wird durch Prädiktoren modelliert, jedoch ohne Zufallseffekte",
+  "models.glm-family.noninteger-binomial-counts": "Nicht-ganzzahlige Zählwerte in einem binomialen GLM!",
+  "models.glm-family.noninteger-binomial-successes": "Nicht-ganzzahlige Anzahl von Erfolgen in einem binomialen GLM!",
+  "models.lmer-anova.generic-names": "Modellnamen konnten nicht gefunden werden; allgemeine Namen wurden zugewiesen",
+  "models.lmer-anova.mixed-reml": "Einige Modelle wurden mit REML = TRUE angepasst, andere nicht",
+  "models.multinom.separation-no-maximum": "Angepasste Wahrscheinlichkeiten waren numerisch 0 oder 1: Das Likelihood-Maximum existiert nicht (separierte Daten).",
+  "models.multinom.newton-nonconvergence": "Die Newton-Iterationen konvergierten nicht: Das Likelihood-Maximum existiert möglicherweise nicht (separierte Daten).",
 };
