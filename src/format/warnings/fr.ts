@@ -254,4 +254,11 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "io.delim.wide-record-many": "{lines} comportent plus de champs que les {columns} colonnes : les colonnes {added} ont été ajoutées",
   "io.delim.short-record-one": "{lines} comporte moins de {columns} champs : les autres ont été lus comme manquants (comme le fait fill)",
   "io.delim.short-record-many": "{lines} comportent moins de {columns} champs : les autres ont été lus comme manquants (comme le fait fill)",
+  "io.delim.bad-column-value-one": "colonne {column} : 1 valeur n’est pas de type {type} ({lines}) ; lue comme NA",
+  "io.delim.bad-column-values-many": "colonne {column} : {count} valeurs ne sont pas de type {type} ({lines}) ; lues comme NA",
+  "io.delim.missing-row-names": "Les noms de ligne de {lines} sont manquants : lus comme \"NA\"",
+  "io.delim.repeated-row-names-no-more": "Les noms de ligne sont répétés : rendus uniques ({changes})",
+  "io.delim.repeated-row-names-more": "Les noms de ligne sont répétés : rendus uniques ({changes} et {more} autres)",
+  "io.delim.unicode-twin-column-names": "Des noms de colonnes visuellement identiques diffèrent par leur forme Unicode (NFC et NFD) : {names} ; ils restent distincts",
+  "io.delim.unicode-twin-column-values": "colonne '{column}' : les valeurs visuellement identiques diffèrent par leur forme Unicode (NFC et NFD) : {values} ; elles restent distinctes",
 };
