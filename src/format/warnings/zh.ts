@@ -261,4 +261,6 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "io.delim.repeated-row-names-more": "行名重复：已将其改为唯一值（{changes}，另有 {more} 个）",
   "io.delim.unicode-twin-column-names": "外观相同的列名具有不同的 Unicode 形式（NFC 和 NFD）：{names}；将分别保留",
   "io.delim.unicode-twin-column-values": "列 '{column}'：外观相同的值具有不同的 Unicode 形式（NFC 和 NFD）：{values}；将分别保留",
+  "models.splines.interior-knots-left-boundary": "所有内部结点均与左边界结点重合",
+  "models.splines.interior-knots-right-boundary": "所有内部结点均与右边界结点重合",
 };
