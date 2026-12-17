@@ -327,4 +327,7 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "models.sandwich.hc-unstable-hat-values": "Die {type}-Kovarianzen sind numerisch instabil, wenn die Hat-Werte nahe bei {value} liegen (bei genau {value} undefiniert); Beobachtungen: {observations}",
   "models.lmer.zero-eigenvalues": "Das Modell ist möglicherweise nicht konvergiert: {count} Eigenwerte liegen nahe null: {message}",
   "models.lmer.zero-eigenvalue": "Das Modell ist möglicherweise nicht konvergiert: {count} Eigenwert liegt nahe null: {message}",
+  "models.rq.non-positive-fis": "{count} nicht positive fis",
+  "models.rlm.deterministic-search-incomplete": "Die deterministische S-Suche untersuchte {fields} von {total} elementaren Teilmengen; ein Startwert mit hohem Breakdown-Punkt ist nicht zertifiziert",
+  "meta.observations-dropped-missing": "{count} Beobachtungen wurden wegen fehlender Werte entfernt",
 };
