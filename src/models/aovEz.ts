@@ -177,6 +177,7 @@ function anovaTable(rows: Row[], errorSS: ReadonlyMap<number, number>, es: AovEz
  * a cell are removed (with a warning).
  *
  * @param data Long data: one row per observation.
+ * @param options See {@link AovEzOptions}.
  *
  * @example
  * ```ts

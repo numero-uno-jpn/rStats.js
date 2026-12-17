@@ -1421,6 +1421,9 @@ export interface GlmRstandardOptions extends GlmSummaryOptions {
  * Equivalent to R's `rstandard()`. The residuals are divided by sigma sqrt(1 - h), sigma the square root of the
  * dispersion, as R 4.6, whose default type is `"pearson"` (R before 4.6: `"deviance"`).
  *
+ * @param given The fitted generalized linear model.
+ * @param options See {@link GlmRstandardOptions}.
+ *
  * @example
  * ```ts
  * const fit = glm([1, 2, 3, 4, 5, 6], [0, 0, 1, 0, 1, 1], { family: "binomial" });

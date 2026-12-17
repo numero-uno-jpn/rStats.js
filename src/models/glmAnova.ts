@@ -110,6 +110,7 @@ const rao = (small: Row, large: Row) => scoreStatistic(large.x, small.fit.workin
  * fits of the same data (`anova(fit1, fit2, ...)`). Equivalent to R's `anova()`.
  *
  * @param fits One fit, or an array of fits to compare.
+ * @param options See {@link GlmAnovaOptions}.
  *
  * @example
  * ```ts
