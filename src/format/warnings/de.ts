@@ -323,4 +323,6 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "models.warning.prefixed": "{term}: {message}",
   "models.clm.gradient-nonconvergence": "Das Modell ist nicht konvergiert (maximales |grad| = {value}, Toleranz = {ratio})",
   "models.clm.degenerate-hessian": "Das Modell ist nicht konvergiert, da die Hesse-Matrix entartet ist und negative Eigenwerte aufweist",
+  "models.sandwich.hc-singular-hat-values": "Die {type}-Kovarianzen sind (nahezu) singulär, da die Hat-Werte nahe bei {value} liegen (Beobachtungen: {observations})",
+  "models.sandwich.hc-unstable-hat-values": "Die {type}-Kovarianzen sind numerisch instabil, wenn die Hat-Werte nahe bei {value} liegen (bei genau {value} undefiniert); Beobachtungen: {observations}",
 };
