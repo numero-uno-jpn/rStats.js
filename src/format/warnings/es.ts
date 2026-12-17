@@ -60,4 +60,11 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "meta.rma-mv.nonpositive-sampling-variance": "Hay resultados con varianzas muestrales no positivas.",
   "meta.rma-mv.inner-factor-single-level": "El factor interno tiene un solo nivel, por lo que rho se fijó en 0.",
   "meta.rma-robust.levels-ignored": "Los argumentos 'tau2.levels' y 'gamma2.levels' se ignoran al obtener los valores ajustados.",
+  "optim.glm.irls-step-divergence": "El tamaño del paso se redujo debido a la divergencia",
+  "optim.glm.irls-step-out-of-bounds": "Se redujo el tamaño del paso: fuera de los límites",
+  "optim.glm.irls-step-increasing-deviance": "El tamaño del paso se redujo debido al aumento de la devianza",
+  "optim.glm.irls-inner-loop-3": "Bucle interno 3: no se puede corregir el tamaño del paso",
+  "optim.glm.separation-at-convergence": "glm.fit: el predictor lineal seguía cambiando al converger; los datos pueden estar separados (no hay estimaciones de máxima verosimilitud finitas)",
+  "optim.glm.boundary-stop": "glm.fit: el algoritmo se detuvo en un valor límite",
+  "optim.glm.null-deviance-nonconvergence": "El ajuste para calcular la devianza nula no convergió; aumente 'maxit'.",
 };
