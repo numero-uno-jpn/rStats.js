@@ -380,4 +380,7 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "meta.rma-mv.nonpositive-sampling-variance": "Hay resultados con varianzas de muestreo no positivas.",
   "descriptive.medpolish.nonconvergence-one-iteration": "medpolish() no convergió en 1 iteración",
   "descriptive.medpolish.nonconvergence-iterations": "medpolish() no convergió en {count} iteraciones",
+  "meta.rma.redundant-predictors-dropped": "Se eliminaron del modelo los predictores redundantes.",
+  "meta.rma.intercept-coerced": "El modelo debe incluir un intercepto y/o moderadores.\nSe añadió un intercepto al modelo.",
+  "htest.cronbach.items-negatively-correlated": "Algunos ítems están correlacionados negativamente con el primer componente principal y probablemente deberían invertirse.\nPara ello, vuelva a ejecutar la función con la opción 'check.keys=TRUE'",
 };
