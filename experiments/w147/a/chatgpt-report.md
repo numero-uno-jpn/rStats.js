@@ -946,3 +946,12 @@
 - TypeScript / Vitest は未実施。累計73 IDを登録し、残り42 shape・154種類は未登録。A は未完了。
 - 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
 - クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/distributions/mvt.ts`、`src/htest/polycor.ts`、`src/io/sas-xpt-v5.ts`、`src/models/rlm.ts`、`src/meta/rmaGlmm.ts`、`src/meta/rmaMv.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-100: medpolish 非収束警告を追加
+
+- `src/models/tukeyEda.ts` の `medpolish` (行 123) は、maxiter が1かそれ以外かで `iteration` / `iterations` を出し分ける。単数形の固定文と複数形の整数 pattern を別 ID にして、原文の文法形を維持した。
+- 2 ID を8辞書に追加し、`test/formatWarnings.test.ts` に1回・10回の例を追加した。runtime 監査由来 ID は75件。
+- TypeScript / Vitest は未実施。累計75 IDを登録し、残り40 shape・152種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/models/tukeyEda.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
