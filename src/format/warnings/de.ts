@@ -138,7 +138,6 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "models.coxme.integrated-likelihood-nonconvergence": "Die Maximierung der integrierten Likelihood konvergierte nicht",
   "models.formula.response-dropped": "Die Antwortvariable erschien auf der rechten Seite der Formel und wurde entfernt",
   "models.glm-anova.theta-not-reestimated": "Tests wurden ohne erneute Schätzung von 'theta' durchgeführt",
-  "models.glmnb.alternation-limit": "Die Grenze der alternierenden Iterationen wurde erreicht",
   "models.lmer-test.rank-deficient-contrast": "Der Kontrast ist rangdefizient, wodurch der Test beeinträchtigt sein kann",
   "models.mixed-simulate.parameters-unspecified": "Einige Parameter wurden in setParams() nicht angegeben",
   "models.mle.start-outside-constraints": "Startwerte erfüllen die Nebenbedingungen nicht",
@@ -305,7 +304,6 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "htest.polycor.inadmissible-negative-correlation": "Unzulässige Korrelation auf -0.9999 gesetzt",
   "models.clm.singular-hessian": "(1) Die Hesse-Matrix ist numerisch singulär: Parameter sind nicht eindeutig bestimmbar",
   "models.clm.singular-hessian-relative-not-met": "(1) Die Hesse-Matrix ist numerisch singulär: Parameter sind nicht eindeutig bestimmbar\nZusätzlich: Das absolute Konvergenzkriterium wurde erfüllt, das relative jedoch nicht",
-  "models.glm.null-deviance-no-convergence": "Die Anpassung zur Berechnung der Null-Devianz konvergierte nicht – erhöhen Sie 'maxit'.",
   "models.glm-nb.alternation-limit": "Die Grenze der alternierenden Iterationen wurde erreicht",
   "models.clm.non-increasing-thresholds": "Nicht alle Schwellenwerte steigen an: Die Anpassung ist ungültig.",
 };
