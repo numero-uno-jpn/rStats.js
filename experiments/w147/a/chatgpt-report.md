@@ -623,3 +623,10 @@
 - これにより「訳文が原文と違うだけ」の弱い判定を避け、カタログ全件について翻訳関数の出力が各辞書の定義どおりであることを検査できる。
 - 変更後の tsc / Vitest は未実行。実行合格は主張しない。runtime warning collector と TSDoc 全例の実行監査も未確認であり、A / WA6 は未完了。
 - クリーンルーム確認: 根拠は本リポジトリの warning catalog、8 locale 辞書、placeholder 定義と試験のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
+### 区切り A-65: placeholder の値入れ替わりを検出する代表値へ改善
+
+- A-64 の完全一致試験では placeholder を同じ値 `2` で置換していたため、同じ型の placeholder が複数ある文で capture 順序が入れ替わっても検出できない弱点があった。
+- `test/warningInventory.test.ts` に placeholder 名ごとの代表値を定義し、整数・数値文字列・識別子・セル位置・リスト・文字列・encoding に異なる値を与えるようにした。翻訳関数の出力を辞書から生成した期待文と完全一致させるため、値の取り違え・順序逆転・欠落を検出できる。
+- 各 catalog template の placeholder 名が代表値表に必ず存在することも試験で確認する。代表値は pattern の文法に合う形（整数は数字、numeric-text は数値表現、encoding は UTF-16LE、cell は A1）にしている。
+- 変更後の tsc / Vitest は未実行。実行合格は主張しない。runtime collector と TSDoc 全例の実行監査も未確認であり、A / WA6 は未完了。
+- クリーンルーム確認: 根拠は本リポジトリの warning catalog、placeholder kind / pattern、8 locale 辞書と試験のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
