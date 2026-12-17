@@ -307,4 +307,5 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "models.clm.singular-hessian-relative-not-met": "(1) Die Hesse-Matrix ist numerisch singulär: Parameter sind nicht eindeutig bestimmbar\nZusätzlich: Das absolute Konvergenzkriterium wurde erfüllt, das relative jedoch nicht",
   "models.glm.null-deviance-no-convergence": "Die Anpassung zur Berechnung der Null-Devianz konvergierte nicht – erhöhen Sie 'maxit'.",
   "models.glm-nb.alternation-limit": "Die Grenze der alternierenden Iterationen wurde erreicht",
+  "models.clm.non-increasing-thresholds": "Nicht alle Schwellenwerte steigen an: Die Anpassung ist ungültig.",
 };
