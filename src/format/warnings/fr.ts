@@ -364,4 +364,11 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "timeseries.structts.optim-convergence-problem": "problème de convergence possible : 'optim' a renvoyé le code {code} et le message « {message} »",
   "descriptive.omega.ultra-heywood": "Un cas ultra-Heywood a été détecté. Examinez attentivement les résultats",
   "descriptive.omega.one-factor-not-meaningful": "Omega_h et Omega_asymptotic ne sont pas pertinents avec un seul facteur",
+  "meta.metagen.zero-seTE-replaced": "Les valeurs nulles de seTE ont été remplacées par des NA.",
+  "models.nls.iteration-limit": "le nombre maximal d’itérations a été dépassé ; l’ajustement non linéaire n’a pas convergé",
+  "models.nls.step-factor-minimum": "le facteur de pas est passé sous minFactor",
+  "multivariate.princomp.x-and-covmat": "'x' et 'covmat' ont tous deux été fournis : 'x' sera ignoré",
+  "models.polr.rank-deficient-design": "le plan semble être de rang déficient ; certains coefficients sont supprimés",
+  "meta.rma.mv.v-not-positive-definite": "'V' ne semble pas être définie positive.",
+  "models.survreg.exponential-fixed-scale": "La loi exponentielle a une échelle fixe ; la valeur spécifiée par l’utilisateur est ignorée",
 };
