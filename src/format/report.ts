@@ -202,8 +202,11 @@ function anova(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
 }
 
 function regression(x: Obj, d: Dict, digits: number, pDigits: number, markdown: boolean): string {
-  const names = isStrings(x.coefNames) ? x.coefNames : isStrings(x.names) ? x.names : undefined;
+  const rawNames = isStrings(x.coefNames) ? x.coefNames : isStrings(x.names) ? x.names : undefined;
   const table = isObj(x.coefTable) ? x.coefTable : undefined;
+  const names = table && rawNames && isNums(x.coefficients) && rawNames.length === x.coefficients.length
+    ? rawNames.filter((_, i) => Number.isFinite(x.coefficients![i]!))
+    : rawNames;
   const estimates = isNums(x.estimate) ? x.estimate : isNums(table?.estimate) ? table.estimate : isNums(x.coefficients) ? x.coefficients : undefined;
   const ses = isNums(x.stdError) ? x.stdError : isNums(table?.stdError) ? table.stdError : isNums(x.se) ? x.se : undefined;
   const stats = isNums(x.statistic) ? x.statistic : isNums(table?.tValue) ? table.tValue : isNums(x.z) ? x.z : undefined;
