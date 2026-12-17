@@ -128,3 +128,15 @@ Branch dev/w147-num (worktree .claude/worktrees/w147num), from dd0b8ce94. Scratc
 - Found: pmvt's TSDoc example said "≈ 0.8807"; the value is 0.872810465108267 (R 0.87281046510826743, a Monte Carlo
   check 0.87278 ± 0.00017): the example corrected.
 - The lattice rule with maxpts 64..100 is no longer used in two dimensions; the old KNOWN (D1120) removed.
+
+## 6. Older numerical items
+
+### (a) sqrt(variance()) outside sd()
+- grep: Math.sqrt(variance( in mediationProcedures (twoValues), moderation (simSlopes), polycor (two), effectSize,
+  tostExtra, tTOST (two), rocTest; svyglm's is a family variance function. polycor 146, effectSize, tTOST work on data
+  scaled by scaleToUnit already; polycor 671 on codes 1..k; rocTest on differences of AUCs; tostExtra on scaled
+  bootstrap estimates: none can overflow. mediationProcedures and moderation take the raw moderator: replaced by
+  standardDeviation (the same bits where the variance is normal). Tried a test with W near 1e200: simSlopes stops
+  first with "the model's coefficient covariance is out of the double range" (the X:W coefficient's variance is
+  subnormal there), so the overflow cannot be reached through the public functions; no test added, the change is
+  for robustness only (no user-visible change: no CHANGELOG line).
