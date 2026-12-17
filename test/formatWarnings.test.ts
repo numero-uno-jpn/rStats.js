@@ -915,4 +915,25 @@ describe("translateWarning", () => {
     }
   });
 
+
+  it("translates time-series, GLM, and rank-test warnings", () => {
+    const messages = [
+      "p-value greater than printed p-value",
+      "p-value smaller than printed p-value",
+      "essentially perfect fit: test may be unreliable",
+      "failed to compute confidence interval in confint.free1way",
+      "observations with zero weight not used for calculating dispersion",
+      "using 1-norm approximation for approximate 2-norm",
+      "p-value will be approximate in the presence of ties",
+      "ties should not be present for the one-sample Kolmogorov-Smirnov test",
+      "Ties are present. Quantiles were corrected for ties.",
+      "Ties are present, p-values are not corrected.",
+      "Ties are present. Chi-sq was corrected for ties.",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) expect(translateWarning(message, locale)).not.toBe(message);
+    }
+  });
+
 });
