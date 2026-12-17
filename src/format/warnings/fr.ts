@@ -185,4 +185,13 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "meta.rma-mv.rows-na-omitted": "{count} lignes contenant des NA ont été exclues de l’ajustement du modèle.",
   "meta.rma-mh.one-study-na-omitted": "1 étude contenant des NA a été exclue de l’ajustement du modèle.",
   "meta.rma-mh.studies-na-omitted": "{count} études contenant des NA ont été exclues de l’ajustement du modèle.",
+  "models.aov-ez.missing-ids": "{count} identifiants comportant des valeurs manquantes ont été supprimés avant l’analyse :\n{ids}",
+  "models.aov-ez.hf-epsilon-undefined": "L’epsilon de Huynh-Feldt de {term} n’est pas défini (d - p GG <= 0)",
+  "models.aov-ez.hf-epsilon-undefined-corrected": "L’epsilon de Huynh-Feldt de {term} n’est pas défini (d - p GG <= 0) ; correction effectuée avec GG",
+  "models.aov-ez.error-ssp-singular": "La matrice SSP d’erreur de {term} est singulière : aucun test de Mauchly (les epsilons restent définis)",
+  "models.aov-tables.non-factors-ignored": "Les variables qui ne sont pas des facteurs ont été ignorées : {variables}",
+  "models.clm.iteration-warning": "(-1) {message}",
+  "models.clm.iteration-limit-warning": "(-1) {message}\nInformation supplémentaire : limite d’itérations atteinte",
+  "models.clm.profile-upper-limit": "Le profil de {term} n’atteint pas la limite supérieure",
+  "models.clm.profile-lower-limit": "Le profil de {term} n’atteint pas la limite inférieure",
 };
