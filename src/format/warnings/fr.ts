@@ -360,4 +360,6 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "timeseries.holt.damped-requires-optimal-init": "La méthode de Holt amortie nécessite une initialisation optimale",
   "linalg.kappa.norm-fallback": "norm=\"{norm}\" n’est pas disponible ici ; norm=\"1\" est utilisé",
   "models.aov-ez.multiple-observations-aggregated": "Plusieurs observations par cellule du plan ; les données sont agrégées avec fun_aggregate = mean.\nPour désactiver cet avertissement, indiquez explicitement fun_aggregate = mean.",
+  "optim.nlminb.na-function-evaluation": "évaluation de fonction NA/NaN",
+  "timeseries.structts.optim-convergence-problem": "problème de convergence possible : 'optim' a renvoyé le code {code} et le message « {message} »",
 };
