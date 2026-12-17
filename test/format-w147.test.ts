@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { format, localeJa } from "../src/entries/format.js";
+import { glm } from "../src/index.js";
+import { glmSummary } from "../src/models/glm.js";
 
 describe("1.47.0 format display additions", () => {
   it("prints timepoints as two named tables and confines NA conversion to those cells", () => {
@@ -32,6 +34,21 @@ describe("1.47.0 format display additions", () => {
     expect(out).toContain("0.02");
     const legacy = { ...x, k: undefined };
     expect(format(legacy)).toContain("Adding study A");
+  });
+
+  it("copies fit statistics through glmSummary and prints them once", () => {
+    const fit = glm([1, 2, 3, 4, 5, 6], [0, 0, 1, 0, 1, 1], { family: "binomial" });
+    const summary = glmSummary(fit);
+    expect(summary.family).toBe(fit.family);
+    expect(summary.nullDeviance).toBe(fit.nullDeviance);
+    expect(summary.dfNull).toBe(fit.dfNull);
+    expect(summary.deviance).toBe(fit.deviance);
+    expect(summary.aic).toBe(fit.aic);
+    expect(summary.iter).toBe(fit.iter);
+    const out = format(summary);
+    expect(out.match(/Coefficients:/g)).toHaveLength(1);
+    expect(out.match(/Null deviance:/g)).toHaveLength(1);
+    expect(out).toContain("Fisher scoring iterations:");
   });
 
   it("keeps old serialized GLM summaries printable without fabricating new fit statistics", () => {
