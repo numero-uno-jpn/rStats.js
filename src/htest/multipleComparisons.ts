@@ -370,7 +370,7 @@ export function dunnettTest(x: Sample, g: readonly GroupLabel[], options: ManyOn
  * @param x Response values.
  * @param g Group labels, parallel to `x` (groups in the order of the sorted labels).
  *
- * @param options See {@link KwManyOneDunnTestOptions}.
+ * @param options See {@link ManyOneTestOptions}.
  *
  * @example
  * ```ts
