@@ -454,6 +454,29 @@ describe("translateWarning", () => {
     }
   });
 
+  it("translates multiclass ROC, bootstrap, sample-size, and pivot templates", () => {
+    const messages = [
+      "You did not provide decision values for the following classes: classB, classC.",
+      "The following classes were not found in 'response': unknown1, unknown2.",
+      "3 NA value(s) produced during bootstrap were ignored.",
+      "The following arguments were ignored: method,auc,focus",
+      "  Optimal sample size too close to nmax. \n  Try increasing nmax (current value = 120)\n",
+      "only 4 designs with n at most 30",
+      "Expected 3 pieces. Additional pieces discarded in 2 rows [1, 3].",
+      "Expected 2 pieces. Missing pieces filled with `NA` in 1 rows [4].",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        for (const value of ["classB", "classC", "unknown1", "unknown2", "3", "method,auc,focus", "120", "4", "30", "1, 3", "4"]) {
+          if (message.includes(value)) expect(translated).toContain(value);
+        }
+      }
+    }
+  });
+
   it("translates a catalogued warning in every built-in locale", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
