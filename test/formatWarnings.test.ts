@@ -188,6 +188,18 @@ describe("translateWarning", () => {
     }
   });
 
+  it("translates audited density and quality-control chart warnings in every built-in locale", () => {
+    const messages = ["sum(weights) != 1  -- will not get true density","Selecting bandwidth *not* using 'weights'","collapsing to unique 'x' values","Some computed values for the type II error have been rounded due to the discreteness of the binomial distribution. Thus, some ARL values might be meaningless.","Some computed values for the type II error have been rounded due to the discreteness of the Poisson distribution. Thus, some ARL values might be meaningless.","target value is not within specification limits...","chart 'type' not specified, assuming \"xbar\""];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        expect(translated.length).toBeGreaterThan(0);
+      }
+    }
+  });
+
   it("translates a catalogued warning in every built-in locale", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
