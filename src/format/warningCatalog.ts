@@ -397,6 +397,8 @@ export const warningTemplates = {
   "timeseries.arima.na-delta-disabled": "NAs present: setting 'delta' to -1",
   "timeseries.nsdiffs.frequency-too-low": "I can't handle data with frequency less than 1. Seasonality will be ignored.",
   "smoothing.supsmu.nonfinite-observation-deleted": "1 observation with NA, NaN or Inf deleted",
+  "multivariate.cmdscale.insufficient-positive-eigenvalues": "only {count} of the first {total} eigenvalues are > {value}",
+  "meta.discomb.components-not-identifiable": "The following components are not uniquely identifiable: {names}",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
@@ -1030,6 +1032,8 @@ const warningPatterns: readonly WarningPattern[] = [
   { id: "timeseries.structts.optim-convergence-problem", expression: /^possible convergence problem: 'optim' gave code = (\d+) and message ‘(.+)’$/, placeholders: [{ name: "code", kind: "integer" }, { name: "message", kind: "text" }] },
   { id: "models.rlm.minimum-c", expression: /^'c' must be at least (.+) and has been ignored$/, placeholders: [{ name: "value", kind: "numeric-text" }] },
   { id: "descriptive.medpolish.nonconvergence-iterations", expression: /^medpolish\(\) did not converge in (\d+) iterations$/, placeholders: [{ name: "count", kind: "integer" }] },
+  { id: "multivariate.cmdscale.insufficient-positive-eigenvalues", expression: /^only (\d+) of the first (\d+) eigenvalues are > (\d+)$/, placeholders: [{ name: "count", kind: "integer" }, { name: "total", kind: "integer" }, { name: "value", kind: "integer" }] },
+  { id: "meta.discomb.components-not-identifiable", expression: /^The following components are not uniquely identifiable: (.+)$/, placeholders: [{ name: "names", kind: "list" }] },
 ];
 
 export function warningPatternMatchCountForTest(message: string): number {
