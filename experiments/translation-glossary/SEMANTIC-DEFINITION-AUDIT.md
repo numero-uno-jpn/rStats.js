@@ -333,3 +333,13 @@ A source review of `src/meta/metagen.ts` and `src/models/metaAnalysis.ts` identi
 - **vi:** the sampling variance paired with each yi estimate, used in inverse-variance weighting. It is not the raw outcome variance and is distinct from tau².
 
 Added all six concepts with their exact `FormatLocale.labels` keys and current locale values. No locale dictionaries or runtime code changed.
+
+
+## Related but distinct meta-analysis heterogeneity measures H and H²
+
+The same meta-analysis label inventory includes both `H` and `H2`, but they are attached to different result fields and conventions.
+
+- `src/meta/metagen.ts` defines `MetaResult.H` as Higgins and Thompson's H = max(1, sqrt(Q / (k − 1))), at least 1 and NaN with one study.
+- `src/models/metaAnalysis.ts` defines `RmaResult.H2` as H²: QE / df for equal-effects/fixed-effects fits, or (tau² + ṽ) / ṽ for random-effects fits, where df = k − p. The implementation reports 1 when df is zero and does not truncate H² below 1.
+
+Added separate `H` and `H2` concepts with the exact locale symbols. Their definitions emphasize the result producer and prevent assuming that H² is always obtained by squaring the displayed H value from a different API.
