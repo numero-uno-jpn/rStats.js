@@ -7633,6 +7633,7 @@
       "apiFunctions": [
         "ginv",
         "kappa",
+        "norm",
         "prcomp",
         "svd"
       ],
@@ -7642,6 +7643,7 @@
       "sourceFiles": [
         "src/linalg/kappa.ts",
         "src/linalg/lu.ts",
+        "src/linalg/norm.ts",
         "src/linalg/solve.ts",
         "src/linalg/svd.ts"
       ]
