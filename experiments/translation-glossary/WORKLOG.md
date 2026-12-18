@@ -1788,3 +1788,13 @@ Updated the `quadeTest` definition/context/note and recorded the distinction in 
 Reviewed `src/htest/rankTests.ts`. Within each block the responses are ranked across treatments; rank sums are weighted by the prespecified treatment order, L = Σ jRⱼ. The implementation uses E₀(L) = nk(k+1)²/4, Var₀(L) = nk²(k−1)(k+1)²/144, and z = (L−E₀(L)−0.5)/√Var₀(L), with normal-reference p-values for increasing, decreasing, or two-sided alternatives. Treatment order comes from levels or sorted labels; missing responses are ranked last within blocks.
 
 Updated the Page test definition/context/note and recorded the source details in the semantic audit. No locale values or runtime code changed.
+
+
+## 2026-12-19 — Specified Williams and Shirley–Williams dose-trend tests
+
+Reviewed `src/htest/williams.ts`.
+
+- Williams is a parametric step-down test for ordered doses versus a zero-dose control under normality/common variance. It uses PAVA isotonic means, pooled-SD t-like contrasts, one-sided 5% critical values (Student t for the first dose; Williams tables thereafter), and returns critical values/reject decisions rather than p-values. Critical values require df ≥ 5 and support at most 10 doses.
+- Shirley–Williams is nonparametric and re-ranks the control plus the first i doses for each comparison. The look-up method uses infinite-df Williams critical values and no p-values; the bootstrap method permutes all observations, is two-sided only, and is implied by the default two-sided alternative. The first-dose p-value is normal; later p-values are permutation exceedance proportions.
+
+Updated both glossary definitions/contexts/notes and recorded the distinctions in the semantic audit. No locale values or runtime code changed.
