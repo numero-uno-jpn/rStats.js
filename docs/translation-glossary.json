@@ -8365,6 +8365,40 @@
       "reviewStatus": "transcribed-not-independently-reviewed"
     },
     {
+      "id": "blandAltmanPackageInterval",
+      "concept": "package",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "package",
+        "translationKey": "package",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "The BlandAltmanLeh-style approximate confidence interval for the limits of agreement, using t quantiles with n − 1 degrees of freedom and the standard error based on 3s²/n; it differs from the exact noncentral-t interval.",
+      "context": "The `ciMethod` field of `BlandAltmanResult` when the default `ciMethod: \"package\"` is used.",
+      "note": "The exact source option value `package` refers to the BlandAltmanLeh package's approximation, not to a general software-package concept. The current locale values translate the word literally and may be misleading as a displayed method name; retain them as current values pending a coordinated translation review.",
+      "translations": {
+        "en": "package",
+        "ja": "パッケージ",
+        "fr": "paquet",
+        "de": "Paket",
+        "es": "paquete",
+        "zhHans": "包",
+        "ko": "패키지",
+        "ptBR": "pacote"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
       "id": "oneSampleTost",
       "concept": "one-sample TOST",
       "definition": "A two-one-sided-tests procedure for assessing whether one population mean lies within prespecified lower and upper equivalence bounds around a reference value.",
