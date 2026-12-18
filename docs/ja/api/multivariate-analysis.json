@@ -2022,7 +2022,7 @@
   "ckmeans#@param options": {
     "hash": "6b09ebb40d7f",
     "en": "optional observation weights for weighted one-dimensional clustering",
-    "ja": ""
+    "ja": "重み付き 1 次元クラスタリングに使う、任意の観測重みです。"
   },
   "ckmeans#@param x": {
     "hash": "c5ae90b90b1c",
@@ -2047,7 +2047,7 @@
   "classIntervals#@param options": {
     "hash": "aaf46b33e87c",
     "en": "classing method and method-specific settings, such as fixed breakpoints",
-    "ja": ""
+    "ja": "階級区分の方法と、固定境界値などの方法別設定です。"
   },
   "classIntervals#@param x": {
     "hash": "c5ae90b90b1c",
@@ -2392,7 +2392,7 @@
   "naiveBayes(0)#@param options": {
     "hash": "aa654197b123",
     "en": "smoothing and prior-probability settings for the classifier",
-    "ja": ""
+    "ja": "分類器の平滑化と事前確率の設定です。"
   },
   "naiveBayes(0)#summary": {
     "hash": "f29d60e9813f",
@@ -2402,17 +2402,17 @@
   "naiveBayes(1)#@param options": {
     "hash": "2c13ba5c433a",
     "en": "Smoothing and prior-probability settings, with optional names for matrix columns.",
-    "ja": ""
+    "ja": "平滑化と事前確率の設定、および行列列名の任意指定です。"
   },
   "naiveBayes(1)#@param x": {
     "hash": "f26055bbd91d",
     "en": "Training predictor columns, or a numeric matrix with predictors in columns.",
-    "ja": ""
+    "ja": "学習用の予測変数列、または予測変数を列に持つ数値行列です。"
   },
   "naiveBayes(1)#@param y": {
     "hash": "70332e7f6bb5",
     "en": "Class label for each training row.",
-    "ja": ""
+    "ja": "学習データの各行に対応するクラスラベルです。"
   },
   "naiveBayes(1)#summary": {
     "hash": "906c45090b5f",
@@ -2432,7 +2432,7 @@
   "naiveBayesPredict(0)#@param options": {
     "hash": "8ede79540623",
     "en": "prediction settings; `type: \"raw\"` requests posterior probabilities instead of class labels",
-    "ja": ""
+    "ja": "予測の設定です。`type: \"raw\"` ではクラスラベルの代わりに事後確率を返します。"
   },
   "naiveBayesPredict(0)#summary": {
     "hash": "607bbb7d6ef3",
@@ -2442,25 +2442,22 @@
   "naiveBayesPredict(1)#@param fit": {
     "hash": "e3e9b4aec3df",
     "en": "Naive Bayes classifier fit returned by {@link naiveBayes}.",
-    "ja": "{@link naiveBayes} の結果",
-    "stale": true
+    "ja": "{@link naiveBayes} が返したナイーブベイズ分類器の当てはめ結果です。"
   },
   "naiveBayesPredict(1)#@param newdata": {
     "hash": "76b244d52014",
     "en": "New rows as predictor columns or a matrix in predictor order.",
-    "ja": "新しい行: 予測変数ごとの列 (または予測変数の順の行列の行)",
-    "stale": true
+    "ja": "予測変数ごとの列、または予測変数の順に並べた行列として与える新しい行です。"
   },
   "naiveBayesPredict(1)#@param options": {
     "hash": "e775a3a45456",
     "en": "Prediction settings, including whether to return posterior probabilities.",
-    "ja": ""
+    "ja": "事後確率を返すかどうかなど、予測の設定です。"
   },
   "naiveBayesPredict(1)#summary": {
     "hash": "95c5fa6eefb0",
     "en": "Predicts class labels for new rows using a fitted naive Bayes classifier.",
-    "ja": "{@link naiveBayes} の分類器による新しい行の級 (`type: \"raw\"` のときは級の事後確率) です。\n欠測値や、学習で現れなかった水準は、その予測変数を除きます。\n`eps` 以下の確率 (と標準偏差) は `threshold` に置き換えます。\nR の `e1071::predict.naiveBayes()` と同等です。",
-    "stale": true
+    "ja": "当てはめ済みのナイーブベイズ分類器を使って、新しい行のクラスラベルを予測します。"
   },
   "princomp#@example": {
     "hash": "f2167be5edf2",
