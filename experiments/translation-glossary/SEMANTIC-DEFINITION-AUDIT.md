@@ -113,3 +113,27 @@ The following definitions now identify the first/second sample order and the par
 - **Location shift (`locationShift`)**: a signed shift of the first distribution relative to the second under a location-shift model. `src/htest/wilcoxTest.ts` shifts x by subtracting the candidate d before comparing it with y. The definition explicitly avoids equating this parameter with a difference in arithmetic means and states the location-shift assumption.
 
 No locale strings or runtime source changed.
+
+
+## Rank-biserial correlation and Hodges-Lehmann location estimates
+
+A further check of `src/htest/tostExtra.ts` found that two definitions needed more than a generic two-group description.
+
+### Rank-biserial correlation
+
+The implementation documents the effect size as the difference between favorable and unfavorable cross-group pairs or signed ranks:
+- For two independent samples, it computes `2U/(n1*n2) - 1`, where U is the first sample's Mann-Whitney count with half weight for ties. Positive values favor the first sample relative to the second.
+- For one-sample or paired signed ranks, it computes `(T+ - T-) / (n(n+1)/2)`; zero differences receive ranks but contribute to neither signed-rank sum.
+
+The glossary definition and context now cover both independent-sample and signed-rank forms, specify the ordering, and distinguish this effect size from Pearson correlation.
+
+### Difference in (pseudo)median
+
+The previous definition described a difference between sample medians/pseudomedians, and the context incorrectly invoked Hodges-Lehmann estimates without defining them. The implementation documentation in `src/htest/tostExtra.ts` identifies the location estimate as:
+- the median of pairwise cross-sample differences for two independent samples;
+- the median of within-pair differences for paired data;
+- the one-sample pseudomedian, which is the median of Walsh averages.
+
+The glossary now defines this Hodges-Lehmann location estimate and explicitly warns that the independent-sample estimator is **not** generally the difference between the two sample medians. The one-sample pseudomedian is consistent with the separate `pseudomedian` entry.
+
+No locale strings or runtime code changed.
