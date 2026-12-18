@@ -48,6 +48,11 @@ The following references were identified directly in rStats.js source comments a
 | Weighted chi-square quadratic-form integration | Imhof (1961), `imhof1961` | [src/meta/metagen.ts](../../src/meta/metagen.ts) |
 | REML variance-component theory | Harville (1977), `harville1977` | [src/meta/rmaMv.ts](../../src/meta/rmaMv.ts) |
 | Smoothing-spline roughness penalty | Green & Silverman (1994), `green_silverman1994_book` | [src/smoothing/smoothSpline.ts](../../src/smoothing/smoothSpline.ts) |
+| Generalized Q confidence interval for between-study variance | Jackson (2013), `jackson2013`; Imhof (1961), `imhof1961` | [src/meta/metagen.ts](../../src/meta/metagen.ts) |
+| Graph-theoretic network meta-analysis | Rücker (2012), `ruecker2012` | [src/meta/netmeta.ts](../../src/meta/netmeta.ts) |
+| Network consistency/inconsistency via multivariate meta-regression | White et al. (2012), `white_barrett_jackson_higgins2012` | [src/meta/netmeta.ts](../../src/meta/netmeta.ts) |
+| Frequentist treatment ranking (P-scores) | Rücker & Schwarzer (2015), `ruecker_schwarzer2015` | [src/meta/netmeta.ts](../../src/meta/netmeta.ts) |
+| Component network meta-analysis | Rücker, Petropoulou & Schwarzer (2020), `ruecker_petropoulou_schwarzer2020` | [src/meta/netmeta.ts](../../src/meta/netmeta.ts) |
 
 ## Additional algorithm citations already visible in source comments
 
