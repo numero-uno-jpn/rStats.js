@@ -5,8 +5,8 @@
     "description": "Normalized search index generated from the bibliography records; references.yaml remains the authoritative annotation source."
   },
   "counts": {
-    "records": 233,
-    "withDOI": 170,
+    "records": 232,
+    "withDOI": 169,
     "withPMID": 37,
     "withISBN": 13
   },
@@ -1898,8 +1898,12 @@
       "canonicalDOI": "https://doi.org/10.1080/01621459.1955.10501294",
       "links": [
         {
-          "label": "DOI",
+          "label": "DOI (publisher)",
           "url": "https://doi.org/10.1080/01621459.1955.10501294"
+        },
+        {
+          "label": "DOI (JSTOR)",
+          "url": "https://doi.org/10.2307/2281208"
         }
       ],
       "hasJapaneseAnnotation": true
@@ -2868,8 +2872,7 @@
       ],
       "year": 1990,
       "publication": {
-        "publisher": "Wiley, New York",
-        "isbn": "0-471-87876-6"
+        "publisher": "Wiley, New York"
       },
       "identifiers": {
         "DOI": "10.1002/9780470316801",
@@ -3193,8 +3196,7 @@
         "volume": 42,
         "issue": 3,
         "pages": "847-862",
-        "edition": 4,
-        "isbn": "0-387-95457-0"
+        "edition": 4
       },
       "identifiers": {
         "DOI": "10.3758/BRM.42.3.847",
@@ -3508,8 +3510,7 @@
       "year": 2008,
       "publication": {
         "publisher": "Chapman & Hall/CRC, New York",
-        "edition": 2,
-        "isbn": "978-1-58488-982-3"
+        "edition": 2
       },
       "identifiers": {
         "DOI": "10.1201/9781584889830",
@@ -4521,8 +4522,7 @@
       ],
       "year": 1983,
       "publication": {
-        "publisher": "Prentice-Hall",
-        "isbn": "0-13-627216-9"
+        "publisher": "Prentice-Hall"
       },
       "identifiers": {
         "ISBN": "0-13-627216-9"
@@ -4552,8 +4552,7 @@
       "year": 1990,
       "publication": {
         "publisher": "Adam Hilger",
-        "edition": 2,
-        "isbn": "0-85274-318-1"
+        "edition": 2
       },
       "identifiers": {
         "ISBN": "0-85274-318-1"
@@ -4859,8 +4858,7 @@
       ],
       "year": 1981,
       "publication": {
-        "publisher": "John Wiley & Sons",
-        "isbn": "0-471-41805-6"
+        "publisher": "John Wiley & Sons"
       },
       "identifiers": {
         "ISBN": "0-471-41805-6"
@@ -4879,8 +4877,7 @@
       ],
       "year": 1986,
       "publication": {
-        "publisher": "John Wiley & Sons",
-        "isbn": "0-471-82921-8"
+        "publisher": "John Wiley & Sons"
       },
       "identifiers": {
         "ISBN": "0-471-82921-8"
@@ -5214,8 +5211,7 @@
       ],
       "year": 1994,
       "publication": {
-        "publisher": "Chapman and Hall",
-        "isbn": "0-412-30040-0"
+        "publisher": "Chapman and Hall"
       },
       "identifiers": {
         "ISBN": "0-412-30040-0"
@@ -5399,8 +5395,7 @@
       ],
       "year": 1979,
       "publication": {
-        "publisher": "Society for Industrial and Applied Mathematics",
-        "isbn": "0-89871-172-X"
+        "publisher": "Society for Industrial and Applied Mathematics"
       },
       "identifiers": {
         "ISBN": "0-89871-172-X"
@@ -5433,8 +5428,7 @@
       "year": 1999,
       "publication": {
         "publisher": "Society for Industrial and Applied Mathematics",
-        "edition": 3,
-        "isbn": "0-89871-447-8"
+        "edition": 3
       },
       "identifiers": {
         "ISBN": "0-89871-447-8"
@@ -5469,8 +5463,7 @@
         "publisher": "Springer-Verlag",
         "volume": 6,
         "edition": 2,
-        "series": "Lecture Notes in Computer Science",
-        "isbn": "0-387-06710-8"
+        "series": "Lecture Notes in Computer Science"
       },
       "identifiers": {
         "DOI": "10.1007/3-540-07546-1",
@@ -5526,8 +5519,7 @@
       ],
       "year": 1977,
       "publication": {
-        "publisher": "Prentice-Hall",
-        "isbn": "0-13-165332-6"
+        "publisher": "Prentice-Hall"
       },
       "identifiers": {
         "ISBN": "0-13-165332-6"
@@ -5601,8 +5593,7 @@
         "publisher": "Springer-Verlag",
         "volume": 8,
         "edition": 2,
-        "series": "Springer Series in Computational Mathematics",
-        "isbn": "3-540-56670-8"
+        "series": "Springer Series in Computational Mathematics"
       },
       "identifiers": {
         "DOI": "10.1007/978-3-540-78862-1",
@@ -5680,32 +5671,6 @@
         {
           "label": "Documentation",
           "url": "https://www.boost.org/doc/libs/1_61_0/libs/math/doc/html/math_toolkit/credits.html"
-        }
-      ],
-      "hasJapaneseAnnotation": true
-    },
-    {
-      "id": "dunnett1955",
-      "type": "article",
-      "title": "A Multiple Comparison Procedure for Comparing Several Treatments with a Control",
-      "authors": [
-        "Dunnett CW"
-      ],
-      "year": 1955,
-      "publication": {
-        "journal": "Journal of the American Statistical Association",
-        "volume": 50,
-        "issue": 272,
-        "pages": "1096-1121"
-      },
-      "identifiers": {
-        "DOI": "10.2307/2281208"
-      },
-      "canonicalDOI": "https://doi.org/10.2307/2281208",
-      "links": [
-        {
-          "label": "DOI",
-          "url": "https://doi.org/10.2307/2281208"
         }
       ],
       "hasJapaneseAnnotation": true
