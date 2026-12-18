@@ -1112,17 +1112,17 @@
   "match#@param options": {
     "hash": "a913d1835c62",
     "en": "Matching estimand, number of matches, caliper, and tie-handling settings.",
-    "ja": ""
+    "ja": "マッチングの推定対象、マッチ数、キャリパー、同順位の処理方法を指定します。"
   },
   "match#@param tr": {
     "hash": "a76bce68cbb0",
     "en": "Treatment indicator for each unit (boolean, numeric, or string labels).",
-    "ja": ""
+    "ja": "各対象の処置指標です (真偽値、数値、または文字列ラベル)。"
   },
   "match#@param x": {
     "hash": "ffdcc91beaa5",
     "en": "Numeric score used to calculate distances between units.",
-    "ja": ""
+    "ja": "対象間の距離の計算に使う数値スコアです。"
   },
   "match#summary": {
     "hash": "cd53eb7170b0",
@@ -1137,7 +1137,7 @@
   "matchWeights#@param m": {
     "hash": "4f925827d47a",
     "en": "Matching result containing the matched treated-control pairs.",
-    "ja": ""
+    "ja": "マッチした処置群と対照群のペアを含むマッチング結果です。"
   },
   "matchWeights#summary": {
     "hash": "d0a3eb63c7f4",
@@ -1357,12 +1357,12 @@
   "trimWeights(0)#@param options": {
     "hash": "ec31063df2aa",
     "en": "Quantile threshold and whether to trim the lower tail as well.",
-    "ja": ""
+    "ja": "分位点のしきい値と、下側の裾もトリミングするかどうかを指定します。"
   },
   "trimWeights(0)#@param w": {
     "hash": "025aadfaae9b",
     "en": "Weightit result or numeric vector of weights to trim.",
-    "ja": ""
+    "ja": "トリミングする weightit の結果、または重みの数値ベクトルです。"
   },
   "trimWeights(0)#summary": {
     "hash": "81352aca2936",
@@ -1372,12 +1372,12 @@
   "trimWeights(1)#@param options": {
     "hash": "ec31063df2aa",
     "en": "Quantile threshold and whether to trim the lower tail as well.",
-    "ja": ""
+    "ja": "分位点のしきい値と、下側の裾もトリミングするかどうかを指定します。"
   },
   "trimWeights(1)#@param w": {
     "hash": "025aadfaae9b",
     "en": "Weightit result or numeric vector of weights to trim.",
-    "ja": ""
+    "ja": "トリミングする weightit の結果、または重みの数値ベクトルです。"
   },
   "trimWeights(1)#summary": {
     "hash": "81352aca2936",
@@ -1387,7 +1387,7 @@
   "weightSummary#@param w": {
     "hash": "259593dcfbe0",
     "en": "Result returned by {@link weightit} whose weights are summarized.",
-    "ja": ""
+    "ja": "重みを要約する対象の {@link weightit} の結果です。"
   },
   "weightSummary#summary": {
     "hash": "be9fed1cef5e",
@@ -1402,17 +1402,17 @@
   "weightit#@param covariates": {
     "hash": "58944b08bded",
     "en": "Named covariate columns used to estimate or balance treatment groups.",
-    "ja": ""
+    "ja": "処置群の推定またはバランス調整に使う、名前付きの共変量列です。"
   },
   "weightit#@param options": {
     "hash": "d24dd4d8e832",
     "en": "Weighting method, estimand, link, and stabilization settings.",
-    "ja": ""
+    "ja": "重み付け方法、推定対象、リンク関数、安定化の設定を指定します。"
   },
   "weightit#@param tr": {
     "hash": "00fb22c008d7",
     "en": "Binary treatment indicator for each unit.",
-    "ja": ""
+    "ja": "各対象の二値の処置指標です。"
   },
   "weightit#summary": {
     "hash": "83e438557dbd",
