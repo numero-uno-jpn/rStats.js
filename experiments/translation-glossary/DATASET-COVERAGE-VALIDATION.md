@@ -47,3 +47,16 @@ Every entry remains marked `transcribed-not-independently-reviewed`. Do not prom
 ## Scope
 
 This validation concerns the glossary/reference data and its correspondence with existing locale dictionaries. It does not authorize changing runtime translation architecture or dictionary contents. No runtime source, locale dictionary, API translation JSON, generated file, or test is modified by this report.
+
+
+## Fresh full source-parity pass — 2026-12-19
+
+Fetched the eight current format dictionaries from the working branch (`src/format/locale.ts` plus `ja.ts`, `fr.ts`, `de.ts`, `es.ts`, `zh.ts`, `ko.ts`, and `pt.ts`) and compared every glossary translation value against its exact source key.
+
+- 248 primary concepts + 49 source variants = 297 records.
+- 8 language values per record = 2,376 comparisons.
+- Missing source values: 0.
+- Value mismatches: 0.
+- Each non-English dictionary has 715 label keys and 241 term keys. English has 698 explicit label keys and no separate terms map; English term phrases and identity-fallback labels correctly use their source keys as the displayed values.
+
+This was a fresh static source-parity check using the branch files. It is not a run of `validate.mjs`, TypeScript, or the test suite; those still require a real repository checkout.
