@@ -499,6 +499,7 @@
       "test/check1351Fixes-p3v.test.ts",
       "test/cohensD.test.ts",
       "test/fuzz1351-tests-Bes.test.ts",
+      "test/guide12.test.ts",
       "test/htestWarnings.test.ts",
       "test/issue143.test.ts",
       "test/issue74_rev.test.ts",

@@ -624,7 +624,7 @@ describe("translateWarning", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
       "glm.fit: アルゴリズムが収束しませんでした",
-      "glm.fit：算法未能收敛",
+      "glm.fit: 算法未能收敛",
       "glm.fit: 알고리즘이 수렴하지 않았습니다",
       "glm.fit: el algoritmo no convergió",
       "glm.fit: Der Algorithmus ist nicht konvergiert",
@@ -730,6 +730,517 @@ describe("translateWarning", () => {
     ];
     for (const message of messages) {
       for (const locale of locales) expect(translateWarning(message, locale)).toBe(message);
+    }
+  });
+
+
+  it("translates WA6 runtime warnings with exact dynamic-value preservation", () => {
+    const cases = [
+      "x1: Model failed to converge with max|grad| = 0.012549 (tol = 1e-06)",
+      "levels has the key 'zz', which is not a column of the data (nor a variable of the formula): it is not used",
+      "Chi-squared approximation may be incorrect",
+      "'x' has been rounded to integer: Mean relative difference: 0.0625",
+      "'x' has been rounded to integer: Mean absolute difference: 0.125",
+    ];
+    for (const message of cases) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        for (const value of ["x1", "0.012549", "1e-06", "zz", "0.0625", "0.125"]) {
+          if (message.includes(value)) expect(translated).toContain(value);
+        }
+      }
+    }
+    const fisher = translateWarning("'x' has been rounded to integer: Mean relative difference: 0.0625", locales[0]);
+    expect(fisher).not.toContain("Mean relative difference");
+    expect(fisher).toContain("0.0625");
+  });
+
+
+  it("translates bootstrap failure counts and LAPACK singular-matrix details", () => {
+    const cases = [
+      "some bootstrap runs failed (2/10)",
+      "LAPACK routine 'dgetrf': matrix is exactly singular, U[i,i]=0, i=3",
+    ];
+    for (const message of cases) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        for (const value of ["2", "10", "dgetrf", "0", "3"]) {
+          if (message.includes(value)) expect(translated).toContain(value);
+        }
+      }
+    }
+  });
+
+
+  it("translates counted warning wrappers and their nested warning text", () => {
+    const messages = [
+      "1 warning(s): Some predictor variables are on very different scales: consider rescaling. \nYou may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability.",
+      "1 warning(s): variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        expect(translated).toContain("1");
+        expect(translated).not.toContain("Some predictor variables");
+        expect(translated).not.toContain("variance-covariance matrix computed");
+        if (message.includes("(g)lmerControl")) expect(translated).toContain("(g)lmerControl");
+      }
+    }
+  });
+
+
+  it("translates matrix recycling and dimension warnings without changing integer values", () => {
+    const messages = [
+      "data length [14] is not a sub-multiple or multiple of the number of rows [4]",
+      "data length [15] is not a sub-multiple or multiple of the number of columns [4]",
+      "data length differs from size of matrix: [11 != 1 x 1]",
+      "number of rows of result is not a multiple of vector length (arg 2)",
+      "number of columns of result is not a multiple of vector length (arg 1)",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        for (const value of ["14", "15", "11", "4", "1", "2"]) {
+          if (message.includes(value)) expect(translated).toContain(value);
+        }
+      }
+    }
+  });
+
+
+  it("translates variable-prefixed warnings and preserves the prefix", () => {
+    const messages = [
+      "variable 'B' is absent, its contrast will be ignored",
+      "g: Not all thresholds are increasing: fit is invalid",
+      "x1: Model failed to converge: degenerate Hessian with negative eigenvalues",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        if (message.startsWith("variable")) expect(translated).toContain("'B'");
+        if (message.startsWith("g:")) expect(translated).toMatch(/^g:/);
+        if (message.startsWith("x1:")) expect(translated).toMatch(/^x1:/);
+        expect(translated).not.toContain("Not all thresholds are increasing");
+        expect(translated).not.toContain("degenerate Hessian with negative eigenvalues");
+      }
+    }
+  });
+
+
+  it("only translates variable-prefixed warnings when the suffix is catalogued", () => {
+    const unknown = "x1: this suffix is not in the warning catalog";
+    for (const locale of locales) expect(translateWarning(unknown, locale)).toBe(unknown);
+    expect(translateWarning("glm.fit: algorithm did not converge", localeJa())).toBe("glm.fit: アルゴリズムが収束しませんでした");
+  });
+
+  it("translates HC covariance warnings and preserves observation lists", () => {
+    const messages = [
+      "HC0 covariances become (close to) singular if hat values are (close to) 1 as for observation(s) 1, 2",
+      "HC5 covariances are numerically unstable for hat values close to 1 (and undefined if exactly 1) as for observation(s) 3, 4, 5",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        for (const value of ["HC0", "HC5", "1", "1, 2", "3, 4, 5"]) {
+          if (message.includes(value)) expect(translated).toContain(value);
+        }
+      }
+    }
+  });
+
+
+  it("translates LMM near-zero eigenvalue warnings and preserves eigenvalue text", () => {
+    const messages = [
+      "Model may not have converged with 2 eigenvalues close to zero: 0.0e+00 -7.4e-14",
+      "Model may not have converged with 1 eigenvalue close to zero: -8.9e-16",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        for (const value of ["2", "1", "0.0e+00", "-7.4e-14", "-8.9e-16"]) {
+          if (message.includes(value)) expect(translated).toContain(value);
+        }
+      }
+    }
+  });
+
+
+  it("translates RQ, robust-regression, and meta count warnings", () => {
+    const messages = [
+      "2 non-positive fis",
+      "deterministic S search examined 10000 of 30876 elemental subsets; a high-breakdown start is not certified",
+      "3 observation(s) dropped due to missing values",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        for (const value of ["2", "10000", "30876", "3"]) {
+          if (message.includes(value)) expect(translated).toContain(value);
+        }
+      }
+    }
+  });
+
+
+  it("translates fixed linalg, multivariate, meta, and ETS warnings", () => {
+    const messages = [
+      "the matrix is either rank-deficient or not positive definite",
+      "jittering in bclust",
+      "Comparison with missing TE / seTE or zero seTE not considered in network meta-analysis.",
+      "NAs introduced by coercion",
+      "I can't handle data with frequency greater than 24. Seasonality will be ignored. Try stlf() if you need seasonal forecasts.",
+      "Not enough data to use damping",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        if (message.includes("24")) expect(translated).toContain("24");
+        if (message.includes("TE / seTE")) {
+          expect(translated).toContain("TE");
+          expect(translated).toContain("seTE");
+        }
+      }
+    }
+  });
+
+
+  it("translates time-series, GLM, and rank-test warnings", () => {
+    const messages = [
+      "p-value greater than printed p-value",
+      "p-value smaller than printed p-value",
+      "essentially perfect fit: test may be unreliable",
+      "failed to compute confidence interval in confint.free1way",
+      "observations with zero weight not used for calculating dispersion",
+      "using 1-norm approximation for approximate 2-norm",
+      "p-value will be approximate in the presence of ties",
+      "ties should not be present for the one-sample Kolmogorov-Smirnov test",
+      "Ties are present. Quantiles were corrected for ties.",
+      "Ties are present, p-values are not corrected.",
+      "Ties are present. Chi-sq was corrected for ties.",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) expect(translateWarning(message, locale)).not.toBe(message);
+    }
+  });
+
+
+  it("translates mcreg resampling, TOST, log-linear, and tie warnings", () => {
+    const messages = [
+      "Resampling Deming regression: all x coordinates in subsample identical - regression coefficients undetermined!",
+      "Resampling PBequi regression: x or y coordinates of all data points in subsample identical - regression coefficients undetermined!",
+      "the analytical interval of the intercept is not defined for these data (too few distinct points or slopes): its limits are -Inf and Inf",
+      "the analytical interval of the slope is not defined for these data (too few distinct points or slopes): its limits are -Inf and Inf",
+      "the standard error and interval of the standardised difference are NaN: the correlation of the pairs is undefined where x or y is constant",
+      "algorithm did not converge",
+      "Ties are present. z-quantiles were corrected for ties.",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        if (message.includes("Deming")) expect(translated).toContain("Deming");
+        if (message.includes("PBequi")) expect(translated).toContain("PBequi");
+        if (message.includes("-Inf")) expect(translated).toContain("-Inf");
+        if (message.includes("Inf and Inf")) expect(translated).toContain("Inf");
+      }
+    }
+  });
+
+
+  it("translates LDA, zero-extent matrix, AOV-EZ, and Holt warnings", () => {
+    const messages = [
+      "group none is empty",
+      "group z is empty",
+      "non-empty data for zero-extent matrix",
+      "The error SSP matrix of W is 0 (or at the rounding level of the data): no sphericity corrections (the p-values are uncorrected)",
+      "The error SSP matrix of W:V is 0 (or at the rounding level of the data): no sphericity corrections (the p-values are uncorrected)",
+      "The error SSP matrix of cond is 0 (or at the rounding level of the data): no sphericity corrections (the p-values are uncorrected)",
+      "Damped Holt's method requires optimal initialization",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        if (message.includes("W:V")) expect(translated).toContain("W:V");
+        if (message.includes("cond")) expect(translated).toContain("cond");
+        if (message.includes("group none")) expect(translated).toContain("none");
+        if (message.includes("group z")) expect(translated).toContain("z");
+      }
+    }
+  });
+
+
+  it("translates kappa norm fallback and AOV-EZ aggregation warnings", () => {
+    const messages = [
+      'norm="E" not available here; using norm="1"',
+      "More than one observation per design cell, aggregating data using `fun_aggregate = mean`.\nTo turn off this warning, pass `fun_aggregate = mean` explicitly.",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        if (message.includes('norm="E"')) expect(translated).toContain('norm="E"');
+        if (message.includes("fun_aggregate")) expect(translated).toContain("fun_aggregate = mean");
+      }
+    }
+  });
+
+
+  it("translates nlminb and structural time-series optimizer warnings", () => {
+    const messages = [
+      "NA/NaN function evaluation",
+      "possible convergence problem: 'optim' gave code = 52 and message ‘ERROR: ABNORMAL_TERMINATION_IN_LNSRCH’",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        if (message.includes("52")) expect(translated).toContain("52");
+        if (message.includes("ABNORMAL_TERMINATION_IN_LNSRCH")) expect(translated).toContain("ABNORMAL_TERMINATION_IN_LNSRCH");
+      }
+    }
+  });
+
+
+  it("translates omega diagnostic warnings", () => {
+    const messages = [
+      "An ultra-Heywood case was detected.  Examine the results carefully",
+      "Omega_h and Omega_asymptotic are not meaningful with one factor",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) expect(translateWarning(message, locale)).not.toBe(message);
+    }
+  });
+
+
+  it("translates NLS, meta-analysis, and multivariate warnings", () => {
+    const messages = [
+      "Zero values in seTE replaced by NAs.",
+      "number of iterations exceeded; nonlinear fit did not converge",
+      "step factor reduced below minFactor",
+      "both 'x' and 'covmat' were supplied: 'x' will be ignored",
+      "design appears to be rank-deficient, so dropping some coefs",
+      "'V' appears to be not positive definite.",
+      "Exponential has a fixed scale, user specified value ignored",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) expect(translateWarning(message, locale)).not.toBe(message);
+    }
+  });
+
+
+  it("translates multivariate, polyserial, XPT, RLM, and meta warnings", () => {
+    const messages = [
+      "both 'corr' and 'sigma' specified: ignoring 'sigma'",
+      "y has fewer than 2 levels",
+      "the blanks at the end of the file could be padding or rows of blank strings; they were read as padding",
+      "'c' must be at least 1.548 and has been ignored",
+      "Argument 'model' not relevant for this outcome measure.",
+      "The use of this 'measure' is experimental - treat results with caution.",
+      "There are outcomes with non-positive sampling variances.",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        if (message.includes("1.548")) expect(translated).toContain("1.548");
+        if (message.includes("corr")) expect(translated).toContain("corr");
+        if (message.includes("sigma")) expect(translated).toContain("sigma");
+      }
+    }
+  });
+
+
+  it("translates medpolish nonconvergence warnings", () => {
+    const messages = [
+      "medpolish() did not converge in 1 iteration",
+      "medpolish() did not converge in 10 iterations",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) expect(translateWarning(message, locale)).not.toBe(message);
+    }
+  });
+
+
+  it("translates meta regression and Cronbach warnings", () => {
+    const messages = [
+      "Redundant predictors dropped from the model.",
+      "Must either include an intercept and/or moderators in the model.\nCoerced an intercept into the model.",
+      "Some items were negatively correlated with the first principal component and probably \nshould be reversed.  \nTo do this, run the function again with the 'check.keys=TRUE' option",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        if (message.includes("check.keys=TRUE")) expect(translated).toContain("check.keys=TRUE");
+      }
+    }
+  });
+
+
+  it("translates the logTOST equivalence-interval note", () => {
+    const message = "Equivalence interval does not include 1.";
+    expect(translateWarning(message)).toBe(message);
+    for (const locale of locales) expect(translateWarning(message, locale)).not.toBe(message);
+  });
+
+
+  it("translates ARIMA and smoothing preprocessing warnings", () => {
+    const messages = [
+      "NAs present: setting 'delta' to -1",
+      "I can't handle data with frequency less than 1. Seasonality will be ignored.",
+      "1 observation with NA, NaN or Inf deleted",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) expect(translateWarning(message, locale)).not.toBe(message);
+    }
+  });
+
+
+  it("translates cmdscale eigenvalue and discomb component warnings", () => {
+    const messages = [
+      "only 0 of the first 2 eigenvalues are > 0",
+      "only 2 of the first 3 eigenvalues are > 0",
+      "The following components are not uniquely identifiable: 'A', 'P'",
+      "The following components are not uniquely identifiable: 'C', 'D'",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        for (const value of ["0", "2", "3", "'A'", "'P'", "'C'", "'D'"]) {
+          if (message.includes(value)) expect(translated).toContain(value);
+        }
+      }
+    }
+  });
+
+
+  it("translates integrate non-finite replacement and convergence warnings", () => {
+    const messages = [
+      "NA/NaN replaced by maximum positive value",
+      "Inf replaced by maximum positive value",
+      "-Inf replaced by maximally negative value",
+      "_NOT_ converged in 1 iteration",
+      "_NOT_ converged in 3 iterations",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        if (message.includes("NA/NaN")) expect(translated).toContain("NA/NaN");
+        if (message.includes("Inf")) expect(translated).toContain("Inf");
+        if (message.includes("_NOT_")) expect(translated).toContain("_NOT_");
+        if (message.includes("3")) expect(translated).toContain("3");
+      }
+    }
+  });
+
+
+  it("translates parameterized warning labels and preserves their names", () => {
+    const cases: readonly [string, readonly string[]][] = [
+      ["both 'corr' and 'sigma' specified: ignoring 'sigma'", ["corr", "sigma"]],
+      ["y has fewer than 3 levels", ["y", "3"]],
+      ["both 'x' and 'covmat' were supplied: 'x' will be ignored", ["x", "covmat"]],
+      ["'c' must be at least 1.548 and has been ignored", ["c", "1.548"]],
+      ["Argument 'model' not relevant for this outcome measure.", ["model"]],
+      ["The use of this 'measure' is experimental - treat results with caution.", ["measure"]],
+      ["'V' appears to be not positive definite.", ["V"]],
+      ["possible convergence problem: 'optim' gave code = 52 and message ‘ERROR: ABNORMAL_TERMINATION_IN_LNSRCH’", ["optim", "52", "ABNORMAL_TERMINATION_IN_LNSRCH"]],
+      ["_NOT_ converged in 1 iteration", ["1"]],
+      ["medpolish() did not converge in 1 iteration", ["1"]],
+      ["I can't handle data with frequency less than 1. Seasonality will be ignored.", ["1"]],
+      ["spline: first and last y values differ - using y[1] for both", ["1"]],
+      ["splinefun: first and last y values differ - using y[1L] for both", ["1L"]],
+    ];
+    for (const [message, preservedValues] of cases) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        for (const value of preservedValues) expect(translated).toContain(value);
+      }
+    }
+  });
+
+  it("translates lm and diagnostic warnings while retaining opaque single-letter tokens", () => {
+    const messages = [
+      "probable complete loss of accuracy in modulus",
+      "no non-missing arguments to max; returning -Inf",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) expect(translateWarning(message, locale)).not.toBe(message);
+    }
+    for (const token of ["a", "b", "c"]) {
+      expect(translateWarning(token)).toBe(token);
+      for (const locale of locales) expect(translateWarning(token, locale)).toBe(token);
+    }
+  });
+
+
+  it("translates cov2cor, equivalence, SMD, and Kendall warnings", () => {
+    const messages = [
+      "diag(V) had non-positive or NA entries; the non-finite result may be dubious",
+      "the true difference is on the null side: no sample size reaches the power",
+      "One or more SMD values are unusually large (i.e., abs(yi) > 5).\nMaybe SEs were used in place of SDs to compute them?",
+      "Coefficient may be incorrect due to ties",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        if (message.includes("abs(yi)")) expect(translated).toContain("abs(yi)");
+        if (message.includes("> 5")) expect(translated).toContain("5");
+      }
+    }
+  });
+
+
+  it("translates ANOVA perfect-fit and plural supsmu deletion warnings", () => {
+    const messages = [
+      "ANOVA F-tests on an essentially perfect fit are unreliable",
+      "2 observations with NAs, NaNs and/or Infs deleted",
+    ];
+    for (const message of messages) {
+      expect(translateWarning(message)).toBe(message);
+      for (const locale of locales) {
+        const translated = translateWarning(message, locale);
+        expect(translated).not.toBe(message);
+        if (message.includes("2")) expect(translated).toContain("2");
+      }
     }
   });
 

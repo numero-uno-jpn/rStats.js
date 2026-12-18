@@ -763,3 +763,317 @@
 - 変更ファイル: 上記9件の TSDoc を含む8つの `src` ファイル、`scripts/warnings/collect-tsdoc.mjs`、`scripts/warnings/collect-runtime.mjs`、`test/warningTSDoc.test.ts`、`test/helpers/warningAudit.ts`、`test/forecastFromArimaStats.test.ts`。
 - 実行検査: この編集環境では npm / tsc / Vitest を起動できていない。check-9 は変更前の基準結果であり、今回の変更後の合格とは扱わない。次の check で tsc、関連試験、runtime audit を必ず実行して確認する。
 - クリーンルーム確認: 根拠は本リポジトリのレビュー報告・確認記録・設計書・TSDoc・warning collector と既存試験のみ。R・R パッケージ・GPL ソースは参照・想起・転記していない。
+
+
+### 区切り A-83: WA6 未登録警告の第1群を登録
+
+- 土台 `cc84f39f8688b5a3076f0aec434ac75620903c23` の `experiments/w147/a/audit-untranslated.json` を読み、2921 種類中 227 種類・115 shape の監査結果を確認した。今回の第1群では、実際の生成箇所を確認できた次の5 ID を追加した。
+  - `models.clm.scale-gradient-nonconvergence`: `clmScaleTest` の `x1: Model failed to converge with max|grad| = … (tol = …)`。項目名と数値2つを別 placeholder とし、文字列を数値変換せず保持する。
+  - `models.levels.unknown-key`: `src/internal/levels.ts` の `levelsKeyWarnings`。キー名を identifier として保持する。
+  - `htest.chisq.approximation-may-be-incorrect`: `src/htest/chisqTest.ts` の `APPROXIMATION` 定数。固定文として登録する。
+  - `htest.fisher.mean-relative-difference` / `htest.fisher.mean-absolute-difference`: `src/htest/fisherTest.ts` の `allEqualMessage` が生成する内側の警告。数値表現をそのまま保持する。
+- Fisher の外側の `'x' has been rounded to integer: …` は既存 ID を維持し、placeholder `rounding` の内容だけを同じ locale の警告 pattern で再翻訳するようにした。これにより `Mean relative difference: 0.0625` の数値を保持したまま、内側の文言も翻訳される。外側の警告との完全一致規則は変更していない。
+- 5 ID を英語・日本語・中国語・韓国語・スペイン語・ドイツ語・フランス語・ポルトガル語の8辞書に追加した。日本語は `docs/ja/api-glossary.md` の表記規則に合わせた。
+- `test/formatWarnings.test.ts` に5実例の8 locale 翻訳、x1・キー名・数値の保持、Fisher の入れ子部分の翻訳を追加した。`test/warningInventory.test.ts` に今回の runtime 監査由来 ID を catalog provenance の根拠として登録した。
+- 静的照合では catalog 310 ID、8辞書それぞれ310 key、今回追加した5 ID の存在を確認した。TypeScript / Vitest はこの環境で実行していない。WA6 の残り110 shape・222種類は未登録であり、A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。禁止された `scripts/`、`package.json`、`spec/` は変更していない。
+- クリーンルーム確認: 根拠は指定ブランチの監査 JSON、`src/internal/levels.ts`、`src/htest/chisqTest.ts`、`src/htest/fisherTest.ts`、既存の `warningCatalog.ts` と用語集のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-84: bootstrap 失敗数と LAPACK 特異行列警告を追加
+
+- `src/models/mixedBoot.ts` の `bootstrap` は失敗数と反復数を `some bootstrap runs failed (${failures}/${nsim})` として出力する。`models.mixed.bootstrap-runs-failed` を追加し、2つの整数を別々に捕捉して原文のまま戻す。
+- `src/linalg/lu.ts` の `lu` は `LAPACK routine 'dgetrf': matrix is exactly singular, U[i,i]=0, i=...` を出力する。`linalg.lu.exact-singular-matrix` を追加し、ルーチン名、対角要素値、位置をそれぞれ保持する。
+- 2 ID を8辞書に追加し、`test/formatWarnings.test.ts` に全 locale の具体例と保持値の試験を追加した。`test/warningInventory.test.ts` の runtime 監査由来 ID を7件に更新した。
+- 静的照合では warning template 312件、8辞書すべて312 key、catalog と辞書の不足・余剰0を確認した。新規2 pattern の capture 数は placeholder 数と一致する定義であることを確認した。TypeScript / Vitest の実行は未実施。
+- ここまでの登録は累計7 ID / 115 shape 中の残り108 shape。227種類中、監査で確認された警告文のうち今回の7型のみが翻訳対象として登録済みであり、A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/models/mixedBoot.ts`、`src/linalg/lu.ts`、既存 catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-85: 入れ子の counted warning を再帰翻訳
+
+- `src/models/mixedBoot.ts` の `counted` は、内側の警告を `N warning(s): ...` としてまとめる。`src/models/mixedStructure.ts` には predictor scale の警告本文があり、監査 group 5 の `1 warning(s): ...` はこの2段階で構成される。
+- `models.warning.counted` を追加し、`warning` placeholder を導入した。内側の全文を同じ locale の catalog / pattern で再翻訳し、外側の件数は integer として原文の文字列を保持する。既存の Fisher `rounding` placeholder も `warning` 型に変更し、名前依存の特例をなくした。
+- `models.mixed.predictor-scale-warning` を追加し、説明変数の尺度差と `lmerControl(autoscale = TRUE)` の固定文を8 localeに翻訳した。counted wrapper は、同じ形の group 17 / 34 にも適用できる。
+- `test/formatWarnings.test.ts` に predictor scale の入れ子警告と既存の共分散行列警告を含む counted wrapper の試験を追加した。Fisher の内側警告も再帰経路で翻訳される。
+- 静的照合では warning template 314件、8辞書すべて314 key、辞書の不足・余剰0、重複ID0を確認した。TypeScript / Vitest の実行は未実施。
+- 累計9 IDを登録した。監査の115 shape中、残り106 shape・227種類中218種類は未登録であり、A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/models/mixedBoot.ts`、`src/models/mixedStructure.ts`、既存の Fisher 実装、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-86: matrix / cbind / rbind の長さ警告を追加
+
+- `src/linalg/ops.ts` の `matrixWarnings` (行 542–556) と bind の vector recycling 判定 (行 448–451) を確認した。監査 group 2・4・7 の matrix の行数・列数・寸法不一致、group 18・22 の cbind / rbind の行数・列数警告を5 IDに分類した。
+- `linalg.matrix.length-rows` / `length-columns` / `length-dimensions` は各データ長・行数・列数を integer placeholder として捕捉する。`linalg.bind.rows-length-mismatch` / `columns-length-mismatch` は `arg` の番号を保持する。値は文字列のまま置換し、数値として再整形しない。
+- 5 ID を8辞書に追加し、`test/formatWarnings.test.ts` に5つの実例を追加した。`test/warningInventory.test.ts` の runtime 監査由来 ID は14件に更新した。
+- `warningSampleValues.value` は全ての数値 placeholder の代表値として整数 `37` に変更した。既存の数値文字列 pattern も整数を許すため、catalog 全体の代表値照合に整合する。
+- TypeScript / Vitest は未実行。累計14 IDを登録し、残り101 shape・213種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/linalg/ops.ts`、既存 catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-87: contrast 警告と変数名付き警告を追加
+
+- `src/models/modelMatrix.ts` の `modelMatrix` (行 334–346) が、formula に存在しない contrast 名を `variable '…' is absent, its contrast will be ignored` として出力することを確認し、`models.contrasts.variable-absent` を追加した。変数名は identifier として保持する。
+- 監査 group 38–41 の `g:` / `x1:` prefix は、既存の閾値警告または今回追加した degenerate Hessian 警告の前置きである。`models.warning.prefixed` を追加し、prefix を保持しながら内側の警告を再翻訳する。既存の gradient pattern は特定形を優先し、prefix pattern との二重一致を避ける。
+- `models.clm.gradient-nonconvergence` は gradient / tolerance を保持する内側 pattern、`models.clm.degenerate-hessian` は固定文として登録した。既存の `models.clm.non-increasing-thresholds` はそのまま再利用する。
+- 再帰翻訳 helper は、内側の文が動的 pattern だけでなく固定文カタログにある場合も翻訳するよう修正した。これにより counted wrapper と variable prefix の双方で、固定文の内側も翻訳される。
+- 4 ID を8辞書に追加し、`test/formatWarnings.test.ts` に変数名付き警告3例の試験を追加した。runtime 監査由来 ID は18件。
+- TypeScript / Vitest は未実施。累計18 IDを登録し、残り97 shape・209種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/models/modelMatrix.ts`、`src/models/clm.ts` の警告形式、既存の閾値警告、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-88: HC 共分散のハット値警告を追加
+
+- `src/models/sandwich.ts` の `vcovHC` (行 679–684) が、HC0 / HC1 の特異警告と HC2–HC5 の数値不安定警告を、1-based 観測番号リストとともに生成することを確認した。
+- `models.sandwich.hc-singular-hat-values` は HC 型、ハット値、観測番号リストを捕捉し、監査 group 10・24・25 の1件・2件・3件の観測番号列挙を同一 pattern で扱う。`models.sandwich.hc-unstable-hat-values` は group 113・114 を扱い、同じハット値が「近い場合」と「等しい場合」の両方に現れる原文構造を保つ。
+- 2 ID を8辞書に追加し、`test/formatWarnings.test.ts` に HC0 と HC5 の具体例を追加した。観測番号の順序・区切り・値を保持する。
+- `warningSampleValues` の `type` を `HC0` にし、`observations` を追加して pattern の代表値照合を可能にした。runtime 監査由来 ID は20件。
+- TypeScript / Vitest は未実施。累計20 IDを登録し、残り95 shape・207種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/models/sandwich.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-89: LMM のゼロ近傍固有値警告を追加
+
+- `src/models/lmerTest.ts` の `lmerTest` (行 99) が、ゼロに近い固有値の個数と `formatE1` で整形した固有値列を出力することを確認した。
+- 監査 group 12 の複数形と group 21 の単数形を別 ID にした。`models.lmer.zero-eigenvalues` / `models.lmer.zero-eigenvalue` は個数を integer、固有値列を text として捕捉し、指数表記・符号・空白を含めて原文のまま戻す。
+- 2 ID を8辞書に追加し、`test/formatWarnings.test.ts` に複数形・単数形の例と全固有値文字列の保持試験を追加した。runtime 監査由来 ID は22件。
+- TypeScript / Vitest は未実施。累計22 IDを登録し、残り93 shape・205種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/models/lmerTest.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-90: RQ / RLM / meta の件数警告を追加
+
+- `src/models/rq.ts` の `rqSummary` / `rqAnova` 系 (行 967) が `N non-positive fis` を出力することを確認し、`models.rq.non-positive-fis` を追加した。
+- `src/models/rlm.ts` の deterministic S search (行 742) は調査済み部分集合数・全体数を文字列連結して警告する。`models.rlm.deterministic-search-incomplete` は両方を integer として保持する。
+- `src/meta/metaextra.ts` の `observationDropWarning` (行 46) が `N observation(s) dropped due to missing values` を生成する。`meta.observations-dropped-missing` を追加した。
+- 3 ID を8辞書に追加し、`test/formatWarnings.test.ts` に3つの実例と数値保持試験を追加した。runtime 監査由来 ID は25件。
+- TypeScript / Vitest は未実施。累計25 IDを登録し、残り90 shape・202種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/models/rq.ts`、`src/models/rlm.ts`、`src/meta/metaextra.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-91: linalg / multivariate / meta / ETS の警告を追加
+
+- `src/linalg/chol.ts` の Cholesky 分解でランク不足・非正定値警告、`src/multivariate/classIntervals.ts` の bclust で jittering 警告、`src/meta/netmeta.ts` の netmeta / discomb で TE・seTE 欠損警告、`src/multivariate/dist.ts` の型変換で NA 導入警告を確認し、4つの固定文 ID を追加した。
+- `src/timeseries/ets.ts` の ETS で frequency 上限と damping に関する2警告を確認した。上限値は整数 placeholder とし、原文の `24` を保持する。
+- 6 ID を8辞書に追加し、`test/formatWarnings.test.ts` に6実例、frequency 値と TE / seTE の保持試験を追加した。runtime 監査由来 ID は31件。
+- TypeScript / Vitest は未実施。累計31 IDを登録し、残り84 shape・196種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/linalg/chol.ts`、`src/multivariate/classIntervals.ts`、`src/meta/netmeta.ts`、`src/multivariate/dist.ts`、`src/timeseries/ets.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-92: p 値・GLM・同順位関連の固定警告を追加
+
+- `src/timeseries/tseries.ts` の p 値表示範囲警告と essentially-perfect-fit 警告、`src/htest/free1way.ts` の信頼区間計算失敗、`src/models/glm.ts` の重み0観測、`src/linalg/kappa.ts` の1ノルム近似警告を確認した。
+- `src/htest/ksTest.ts` の一標本 KS 同順位警告と二標本の近似 p 値警告、`src/htest/conoverNemenyi.ts` の Conover / Nemenyi 同順位補正警告を確認した。固定文11件を登録した。
+- 11 ID を8辞書に追加し、`test/formatWarnings.test.ts` に全11文の8 locale 翻訳試験を追加した。runtime 監査由来 ID は42件。
+- TypeScript / Vitest は未実施。累計42 IDを登録し、残り73 shape・185種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/timeseries/tseries.ts`、`src/htest/free1way.ts`、`src/models/glm.ts`、`src/linalg/kappa.ts`、`src/htest/ksTest.ts`、`src/htest/conoverNemenyi.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-93: mcreg / TOST / log-linear / z 分位点警告を追加
+
+- `src/htest/mcreg.ts` の resampling 警告 (行 1303・1309) は回帰法名を保持する2つの動的型であることを確認した。`method` を identifier として捕捉し、Deming / PBequi 等の名称をそのまま戻す。
+- 同じ `mcreg.ts` の解析区間 (行 1258) は切片・傾きで文言が異なるため別々の固定文 ID とした。`src/htest/tTOST.ts` の標準化差の標準誤差・区間が NaN となる警告、`src/models/loglin.ts` の非収束警告、`src/htest/multipleComparisons.ts` の z 分位点補正警告も追加した。
+- 7 ID を8辞書に追加し、`test/formatWarnings.test.ts` に7例の翻訳と回帰法名・無限大表記の保持試験を追加した。runtime 監査由来 ID は49件。
+- TypeScript / Vitest は未実施。累計49 IDを登録し、残り66 shape・178種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/htest/mcreg.ts`、`src/htest/tTOST.ts`、`src/models/loglin.ts`、`src/htest/multipleComparisons.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-94: LDA / matrix / AOV-EZ / Holt 警告を追加
+
+- `src/multivariate/lda.ts` の LDA は空の group 名をそのまま含めて警告するため、`multivariate.lda.empty-group` を追加した。group 名は identifier として保持する。
+- `src/linalg/ops.ts` の matrix はゼロ要素行列に非空データが与えられた場合の固定警告を出すため、`linalg.matrix.nonempty-zero-extent` を追加した。
+- `src/models/aovEz.ts` (行 464) は誤差 SSP 行列の term と数値を含む警告を生成する。W / W:V / cond を1つの pattern で扱い、term と数値を原文のまま保持する。
+- `src/timeseries/forecastSimple.ts` (行 307) の Damped Holt 初期化警告を追加した。4 ID を8辞書に登録し、`test/formatWarnings.test.ts` に空 group 2例、matrix 1例、AOV-EZ 3例、Holt 1例を追加した。runtime 監査由来 ID は53件。
+- TypeScript / Vitest は未実施。累計53 IDを登録し、残り62 shape・174種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/multivariate/lda.ts`、`src/linalg/ops.ts`、`src/models/aovEz.ts`、`src/timeseries/forecastSimple.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-95: kappa norm fallback と AOV-EZ 集約警告を追加
+
+- `src/linalg/kappa.ts` の `kappa` は、指定 norm が未対応の場合に norm 名を保持して `norm="…" not available here; using norm="1"` と警告する。`linalg.kappa.norm-fallback` を追加し、norm 名を identifier として保持する。
+- `src/models/aovEz.ts` (行 310) の複数観測値を `fun_aggregate = mean` で集約する警告を追加した。改行と引数名・式を保持する固定文 ID とした。
+- 2 ID を8辞書に追加し、`test/formatWarnings.test.ts` に norm 名と `fun_aggregate = mean` の保持試験を追加した。runtime 監査由来 ID は55件。
+- TypeScript / Vitest は未実施。累計55 IDを登録し、残り60 shape・172種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/linalg/kappa.ts`、`src/models/aovEz.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-96: optimizer / structTS 警告を追加
+
+- `src/optim/nlminb.ts` の開始時および最適化中の NA/NaN objective 警告を確認し、`optim.nlminb.na-function-evaluation` を追加した。
+- `src/timeseries/structTS.ts` (行 212) は optim の convergence code と message を含む警告を生成する。`timeseries.structts.optim-convergence-problem` は code を integer、message を text として捕捉し、`NEW_X` / `ERROR: ...` 等の値をそのまま戻す。
+- 2 ID を8辞書に追加し、`test/formatWarnings.test.ts` に NA/NaN と L-BFGS-B の具体例、code と optimizer message の保持試験を追加した。runtime 監査由来 ID は57件。
+- TypeScript / Vitest は未実施。累計57 IDを登録し、残り58 shape・170種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/optim/nlminb.ts`、`src/timeseries/structTS.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-97: omega の診断警告を追加
+
+- `src/descriptive/omega.ts` の omega 計算で、ultra-Heywood case と1因子時の Omega_h / Omega_asymptotic の2警告を確認した。
+- `descriptive.omega.ultra-heywood` / `descriptive.omega.one-factor-not-meaningful` を8辞書に追加し、`test/formatWarnings.test.ts` に両方の固定文試験を追加した。runtime 監査由来 ID は59件。
+- TypeScript / Vitest は未実施。累計59 IDを登録し、残り56 shape・168種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/descriptive/omega.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-98: NLS / meta / multivariate 警告を追加
+
+- `src/meta/metagen.ts` (行 363) の seTE ゼロ値置換警告、`src/models/nls.ts` (行 586・690) の反復上限・step factor 下限警告を固定文として追加した。
+- `src/multivariate/princomp.ts` (行 301) の x / covmat 同時指定警告、`src/models/polr.ts` (行 746) の rank-deficient design 警告、`src/meta/rmaMv.ts` (行 1195) の V 非正定値警告、`src/models/survreg.ts` (行 1530) の Exponential 固定尺度警告を追加した。
+- 7 ID を8辞書に追加し、`test/formatWarnings.test.ts` に7つの固定文の全 locale 試験を追加した。runtime 監査由来 ID は66件。
+- TypeScript / Vitest は未実施。累計66 IDを登録し、残り49 shape・161種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/meta/metagen.ts`、`src/models/nls.ts`、`src/multivariate/princomp.ts`、`src/models/polr.ts`、`src/meta/rmaMv.ts`、`src/models/survreg.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-99: distribution / polyserial / XPT / RLM / meta 警告を追加
+
+- `src/distributions/mvt.ts` の corr / sigma 同時指定、`src/htest/polycor.ts` の polyserial における y の水準不足、`src/io/sas-xpt-v5.ts` の末尾空白を padding として読む警告を追加した。
+- `src/models/rlm.ts` (行 951) の c 下限警告は数値を保持する pattern とした。`src/meta/rmaGlmm.ts` の model 引数非関連・experimental measure、`src/meta/rmaMv.ts` の非正の sampling variance 警告を追加した。
+- 7 ID を8辞書に追加し、`test/formatWarnings.test.ts` に7例と c の閾値・corr / sigma の保持試験を追加した。runtime 監査由来 ID は73件。
+- TypeScript / Vitest は未実施。累計73 IDを登録し、残り42 shape・154種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/distributions/mvt.ts`、`src/htest/polycor.ts`、`src/io/sas-xpt-v5.ts`、`src/models/rlm.ts`、`src/meta/rmaGlmm.ts`、`src/meta/rmaMv.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-100: medpolish 非収束警告を追加
+
+- `src/models/tukeyEda.ts` の `medpolish` (行 123) は、maxiter が1かそれ以外かで `iteration` / `iterations` を出し分ける。単数形の固定文と複数形の整数 pattern を別 ID にして、原文の文法形を維持した。
+- 2 ID を8辞書に追加し、`test/formatWarnings.test.ts` に1回・10回の例を追加した。runtime 監査由来 ID は75件。
+- TypeScript / Vitest は未実施。累計75 IDを登録し、残り40 shape・152種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/models/tukeyEda.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-101: meta の冗長予測子・切片補完と Cronbach 警告を追加
+
+- `src/models/metaAnalysis.ts` (行 799・882–883) の冗長予測子除去と切片の自動追加警告を確認し、固定文2件を登録した。切片追加の警告は原文の改行を維持した。
+- `src/htest/agreement.ts` (行 483) の Cronbach 系項目が第1主成分と負に相関する警告を追加した。改行と `check.keys=TRUE` オプション名を保持する。
+- 3 ID を8辞書に追加し、`test/formatWarnings.test.ts` に3例と `check.keys=TRUE` の保持試験を追加した。runtime 監査由来 ID は78件。
+- TypeScript / Vitest は未実施。累計78 IDを登録し、残り37 shape・149種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/models/metaAnalysis.ts`、`src/htest/agreement.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-102: logTOST の同等性区間警告を追加
+
+- `src/htest/tostExtra.ts` の `logTOST` (行 206–208) は、内側の `Equivalence interval does not include zero.` を `Equivalence interval does not include 1.` に置き換えて返す。後者を独立した固定文 ID として追加した。
+- 1 ID を8辞書に追加し、`test/formatWarnings.test.ts` に固定文の全 locale 試験を追加した。runtime 監査由来 ID は79件。
+- TypeScript / Vitest は未実施。累計79 IDを登録し、残り36 shape・148種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/htest/tostExtra.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-103: ARIMA / nsdiffs / supsmu 前処理警告を追加
+
+- `src/timeseries/statsTs.ts` (行 539) の NA を含む場合の delta 調整警告、`src/timeseries/stl.ts` (行 587) の nsdiffs frequency 下限警告、`src/timeseries/stl.ts` (行 354) の supsmu 非有限観測値削除警告を確認した。
+- 3 ID を8辞書に追加し、`test/formatWarnings.test.ts` に3つの固定文試験を追加した。runtime 監査由来 ID は82件。
+- TypeScript / Vitest は未実施。累計82 IDを登録し、残り33 shape・145種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/timeseries/statsTs.ts`、`src/timeseries/stl.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-104: cmdscale / discomb の動的警告を追加
+
+- `src/multivariate/cmdscale.ts` (行 198) の正の固有値数警告は、該当個数・確認対象の個数・閾値の3整数を保持する pattern とした。
+- `discomb` の構成要素識別不能警告は、要素名の列挙全体を list placeholder として保持する。名前の引用符・順序・区切りを変更しない。
+- 2 ID を8辞書に追加し、`test/formatWarnings.test.ts` に固有値の2例と component 名の2例、数値・名前保持試験を追加した。runtime 監査由来 ID は84件。
+- TypeScript / Vitest は未実施。累計84 IDを登録し、残り31 shape・143種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/multivariate/cmdscale.ts`、discomb 実装の出力、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-105: integrate の非有限値置換・収束警告を追加
+
+- `src/numerics/integrate.ts` (行 388・398–400) は、NA/NaN・Inf・-Inf の置換と Brent 収束失敗を警告配列に追加する。3つの固定文と、反復数1の固定文・複数反復数の動的 pattern を登録した。
+- `_NOT_`、NA/NaN、Inf、-Inf の表記は変更せず、反復数は integer placeholder として保持する。
+- 5 ID を8辞書に追加し、`test/formatWarnings.test.ts` に5例と数値・トークン保持試験を追加した。runtime 監査由来 ID は89件。
+- TypeScript / Vitest は未実施。累計89 IDを登録し、残り26 shape・138種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/numerics/integrate.ts`、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-106: 残存の動的警告を型付き pattern に一般化
+
+- 監査 shape の可変値を原文保持するため、corr / sigma の3引数名、polyserial の水準数、princomp の引数名、RLM の引数名と閾値、rmaGlmm の argument / measure、rma.mv の行列名をそれぞれ placeholder 化した。既存の代表例だけに固定されない。
+- structTS の optim method 名を可変化し、code と optimizer message を保持する。`medpolish`・integrate の singular iteration と nsdiffs の frequency 下限も件数・閾値を保持する pattern に変更した。
+- `src/numerics/interp.ts` の `interpWarnings` (行 108) を確認し、spline / splinefun の y index (`1` / `1L`) を保持する `smoothing.spline.endpoint-y-mismatch` を追加した。
+- `test/warningInventory.test.ts` に各 placeholder の代表値を追加し、runtime audit IDs は90件。warning template 394件、8 locale 各394 key、重複 template ID 0、locale の不足・余剰0、pattern ID の重複0を静的照合した。
+- `test/formatWarnings.test.ts` に可変引数名・method 名・code・iteration・frequency・spline index の保持試験を追加した。TypeScript / Vitest は未実施。
+- 累計90 IDを登録し、残り25 shape・137種類は未登録。A は未完了。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/*.ts`、警告試験2ファイル、報告のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON と指定ブランチの `src/format/warningCatalog.ts`、各 locale、`src/numerics/interp.ts`、各警告発生元のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-107: lm / 診断検査 / 不透明な短い token を追加
+
+- src/models/lm.ts の lm 警告 probable complete loss of accuracy in modulus と、src/htest/diagnosticTests.ts の seSpPPVNPV で発生する max の空入力警告を追加した。
+- someTest 由来の a / b / c は変数名・token と判断し、単一文字だけを受ける限定 pattern {token} として登録した。各 locale でも token 自体は変更しない。
+- 3 ID を8辞書に登録し、test/formatWarnings.test.ts に固定文2件と a/b/c の保持試験を追加した。runtime audit IDs は93件。
+- TypeScript / Vitest は未実施。クリーンルーム確認: 根拠は監査 JSON と指定ブランチの lm / diagnostic source、collector が捕捉した someTest の出力、および warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+### 区切り A-108: cov2cor / equivalence / escalc / Kendall 警告を追加
+
+- cov2cor の diag(V) 非正値・NA 警告、equivalence 系の真の差が帰無仮説側にある警告、escalc の SMD 過大警告、kendallW の同順位による係数注意を追加した。
+- escalc の abs(yi) > … は閾値を numeric-text placeholder とし、改行・式・SE / SD の区別を保持する。
+- 4 ID を8辞書に登録し、test/formatWarnings.test.ts に4例と式・閾値保持試験を追加した。runtime audit IDs は97件。
+- TypeScript / Vitest は未実施。クリーンルーム確認: 根拠は監査 JSON、指定ブランチの関連関数・呼出箇所、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+### 区切り A-109: ANOVA / supsmu を追加し、WA6 監査一覧との照合を完了
+
+- anova の essentially-perfect-fit 警告を固定文として追加した。supsmu の複数観測削除警告は件数を integer placeholder とし、既存の単数形警告と分けた。
+- 2 ID を8辞書に登録し、test/formatWarnings.test.ts に ANOVA 固定文と複数観測数の試験を追加した。runtime audit IDs は99件。
+- audit-untranslated.json の全115 groups / 全メッセージを catalog の固定文または pattern に照合し、nested counted / prefix / Fisher wrapper は内側も再帰照合した。未照合0、複数 pattern 同時一致0。warning template 403件、8 locale 各403 key、重複 ID 0、locale の不足・余剰0、47 pattern の代表値・placeholder・pattern 一意性チェックも静的に通過した。
+- これは静的照合であり、TypeScript / Vitest は未実施。最終の WA6 collector 監査は依頼者側で再実行してもらう。今回の登録は99 runtime IDs / 115 groups の全形状をカバーしたが、実行環境での最終確認はまだである。
+- 書込範囲は src/format/warningCatalog.ts、src/format/warnings/*.ts、警告試験2ファイル、experiments/w147/a/chatgpt-report.md のみ。scripts/、package.json、spec/ および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は指定ブランチのソース、audit JSON、collector 出力、warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-110: pattern の代表値照合と prefix / spline の競合を解消
+
+- variable-prefix pattern の placeholder を term から variable に変更し、代表値が identifier となるようにした。全8 locale のテンプレートも同じ placeholder 名に揃えた。
+- spline / splinefun の endpoint 警告は関数名 spline: が variable-prefix pattern とも一致していたため、prefix pattern 側に明示的な除外を加えた。これで二重一致による原文フォールバックを防ぐ。
+- 47 pattern すべてについて、各 template の placeholder が warningSampleValues に存在し、代表値で正規表現に一致し、他 pattern と重複一致しないことを静的に確認した。
+- 最終静的照合: audit 115 groups / 192 captured messages の未照合0。warning template 403件、8 locale 各403 key、重複 template key 0、locale の不足・余剰0、runtime audit IDs 99件で期待値と一致、runtime ID の catalog 欠落0。
+- TypeScript / Vitest は依頼者側の検査に委ね、未実施。WA6 collector による実行監査も依頼者側で再実行してもらう。
+- 書込範囲は src/format/warningCatalog.ts、src/format/warnings/*.ts、警告試験2ファイル、experiments/w147/a/chatgpt-report.md のみ。scripts/、package.json、spec/ および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は監査 JSON、collector 出力、指定ブランチの実装と warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-111: check-12 の辞書不整合と中国語句読点を修正
+
+- `models.warning.prefixed` のフランス語訳を `{term} : {message}` から `{variable}: {message}` に修正した。catalog の placeholder 名・コロン前後の形式に一致させ、17 件の失敗のうち辞書読み込み時の一括失敗を解消する。
+- `src/format/warnings/zh.ts` 全体の全角括弧 `（ ）` と全角コロン `：` を半角 `()` / `:` に統一した。中国語辞書にこれらの全角文字が残っていないことを確認した。
+- check-12 の残る1件は、警告辞書が305件から403件に増えた後も `warningJapaneseSpacing.test.ts` が305件固定を期待していたことによる。件数固定をやめ、英語辞書のキー数と一致する検査に変更した。日本語の空白・括弧検査自体は維持した。
+- 静的再照合: 8 locale すべて403 key、キー不足・余剰0、placeholder 名の不一致0、英語辞書と catalog の不一致0。fr の prefix placeholder は `{variable}`。zh の全角括弧・全角コロンは0件。
+- TypeScript / Vitest は未実施。依頼者側の check-12 再実行で実行時の確認をお願いします。
+- 書込範囲は `src/format/warnings/fr.ts`、`src/format/warnings/zh.ts`、`test/warningJapaneseSpacing.test.ts`、`experiments/w147/a/chatgpt-report.md` のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は check-12-failures.json、指定ブランチの warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-112: check-13 の10件を修正し、WA6 台帳を補完
+
+- `models.warning.prefixed` の pattern を狭め、`glm.fit:` / `glmer:` / `Warning:` / `spline:` / `splinefun:` の既知の固定警告を横取りしないようにした。prefix の後ろは `warning` placeholder として再帰翻訳し、既知の警告に一致しない場合は prefix を含む原文全体を返す。`x1:` と `g:` の実例は内側の既知警告だけを翻訳する。
+- `models.multinom.empty-group` の引用符付き `group ‘…’ is empty` と `multivariate.lda.empty-group` の引用符なし形式が重複一致していたため、LDA 側の pattern から curly quote を除外した。両方の型が一意に一致する。
+- Fisher の丸め警告の `rounding` を再帰翻訳対象にし、`Mean relative difference:` / `Mean absolute difference:` の数値付き pattern を追加した。入れ子の数値はそのまま保持する。
+- 入れ子警告の試験を修正した。`(g)lmerControl` の保持確認は該当する predictor-scale 警告に限定し、GLMM の2つの別警告に対して誤って同じ関数名を要求しない。parameterized warning の保持値も文ごとに指定し、`model` / `measure` の引用された値を保持しつつ、通常の `outcome measure` は訳文側で翻訳可能にした。
+- warning inventory の代表値に `x1` と既知の内側警告を使用し、再帰 placeholder の期待訳も実際の再帰翻訳に合わせた。prefix wrapper と単一文字 token は構造上の pass-through なので、英語のまま残る文章の検査対象から明示的に除外し、文章として未訳のまま許す ID は引き続き `models.clm.iteration-warning` のみとした。
+- `warning-catalog-supplement.json` に WA6 runtime audit ID の不足98件を追加した。追加行は `src/format/warningCatalog.ts` の各カタログ宣言位置を参照し、`runtime-audit-catalog-entry` として、実行時 collector で確認された ID とテンプレートの対応を記録した。台帳は111 records、重複位置0、baseline との衝突0、catalog ID の未参照0。
+- 日本語の `descriptive.omega.one-factor-not-meaningful` に必要な空白を追加した。中国語の半角句読点方針に合わせ、`glm.fit` の中国語期待値も半角コロンに直した。
+- 未知の `x1: ...` が翻訳されず原文に戻ること、および既知の `glm.fit:` が固定文カタログで翻訳されることを専用試験で固定した。
+- 静的再照合: catalog 403件、8 locale のキー不足・余剰0、placeholder 名の不一致0、全テンプレートの代表値は一意な pattern に一致し capture 数も placeholder 数と一致、supplement 111件の source line 照合エラー0。中国語辞書の全角括弧・全角コロン0件。主要な nested case (Fisher 差分、counted warning、predictor-scale warning、model / measure parameter) は翻訳経路を静的に追跡した。
+- TypeScript / Vitest は未実施。check-13 の再検査を依頼者側でお願いします。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/ja.ts`、`test/formatWarnings.test.ts`、`test/warningInventory.test.ts`、`experiments/w147/a/warning-catalog-supplement.json`、この報告書のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は check-13-failures.json、指定ブランチの warning catalog / locale / tests / source inventory / WA6 collector audit のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。

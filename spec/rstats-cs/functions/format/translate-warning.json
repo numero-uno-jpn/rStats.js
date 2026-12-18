@@ -64,7 +64,7 @@
     ]
   },
   "semantics": {
-    "summary": "Translates a complete warning from the built-in catalogue; unknown text is returned unchanged.",
+    "summary": "Translates a complete warning from the built-in catalogue; unknown text is returned unchanged.\nNot an R function.\nHow to use it: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).",
     "details": [],
     "provenance": {
       "details": "scaffold",
@@ -135,12 +135,15 @@
   "verification": {
     "tests": [
       "test/formatWarnings.test.ts",
+      "test/guide12.test.ts",
       "test/warningAudit.validate.test.ts",
       "test/warningInventory.test.ts"
     ],
     "fixtures": [],
     "oracle": [],
+    "comparisonExempt": "Translates rStats.js's own warnings from its catalogue (R translates its messages with gettext, not with this catalogue); the catalogued warnings in the eight languages are checked in test/formatWarnings.test.ts and test/warningInventory.test.ts.",
     "provenance": {
+      "comparisonExempt": "scaffold",
       "fixtures": "scaffold",
       "oracle": "scaffold",
       "tests": "scaffold"

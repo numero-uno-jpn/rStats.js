@@ -251,6 +251,8 @@ export const warningTemplates = {
   "models.competing-risks.omitted-cases": "{count} cases omitted due to missing values",
   "models.mixed-confint.nothing-selected": "Nothing selected by 'which=\"{which}\"'",
   "htest.fisher.rounded-counts": "'x' has been rounded to integer: {rounding}",
+  "models.warning.counted": "{count} warning(s): {message}",
+  "models.mixed.predictor-scale-warning": "Some predictor variables are on very different scales: consider rescaling. \nYou may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability.",
   "htest.polycor.initial-correlation-bounded": "initial correlation inadmissible, {initial}, set to {bounded}",
   "htest.tost-extra.bootstrap-no-statistic": "{omitted} of the {total} replicates have no statistic (a resample with no spread at the observed difference): left out of the p-values",
   "io.delim.invalid-sequence-auto-one": "the text was read as {encoding}, the encoding it fits best; 1 sequence is not valid {encoding} ({lines}): read as \"�\"",
@@ -315,6 +317,101 @@ export const warningTemplates = {
   "models.clm.singular-hessian-relative-not-met": "(1) Hessian is numerically singular: parameters are not uniquely determined \nIn addition: Absolute convergence criterion was met, but relative criterion was not met",
   "models.glm-nb.alternation-limit": "alternation limit reached",
   "models.clm.non-increasing-thresholds": "Not all thresholds are increasing: fit is invalid",
+  "models.clm.scale-gradient-nonconvergence": "{term}: Model failed to converge with max|grad| = {value} (tol = {ratio})",
+  "models.levels.unknown-key": "levels has the key '{parameter}', which is not a column of the data (nor a variable of the formula): it is not used",
+  "htest.chisq.approximation-may-be-incorrect": "Chi-squared approximation may be incorrect",
+  "htest.fisher.mean-relative-difference": "Mean relative difference: {value}",
+  "htest.fisher.mean-absolute-difference": "Mean absolute difference: {value}",
+  "models.mixed.bootstrap-runs-failed": "some bootstrap runs failed ({count}/{total})",
+  "linalg.lu.exact-singular-matrix": "LAPACK routine '{method}': matrix is exactly singular, U[i,i]={value}, i={iteration}",
+  "linalg.matrix.length-rows": "data length [{value}] is not a sub-multiple or multiple of the number of rows [{count}]",
+  "linalg.matrix.length-columns": "data length [{value}] is not a sub-multiple or multiple of the number of columns [{count}]",
+  "linalg.matrix.length-dimensions": "data length differs from size of matrix: [{value} != {count} x {total}]",
+  "linalg.bind.rows-length-mismatch": "number of rows of result is not a multiple of vector length (arg {iteration})",
+  "linalg.bind.columns-length-mismatch": "number of columns of result is not a multiple of vector length (arg {iteration})",
+  "models.contrasts.variable-absent": "variable '{parameter}' is absent, its contrast will be ignored",
+  "models.warning.prefixed": "{variable}: {message}",
+  "models.clm.gradient-nonconvergence": "Model failed to converge with max|grad| = {value} (tol = {ratio})",
+  "models.clm.degenerate-hessian": "Model failed to converge: degenerate Hessian with negative eigenvalues",
+  "models.sandwich.hc-singular-hat-values": "{type} covariances become (close to) singular if hat values are (close to) {value} as for observation(s) {observations}",
+  "models.sandwich.hc-unstable-hat-values": "{type} covariances are numerically unstable for hat values close to {value} (and undefined if exactly {value}) as for observation(s) {observations}",
+  "models.lmer.zero-eigenvalues": "Model may not have converged with {count} eigenvalues close to zero: {message}",
+  "models.lmer.zero-eigenvalue": "Model may not have converged with {count} eigenvalue close to zero: {message}",
+  "models.rq.non-positive-fis": "{count} non-positive fis",
+  "models.rlm.deterministic-search-incomplete": "deterministic S search examined {fields} of {total} elemental subsets; a high-breakdown start is not certified",
+  "meta.observations-dropped-missing": "{count} observation(s) dropped due to missing values",
+  "linalg.chol.rank-deficient-not-positive": "the matrix is either rank-deficient or not positive definite",
+  "multivariate.class-intervals.jittering": "jittering in bclust",
+  "meta.netmeta.missing-te": "Comparison with missing TE / seTE or zero seTE not considered in network meta-analysis.",
+  "multivariate.dist.na-coercion": "NAs introduced by coercion",
+  "timeseries.ets.frequency-too-high": "I can't handle data with frequency greater than {count}. Seasonality will be ignored. Try stlf() if you need seasonal forecasts.",
+  "timeseries.ets.not-enough-data-for-damping": "Not enough data to use damping",
+  "timeseries.pvalue-greater-than-printed": "p-value greater than printed p-value",
+  "timeseries.pvalue-smaller-than-printed": "p-value smaller than printed p-value",
+  "timeseries.essentially-perfect-fit": "essentially perfect fit: test may be unreliable",
+  "htest.free1way.confidence-interval-failed": "failed to compute confidence interval in confint.free1way",
+  "models.glm.zero-weight-dispersion": "observations with zero weight not used for calculating dispersion",
+  "linalg.kappa.one-norm-approximation": "using 1-norm approximation for approximate 2-norm",
+  "htest.ks.approximate-pvalue-ties": "p-value will be approximate in the presence of ties",
+  "htest.ks.ties-not-allowed-one-sample": "ties should not be present for the one-sample Kolmogorov-Smirnov test",
+  "htest.conover.ties-quantiles-corrected": "Ties are present. Quantiles were corrected for ties.",
+  "htest.nemenyi.ties-pvalues-uncorrected": "Ties are present, p-values are not corrected.",
+  "htest.nemenyi.ties-chisq-corrected": "Ties are present. Chi-sq was corrected for ties.",
+  "htest.mcreg.resampling-x-identical": "Resampling {method} regression: all x coordinates in subsample identical - regression coefficients undetermined!",
+  "htest.mcreg.resampling-x-or-y-identical": "Resampling {method} regression: x or y coordinates of all data points in subsample identical - regression coefficients undetermined!",
+  "htest.mcreg.analytical-intercept-undefined": "the analytical interval of the intercept is not defined for these data (too few distinct points or slopes): its limits are -Inf and Inf",
+  "htest.mcreg.analytical-slope-undefined": "the analytical interval of the slope is not defined for these data (too few distinct points or slopes): its limits are -Inf and Inf",
+  "htest.tost.standardized-difference-undefined": "the standard error and interval of the standardised difference are NaN: the correlation of the pairs is undefined where x or y is constant",
+  "models.loglin.nonconvergence": "algorithm did not converge",
+  "htest.multiple-comparisons.ties-z-quantiles-corrected": "Ties are present. z-quantiles were corrected for ties.",
+  "multivariate.lda.empty-group": "group {group} is empty",
+  "linalg.matrix.nonempty-zero-extent": "non-empty data for zero-extent matrix",
+  "models.aov-ez.singular-error-ssp": "The error SSP matrix of {term} is {value} (or at the rounding level of the data): no sphericity corrections (the p-values are uncorrected)",
+  "timeseries.holt.damped-requires-optimal-init": "Damped Holt's method requires optimal initialization",
+  "linalg.kappa.norm-fallback": "norm=\"{norm}\" not available here; using norm=\"1\"",
+  "models.aov-ez.multiple-observations-aggregated": "More than one observation per design cell, aggregating data using `fun_aggregate = mean`.\nTo turn off this warning, pass `fun_aggregate = mean` explicitly.",
+  "optim.nlminb.na-function-evaluation": "NA/NaN function evaluation",
+  "timeseries.structts.optim-convergence-problem": "possible convergence problem: '{method}' gave code = {code} and message ‘{message}’",
+  "descriptive.omega.ultra-heywood": "An ultra-Heywood case was detected.  Examine the results carefully",
+  "descriptive.omega.one-factor-not-meaningful": "Omega_h and Omega_asymptotic are not meaningful with one factor",
+  "meta.metagen.zero-seTE-replaced": "Zero values in seTE replaced by NAs.",
+  "models.nls.iteration-limit": "number of iterations exceeded; nonlinear fit did not converge",
+  "models.nls.step-factor-minimum": "step factor reduced below minFactor",
+  "multivariate.princomp.x-and-covmat": "both '{first}' and '{second}' were supplied: '{ignored}' will be ignored",
+  "models.polr.rank-deficient-design": "design appears to be rank-deficient, so dropping some coefs",
+  "meta.rma.mv.v-not-positive-definite": "'{matrix}' appears to be not positive definite.",
+  "models.survreg.exponential-fixed-scale": "Exponential has a fixed scale, user specified value ignored",
+  "distributions.multivariate.corr-and-sigma": "both '{first}' and '{second}' specified: ignoring '{ignored}'",
+  "htest.polyserial.y-fewer-than-two-levels": "y has fewer than {count} levels",
+  "io.sasxpt.trailing-blanks-padding": "the blanks at the end of the file could be padding or rows of blank strings; they were read as padding",
+  "models.rlm.minimum-c": "'{argument}' must be at least {value} and has been ignored",
+  "meta.rma-glmm.model-not-relevant": "Argument '{argument}' not relevant for this outcome measure.",
+  "meta.rma-glmm.experimental-measure": "The use of this '{measure}' is experimental - treat results with caution.",
+  "descriptive.medpolish.nonconvergence-one-iteration": "medpolish() did not converge in {count} iteration",
+  "descriptive.medpolish.nonconvergence-iterations": "medpolish() did not converge in {count} iterations",
+  "meta.rma.redundant-predictors-dropped": "Redundant predictors dropped from the model.",
+  "meta.rma.intercept-coerced": "Must either include an intercept and/or moderators in the model.\nCoerced an intercept into the model.",
+  "htest.cronbach.items-negatively-correlated": "Some items were negatively correlated with the first principal component and probably \nshould be reversed.  \nTo do this, run the function again with the 'check.keys=TRUE' option",
+  "htest.logtost.equivalence-interval-excludes-one": "Equivalence interval does not include 1.",
+  "timeseries.arima.na-delta-disabled": "NAs present: setting 'delta' to -1",
+  "timeseries.nsdiffs.frequency-too-low": "I can't handle data with frequency less than {count}. Seasonality will be ignored.",
+  "smoothing.supsmu.nonfinite-observation-deleted": "1 observation with NA, NaN or Inf deleted",
+  "multivariate.cmdscale.insufficient-positive-eigenvalues": "only {count} of the first {total} eigenvalues are > {value}",
+  "meta.discomb.components-not-identifiable": "The following components are not uniquely identifiable: {names}",
+  "numerics.integrate.nan-replaced-positive": "NA/NaN replaced by maximum positive value",
+  "numerics.integrate.inf-replaced-positive": "Inf replaced by maximum positive value",
+  "numerics.integrate.neg-inf-replaced-negative": "-Inf replaced by maximally negative value",
+  "numerics.integrate.not-converged-one-iteration": "_NOT_ converged in {count} iteration",
+  "numerics.integrate.not-converged-iterations": "_NOT_ converged in {count} iterations",
+  "smoothing.spline.endpoint-y-mismatch": "{function}: first and last y values differ - using y[{index}] for both",
+  "models.lm.complete-loss-accuracy-modulus": "probable complete loss of accuracy in modulus",
+  "htest.diagnostic.no-nonmissing-max": "no non-missing arguments to max; returning -Inf",
+  "linalg.cov2cor.nonfinite-diagonal": "diag(V) had non-positive or NA entries; the non-finite result may be dubious",
+  "htest.equivalence.true-difference-null-side": "the true difference is on the null side: no sample size reaches the power",
+  "meta.escalc.large-smd": "One or more SMD values are unusually large (i.e., abs(yi) > {value}).\nMaybe SEs were used in place of SDs to compute them?",
+  "htest.kendallw.coefficient-ties": "Coefficient may be incorrect due to ties",
+  "models.anova.perfect-fit-unreliable": "ANOVA F-tests on an essentially perfect fit are unreliable",
+  "smoothing.supsmu.nonfinite-observations-deleted": "{count} observations with NAs, NaNs and/or Infs deleted",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
@@ -367,7 +464,7 @@ for (const id of expectedIds as WarningId[]) {
   }
 }
 
-type WarningPlaceholderKind = "numeric-text" | "integer" | "identifier" | "cell-location" | "cell-content" | "text" | "list" | "encoding";
+type WarningPlaceholderKind = "numeric-text" | "integer" | "identifier" | "cell-location" | "cell-content" | "text" | "list" | "encoding" | "warning";
 type WarningPattern = {
   id: WarningId;
   expression: RegExp;
@@ -905,7 +1002,7 @@ const warningPatterns: readonly WarningPattern[] = [
   {
     id: "htest.fisher.rounded-counts",
     expression: /^'x' has been rounded to integer: (.+)$/,
-    placeholders: [{ name: "rounding", kind: "text" }],
+    placeholders: [{ name: "rounding", kind: "warning" }],
   },
   {
     id: "htest.polycor.initial-correlation-bounded",
@@ -917,6 +1014,52 @@ const warningPatterns: readonly WarningPattern[] = [
     expression: /^(\d+) of the (\d+) replicates have no statistic \(a resample with no spread at the observed difference\): left out of the p-values$/,
     placeholders: [{ name: "omitted", kind: "integer" }, { name: "total", kind: "integer" }],
   },
+  { id: "models.warning.counted", expression: /^(\d+) warning\(s\): ([\s\S]+)$/, placeholders: [{ name: "count", kind: "integer" }, { name: "message", kind: "warning" }] },
+  { id: "models.clm.scale-gradient-nonconvergence", expression: /^([^:]+): Model failed to converge with max\|grad\| = ([^ ]+) \(tol = ([^)]+)\)$/, placeholders: [{ name: "term", kind: "identifier" }, { name: "value", kind: "numeric-text" }, { name: "ratio", kind: "numeric-text" }] },
+  { id: "models.levels.unknown-key", expression: /^levels has the key '([^']+)', which is not a column of the data \(nor a variable of the formula\): it is not used$/, placeholders: [{ name: "parameter", kind: "identifier" }] },
+  { id: "htest.fisher.mean-relative-difference", expression: /^Mean relative difference: (.+)$/, placeholders: [{ name: "value", kind: "numeric-text" }] },
+  { id: "htest.fisher.mean-absolute-difference", expression: /^Mean absolute difference: (.+)$/, placeholders: [{ name: "value", kind: "numeric-text" }] },
+  { id: "models.mixed.bootstrap-runs-failed", expression: /^some bootstrap runs failed \((\d+)\/(\d+)\)$/, placeholders: [{ name: "count", kind: "integer" }, { name: "total", kind: "integer" }] },
+  { id: "linalg.lu.exact-singular-matrix", expression: /^LAPACK routine '([^']+)': matrix is exactly singular, U\[i,i\]=([^,]+), i=(\d+)$/, placeholders: [{ name: "method", kind: "identifier" }, { name: "value", kind: "numeric-text" }, { name: "iteration", kind: "integer" }] },
+  { id: "linalg.matrix.length-rows", expression: /^data length \[(\d+)\] is not a sub-multiple or multiple of the number of rows \[(\d+)\]$/, placeholders: [{ name: "value", kind: "integer" }, { name: "count", kind: "integer" }] },
+  { id: "linalg.matrix.length-columns", expression: /^data length \[(\d+)\] is not a sub-multiple or multiple of the number of columns \[(\d+)\]$/, placeholders: [{ name: "value", kind: "integer" }, { name: "count", kind: "integer" }] },
+  { id: "linalg.matrix.length-dimensions", expression: /^data length differs from size of matrix: \[(\d+) != (\d+) x (\d+)\]$/, placeholders: [{ name: "value", kind: "integer" }, { name: "count", kind: "integer" }, { name: "total", kind: "integer" }] },
+  { id: "linalg.bind.rows-length-mismatch", expression: /^number of rows of result is not a multiple of vector length \(arg (\d+)\)$/, placeholders: [{ name: "iteration", kind: "integer" }] },
+  { id: "linalg.bind.columns-length-mismatch", expression: /^number of columns of result is not a multiple of vector length \(arg (\d+)\)$/, placeholders: [{ name: "iteration", kind: "integer" }] },
+  { id: "models.contrasts.variable-absent", expression: /^variable '([^']+)' is absent, its contrast will be ignored$/, placeholders: [{ name: "parameter", kind: "identifier" }] },
+  { id: "models.warning.prefixed", expression: /^(?!glm\.fit:|glmer:|Warning:|spline(?:fun)?: first and last y values differ)([A-Za-z][A-Za-z0-9_.]*): (?!Model failed to converge with max\|grad\| = )([\s\S]+)$/, placeholders: [{ name: "variable", kind: "identifier" }, { name: "message", kind: "warning" }] },
+  { id: "models.clm.gradient-nonconvergence", expression: /^Model failed to converge with max\|grad\| = ([^ ]+) \(tol = ([^)]+)\)$/, placeholders: [{ name: "value", kind: "numeric-text" }, { name: "ratio", kind: "numeric-text" }] },
+  { id: "models.sandwich.hc-singular-hat-values", expression: /^(HC[0-5]) covariances become \(close to\) singular if hat values are \(close to\) (.+) as for observation\(s\) (.+)$/, placeholders: [{ name: "type", kind: "identifier" }, { name: "value", kind: "numeric-text" }, { name: "observations", kind: "list" }] },
+  { id: "models.sandwich.hc-unstable-hat-values", expression: /^(HC[0-5]) covariances are numerically unstable for hat values close to (.+) \(and undefined if exactly \2\) as for observation\(s\) (.+)$/, placeholders: [{ name: "type", kind: "identifier" }, { name: "value", kind: "numeric-text" }, { name: "observations", kind: "list" }] },
+  { id: "models.lmer.zero-eigenvalues", expression: /^Model may not have converged with (\d+) eigenvalues close to zero: (.+)$/, placeholders: [{ name: "count", kind: "integer" }, { name: "message", kind: "text" }] },
+  { id: "models.lmer.zero-eigenvalue", expression: /^Model may not have converged with (\d+) eigenvalue close to zero: (.+)$/, placeholders: [{ name: "count", kind: "integer" }, { name: "message", kind: "text" }] },
+  { id: "models.rq.non-positive-fis", expression: /^(\d+) non-positive fis$/, placeholders: [{ name: "count", kind: "integer" }] },
+  { id: "models.rlm.deterministic-search-incomplete", expression: /^deterministic S search examined (\d+) of (\d+) elemental subsets; a high-breakdown start is not certified$/, placeholders: [{ name: "fields", kind: "integer" }, { name: "total", kind: "integer" }] },
+  { id: "meta.observations-dropped-missing", expression: /^(\d+) observation\(s\) dropped due to missing values$/, placeholders: [{ name: "count", kind: "integer" }] },
+  { id: "timeseries.ets.frequency-too-high", expression: /^I can't handle data with frequency greater than (\d+)\. Seasonality will be ignored\. Try stlf\(\) if you need seasonal forecasts\.$/, placeholders: [{ name: "count", kind: "integer" }] },
+  { id: "htest.mcreg.resampling-x-identical", expression: /^Resampling ([A-Za-z][A-Za-z0-9]*) regression: all x coordinates in subsample identical - regression coefficients undetermined!$/, placeholders: [{ name: "method", kind: "identifier" }] },
+  { id: "htest.mcreg.resampling-x-or-y-identical", expression: /^Resampling ([A-Za-z][A-Za-z0-9]*) regression: x or y coordinates of all data points in subsample identical - regression coefficients undetermined!$/, placeholders: [{ name: "method", kind: "identifier" }] },
+  { id: "multivariate.lda.empty-group", expression: /^group ([^‘’]+) is empty$/, placeholders: [{ name: "group", kind: "identifier" }] },
+  { id: "models.aov-ez.singular-error-ssp", expression: /^The error SSP matrix of (.+) is (.+) \(or at the rounding level of the data\): no sphericity corrections \(the p-values are uncorrected\)$/, placeholders: [{ name: "term", kind: "text" }, { name: "value", kind: "numeric-text" }] },
+  { id: "linalg.kappa.norm-fallback", expression: /^norm="([^"]+)" not available here; using norm="1"$/, placeholders: [{ name: "norm", kind: "identifier" }] },
+  { id: "descriptive.medpolish.nonconvergence-iterations", expression: /^medpolish\(\) did not converge in (\d+) iterations$/, placeholders: [{ name: "count", kind: "integer" }] },
+  { id: "multivariate.cmdscale.insufficient-positive-eigenvalues", expression: /^only (\d+) of the first (\d+) eigenvalues are > (\d+)$/, placeholders: [{ name: "count", kind: "integer" }, { name: "total", kind: "integer" }, { name: "value", kind: "integer" }] },
+  { id: "meta.discomb.components-not-identifiable", expression: /^The following components are not uniquely identifiable: (.+)$/, placeholders: [{ name: "names", kind: "list" }] },
+  { id: "numerics.integrate.not-converged-iterations", expression: /^_NOT_ converged in (\d+) iterations$/, placeholders: [{ name: "count", kind: "integer" }] },
+  { id: "distributions.multivariate.corr-and-sigma", expression: /^both '([^']+)' and '([^']+)' specified: ignoring '([^']+)'$/, placeholders: [{ name: "first", kind: "identifier" }, { name: "second", kind: "identifier" }, { name: "ignored", kind: "identifier" }] },
+  { id: "htest.polyserial.y-fewer-than-two-levels", expression: /^y has fewer than (\d+) levels$/, placeholders: [{ name: "count", kind: "integer" }] },
+  { id: "multivariate.princomp.x-and-covmat", expression: /^both '([^']+)' and '([^']+)' were supplied: '([^']+)' will be ignored$/, placeholders: [{ name: "first", kind: "identifier" }, { name: "second", kind: "identifier" }, { name: "ignored", kind: "identifier" }] },
+  { id: "models.rlm.minimum-c", expression: /^'([^']+)' must be at least (.+) and has been ignored$/, placeholders: [{ name: "argument", kind: "identifier" }, { name: "value", kind: "numeric-text" }] },
+  { id: "meta.rma-glmm.model-not-relevant", expression: /^Argument '([^']+)' not relevant for this outcome measure\.$/, placeholders: [{ name: "argument", kind: "identifier" }] },
+  { id: "meta.rma-glmm.experimental-measure", expression: /^The use of this '([^']+)' is experimental - treat results with caution\.$/, placeholders: [{ name: "measure", kind: "identifier" }] },
+  { id: "meta.rma.mv.v-not-positive-definite", expression: /^'([^']+)' appears to be not positive definite\.$/, placeholders: [{ name: "matrix", kind: "identifier" }] },
+  { id: "timeseries.structts.optim-convergence-problem", expression: /^possible convergence problem: '([^']+)' gave code = (\d+) and message ‘(.+)’$/, placeholders: [{ name: "method", kind: "identifier" }, { name: "code", kind: "integer" }, { name: "message", kind: "text" }] },
+  { id: "numerics.integrate.not-converged-one-iteration", expression: /^_NOT_ converged in (\d+) iteration$/, placeholders: [{ name: "count", kind: "integer" }] },
+  { id: "descriptive.medpolish.nonconvergence-one-iteration", expression: /^medpolish\(\) did not converge in (\d+) iteration$/, placeholders: [{ name: "count", kind: "integer" }] },
+  { id: "timeseries.nsdiffs.frequency-too-low", expression: /^I can't handle data with frequency less than (\d+)\. Seasonality will be ignored\.$/, placeholders: [{ name: "count", kind: "integer" }] },
+  { id: "smoothing.spline.endpoint-y-mismatch", expression: /^(spline|splinefun): first and last y values differ - using y\[(\d+L?)\] for both$/, placeholders: [{ name: "function", kind: "identifier" }, { name: "index", kind: "text" }] },
+  { id: "meta.escalc.large-smd", expression: /^One or more SMD values are unusually large \(i\.e\., abs\(yi\) > (.+)\)\.\nMaybe SEs were used in place of SDs to compute them\?$/, placeholders: [{ name: "value", kind: "numeric-text" }] },
+  { id: "smoothing.supsmu.nonfinite-observations-deleted", expression: /^(\d+) observations with NAs, NaNs and\/or Infs deleted$/, placeholders: [{ name: "count", kind: "integer" }] },
 ];
 
 export function warningPatternMatchCountForTest(message: string): number {
@@ -940,6 +1083,8 @@ function translatePatternWithPatterns(
   patterns: readonly WarningPattern[],
 ): string {
   if (dictionary === undefined) return message;
+  const exactId = warningIds.get(message);
+  if (exactId !== undefined) return dictionary[exactId] ?? message;
   const matches = patterns.filter((pattern) => pattern.expression.test(message));
   if (matches.length !== 1) return message;
   const pattern = matches[0]!;
@@ -952,8 +1097,10 @@ function translatePatternWithPatterns(
     const value = match[i + 1]!;
     if (placeholder.kind === "integer" && !/^[+-]?\d+$/.test(value)) return message;
     if (placeholder.kind === "numeric-text" && !/^[ \t]*[+-]?(?:(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|Inf(?:inity)?|NaN)[ \t]*$/.test(value)) return message;
-    if ((placeholder.kind === "identifier" || placeholder.kind === "cell-location" || placeholder.kind === "list" || placeholder.kind === "encoding") && value.length === 0) return message;
-    translated = translated.split(`{${placeholder.name}}`).join(value);
+    if ((placeholder.kind === "identifier" || placeholder.kind === "cell-location" || placeholder.kind === "list" || placeholder.kind === "encoding" || placeholder.kind === "warning") && value.length === 0) return message;
+    const replacement = placeholder.kind === "warning" ? translatePatternWithPatterns(value, dictionary, patterns) : value;
+    if (pattern.id === "models.warning.prefixed" && placeholder.kind === "warning" && replacement === value) return message;
+    translated = translated.split(`{${placeholder.name}}`).join(replacement);
   }
   return translated;
 }

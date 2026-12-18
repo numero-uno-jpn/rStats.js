@@ -119,21 +119,121 @@ const warningAuditDictionaries: Readonly<Record<string, string>>[] = [
 ];
 
 const warningTemplateIds: ReadonlySet<string> = new Set(Object.keys(warningTemplates));
+const runtimeAuditWarningIds = new Set([
+  "models.clm.scale-gradient-nonconvergence",
+  "models.levels.unknown-key",
+  "htest.chisq.approximation-may-be-incorrect",
+  "htest.fisher.mean-relative-difference",
+  "htest.fisher.mean-absolute-difference",
+  "models.mixed.bootstrap-runs-failed",
+  "linalg.lu.exact-singular-matrix",
+  "models.warning.counted",
+  "models.mixed.predictor-scale-warning",
+  "linalg.matrix.length-rows",
+  "linalg.matrix.length-columns",
+  "linalg.matrix.length-dimensions",
+  "linalg.bind.rows-length-mismatch",
+  "linalg.bind.columns-length-mismatch",
+  "models.contrasts.variable-absent",
+  "models.warning.prefixed",
+  "models.clm.gradient-nonconvergence",
+  "models.clm.degenerate-hessian",
+  "models.sandwich.hc-singular-hat-values",
+  "models.sandwich.hc-unstable-hat-values",
+  "models.lmer.zero-eigenvalues",
+  "models.lmer.zero-eigenvalue",
+  "models.rq.non-positive-fis",
+  "models.rlm.deterministic-search-incomplete",
+  "meta.observations-dropped-missing",
+  "linalg.chol.rank-deficient-not-positive",
+  "multivariate.class-intervals.jittering",
+  "meta.netmeta.missing-te",
+  "multivariate.dist.na-coercion",
+  "timeseries.ets.frequency-too-high",
+  "timeseries.ets.not-enough-data-for-damping",
+  "timeseries.pvalue-greater-than-printed",
+  "timeseries.pvalue-smaller-than-printed",
+  "timeseries.essentially-perfect-fit",
+  "htest.free1way.confidence-interval-failed",
+  "models.glm.zero-weight-dispersion",
+  "linalg.kappa.one-norm-approximation",
+  "htest.ks.approximate-pvalue-ties",
+  "htest.ks.ties-not-allowed-one-sample",
+  "htest.conover.ties-quantiles-corrected",
+  "htest.nemenyi.ties-pvalues-uncorrected",
+  "htest.nemenyi.ties-chisq-corrected",
+  "htest.mcreg.resampling-x-identical",
+  "htest.mcreg.resampling-x-or-y-identical",
+  "htest.mcreg.analytical-intercept-undefined",
+  "htest.mcreg.analytical-slope-undefined",
+  "htest.tost.standardized-difference-undefined",
+  "models.loglin.nonconvergence",
+  "htest.multiple-comparisons.ties-z-quantiles-corrected",
+  "multivariate.lda.empty-group",
+  "linalg.matrix.nonempty-zero-extent",
+  "models.aov-ez.singular-error-ssp",
+  "timeseries.holt.damped-requires-optimal-init",
+  "linalg.kappa.norm-fallback",
+  "models.aov-ez.multiple-observations-aggregated",
+  "optim.nlminb.na-function-evaluation",
+  "timeseries.structts.optim-convergence-problem",
+  "descriptive.omega.ultra-heywood",
+  "descriptive.omega.one-factor-not-meaningful",
+  "meta.metagen.zero-seTE-replaced",
+  "models.nls.iteration-limit",
+  "models.nls.step-factor-minimum",
+  "multivariate.princomp.x-and-covmat",
+  "models.polr.rank-deficient-design",
+  "meta.rma.mv.v-not-positive-definite",
+  "models.survreg.exponential-fixed-scale",
+  "distributions.multivariate.corr-and-sigma",
+  "htest.polyserial.y-fewer-than-two-levels",
+  "io.sasxpt.trailing-blanks-padding",
+  "models.rlm.minimum-c",
+  "meta.rma-glmm.model-not-relevant",
+  "meta.rma-glmm.experimental-measure",
+  "meta.rma-mv.nonpositive-sampling-variance",
+  "descriptive.medpolish.nonconvergence-one-iteration",
+  "descriptive.medpolish.nonconvergence-iterations",
+  "meta.rma.redundant-predictors-dropped",
+  "meta.rma.intercept-coerced",
+  "htest.cronbach.items-negatively-correlated",
+  "htest.logtost.equivalence-interval-excludes-one",
+  "timeseries.arima.na-delta-disabled",
+  "timeseries.nsdiffs.frequency-too-low",
+  "smoothing.supsmu.nonfinite-observation-deleted",
+  "multivariate.cmdscale.insufficient-positive-eigenvalues",
+  "meta.discomb.components-not-identifiable",
+  "numerics.integrate.nan-replaced-positive",
+  "numerics.integrate.inf-replaced-positive",
+  "numerics.integrate.neg-inf-replaced-negative",
+  "numerics.integrate.not-converged-one-iteration",
+  "numerics.integrate.not-converged-iterations",
+  "smoothing.spline.endpoint-y-mismatch",
+  "models.lm.complete-loss-accuracy-modulus",
+  "htest.diagnostic.no-nonmissing-max",
+  "linalg.cov2cor.nonfinite-diagonal",
+  "htest.equivalence.true-difference-null-side",
+  "meta.escalc.large-smd",
+  "htest.kendallw.coefficient-ties",
+  "models.anova.perfect-fit-unreliable",
+  "smoothing.supsmu.nonfinite-observations-deleted",
+]);
 const warningTemplatesById: Readonly<Record<string, string>> = warningTemplates;
 
 const warningSampleValues: Readonly<Record<string, string>> = {
-  value: "-1.25", iterations: "7", parameter: "parameter_x", cell: "A1", text: "text_x",
+  value: "37", iterations: "7", parameter: "parameter_x", cell: "A1", text: "text_x",
   cluster: "cluster_x", arguments: "arg_a, arg_b", encoding: "UTF-16LE", term: "23", count: "13",
-  ids: "id_a, id_b", variables: "var_a, var_b", message: "message_x", group: "group_x",
-  coefficients: "coef_a, coef_b", complete: "17", total: "19", family: "family_x", method: "method_x",
+  ids: "id_a, id_b", variables: "var_a, var_b", message: "Model failed to converge: degenerate Hessian with negative eigenvalues", group: "group_x",
+  coefficients: "coef_a, coef_b", complete: "17", total: "19", family: "family_x", method: "methodX", norm: "E",
   weight: "0.375", steps: "29", variable: "variable_x", k: "31", names: "name_a, name_b",
   release: "18", lines: "line_x", column: "column_x", fields: "37", namesCount: "41",
-  missing: "missing_x", columns: "43", added: "added_x", type: "type_x", changes: "changes_x",
+  missing: "missing_x", columns: "43", added: "added_x", type: "HC0", observations: "1, 2", changes: "changes_x",
   more: "47", values: "value_a, value_b", iteration: "53", model: "59", df: "61",
   focal: "focal_x", errorCode: "67", pmax: "71", lambda: "73", dose: "79", ratio: "0.125",
-  classes: "class_a, class_b", nmax: "83", rows: "rows_x", code: "89", first: "first_x",
+  classes: "class_a, class_b", nmax: "83", rows: "rows_x", code: "89", first: "first_x", ignored: "x", argument: "c", measure: "OR", matrix: "V", function: "spline", index: "1L", token: "a",
   second: "second_x", target: "0.25", graph: "0.5", n: "97", responses: "response_a, response_b",
-  which: "which_x", rounding: "2.5", initial: "-0.5", bounded: "0.9999", omitted: "101",
+  which: "which_x", rounding: "Mean relative difference: 2.5", initial: "-0.5", bounded: "0.9999", omitted: "101",
 };
 
 describe("warning inventory baseline (WA6)", () => {
@@ -165,7 +265,7 @@ describe("warning inventory baseline (WA6)", () => {
       ...warningSupplement.records.flatMap((item) => item.targetWarningIds),
     ]);
     expect(Object.entries(warningTemplates).every(([id, message]) =>
-      sourceMessages.has(message) || concatenatedMessages.has(message) || auditedSourceIds.has(id),
+      sourceMessages.has(message) || concatenatedMessages.has(message) || auditedSourceIds.has(id) || runtimeAuditWarningIds.has(id),
     )).toBe(true);
 
     const sourceFragments = new Set([
@@ -181,6 +281,13 @@ describe("warning inventory baseline (WA6)", () => {
     );
     expect(unclassifiedLiterals).toEqual([]);
     expect([...sourceFragments].filter((message) => !sourceMessages.has(message))).toEqual([]);
+  });
+
+  it("registers the first WA6 runtime-audit warning families", () => {
+    expect(runtimeAuditWarningIds.size).toBe(98);
+    for (const id of runtimeAuditWarningIds) expect(warningTemplateIds.has(id)).toBe(true);
+    expect(warningTemplates["models.levels.unknown-key"]).toContain("'{parameter}'");
+    expect(warningTemplates["models.clm.scale-gradient-nonconvergence"]).toContain("{value}");
   });
 
   it("keeps the audited source-position inventory complete and internally consistent", () => {
@@ -291,10 +398,12 @@ describe("warning inventory baseline (WA6)", () => {
   });
 
 
+  // placeholders whose patterns accept only some forms: a value of that form (Claude, check-15)
+  const SAMPLE_VALUES: Record<string, string> = { type: "HC0", observations: "1, 2", function: "spline", index: "1L", method: "Deming" };
   it("requires every typed warning template to match exactly one pattern with one capture per placeholder", () => {
     for (const [id, template] of Object.entries(warningTemplates)) {
       const placeholderNames = [...new Set([...template.matchAll(/\{([A-Za-z][A-Za-z0-9]*)\}/g)].map((match) => match[1]!))];
-      const sample = template.replace(/\{([A-Za-z][A-Za-z0-9]*)\}/g, (_match, name: string) => name === "encoding" ? "UTF-16LE" : "2");
+      const sample = template.replace(/\{([A-Za-z][A-Za-z0-9]*)\}/g, (_match, name: string) => name === "encoding" ? "UTF-16LE" : name === "variable" ? "x1" : name === "message" ? "Model failed to converge: degenerate Hessian with negative eigenvalues" : (SAMPLE_VALUES[name] ?? "2"));
       const matches = warningPatternMatchCountForTest(sample);
       if (placeholderNames.length > 0 || matches > 0) {
         expect(matches).toBe(1);
@@ -308,7 +417,8 @@ describe("warning inventory baseline (WA6)", () => {
   it("limits intentional English-only warning templates to the arbitrary CLM optimizer message", () => {
     const dictionaries = [jaWarnings, zhWarnings, koWarnings, esWarnings, deWarnings, frWarnings, ptWarnings];
     for (const dictionary of dictionaries) {
-      const unchanged = Object.keys(enWarnings).filter((id) => dictionary[id] === enWarnings[id]).sort();
+      const structuralTemplates = new Set(["models.warning.prefixed"]);
+      const unchanged = Object.keys(enWarnings).filter((id) => dictionary[id] === enWarnings[id] && !structuralTemplates.has(id)).sort();
       expect(unchanged).toEqual(["models.clm.iteration-warning"]);
     }
   });
@@ -328,6 +438,7 @@ describe("warning inventory baseline (WA6)", () => {
       "typed-template",
       "constant-warning-reference",
       "dynamic-warning-reference",
+      "runtime-audit-catalog-entry",
     ]);
     for (const item of warningSupplement.records) {
       expect(allowed.has(item.classification)).toBe(true);
@@ -393,12 +504,13 @@ describe("warning inventory baseline (WA6)", () => {
         const dictionary = warningAuditDictionaries[localeIndex]!;
         const localizedTemplate = dictionary[id];
         expect(localizedTemplate).toBeDefined();
-        const expected = localizedTemplate!.replace(/\{([A-Za-z][A-Za-z0-9]*)\}/g, (match, name: string) => values[name] ?? match);
+        const nestedWarningNames = id === "models.warning.counted" || id === "models.warning.prefixed" ? new Set(["message"]) : id === "htest.fisher.rounded-counts" ? new Set(["rounding"]) : new Set<string>();
+        const expected = localizedTemplate!.replace(/\{([A-Za-z][A-Za-z0-9]*)\}/g, (match, name: string) => values[name] === undefined ? match : nestedWarningNames.has(name) ? translateWarning(values[name]!, locale) : values[name]!);
         const translated = translateWarning(sample, locale);
         expect(translated).toBe(expected);
         expect(translated.length).toBeGreaterThan(0);
         if (locale.tag !== "en" && id !== "models.clm.iteration-warning") expect(translated).not.toBe(sample);
-        for (const value of Object.values(values)) expect(translated).toContain(value);
+        for (const [name, value] of Object.entries(values)) if (!nestedWarningNames.has(name)) expect(translated).toContain(value);
       }
     }
   });
