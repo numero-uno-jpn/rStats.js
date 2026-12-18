@@ -319,3 +319,17 @@ The locale values were copied directly from `FormatLocale.labels.pseudoRSquared`
 The explicit label `adjRSquared` was not previously represented as a selected concept. `src/models/lm.ts` calculates `LmResult.adjRSquared` as `1 - (1 - R²) × ((n - d) / dfResidual)`, where `d` is 1 when an intercept is present and 0 otherwise; `n` counts rows with nonzero weight and `dfResidual = n - rank`. The ordinary R² uses the model's weighted or unweighted sums of squares as appropriate. With an intercept-only model, the implementation returns 0 for both R² measures, as R does.
 
 Added the concept with all seven exact locale values and the implementation-specific formula. The definition distinguishes adjusted R-squared from pseudo-R-squared measures, whose formulas depend on the model family. No locale dictionary or runtime source changed.
+
+
+## Core meta-analysis labels: I², tau², QE, QM, yi, and vi
+
+A source review of `src/meta/metagen.ts` and `src/models/metaAnalysis.ts` identified six important meta-analysis result fields whose existing labels were not yet represented as concepts.
+
+- **I²:** `heterogeneityIntervals()` defines the Higgins–Thompson measure. `metagen()` returns it as a proportion in [0, 1], using max(0, (Q − (k − 1)) / Q). `rma()` returns I² as a percentage; fixed/equal-effects fits use the QE/df form, while random-effects fits use a tau²-based estimator. The glossary explicitly warns that the same label has different numeric scales across these result families.
+- **tau²:** the estimated between-study variance of true effects. It is distinct from tau (the between-study standard deviation) and vi (the within-study sampling variance); the estimator is selected by `methodTau`.
+- **QE:** the residual heterogeneity statistic in meta-regression, tested against a chi-squared reference with k − p degrees of freedom; QEp is its upper-tail p-value.
+- **QM:** the omnibus Wald statistic for the moderator coefficients, excluding the intercept. Its reference is chi-squared for z tests and F for t/Knapp–Hartung tests; QMp is the p-value.
+- **yi:** the vector of study-level effect estimates. Ratio measures such as odds ratios and risk ratios are stored on the log scale; yi is not necessarily a standardized effect size.
+- **vi:** the sampling variance paired with each yi estimate, used in inverse-variance weighting. It is not the raw outcome variance and is distinct from tau².
+
+Added all six concepts with their exact `FormatLocale.labels` keys and current locale values. No locale dictionaries or runtime code changed.
