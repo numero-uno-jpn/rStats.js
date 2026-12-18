@@ -9,7 +9,7 @@
     "records": 537,
     "withDOI": 414,
     "withPMID": 89,
-    "withISBN": 63,
+    "withISBN": 64,
     "withJapaneseNotes": 537,
     "linkedToApi": 434
   },
@@ -13876,7 +13876,10 @@
       ],
       "sourceFiles": [
         "src/descriptive/omega.ts"
-      ]
+      ],
+      "identifiers": {
+        "ISBN": "0-8058-3075-8"
+      }
     },
     {
       "id": "mcgraw_wong1996",
