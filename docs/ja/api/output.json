@@ -47,7 +47,7 @@
   "FormatOptions.backtransf#@deprecated": {
     "hash": "713d9ec6b422",
     "en": "Alias for `exponentiate`: `true` means `\"auto\"`, `false` means `\"never\"`. Cannot be combined with `exponentiate`.",
-    "ja": "`exponentiate` の別名です。`true` は `\"auto\"``、`false` は `\"never\"` を意味します。`exponentiate` と同時には指定できません。"
+    "ja": "`exponentiate` の別名です。`true` は `\"auto\"`、`false` は `\"never\"` を意味します。`exponentiate` と同時には指定できません。"
   },
   "FormatOptions.digits#summary": {
     "hash": "fadfad5338ed",
