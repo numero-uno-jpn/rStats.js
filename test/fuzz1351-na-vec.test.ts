@@ -27,8 +27,9 @@ const JAC = (p: number[]): number[] => [p[0]! ** 2, p[0]! * p[1]!, Math.sin(p[1]
 const flat = (m: readonly (readonly number[])[]): number[] => m.flat();
 const byCols = (m: readonly (readonly number[])[]): number[] => (m.length === 0 ? [] : m[0]!.flatMap((_, j) => m.map((r) => r[j]!)));
 const at = (y: readonly number[], idx: number[]): number[] => idx.map((k) => y[k - 1]!);
-// (tau2 is iterated: REML to R's tolerance)
-const META_OPT: CompareOptions = { ...OPT, fieldTol: { tau2: 1e-5 } };
+// (tau2 is iterated: REML to R's tolerance; the random effect follows it: metafor's REML stops at an absolute change
+// of 1e-5 in tau2, rStats.js at the maximum, D0829, up to 2e-5 relative in these cases)
+const META_OPT: CompareOptions = { ...OPT, fieldTol: { tau2: 1e-5, random: 1e-4 } };
 const meta = (m: Any): Fields => ({ common: [m["TE.common"], m["seTE.common"]], random: [m["TE.random"], m["seTE.random"]], tau2: m.tau2, k: m.k });
 const naLast = (o: Any): Any => (o.naLast === undefined ? {} : { naLast: o.naLast === true ? "last" : o.naLast === false ? "first" : o.naLast });
 const form = (raw: In): string => (raw.form as string | undefined) ?? "default";
@@ -206,7 +207,8 @@ const CALLS: Record<string, FuzzCall> = {
   metagen: c((i) => meta(A.metagen(i.te, i.se)), META_OPT),
   metabin: c((i) => meta(A.metabin(i.e1, i.n1, i.e2, i.n2)), META_OPT),
   metacont: c((i) => meta(A.metacont(i.n1, i.m1, i.sd1, i.n2, i.m2, i.sd2)), META_OPT),
-  metaprop: c((i) => meta(A.metaprop(i.e1, i.n1)), META_OPT),
+  // (R's metaprop defaults to the GLMM, rStats.js's metapropGlmm)
+  metaprop: c((i) => meta(A.metapropGlmm(i.e1, i.n1)), META_OPT),
   metamean: c((i) => meta(A.metamean(i.n1, i.m1, i.sd1)), META_OPT),
   metarate: c((i) => meta(A.metarate(i.e1, i.ti1)), META_OPT),
   metacor: c((i) => meta(A.metacor(i.r, i.n1)), META_OPT),
@@ -238,9 +240,20 @@ const KNOWN: KnownFuzz[] = [
   })),
   { fn: "lowess", when: weThrow(/'y' contains missing values/), reason: "D1424 (r-fails): R's lowess does not smooth with an NA in y; rStats.js stops" },
   { fn: "loess.smooth", when: (c) => place(c) === "keep2", reason: "D1424 (r-fails): loess.smooth on two values returns zeros (\"span too small\"); rStats.js fits them" },
-  ...["metagen", "metabin", "metacont", "metaprop", "metamean", "metarate", "metacor", "metainc", "escalc"].map((fn): KnownFuzz => ({
-    fn, when: weThrow(/finite|lie in|invalid means|no study|must exceed/), reason: "D1425: meta leaves out studies with a missing value (escalc gives NA); rStats.js stops, as rma (D1335)",
+  // (1.47.0: the meta functions leave out a study with a missing value, as meta; before, an error)
+  ...([["metabin", "metabin", "n1"], ["metainc", "metainc", "ti1"]] as const).map(([fn, f, size]): KnownFuzz => ({
+    fn,
+    when: (c) => {
+      // checked: rStats.js's pooled values are those of the studies without a missing value (NaN when none is left)
+      const e1 = nums(c.input.e1), n = nums(c.input[size]), keep = e1.map((v, i) => !Number.isNaN(v) && !Number.isNaN(n[i]!));
+      const ours = A[f](...(fn === "metabin" ? [c.input.e1, c.input.n1, c.input.e2, c.input.n2] : [c.input.e1, c.input.ti1, c.input.e2, c.input.ti2]).map(nums));
+      if (!keep.includes(true)) return Number.isNaN(ours["TE.common"]);
+      const sub = A[f](...(fn === "metabin" ? [c.input.e1, c.input.n1, c.input.e2, c.input.n2] : [c.input.e1, c.input.ti1, c.input.e2, c.input.ti2]).map((v) => nums(v).filter((_, i) => keep[i])));
+      return e1.some((v, i) => Number.isNaN(v) && !Number.isNaN(n[i]!)) && Object.is(ours["TE.common"], sub["TE.common"]) && Object.is(ours["seTE.common"], sub["seTE.common"]);
+    },
+    reason: "D1425: meta's Mantel-Haenszel sums leave out a missing event count term by term, so that the study is in the other sum (no events counted); rStats.js leaves the study out of both",
   })),
+  { fn: "metaprop", when: (c) => rErr(c, /'n' must be a positive integer|'x' must be nonnegative/), reason: "D1425: meta's metaprop stops on a missing n; rStats.js leaves the study out, as for a missing event count" },
   { fn: "log_TOST", when: (c) => rErr(c, /missing value where/), reason: "D1426 (r-fails): TOSTER's log_TOST stops on any missing value; rStats.js leaves them out as tTOST" },
   { fn: "barylag", when: (c) => rErr(c, /missing value where/), reason: "D1426 (r-fails): pracma's barylag stops on a missing node; rStats.js returns NaN" },
   ...["nlminb", "hessian", "jacobian"].map((fn): KnownFuzz => ({ fn, when: weThrow(/missing value in 'start'|is NaN/), reason: "D1427: R returns NA (nlminb: objective Inf) at a missing starting point; rStats.js stops" })),

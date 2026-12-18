@@ -20,11 +20,11 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (120)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (395)
+- [R の誤り](#r-bug) (121)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (397)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (225)
 - [意図的な違い](#design-choice) (636)
-- [R に合わせた挙動](#matched) (53)
+- [R に合わせた挙動](#matched) (54)
 - [対応していないもの](#unsupported) (34)
 - [補足](#note) (32)
 - [付録 A: 補足と参照](#appendix-a)
@@ -201,6 +201,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0962 | 1.34.0 | 平均 0 の研究がある `sm: "ROM"` の `metacont` と `sm: "MLN"` の `metamean` | meta はその研究に TE -Inf・重み 0 を与えますが、k には数えます。Q の自由度と tau2 はその研究を除くのに、予測区間の自由度 (k - 1)、Hartung-Knapp の自由度と尺度 (k - 1 で割る)、部分群の df.Q.w は数え、trimfill は止まります ("NA/NaN/Inf in foreign function call")。rStats.js はその研究を k に数えない (k が 1 少ない) ので、予測区間と Hartung-Knapp の区間はその研究を除いたメタ分析のものになります (Q・tau2・併合値は R と同じ)。 | R: meta; R の誤り: 確定; 報告: R064 |
 | D1025 | 1.34.1 | `rma(yi, vi, mods = x, intercept = FALSE)` | **R:** QE がモデルの Pearson 残差の二乗和にならない: yi = (0.7372, 0.2152)、vi = (0.02769, 0.03306)、x = (1.38, −2.21) で 0.2368 (当てはめ値 b x、b = 0.10325 の残差では 18.719)。QEp・I2・H2 と QE に基づく推定量 (DL・HS・HSk) もずれる (残差が大きいのに tau2 0)<br>**rStats.js:** QE = sum((yi − x b)² / vi) = 18.719 (R 自身の Pearson 残差の二乗和) | R: R 本体; R の誤り: 確定 |
 | D1064 | 1.35.0 | GEN の 1 列の rma.mv の AIC | (`rmaMv`、1.35.0): rmaMv は推定したパラメータを数えます。metafor は 1 列の GEN の項 (<code>~ 0 + x &#124; outer</code>) で 1 つ多く数えます (p = 2・tau2 固定で 3)。 | R: metafor; R の誤り: 疑い |
+| D1496 | 1.47.0 | 度数が欠測のときの meta の Mantel-Haenszel 推定値 | (`metabin`・`metainc`、1.47.0): meta の Mantel-Haenszel の和は、和ごとに欠測の項を除くので、一方の群の度数だけが欠測の研究 (他方の群の度数と標本の大きさまたは時間はある) はもう一方の和に残ります。`metabin(e1 = c(12, NA, 20, 5, 15), n1 = c(100, 80, 150, 60, 120), e2 = c(18, 10, 25, 9, 14), n2 = c(100, 85, 150, 62, 118))` の共通効果の対数リスク比は k = 4 で -0.37595 ですが、残りの 4 研究だけの metabin は -0.23881 です。e1 がすべて欠測なら推定値は -Inf です。metainc も同じです (IRR と IRD)。このときその研究の共通効果の重みはもう一方の和の項 (時間が欠測なら NA) で、Q.Cochrane の Q、metainf (e1[3] が欠測のとき、1 番目の研究を除いた値が -0.715。使った研究だけなら -0.147)、metacum にも誤りが及びます。rStats.js はその研究を両方の和から除きます。推定値は欠測のない研究だけの meta の値 (-0.23881) で、その研究の重みは 0 です。experiments/w147/w1num2/01-meta-missing.R、experiments/w147/w1num2/01b-meta-mh-subsets.R。 | R: meta; R の誤り: 疑い |
 
 <a id="r-bug-estimated-marginal-means"></a>
 
@@ -717,6 +718,8 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1333 | 1.35.1 | R の当てはめが失敗する場合の baujat | (`baujat`, 1.35.1): 研究が 1 つのとき、meta の baujat は停止します (metagen の "Nothing calculated" の後、"'x' and 'y' lengths differ")。その下の当てはめは、アンダーフローする標準誤差 ("non-positive sampling variances")、PM 推定量の探索 ("Value of 'tau2.max' too low")、または外れ値のある 1e8 付近の効果での REML の Fisher スコアリング ("did not converge") で失敗します。rStats.js は座標を返します。 | R: meta |
 | D1340 | 1.35.1 | 失敗する metafor の当てはめ | (glm に基づくモデルの `rma`、`rmaMv`; 1.35.1): metafor の等効果の glm の当てはめは停止し ("0 (non-NA) cases"、"Cannot fit FE model"、"NA/NaN/Inf in foreign function call": PR と RD の恒等リンク、小標本)、その nlminb は収束せず (rel.tol 1e-12、iter.max 1000 でも: 小標本、定数のデータ、または 1e±150 の尺度)、または NaN の係数を返します (尺度 2^-20 での 0 の固定成分)。rStats.js の当てはめは収束します。 | R: metafor |
 | D1346 | 1.35.1 | 多群研究の対比が欠測の netmeta | (`netmeta`, 1.35.1): R は内部で失敗します ("object 'allstudies' not found")。rStats.js は 2 群研究と同じく、netmeta の警告つきでその対比を除外します。 | R: netmeta |
+| D1497 | 1.47.0 | 標本の大きさが欠測の metaprop | (`metaprop`・`metapropGlmm`、1.47.0): meta の metaprop は事象の数が欠測の研究を除きますが (GLMM では metafor の注記つき)、標本の大きさが欠測だと止まります ("'n' must be a positive integer >= 'x'"。事象の数も欠測なら "'x' must be nonnegative and integer")。逆分散法でも GLMM でも同じです。rStats.js は事象の数が欠測のときと同じくその研究を除きます。experiments/w147/w1num2/01-meta-missing.R、experiments/fuzz1351-na-vec.R。 | R: meta, metafor |
+| D1499 | 1.47.0 | 欠測の研究のあるメタ分析の baujat | (`baujat`、1.47.0): meta の baujat は、欠測値のために除いた研究のある当てはめで止まります ("invalid 'pos' value"。極端な尺度では "singular matrix 'a' in solve")。metagen でも metabin でも同じです。rStats.js は使った研究の座標を返し、それは欠測の研究を除いた当てはめの R の baujat と一致します。experiments/w147/w1num2/01c-baujat.R、experiments/fuzz1351-tests-Cmeta (ケース 1・21・32・51)。 | R: meta |
 
 <a id="r-fails-estimated-marginal-means"></a>
 
@@ -1798,7 +1801,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1058 | 1.35.0 | clubSandwich の robust | (`robustRma` の `clubSandwich`、1.35.0): CR2 推定量 (Pustejovsky and Tipton 2018)、Satterthwaite の自由度、HTZ 検定は rStats.js が自分で計算します。metafor が呼ぶ clubSandwich パッケージは参照のイメージにありません。計算は clubSandwich の手順の説明と論文の恒等式 (CR2 の行列が作業モデルの下で厳密に不偏、自由度が正確なモーメント) で確かめました。クラスタ内の分散が等しい所と 1 推定値のクラスタでは sandwich のvcovCL(type = "HC2") と一致し、そうでない所では sandwich の重み付きの HC2 が別の推定量 (作業モデルの下で不偏でない)のため違います (例で 1 %)。 | R: metafor, sandwich |
 | D1061 | 1.35.0 | rma.mv の空間の range は複数の初期値から | (`rmaMv`、1.35.0): rmaMv は SPEXP・SPGAU・SPLIN・SPRAT・SPSPH の range を 7 つの初期値 (距離の分位、最小の半分、最大の 2 倍) から当てはめ、`control.rhoInit` を与えない限り尤度の最もよいものを残します。metafor は 1 回で、低い局所最大で止まることがあります (dat.maire2019: −202.63。rho.init = 10 なら metafor も −198.17。ヘルプにもあるとおり)。 | R: metafor |
 | D1066 | 1.35.0 | rma.mv の R・dist・sparse | (`rmaMv`、1.35.0): `R` と `dist` の行列の名前は 1 組です (`{ names, values }`。metafor は行名だけ・列名だけも受け、行名と列名の並びが違うと別の当てはめになります)。`sparse` は受け付けて何も変えません (metafor の sparse の当てはめは最適化の許容内で違い、空間の構造では Matrix パッケージの警告が出ます)。乱効果の変数の欠測は metafor と同じくエラーです (1.35.0 より前の rStats.js は水準にしていました)。大圏距離 (`dist = "gcd"`) はありません。距離行列を渡してください。 | R: Matrix, metafor; R の誤り: 疑い |
-| D1335 | 1.35.1 | メタ分析の当てはめでの欠測の推定値、分散、度数 | (`rma` と meta の関数, 1.35.1; D1057 と同じ): rStats.js ではエラーです ("NA/NaN/Inf in foreign function call"、"One or more counts or times are negative or missing.")。metafor は警告つきでその研究を除外します ("1 study with NAs omitted from model fitting.")。 | R: meta, metafor |
+| D1335 | 1.35.1 | メタ分析の当てはめでの欠測の推定値、分散、度数 | (`rma`, 1.35.1; D1057 と同じ。meta の関数は 1.47.0 から meta と同じくその研究を除く: D1425): rStats.js ではエラーです ("NA/NaN/Inf in foreign function call"、"One or more counts or times are negative or missing.")。metafor は警告つきでその研究を除外します ("1 study with NAs omitted from model fitting.")。 | R: meta, metafor |
 | D1336 | 1.35.1 | 研究の数だけ係数が残るときの tau2 の標準誤差 | (`metareg`, 1.35.1): 冗長なモデレーターが落とされる場合、metafor の tau2 の標準誤差は NA です。rStats.js のものは情報量の逆数です。 | R: metafor |
 | D1337 | 1.35.1 | 研究が 1 つ | (GENQ または GENQM を指定する `metabin`、`rma`; 1.35.1): rStats.js は欠測の度数の後に研究が 2 つ必要ですが、metafor の当てはめは失敗し ("Number of parameters to be estimated is larger than the number of observations")、meta は共通効果の当てはめを変量効果として報告します。重みなしの GENQ と GENQM は、研究が 1 つでもエラーですが、metafor は重みを求める前に 1 つの研究を当てはめます。 | R: meta, metafor |
 | D1338 | 1.35.1 | R 自身の仕組みの警告 | (`metabin`、`rmaMv`; 1.35.1): R の glm は、小さな研究のそばに 90 % の事象を持つ 5000 の研究があると、値は一致するのに "algorithm did not converge" と警告し、sparse = TRUE では Matrix パッケージが R 自身のオブジェクトについて "Setting class(x) to multiple strings ..." と警告します。rStats.js はどちらも出しません。 | R: Matrix |
@@ -1806,9 +1809,9 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1344 | 1.35.1 | −1/(J − 1) 未満の CS 相関 | (`rmaMv`、`confintRmaMv`; 1.35.1): rStats.js は −1/(J − 1) 以上に保ちます (G は半正定値)。metafor は周辺共分散が正定値のままである限り [−1, 1] の任意の rho を受け付けるので、その下限は −1 になりえ、境界付近では探索が別の場所で止まります (−0.3 でのプロファイルがまだ切断より上にあるところで −0.288)。 | R: metafor |
 | D1347 | 1.35.1 | netmeta のあらかじめ決めた tau2 が負または NaN | (`netmeta`, 1.35.1): rStats.js ではエラーです ("Argument 'tau2' must be larger equal 0.")。R の tau.preset は tau なので、負の tau2 の平方根は NaN で、R はこれを tau 0 として扱います (変量効果は共通効果と同じになります)。 | R: netmeta |
 | D1348 | 1.35.1 | netconnection の処置の順序 | (`netconnection`, 1.35.1): rStats.js は処置を整列して並べます。netmeta は連結していないネットワークの処置をサブネットワークごとに並べます。 | R: netmeta |
-| D1425 | 1.35.1 | 研究の値が欠測の meta の関数と escalc | (`metagen`・`metabin`・`metacont`・`metaprop`・`metamean`・`metarate`・`metacor`・`metainc`・`escalc`、1.43.0): meta は推定値・標準誤差・度数・平均・時間が欠測の研究を除き (k は残りを数える)、metafor の `escalc` はその研究を NA にします。rStats.js は止まります ("TE must be finite ..."、"invalid means, standard deviations, or sample sizes")。`rma` と同じです (D1335)。`metamean` は 1.46.0 より前、平均が欠測の研究を黙って除いていました (1.46.0 から "means must be finite")。experiments/fuzz1351-na-vec.R (1.43.0)。 | R: meta, metafor |
 | D1460 | 1.44.3 | 欠測または無限大のモデレーター | (`rma`・`rmaGlmm`、1.44.3。値で渡しても式の `data` で渡しても同じ): 欠測の推定値・分散・度数と同じくエラーです ("infinite or missing values in 'x'"、"NA/NaN/Inf in 'x'"、D1335)。metafor の `rma` と`rma.glmm` はその研究を除き "1 study with NAs omitted from model fitting." を出します。無限大のモデレーターでは止まり、rStats.js と同じです。`rmaMv` と `metareg` は metafor の `rma.mv`、meta の `metareg` と同じくその研究を除きます (無限大のモデレーターでは R と同じく止まります)。1.44.3 より前は、そのモデレーターの列全体が冗長として落とされ、すべての研究が残っていました。experiments/review1443-meta-fix1.R (1.44.3)。 | R: meta, metafor |
 | D1473 | 1.44.5 | null や NaN を与えた選択肢はエラー | (null は 1.44.3、NaN は 1.44.5。ユーザーの決定): そこでの R の NA で、R の多くの関数は NA の引数で止まります。関数と選択肢の約 580 組 (null) と 65 組 (NaN) で黙って既定値になっていました (契約の監査の性質 option-null・option-nan で発見)。R が NA の選択肢を結果に伝える所 でも、rStats.js が NaN を返すのは分布・乱数の母数と src/internal/nullableOptions.ts に挙げた少数の選択肢 (`approx` の `yleft` のような NaN の既定値、`rmaMv` の「推定」、haven の `n_max`、`mad`・`meanAD` の `center`) だけで、ほかはエラーです ("option 'eps' of naiveBayesPredict is NaN (R's NA); leave it out for its default")。関数が自分で選択肢を確かめる所は、その文のままです。既定値にするには選択肢を省いてください。 | 数値計算; R: haven |
+| D1498 | 1.47.0 | 欠測値についての meta の注記 | (`metacont`・`metamean`、1.47.0): meta の注記は欠測の標本の大きさを正でない値として数え ("Note, studies with non-positive values for n.e and / or n.c get no weight in meta-analysis."、"Studies with non-positive sample size get no weight in meta-analysis.")、sm が "ROM" や "MLN" のときの欠測の平均を正でない平均として数えます ("Note, studies with negative or zero means get no weight in meta-analysis."、"Studies with negative or zero mean get no weight in meta-analysis.")。rStats.js は欠測値には注記を出さず、`dataUsage` がその研究を変数ごとに欠測として記録します。experiments/w147/w1num2/01-meta-missing.R。 | R: meta |
 
 <a id="design-choice-estimated-marginal-means"></a>
 
@@ -2165,6 +2168,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0965 | 1.34.0 | R と同じく、`rmaGlmm` は内部の glm の当てはめ (等効果・飽和モデル) の警告を返しません | metafor の rma.glmm も出しません (データ・モデル・方法の 46 通りで確認)。内部の glm は、精度のための厳しい収束の設定のために警告しうる ("fitted probabilities numerically 0 or 1 occurred" と、分離したデータへの rStats.js 独自の警告) もので、同じ設定なら R の glm も前者を出しますが、既定の設定の R の glm は出しません。glmer の当てはめと escalc の警告は返します。 | R: metafor |
 | D1030 | 1.34.1 | Q-profile の信頼集合が空のときの `confintRma` | (tau2 = 0 の Q が下側の分位点より小さい): R と同じく [0, 0] (I2 0、H2 1)、`ci.null` true、符号 "<" です (?confint.rma「空集合 ... または限界 [0,0] の区間」)。1.34.1 より前は上限が NaN でした。 | R: metafor |
 | D1486 | 1.45.1 | 文字の inner 変数での AR と HAR | (`rmaMv`、1.45.1 の点検): metafor と同じく、inner の水準を並べ替え (コードポイント順)、その位置を時点とします。そのため "early"、"mid"、"late" は時点 1、3、2 になります (R の `rma.mv` は、その文字とその符号で同じ tau2 と rho を返し、水準を時間の順にした因子では時間の順の当てはめを返します)。時点は数で渡してください (experiments/levels/06-order.txt)。 | R: metafor |
+| D1425 | 1.47.0 | 研究の値が欠測の meta の関数と escalc | (`metagen`・`metabin`・`metacont`・`metaprop`・`metapropGlmm`・`metamean`・`metarate`・`metacor`・`metainc`・`escalc`、1.43.0。1.47.0 から meta・metafor と同じ): 推定値・標準誤差・度数・平均・標準偏差・標本の大きさ・時間が欠測の研究は統合から除かれ (k は残りを数え、`dataUsage` の `nInput` が k.all、その研究は変数ごとに欠測として記録)、その TE と seTE は R が NA の所で NaN (metacont と metamean では平均か標本の大きさが欠測なら TE が NA、どれかが欠測なら seTE が NA)、重みは 0 です。すべての研究が欠測なら統合の値は NaN、k は 0 です (R の NA)。`escalc` は欠測の値が入る yi と vi を NaN にします (R の NA。metafor と同じく、平均が欠測の MD や時間が欠測の IRR は vi を保つ)。1.47.0 より前の rStats.js は止まりました ("TE must be finite ..."、"invalid means, standard deviations, or sample sizes"。`metamean` は 1.46.0 より前は平均の欠測を黙って除き、1.46.0 では止まった)。無限大や不正な値は今もエラーです。残る違いは D1496 (Mantel-Haenszel の和)・D1497 (metaprop の n の欠測)・D1498 (meta の注記)・D1499 (baujat)。experiments/fuzz1351-na-vec.R (1.43.0)、experiments/w147/w1num2/01-meta-missing.R (1.47.0)。 | R: meta, metafor |
 
 <a id="matched-multivariate-analysis"></a>
 

@@ -2,17 +2,17 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1495 件 (箇条書き 1053、表の行 442)、報告 79 件。
+項目 1499 件 (箇条書き 1057、表の行 442)、報告 79 件。
 
 ## 分類ごと
 
 | 分類 | 件数 | 意味 |
 |---|---|---|
 | `r-inaccurate` | 225 | R の数値が不正確 (rStats.js の方が真の値に近い) |
-| `r-fails` | 395 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 120 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `r-fails` | 397 | R が止まる・NA などを返す (rStats.js は値を返す) |
+| `r-bug` | 121 | R の誤り (疑い・確定)。rStats.js は真似ない |
 | `design-choice` | 636 | rStats.js の設計上の選択 |
-| `matched` | 53 | R に合わせたもの (R の癖も含む) |
+| `matched` | 54 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 34 | rStats.js にない R の機能 |
 | `note` | 32 | 背景の説明 |
 
@@ -20,15 +20,15 @@
 
 | 判定 | 件数 | 意味 |
 |---|---|---|
-| `n/a` | 1363 | 該当しない |
-| `suspected` | 72 | 疑い |
+| `n/a` | 1366 | 該当しない |
+| `suspected` | 73 | 疑い |
 | `confirmed` | 52 | 確定 |
 | `not-a-bug` | 7 | 誤りではない |
 | `undecided` | 1 | 調査中 |
 
 ## 確認
 
-確認済み 1495 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1499 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -63,7 +63,7 @@
 | 推定周辺平均の続き (1.24.0) | 10 |  | 2 | 1 | 6 |  | 1 |  |
 | 順序のあるモデル (1.25.0) | 24 | 1 | 5 | 1 | 16 |  | 1 |  |
 | 生存時間解析の続き (1.26.0) | 31 | 2 | 7 | 4 | 16 |  | 1 | 1 |
-| メタ分析の続き (1.27.0) | 41 | 8 | 7 | 1 | 20 | 2 | 2 | 1 |
+| メタ分析の続き (1.27.0) | 45 | 8 | 9 | 2 | 20 | 3 | 2 | 1 |
 | 検定の残り (1.28.0) | 20 | 3 | 3 | 4 | 9 |  | 1 |  |
 | R 本体の統計 (小さくてよく使うもの) (1.29.0) | 10 |  |  | 3 | 5 |  | 1 | 1 |
 | 平滑化 (1.30.0) | 22 |  | 2 | 6 | 12 |  | 1 | 1 |
@@ -94,7 +94,7 @@
 | 回帰 (`regression`) | 137 | 14 | 29 | 4 | 78 | 5 | 1 | 6 |
 | 混合モデル (`mixed-models`) | 77 | 7 | 19 | 5 | 43 |  | 2 | 1 |
 | 生存時間解析 (`survival-analysis`) | 113 | 4 | 27 | 8 | 66 | 1 | 5 | 2 |
-| メタ分析 (`meta-analysis`) | 68 | 12 | 11 | 3 | 33 | 4 | 3 | 2 |
+| メタ分析 (`meta-analysis`) | 72 | 12 | 13 | 4 | 33 | 5 | 3 | 2 |
 | 推定周辺平均 (`estimated-marginal-means`) | 37 | 6 | 9 | 1 | 17 |  | 4 |  |
 | 因果推論 (`causal-inference`) | 44 | 1 | 3 |  | 37 |  | 2 | 1 |
 | 多変量解析 (`multivariate-analysis`) | 63 | 4 | 13 | 10 | 29 | 2 | 1 | 4 |
@@ -114,13 +114,13 @@
 |---|---|---|---|---|---|---|---|---|
 | `base-r` | 447 | 56 | 111 | 35 | 219 | 12 | 6 | 8 |
 | `lme4` | 53 | 8 | 10 | 3 | 31 |  | 1 |  |
-| `metafor` | 36 | 9 | 7 | 1 | 14 | 4 | 1 |  |
+| `metafor` | 37 | 9 | 8 | 1 | 13 | 5 | 1 |  |
 | `MASS` | 29 | 4 | 9 | 5 | 10 |  | 1 |  |
 | `emmeans` | 27 | 7 | 7 |  | 11 |  | 2 |  |
 | `survival` | 25 | 1 | 8 | 3 | 9 |  | 3 | 1 |
+| `meta` | 23 | 1 | 6 | 2 | 13 | 1 |  |  |
 | `qcc` | 21 |  | 7 | 1 | 11 | 1 |  | 1 |
 | `DescTools` | 20 | 8 | 3 | 3 | 5 |  | 1 |  |
-| `meta` | 19 | 1 | 4 | 1 | 13 |  |  |  |
 | `epiR` | 17 | 6 | 1 | 4 | 6 |  |  |  |
 | `mvtnorm` | 16 | 6 | 5 |  | 5 |  |  |  |
 | `PMCMRplus` | 15 | 1 | 4 | 2 | 7 |  | 1 |  |
@@ -204,10 +204,10 @@
 | `overflow` | 312 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 47 | 192 | 5 | 63 | 1 |  | 4 |
 | `scale` | 165 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 19 | 97 | 1 | 46 |  |  | 2 |
 | `ties` | 65 | 同順位 | 2 | 12 | 9 | 32 | 5 | 3 | 2 |
-| `degenerate` | 227 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 17 | 59 | 16 | 113 | 9 | 1 | 12 |
-| `missing` | 149 | 欠測値 (データの NA・NaN) | 1 | 54 | 11 | 73 | 5 | 2 | 3 |
+| `degenerate` | 229 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 17 | 60 | 17 | 113 | 9 | 1 | 12 |
+| `missing` | 153 | 欠測値 (データの NA・NaN) | 1 | 56 | 12 | 73 | 6 | 2 | 3 |
 | `infinite-input` | 17 | データの無限大 |  | 2 |  | 14 | 1 |  |  |
-| `validation` | 213 | 入力の検査: 一方でエラー、他方で通るもの | 5 | 27 | 12 | 158 | 9 | 1 | 1 |
+| `validation` | 214 | 入力の検査: 一方でエラー、他方で通るもの | 5 | 28 | 12 | 157 | 10 | 1 | 1 |
 | `convergence` | 228 | 反復と最適化: 止まる所、最大点、初期値 | 44 | 51 | 16 | 93 | 9 | 3 | 12 |
 | `random` | 117 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 10 | 19 | 12 | 68 | 3 | 5 |  |
 | `exact` | 46 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 20 | 8 | 3 | 12 | 3 |  |  |
@@ -219,7 +219,7 @@
 | `r-version` | 68 | R やパッケージの版による | 25 | 11 | 15 | 12 | 4 |  | 1 |
 | `platform` | 9 | 環境による (FMA、libm、x86_64 と arm64、BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | 定数や臨界値の表 |  |  |  | 1 |  |  |  |
-| `weights` | 143 | 重み (ケース・度数・抽出) | 10 | 38 | 8 | 73 | 6 | 5 | 3 |
+| `weights` | 146 | 重み (ケース・度数・抽出) | 10 | 38 | 9 | 74 | 7 | 5 | 3 |
 | `dates-calendar` | 4 | 日付と暦 |  | 1 | 1 | 2 |  |  |  |
 
 ## 版ごと
@@ -252,7 +252,7 @@
 | 1.34.0 | 52 | 6 | 9 | 3 | 26 | 1 | 1 | 6 |
 | 1.34.1 | 41 | 16 | 14 | 4 | 4 | 1 | 2 |  |
 | 1.35.0 | 47 | 14 | 8 | 10 | 15 |  |  |  |
-| 1.35.1 | 304 | 43 | 90 | 35 | 111 |  | 5 | 20 |
+| 1.35.1 | 303 | 43 | 90 | 35 | 110 |  | 5 | 20 |
 | 1.36.0 | 13 |  |  |  | 13 |  |  |  |
 | 1.37.0 | 5 |  | 1 | 1 | 3 |  |  |  |
 | 1.38.0 | 14 | 4 | 4 | 4 | 1 | 1 |  |  |
@@ -270,7 +270,7 @@
 | 1.45.0 | 6 |  | 2 | 2 | 2 |  |  |  |
 | 1.45.1 | 7 |  | 2 | 1 | 2 | 2 |  |  |
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
-| 1.47.0 | 1 |  | 1 |  |  |  |  |  |
+| 1.47.0 | 6 |  | 3 | 1 | 1 | 1 |  |  |
 
 ## R やパッケージの作者への報告
 
@@ -452,6 +452,7 @@
 | D1360 | 疑い | base-r |  | tmerge の cumevent とオプション (tmerge, 1.35.1): R の cumevent は、対象者の開始時点以前の事象を数えますが、そのヘルプページでは破棄されるとあります (event() … |
 | D1064 | 疑い | metafor |  | GEN の 1 列の rma.mv の AIC (rmaMv、1.35.0): rmaMv は推定したパラメータを数えます。metafor は 1 列の GEN の項 (~ 0 + x — outer) で 1 … |
 | D1066 | 疑い | Matrix, metafor |  | rma.mv の R・dist・sparse (rmaMv、1.35.0): R と dist の行列の名前は 1 組です ({ names, values }。metafor … |
+| D1496 | 疑い | meta |  | 度数が欠測のときの meta の Mantel-Haenszel 推定値 (metabin・metainc、1.47.0): meta の Mantel-Haenszel … |
 | D1067 | 疑い | pROC |  | roc.test の対応のない Venkatraman の検定 (method: "venkatraman" の rocTest、1.35.0): pROC は症例の割合を (m₁ + m₂)/(N₁ + N₂) … |
 | D1068 | 疑い | pROC |  | 最良の閾値での ci.coords (ciCoords、1.35.0): best.policy = "omit" で pROC は反復の列をずらします (警告 "'drop' argument will be … |
 | D0990 | 確定 | PMCMRplus | R063 | 2 群 (比較 1 つ) の dunnettTest と williamsTest: PMCMRplus は "subscript out of bounds" で失敗します。rStats.js はその 1 … |
@@ -596,6 +597,7 @@
 - D1482 r-bug (suspected) without a report: - **rmst2's default tau with a 1/2-coded status** (`rmst2`, 1.45.1): survRM2 rea
 - D1360 r-bug (suspected) without a report: - **tmerge's cumevent and options** (`tmerge`, 1.35.1): R's cumevent counts the 
 - D1064 r-bug (suspected) without a report: - **AIC of rma.mv with one GEN column** (`rmaMv`, 1.35.0): rmaMv counts the esti
+- D1496 r-bug (suspected) without a report: - **meta's Mantel-Haenszel estimate with a missing event count** (`metabin`, `me
 - D1067 r-bug (suspected) without a report: - **roc.test's unpaired Venkatraman test** (`rocTest` with `method: "venkatraman
 - D1068 r-bug (suspected) without a report: - **ci.coords at the best threshold** (`ciCoords`, 1.35.0): with best.policy = "
 - D1353 r-bug (suspected) without a report: - **The power of two ROC curves with the bootstrap** (`powerRocTest`, 1.35.1): p

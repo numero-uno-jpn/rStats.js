@@ -1,0 +1,9 @@
+== baujat metagen TE[1] NA 
+ERROR: invalid 'pos' value 
+== baujat metagen without study 1 
+x   9040.10003018326  39120.50046197151  11784.66205518270  14580.51510068684 146652.05842392964 
+y   807.321736465492 21021.536395679897  1330.035927013173  2181.259270965339 74521.520581558070 
+== baujat metagen TE[3] NA 
+ERROR: invalid 'pos' value 
+== baujat metabin e1[2] NA 
+ERROR: invalid 'pos' value 

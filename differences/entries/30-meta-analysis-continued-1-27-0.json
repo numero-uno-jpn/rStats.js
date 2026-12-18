@@ -1370,8 +1370,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **A missing estimate, variance or count in the meta-analysis fits** (`rma` and the meta functions, 1.35.1; as D1057): an error in rStats.js (\"NA/NaN/Inf in foreign function call\", \"One or more counts or times are negative or missing.\"); metafor leaves the study out with its warning (\"1 study with NAs omitted from model fitting.\").",
-        "ja": "- **メタ分析の当てはめでの欠測の推定値、分散、度数** (`rma` と meta の関数, 1.35.1; D1057 と同じ): rStats.js ではエラーです (\"NA/NaN/Inf in foreign function call\"、\"One or more counts or times are negative or missing.\")。metafor は警告つきでその研究を除外します (\"1 study with NAs omitted from model fitting.\")。"
+        "en": "- **A missing estimate, variance or count in the meta-analysis fits** (`rma`, 1.35.1; as D1057; the meta functions leave such a study out from 1.47.0, as meta: D1425): an error in rStats.js (\"NA/NaN/Inf in foreign function call\", \"One or more counts or times are negative or missing.\"); metafor leaves the study out with its warning (\"1 study with NAs omitted from model fitting.\").",
+        "ja": "- **メタ分析の当てはめでの欠測の推定値、分散、度数** (`rma`, 1.35.1; D1057 と同じ。meta の関数は 1.47.0 から meta と同じくその研究を除く: D1425): rStats.js ではエラーです (\"NA/NaN/Inf in foreign function call\"、\"One or more counts or times are negative or missing.\")。metafor は警告つきでその研究を除外します (\"1 study with NAs omitted from model fitting.\")。"
       },
       "functions": [
         "rma"
@@ -1418,10 +1418,10 @@
           "メタ分析の続き (1.27.0)"
         ]
       },
-      "version": "1.35.1",
+      "version": "1.47.0",
       "text": {
-        "en": "- **meta's functions and escalc with a missing study value** (`metagen`, `metabin`, `metacont`, `metaprop`,\n  `metamean`, `metarate`, `metacor`, `metainc`, `escalc`; 1.43.0): meta leaves out the studies with a missing\n  estimate, standard error, count, mean or time (k counts the rest), and metafor's `escalc` gives NA for such a study;\n  rStats.js stops (\"TE must be finite ...\", \"invalid means, standard deviations, or sample sizes\"), as `rma` does\n  (D1335). `metamean` left out a study with a missing mean silently before 1.46.0 (since then: \"means must be\n  finite\"). experiments/fuzz1351-na-vec.R (1.43.0).",
-        "ja": "- **研究の値が欠測の meta の関数と escalc** (`metagen`・`metabin`・`metacont`・`metaprop`・`metamean`・`metarate`・\n  `metacor`・`metainc`・`escalc`、1.43.0): meta は推定値・標準誤差・度数・平均・時間が欠測の研究を除き (k は残りを数える)、\n  metafor の `escalc` はその研究を NA にします。rStats.js は止まります (\"TE must be finite ...\"、\"invalid means, standard\n  deviations, or sample sizes\")。`rma` と同じです (D1335)。`metamean` は 1.46.0 より前、平均が欠測の研究を黙って除いて\n  いました (1.46.0 から \"means must be finite\")。experiments/fuzz1351-na-vec.R (1.43.0)。"
+        "en": "- **meta's functions and escalc with a missing study value** (`metagen`, `metabin`, `metacont`, `metaprop`, `metapropGlmm`, `metamean`, `metarate`, `metacor`, `metainc`, `escalc`; 1.43.0, as meta and metafor since 1.47.0): a study with a missing estimate, standard error, count, mean, standard deviation, sample size or time is left out of the pooling (k counts the rest; `dataUsage` gives k.all as `nInput` and the study as missing in its variable), its TE and seTE are NaN where R's are NA (metacont and metamean: TE NA where a mean or a sample size is missing, seTE NA where any value is) and its weights 0; with every study missing the pooled values are NaN and k is 0 (R's NA). `escalc` gives NaN (R's NA) in the yi and vi the missing value enters (MD with a missing mean keeps its vi, IRR with a missing time its vi, as metafor). Before 1.47.0 rStats.js stopped (\"TE must be finite ...\", \"invalid means, standard deviations, or sample sizes\"; `metamean` left a missing mean out silently before 1.46.0 and stopped in 1.46.0). Infinite and invalid values stay errors. The remaining differences: D1496 (the Mantel-Haenszel sums), D1497 (metaprop's missing n), D1498 (meta's notes), D1499 (baujat). experiments/fuzz1351-na-vec.R (1.43.0), experiments/w147/w1num2/01-meta-missing.R (1.47.0).",
+        "ja": "- **研究の値が欠測の meta の関数と escalc** (`metagen`・`metabin`・`metacont`・`metaprop`・`metapropGlmm`・`metamean`・`metarate`・`metacor`・`metainc`・`escalc`、1.43.0。1.47.0 から meta・metafor と同じ): 推定値・標準誤差・度数・平均・標準偏差・標本の大きさ・時間が欠測の研究は統合から除かれ (k は残りを数え、`dataUsage` の `nInput` が k.all、その研究は変数ごとに欠測として記録)、その TE と seTE は R が NA の所で NaN (metacont と metamean では平均か標本の大きさが欠測なら TE が NA、どれかが欠測なら seTE が NA)、重みは 0 です。すべての研究が欠測なら統合の値は NaN、k は 0 です (R の NA)。`escalc` は欠測の値が入る yi と vi を NaN にします (R の NA。metafor と同じく、平均が欠測の MD や時間が欠測の IRR は vi を保つ)。1.47.0 より前の rStats.js は止まりました (\"TE must be finite ...\"、\"invalid means, standard deviations, or sample sizes\"。`metamean` は 1.46.0 より前は平均の欠測を黙って除き、1.46.0 では止まった)。無限大や不正な値は今もエラーです。残る違いは D1496 (Mantel-Haenszel の和)・D1497 (metaprop の n の欠測)・D1498 (meta の注記)・D1499 (baujat)。experiments/fuzz1351-na-vec.R (1.43.0)、experiments/w147/w1num2/01-meta-missing.R (1.47.0)。"
       },
       "functions": [
         "escalc",
@@ -1433,7 +1433,166 @@
         "metamean",
         "metaprop",
         "metarate",
-        "rma"
+        "rma",
+        "metapropGlmm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/levels146-log.md",
+        "experiments/w147/w1num2/01-meta-missing.txt",
+        "test/metaMissing147.test.ts",
+        "test/fuzz1351-na-vec.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:meta",
+        "pkg:metafor",
+        "topic:missing",
+        "topic:validation",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1496",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **meta's Mantel-Haenszel estimate with a missing event count** (`metabin`, `metainc`; 1.47.0): meta's Mantel-Haenszel sums leave out the missing terms of each sum apart, so that a study with a missing event count in one group (the other group's count and the sample sizes or times given) stays in the other sum. `metabin(e1 = c(12, NA, 20, 5, 15), n1 = c(100, 80, 150, 60, 120), e2 = c(18, 10, 25, 9, 14), n2 = c(100, 85, 150, 62, 118))` gives the common log risk ratio -0.37595 with k = 4, where metabin on the four other studies gives -0.23881; with every e1 missing the estimate is -Inf; metainc likewise (IRR and IRD). The study's common weight is then its term of the other sum (NA where a time is missing), and Q.Cochrane's Q, metainf (with e1[3] missing, leaving out the first study gives -0.715, where the studies used give -0.147) and metacum carry the error. rStats.js leaves the study out of both sums: its estimate is meta's on the studies without a missing value (-0.23881), the study's weights 0. experiments/w147/w1num2/01-meta-missing.R, experiments/w147/w1num2/01b-meta-mh-subsets.R.",
+        "ja": "- **度数が欠測のときの meta の Mantel-Haenszel 推定値** (`metabin`・`metainc`、1.47.0): meta の Mantel-Haenszel の和は、和ごとに欠測の項を除くので、一方の群の度数だけが欠測の研究 (他方の群の度数と標本の大きさまたは時間はある) はもう一方の和に残ります。`metabin(e1 = c(12, NA, 20, 5, 15), n1 = c(100, 80, 150, 60, 120), e2 = c(18, 10, 25, 9, 14), n2 = c(100, 85, 150, 62, 118))` の共通効果の対数リスク比は k = 4 で -0.37595 ですが、残りの 4 研究だけの metabin は -0.23881 です。e1 がすべて欠測なら推定値は -Inf です。metainc も同じです (IRR と IRD)。このときその研究の共通効果の重みはもう一方の和の項 (時間が欠測なら NA) で、Q.Cochrane の Q、metainf (e1[3] が欠測のとき、1 番目の研究を除いた値が -0.715。使った研究だけなら -0.147)、metacum にも誤りが及びます。rStats.js はその研究を両方の和から除きます。推定値は欠測のない研究だけの meta の値 (-0.23881) で、その研究の重みは 0 です。experiments/w147/w1num2/01-meta-missing.R、experiments/w147/w1num2/01b-meta-mh-subsets.R。"
+      },
+      "functions": [
+        "metabin",
+        "metainc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "R's own value on the studies without a missing value differs (-0.23881 against -0.37595); the sums with and without the study's term reproduce meta's value (the log, experiments/w147/w1num2/log.md)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w1num2/01-meta-missing.txt",
+        "experiments/w147/w1num2/01b-meta-mh-subsets.txt",
+        "test/metaMissing147.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:meta",
+        "topic:degenerate",
+        "topic:missing",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1497",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **metaprop with a missing sample size** (`metaprop`, `metapropGlmm`; 1.47.0): meta's metaprop leaves out a study with a missing event count (with metafor's notes for the GLMM), but stops on a missing sample size (\"'n' must be a positive integer >= 'x'\"; with the count missing too, \"'x' must be nonnegative and integer\"), with the inverse variance and the GLMM alike. rStats.js leaves the study out, as for a missing event count. experiments/w147/w1num2/01-meta-missing.R, experiments/fuzz1351-na-vec.R.",
+        "ja": "- **標本の大きさが欠測の metaprop** (`metaprop`・`metapropGlmm`、1.47.0): meta の metaprop は事象の数が欠測の研究を除きますが (GLMM では metafor の注記つき)、標本の大きさが欠測だと止まります (\"'n' must be a positive integer >= 'x'\"。事象の数も欠測なら \"'x' must be nonnegative and integer\")。逆分散法でも GLMM でも同じです。rStats.js は事象の数が欠測のときと同じくその研究を除きます。experiments/w147/w1num2/01-meta-missing.R、experiments/fuzz1351-na-vec.R。"
+      },
+      "functions": [
+        "metaprop",
+        "metapropGlmm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w1num2/01-meta-missing.txt",
+        "test/fuzz1351-na-vec.test.ts",
+        "test/metaMissing147.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:meta",
+        "pkg:metafor",
+        "topic:missing",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1498",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **meta's notes on a missing value** (`metacont`, `metamean`; 1.47.0): meta's notes count a missing sample size as a non-positive one (\"Note, studies with non-positive values for n.e and / or n.c get no weight in meta-analysis.\", \"Studies with non-positive sample size get no weight in meta-analysis.\") and a missing mean with sm \"ROM\" or \"MLN\" as a non-positive mean (\"Note, studies with negative or zero means get no weight in meta-analysis.\", \"Studies with negative or zero mean get no weight in meta-analysis.\"). rStats.js gives no note for a missing value: `dataUsage` records the study as missing in its variable. experiments/w147/w1num2/01-meta-missing.R.",
+        "ja": "- **欠測値についての meta の注記** (`metacont`・`metamean`、1.47.0): meta の注記は欠測の標本の大きさを正でない値として数え (\"Note, studies with non-positive values for n.e and / or n.c get no weight in meta-analysis.\"、\"Studies with non-positive sample size get no weight in meta-analysis.\")、sm が \"ROM\" や \"MLN\" のときの欠測の平均を正でない平均として数えます (\"Note, studies with negative or zero means get no weight in meta-analysis.\"、\"Studies with negative or zero mean get no weight in meta-analysis.\")。rStats.js は欠測値には注記を出さず、`dataUsage` がその研究を変数ごとに欠測として記録します。experiments/w147/w1num2/01-meta-missing.R。"
+      },
+      "functions": [
+        "metacont",
+        "metamean"
       ],
       "rFunctions": [],
       "links": {
@@ -1448,21 +1607,69 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/levels146-log.md"
+        "experiments/w147/w1num2/01-meta-missing.txt"
       ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-11"
+        "date": "2026-12-18"
       },
       "notes": "",
       "tags": [
         "area:meta-analysis",
         "pkg:meta",
-        "pkg:metafor",
         "topic:missing",
-        "topic:validation"
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1499",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **baujat of a meta-analysis with a missing study** (`baujat`; 1.47.0): meta's baujat stops on a fit with a study left out for a missing value (\"invalid 'pos' value\"; \"singular matrix 'a' in solve\" at extreme scales), with metagen and metabin alike. rStats.js gives the coordinates of the studies used, which equal R's baujat of the fit without the missing study. experiments/w147/w1num2/01c-baujat.R, experiments/fuzz1351-tests-Cmeta (cases 1, 21, 32 and 51).",
+        "ja": "- **欠測の研究のあるメタ分析の baujat** (`baujat`、1.47.0): meta の baujat は、欠測値のために除いた研究のある当てはめで止まります (\"invalid 'pos' value\"。極端な尺度では \"singular matrix 'a' in solve\")。metagen でも metabin でも同じです。rStats.js は使った研究の座標を返し、それは欠測の研究を除いた当てはめの R の baujat と一致します。experiments/w147/w1num2/01c-baujat.R、experiments/fuzz1351-tests-Cmeta (ケース 1・21・32・51)。"
+      },
+      "functions": [
+        "baujat"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w1num2/01c-baujat.txt",
+        "test/fuzz1351-tests-Cmeta.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:meta",
+        "topic:degenerate",
+        "topic:missing"
       ]
     },
     {

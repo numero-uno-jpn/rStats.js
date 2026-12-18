@@ -250,7 +250,7 @@ function metaCoreScaled(TE: readonly number[], seTE: readonly number[], options:
   if (TE.length === 0) {
     // no study to pool (metabin with every study double-zero): R's NA everywhere
     const r = metaCoreScaled([0], [1], options) as unknown as Record<string, unknown>;
-    for (const key of Object.keys(r)) if (typeof r[key] === "number") r[key] = NaN;
+    for (const key of Object.keys(r)) if (typeof r[key] === "number" && key !== "levelMa") r[key] = NaN;
     return { ...(r as unknown as MetaResult), TE: [], seTE: [], k: 0, "w.common": [], "w.random": [], "df.Q": NaN, "df.predict": NaN };
   }
   const k = TE.length; const v = seTE.map((s) => s * s);
@@ -328,11 +328,13 @@ function metaCoreScaled(TE: readonly number[], seTE: readonly number[], options:
  * the prediction interval (t on k - 1), Q, tau2's interval (QP, or J for DL), H and I2 with Higgins and Thompson's
  * intervals. A study with a seTE of 0 gets no weight, as in meta: its seTE is NaN (R's NA), it is left out of the
  * pooled values and of k, and R's warning "Zero values in seTE replaced by NAs." is returned in `warnings` (before
- * 1.34.0 a seTE of 0 was an error).
+ * 1.34.0 a seTE of 0 was an error). A study with a missing TE or seTE (NaN) is left out of the pooled values and of k
+ * likewise, as in meta (`dataUsage` records it as missing; before 1.47.0 an error); with every study missing the pooled
+ * values are NaN and k is 0 (R's NA).
  * Equivalent to `meta::metagen()` in R.
  *
- * @throws RangeError for inputs of different lengths or none, a TE that is not finite, a seTE that is not finite or is
- *   negative, or every seTE 0.
+ * @throws RangeError for inputs of different lengths or none, an infinite TE, an infinite or negative seTE, or a seTE
+ *   of 0 in every study that is not missing.
  * @param TE Study-level effect estimates, one per study.
  * @param seTE Standard errors corresponding to `TE`.
  * @param options See {@link MetagenOptions}.
@@ -344,23 +346,27 @@ export function metagen(TE: readonly number[], seTE: readonly number[], options:
   seTE = naNumbers(seTE); // generated: na-normalize.mjs
   if (TE.length !== seTE.length) throw new RangeError("metagen: TE and seTE must have the same length");
   if (TE.length === 0) throw new RangeError("metagen: no studies");
-  const ok = TE.map((t, i) => Number.isFinite(t) && Number.isFinite(seTE[i]!) && seTE[i]! >= 0);
+  // a missing TE or seTE (NaN): the study is left out of the pooling and of k, as meta (its weights 0; 1.47.0, D1425,
+  // experiments/w147/w1num2/01-meta-missing.txt; before, an error). Infinite or negative values stay errors
+  const missing = TE.map((t, i) => Number.isNaN(t) || Number.isNaN(seTE[i]!));
+  const ok = TE.map((t, i) => missing[i] || (Number.isFinite(t) && Number.isFinite(seTE[i]!) && seTE[i]! >= 0));
   if (ok.some((b) => !b)) throw new RangeError("metagen: TE must be finite and seTE finite and non-negative");
+  const inputs = { TE, seTE };
   // (meta's metagen gives no warning of its own but this one: experiments/check134-C-log.md, 1)
-  if (!seTE.includes(0)) {
+  if (!seTE.includes(0) && !missing.includes(true)) {
     const core = metaCore(TE, seTE, options);
     const result = options.sm === undefined ? core : { ...core, sm: options.sm };
-    return reported("metagen", withStudies(attachStudyLabels(result, options.studlab, TE.length, "metagen")));
+    return reported("metagen", withStudies(attachStudyLabels(result, options.studlab, TE.length, "metagen"), inputs));
   }
   // a seTE of 0: R's NA, no weight (experiments/check134-meta2-log.md, b); none left is an error, as metacont's
-  // and metamean's sd of 0 everywhere
-  const idx = seTE.map((s, i) => (s > 0 ? i : -1)).filter((i) => i >= 0);
-  if (idx.length === 0) throw new RangeError("meta: no study with a finite estimate and standard error");
+  // and metamean's sd of 0 everywhere, but for every study missing (R's NA throughout, k 0)
+  const idx = seTE.map((s, i) => (!missing[i] && s > 0 ? i : -1)).filter((i) => i >= 0);
+  if (idx.length === 0 && !missing.every(Boolean)) throw new RangeError("meta: no study with a finite estimate and standard error");
   const core = metaCore(idx.map((i) => TE[i]!), idx.map((i) => seTE[i]!), options);
   const spread = (v: readonly number[]): number[] => { const o = new Array<number>(TE.length).fill(0); idx.forEach((i, j) => { o[i] = v[j]!; }); return o; };
   return reported("metagen", withStudies(attachStudyLabels({
-    ...core, TE: TE.slice(), seTE: seTE.map((s) => (s > 0 ? s : NaN)), k: idx.length,
-    "w.common": spread(core["w.common"]), "w.random": spread(core["w.random"]), warnings: ["Zero values in seTE replaced by NAs."],
+    ...core, TE: TE.slice(), seTE: seTE.map((s) => (s === 0 ? NaN : s)), k: idx.length,
+    "w.common": spread(core["w.common"]), "w.random": spread(core["w.random"]), warnings: seTE.includes(0) ? ["Zero values in seTE replaced by NAs."] : [],
     ...(options.sm !== undefined ? { sm: options.sm } : {}),
-  }, options.studlab, TE.length, "metagen")));
+  }, options.studlab, TE.length, "metagen"), inputs));
 }
