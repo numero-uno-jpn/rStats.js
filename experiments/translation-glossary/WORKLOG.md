@@ -1305,3 +1305,18 @@ No runtime source, locale dictionary, API translation JSON, generated file, or t
 ## Live branch status — 2026-12-18
 
 At the preceding checkpoint, branch HEAD was `aecb2920748d59247323cc7fd67cb826695422df`; comparison with `chatgpt/w147-c1` was 295 ahead / 3 behind, merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`. The handoff update committed as `f85ad54a4ff8428336eca620be8978aeff957863`. Recheck the live ref after this work-log commit. No merge or rebase.
+
+
+## 2026-12-19 — Corrected relative-effect direction and reconciled glossary records
+
+A high-risk semantic review found that the `relativeEffect` definition reversed the inequality in its own source formula. The old prose described the probability that X exceeds Y, while the exact result key and `src/htest/brunnerMunzelTest.ts` define `P(X < Y) + P(X = Y)/2`. With X as the first sample and Y as the second, the event is that Y exceeds X, plus half the tie probability. The Brunner-Munzel null value is 1/2.
+
+Corrected the definition and context in `docs/translation-glossary.json`; no locale values or runtime code changed. Added `SEMANTIC-DEFINITION-AUDIT.md` to preserve the source evidence, correction rationale, and follow-up audit queue. The entry retains `transcribed-not-independently-reviewed`; correcting the statistical definition does not constitute independent language review.
+
+Also reconciled stale documentation with the live dataset:
+- 233 concepts (67 labels + 166 primary term concepts);
+- 49 source variants;
+- 215 selected term keys and 26 unselected keys, accounting for all 241 `FormatLocale.terms` keys;
+- 715 label keys and 241 term keys in each non-English locale dictionary.
+
+Refreshed `HANDOFF.md`, `DATASET-COVERAGE-VALIDATION.md`, `FORMAT-TERMS-INVENTORY.md`, and `docs/translation-glossary.md`. The earlier coverage comparison remains a static source-value comparison (0 mismatches); it is not runtime validation or independent translation review. No runtime source, locale dictionary, API translation JSON, generated file, or test was changed.
