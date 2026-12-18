@@ -225,3 +225,8 @@ A final test-definition pass made the inferential null explicit for several proc
 - G-test of independence: null of independence between categorical variables; the correction choice is part of the method variant.
 
 These clarifications complement the earlier explicit nulls for Fisher, McNemar, Cochran Q, Stuart-Maxwell, and the ROC curve-shape tests. No locale translations or runtime source changed.
+
+
+### Translation consequence
+
+The current ja/fr/de/es/zhHans/ko/ptBR strings for `differenceInPseudoMedian` all read as a “difference of (pseudo)medians”, which can suggest subtracting two sample medians. That is not the independent-sample Hodges-Lehmann estimator described above. A language-specific candidate review is recorded in `TRANSLATION-REVIEW-CANDIDATES.md`; no locale value was changed.
