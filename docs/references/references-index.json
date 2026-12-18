@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 579,
-    "withDOI": 450,
+    "records": 588,
+    "withDOI": 459,
     "withPMID": 105,
     "withISBN": 71,
-    "withJapaneseNotes": 579,
-    "linkedToApi": 484
+    "withJapaneseNotes": 588,
+    "linkedToApi": 495
   },
   "records": [
     {
@@ -2009,6 +2009,47 @@
       ]
     },
     {
+      "id": "bishop_fienberg_holland1975",
+      "citationKey": "bishop_fienberg_holland1975",
+      "type": "book",
+      "title": "Discrete Multivariate Analysis: Theory and Practice",
+      "authors": [
+        "Bishop YMM",
+        "Fienberg SE",
+        "Holland PW"
+      ],
+      "year": 1975,
+      "publication": {
+        "publisher": "MIT Press"
+      },
+      "identifiers": {
+        "ISBN": "0262021137"
+      },
+      "links": [
+        {
+          "label": "MIT Press",
+          "url": "https://mitpress.mit.edu/9780262021135/discrete-multivariate-analysis/"
+        },
+        {
+          "label": "Springer reprint",
+          "url": "https://link.springer.com/book/10.1007/978-0-387-72806-3"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>分割表の対数線形モデル、階層モデル、適合度、残差、モデル比較を体系的に扱う標準書。src/models/loglin.ts の loglm / loglmAnova / loglmResiduals のモデル構造と推論の背景。</p>",
+      "apiFunctions": [
+        "loglm",
+        "loglmAnova",
+        "loglmResiduals"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/loglin.ts"
+      ]
+    },
+    {
       "id": "bissell1990",
       "citationKey": "bissell1990",
       "type": "article",
@@ -2566,6 +2607,49 @@
       ]
     },
     {
+      "id": "bradley_terry1952",
+      "citationKey": "bradley_terry1952",
+      "type": "article",
+      "title": "Rank Analysis of Incomplete Block Designs: I. The Method of Paired Comparisons",
+      "authors": [
+        "Bradley RA",
+        "Terry ME"
+      ],
+      "year": 1952,
+      "publication": {
+        "journal": "Biometrika",
+        "volume": 39,
+        "issue": "3-4",
+        "pages": "324-345"
+      },
+      "identifiers": {
+        "DOI": "10.1093/biomet/39.3-4.324"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/biomet/39.3-4.324",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/biomet/39.3-4.324"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://academic.oup.com/biomet/article-abstract/39/3-4/324/326091"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>不完全ブロック計画のペア比較から、勝敗確率を能力パラメータの差のロジットで表す Bradley–Terry モデルを導入する。src/models/bradleyterry.ts の btm の基本モデル（link^-1(lambda_i − lambda_j)）の原著。</p>",
+      "apiFunctions": [
+        "btAbilities",
+        "btm"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/bradleyterry.ts"
+      ]
+    },
+    {
       "id": "brant1990",
       "citationKey": "brant1990",
       "type": "article",
@@ -2621,6 +2705,49 @@
       "sourceFiles": [
         "src/integrate/quadpack.ts",
         "src/numerics/integrate.ts"
+      ]
+    },
+    {
+      "id": "breslow_clayton1993",
+      "citationKey": "breslow_clayton1993",
+      "type": "article",
+      "title": "Approximate Inference in Generalized Linear Mixed Models",
+      "authors": [
+        "Breslow NE",
+        "Clayton DG"
+      ],
+      "year": 1993,
+      "publication": {
+        "journal": "Journal of the American Statistical Association",
+        "volume": 88,
+        "issue": 421,
+        "pages": "9-25"
+      },
+      "identifiers": {
+        "DOI": "10.1080/01621459.1993.10594284"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/01621459.1993.10594284",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/01621459.1993.10594284"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://www.tandfonline.com/doi/full/10.1080/01621459.1993.10594284"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>一般化線形混合モデルにおけるランダム効果の近似推論を定式化し、penalized quasi-likelihood (PQL) を導く。src/models/bradleyterry.ts の Bradley–Terry モデルでランダム効果を指定した場合の PQL 推定の方法論的出典。</p>",
+      "apiFunctions": [
+        "btAbilities",
+        "btm"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/bradleyterry.ts"
       ]
     },
     {
@@ -3292,6 +3419,50 @@
       "sourceFiles": [
         "src/meta/rmaRobust.ts",
         "src/models/sandwich.ts"
+      ]
+    },
+    {
+      "id": "cameron_trivedi1986",
+      "citationKey": "cameron_trivedi1986",
+      "type": "article",
+      "title": "Econometric Models Based on Count Data: Comparisons and Applications of Some Estimators and Tests",
+      "authors": [
+        "Cameron AC",
+        "Trivedi PK"
+      ],
+      "year": 1986,
+      "publication": {
+        "journal": "Journal of Applied Econometrics",
+        "volume": 1,
+        "issue": 1,
+        "pages": "29-53"
+      },
+      "identifiers": {
+        "DOI": "10.1002/jae.3950010104"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/jae.3950010104",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/jae.3950010104"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://onlinelibrary.wiley.com/doi/10.1002/jae.3950010104"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>Poisson・複合 Poisson・負の二項など計数データ回帰モデルの分布仮定、推定量と検定を比較する。src/models/glmNb.ts の Var(Y) = μ + μ²/θ という NB2 分散関数と負の二項回帰の位置付けの方法論的背景。</p>",
+      "apiFunctions": [
+        "glmNb",
+        "glmNbAnova",
+        "negativeBinomial"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/glmNb.ts"
       ]
     },
     {
@@ -5129,6 +5300,52 @@
       ]
     },
     {
+      "id": "deming_stephan1940",
+      "citationKey": "deming_stephan1940",
+      "type": "article",
+      "title": "On a Least Squares Adjustment of a Sampled Frequency Table When the Expected Marginal Totals Are Known",
+      "authors": [
+        "Deming WE",
+        "Stephan FF"
+      ],
+      "year": 1940,
+      "publication": {
+        "journal": "The Annals of Mathematical Statistics",
+        "volume": 11,
+        "issue": 4,
+        "pages": "427-444"
+      },
+      "identifiers": {
+        "DOI": "10.1214/aoms/1177731829"
+      },
+      "canonicalDOI": "https://doi.org/10.1214/aoms/1177731829",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1214/aoms/1177731829"
+        },
+        {
+          "label": "Project Euclid",
+          "url": "https://projecteuclid.org/journals/annals-of-mathematical-statistics/volume-11/issue-4/On-a-Least-Squares-Adjustment-of-a-Sampled-Frequency-Table-When-the/10.1214/aoms/1177731829.full"
+        },
+        {
+          "label": "JSTOR",
+          "url": "https://www.jstor.org/stable/2235722"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>既知の周辺度数に合わせて標本分割表を調整する方法を提案し、周辺制約に対する反復比例調整（raking）の初期の方法論的背景を与える。src/models/loglin.ts の IPF と周辺度数への逐次調整の歴史的出典。対数線形モデルの一般的な適合は Haberman (1972) を併記する。</p>",
+      "apiFunctions": [
+        "loglin"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/loglin.ts"
+      ]
+    },
+    {
       "id": "deming1943",
       "citationKey": "deming1943",
       "type": "book",
@@ -6587,6 +6804,99 @@
       "apiFunctions": [],
       "apiAreas": [],
       "sourceFiles": []
+    },
+    {
+      "id": "firth_menezes2004",
+      "citationKey": "firth_menezes2004",
+      "type": "article",
+      "title": "Quasi-variances",
+      "authors": [
+        "Firth D",
+        "De Menezes RX"
+      ],
+      "year": 2004,
+      "publication": {
+        "journal": "Biometrika",
+        "volume": 91,
+        "issue": 1,
+        "pages": "65-80"
+      },
+      "identifiers": {
+        "DOI": "10.1093/biomet/91.1.65"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/biomet/91.1.65",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/biomet/91.1.65"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://academic.oup.com/biomet/article-abstract/91/1/65/218766"
+        },
+        {
+          "label": "Repository",
+          "url": "https://wrap.warwick.ac.uk/id/eprint/63431/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>準分散の一般化、推定方法、近似誤差の上界と精度評価を詳述する。src/models/bradleyterry.ts の qvcalc と worstErrors が返す quasi-standard errors および全コントラストに対する相対誤差評価の直接的な根拠。</p>",
+      "apiFunctions": [
+        "qvcalc",
+        "worstErrors"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/bradleyterry.ts"
+      ]
+    },
+    {
+      "id": "firth2003",
+      "citationKey": "firth2003",
+      "type": "article",
+      "title": "Overcoming the Reference Category Problem in the Presentation of Statistical Models",
+      "authors": [
+        "Firth D"
+      ],
+      "year": 2003,
+      "publication": {
+        "journal": "Sociological Methodology",
+        "volume": 33,
+        "issue": 1,
+        "pages": "1-18"
+      },
+      "identifiers": {
+        "DOI": "10.1111/j.0081-1750.2003.t01-1-00125.x"
+      },
+      "canonicalDOI": "https://doi.org/10.1111/j.0081-1750.2003.t01-1-00125.x",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1111/j.0081-1750.2003.t01-1-00125.x"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://journals.sagepub.com/doi/10.1111/j.0081-1750.2003.t01-1-00125.x"
+        },
+        {
+          "label": "Repository",
+          "url": "https://wrap.warwick.ac.uk/id/eprint/63430/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>参照カテゴリに依存しないカテゴリ効果の表示方法として quasi-standard errors / quasi-variances を提案する。src/models/bradleyterry.ts の qvcalc が能力パラメータの全対比較分散を少数の quasi-variances で近似する方法の原著。</p>",
+      "apiFunctions": [
+        "qvcalc",
+        "worstErrors"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/bradleyterry.ts"
+      ]
     },
     {
       "id": "fisher1921",
@@ -8781,6 +9091,49 @@
       ]
     },
     {
+      "id": "haberman1972",
+      "citationKey": "haberman1972",
+      "type": "article",
+      "title": "Log-Linear Fit for Contingency Tables",
+      "authors": [
+        "Haberman SJ"
+      ],
+      "year": 1972,
+      "publication": {
+        "journal": "Journal of the Royal Statistical Society. Series C (Applied Statistics)",
+        "volume": 21,
+        "issue": 2,
+        "pages": "218-225"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2346506"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2346506",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2346506"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://academic.oup.com/jrsssc/article/21/2/218/6882644"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>分割表の階層対数線形モデルを iterative proportional fitting (IPF) で適合する方法を扱う。src/models/loglin.ts の loglin と loglm のモデル適合および周辺度数制約の出典。</p>",
+      "apiFunctions": [
+        "loglin",
+        "loglm",
+        "loglmAnova"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/loglin.ts"
+      ]
+    },
+    {
       "id": "haberman1973",
       "citationKey": "haberman1973",
       "type": "article",
@@ -8807,9 +9160,15 @@
       ],
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>分割表の調整済み残差 (adjusted residuals) を示した論文。</p>\n<p>カイ二乗検定で有意になったとき、どのセルが期待より多い (少ない) かを調べる事後の分析に用いられる。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "loglmResiduals"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/loglin.ts"
+      ]
     },
     {
       "id": "had_software",
@@ -13443,6 +13802,50 @@
       ],
       "sourceFiles": [
         "src/htest/sampleSize.ts"
+      ]
+    },
+    {
+      "id": "lawless1987",
+      "citationKey": "lawless1987",
+      "type": "article",
+      "title": "Negative Binomial and Mixed Poisson Regression",
+      "authors": [
+        "Lawless JF"
+      ],
+      "year": 1987,
+      "publication": {
+        "journal": "The Canadian Journal of Statistics",
+        "volume": 15,
+        "issue": 3,
+        "pages": "209-225"
+      },
+      "identifiers": {
+        "DOI": "10.2307/3314912"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/3314912",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/3314912"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://onlinelibrary.wiley.com/doi/10.2307/3314912"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>過分散を持つ計数データに対する負の二項回帰と混合 Poisson 回帰を扱い、推定と推論の効率・頑健性を比較する。src/models/glmNb.ts の θ 推定、負の二項回帰とモデル間尤度比検定の理論的出典。</p>",
+      "apiFunctions": [
+        "glmNb",
+        "glmNbAnova",
+        "negativeBinomial",
+        "thetaMl"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/glmNb.ts"
       ]
     },
     {
@@ -21266,6 +21669,53 @@
       ]
     },
     {
+      "id": "turner_firth2012",
+      "citationKey": "turner_firth2012",
+      "type": "article",
+      "title": "Bradley-Terry Models in R: The BradleyTerry2 Package",
+      "authors": [
+        "Turner H",
+        "Firth D"
+      ],
+      "year": 2012,
+      "publication": {
+        "journal": "Journal of Statistical Software",
+        "volume": 48,
+        "issue": 9,
+        "pages": "1-21"
+      },
+      "identifiers": {
+        "DOI": "10.18637/jss.v048.i09"
+      },
+      "canonicalDOI": "https://doi.org/10.18637/jss.v048.i09",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18637/jss.v048.i09"
+        },
+        {
+          "label": "Journal",
+          "url": "https://www.jstatsoft.org/article/view/v048i09"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.jstatsoft.org/index.php/jss/article/view/v048i09/v48i09.pdf"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>BradleyTerry2 パッケージのモデル指定と推定を説明し、共変量・home advantage・contest-specific effects、ランダム効果に対する penalized quasi-likelihood、bias-reduced maximum likelihood を扱う。src/models/bradleyterry.ts の btm / btAbilities の実装系譜とオプション範囲の出典。</p>",
+      "apiFunctions": [
+        "btAbilities",
+        "btm"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/bradleyterry.ts"
+      ]
+    },
+    {
       "id": "uno2014",
       "citationKey": "uno2014",
       "type": "article",
@@ -21397,53 +21847,39 @@
         {
           "label": "DOI",
           "url": "https://doi.org/10.1007/978-0-387-21706-2"
-        }
-      ],
-      "hasJapaneseAnnotation": true,
-      "noteJa": "<p>R/S における時系列スペクトル解析、回帰、統計計算の実装と使用例をまとめた教科書。src/timeseries/spectrum.ts の互換仕様と実装背景。</p>",
-      "apiFunctions": [
-        "cpgram",
-        "specAr",
-        "specPgram",
-        "specTaper",
-        "spectrum"
-      ],
-      "apiAreas": [
-        "timeseries"
-      ],
-      "sourceFiles": [
-        "src/timeseries/forecastUtils.ts",
-        "src/timeseries/spectrum.ts"
-      ]
-    },
-    {
-      "id": "venables2002_book",
-      "citationKey": "venables2002_book",
-      "type": "book",
-      "title": "Modern Applied Statistics with S",
-      "authors": [
-        "Venables WN",
-        "Ripley BD"
-      ],
-      "year": 2002,
-      "publication": {
-        "publisher": "Springer, New York",
-        "edition": 4
-      },
-      "identifiers": {
-        "ISBN": "0-387-95457-0"
-      },
-      "links": [
+        },
         {
-          "label": "Web",
+          "label": "Springer",
+          "url": "https://link.springer.com/book/10.1007/978-0-387-21706-2"
+        },
+        {
+          "label": "MASS 4 manual",
           "url": "https://www.stats.ox.ac.uk/pub/MASS4/"
         }
       ],
       "hasJapaneseAnnotation": true,
-      "noteJa": "<p>MASS・nnet パッケージの公式解説書。Box-Cox 変換・多項ロジット (multinom)・LDA・順序回帰などに使用。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "noteJa": "<p>R/S における時系列スペクトル解析、回帰、統計計算の実装と使用例をまとめた第4版。src/timeseries/spectrum.ts の互換仕様に加え、MASS の glm.nb と theta.ml / theta.md / theta.mm、nnet の multinom などの実装系譜・使用法を確認する資料。負の二項回帰の理論は Lawless (1987) と Cameron & Trivedi (1986) を併記する。</p>",
+      "apiFunctions": [
+        "cpgram",
+        "glmNb",
+        "glmNbAnova",
+        "specAr",
+        "specPgram",
+        "specTaper",
+        "spectrum",
+        "thetaMd",
+        "thetaMl",
+        "thetaMm"
+      ],
+      "apiAreas": [
+        "regression",
+        "timeseries"
+      ],
+      "sourceFiles": [
+        "src/models/glmNb.ts",
+        "src/timeseries/forecastUtils.ts",
+        "src/timeseries/spectrum.ts"
+      ]
     },
     {
       "id": "venzon_moolgavkar1988",
