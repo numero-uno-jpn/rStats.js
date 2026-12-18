@@ -97,6 +97,12 @@ The `studlab` property is a string array of study labels/identifiers attached to
 
 The separate legacy key `k.all` also displays as “studies”, but no current built-in result producer was found during the source scan. It remains outside the concept glossary unless a real producer is identified.
 
+## Duplicate display texts: when to split concepts
+
+Not every duplicate English label requires a separate concept. Keys such as `pValue`/`pval`/`pvalue`, `cor`/`correlation`, `nobs`/`nObs`, and `lower`/`lwr` are spelling/alias variants of the same broad statistical quantity. They should not be split merely because the source property names differ.
+
+The glossary splits concepts when the underlying result objects differ in a way that changes interpretation (frequency count versus spectral frequency; random-effects covariance parameters versus conditional estimates; study labels versus a numeric study count). Keep this semantic criterion rather than mechanically creating one glossary concept per label key.
+
 ## Potential gaps: `AliasResult.complete` and `AliasResult.partial`
 
 A source-based audit found that `AliasResult.complete` and `AliasResult.partial` are object properties, so generic formatting uses label lookup rather than term lookup. `complete` is absent from all labels maps (it exists only in non-English terms maps); `partial` is absent from both labels and terms in all locales. Neither property currently has a label translation. See [FORMAT-LABEL-GAP-ALIAS-COMPLETE.md](FORMAT-LABEL-GAP-ALIAS-COMPLETE.md). This is a candidate narrow runtime issue, not a glossary concept; reproduce both fields and add focused tests before changing code.
