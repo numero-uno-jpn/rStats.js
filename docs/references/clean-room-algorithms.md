@@ -36,6 +36,18 @@ The following references were identified directly in rStats.js source comments a
 | ETS state-space exponential smoothing | Hyndman et al. (2008), `hyndman2008_book` | [src/timeseries/ets.ts](../../src/timeseries/ets.ts) |
 | ARIMA / state-space likelihood | Brockwell & Davis (1996), `brockwell_davis1996_book`; Durbin & Koopman (2001), `durbin_koopman2001_book`; Gardner et al. (1980), `gardner_harvey_phillips1980`; Jones (1980), `jones1980_arma` | [src/timeseries/arima.ts](../../src/timeseries/arima.ts) |
 | Cox mixed-effects / multivariate frailty | Ripatti & Palmgren (2000), `ripatti_palmgren2000`; Therneau & Grambsch (2000), `therneau2000_book` | [src/models/coxme.ts](../../src/models/coxme.ts) |
+| Dunn and Steel rank-based post-hoc comparisons | Dunn (1964), `dunn1964`; Steel (1960), `steel1960` | [src/htest/multipleComparisons.ts](../../src/htest/multipleComparisons.ts) |
+| Robust M-estimation and influence functions | Huber (1981), `huber1981_book`; Hampel et al. (1986), `hampel1986_book` | [src/models/rlm.ts](../../src/models/rlm.ts) |
+| Quantile regression | Koenker & Bassett (1978), `koenker_bassett1978`; Portnoy & Koenker (1997), `portnoy_koenker1997` | [src/models/rq.ts](../../src/models/rq.ts) |
+| Cox partial likelihood ties / counting processes | Efron (1977), `efron1977`; Breslow (1974), `breslow1974`; Andersen & Gill (1982), `andersen_gill1982` | [src/models/coxph.ts](../../src/models/coxph.ts) |
+| Causal mediation | Imai, Keele & Tingley (2010), `imai_keele_tingley2010` | [src/causal/mediate.ts](../../src/causal/mediate.ts) |
+| Covariate balancing propensity score | Imai & Ratkovic (2014), `imai_ratkovic2014` | [src/causal/weightit.ts](../../src/causal/weightit.ts) |
+| Inverse probability tilting | Graham, Pinto & Egel (2012), `graham_pinto_egel2012` | [src/causal/weightit.ts](../../src/causal/weightit.ts) |
+| Entropy balancing | Hainmueller (2012), `hainmueller2012` | [src/causal/weightit.ts](../../src/causal/weightit.ts) |
+| Overlap / balancing weights | Li, Morgan & Zaslavsky (2018), `li_morgan_zaslavsky2018` | [src/causal/weightit.ts](../../src/causal/weightit.ts) |
+| Weighted chi-square quadratic-form integration | Imhof (1961), `imhof1961` | [src/meta/metagen.ts](../../src/meta/metagen.ts) |
+| REML variance-component theory | Harville (1977), `harville1977` | [src/meta/rmaMv.ts](../../src/meta/rmaMv.ts) |
+| Smoothing-spline roughness penalty | Green & Silverman (1994), `green_silverman1994_book` | [src/smoothing/smoothSpline.ts](../../src/smoothing/smoothSpline.ts) |
 
 ## Additional algorithm citations already visible in source comments
 
