@@ -299,3 +299,18 @@ The remaining keys have been inspected as a set, but they are not promoted solel
 - **Method, data-type, or direction descriptors (10):** `exact`, `analytical`, `categorical`, `numeric`, `two.sided`, `one.sided`, `greater`, `less`, `increasing`, and `decreasing`. These are method attributes, data-type labels, or alternative/direction values; their meaning depends on the API option or result field.
 
 The call-site audit has already resolved three meaningful groups that were previously unselected: `p` / `prop {n}` / `prop 1` / `prop 2` are observed sample-proportion estimate names, and `anova` is the result-family name used by ANOVA model tables. Those keys are now selected and are not part of the 32 above. Do not reduce the unselected count by inventing a generic meaning for the remaining keys; inspect their emitting result or API field first.
+
+
+
+## Source-variant semantic audit
+
+All 49 source variants are now listed and classified in [SOURCE-VARIANT-REVIEW.md](SOURCE-VARIANT-REVIEW.md). The review distinguishes parallel dictionary occurrences, display/wording variants, method/design variants, indexed/sample-specific labels, and source-form anomalies. This classification matters: a source variant may share a broad procedure family without being an interchangeable synonym.
+
+High-risk concept definitions were refined in the glossary data:
+- Fisher mid-p now covers both central two-sided and one-sided alternatives.
+- Regression coefficient inference now covers both t-reference and normal-reference z tests.
+- Welch two-sample t-test now explicitly allows transformed-scale and bootstrap-calibrated forms.
+- One-way analysis of means explicitly distinguishes classical equal-variance and Welch unequal-variance procedures.
+- Fixed-specificity/fixed-sensitivity ROC notes clarify that the named coordinate is held fixed and the other coordinate is compared.
+
+The exact source keys and all seven non-English dictionary values remain unchanged. The entries remain marked as not independently translation-reviewed.
