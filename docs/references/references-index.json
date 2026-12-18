@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 576,
-    "withDOI": 449,
+    "records": 579,
+    "withDOI": 450,
     "withPMID": 105,
     "withISBN": 71,
-    "withJapaneseNotes": 576,
-    "linkedToApi": 481
+    "withJapaneseNotes": 579,
+    "linkedToApi": 484
   },
   "records": [
     {
@@ -5514,6 +5514,53 @@
         "src/random/lecuyer.ts",
         "src/random/mt.ts",
         "src/random/rng.ts"
+      ]
+    },
+    {
+      "id": "domingos_pazzani1997",
+      "citationKey": "domingos_pazzani1997",
+      "type": "article",
+      "title": "On the Optimality of the Simple Bayesian Classifier under Zero-One Loss",
+      "authors": [
+        "Domingos P",
+        "Pazzani M"
+      ],
+      "year": 1997,
+      "publication": {
+        "journal": "Machine Learning",
+        "volume": 29,
+        "issue": "2-3",
+        "pages": "103-130"
+      },
+      "identifiers": {
+        "DOI": "10.1023/A:1007413511361"
+      },
+      "canonicalDOI": "https://doi.org/10.1023/A:1007413511361",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1023/A:1007413511361"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://link.springer.com/article/10.1023/A:1007413511361"
+        },
+        {
+          "label": "Author PDF",
+          "url": "https://ics.uci.edu/~pazzani/Publications/mlj97-pedro.pdf"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>属性の条件付き独立性を仮定する単純ベイズ分類器が、属性間に依存があっても 0–1 損失の分類規則として最適になり得る条件を示す。src/multivariate/naiveBayes.ts のクラス事前確率とクラス条件付き属性確率を積にする分類規則の理論的背景。確率推定そのものの二乗損失最適性とは区別する。</p>",
+      "apiFunctions": [
+        "naiveBayes",
+        "naiveBayesPredict"
+      ],
+      "apiAreas": [
+        "multivariate"
+      ],
+      "sourceFiles": [
+        "src/multivariate/naiveBayes.ts"
       ]
     },
     {
@@ -11449,6 +11496,7 @@
         "dexp",
         "dgamma",
         "dinvgamma",
+        "distSummary",
         "dlnorm",
         "dnorm",
         "dpareto",
@@ -11499,6 +11547,7 @@
         "src/distributions/gamma.ts",
         "src/distributions/normal.ts",
         "src/distributions/pareto.ts",
+        "src/distributions/summary.ts",
         "src/distributions/t.ts",
         "src/distributions/weibull.ts",
         "src/random/as241.ts",
@@ -11541,6 +11590,7 @@
       "apiFunctions": [
         "darcsine",
         "df",
+        "distSummary",
         "dlaplace",
         "dlogis",
         "dtriang",
@@ -11572,6 +11622,7 @@
         "src/distributions/f.ts",
         "src/distributions/laplace.ts",
         "src/distributions/logistic.ts",
+        "src/distributions/summary.ts",
         "src/distributions/triangular.ts",
         "src/distributions/uniform.ts",
         "src/random/continuous.ts",
@@ -11616,6 +11667,7 @@
         "dbinom",
         "dgeom",
         "dhyper",
+        "distSummary",
         "dmultinom",
         "dnbinom",
         "dpois",
@@ -11646,6 +11698,7 @@
         "src/distributions/multinomial.ts",
         "src/distributions/negbinomial.ts",
         "src/distributions/poisson.ts",
+        "src/distributions/summary.ts",
         "src/random/binomial.ts",
         "src/random/hyper.ts",
         "src/random/lecuyer.ts",
@@ -17449,14 +17502,51 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>自動数値積分ライブラリ QUADPACK のアルゴリズム資料。src/integrate/quadpack.ts の dqagse / dqagie と src/numerics/integrate.ts の有限・無限区間積分の根拠。SciPy の移植元と QUADPACK の数学的出典を区別する。</p>",
       "apiFunctions": [
+        "distSummary",
         "integrate"
       ],
       "apiAreas": [
+        "distributions",
         "numerics"
       ],
       "sourceFiles": [
+        "src/distributions/summary.ts",
         "src/integrate/quadpack.ts",
         "src/numerics/integrate.ts"
+      ]
+    },
+    {
+      "id": "r_covwt_manual",
+      "citationKey": "r_covwt_manual",
+      "type": "webpage",
+      "title": "Weighted Covariance Matrices (stats::cov.wt)",
+      "authors": [
+        "R Core Team"
+      ],
+      "year": 2026,
+      "publication": {
+        "publisher": "R Core Team"
+      },
+      "links": [
+        {
+          "label": "R-devel manual",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cov.wt.html"
+        },
+        {
+          "label": "R release stats reference",
+          "url": "https://cran.r-project.org/doc/manuals/r-release/packages/stats/refman/stats.html"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>R stats の cov.wt の公式リファレンス。正規化重み、weighted mean、method = \"unbiased\" の 1 − Σw² による補正、method = \"ML\" のスケーリングを定義する。src/multivariate/princomp.ts の covWt はこの仕様に対応する。独立した理論論文ではなく、実装互換性を確認するための公式ソフトウェアマニュアル。</p>",
+      "apiFunctions": [
+        "covWt"
+      ],
+      "apiAreas": [
+        "multivariate"
+      ],
+      "sourceFiles": [
+        "src/multivariate/princomp.ts"
       ]
     },
     {
@@ -22839,6 +22929,43 @@
       "apiFunctions": [],
       "apiAreas": [],
       "sourceFiles": []
+    },
+    {
+      "id": "zhang2004_naive_bayes",
+      "citationKey": "zhang2004_naive_bayes",
+      "type": "article",
+      "title": "The Optimality of Naive Bayes",
+      "authors": [
+        "Zhang H"
+      ],
+      "year": 2004,
+      "publication": {
+        "containerTitle": "Proceedings of the Seventeenth International Florida Artificial Intelligence Research Society Conference (FLAIRS-2004)",
+        "publisher": "AAAI Press",
+        "pages": "562-567"
+      },
+      "links": [
+        {
+          "label": "Proceedings",
+          "url": "https://ocs.aaai.org/Library/FLAIRS/2004/flairs04-097.php"
+        },
+        {
+          "label": "Author PDF",
+          "url": "https://www.cs.unb.ca/~hzhang/publications/FLAIRS04ZhangH.pdf"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>ナイーブベイズ分類器の最適性条件を依存分布の構造から説明し、Gaussian 分布の場合も扱う。src/multivariate/naiveBayes.ts の数値予測子に正規密度を用いる Gaussian naive Bayes と、属性間依存があっても分類性能が保たれる条件の理論的背景。</p>",
+      "apiFunctions": [
+        "naiveBayes",
+        "naiveBayesPredict"
+      ],
+      "apiAreas": [
+        "multivariate"
+      ],
+      "sourceFiles": [
+        "src/multivariate/naiveBayes.ts"
+      ]
     },
     {
       "id": "zhang2018_book",
