@@ -5019,3 +5019,405 @@ references:
       JSTOR: "https://www.jstor.org/stable/3001666"
     note_ja: |
       <p>複数研究の推定値と標準誤差を統合する方法、および Cochran の異質性 Q 統計量の基礎となる原著。src/meta/metagen.ts の Q / Q-test と重み付き統合の根拠。</p>
+
+  # ─── 多変量解析・クラスタリング・次元削減 ─────────────────────
+
+  hartigan_wong1979:
+    type: article
+    authors: [Hartigan JA, Wong MA]
+    year: 1979
+    title: "A K-Means Clustering Algorithm"
+    journal: "Journal of the Royal Statistical Society: Series C (Applied Statistics)"
+    volume: 28
+    issue: 1
+    pages: "100-108"
+    doi: "10.2307/2346830"
+    links:
+      DOI: "https://doi.org/10.2307/2346830"
+      Publisher: "https://rss.onlinelibrary.wiley.com/doi/10.2307/2346830"
+    note_ja: |
+      <p>Hartigan–Wong の最適移動型 k-means アルゴリズム AS 136 の原著。src/multivariate/kmeans.ts の Hartigan–Wong オプションの根拠。</p>
+
+  macqueen1967:
+    type: chapter
+    authors: [MacQueen JB]
+    year: 1967
+    title: "Some Methods for Classification and Analysis of Multivariate Observations"
+    booktitle: "Proceedings of the Fifth Berkeley Symposium on Mathematical Statistics and Probability, Volume 1: Statistics"
+    publisher: "University of California Press"
+    pages: "281-297"
+    links:
+      Berkeley archive: "https://digicoll.lib.berkeley.edu/record/113015"
+      National Diet Library: "https://ndlsearch.ndl.go.jp/en/books/R100000136-I1570854174938309120"
+    note_ja: |
+      <p>逐次更新型 k-means 法を含む多変量分類法の原著。src/multivariate/kmeans.ts の MacQueen オプションの根拠。</p>
+
+  lloyd1982:
+    type: article
+    authors: [Lloyd SP]
+    year: 1982
+    title: "Least Squares Quantization in PCM"
+    journal: "IEEE Transactions on Information Theory"
+    volume: 28
+    issue: 2
+    pages: "129-137"
+    doi: "10.1109/TIT.1982.1056489"
+    links:
+      DOI: "https://doi.org/10.1109/TIT.1982.1056489"
+    note_ja: |
+      <p>最近傍割当と重心更新を交互に行う Lloyd k-means / least-squares quantization アルゴリズムの公刊原著。src/multivariate/kmeans.ts の Lloyd オプションの根拠。</p>
+
+  lance_williams1967:
+    type: article
+    authors: [Lance GN, Williams WT]
+    year: 1967
+    title: "A General Theory of Classificatory Sorting Strategies: 1. Hierarchical Systems"
+    journal: "The Computer Journal"
+    volume: 9
+    issue: 4
+    pages: "373-380"
+    doi: "10.1093/comjnl/9.4.373"
+    links:
+      DOI: "https://doi.org/10.1093/comjnl/9.4.373"
+    note_ja: |
+      <p>階層的クラスタリングの距離更新を統一する Lance–Williams 再帰式の原著。src/multivariate/hclust.ts の single / complete / average / centroid / median 等の更新式の根拠。</p>
+
+  ward1963:
+    type: article
+    authors: [Ward JH]
+    year: 1963
+    title: "Hierarchical Grouping to Optimize an Objective Function"
+    journal: "Journal of the American Statistical Association"
+    volume: 58
+    issue: 301
+    pages: "236-244"
+    doi: "10.1080/01621459.1963.10500845"
+    links:
+      DOI: "https://doi.org/10.1080/01621459.1963.10500845"
+    note_ja: |
+      <p>群内平方和を目的関数とする Ward 階層的クラスタリングの原著。src/multivariate/hclust.ts の Ward 法の根拠。</p>
+
+  gower_ross1969:
+    type: article
+    authors: [Gower JC, Ross GJS]
+    year: 1969
+    title: "Minimum Spanning Trees and Single Linkage Cluster Analysis"
+    journal: "Journal of the Royal Statistical Society: Series C (Applied Statistics)"
+    volume: 18
+    issue: 1
+    pages: "54-64"
+    doi: "10.2307/2346439"
+    links:
+      DOI: "https://doi.org/10.2307/2346439"
+    note_ja: |
+      <p>最小全域木と single-linkage クラスタリングの同値性を示す論文。src/multivariate/hclust.ts の single linkage 実装の根拠。</p>
+
+  murtagh_legendre2014:
+    type: article
+    authors: [Murtagh F, Legendre P]
+    year: 2014
+    title: "Ward's Hierarchical Agglomerative Clustering Method: Which Algorithms Implement Ward's Criterion?"
+    journal: "Journal of Classification"
+    volume: 31
+    issue: 3
+    pages: "274-295"
+    doi: "10.1007/s00357-014-9161-z"
+    links:
+      DOI: "https://doi.org/10.1007/s00357-014-9161-z"
+    note_ja: |
+      <p>Ward 法の二つの実装アルゴリズムの違いと Ward 基準を保持する条件を明確化した論文。src/multivariate/hclust.ts の ward.D / ward.D2 の距離更新の区別の根拠。</p>
+
+  gower1971:
+    type: article
+    authors: [Gower JC]
+    year: 1971
+    title: "A General Coefficient of Similarity and Some of Its Properties"
+    journal: "Biometrics"
+    volume: 27
+    issue: 4
+    pages: "857-871"
+    doi: "10.2307/2528823"
+    links:
+      DOI: "https://doi.org/10.2307/2528823"
+    note_ja: |
+      <p>異なる尺度・型の変数を扱う一般化類似度係数を提案した論文。src/multivariate/dist.ts の混合尺度・二値データ距離の理論的背景。</p>
+
+  fisher1936:
+    type: article
+    authors: [Fisher RA]
+    year: 1936
+    title: "The Use of Multiple Measurements in Taxonomic Problems"
+    journal: "Annals of Eugenics"
+    volume: 7
+    issue: 2
+    pages: "179-188"
+    doi: "10.1111/j.1469-1809.1936.tb02137.x"
+    links:
+      DOI: "https://doi.org/10.1111/j.1469-1809.1936.tb02137.x"
+    note_ja: |
+      <p>複数測定値による分類と線形判別関数の原著。src/multivariate/lda.ts の Fisher 線形判別分析の根拠。</p>
+
+  rao1948:
+    type: article
+    authors: [Rao CR]
+    year: 1948
+    title: "The Utilization of Multiple Measurements in Problems of Biological Classification"
+    journal: "Journal of the Royal Statistical Society: Series B (Methodological)"
+    volume: 10
+    issue: 2
+    pages: "159-193"
+    doi: "10.1111/j.2517-6161.1948.tb00008.x"
+    links:
+      DOI: "https://doi.org/10.1111/j.2517-6161.1948.tb00008.x"
+    note_ja: |
+      <p>多変量分類における判別関数と複数測定値の利用を体系化した論文。src/multivariate/lda.ts の判別分析の理論的背景。</p>
+
+  wilks1932:
+    type: article
+    authors: [Wilks SS]
+    year: 1932
+    title: "Certain Generalizations in the Analysis of Variance"
+    journal: "Biometrika"
+    volume: 24
+    issue: 3-4
+    pages: "471-494"
+    doi: "10.1093/biomet/24.3-4.471"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/24.3-4.471"
+    note_ja: |
+      <p>多変量分散分析における Wilks の尤度比統計量を導入した論文。src/multivariate/manova.ts の Wilks Lambda の根拠。</p>
+
+  hotelling1931:
+    type: article
+    authors: [Hotelling H]
+    year: 1931
+    title: "The Generalization of Student's Ratio"
+    journal: "The Annals of Mathematical Statistics"
+    volume: 2
+    issue: 3
+    pages: "360-378"
+    doi: "10.1214/aoms/1177732979"
+    links:
+      DOI: "https://doi.org/10.1214/aoms/1177732979"
+    note_ja: |
+      <p>多変量平均の検定に用いる Hotelling T-squared 統計量の原著。src/multivariate/manova.ts の Hotelling–Lawley trace と関連統計量の背景資料。</p>
+
+  pillai1955:
+    type: article
+    authors: [Pillai KCS]
+    year: 1955
+    title: "Some New Test Criteria in Multivariate Analysis"
+    journal: "The Annals of Mathematical Statistics"
+    volume: 26
+    issue: 1
+    pages: "117-121"
+    doi: "10.1214/aoms/1177728599"
+    links:
+      DOI: "https://doi.org/10.1214/aoms/1177728599"
+    note_ja: |
+      <p>多変量解析の Pillai trace 検定統計量の原著。src/multivariate/manova.ts の Pillai–Bartlett trace の根拠。</p>
+
+  roy1953:
+    type: article
+    authors: [Roy SN]
+    year: 1953
+    title: "On a Heuristic Method of Test Construction and Its Use in Multivariate Analysis"
+    journal: "The Annals of Mathematical Statistics"
+    volume: 24
+    issue: 2
+    pages: "220-238"
+    doi: "10.1214/aoms/1177729029"
+    links:
+      DOI: "https://doi.org/10.1214/aoms/1177729029"
+    note_ja: |
+      <p>最大固有値に基づく Roy の最大根検定を扱う原著。src/multivariate/manova.ts の Roy's largest root の根拠。</p>
+
+  hotelling1936:
+    type: article
+    authors: [Hotelling H]
+    year: 1936
+    title: "Relations Between Two Sets of Variates"
+    journal: "Biometrika"
+    volume: 28
+    issue: 3-4
+    pages: "321-377"
+    doi: "10.1093/biomet/28.3-4.321"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/28.3-4.321"
+    note_ja: |
+      <p>二組の変量間の相関構造と canonical correlation を導入した論文。src/multivariate/cancor.ts の正準相関分析の原著。</p>
+
+  pearson1901:
+    type: article
+    authors: [Pearson K]
+    year: 1901
+    title: "On Lines and Planes of Closest Fit to Systems of Points in Space"
+    journal: "The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science"
+    volume: 2
+    issue: 11
+    pages: "559-572"
+    doi: "10.1080/14786440109462720"
+    links:
+      DOI: "https://doi.org/10.1080/14786440109462720"
+    note_ja: |
+      <p>主成分方向を最小二乗で求める幾何学的手法の原著。src/multivariate/princomp.ts の PCA の歴史的原典。</p>
+
+  hotelling1933:
+    type: article
+    authors: [Hotelling H]
+    year: 1933
+    title: "Analysis of a Complex of Statistical Variables into Principal Components"
+    journal: "Journal of Educational Psychology"
+    volume: 24
+    issue: 6
+    pages: "417-441"
+    doi: "10.1037/h0071325"
+    links:
+      DOI: "https://doi.org/10.1037/h0071325"
+    note_ja: |
+      <p>主成分分析を統計的手法として定式化した論文。src/multivariate/princomp.ts の PCA の理論的基礎。</p>
+
+  jolliffe2002_book:
+    type: book
+    authors: [Jolliffe IT]
+    year: 2002
+    title: "Principal Component Analysis"
+    edition: 2
+    publisher: "Springer"
+    series: "Springer Series in Statistics"
+    isbn: "978-0-387-95442-4"
+    doi: "10.1007/b98835"
+    links:
+      DOI: "https://doi.org/10.1007/b98835"
+    note_ja: |
+      <p>主成分分析の幾何学、固有値分解、標準化、次元選択と応用を体系化した教科書。src/multivariate/princomp.ts の PCA オプションと結果解釈の参照資料。</p>
+
+  torgerson1952:
+    type: article
+    authors: [Torgerson WS]
+    year: 1952
+    title: "Multidimensional Scaling: I. Theory and Method"
+    journal: "Psychometrika"
+    volume: 17
+    issue: 4
+    pages: "401-419"
+    doi: "10.1007/BF02288916"
+    links:
+      DOI: "https://doi.org/10.1007/BF02288916"
+    note_ja: |
+      <p>距離行列からユークリッド座標を再構成する古典的多次元尺度構成法の原著。src/multivariate/cmdscale.ts の classical MDS の根拠。</p>
+
+  gower1966:
+    type: article
+    authors: [Gower JC]
+    year: 1966
+    title: "Some Distance Properties of Latent Root and Vector Methods Used in Multivariate Analysis"
+    journal: "Biometrika"
+    volume: 53
+    issue: 3-4
+    pages: "325-338"
+    doi: "10.1093/biomet/53.3-4.325"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/53.3-4.325"
+    note_ja: |
+      <p>距離行列のユークリッド表現可能性と固有値・固有ベクトルによる座標再構成を扱う論文。src/multivariate/cmdscale.ts の Torgerson–Gower classical MDS の根拠。</p>
+
+  cailliez1983:
+    type: article
+    authors: [Cailliez F]
+    year: 1983
+    title: "The Analytical Solution of the Additive Constant Problem"
+    journal: "Psychometrika"
+    volume: 48
+    issue: 2
+    pages: "305-308"
+    doi: "10.1007/BF02294026"
+    links:
+      DOI: "https://doi.org/10.1007/BF02294026"
+    note_ja: |
+      <p>非ユークリッド距離をユークリッド化する最小加法定数の解析解を導く論文。src/multivariate/cmdscale.ts の Cailliez 補正の根拠。</p>
+
+  sammon1969:
+    type: article
+    authors: [Sammon JW]
+    year: 1969
+    title: "A Nonlinear Mapping for Data Structure Analysis"
+    journal: "IEEE Transactions on Computers"
+    volume: "C-18"
+    issue: 5
+    pages: "401-409"
+    doi: "10.1109/T-C.1969.222678"
+    links:
+      DOI: "https://doi.org/10.1109/T-C.1969.222678"
+    note_ja: |
+      <p>元の距離を重み付き誤差として保つ非線形低次元写像 Sammon mapping の原著。src/multivariate/sammon.ts の stress 関数と最適化の根拠。</p>
+
+  rousseeuw1987:
+    type: article
+    authors: [Rousseeuw PJ]
+    year: 1987
+    title: "Silhouettes: A Graphical Aid to the Interpretation and Validation of Cluster Analysis"
+    journal: "Journal of Computational and Applied Mathematics"
+    volume: 20
+    pages: "53-65"
+    doi: "10.1016/0377-0427(87)90125-7"
+    links:
+      DOI: "https://doi.org/10.1016/0377-0427(87)90125-7"
+    note_ja: |
+      <p>クラスタ内凝集度と最近接他クラスタとの分離度を比較する silhouette width の原著。src/multivariate/silhouette.ts の silhouette と平均幅の根拠。</p>
+
+  greenacre1984_book:
+    type: book
+    authors: [Greenacre MJ]
+    year: 1984
+    title: "Theory and Applications of Correspondence Analysis"
+    publisher: "Academic Press"
+    isbn: "978-0-12-299050-2"
+    links:
+      National library catalogue: "https://cir.nii.ac.jp/crid/1971430859819603352"
+      Library of Congress: "https://lccn.loc.gov/83072867"
+    note_ja: |
+      <p>対応分析の幾何学、慣性分解、行・列プロファイルと座標解釈を体系化した教科書。src/multivariate/ca.ts と mjca.ts の対応分析・多重対応分析の理論的根拠。</p>
+
+  mahalanobis1936:
+    type: article
+    authors: [Mahalanobis PC]
+    year: 1936
+    title: "On the Generalized Distance in Statistics"
+    journal: "Proceedings of the National Institute of Sciences of India"
+    volume: 2
+    pages: "49-55"
+    links:
+      Institutional repository: "http://hdl.handle.net/10263/6765"
+    note_ja: |
+      <p>共分散行列で標準化した Mahalanobis 距離の原著。src/multivariate/dist.ts の Mahalanobis 距離と判別分析の距離計算の根拠。</p>
+
+  kaiser1958:
+    type: article
+    authors: [Kaiser HF]
+    year: 1958
+    title: "The Varimax Criterion for Analytic Rotation in Factor Analysis"
+    journal: "Psychometrika"
+    volume: 23
+    issue: 3
+    pages: "187-200"
+    doi: "10.1007/BF02289233"
+    links:
+      DOI: "https://doi.org/10.1007/BF02289233"
+    note_ja: |
+      <p>因子負荷量行列の直交 varimax 回転基準の原著。src/multivariate/varimax.ts および promax の初期直交回転の根拠。</p>
+
+  hendrickson_white1964:
+    type: article
+    authors: [Hendrickson AE, White PO]
+    year: 1964
+    title: "Promax: A Quick Method for Rotation to Oblique Simple Structure"
+    journal: "British Journal of Statistical Psychology"
+    volume: 17
+    issue: 1
+    pages: "65-70"
+    doi: "10.1111/j.2044-8317.1964.tb00244.x"
+    links:
+      DOI: "https://doi.org/10.1111/j.2044-8317.1964.tb00244.x"
+    note_ja: |
+      <p>直交回転後の負荷量をべき乗した目標行列に合わせて斜交回転する Promax 法の原著。src/multivariate/promax.ts の Promax 回転の根拠。</p>
