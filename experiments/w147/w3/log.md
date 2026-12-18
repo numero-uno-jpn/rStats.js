@@ -1,0 +1,240 @@
+# W3 (1.47.0): the UNRESOLVED differences of the randomized comparisons, the log
+
+Branch dev/w147-num (worktree .claude/worktrees/w147num), from 7874444e1. Scratch TypeScript runs with
+`experiments/w147/w3/run.sh <file.mts>` (esbuild bundle into $TMPDIR, Node 24); `fx.mts` / `fx.py` read a fuzz1351
+experiment's cases as test/helpers/fuzz.ts does. R probes NN-name.R / .txt here, checked with
+scripts/r-experiment-check.mjs first. To see the cases of one known difference: its `when` disabled for a moment and
+the test run with FUZZ_DUMP=<dir> (the unexpected list).
+
+## num-2: splines of knots about 1e+-300 apart (2026-12-18)
+
+- The predecessor's idea (experiments/check1351-p2-log.md item 28): knotScale also for knot ranges outside
+  [2^-100, 2^100]. Done as splineKnotScale (fmm, natural, periodic, hyman; spline and splinefun), k = floor(log2(range)),
+  only where the rescaling is exact for every knot (none pushed into the subnormal range). With the old KNOWN disabled:
+  22 cases differ from R's recorded values (the 20 of 1.35.1 and two more).
+- 01-gen.py writes 01-spline-scaled.R: each case as recorded and on x, xout, xmin, xmax times 2^-k (result back; a
+  derivative of order d times 2^(-d k) in steps). c1-spline.mts: 20 of 22 equal to R's rescaled values to 1e-15; 259
+  and 309 (third derivatives, k -1014 and -995) NaN where R's are 0: our derivative was brought back by ldexp, whose
+  range is +-2046 (0 times an overflowed 2^1521 = NaN); ldexpWide now. A 23rd case (346, R NaN, ours 0) appeared after
+  that: R's rescaled value is 0 too.
+- R as recorded: NaN or infinities in 11 cases, wrong finite values in the others (the hyman one 2.947e300 at the knot
+  whose value is 9.67e299). New D1504 (r-fails); the KNOWN checks each case against R's rescaled values (the test reads
+  01-spline-scaled.txt).
+- Tests: test/unresolved147.test.ts (new: hyman at 1e300, natural at 2^-700, the third derivative 0, a range inside the
+  bounds unchanged). 16 spline/numerics test files pass.
+
+## num-1: integrate's QUADPACK codes (2026-12-18)
+
+- The 3 cases (FUZZ_DUMP with the KNOWN off): 164 (1/sqrt|x - 1e8| over a reversed range: ours "extremely bad
+  integrand behaviour", R "roundoff error is detected in the extrapolation table"), 171 and 244 (1e300 sin(5(x - 1e8))
+  over the whole line: ours "probably divergent" at 55 subdivisions, R "maximum number of subdivisions reached" at 100).
+- A trace of src/integrate/quadpack.ts (a scratch copy with logging, scratch/qp-debug.ts): 164 stops at the 25th
+  subinterval on QUADPACK's bad-integrand test (the subinterval at the resolution of the doubles next to 1e8), the
+  extrapolation having improved at the step before (ktmin 0): the extrapolation-table code cannot apply there.
+- 02-integrate-codes.R (designed: 1/sqrt|u|, 1/|u|, a step, log|u| at c = 1e8, 1e4, 1, 0; both directions; tol 1e-4 and
+  1e-10; 100 and 200 subdivisions) against c2-integrate.mts: values, errors and counts equal in all 128 (but the last
+  digits of log's error estimate: Math.log). Messages: every ours-3 (bad integrand) is R's 4, the ours-4 case (1/|u| at
+  0, 200 subdivisions: ktmin) is R's 5 ("probably divergent"); ours-5 (the divergence test) is R's 5. R labels QUADPACK's
+  codes 3 and 4 one higher: D1505 (r-bug, suspected), rStats.js keeps QUADPACK's documented codes.
+- 171/244: the area overflows (Inf) and the error sum is NaN from the 13th subdivision; our roundoff count iroff1 reaches
+  10 at L 54 (the increments with finite numbers: |rlist - area12| <= 1e-5 |area12| with error12 >= 0.99 errmax), then
+  the divergence test. R continues to 100 with the same value and error (the extrapolation's, from before the
+  overflow). Where R's path parts after the overflow is not visible from its output; both results meaningless (the
+  integral does not exist). Recorded in D1505 as well.
+- Test: unresolved147 (the 1e8 case: value, error, 25 subintervals as R, QUADPACK's code 3).
+
+## num-6, -9, -11, -12: nlm and constrOptim (2026-12-18)
+
+- With the four KNOWN off (FUZZ_DUMP): 23 nlm cases (R "no good digits" or "non-finite value supplied by 'nlm'") and 54
+  constrOptim cases of several kinds (counts of length 1, other counts, value 0 against R's, barrier.value, messages).
+- 03-constroptim.R (designed: the help page's Rosenbrock with BFGS and NM, a boundary and an interior quadratic,
+  maxit 0, mu 0 / -1 / -1e-4, maximisation, outer.eps 0 / -1, each with outer.iterations 1, 2, ...):
+  - counts: R's counts after k outer iterations equal those after k - 1 where its convergence test ends the loop (A:
+    254 48 at 3 and 4; with outer.eps <= 0 every run is added: 369 -> 480), and a scalar 0 where that is the first.
+    R's help page says "the sum of all optim()$counts": D1506 (r-bug, suspected). rStats.js unchanged.
+  - code 11: "Objective function decreased at outer iteration 1" for minimisation with mu < 0, "increased" for
+    maximisation with mu < 0; f at the new point (q2: 5 -> 0.645) against f at the previous one; counts added; mu 0
+    no test. Implemented: wrongWay = sign(mu) * sign of the objective; c3-constroptim.mts then equals R in every line
+    but the counts (D1506) and R's 7 at the last allowed iteration (known).
+- After that, "value 0 vs R 0.4568" on f of 1e-300: 03b-constroptim-value.R: R's value is f(par) itself in every line
+  (rStats.js's was res.value - barrier, which loses f below the barrier's rounding); R's barrier.value equals the
+  formula to its rounding (the inner value less f: 0 for a barrier of 1e-3 next to f of 1e300). value = f(par) now;
+  barrier kept (D1507, r-inaccurate).
+- The rest of the 54: L-BFGS-B refusing lmm < 1 / factr < 0 (D1164: R's inner value garbage, so its outer test fails
+  and its barrier.value is -f), Nelder-Mead maxit <= 0 (D1167: R's garbage par, from which its value, NaN barrier and a
+  code 11 follow), SANN maxit < 0 (D1169: R's count -2 for two runs). KNOWN entries for them placed before the counts
+  one (the harness takes the first match).
+- Case 3021 (quartic of 1e300, mu 0, NM): the same par as R to the last digit, counts 94 against 98. 03c: R's first
+  run alone 67 (= ours), its second run alone (optim of the same barrier objective from the first run's point) 31
+  where ours makes 27 with the same simplex path. Not found: kept as UNRESOLVED-num-11 (narrowed to this case).
+- nlm (04-nlm-ndigit.R, 04b): R's ndigit is truncated to an integer; 0 (and 0.99, -0.5) stops with "minimization
+  function has no good digits in nlm" (after the iterlim and gradtol checks: the fixture's cases with those errors);
+  -1, -2, -100 give exactly the results of 15. Implemented (D1508, matched); every such fuzz case then agrees.
+- 04c-nlm-steptol.R: steptol -1 on f of 1e300 (offset 0 or 1e8) stops in R with "non-finite value supplied by 'nlm'";
+  steptol 0 stays at the start (code 2); on f of size 1 steptol -1 runs to iterlim. rStats.js (its own method, D0912)
+  returns its last point with code 4: D1509 (design-choice), KNOWN for the 5 cases.
+- Tests: unresolved147 (code 11 both ways, value = f(par) at 1e-300, counts of all runs, ndigit). 29 optimisation
+  test files pass.
+
+## desc-1: density with from = to (2026-12-18)
+
+- The case (1549): from = to = 0 with data at -2 .. 100; 1.4e-5 relative off R. 05-density-fromto.R (designed: one or
+  two points, inside, below lo, above up, beyond the 2m cells, from = to and from < to, n 1, 2, 3): every difference
+  is a point above up = to + 4 bw but inside the 2m cells of the transform; ours minus R is exactly that point's kernel
+  value at the output (0 and 2.5, bw 0.5: 1.488e-6 = 0.5 dnorm(2.5, sd 0.5)). Below lo both leave it out.
+- Fix: the binning takes the first m grid points only (ix in [-1, m - 1], the ends partial as at lo). With the edges
+  (points at up +- 0.3 and 1.3 cells, at lo likewise): all 71 lines equal R's to 1e-14 (c5-density.mts). The default
+  from/to (cut 3) always hold the data: unchanged there. The KNOWN removed (a: fixed).
+- Tests: unresolved147 (two of R's values); 8 density and 22 ROC/plot test files pass.
+
+## smooth-1: the periodic super smoother on few points (2026-12-18)
+
+- The cases left (FUZZ_DUMP): 554 (2 points, y 1e8 both, span cv, bass 0.5: R 1e8 and 0) and 632 (4 points, span 0.5);
+  none of the "y near 1e+-300" kind is left.
+- 06-supsmu-periodic.R: with a fixed span the smoother is linear in y; its matrix from unit vectors, n = 2 .. 7, spans
+  0.5 and 0.3 (c6-supsmu.mts): from n = 5 on R's matrices equal ours to 1e-16; on 2 to 4 points (the window of 5 would
+  hold a point twice) R's are not local smoothers (n 2: the second row 0, constant 1e8 -> 1e8, 0; n 3: the second
+  point's fit all from the third; n 4: no weight on the second point's y in rows 1-3), and with the cv span on 2
+  points NaN. D1511 (r-bug, suspected); ours (the window of the n points) kept.
+
+## smooth-2: lowess on 10000 points of two decimals (2026-12-18)
+
+- 07-lowess-ties.R (the fixture's x and y written out; iter 0..3, delta default / 0 / 1e-9): with delta 0 or 1e-9 R
+  and ours agree to 1e-13 at every iteration; with the default delta (0.1) 3.8e-3 at some points. c7-lowess.mts: the
+  first difference at x = 0.11; a trace of the fitting points (scratch/lowess-var.ts): ours fits at 0, 0.1, 0.19,
+  ... because the x are centred (x - 5) before the loop and -4.9 + 0.1 = -4.800000000000001 does not hold -4.8,
+  while R's 0.1 + 0.1 holds 0.2. Fix: the cut and the interpolation weights on the x given (the local fits stay
+  centred). Every line then equal to R's to 1e-13; the KNOWN removed (a: fixed).
+- Tests: unresolved147 (the fit at 0.15 halfway between those at 0.1 and 0.2; the old code gave 2.4e-5 off that);
+  26 lowess/smoothing/descriptive test files pass.
+
+## smooth-3: backSpline on an offset (2026-12-18)
+
+- The one case (451): an nbSpline of 4 points at x 95.367432 .. 95.367436 (1e8 + x times 2^-20) whose values at the
+  knots are 100, 9.153, 7.493, 4.541: a decreasing spline. R's back spline: an NA row first and the x values paired
+  with the y knots in reverse; that is D0938 (R's garbage for a decreasing spline, known since 1.33.0), not the offset.
+  The KNOWN's condition is now "the spline's values fall" (it matches exactly this case) and cites D0938 (b).
+
+## linalg-3: svd of a singular matrix with an outlier (2026-12-18)
+
+- The 3 cases (983, 998, 1056): singular values 0.0674, 4.96e-6 and 5.7e-18 (rank 2); the vectors of the second are
+  6e-13 apart. The test's tolerance 100 eps / gap took the gap without the masked (null) value: 1; the second value's
+  vectors are bounded by its gap to the null one, 4.96e-6 / 0.0674 = 7.4e-5: 100 eps / 7.4e-5 = 3e-10. gapOf now takes
+  every other value (the masked vectors still not compared): the cases agree, no other KNOWN became stale. (a: the
+  test's rule corrected; no entry.)
+
+## linalg-1: chol of a singular matrix scaled by 1e-300 (2026-12-18)
+
+- The 2 cases: 322 (4 x 4, rStats.js "minor 4 not positive", R a value) and 336 (the constant 2 x 2 of 6.878e-306: R
+  "minor 2 not positive", rStats.js a value). Exact leading minors (Python fractions): 322's fourth is negative
+  (-1e-324 order), 336's second is exactly 0: each side right once.
+- 08-chol-subnormal.R: the constant 2 x 2 at 6.878e-306 fails in R at every scale tried but 2^-1015 1.7, where R gives
+  2.5147644555242061e-161 = sqrt(6.3e-322); subnormal pivots are kept (diag(1, 2^-1060) works): no flush to zero.
+  Ours c - (c / sqrt c)^2 = 2.53e-321 at 6.878e-306 (exact 1.98e-321: FMA does not explain R either); with the row
+  scaled by the reciprocal, c - (c (1 / sqrt c))^2 = -1.27e-321 and 6.3e-322 at the other: R's decisions in all
+  seven. LAPACK's dpotf2 scales by 1 / ajj (its documented algorithm). chol (the exported function) now does
+  (potf2(a, true)); the other callers of potf2 (glmer, lmer's PLS) divide as before. Both fuzz cases then equal R's.
+- Consequences: rWishart of a singular Sigma (fuzz1351-distributions-random's "D0401's kind" KNOWN: "rStats.js draws
+  from the semidefinite Sigma") now stops as R and its doc say; its message is now R's "'scal' matrix is not
+  positive-definite" (a new error text). The 92 chol-dependent test files (clm, clmm, polr, rlm, aovEz, qcc, linalg,
+  wishart, precleanroom): only that KNOWN and precleanroomBits G5 (the spline cases of num-2, NaN -> values; a
+  decidedPattern added) changed.
+
+## linalg-2: qr at 1e+-300 (2026-12-18)
+
+- The cases: qr 411, 422, 432, qr.qty 651 (values differ), qr.Q 468, qr.X 543, 552, kappa 1263, 1393 (R errors
+  "NA/NaN/Inf in foreign function call"). A first probe read the recorded matrices column-major and gave nonsense
+  (full rank); the record is row-major (the test's matOf). 09-gen.py / 09-qr-scaled.R (row-major; each as recorded and
+  rescaled by 2^-floor(log2 max|x|)):
+  - qr 411 (rounding-perturbed integers, c3 = c1 + c2), 422 (1e300), 432 (tol 1e-10): R's rank 2 and pivot as
+    recorded and rescaled alike, and so are ours; the differences are only in the third column and qraux[3], the
+    Householder vector of a column of rounding noise. qr.qty 651 (LAPACK, column 2 = 2 column 1): the first row
+    agrees, the rows beyond the numerical rank differ. Both rounding: D1154 extended; the KNOWN checks the rank, the
+    pivot and the columns (rows) before the rank.
+  - At 1e-300 R's qraux holds Inf or NaN beyond the rank, and qr.Q, qr.X, kappa stop; on the rescaled matrices R gives
+    values, and ours equal them (qr.Q 2e-16, qr.X 1e-15 of the largest; kappa Inf): D1512 (r-fails).
+
+## special-1: besselJ at order 82062, x 107812 (2026-12-18)
+
+- The one case (3025); mpmath's besselj gives nothing there. A first try by Bessel's integral (Gauss-Legendre on
+  pieces at 40 digits) was far too slow and its pieces too wide for 4e4 oscillations: stopped.
+- c10-besselj.py: J at the fractional orders f = 0.9724 and f + 1 from Hankel's asymptotic expansion (x = 1e5: its
+  terms fall fast; mpmath's besselj(f, x) agrees to 30 digits as a check), then the forward recurrence up to the order
+  (stable below x), at 80 and 120 digits: -0.00198684459028049343691834064453 both. rStats.js
+  -0.0019868445902804935 (5e-17 relative), R -0.0019868445902805408 (2.4e-14): R is off (D0055, r-inaccurate). The
+  test takes this reference beside the mpmath file (EXTRA) and the case falls under the besselJ "R off" rule.
+
+## qcc-1: case 665's runs (2026-12-18)
+
+- 11-qcc-runlength.R: the experiment's own wrappers (run, with_run_length) reproduce the record (runs 7..12 with
+  run.length 16) where a top-level qcc.options(run.length = 16) gives none. 11b: in a fresh session a top-level
+  setting takes effect at once (not "the first qcc call"). 11c: set inside a function (a literal, a variable, around
+  a promise) it does not: qcc.options("run.length") read back inside the function is still 7. So every qcc case of
+  the arrays with run.length was computed by R with 7. D1513 (r-bug, suspected: qcc.options's scope); the KNOWN checks
+  that rStats.js with runLength 7 gives R's runs.
+- FINDING for the maintainer: experiments/fuzz1351-descriptive-qcc.R's with_run_length never reaches qcc (5257 qcc
+  cases carry a run.length, most of them 0 or fractions, which the test leaves out); setting the option at top level
+  (or evaluating qcc.options in the global environment) and making the fixture again would test qcc's runLength.
+
+## boottost-1: SMD bounds with a missing value (2026-12-18)
+
+- The one case (359; the other glass + SMD cases of the arrays are errors in R): glass1, var.equal, x with an NA. R's
+  raw bound / eqb = 5.0396e-5 = the pooled SD of the complete values; ours 6.4830e-5 = sd(x) (glass1).
+- 12-boottost-glass.R: boot_t_TOST's raw bounds are eqb times the pooled SD (var.equal) or the average SD, the same
+  for glass1, glass2 and none; without an NA and with equal sizes the two coincide (so the NA only showed it). 12b:
+  t_TOST converts with sd(x) for glass1 and sd(y) for glass2, as rStats.js's tTOST and bootTTOST. TOSTER's two
+  functions disagree; rStats.js kept consistent: D1514 (r-bug, suspected); the KNOWN checks R's bound against the
+  pooled/average SD.
+
+## plot-1: emmip with nesting (2026-12-18)
+
+- 6 cases (nesting "B %in% A" or list(B = "A") on crossed A, B): R "invalid argument type". 13-emmip-nesting.R:
+  emmeans(fit, ~ B | A, nesting = "B %in% A") gives the cell estimates; emmip with any nesting argument stops, also on
+  truly nested data where emmip without the argument detects the nesting itself. D1515 (r-fails, the verdict
+  suspected); the KNOWN checks that rStats.js's grid with the nesting has the estimates of the cells (as without it).
+
+## htestA-9: tamhaneT2Test's "not balanced" warning (2026-12-18)
+
+- 14-t2-warning.R (groups of exact sizes and SDs, the size ratio and the standard-error ratio varied apart): no
+  warning with equal sizes (whatever the SDs; 1.35.1's probe) nor with equal standard errors (sizes 6, 6, 24 or 6, 6,
+  9 ... 12); otherwise it depends on the SE ratio, but the threshold moves with the sizes (6, 6, 24: 1.05 no, 1.1 yes;
+  6, 6, 8: 1.155 no; 10, 10, 13: 1.140 no; 10, 10, 14: 1.183 yes; 6, 6, 7 at 1.5 yes). Tried as one rule: the SE
+  ratio alone, the coefficient of variation of the SEs, its product with that of the sizes: none fits all. Left as
+  UNRESOLVED (d), the reason rewritten with these facts; rStats.js gives no such warning.
+
+## cicoords-1: replicates lacking a class (2026-12-18)
+
+- The case (59): 4 controls and 2 cases near 1e-292, 200 non-stratified replicates, specificity at two thresholds;
+  ours 0.698 (with "NA value(s) ... ignored"), R 0.669 silently. A scratch replaying our draws: dropping the replicates
+  lacking a class gives ours; keeping those without cases with the specificity of their controls gives R's to the
+  last digit.
+- 15-cicoords-oneclass.R: pROC keeps replicates without cases (every coordinate computed, NaN ones left out quietly)
+  and stops on a replicate without controls ("missing value where TRUE/FALSE needed", sort_roc). rStats.js's
+  replicates stay ROC curves of both classes: D1516 (design-choice); the KNOWN replays the draws and checks R's
+  limits (specificity/sensitivity only; the other coordinates' one-class formulas are not checked).
+
+## Croc-3: Obuchowski covariance of partial AUCs (2026-12-18; not resolved)
+
+- 16-covroc-obu.R (case 394 as recorded and with the predictors times 2^-997): pROC's cov NaN at 1e300, -0.000382 at
+  the rescaled data (an overflow); its var with the correction 0.00717 and 0.00780 at both scales. rStats.js (scale
+  invariant): cov -1.33e-5, var 0.000424 and 0.000414 (correct = TRUE; without it 5.50e-5, 5.36e-5, pROC's var of the
+  1.35.1 probe), and its cov(r1, r1) 0.000518 is not its var(r1). So the NaN is pROC's overflow, but the values behind
+  it differ too: the partial-AUC Obuchowski formulas with and without the correction need their own comparison with
+  pROC (D0890 records pROC's var(r) != cov(r, r)). Left as UNRESOLVED (d), the reason rewritten.
+
+## Where this batch stopped (2026-12-18)
+
+Resolved or decided: num-1, num-2, num-6, num-9, num-12, desc-1, smooth-1, smooth-2, smooth-3, linalg-1, linalg-2,
+linalg-3, special-1, qcc-1, boottost-1, plot-1, cicoords-1. Narrowed, still UNRESOLVED: num-11 (one NM count),
+htestA-9 (the T2' warning's threshold), Croc-3 (partial-AUC Obuchowski formulas). Not taken up in this batch (their
+reasons unchanged): agree-1, Cmeta-1, Cnet-1, Croc-2, Csurv-1, Ctd-1, Ctd-2, meta-2, meta-3, meta-4, metamv-6, -7, -8,
+models-1, mv-1 .. mv-4, plot-2, plot-3, reg-1 .. reg-6, roc-2, roc-5, surv-1, surv-2, surv-6. (ts-2, -3, -5, -8, -9,
+-10, Cmv-1, roc-1, roc-3 were settled before this batch; only their history remains in comments.)
+
+## The whole suite (Node 24, at 8500b5e4b)
+
+- 1153 files (1 skipped), 13557 tests (36 skipped), 628 s: all pass. tsc --noEmit clean; differences check ok (1516
+  entries); api-ja-extract: 1 stale entry (nlm's ndigit), translated, then 0; docs/r-functions.md (en, ja) unchanged.
+- New error texts: rWishart "'scal' matrix is not positive-definite" (R's); nlm "minimization function has no good
+  digits in nlm" (R's); constrOptim's messages "Objective function increased at outer iteration i" / "... decreased
+  ..." (R's, convergence 11). No warning text added or changed; no line of the warning catalog supplement moved.

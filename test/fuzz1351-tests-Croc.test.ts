@@ -207,7 +207,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "cov.roc",
     when: (c) => c.opts.method === "obuchowski" && c.opts["partial.auc"] !== undefined && Number.isNaN(rv(c, "value")),
-    reason: "UNRESOLVED-Croc-3 (1.35.1 P3u): pROC's Obuchowski covariance of two partial AUCs is NaN (case 394, also without the correction, while var gives values: experiments/check1351-p3u-covobu1.txt); rStats.js gives a value",
+    reason: "UNRESOLVED-Croc-3 (1.35.1 P3u; narrowed in 1.47.0): pROC's Obuchowski covariance of two partial AUCs of predictors near 1e300 is NaN (case 394, also without the correction, while var gives values: experiments/check1351-p3u-covobu1.txt); on the predictors times 2^-997 pROC gives -0.000382 (an overflow at 1e300: experiments/w147/w3/16-covroc-obu.R), but rStats.js's -1.33e-5 is not that value, and pROC's var there with the correction (0.00717) is not rStats.js's (0.000424); the partial-AUC Obuchowski variance and covariance with the correction need their own comparison (cf. D0890: pROC's var(r) is not cov(r, r))",
   },
 ];
 

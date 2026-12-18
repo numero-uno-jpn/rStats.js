@@ -31,7 +31,10 @@ export interface NlmOptions {
   typsize?: number | readonly number[];
   /** The typical size of f at the minimum. Default: 1, or |f| at the start when that is smaller (R: 1). */
   fscale?: number;
-  /** The number of significant digits of f. Default `12`. */
+  /**
+   * The number of significant digits of f, an integer (a fraction is truncated toward 0, as R): a negative value means
+   * 15 (the digits of a double), 0 is an error ("minimization function has no good digits in nlm"). Default `12`.
+   */
   ndigit?: number;
   /** The tolerance of the scaled gradient. Default `1e-6`. */
   gradtol?: number;
@@ -106,7 +109,13 @@ export function nlm(f: (x: number[]) => FnValue, p: readonly number[], options: 
   const ts = typeof options.typsize === "number" || options.typsize === undefined ? new Array<number>(n).fill(options.typsize ?? 1) : Array.from(options.typsize);
   const typsize = ts.map((v) => (v > 0 ? v : 1));
   const fscaleGiven = options.fscale !== undefined && options.fscale > 0 ? options.fscale : undefined;
-  const ndigit = options.ndigit ?? 12;
+  // ndigit as R takes it (1.47.0, UNRESOLVED-num-6 of the 1.35.1 check; experiments/w147/w3/04b-nlm-ndigit2.R): an
+  // integer (a fraction truncated toward 0), 0 "no good digits" (an error, as R), a negative value "work it out": 15
+  // digits, -log10(eps) truncated (R's values for -1, -2 and -100 are those of 15). It was used as given (ndigit 0: an
+  // eta of 1, finite differences of step 1)
+  const ndigitGiven = Math.trunc(options.ndigit ?? 12);
+  if (ndigitGiven === 0) throw new RangeError("minimization function has no good digits in nlm");
+  const ndigit = ndigitGiven < 0 ? 15 : ndigitGiven;
   const eta = Math.max(10 ** -ndigit, Number.EPSILON);
   const steptol = options.steptol ?? 1e-6;
   const stepmax = options.stepmax ?? Math.max(1000 * Math.sqrt(p.reduce((a, v, i) => a + (v / typsize[i]!) ** 2, 0)), 1000);

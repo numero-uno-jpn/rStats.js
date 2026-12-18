@@ -20,11 +20,11 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (123)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (398)
-- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (226)
-- [意図的な違い](#design-choice) (633)
-- [R に合わせた挙動](#matched) (58)
+- [R の誤り](#r-bug) (128)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (401)
+- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (227)
+- [意図的な違い](#design-choice) (635)
+- [R に合わせた挙動](#matched) (60)
 - [対応していないもの](#unsupported) (34)
 - [補足](#note) (31)
 - [付録 A: 補足と参照](#appendix-a)
@@ -58,6 +58,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 |---|---|---|---|---|
 | D1190 | 1.35.1 | 整数でない下限を持つ計数値管理図の OC 曲線 | (`ocCurves`, 1.35.1): qcc の beta は、小数の限界での P(X ≤ UCL) − P(X ≤ LCL − 1) なので、floor(LCL) を管理状態として数えます。管理図が信号を出す度数 (LCL 4.33 に対して 4) が検出されないと数えられます (p = 0.05、n = 20 で 0.00257 に対して beta 0.0159)。rStats.js の管理状態の度数は ceiling(LCL) から floor(UCL) です。 | R: qcc; R の誤り: 疑い |
 | D1445 | 1.35.1 | use "everything" での欠測のある変数を含む行列の cor | (`cor`、1.43.0): R は欠測のある列 (値がすべて欠測の列も。その列の他の要素は NA、`use = "pairwise.complete.obs"` ではそこが NA) でも対角に 1 を置きます。rStats.js は列の組に欠測があれば、対角も含めて NaN にします。experiments/fuzz1351-na-matrix.R (1.43.0)。 | R の誤り: 疑い |
+| D1513 | 1.47.0 | 関数の中で設定した qcc.options | (`qcc` の `runLength`; 1.47.0): 関数の中で qcc.options(run.length = 16) を呼んでも、そのあと qcc が使う連の長さは変わりません (そこで読み返した設定は 7 のままで、qcc は長さ 7 の連を報告する)。トップレベルでは変わります。1.35.1 の網羅の配列はこれを包む関数の中で設定していたので、それらの場合の R の連は連の長さ 7 のものです (場合 665: 中心線より上の 12 点で、R は 7 から 12 の連、runLength 16 の rStats.js はトップレベルの R と同じくなし)。rStats.js は連の長さを引数で受け取ります (D0775)。experiments/w147/w3/11-qcc-runlength.R、11c-qcc-options-scope.R。 | R: qcc; R の誤り: 疑い |
 
 <a id="r-bug-data-frames"></a>
 
@@ -101,6 +102,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1328 | 1.35.1 | 段階的減少の傾向検定での最初の用量の置換 p 値 | : PMCMRplus は対立仮説にかかわらず min(1, 2 P(Z ≥ z)) をとり、負の統計量ではすべて 1 になります。rStats.js は両側の正規 p 値 2Φ(−\|z\|) を返します (文書化済み)。 | R: PMCMRplus; R の誤り: 疑い |
 | D1353 | 1.35.1 | ブートストラップを使った 2 つの ROC 曲線の検出力 | (`powerRocTest`, 1.35.1): pROC はブートストラップを 1 回だけ引き (その次の一様乱数は最初の曲線の var の後のもの)、差の分散は負または外れています (検出力は "NaNs produced" とともに NaN)。rStats.js は var、var、cov をブートストラップします。 | R: pROC; R の誤り: 疑い |
 | D1431 | 1.35.1 | 欠測のある DescTools の JonckheereTerpstraTest | (`jonckheereTest`、1.43.0): DescTools は x や群に NA のある観測を除きます(p 値はそれを除いたデータの p 値と同じ)。rStats.js も同じです。網羅の配列で見た負の p 値 (-1.74、-0.17) は D0263 (R 4.6 での正確な p 値、報告 R015) のもので、欠測がなくても起きます (同順位のない 3 個ずつの 3 群で -0.196。並べ替えの正確な p 値は 0.0036)。experiments/na143-chatgpt-check2.R、experiments/fuzz1351-na-group.R (1.43.0)。 | R: DescTools; R の誤り: 確定 |
+| D1514 | 1.47.0 | glass を指定した boot_t_TOST の SMD の境界 | (`bootTTOST`; 1.47.0): TOSTER の boot_t_TOST は、SMD の尺度で与えた境界を、glass の指定によらず併合 SD (var.equal) か平均 SD で生の尺度に変換します。一方 t_TOST は glass が指す群の SD (glass1 なら第 1 群) を使います。rStats.js の bootTTOST は tTOST・t_TOST と同じく変換するので、glass と SMD の境界では生の境界 (とそれによる検定) が boot_t_TOST と異なります。欠測がなく大きさが等しいと TOSTER の二つの SD が一致し、違いは見えませんでした。experiments/w147/w3/12-boottost-glass.R、12b-ttost-glass.R。 | R: TOSTER; R の誤り: 疑い |
 
 <a id="r-bug-multiple-comparisons"></a>
 
@@ -273,6 +275,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1440 | 1.35.1 | na.action "na.omit" の runmed | (`runmed`、1.43.0): R の説明では欠測を除いて移動中央値を計算し NA を戻しますが、既定の`endrule = "median"` では端の近くの値が、残った値の `runmed` と違います (9.386 と 9.386 に対し 9.545 と 9.6245。端の規則が NAのある系列を見ているようです。`endrule = "keep"` では一致、experiments/na143-probe4.R)。rStats.js は残った値の `runmed` に NaNを戻したものを返します。experiments/fuzz1351-na-ts.R (1.43.0)。 | R: R 本体; R の誤り: 疑い |
 | D1476 | 1.45.0 | smoothSpline の小数の `nknots` | : R の `smooth.spline(x, y, nknots = 4.5)` は "bvalue() mflag != 0: should never happen!" と警告し、df が nknots によらない当てはめを返します (x = 1:20 で 4.000004・4.5・4.9 のどれも 3.208。nknots 4 は5.99、5 は 6.88。`fit$nk` は小数に 2 を足した値)。3.9 では止まります ("NA lev[]")。rStats.js は止まります ("'nknots' must be an integer")。1.45.0 より前はエンジンの "Invalid array length" で失敗していました (experiments/cs145-lib/p1-crash-arraylen.txt、p2-distributions.txt)。 | R: R 本体; R の誤り: 疑い |
 | D1429 | 1.47.0 | 欠測値のある ksmooth | (`ksmooth`、1.43.0。1.47.0 で見直し): R の `ksmooth` は、欠測の y の x を核の窓に含む評価点で NA を返します。1.47.0 から rStats.js も同じです (以前はその組を除いていました)。欠測の x は R では最後に並べられ、その組の y が上側の評価点で数えられます。箱型の核ではそこの平均にその y が入り (x = c(1, 2.5, 3, NA, 5, ...)、bandwidth 1 で、12.5 の値がほかの組では 7.7 のところ 5.5。7.7 と x が欠測の 3.3 の平均)、正規の核ではそこが NA です。`n.points` では R は止まります ("'from' must be a finite number"。range(x) から)。rStats.js は x が欠測の組を除きます (評価点の格子は欠測でない x にわたる)。experiments/fuzz1351-na-vec.R (1.43.0)、experiments/w147/w1num2/05-ksmooth.R (1.47.0)。 | R: R 本体; R の誤り: 疑い |
+| D1511 | 1.47.0 | 5 点より少ない周期の super smoother | (`supsmu` の `periodic: true`; 1.47.0): 移動直線の窓は少なくとも 5 点です。それより少ない点では R の周期の平滑は局所的な平滑になっていません。固定の span でその行列 (単位ベクトルの平滑) は、2 点では 2 行目がすべて 0 (1e8 の定数の y で 1e8 と 0)、3 点では 2 点目の重みがすべて 3 点目に、4 点では 4 行のうち 3 行で 2 点目の y に重みがありません。交差検証の span では 2 点で NaN です。rStats.js はそこで n 点を窓とします (5 点以上ではその行列は R と 1e-16 まで一致)。experiments/w147/w3/06-supsmu-periodic.R。 | R: R 本体; R の誤り: 疑い |
 
 <a id="r-bug-linear-algebra"></a>
 
@@ -298,6 +301,8 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1168 | 1.35.1 | 勾配が 1e154 を超える L-BFGS-B | (`optim`, 1.35.1): 勾配の積がオーバーフローするところで、R の直線探索は、1e150 未満にスケーリングした同じ問題とは異なる評価回数で終わります (112 に対して 132)。rStats.js はどの尺度でも 132 と数え、R の par、値、収束、メッセージを返します。 | R: R 本体; R の誤り: 疑い |
 | D1169 | 1.35.1 | maxit が負の SANN | (`optim`, 1.35.1): R は評価を行いませんが、回数として maxit (−1) を報告します。rStats.js は 0 を報告します。 | R の誤り: 疑い |
 | D1479 | 1.45.0 | 小数の `maxiter` の uniroot | (1.45.0 の点検): R の `uniroot(function(x) x^2 - 2, c(0, 2), maxiter = 1.5)` は "invalid format '%d'; use format %f, %e, %g or %a for numeric objects" で止まります (収束しない警告の文を作れない)。rStats.js は maxiterを切り捨て (1)、その反復の根を警告 "_NOT_ converged in 1 iteration" とともに返します (experiments/cs145-lib/p4-models-numerics-ts.txt)。 | R: R 本体; R の誤り: 疑い |
+| D1505 | 1.47.0 | QUADPACK が早く止まる所の integrate のメッセージ | (`integrate`; 1.47.0): 部分区間・値・誤差の推定・数が R と同じでも、部分区間が特異点や跳びで倍精度の分解能に達した所 (c = 1e8 や 1e4 での 1/sqrt\|x - c\|、1/\|x - c\|、log\|x - c\|、階段) では rStats.js は QUADPACK の符号 3 "extremely bad integrand behaviour" を、外挿が改善しなくなった所 (200 分割での (-1.76, 1.79) 上の 1/\|x\|) では符号 4 "roundoff error is detected in the extrapolation table" を返します。R の integrate はこれらを一つ大きい符号で返します ("roundoff error is detected in the extrapolation table" と "the integral is probably divergent")。QUADPACK の文書 (Piessens ほか 1983) は最初の条件に符号 3 を与えており (外挿はその前の段で改善していたので、そこで止まったはずがない)、R の表示は符号の対応の誤りと見ています (出力からの疑い)。1e300 の被積分関数を実数全体で積分すると、13 回目の分割から和がオーバーフローし (面積が Inf、誤差の和が NaN)、そこから両者は別の分割をたどります (R は 100 まで、rStats.js は丸めの数が 10 に達して発散の判定が当てはまる所で止まる)。値と誤差の推定はオーバーフロー前の外挿のもので同じで、R は "maximum number of subdivisions reached"、rStats.js は "the integral is probably divergent" です。experiments/w147/w3/02-integrate-codes.R。 | R: R 本体; R の誤り: 疑い |
+| D1506 | 1.47.0 | constrOptim の counts | (`constrOptim`; 1.47.0): R の help は counts を "the sum of all optim()$counts" としていますが、外側の収束の判定でループが終わる所では最後の内側の実行を除きます (外側の反復が 1 回ならスカラーの 0)。help の Rosenbrock の例では外側 4 回の後で 254 と 48 で、最初の 3 回の数です。rStats.js は文書どおりすべての内側の実行を合計します。experiments/w147/w3/03-constroptim.R (外側の反復 1, 2, ... 回での counts)。 | R: R 本体; R の誤り: 疑い |
 
 <a id="r-fails"></a>
 
@@ -794,6 +799,14 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1222 | 1.35.1 | 1e±300 付近のデータでの平滑化器とスプライン基底 | (`loess`、`smoothSpline`、`bs`、`ns`、`splineDesign`; 1.35.1): R の loess と smooth.spline は停止する ("NA/NaN/Inf in foreign function call") か当てはめを失い、その基底はオーバーフローまたはアンダーフローします ("non-finite knots"、NaN、またはスケーリングしないデータの基底から大きく外れる)。rStats.js の当てはめはそこで厳密で、その基底は尺度で割ったデータのものです (D0684 と同じ)。 | R: R 本体 |
 | D1223 | 1.35.1 | 1e±300 付近の予測変数での ppr と、欠測値のある pprPredict | (`ppr`、`pprPredict`; 1.35.1): R の SMART の Fortran は停止します ("NA/NaN/Inf in foreign function call")が、rStats.js は当てはめます。新しい行の欠測値は、rStats.js ではその行が NaN になり、R は停止します。 | R: R 本体 |
 
+<a id="r-fails-plot-data"></a>
+
+### 描画用のデータ
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D1515 | 1.47.0 | nesting 引数つきの emmip | (`emmipData`; 1.47.0): emmeans の emmip は nesting を与えると常に止まります ("invalid argument type"。B %in% A でも list(B = "A") でも)。交差した因子でも、引数なしの emmip が自ら入れ子を検出する入れ子の因子でも同じです。同じ nesting の emmeans() は推定値を返します。rStats.js の emmipData はそれを返します (交差した因子ではセルの推定値)。experiments/w147/w3/13-emmip-nesting.R。 | R: emmeans; R の誤り: 疑い |
+
 <a id="r-fails-linear-algebra"></a>
 
 ### 線形代数
@@ -817,6 +830,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0308 |  | `matrix(c(1e308, 1e308), 1) %*% matrix(c(1e308, -1e308))` と、`x <- matrix(c(1e200, 1e200, 1e200, -1e200), 2)` の `crossprod(x)`・`tcrossprod(x)` の非対角 (積は溢れるが和は溢れない)、`matrix(c(1e308, 1e308, 1e-308), 1) %*% c(1e308, -1e308, 1e308)` (大きな積が打ち消す。Issue #208) | **R:** NaN<br>**rStats.js:** 0、0.9999999999999999 (double の 1e-308 * 1e308)。そうした要素は、各積を「整数 × 2 の冪」として BigInt で厳密に足し、1 回だけ丸めて取り直す (素朴な和が有限でないときだけ) |  |
 | D1155 | 1.35.1 | NA を含む行列の kappa の推定 | (`kappa`, 1.35.1): R は停止します ("NA/NaN/Inf in foreign function call")。rStats.js は NaN または数値を返します。 | R: R 本体 |
 | D1156 | 1.35.1 | tol により成分が残らない prcomp | (`prcomp`, 1.35.1): 1 列またはランク 0 の行列では R は停止します ("length of 'dimnames' [2] not equal to array extent")。rStats.js は残した成分を返します。 | R: R 本体 |
+| D1512 | 1.47.0 | 要素が 1e-300 程度の階数が落ちた行列の qr | (`qr`、`qrQ`、`qrX`、`kappa`; 1.47.0): R の LINPACK の QR は階数より後の qraux に Inf か NaN を残し (丸めの誤差の列のノルムで割るため)、qr.Q・qr.X・kappa はそこで止まります ("NA/NaN/Inf in foreign function call")。rStats.js の結果は、2 の冪で尺度を変えた行列での R の結果と一致します (1e-15 まで。kappa は Inf)。experiments/w147/w3/09-qr-scaled.R。 | R: R 本体 |
 
 <a id="r-fails-numerical-methods"></a>
 
@@ -855,6 +869,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1166 | 1.35.1 | mu = 0 の constrOptim | (`constrOptim`, 1.35.1): R のバリアの値は NaN です。rStats.js は 0 を返します。 | R: R 本体 |
 | D1170 | 1.35.1 | 時刻が 1 つの ode | (`ode`, 1.35.1): deSolve は停止します ("'hmax' must be a non-negative value": 歩みを進める区間がない)。rStats.js は 1 行 [t, y] を返します。 | R: deSolve |
 | D1171 | 1.35.1 | 欠測の節点または値がある barylag | (`barylag`, 1.35.1): pracma は停止します ("missing value where TRUE/FALSE needed")。rStats.js は欠測値が届くところで NaN を返します。 | R: pracma |
+| D1504 | 1.47.0 | 結節点が約 1e±300 離れたスプライン | (`spline`、`splinefun`; 1.47.0): 結節点の範囲が有限でも [2^-100, 2^100] の外にあると、R の係数と評価で間隔の二乗と三乗がオーバーフローまたはアンダーフローし、R は NaN、無限大、または誤った値を返します (結節点が 1e300 離れた "hyman" のスプラインは値 9.67e299 の結節点で 2.947e300、結節点が 2^-700 離れた natural のスプラインは NaN)。rStats.js は範囲に近い 2^k で割った x / 2^k でスプラインを作り (範囲がオーバーフローする場合の D0319 と同じ)、d 階の導関数を 2^(-d k) で戻します。その値は、その 2 の冪で尺度を変えたデータでの R の値と一致します (網羅の配列の 23 件)。1.47.0 より前の rStats.js はそこで R と同じく誤っていました。experiments/w147/w3/01-spline-scaled.R。 | R: R 本体 |
 
 <a id="r-fails-formulas"></a>
 
@@ -1228,6 +1243,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D0956 | 1.34.0 | 重根での `polyroot` | R の `polyroot` は複素の 2 重・3 重根を 7e-9〜3e-8 割り (`polyroot(c(4, -8, 8, -4, 1))` は 1 + i の二重根に 0.99999998 + 1.00000004i と 1.00000002 + 0.99999996i)、他の根の隣の重根を共役でない 2 根として 1e-8〜1e-7 ずらして返し、根 1 と 1.000001 を持つ 3 次式では虚部を持って 5.6e-8 ずれます。rStats.js は (係数の丸めの範囲で) 重根を同じ値の組で返し、作りの根から 2e-15 以内です。実の重根は R の中心と一致し (2e-10)、他の根に近くない根は D0918 の方法のビットのままです。 | R: R 本体 |
+| D1507 | 1.47.0 | constrOptim の barrier.value | (`constrOptim`; 1.47.0): R の barrier.value は内側の optim の値から par での f を引いたもので、f の丸めより上の桁しか残りません (f が 1e300 の隣の 1e-3 の障壁は 0、1e8 のずれでは 1e-9 の誤差)。rStats.js は par での障壁をその式 -mu sum(s_old log s - ui par) から計算します (ほかの所では R と最後の桁まで一致)。experiments/w147/w3/03b-constroptim-value.R。 | R: R 本体 |
 
 <a id="design-choice"></a>
 
@@ -1452,6 +1468,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1464 | 1.44.3 | 予測変数に欠測値がある 1 つの応答の 2 つの曲線の `powerRocTest(roc1, roc2)` | は、`rocTest` や `covRoc` と同じく対にした曲線 (どちらの予測変数も欠けていない観測で作り直したもの) の分散・共分散・大きさを使います (1.44.3。それより前は分散が与えた曲線のもの、共分散が対にした曲線のものでした)。pROC の `power.roc.test` は曲線をそのまま取ります:完全な症例での値が rStats.js の 0.03166 のところ、検出力 0.0351 です (共分散は D1352 も参照)。experiments/review1443-tests4-fix1.R (1.44.3)。 | R: pROC |
 | D1474 | 1.44.6 | powerFree1wayTest の n は正の整数 | : R の `power.free1way.test` は `n = 10.5` を受け、10 と 11 の間の検出力を返します(`delta = 0.5` で 0.1000)。そのときの既定の `prob` は 1 / 10.5 の 10 区分で、和が 1 になりません。rStats.js は止まります("powerFree1wayTest: 'n' must be a positive integer"、`rfree1way` と同じ)。以前は配列の長さの誤りで失敗していました(experiments/posnan1446/probe2.out)。n = NA はどちらもエラーです。 | R: R 本体 |
 | D1477 | 1.45.0 | R が無視し rStats.js が検査する引数 | : オブジェクトでない `contrasts` (文字列や配列) は、式をとるどのモデル(`lm`・`glm`・`multinom`・`polr` など) でもエラーです。R の lm と multinom は "non-list contrasts argument ignored" と警告して無視し、polr は失敗します ("variable lengths differ")。rStats.js は文字列の文字を変数名として読んでいました。`powerRocTest`の未知の `focus` はどの形でもエラーです。pROC は部分 AUC を計算しないところでは無視します(`power.roc.test(auc = 0.8, ncontrols = 30, ncases = 25, focus = "bad")` は 0.98785; experiments/cs145-lib/p3-tests-power.txt、p4-models-numerics-ts.txt)。 | 一般化線形モデル, 線形モデルと分散分析, 回帰; R: MASS, nnet, pROC |
+| D1516 | 1.47.0 | 一方の群を欠く複製のある ci.coords の層別しないブートストラップ | (`ciCoords` の `bootStratified: false`; 1.47.0): pROC はケースのない複製を残し、対照が決める座標 (specificity・tn・fp。ほかは NaN で、分位点から黙って除く) を使います。対照のない複製では止まります ("missing value where TRUE/FALSE needed")。rStats.js の複製は両方の群の ROC 曲線で、どちらかを欠く複製は警告 "NA value(s) produced during bootstrap were ignored." とともに除きます。小さな標本では限界が異なります (6 個の値で 0.698、pROC は 0.669)。experiments/w147/w3/15-cicoords-oneclass.R。 | R: pROC |
 
 <a id="design-choice-multiple-comparisons"></a>
 
@@ -2037,6 +2054,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1161 | 1.35.1 | typsize または fscale が 0 以下の nlm | (`nlm`, 1.35.1): R はそれらを使います (勾配の検査が開始時に通り、反復 0 回でコード 1 になる、または歩みが負のサイズに従う)。rStats.js は値がない場合と同じく、typsize を 1、fscale を既定とします。 | R: R 本体 |
 | D1162 | 1.35.1 | nlm の解析的勾配の検査 | (`nlm`, 1.35.1): rStats.js は与えられた勾配を有限差分と比べません。R の check.analyticals は、両者が食い違う (たとえば 1e8 で) と "probable coding error in analytic gradient" で停止します。 | R: R 本体 |
 | D1427 | 1.35.1 | 欠測の点での nlminb・hessian・jacobian | (`nlminb`・`hessian`・`jacobian`、1.43.0): 初期値に NA や NaN があると、R の`nlminb` はそれを目的関数 Inf とともに返し (警告 "NA/NaN function evaluation")、numDeriv の `hessian` と `jacobian` はNA の行列を返します。rStats.js は止まります ("missing value in 'start'"、"the step for x[0] is NaN")。`optim`・`nlm`・`optimHess`・`grad` は R も rStats.js も止まります。experiments/fuzz1351-na-vec.R (1.43.0)。 | R: numDeriv |
+| D1509 | 1.47.0 | 負の steptol の nlm | (`nlm`; 1.47.0): 負の steptol は反復を終わらせないので、両者とも iterlim まで続けます (code 4)。f が 1e300 の所 (と 1e8 のずれ) では R のその先の反復が f の有限でない値に達して止まります ("non-finite value supplied by 'nlm'"。steptol 0 では code 2 で出発点に留まる)。rStats.js は f が有限のままの所での R と同じく、最後の点を code 4 で返します。experiments/w147/w3/04c-nlm-steptol.R。 | R: R 本体 |
 
 <a id="design-choice-formulas"></a>
 
@@ -2217,6 +2235,8 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0609 |  | 関数の値が R と同じなら、結果も末尾のビットまで R と一致します | R と JS で関数の値が末尾のビットで違うとき (R の `sum` は long double で足す。`exp`・`log`・`sin`・`cos` は別のライブラリ)、`integrate` の誤差の見積もりは数 % まで、平らな最適点は 1e-14 程度、数値微分は相対 1e-9 まで動きます (差分商は関数の丸めを \|f\| / h 倍にする)。 | 記述統計; R: R 本体 |
 | D0610 |  | `uniroot` | は区間を広げなかったとき `initIt` を NaN (R の NA) で返します。`maxiter` に達したときはR と同じく `iter` が `maxiter` で、`warnings` に R の `_NOT_ converged in N iterations` が入ります (1.34.0 より前は警告しませんでした)。 | R: R 本体 |
 | D0611 |  | `optimize` | は、R と同じく、関数の値の NaN と +Inf を最大の double、-Inf を最小の double として探します。R の警告 ("NA/NaN replaced by maximum positive value" など) は出しません。`objective` はその点の関数の値そのものです (R と同じく NaN や -Inf)。 | R: R 本体 |
+| D1508 | 1.47.0 | nlm の ndigit | (`nlm`; 1.47.0、R と同じ): ndigit は整数です (小数は 0 の方向に切り捨て)。0 は R のエラー "minimization function has no good digits in nlm"、負の値は 15 桁を意味します (−1、−2、−100 での R の結果は 15 のもの)。1.47.0 より前の rStats.js は与えられた値をそのまま使っていました (ndigit 0 では刻み 1 の差分)。experiments/w147/w3/04b-nlm-ndigit2.R。 | R: R 本体 |
+| D1510 | 1.47.0 | f が逆の向きに動いた所での constrOptim の停止と value | (`constrOptim`; 1.47.0、R と同じ): 収束していない外側の反復ごとに新しい点での f を前の点での f と比べ、障壁の向きに逆らって動いた所 (mu > 0 の最小化では増加、mu < 0 では減少、最大化では逆) でループを止め、convergence 11 と "Objective function increased (decreased) at outer iteration i" を返します (mu 0 では判定なし)。value は par で評価した f です (以前は障壁つきの目的関数から障壁を引いたもので、1e-3 の障壁の隣の 1e-300 の f を失っていた)。1.47.0 より前の rStats.js はそこで続け (mu < 0 では別の点へ)、0 を返していました。experiments/w147/w3/03-constroptim.R、03b-constroptim-value.R。 |  |
 
 <a id="matched-formulas"></a>
 
@@ -2538,7 +2558,7 @@ rStats.js にない R の機能。
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
-| D1154 | 1.35.1 | 線形代数の端での丸め | (`kappa`、`rcond`、`solve`、`lu`、`crossprod` と積; 1.35.1): 数値的に特異な行列 (1e15 以上) の条件数は、どちらでも丸めの雑音です (どちらも 1/eps より大きいと特異とします)。厳密に特異な行列の消去がちょうど 0 で終わるか、したがって R の警告 "exactly singular" が出るかは、更新の丸めによります (R の BLAS。rStats.js のピボットは、成分が 4e300 のとき 1.5e284 のような丸め誤差になることがあります)。積の和がオーバーフローするとき、Inf になるか NaN (Inf − Inf) になるかは、和をとる順序によります。 | R: R 本体 |
+| D1154 | 1.35.1 | 線形代数の端での丸め | (`kappa`、`rcond`、`solve`、`lu`、`crossprod` と積; 1.35.1): 数値的に特異な行列 (1e15 以上) の条件数は、どちらでも丸めの雑音です (どちらも 1/eps より大きいと特異とします)。厳密に特異な行列の消去がちょうど 0 で終わるか、したがって R の警告 "exactly singular" が出るかは、更新の丸めによります (R の BLAS。rStats.js のピボットは、成分が 4e300 のとき 1.5e284 のような丸め誤差になることがあります)。積の和がオーバーフローするとき、Inf になるか NaN (Inf − Inf) になるかは、和をとる順序によります。数値的に階数が落ちた行列の QR (`qr`、`qrQty`; 1.47.0) では、階数とピボットは R と同じでも、階数より後の列は 0 の列の丸めの誤差なので、その Householder ベクトル (`qr`、`qraux`、階数より後の Q'y の行) が異なります。experiments/w147/w3/09-qr-scaled.R。 | R: R 本体 |
 
 <a id="note-numerical-methods"></a>
 

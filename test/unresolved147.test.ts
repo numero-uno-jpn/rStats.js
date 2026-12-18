@@ -1,0 +1,128 @@
+// The unexplained differences from R of the randomized comparisons (the UNRESOLVED-* of the fuzz tests' known lists),
+// resolved in 1.47.0 (W3 of briefs/w147/completion-plan.ja.md; experiments/w147/w3/log.md): the behaviour changes.
+import { describe, expect, it } from "vitest";
+import { constrOptim, integrate, nlm, spline, splinefun } from "../src/entries/numerics.js";
+import { chol, density, rWishart } from "../src/index.js";
+import { lowess } from "../src/entries/descriptive.js";
+
+describe("splines of knots about 1e+-300 apart (UNRESOLVED-num-2, D1504)", () => {
+  it("builds a hyman spline of knots 1e300 apart in x / 2^k: its value at a knot is the knot's", () => {
+    // fuzz1351-numerics-interp case 143: R and rStats.js before gave 2.947e300 at the knot 9.517e300 (y 9.67e299)
+    const x = [9.517e300, 8.02e300, 9.817e300];
+    const y = [9.67e299, 2.947e300, -9.55e299];
+    const xout = [8.02e300, 9.0e300, 9.517e300, 9.7e300];
+    const big = spline(x, y, { method: "hyman", xout }).y;
+    const k = 2 ** -997;
+    const small = spline(x.map((v) => v * k), y, { method: "hyman", xout: xout.map((v) => v * k) }).y;
+    expect(big).toEqual(small);
+    expect(Math.abs(big[2]! - 9.67e299) / 9.67e299).toBeLessThan(1e-14);
+  });
+
+  it("gives a natural spline of knots 2^-700 apart the values of the same spline at scale 1", () => {
+    const u = [1, 2, 3.5, 5, 6];
+    const y = u.map((v) => (v - 3) ** 2);
+    const tiny = spline(u.map((v) => v * 2 ** -700), y, { method: "natural", xout: [1.5 * 2 ** -700, 4 * 2 ** -700] }).y;
+    expect(tiny).toEqual(spline(u, y, { method: "natural", xout: [1.5, 4] }).y);
+  });
+
+  it("brings a derivative back by 2^(-d k) beyond ldexp's range: a third derivative 0, not NaN", () => {
+    const u = [1, 2, 3, 5];
+    const f = splinefun(u.map((v) => v * 2 ** -1000), u.map((v) => v * v));
+    // fmm reproduces a quadratic: the third derivative is 0 (0 times 2^3000 was NaN); the second overflows (2 * 2^2000)
+    expect(f([1.5 * 2 ** -1000, 4 * 2 ** -1000], 3)).toEqual([0, 0]);
+    expect(f([1.5 * 2 ** -1000], 2)).toEqual([Infinity]);
+    expect(splinefun(u, u.map((v) => v * v))([1.5], 2)).toEqual([2]);
+  });
+
+  it("keeps ranges inside [2^-100, 2^100] as before", () => {
+    expect(spline([0, 1, 2, 3], [0, 1, 4, 9], { xout: [1.5] }).y).toEqual([2.25]);
+  });
+});
+
+describe("integrate's QUADPACK codes (UNRESOLVED-num-1, D1505)", () => {
+  it("reports a subinterval at the resolution of the doubles as QUADPACK's code 3 (R: one code higher)", () => {
+    // experiments/w147/w3/02-integrate-codes.R: R has the same value, error and 25 subintervals, with "roundoff error is
+    // detected in the extrapolation table"
+    const r = integrate((x) => 1 / Math.sqrt(Math.abs(x - 1e8)), 1e8 - 1.762, 1e8 + 1.786, { stopOnError: false });
+    expect(r.value).toBe(5.326697648325518);
+    expect(r.absError).toBe(0.00108811919783669);
+    expect(r.subdivisions).toBe(25);
+    expect([r.ier, r.message]).toEqual([3, "extremely bad integrand behaviour"]);
+  });
+});
+
+describe("constrOptim's outer stop, value and counts (UNRESOLVED-num-9, -11, -12; D1506, D1507, D1510)", () => {
+  const q2 = (x: number[]): number => (x[0]! - 1) ** 2 + (x[1]! - 2) ** 2;
+  const ui = [[-1, 0], [0, -1]];
+  const ci = [-0.9, -1.5];
+  it("stops where f moves against the barrier (code 11), as R (experiments/w147/w3/03-constroptim.R)", () => {
+    const r = constrOptim([0, 0], q2, ui, ci, { mu: -1 });
+    expect([r.convergence, r.message, r.outerIterations]).toEqual([11, "Objective function decreased at outer iteration 1", 1]);
+    expect(r.counts[0]).toBe(297);
+    expect(r.value).toBeCloseTo(0.64485654339175302, 12);
+    expect(r.par[0]).toBeCloseTo(0.37162388381499351, 9);
+    const m = constrOptim([0, 0], (x) => -q2(x), ui, ci, { mu: -1, control: { fnscale: -1 } });
+    expect([m.convergence, m.message]).toEqual([11, "Objective function increased at outer iteration 1"]);
+    // mu > 0 and mu 0: no such stop (R's 4 and 3 outer iterations)
+    expect(constrOptim([0, 0], q2, ui, ci).convergence).toBe(0);
+    expect(constrOptim([0, 0], q2, ui, ci, { mu: 0 }).convergence).toBe(0);
+  });
+  it("gives f at the solution as its value, also where f is far below the barrier", () => {
+    const f = (x: number[]): number => 1e-300 * q2(x);
+    const r = constrOptim([0.3, 0.2], f, [[-1, 0], [0, -1], [1, 0], [0, 1]], [-0.9, -1.5, -5, -5], { outerIterations: 1, outerEps: -1, grad: (x) => [2e-300 * (x[0]! - 1), 2e-300 * (x[1]! - 2)] });
+    // R: value 3.7299999999999999e-300 = f(par) (rStats.js gave 0: the barrier objective less the barrier)
+    expect(r.value).toBe(f(r.par));
+    expect(r.value).toBeGreaterThan(0);
+  });
+  it("sums the counts of every inner run (R leaves out the last where its test ends the loop)", () => {
+    const fr = (x: number[]): number => 100 * (x[1]! - x[0]! * x[0]!) ** 2 + (1 - x[0]!) ** 2;
+    const grr = (x: number[]): number[] => [-400 * x[0]! * (x[1]! - x[0]! * x[0]!) - 2 * (1 - x[0]!), 200 * (x[1]! - x[0]! * x[0]!)];
+    const all = constrOptim([0.5, 0], fr, [[-1, 0], [1, -1]], [-0.9, 0.1], { grad: grr });
+    const three = constrOptim([0.5, 0], fr, [[-1, 0], [1, -1]], [-0.9, 0.1], { grad: grr, outerIterations: 3 });
+    expect(all.outerIterations).toBe(4);
+    // R: 254 48 for both (its fourth run not counted); rStats.js: three runs 254 48, four runs more
+    expect(three.counts).toEqual([254, 48]);
+    expect(all.counts[0]).toBeGreaterThan(254);
+  });
+});
+
+describe("nlm's ndigit as R takes it (UNRESOLVED-num-6, D1508)", () => {
+  const fr = (x: number[]): number => 100 * (x[1]! - x[0]! * x[0]!) ** 2 + (1 - x[0]!) ** 2;
+  it("stops for 0 digits (a fraction truncated toward 0) and takes a negative ndigit as 15", () => {
+    for (const nd of [0, 0.99, -0.5]) expect(() => nlm(fr, [-1.2, 1], { ndigit: nd }), String(nd)).toThrow("minimization function has no good digits in nlm");
+    const fifteen = nlm(fr, [-1.2, 1], { ndigit: 15 });
+    for (const nd of [-1, -2, -100]) expect(nlm(fr, [-1.2, 1], { ndigit: nd }).estimate).toEqual(fifteen.estimate);
+    expect(nlm(fr, [-1.2, 1], { ndigit: 1.5 }).estimate).toEqual(nlm(fr, [-1.2, 1], { ndigit: 1 }).estimate);
+  });
+});
+
+describe("density with from and to inside the data (UNRESOLVED-desc-1)", () => {
+  it("bins only the data in [from - 4 bw, to + 4 bw], as R (experiments/w147/w3/05-density-fromto.R)", () => {
+    // R: 0.3989178370001588 (the point at 2.5, beyond up = 2, left out); rStats.js gave 0.39891932530022767
+    expect(density([0, 2.5], { bw: 0.5, from: 0, to: 0, n: 1 }).y[0]).toBeCloseTo(0.3989178370001588, 15);
+    expect(density([-2, 0, 0, 2, 4, 6, 100], { bw: 0.5, from: 0.25, to: 0.25, n: 2 }).y).toEqual([0.20142046314435652, 0.20142046314435652].map((v) => expect.closeTo(v, 15)));
+    // the default from and to (cut 3) hold every point: unchanged
+    expect(density([0, 2.5], { bw: 0.5, n: 3 }).y.length).toBe(3);
+  });
+});
+
+describe("lowess's delta on the x given (UNRESOLVED-smooth-2)", () => {
+  it("fits at the points R fits at: 0.1 + 0.1 holds 0.2 (the centred -4.9 + 0.1 did not hold -4.8)", () => {
+    // x 0, 0.01, ..., 10 (range 10, delta 0.1): fits at 0, 0.1, 0.2, ...; the points between are interpolated
+    const x = Array.from({ length: 1001 }, (_, i) => i / 100);
+    const y = x.map((v) => Math.sin(v) + 0.1 * Math.cos(7 * v));
+    const r = lowess(x, y, { iter: 0 }).y;
+    // 0.15 halfway between the fits at 0.1 and 0.2 (before: between 0.1 and 0.19)
+    expect(r[15]).toBeCloseTo((r[10]! + r[20]!) / 2, 14);
+  });
+});
+
+describe("chol scales each row by the pivot's reciprocal, as LAPACK behind R (UNRESOLVED-linalg-1)", () => {
+  it("decides a rounding-level last pivot as R (experiments/w147/w3/08-chol-subnormal.R)", () => {
+    // c - (c (1 / sqrt c))^2 is -1.3e-321 for c = 6.878e-306 (R: not positive; c - (c / sqrt c)^2 was 2.5e-321)
+    expect(() => chol([[6.8782825469970707e-306, 6.8782825469970707e-306], [6.8782825469970707e-306, 6.8782825469970707e-306]])).toThrow("leading minor of order 2");
+    const c = 2 ** -1015 * 1.7;
+    expect(chol([[c, c], [c, c]])[1]![1]).toBe(2.5147644555242061e-161);
+    expect(() => rWishart(1, 3, [[6.8782825469970707e-306, 6.8782825469970707e-306], [6.8782825469970707e-306, 6.8782825469970707e-306]])).toThrow("'scal' matrix is not positive-definite");
+  });
+});

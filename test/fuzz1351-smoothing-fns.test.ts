@@ -100,16 +100,12 @@ const KNOWN: KnownFuzz[] = [
   },
   { fn: "loess.smooth", when: (c) => has(c, "ties"), reason: "D0906: loess's interpolated surface with small cells dominated by ties" },
   {
-    fn: "supsmu", when: (c) => c.opts.periodic === true && ["smallN", "scaleHuge", "scaleTiny"].some((a) => has(c, a)),
-    reason: "UNRESOLVED-smooth-1: the periodic super smoother on 2 to 5 points or on y near 1e±300 differs from R (up to a factor 10; not examined)",
+    fn: "supsmu", when: (c) => c.opts.periodic === true && nums(c.input.x).filter((v, i) => Number.isFinite(v) && Number.isFinite(nums(c.input.y)[i]!)).length < 5,
+    reason: "D1511 (r-bug, suspected; was UNRESOLVED-smooth-1): the periodic super smoother on fewer than 5 points, where its window of 5 would hold a point twice: R's smoother matrix is not a local smoother (n 2: the second fitted value 0 for constant y; n 3, 4: no weight on a point's own or its neighbour's y), rStats.js's window is the n points (from 5 points on its matrices equal R's to 1e-16; experiments/w147/w3/06-supsmu-periodic.R)",
   },
   {
     fn: "supsmu", when: (c) => has(c, "largeN") || (has(c, "ties") && (c.opts.span === undefined || c.opts.span === "cv" || Number(c.opts.span) === 0 || c.opts.wt !== undefined)),
     reason: "D0909: supsmu over tied x with the cross-validated span (\"cv\", or 0) or with weights: R's rule there was not found (n = 10000, x of two decimals: 3e-6 relative; 30 points of integer x: up to a factor 4)",
-  },
-  {
-    fn: "lowess", when: (c) => has(c, "largeN"),
-    reason: "UNRESOLVED-smooth-2: lowess on n = 10000 with x of two decimals (many ties) differs from R by 5.5e-5 relative (not examined: the interpolation of delta = 0.01 range over ties?)",
   },
 ];
 

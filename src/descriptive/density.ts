@@ -274,18 +274,21 @@ export function density(x: Sample, options: KernelDensityOptions = {}): KernelDe
   const lo = from - 4 * bw, up = to + 4 * bw;
   const M = 2 * m;
   const xdelta = (up - lo) / (m - 1);
-  // linear binning of the weights on the grid lo + j xdelta, j = 0 .. 2m - 1
+  // linear binning of the weights on the grid lo + j xdelta, j = 0 .. m - 1 (of the 2m cells of the transform): data
+  // beyond [lo, up] are left out, as R (1.47.0, UNRESOLVED-desc-1 of the 1.35.1 check: with from and to inside the
+  // data a point above up had added its kernel's tail; experiments/w147/w3/05-density-fromto.R, equal to R's at
+  // 1e-14 there and at the ends of the range)
   const mass = new Array<number>(M).fill(0);
   xs.forEach((v, i) => {
     if (!Number.isFinite(v)) return;
     const p = (v - lo) / xdelta;
     const ix = Math.floor(p), fx = p - ix;
     const wi = weights[i]!;
-    if (ix >= 0 && ix <= M - 2) {
+    if (ix >= 0 && ix <= m - 2) {
       mass[ix] = mass[ix]! + wi * (1 - fx);
       mass[ix + 1] = mass[ix + 1]! + wi * fx;
     } else if (ix === -1) mass[0] = mass[0]! + wi * fx;
-    else if (ix === M - 1) mass[ix] = mass[ix]! + wi * (1 - fx);
+    else if (ix === m - 1) mass[ix] = mass[ix]! + wi * (1 - fx);
   });
   // circular convolution with the kernel at the lags 0, 1, ..., m, -(m - 1), ..., -1
   const K = kernelFunction(kernel, bw);

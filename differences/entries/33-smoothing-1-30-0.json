@@ -562,6 +562,56 @@
       ]
     },
     {
+      "id": "D1511",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Smoothing (1.30.0)"
+        ],
+        "ja": [
+          "平滑化 (1.30.0)"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **The periodic super smoother on fewer than 5 points** (`supsmu` with `periodic: true`; 1.47.0): the running lines' window has at least 5 points; on fewer points R's periodic smoother is not a local smoother: with a fixed span its matrix (the smooths of unit vectors) has on 2 points a second row of zeros (constant y of 1e8 gives 1e8 and 0), on 3 points all of the second point's weight on the third, on 4 points no weight on the second point's y in three of the four rows; with the cross-validated span on 2 points NaN. rStats.js's window is then the n points (on 5 or more points its matrices equal R's to 1e-16). experiments/w147/w3/06-supsmu-periodic.R.",
+        "ja": "- **5 点より少ない周期の super smoother** (`supsmu` の `periodic: true`; 1.47.0): 移動直線の窓は少なくとも 5 点です。それより少ない点では R の周期の平滑は局所的な平滑になっていません。固定の span でその行列 (単位ベクトルの平滑) は、2 点では 2 行目がすべて 0 (1e8 の定数の y で 1e8 と 0)、3 点では 2 点目の重みがすべて 3 点目に、4 点では 4 行のうち 3 行で 2 点目の y に重みがありません。交差検証の span では 2 点で NaN です。rStats.js はそこで n 点を窓とします (5 点以上ではその行列は R と 1e-16 まで一致)。experiments/w147/w3/06-supsmu-periodic.R。"
+      },
+      "functions": [
+        "supsmu"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "from the output: R's smoother matrices on 2 to 4 points are not local and do not reproduce a constant (experiments/w147/w3/06-supsmu-periodic.R)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/06-supsmu-periodic.txt",
+        "test/fuzz1351-smoothing-fns.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:smoothing",
+        "pkg:base-r",
+        "topic:degenerate",
+        "topic:large",
+        "topic:weights"
+      ]
+    },
+    {
       "id": "D1038",
       "kind": "item",
       "section": {

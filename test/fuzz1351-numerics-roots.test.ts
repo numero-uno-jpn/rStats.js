@@ -115,7 +115,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "integrate",
     when: (c) => c.opts["stop.on.error"] === false && c.r.error === undefined && has(c, "offset") && sameIntegral(c),
-    reason: "UNRESOLVED-num-1 (one look, no experiment): the same value and error estimate, another QUADPACK code (R \"roundoff error is detected in the extrapolation table\", rStats.js \"extremely bad integrand behaviour\"; R \"maximum number of subdivisions reached\", rStats.js \"the integral is probably divergent\"), on ranges moved by 1e8",
+    reason: "D1505 (r-bug, suspected; was UNRESOLVED-num-1): the same value, error estimate and subintervals, another message: R labels QUADPACK's \"extremely bad integrand behaviour\" (a subinterval at the resolution of the doubles near the singularity at 1e8) \"roundoff error is detected in the extrapolation table\", one code higher (experiments/w147/w3/02-integrate-codes.R); on an integrand of 1e300 over the whole line the sums overflow and the two stop at different subdivisions (R \"maximum number of subdivisions reached\", rStats.js \"the integral is probably divergent\")",
   },
   {
     fn: "integrate",

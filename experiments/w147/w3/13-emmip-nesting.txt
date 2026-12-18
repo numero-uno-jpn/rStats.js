@@ -1,0 +1,47 @@
+emmeans crossed, nesting B %in% A: 
+A = a1:
+ B  emmean    SE df lower.CL upper.CL
+ b1   3.44 0.823 17   1.7075     5.18
+ b2   3.25 0.823 17   1.5149     4.99
+
+A = a2:
+ B  emmean    SE df lower.CL upper.CL
+ b1   3.32 0.824 17   1.5777     5.05
+ b2   2.10 0.835 17   0.3392     3.86
+
+A = a3:
+ B  emmean    SE df lower.CL upper.CL
+ b1   3.79 0.827 17   2.0494     5.54
+ b2   1.65 0.823 17  -0.0839     3.39
+
+Confidence level used: 0.95 
+emmip crossed, nesting B %in% A: 
+[1] "ERROR invalid argument type"
+emmip crossed, nesting list: 
+[1] "ERROR invalid argument type"
+emmip crossed, no nesting: 
+ A  B  yvar    SE df tvar xvar
+ a1 b1 3.44 0.823 17 a1   b1  
+ a2 b1 3.32 0.824 17 a2   b1  
+ a3 b1 3.79 0.827 17 a3   b1  
+ a1 b2 3.25 0.823 17 a1   b2  
+ a2 b2 2.10 0.835 17 a2   b2  
+ a3 b2 1.65 0.823 17 a3   b2  
+
+emmip ~ B | A, nesting: 
+[1] "ERROR invalid argument type"
+emmip nested data, auto: 
+NOTE: A nesting structure was detected in the fitted model:
+    B %in% A
+ B    A  yvar    SE df tvar xvar
+ a1b1 a1 3.44 0.823 17 a1   a1b1
+ a1b2 a1 3.25 0.823 17 a1   a1b2
+ a2b1 a2 3.32 0.824 17 a2   a2b1
+ a2b2 a2 2.10 0.835 17 a2   a2b2
+ a3b1 a3 3.79 0.827 17 a3   a3b1
+ a3b2 a3 1.65 0.823 17 a3   a3b2
+
+emmip nested data, nesting given: 
+NOTE: A nesting structure was detected in the fitted model:
+    B %in% A
+[1] "ERROR invalid argument type"

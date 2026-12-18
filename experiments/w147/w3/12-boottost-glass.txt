@@ -1,0 +1,12 @@
+na=FALSE var.equal=TRUE glass=glass1 | high raw / 0.5 = 1.43099406 | sdx 1.82653179 sdy 0.871360787 pooled 1.43099406 avg 1.43099406 
+na=FALSE var.equal=TRUE glass=glass2 | high raw / 0.5 = 1.43099406 | sdx 1.82653179 sdy 0.871360787 pooled 1.43099406 avg 1.43099406 
+na=FALSE var.equal=TRUE glass=none | high raw / 0.5 = 1.43099406 | sdx 1.82653179 sdy 0.871360787 pooled 1.43099406 avg 1.43099406 
+na=FALSE var.equal=FALSE glass=glass1 | high raw / 0.5 = 1.43099406 | sdx 1.82653179 sdy 0.871360787 pooled 1.43099406 avg 1.43099406 
+na=FALSE var.equal=FALSE glass=glass2 | high raw / 0.5 = 1.43099406 | sdx 1.82653179 sdy 0.871360787 pooled 1.43099406 avg 1.43099406 
+na=FALSE var.equal=FALSE glass=none | high raw / 0.5 = 1.43099406 | sdx 1.82653179 sdy 0.871360787 pooled 1.43099406 avg 1.43099406 
+na=TRUE var.equal=TRUE glass=glass1 | high raw / 0.5 = 1.449445723 | sdx 1.875380178 sdy 0.871360787 pooled 1.449445723 avg 1.462244924 
+na=TRUE var.equal=TRUE glass=glass2 | high raw / 0.5 = 1.449445723 | sdx 1.875380178 sdy 0.871360787 pooled 1.449445723 avg 1.462244924 
+na=TRUE var.equal=TRUE glass=none | high raw / 0.5 = 1.449445723 | sdx 1.875380178 sdy 0.871360787 pooled 1.449445723 avg 1.462244924 
+na=TRUE var.equal=FALSE glass=glass1 | high raw / 0.5 = 1.462244924 | sdx 1.875380178 sdy 0.871360787 pooled 1.449445723 avg 1.462244924 
+na=TRUE var.equal=FALSE glass=glass2 | high raw / 0.5 = 1.462244924 | sdx 1.875380178 sdy 0.871360787 pooled 1.449445723 avg 1.462244924 
+na=TRUE var.equal=FALSE glass=none | high raw / 0.5 = 1.462244924 | sdx 1.875380178 sdy 0.871360787 pooled 1.449445723 avg 1.462244924 

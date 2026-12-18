@@ -137,17 +137,20 @@ export function lowess(x: Sample, y: Sample, options: LowessOptions = {}): {
         nright++;
       }
       fit[i] = fitAt(xs[i]!, nleft, nright, it > 0) ?? ys[i]!;
+      // (the interpolation and the cut on the x given, not the centred ones: x - cx + delta rounds otherwise than x +
+      // delta, which moved the next fit to another point of the grid: 0.1 + 0.1 holds 0.2, -4.9 + 0.1 does not hold
+      // -4.8; 1.47.0, UNRESOLVED-smooth-2 of the 1.35.1 check, experiments/w147/w3/07-lowess-ties.R)
       if (last < i - 1) {
-        const den = xs[i]! - xs[last]!;
+        const den = xSorted[i]! - xSorted[last]!;
         for (let j = last + 1; j < i; j++) {
-          const alpha = (xs[j]! - xs[last]!) / den;
+          const alpha = (xSorted[j]! - xSorted[last]!) / den;
           fit[j] = alpha * fit[i]! + (1 - alpha) * fit[last]!;
         }
       }
       last = i;
-      const cut = xs[last]! + delta;
+      const cut = xSorted[last]! + delta;
       for (i = last + 1; i < n; i++) {
-        if (xs[i]! > cut) break;
+        if (xSorted[i]! > cut) break;
         if (xs[i] === xs[last]) {
           fit[i] = fit[last]!;
           last = i;

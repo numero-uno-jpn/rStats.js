@@ -134,8 +134,16 @@ const KNOWN: KnownFuzz[] = [
     reason: "D1228 (NEW-plot-4, design): rStats.js takes regrid \"identity\"; emmeans 2.0.4 does not (\"'arg' should be one of ...\")",
   },
   {
-    fn: "emmip", when: (c) => has(c, "nesting"),
-    reason: "UNRESOLVED-plot-1: nesting B %in% A (or list(B = \"A\")) on crossed factors: emmeans stops (\"invalid argument type\"), rStats.js gives a grid (not examined)",
+    fn: "emmip",
+    when: (c) => {
+      if (!has(c, "nesting") || c.r.error !== "invalid argument type") return false;
+      // rStats.js's grid with the nesting has the estimates of the crossed cells (emmeans' own with the nesting)
+      const { nesting: _, ...rest } = c.opts;
+      const a = CALLS.emmip!.call(c.input, camelOptions(c.opts)) as Fields, b = CALLS.emmip!.call(c.input, camelOptions(rest)) as Fields;
+      const key = (f: Fields): string => JSON.stringify(nums(f.yvar).map((v) => v.toPrecision(12)).sort());
+      return key(a) === key(b);
+    },
+    reason: "D1515 (r-fails; was UNRESOLVED-plot-1): emmip stops (\"invalid argument type\") with any nesting argument, also on factors that are nested where emmeans detects it itself, while emmeans with the same nesting gives the estimates (experiments/w147/w3/13-emmip-nesting.R); rStats.js gives them (checked: on crossed factors those of the cells, as without nesting)",
   },
   {
     fn: "emmip", when: (c) => has(c, "counterfactuals") && model(c) === "lmer",

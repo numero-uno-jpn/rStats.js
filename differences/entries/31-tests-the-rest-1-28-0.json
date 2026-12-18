@@ -547,6 +547,57 @@
       ]
     },
     {
+      "id": "D1516",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **ci.coords' non-stratified bootstrap with a replicate lacking a class** (`ciCoords` with `bootStratified: false`; 1.47.0): pROC keeps a replicate without cases, with the coordinates the controls define (specificity, tn, fp; the others NaN and left out of the quantiles silently), and stops (\"missing value where TRUE/FALSE needed\") on a replicate without controls. rStats.js's replicates are ROC curves of both classes: a replicate lacking either is left out, with the warning \"NA value(s) produced during bootstrap were ignored.\". On small samples the limits differ (6 values: 0.698 for pROC's 0.669). experiments/w147/w3/15-cicoords-oneclass.R.",
+        "ja": "- **一方の群を欠く複製のある ci.coords の層別しないブートストラップ** (`ciCoords` の `bootStratified: false`; 1.47.0): pROC はケースのない複製を残し、対照が決める座標 (specificity・tn・fp。ほかは NaN で、分位点から黙って除く) を使います。対照のない複製では止まります (\"missing value where TRUE/FALSE needed\")。rStats.js の複製は両方の群の ROC 曲線で、どちらかを欠く複製は警告 \"NA value(s) produced during bootstrap were ignored.\" とともに除きます。小さな標本では限界が異なります (6 個の値で 0.698、pROC は 0.669)。experiments/w147/w3/15-cicoords-oneclass.R。"
+      },
+      "functions": [
+        "ciCoords"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/15-cicoords-oneclass.txt",
+        "test/fuzz1351-tests-cicoords.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:pROC",
+        "topic:intervals",
+        "topic:missing",
+        "topic:output",
+        "topic:random"
+      ]
+    },
+    {
       "id": "D0991",
       "kind": "item",
       "section": {

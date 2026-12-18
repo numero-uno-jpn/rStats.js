@@ -8559,6 +8559,57 @@
       ]
     },
     {
+      "id": "D1514",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **boot_t_TOST's SMD bounds with glass** (`bootTTOST`; 1.47.0): TOSTER's boot_t_TOST converts bounds given on the SMD scale to raw ones with the pooled SD (var.equal) or the average SD whatever glass says, while its t_TOST uses the SD of the group glass names (glass1: the first). rStats.js's bootTTOST converts as tTOST and t_TOST do, so with glass and SMD bounds its raw bounds (and the tests on them) differ from boot_t_TOST's; without a missing value and with equal sizes TOSTER's two SDs coincide, which hid it. experiments/w147/w3/12-boottost-glass.R, 12b-ttost-glass.R.",
+        "ja": "- **glass を指定した boot_t_TOST の SMD の境界** (`bootTTOST`; 1.47.0): TOSTER の boot_t_TOST は、SMD の尺度で与えた境界を、glass の指定によらず併合 SD (var.equal) か平均 SD で生の尺度に変換します。一方 t_TOST は glass が指す群の SD (glass1 なら第 1 群) を使います。rStats.js の bootTTOST は tTOST・t_TOST と同じく変換するので、glass と SMD の境界では生の境界 (とそれによる検定) が boot_t_TOST と異なります。欠測がなく大きさが等しいと TOSTER の二つの SD が一致し、違いは見えませんでした。experiments/w147/w3/12-boottost-glass.R、12b-ttost-glass.R。"
+      },
+      "functions": [
+        "bootTTOST"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "TOSTER's own t_TOST converts with the glass SD; boot_t_TOST with the pooled or average SD whatever glass says (experiments/w147/w3/12-boottost-glass.R, 12b-ttost-glass.R)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/12-boottost-glass.txt",
+        "experiments/w147/w3/12b-ttost-glass.txt",
+        "test/fuzz1351-tests-boottost.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:TOSTER",
+        "topic:missing"
+      ]
+    },
+    {
       "id": "D1316",
       "kind": "item",
       "section": {
@@ -15151,8 +15202,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **Rounding at the edges of linear algebra** (`kappa`, `rcond`, `solve`, `lu`, `crossprod` and the products; 1.35.1): the condition number of a numerically singular matrix (1e15 and above) is rounding noise in both (both call it singular above 1/eps); whether the elimination of an exactly singular matrix ends on an exact 0, and so R's warning \"exactly singular\", depends on the rounding of the updates (R's BLAS; rStats.js's pivot may be a rounding error such as 1.5e284 for entries of 4e300); and where a sum of products overflows, Inf or NaN (Inf − Inf) depends on the order of the summation.",
-        "ja": "- **線形代数の端での丸め** (`kappa`、`rcond`、`solve`、`lu`、`crossprod` と積; 1.35.1): 数値的に特異な行列 (1e15 以上) の条件数は、どちらでも丸めの雑音です (どちらも 1/eps より大きいと特異とします)。厳密に特異な行列の消去がちょうど 0 で終わるか、したがって R の警告 \"exactly singular\" が出るかは、更新の丸めによります (R の BLAS。rStats.js のピボットは、成分が 4e300 のとき 1.5e284 のような丸め誤差になることがあります)。積の和がオーバーフローするとき、Inf になるか NaN (Inf − Inf) になるかは、和をとる順序によります。"
+        "en": "- **Rounding at the edges of linear algebra** (`kappa`, `rcond`, `solve`, `lu`, `crossprod` and the products; 1.35.1): the condition number of a numerically singular matrix (1e15 and above) is rounding noise in both (both call it singular above 1/eps); whether the elimination of an exactly singular matrix ends on an exact 0, and so R's warning \"exactly singular\", depends on the rounding of the updates (R's BLAS; rStats.js's pivot may be a rounding error such as 1.5e284 for entries of 4e300); and where a sum of products overflows, Inf or NaN (Inf − Inf) depends on the order of the summation; and the QR of a numerically rank-deficient matrix (`qr`, `qrQty`; 1.47.0): with the same rank and pivot as R, the columns beyond the rank hold the rounding noise of a zero column, so their Householder vectors (`qr`, `qraux`, the rows of Q'y beyond the rank) differ. experiments/w147/w3/09-qr-scaled.R.",
+        "ja": "- **線形代数の端での丸め** (`kappa`、`rcond`、`solve`、`lu`、`crossprod` と積; 1.35.1): 数値的に特異な行列 (1e15 以上) の条件数は、どちらでも丸めの雑音です (どちらも 1/eps より大きいと特異とします)。厳密に特異な行列の消去がちょうど 0 で終わるか、したがって R の警告 \"exactly singular\" が出るかは、更新の丸めによります (R の BLAS。rStats.js のピボットは、成分が 4e300 のとき 1.5e284 のような丸め誤差になることがあります)。積の和がオーバーフローするとき、Inf になるか NaN (Inf − Inf) になるかは、和をとる順序によります。数値的に階数が落ちた行列の QR (`qr`、`qrQty`; 1.47.0) では、階数とピボットは R と同じでも、階数より後の列は 0 の列の丸めの誤差なので、その Householder ベクトル (`qr`、`qraux`、階数より後の Q'y の行) が異なります。experiments/w147/w3/09-qr-scaled.R。"
       },
       "functions": [
         "crossprod",
@@ -15174,13 +15225,15 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/fuzz1351-linalg-fns.json"
+        "experiments/fuzz1351-linalg-fns.json",
+        "experiments/w147/w3/09-qr-scaled.txt",
+        "test/fuzz1351-linalg-fns.test.ts"
       ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-06"
+        "date": "2026-12-18"
       },
       "notes": "",
       "tags": [
@@ -15238,6 +15291,61 @@
       "tags": [
         "area:linear-algebra",
         "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D1512",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Linear algebra"
+        ],
+        "ja": [
+          "意図的な違い",
+          "線形代数"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **qr of a rank-deficient matrix of entries near 1e-300** (`qr`, `qrQ`, `qrX`, `kappa`; 1.47.0): R's LINPACK QR leaves Inf or NaN in qraux beyond the rank (the norm of a column of rounding noise divided into), and qr.Q, qr.X and kappa then stop (\"NA/NaN/Inf in foreign function call\"). rStats.js's results equal R's on the matrix rescaled by a power of 2 (to 1e-15; kappa Inf). experiments/w147/w3/09-qr-scaled.R.",
+        "ja": "- **要素が 1e-300 程度の階数が落ちた行列の qr** (`qr`、`qrQ`、`qrX`、`kappa`; 1.47.0): R の LINPACK の QR は階数より後の qraux に Inf か NaN を残し (丸めの誤差の列のノルムで割るため)、qr.Q・qr.X・kappa はそこで止まります (\"NA/NaN/Inf in foreign function call\")。rStats.js の結果は、2 の冪で尺度を変えた行列での R の結果と一致します (1e-15 まで。kappa は Inf)。experiments/w147/w3/09-qr-scaled.R。"
+      },
+      "functions": [
+        "kappa",
+        "qr",
+        "qrQ",
+        "qrX"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/09-qr-scaled.txt",
+        "test/fuzz1351-linalg-fns.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-algebra",
+        "pkg:base-r",
+        "topic:degenerate",
+        "topic:overflow",
+        "topic:scale"
       ]
     },
     {
@@ -15647,6 +15755,60 @@
       "tags": [
         "area:numerical-methods",
         "topic:convergence",
+        "topic:overflow"
+      ]
+    },
+    {
+      "id": "D1505",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Numerical methods"
+        ],
+        "ja": [
+          "意図的な違い",
+          "数値計算"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **integrate's message where QUADPACK stops early** (`integrate`; 1.47.0): with the same subintervals, value, error estimate and count as R, rStats.js reports QUADPACK's code 3 \"extremely bad integrand behaviour\" where a subinterval has reached the resolution of the doubles at a singularity or a jump (1/sqrt|x - c|, 1/|x - c|, log|x - c| and a step at c = 1e8 or 1e4), and code 4 \"roundoff error is detected in the extrapolation table\" where the extrapolation stops improving (1/|x| over (-1.76, 1.79) with 200 subdivisions). R's integrate reports these one code higher: \"roundoff error is detected in the extrapolation table\" and \"the integral is probably divergent\". QUADPACK's documentation (Piessens et al. 1983) gives code 3 for the first condition (the extrapolation cannot have stopped there: it improved at the step before), so R's labels are taken as an error of its mapping (suspected, from the output). On an integrand of 1e300 over the whole line the sums overflow (the area Inf, the error sum NaN) from the 13th subdivision on; from there the two follow different subdivisions (R to its 100, rStats.js stops when its roundoff count reaches 10 and its divergence test applies), with the same value and error estimate (the extrapolation's, from before the overflow): R \"maximum number of subdivisions reached\", rStats.js \"the integral is probably divergent\". experiments/w147/w3/02-integrate-codes.R.",
+        "ja": "- **QUADPACK が早く止まる所の integrate のメッセージ** (`integrate`; 1.47.0): 部分区間・値・誤差の推定・数が R と同じでも、部分区間が特異点や跳びで倍精度の分解能に達した所 (c = 1e8 や 1e4 での 1/sqrt|x - c|、1/|x - c|、log|x - c|、階段) では rStats.js は QUADPACK の符号 3 \"extremely bad integrand behaviour\" を、外挿が改善しなくなった所 (200 分割での (-1.76, 1.79) 上の 1/|x|) では符号 4 \"roundoff error is detected in the extrapolation table\" を返します。R の integrate はこれらを一つ大きい符号で返します (\"roundoff error is detected in the extrapolation table\" と \"the integral is probably divergent\")。QUADPACK の文書 (Piessens ほか 1983) は最初の条件に符号 3 を与えており (外挿はその前の段で改善していたので、そこで止まったはずがない)、R の表示は符号の対応の誤りと見ています (出力からの疑い)。1e300 の被積分関数を実数全体で積分すると、13 回目の分割から和がオーバーフローし (面積が Inf、誤差の和が NaN)、そこから両者は別の分割をたどります (R は 100 まで、rStats.js は丸めの数が 10 に達して発散の判定が当てはまる所で止まる)。値と誤差の推定はオーバーフロー前の外挿のもので同じで、R は \"maximum number of subdivisions reached\"、rStats.js は \"the integral is probably divergent\" です。experiments/w147/w3/02-integrate-codes.R。"
+      },
+      "functions": [
+        "integrate"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "the same subdivisions, value, error and count as rStats.js's QUADPACK, whose trace shows the bad-integrand condition at the last step (experiments/w147/w3/02-integrate-codes.R)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/02-integrate-codes.txt",
+        "experiments/w147/w3/c2-integrate.txt",
+        "test/fuzz1351-numerics-roots.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "pkg:base-r",
+        "topic:degenerate",
+        "topic:intervals",
+        "topic:output",
         "topic:overflow"
       ]
     }

@@ -167,8 +167,12 @@ const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "backSpline",
-    when: (c) => has(c, "offset") && has(c, "pow2") && js(c) !== undefined,
-    reason: "UNRESOLVED-smooth-3: backSpline of an interpolating spline of 4 or 5 points on an offset (x of 95.367 + 1e-6 spacing after the scaling by 2^-20): R's first row is NA and its last 0 where rStats.js has finite values and NaN (not examined)",
+    when: (c) => {
+      // a decreasing spline: its values at the knots fall
+      const v = polySpline(objectOf(c.input)).coefficients.map((r) => r[0]!);
+      return js(c) !== undefined && v.every((t, k) => k === 0 || t < v[k - 1]!);
+    },
+    reason: "D0938 (r-bug; was UNRESOLVED-smooth-3): backSpline of a decreasing spline (here 100, 9.153, 7.493, 4.541 at x 95.367432 .. 95.367436 after the scaling by 2^-20): R's result is garbage, an NA row first and the x values paired with the knots in reverse; rStats.js inverts it through y -> -y (its last row the end value with NaN, as for an increasing spline)",
   },
   {
     fn: "predict.spline",

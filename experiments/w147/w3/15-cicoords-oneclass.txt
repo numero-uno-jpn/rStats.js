@@ -1,0 +1,22 @@
+controls 1 2 3 4 5 cases 3.5 | warnings:  
+  threshold 2.5 2.5 2.5 3.75 3.75 3.75 
+  specificity 0 0.3666666667 0.8 0 0.6 0.9208333333 
+  sensitivity 1 1 1 0 0 0 
+  accuracy 0.1666666667 0.5 0.8333333333 0 0.5 0.675 
+  tn 0 2 4 0 3 5 
+  tp 1 1 4 0 0 0 
+  fn 0 0 0 0.975 1 4 
+  fp 1 3 5 0.475 2 4 
+  npv 1 1 1 0 0.6666666667 0.805 
+  ppv 0.1666666667 0.3333333333 0.6666666667 0 0 0 
+  1-specificity 0.2 0.6333333333 1 0.07916666667 0.4 1 
+  1-sensitivity 0 0 0 1 1 1 
+  1-accuracy 0.1666666667 0.5 0.8333333333 0.325 0.5 1 
+  1-npv 0 0 0 0.195 0.3333333333 1 
+  1-ppv 0.3333333333 0.6666666667 0.8333333333 1 1 1 
+  youden 1 1.4 1.8 0 0.6 1 
+  closest.topleft 0.04 0.36 1 1 1.16 2 
+Error in if (is.unsorted(roc$specificities)) { : 
+  missing value where TRUE/FALSE needed
+Calls: withCallingHandlers ... lapply -> FUN -> coords_fun -> coords.roc -> sort_roc
+Execution halted
