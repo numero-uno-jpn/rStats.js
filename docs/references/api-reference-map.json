@@ -8,9 +8,9 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 755,
-    "needsMethodReview": 51,
-    "notStatisticalMethod": 117
+    "linked": 769,
+    "needsMethodReview": 36,
+    "notStatisticalMethod": 118
   },
   "entries": [
     {
@@ -13152,9 +13152,27 @@
       "area": "regression",
       "spec": "functions/models/bt-abilities.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "bradley_terry1952",
+          "role": "theoretical-background",
+          "appliesTo": "interpretation of estimated player abilities as paired-comparison log-odds"
+        },
+        {
+          "id": "turner_firth2012",
+          "role": "software-lineage",
+          "appliesTo": "BTabilities output and reference-player parameterization"
+        },
+        {
+          "id": "breslow_clayton1993",
+          "role": "theoretical-background",
+          "appliesTo": "conditional/random-effect ability estimates for PQL fits"
+        }
+      ],
+      "evidence": [
+        "src/models/bradleyterry.ts"
+      ]
     },
     {
       "id": "rstats.models.btm",
@@ -13162,9 +13180,27 @@
       "area": "regression",
       "spec": "functions/models/btm.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "bradley_terry1952",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Bradley–Terry paired-comparison likelihood with logit link on ability differences"
+        },
+        {
+          "id": "turner_firth2012",
+          "role": "software-lineage",
+          "appliesTo": "BradleyTerry2 BTm implementation, structured predictors and bias-reduced estimation"
+        },
+        {
+          "id": "breslow_clayton1993",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "penalized quasi-likelihood branch for player random effects"
+        }
+      ],
+      "evidence": [
+        "src/models/bradleyterry.ts"
+      ]
     },
     {
       "id": "rstats.models.clm-anova",
@@ -13364,9 +13400,12 @@
       "area": "regression",
       "spec": "functions/models/counts-to-binomial.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
-      "evidence": []
+      "evidence": [
+        "src/models/bradleyterry.ts"
+      ],
+      "reviewNote": "Reshapes paired-comparison counts into binomial trial rows; it changes data representation without defining or estimating a statistical model."
     },
     {
       "id": "rstats.models.cv-glmnet",
@@ -13590,9 +13629,27 @@
       "area": "regression",
       "spec": "functions/models/glm-nb-anova.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "cameron_trivedi1986",
+          "role": "theoretical-background",
+          "appliesTo": "inference and tests for count-data regression models"
+        },
+        {
+          "id": "lawless1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "likelihood-based inference for nested negative-binomial regression fits"
+        },
+        {
+          "id": "venables_ripley2002_book",
+          "role": "software-lineage",
+          "appliesTo": "MASS anova.negbin nested-fit comparison behavior"
+        }
+      ],
+      "evidence": [
+        "src/models/glmNb.ts"
+      ]
     },
     {
       "id": "rstats.models.glm-nb",
@@ -13600,9 +13657,27 @@
       "area": "regression",
       "spec": "functions/models/glm-nb.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "cameron_trivedi1986",
+          "role": "theoretical-background",
+          "appliesTo": "negative-binomial count regression and NB2 mean-variance specification"
+        },
+        {
+          "id": "lawless1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "negative-binomial regression likelihood and θ estimation"
+        },
+        {
+          "id": "venables_ripley2002_book",
+          "role": "software-lineage",
+          "appliesTo": "MASS glm.nb alternating estimation of regression coefficients and θ"
+        }
+      ],
+      "evidence": [
+        "src/models/glmNb.ts"
+      ]
     },
     {
       "id": "rstats.models.glmnet-coef",
@@ -13717,9 +13792,22 @@
       "area": "regression",
       "spec": "functions/models/loglin.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "haberman1972",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "hierarchical log-linear fitting by iterative proportional fitting"
+        },
+        {
+          "id": "deming_stephan1940",
+          "role": "theoretical-background",
+          "appliesTo": "iterative proportional adjustment to satisfy known marginal totals"
+        }
+      ],
+      "evidence": [
+        "src/models/loglin.ts"
+      ]
     },
     {
       "id": "rstats.models.loglm-anova",
@@ -13727,9 +13815,22 @@
       "area": "regression",
       "spec": "functions/models/loglm-anova.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "haberman1972",
+          "role": "theoretical-background",
+          "appliesTo": "deviance and nested hierarchical log-linear model comparisons"
+        },
+        {
+          "id": "bishop_fienberg_holland1975",
+          "role": "theoretical-background",
+          "appliesTo": "likelihood-ratio inference and model comparisons for contingency tables"
+        }
+      ],
+      "evidence": [
+        "src/models/loglin.ts"
+      ]
     },
     {
       "id": "rstats.models.loglm-residuals",
@@ -13737,9 +13838,22 @@
       "area": "regression",
       "spec": "functions/models/loglm-residuals.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "haberman1973",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "residual analysis for cross-classified contingency tables"
+        },
+        {
+          "id": "bishop_fienberg_holland1975",
+          "role": "theoretical-background",
+          "appliesTo": "residual diagnostics and goodness-of-fit in log-linear models"
+        }
+      ],
+      "evidence": [
+        "src/models/loglin.ts"
+      ]
     },
     {
       "id": "rstats.models.loglm",
@@ -13747,9 +13861,22 @@
       "area": "regression",
       "spec": "functions/models/loglm.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "haberman1972",
+          "role": "theoretical-background",
+          "appliesTo": "log-linear model fit and hierarchical marginal constraints"
+        },
+        {
+          "id": "bishop_fienberg_holland1975",
+          "role": "theoretical-background",
+          "appliesTo": "contingency-table log-linear models and model specification"
+        }
+      ],
+      "evidence": [
+        "src/models/loglin.ts"
+      ]
     },
     {
       "id": "rstats.models.mle-confint",
@@ -13867,9 +13994,22 @@
       "area": "regression",
       "spec": "functions/models/negative-binomial.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "cameron_trivedi1986",
+          "role": "theoretical-background",
+          "appliesTo": "NB2 count-data model and mean-variance relationship Var(Y)=μ+μ²/θ"
+        },
+        {
+          "id": "lawless1987",
+          "role": "theoretical-background",
+          "appliesTo": "negative-binomial regression parameterization and overdispersion inference"
+        }
+      ],
+      "evidence": [
+        "src/models/glmNb.ts"
+      ]
     },
     {
       "id": "rstats.models.nls-anova",
@@ -14199,9 +14339,22 @@
       "area": "regression",
       "spec": "functions/models/qvcalc.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "firth2003",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "quasi-variances as reference-category-invariant approximations to all pairwise contrast variances"
+        },
+        {
+          "id": "firth_menezes2004",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "quasi-variance estimation and approximation-error control"
+        }
+      ],
+      "evidence": [
+        "src/models/bradleyterry.ts"
+      ]
     },
     {
       "id": "rstats.models.replications",
@@ -14435,9 +14588,17 @@
       "area": "regression",
       "spec": "functions/models/theta-md.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "venables_ripley2002_book",
+          "role": "software-lineage",
+          "appliesTo": "MASS theta.md median-based dispersion estimator"
+        }
+      ],
+      "evidence": [
+        "src/models/glmNb.ts"
+      ]
     },
     {
       "id": "rstats.models.theta-ml",
@@ -14445,9 +14606,22 @@
       "area": "regression",
       "spec": "functions/models/theta-ml.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "lawless1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "maximum-likelihood estimation of negative-binomial shape/dispersion θ"
+        },
+        {
+          "id": "venables_ripley2002_book",
+          "role": "software-lineage",
+          "appliesTo": "MASS theta.ml estimator and observed-information standard error"
+        }
+      ],
+      "evidence": [
+        "src/models/glmNb.ts"
+      ]
     },
     {
       "id": "rstats.models.theta-mm",
@@ -14455,9 +14629,17 @@
       "area": "regression",
       "spec": "functions/models/theta-mm.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "venables_ripley2002_book",
+          "role": "software-lineage",
+          "appliesTo": "MASS theta.mm method-of-moments dispersion estimator"
+        }
+      ],
+      "evidence": [
+        "src/models/glmNb.ts"
+      ]
     },
     {
       "id": "rstats.models.tobit-summary",
@@ -14501,9 +14683,22 @@
       "area": "regression",
       "spec": "functions/models/worst-errors.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "firth2003",
+          "role": "theoretical-background",
+          "appliesTo": "relative-error diagnostic for quasi-standard errors across contrasts"
+        },
+        {
+          "id": "firth_menezes2004",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "extreme-eigenvalue bounds for maximum relative quasi-variance approximation error"
+        }
+      ],
+      "evidence": [
+        "src/models/bradleyterry.ts"
+      ]
     },
     {
       "id": "rstats.multivariate.as-dist",
