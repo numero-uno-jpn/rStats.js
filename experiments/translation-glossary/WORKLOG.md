@@ -1640,3 +1640,10 @@ Added exact source keys, all seven locale values and source paths, detailed defi
 Inspected the `H` result in `src/meta/metagen.ts` and the `H2` result in `src/models/metaAnalysis.ts`. `metagen()` reports H = max(1, sqrt(Q / (k − 1))) and returns NaN with one study. `rma()` reports H² as QE/df for equal-effects/fixed-effects fits or (tau² + ṽ)/ṽ for random-effects fits, with its own zero-df convention. Added separate glossary concepts, exact symbols, locale source paths, definitions, and contexts. No locale dictionaries or runtime source changed.
 
 A direct locale-source check of the six previously added meta-analysis labels (I2, tau2, QE, QM, yi, vi) found all 42 non-English values matched their exact source entries. The H and H2 symbols were also confirmed in all seven locale dictionaries.
+
+
+## 2026-12-19 — Specified the linear-model R-squared convention
+
+Reviewed `src/models/lm.ts` around the calculation of `LmResult.rSquared`. The implementation uses model sum of squares divided by model sum of squares plus residual sum of squares. With an intercept, model sum of squares is centered on the weighted or unweighted fitted-value mean; without an intercept, it is the uncentered sum of squared fitted values. The fit counts only rows with nonzero weight and respects observation weights.
+
+Updated the `rSquared` definition, context, and note to make the linear-model convention explicit and to distinguish it from adjusted R-squared and model-specific pseudo-R-squared measures. Recorded the source evidence in the semantic audit. No locale values or runtime files changed.
