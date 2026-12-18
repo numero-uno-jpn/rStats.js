@@ -73,3 +73,8 @@ The seven translation-only keys not selected as glossary concepts were inspected
 - `exact`: a Boolean/result flag indicating whether a p-value is exact; the relevant concept is already covered by the test's exact/approximate method context.
 
 These exclusions are intentional scope decisions, not untranslated items.
+
+
+## Potential gap: `AliasResult.complete`
+
+A source-based audit found that `AliasResult.complete` is an object property, so generic formatting should use label lookup rather than term lookup. The key `complete` is absent from the labels section in all eight locales but present in seven locales' terms dictionaries. Since label resolution does not consult terms, the translation may not be applied. See [FORMAT-LABEL-GAP-ALIAS-COMPLETE.md](FORMAT-LABEL-GAP-ALIAS-COMPLETE.md). This is a candidate narrow runtime issue, not a glossary concept; reproduce it and add a focused test before changing code.
