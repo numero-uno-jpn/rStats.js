@@ -243,7 +243,6 @@ export interface KalmanSmoothResult {
  * @param y Observed time series to smooth.
  * @param mod State-space model with transition, observation, and covariance matrices.
  * @param options `nit` selects the initialization / iteration mode (-1 or 0).
- * @
  * @category Time series
  */
 export function kalmanSmooth(y: readonly number[], mod: StateSpaceModel, options: { /** Initialization / iteration mode: `-1` predicts before each observation; `0` starts from the first observation. */ nit?: -1 | 0 } = {}): KalmanSmoothResult {
