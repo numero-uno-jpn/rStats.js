@@ -1409,6 +1409,7 @@
         "confintGlmer",
         "confintLmer",
         "glmer",
+        "glmerAnova",
         "glmerPredict",
         "glmerSummary",
         "lmer",
@@ -1424,6 +1425,7 @@
       "sourceFiles": [
         "src/htest/iccPsych.ts",
         "src/models/glmer.ts",
+        "src/models/glmerAnova.ts",
         "src/models/lmer.ts"
       ]
     },
@@ -17676,7 +17678,9 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>多変量対数正規フレイルティモデルを penalized partial likelihood と Laplace 近似で推定する方法。src/models/coxme.ts のランダム効果 Cox モデルの根拠。</p>",
       "apiFunctions": [
-        "coxme"
+        "coxme",
+        "coxmeAnova",
+        "coxmePredict"
       ],
       "apiAreas": [
         "mixed"
@@ -20673,7 +20677,9 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Cox モデルにおける penalized likelihood と gamma / Gaussian frailty の計算方法を扱う論文。src/models/coxme.ts の Gaussian frailty、penalized partial likelihood と Laplace 近似の背景資料。</p>",
       "apiFunctions": [
-        "coxme"
+        "coxme",
+        "coxmeAnova",
+        "coxmePredict"
       ],
       "apiAreas": [
         "mixed"
@@ -20699,6 +20705,8 @@
       "noteJa": "<p>R の survival パッケージの設計思想と統計的背景を詳述した書籍。</p>\n<p>survival パッケージを使用した解析を論文に報告する際の\n標準的な引用文献として CRAN が推奨している。</p>\n<p>Cox 比例ハザード回帰の拡張として、\n時変共変量・層別化モデル・条件付きロジスティック回帰 (clogit)・\nフレイルティモデルなどを理論・実装両面から解説している。</p>\n<p>傾向スコアマッチング後の条件付きロジスティック回帰や\n層別化比例ハザード回帰など、マッチドデータの生存解析にも対応する内容を含む。</p>",
       "apiFunctions": [
         "coxme",
+        "coxmeAnova",
+        "coxmePredict",
         "coxphResiduals",
         "survfitCoxph"
       ],
