@@ -507,3 +507,20 @@ The statistic sums Mann–Whitney comparisons over all ordered pairs of groups: 
 The default DescTools variant uses an exact convolution of Mann–Whitney distributions when there are no ties and total N ≤ 100. With ties it uses the normal approximation and emits a warning. Exact computation also has explicit distribution-length and operation-count limits; an explicitly requested exact computation exceeding them throws. Alternatives are increasing, decreasing, and two-sided.
 
 The glossary now records these inference choices and does not imply that a permutation p-value option is available.
+
+
+## Mauchly's test: covariance sphericity on a specified contrast space
+
+A source review of `src/models/mauchly.ts` and the repeated-measures path in `src/models/aovEz.ts` refined the glossary entry `mauchlySphericityTest`.
+
+For a tested contrast space of dimension `p`, let `U` be the covariance/cross-product matrix of an orthonormal basis of the within-subject contrasts after projecting out the space specified by `X). Sphericity requires `U` to be proportional to the identity: all orthogonal contrasts in that space have equal variance and zero covariance. In the usual repeated-measures formulation, this is equivalent to equality of the variances of all pairwise differences among the repeated measurements. Mauchly's statistic is
+
+`W = det(U) / (trace(U) / p)^p`,
+
+which is the determinant divided by the p-th power of the mean eigenvalue. It is scale-invariant and lies between 0 and 1 for a positive-definite `U`; values near 1 indicate a covariance matrix close to spherical.
+
+The implementation supports a general tested space: `M` spans the space tested, and `X` spans the subspace projected out. `group`, when supplied, removes between-group means before the within-subject cross-products are formed. The p-value uses an asymptotic chi-squared approximation with a finite-sample correction expansion; it is not an exact test. The implementation rejects a zero-dimensional or one-dimensional tested space and requires at least as many residual degrees of freedom as tested dimensions.
+
+In `aovEz()`, Greenhouse–Geisser and Huynh–Feldt epsilons provide degrees-of-freedom corrections to the univariate repeated-measures F tests. They are not alternative definitions of Mauchly's W and can be computed when the error SSP matrix is singular even when Mauchly's test cannot be computed. The default/reporting path distinguishes these corrections from the sphericity test itself.
+
+Updated the glossary definition and context to state the covariance null, W, the tested contrast-space interpretation, and the role of between-subject groups. No locale values, runtime source, API translations, generated files, or tests changed. The entry remains transcription-only pending independent locale review.
