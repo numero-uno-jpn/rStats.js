@@ -79,6 +79,33 @@ The following references were identified directly in rStats.js source comments a
 | Generalised Q weighted chi-square distribution | Ruben (1962), `ruben1962`; Imhof (1961), `imhof1961` | [src/meta/genq.ts](../../src/meta/genq.ts) |
 | Generalised Q method-of-moments estimator | DerSimonian & Kacker (2007), `dersimonian_kacker2007`; Jackson et al. (2014), `jackson_turner_rhodes_viechtbauer2014` | [src/meta/genq.ts](../../src/meta/genq.ts) |
 
+| GEE marginal regression / correlated binary outcomes | Liang & Zeger (1986), `liang_zeger1986`; Prentice (1988), `prentice1988`; Højsgaard et al. (2006), `hojsgaard2006` | [src/models/gee.ts](../../src/models/gee.ts) |
+| Ordinal cumulative-link regression | McCullagh (1980), `mccullagh1980`; Agresti (2002), `agresti2002` | [src/models/clm.ts](../../src/models/clm.ts), [src/models/clmm.ts](../../src/models/clmm.ts), [src/models/polr.ts](../../src/models/polr.ts) |
+| Adaptive quadrature in mixed models | Pinheiro & Bates (1995), `pinheiro_bates1995`; Bates et al. (2015), `bates2015` | [src/models/clmm.ts](../../src/models/clmm.ts), [src/models/glmer.ts](../../src/models/glmer.ts) |
+| Beta regression | Ferrari & Cribari-Neto (2004), `ferrari_cribari_neto2004`; Cribari-Neto & Zeileis (2010), `cribari_neto_zeileis2010` | [src/models/betareg.ts](../../src/models/betareg.ts) |
+| Nonlinear least squares / separable nonlinear least squares | Bates & Watts (1988), `bates_watts1988_book`; Golub & Pereyra (1973), `golub_pereyra1973` | [src/models/nls.ts](../../src/models/nls.ts) |
+| Tobit censored-normal regression | Tobin (1958), `tobin1958` | [src/models/tobit.ts](../../src/models/tobit.ts) |
+| Cox lasso / elastic-net coordinate-descent paths | Tibshirani (1997), `tibshirani1997`; Simon et al. (2011), `simon_friedman_hastie_tibshirani2011` | [src/models/glmnet.ts](../../src/models/glmnet.ts) |
+| Robust variance estimation for dependent meta-analytic effects | Hedges, Tipton & Johnson (2010), `hedges_tipton_johnson2010`; Bell & McCaffrey (2002), `bell_mccaffrey2002_report`; Pustejovsky & Tipton (2018), `pustejovsky_tipton2018`; Tipton & Pustejovsky (2015), `tipton_pustejovsky2015` | [src/meta/rmaRobust.ts](../../src/meta/rmaRobust.ts) |
+| Small-sample cluster-robust inference | Cameron & Miller (2015), `cameron_miller2015` | [src/meta/rmaRobust.ts](../../src/meta/rmaRobust.ts) |
+| Random-effects meta-analysis heterogeneity estimators | DerSimonian & Laird (1986), `dersimonian1986`; Paule & Mandel (1982), `paule_mandel1982`; Sidik & Jonkman (2005), `sidik_jonkman2005` | [src/meta/metagen.ts](../../src/meta/metagen.ts) |
+| Hartung–Knapp inference / meta-regression | Hartung & Knapp (2001), `hartung_knapp2001`; Knapp & Hartung (2003), `knapp_hartung2003`; Thompson & Higgins (2002), `thompson_higgins2002` | [src/meta/metagen.ts](../../src/meta/metagen.ts) |
+| Exact / Q-profile heterogeneity intervals | Biggerstaff & Jackson (2008), `biggerstaff_jackson2008`; Jackson (2013), `jackson2013`; Imhof (1961), `imhof1961` | [src/meta/metagen.ts](../../src/meta/metagen.ts), [src/meta/genq.ts](../../src/meta/genq.ts) |
+| Standardised mean differences in continuous-outcome meta-analysis | Hedges (1981), `hedges1981` | [src/meta/metaother.ts](../../src/meta/metaother.ts) |
+| Correlation meta-analysis Fisher-z transformation | Fisher (1921), `fisher1921` | [src/meta/metaother.ts](../../src/meta/metaother.ts) |
+| Mantel–Haenszel stratified estimates and variance | Mantel & Haenszel (1959), `mantel_haenszel1959`; Greenland & Robins (1985), `greenland_robins1985`; Robins, Breslow & Greenland (1986), `robins_breslow_greenland1986`; Sato et al. (1989), `sato_greenland_robins1989` | [src/meta/rmaMh.ts](../../src/meta/rmaMh.ts), [src/meta/metabin.ts](../../src/meta/metabin.ts) |
+| Peto pooled odds ratio for rare binary events | Yusuf et al. (1985), `yusuf_peto_lewis_collins_sleight1985`; Rothman et al. (2008), `rothman_greenland_lash2008_book` | [src/meta/rmaMh.ts](../../src/meta/rmaMh.ts), [src/meta/metabin.ts](../../src/meta/metabin.ts) |
+| Breslow–Day / Tarone stratified heterogeneity tests | Breslow & Day (1980), `breslow_day1980_book`; Tarone (1985), `tarone1985` | [src/meta/rmaMh.ts](../../src/meta/rmaMh.ts) |
+| Publication-bias tests and trim-and-fill | Begg & Mazumdar (1994), `begg_mazumdar1994`; Egger et al. (1997), `egger_smith_schneider_minder1997`; Duval & Tweedie (2000), `duval_tweedie2000` | [src/meta/ranktest.ts](../../src/meta/ranktest.ts), [src/meta/metaextra.ts](../../src/meta/metaextra.ts) |
+| Kaplan–Meier survival curves / Greenwood variance | Kaplan & Meier (1958), `kaplan1958`; Greenwood (1926), `greenwood1926_report` | [src/models/survival.ts](../../src/models/survival.ts) |
+| Median survival confidence intervals | Brookmeyer & Crowley (1982), `brookmeyer_crowley1982` | [src/models/survival.ts](../../src/models/survival.ts) |
+| Weighted log-rank tests for censored survival | Mantel (1966), `mantel1966`; Peto & Peto (1972), `peto_peto1972`; Harrington & Fleming (1982), `harrington_fleming1982` | [src/models/survival.ts](../../src/models/survival.ts) |
+| Cox proportional-hazards weighted Schoenfeld diagnostics | Grambsch & Therneau (1994), `grambsch_therneau1994` | [src/models/coxZph.ts](../../src/models/coxZph.ts) |
+| Cox case-influence diagnostics and robust covariance | Cain & Lange (1984), `cain_lange1984`; Lin & Wei (1989), `linwei1989`; Therneau & Grambsch (2000), `therneau2000_book` | [src/models/coxphResiduals.ts](../../src/models/coxphResiduals.ts) |
+| Aalen–Johansen cumulative-incidence estimator | Aalen & Johansen (1978), `aalen_johansen1978`; Kalbfleisch & Prentice (1980), `kalbfleisch_prentice1980_book` | [src/models/competingRisks.ts](../../src/models/competingRisks.ts) |
+| Fine–Gray subdistribution-hazards regression | Fine & Gray (1999), `fine_gray1999` | [src/models/competingRisks.ts](../../src/models/competingRisks.ts) |
+| Restricted mean survival/event time | Uno et al. (2014), `uno2014`; Tian, Zhao & Wei (2014), `tian_zhao_wei2014`; Klein & Moeschberger (2003), `klein_moeschberger2003_book` | [src/models/rmst2.ts](../../src/models/rmst2.ts) |
+
 ## Additional algorithm citations already visible in source comments
 
 The source comments also name the original Fisher/Jenks class-interval work, optimal one-dimensional clustering, smoothing/forecasting references, numerical optimization and integration algorithms, Kenward–Roger inference, and Cox frailty estimation. Their records and source links are listed above. The API crosswalk records the exact function and method-option scope where it has been confirmed. Hommel (1988) was added because the public `pAdjust` API exposes the `hommel` method even though the brief source comment does not list it by name.
