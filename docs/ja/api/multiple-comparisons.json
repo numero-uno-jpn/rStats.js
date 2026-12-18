@@ -472,12 +472,12 @@
   "TukeyHSD#@param g": {
     "hash": "813695389ad5",
     "en": "Group labels parallel to `x`, or {@link TukeyHSDOptions} in the second position when `x` is an array of samples.",
-    "ja": ""
+    "ja": "`x` と対応する群ラベルです。または、`x` が標本の配列の場合は、2 番目の位置に {@link TukeyHSDOptions} を指定します。"
   },
   "TukeyHSD#@param options": {
     "hash": "db6dae668b15",
     "en": "See {@link TukeyHSDOptions}.",
-    "ja": ""
+    "ja": "{@link TukeyHSDOptions} を参照してください。"
   },
   "TukeyHSD#@param x": {
     "hash": "44f797358d11",
@@ -1052,7 +1052,7 @@
   "pairwisePropTest#@param options": {
     "hash": "69cd4a84420b",
     "en": "See {@link PairwisePropTestOptions}.",
-    "ja": ""
+    "ja": "{@link PairwisePropTestOptions} を参照してください。"
   },
   "pairwisePropTest#@param x": {
     "hash": "ed791b1914ab",
@@ -1077,7 +1077,7 @@
   "pairwiseTTest#@param options": {
     "hash": "1a4353bfbd7f",
     "en": "See {@link PairwiseTTestOptions}.",
-    "ja": ""
+    "ja": "{@link PairwiseTTestOptions} を参照してください。"
   },
   "pairwiseTTest#@param x": {
     "hash": "740ef4cf6e31",
