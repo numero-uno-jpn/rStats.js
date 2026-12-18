@@ -259,3 +259,8 @@ Next: verify actual term-resolution call paths for the nine unresolved keys; the
 - Identified a likely label-path issue for `AliasResult.complete`: it is an object property, so generic formatting uses label lookup, not term lookup. The term entry `complete` does not solve this; record as a possible narrow runtime issue and do not change code in this glossary branch.
 - The 32 initially unselected keys have now yielded 5 concepts; 27 remain. Current glossary: 232 entries / 49 variants.
 - Four keys still require producer/render-path tracing: `complete`, `categorical`, `numeric`, and `interpolate`.
+
+
+## Potential label-path issue recorded
+
+- Added `FORMAT-LABEL-GAP-ALIAS-COMPLETE.md`: `AliasResult.complete` is an object property (label lookup), but `complete` is present only in locale terms dictionaries, not labels. The term translation cannot resolve the property name. This may be a small label-category gap; reproduce `format(alias(...))` in a checkout, inspect `partial`, and add a focused regression test before any runtime fix. No code was changed.
