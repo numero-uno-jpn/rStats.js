@@ -27,7 +27,11 @@ references:
     title: "Raised conditional level of significance for the 2×2-table when testing the equality of two probabilities"
     journal: "Statistica Neerlandica"
     volume: 24
+    issue: 1
     pages: "1-9"
+    doi: "10.1111/j.1467-9574.1970.tb00104.x"
+    links:
+      DOI: "https://doi.org/10.1111/j.1467-9574.1970.tb00104.x"
     note_ja: |
       <p>非条件付き正確検定 (Boschloo 検定) の原著論文。</p>
       <p>Fisher 検定が行合計・列合計の両方を固定して確率を計算する
