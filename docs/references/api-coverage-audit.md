@@ -57,11 +57,11 @@ At the audited 1.46.0 snapshot:
 | Crosswalk status | Functions | Meaning |
 |---|---:|---|
 | `linked` | 514 | At least one verified reference ID is linked to an implementation source file, with an `appliesTo` scope. |
-| `needs-method-review` | 378 | No verified function-level reference has yet been assigned. This is deliberately not filled by name-based inference. |
-| `not-statistical-method` | 31 | I/O, formatting or locale utility; use format/translation provenance rather than statistical-method papers. |
+| `needs-method-review` | 319 | No verified function-level reference has yet been assigned. This is deliberately not filled by name-based inference. |
+| `not-statistical-method` | 90 | I/O, formatting, locale, data-wrangling, or plot-data utility; use format, translation, or data-operation documentation rather than statistical-method papers. |
 | **Total** | **923** | Every catalogue function is represented. |
 
-The 514 linked functions carry 1,046 function-to-reference links. One function may link to multiple papers for distinct sub-methods; the `appliesTo` field narrows the scope. The map is a conservative first pass: a linked function is not necessarily covered for every overload or option, and the 378 pending functions are not claimed to lack literature.
+The 514 linked functions carry 1,046 function-to-reference links. One function may link to multiple papers for distinct sub-methods; the `appliesTo` field narrows the scope. The map is a conservative first pass: a linked function is not necessarily covered for every overload or option, and the 319 pending functions are not claimed to lack literature.
 
 The YAML source contains **456 unique record IDs** (152 imported plus 304 rStats.js-specific records). The checked-in [references-index.json](./references-index.json) currently contains 322 rows (321 unique IDs), omits 135 YAML records, and duplicates `cochran1954`; it must be regenerated before its identifier and API-backlink counts are relied on. The intended index is generated from the annotated bibliography and validated against [references-index.schema.json](./references-index.schema.json). The YAML remains the annotated source.
 
