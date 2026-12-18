@@ -528,16 +528,16 @@ function contrastRows(L: readonly number[] | readonly (readonly number[])[], p: 
  * @category Mixed models
  */
 export function lmerContest(fit: LmerResult, L: readonly number[] | readonly (readonly number[])[], options?: LmerContestOptions & { joint?: true }): LmerContestF;
-/**
+/** Test the contrasts separately, one t-test per row, with optional confidence intervals.
  * @param fit A result of {@link lmer} (the object it returned, not a copy).
  * @param L A contrast vector, or a matrix whose rows are contrasts over the fixed effects.
- * @param options See {@link LmerContestOptions}; the overload fixes or defaults the joint-test setting.
+ * @param options See {@link LmerContestOptions}; `joint` is fixed to `false`.
  */
 export function lmerContest(fit: LmerResult, L: readonly number[] | readonly (readonly number[])[], options: LmerContestOptions & { joint: false }): LmerContestT;
-/**
+/** Test the contrasts jointly by an F-test, or separately by t-tests according to the options.
  * @param fit A result of {@link lmer} (the object it returned, not a copy).
  * @param L A contrast vector, or a matrix whose rows are contrasts over the fixed effects.
- * @param options See {@link LmerContestOptions}; the overload fixes or defaults the joint-test setting.
+ * @param options See {@link LmerContestOptions}; `joint` defaults to `true`.
  */
 export function lmerContest(fit: LmerResult, L: readonly number[] | readonly (readonly number[])[], options?: LmerContestOptions): LmerContestF | LmerContestT;
 export function lmerContest(fit: LmerResult, L: readonly number[] | readonly (readonly number[])[], options?: LmerContestOptions): LmerContestF | LmerContestT {
