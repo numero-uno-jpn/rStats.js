@@ -2589,8 +2589,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A rank-based effect-size measure associated with two-group comparisons.",
-      "context": "Nonparametric two-sample procedures.",
+      "definition": "A signed rank-based effect size measuring the balance of favorable and unfavorable comparisons. For two independent samples it is 2U/(nₓnᵧ) − 1, where U counts first-sample wins with half weight for ties; for one-sample or paired signed ranks it is (T⁺ − T⁻) divided by the total rank sum.",
+      "context": "Rank-based effect size reported by Wilcoxon-Mann-Whitney TOST for two independent samples and signed-rank TOST for one-sample or paired differences. The sign follows the first-sample or positive-difference ordering.",
       "translations": {
         "en": "Rank-Biserial Correlation",
         "ja": "順位双列相関",
@@ -2601,7 +2601,7 @@
         "ko": "순위 이연 상관",
         "ptBR": "Correlação bisserial de postos"
       },
-      "note": "Do not conflate with the general correlation coefficient.",
+      "note": "This is not the ordinary Pearson correlation. Reversing the two independent samples, or reversing the sign of all paired differences, reverses the sign of the effect size. In the signed-rank form, zero differences are ranked but contribute to neither T⁺ nor T⁻.",
       "reviewStatus": "transcribed-not-independently-reviewed"
     },
     {
@@ -7330,8 +7330,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "The difference between two sample medians or pseudomedians, depending on the rank-based procedure.",
-      "context": "Nonparametric two-sample comparisons and Hodges-Lehmann location estimates.",
+      "definition": "The Hodges-Lehmann location estimate: the median of all pairwise xᵢ − yⱼ differences for two independent samples, the median of within-pair differences for paired data, or the one-sample pseudomedian (the median of Walsh averages).",
+      "context": "Nonparametric location and equivalence procedures, including Wilcoxon signed-rank and Wilcoxon-Mann-Whitney inference. The sample/paired ordering determines the sign of the reported difference.",
       "translations": {
         "en": "difference in (pseudo)median",
         "ja": "(疑似) 中央値の差",
@@ -7342,7 +7342,7 @@
         "ko": "(의사)중앙값의 차이",
         "ptBR": "diferença de (pseudo)medianas"
       },
-      "note": "The source wording intentionally covers median and pseudomedian variants.",
+      "note": "For two independent samples this is the median of pairwise cross-sample differences, not the difference between the two sample medians. For one sample, the pseudomedian is the median of Walsh averages; under symmetry it coincides with the population median.",
       "reviewStatus": "transcribed-not-independently-reviewed"
     },
     {
