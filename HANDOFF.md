@@ -16,11 +16,12 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 カタログ: 監査で見つかった 227 種類)、W1 (誤り・数の違い: Claude と エージェント 2 回)、W2 (文書と訳、format の 6 言語の見直し、zh は半角)、
 W3 の 3 回 (UNRESOLVED 約 60 件のうち約 42 件を解決か記録、差異 D1495〜D1535)、W5 の一部 (TSDoc の説明 2 分野)。
 
-**動いているもの (セッション 88、2026-12-18):** (1) **W4 のエージェント** (worktree w147num・dev/w147-num、土台 40ca9219b、記録
-experiments/w147/w4/log.md・changelog-lines.md。終わったら報告を読み、dev/w-1.47 に merge)。(2) **ChatGPT (1 会話) に W6** = rstats-ui の
-ブランチ chatgpt/ui-030 (9bdaa8c、chatgpt/ui-147 の上、指示書 experiments/ui-147/chatgpt-brief-030.ja.md、依頼文 experiments/w147/request-ui-030.ja.md)。
-SHA が来たら `zsh experiments/w147/tools/check-ui-branch.sh chatgpt/ui-030` (T1 の後は `--browser`)。ui-147 は ui-030 に含まれる。
-セッション 88 で済んだこと: merge の後の全体の試験 (Node 24) 通過、W5 の llm-fill (haiku、188 関数、$0.1346、40ca9219b)。
+**動いているもの (セッション 88 の終わりの時点、2026-12-18):** (1) **ChatGPT w9 = W9 の外部の読み手** は答えまで済み (ブランチ
+chatgpt/w147-w9、答え experiments/w147/w9/precheck-answer.md を dev/w-1.47 に取り込み済み)。(2) **R-devel のイメージの作り直し** (rstats-rdevel-amd64、
+oracle/Dockerfile.rdevel) → `node scripts/differences.mjs report repro R045 R046 R047 R048 R050 R051 R052 R053 R054 R055 R056 R058 R059 R060 R061 R062
+R077 R078 R070` で答えの主張 (「r91108 でも残る」「R045 は NaN に変わった」) を R 4.6.2 と R-devel で確かめる → 送る・直して送る・送らないの表をユーザーに。
+セッション 88 で済んだこと: W5 の llm-fill (haiku $0.1346) と警告の when (haiku $0.0296)、W4 (todo の網羅 0、エージェント 2 回、simple each と emtrends の
+順序のモードまで)、W6 (ChatGPT ui-030 完了)、往復の試験が見つけた抽出の誤り 2 種 (条件つき・式の既定値) の直し、D0616・D1547 (#551 閉)・forecast 9.1.0 の記録。
 **ChatGPT の決まり (ユーザー、2026-12-18): 1 会話ずつ。依頼文の最初に「前の会話の記憶を使わない」と書く。** 渡す文には宛先とブランチを書く。
 
 **残りの作業 (W ごと):**
@@ -28,19 +29,22 @@ SHA が来たら `zsh experiments/w147/tools/check-ui-branch.sh chatgpt/ui-030` 
   wilcox の同順位の区間 (R018: R-devel r91087。oracle/Dockerfile.rdevel で R-devel を作って照合するか、NEWS の記述から)。D0135 (omega の Heywood)、
   tobit の numericState・arima0 の scaledFit (未判断)、rocTest の 2 曲線の dataUsage の読みやすさ、Node 24.19 の issue179・513。残したもの:
   D1110 (設計の変更)、Bessel の振動域の遅さ、wilcox の m = n ≥ 510、glmConfint の cauchit・逆ガウスの本当の根。
-- W2 (私の分): Issue #551 (Grubbs) を DB に記録して閉じる (文面は experiments/w147/g551.*.md、W4 の merge の後に足す: 記録の 12-18 セッション 88)、上流の追随: forecast 9.1.0 (CRAN 2026-12-10) で R008・R044 (D0801) と D1442 を照合し直す (R、次のエージェント。R-devel の R043・R069・D0078・D0101 と emmeans の R003 は未公開)、
-  todo.json の $comment。
+- W2 (私の分): 上流の追随: forecast 9.1.0 (CRAN 2026-12-10) で R008・R044 (D0801) と D1442 を照合し直す (R、次のエージェント。R-devel の R043・
+  R069・D0078・D0101 と emmeans の R003 は未公開)、todo.json の $comment。
 - W3: 未着手 6 件 (mv-2・plot-2・reg-1・reg-2・reg-3・reg-6) と未解明 2 件 (reg-4、plot-3 の offset #264)。experiments/w147/w3/log.md の続きで。
-- W4: todo.json の関数 1 (naResid)・オプション 236・値 265 を網羅の配列で R と照合 (未着手)。見直しの表の「網羅の配列に 1e±150 と多数の水準」もここ。
+- W4: 済み (todo の functions・options・values 0、gaps 分野)。残り: 交互作用の対比での exclude/include、リストの simple と combine、UNRESOLVED-W4-1〜7、
+  見直しの表の「網羅の配列に 1e±150 と多数の水準」。D1548 (emmeans の emtrends、報告の候補)。
 - W5: 道具の分・説明の TSDoc・llm-fill の判断の欄・警告の when (fill-warning-when.mjs → warning-when.json、401 ID) は済み。残り: 結果の欄の
   説明 112 (src の TSDoc、ChatGPT か haiku)・警告の欄 86 (証拠が決めきれない関数)・zTest の y.sigmaY の conditional 1・カタログにない警告の when 2。
+- W5 の結果の欄の説明 112 (= 約 37 種類: EmmGrid の 15 欄 ×6 関数・lda の内部の欄 11 など) と api-ja (未訳 1・stale 5) は、次の ChatGPT (TSDoc の c2) に。
 - W6 (rstats-ui): ChatGPT ui-030 で完了 (rstats-ui のブランチ chatgpt/ui-030、check-6 = 2c503b0 で全部通過、ui-147 を含む)。0.3.0 の公開のときに Claude が
   ui-030 を取り込み、版・依存 (^1.47.0)・メタデータ (1.47.0 から、説明のない 149 欄が埋まる) を作り直し、test/roundtrip.test.ts の KNOWN_FAILURES から
   1.46.0 のメタデータの誤りの 9 関数を外す。
 - W7: special1b1 の深い点検、極端な尺度で黙って NaN の本物の残り 2 件、glm.nb の遅い交互の当てはめ、デモの読み込みのタイムアウト (一つ前の版へ)、
   report の層の照合 (RB2)、RC4-1 (R の 17 桁の係数で厳しい照合)、D1418 (svyglm の負の二項)、D1493、「対応しない」35 件のうち入れる約 28 件 (表)。
 - W8: 決定で外した小さな機能 約 20 件 (表と計画。照合のイメージ rstats-oracle-amd64:4.6.2-w147 に statmod・sp・clubSandwich・logcondens を足した)。
-- W9: R への報告の下書き 48 件・報告のない R の誤り 54 件の文面 (送るのはユーザー)。先に ChatGPT で重複・修正済みを確かめる。
+- W9: 下書き 48 件のうち 28 件は確認済み (#579 など)、20 件 (19 + 送信済み R057) は ChatGPT w9 の答えまで (上の (2) で R で確かめる)。報告のない
+  R の誤り 54 件と D1548 (emmeans) は、その後。送るのはユーザー。
 - W10: CHANGELOG (各エージェントの changelog-lines.md: experiments/w147/{w1num,w1num2,w3,w5}/ をまとめる)、最後の監査 (`npm run warning:audit`、
   新しい警告: thetaf の "n missing value(s) deleted" など)、全体の試験 Node 24・22、Linux、独立レビュー、版上げ、公開 (rStats.js 1.47.0 と
   rstats-ui 0.3.0)、Studio への返事 (~/.claude/plans/w147/reply-to-studio.ja.md を最終の内容に)、ブランチの片づけ (chatgpt/w147-*・dev/w147-num・
