@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 748,
-    "needsMethodReview": 60,
+    "linked": 751,
+    "needsMethodReview": 57,
     "notStatisticalMethod": 115
   },
   "entries": [
@@ -12682,9 +12682,27 @@
       "area": "mixed",
       "spec": "functions/mixed/coxme-anova.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "ripatti_palmgren2000",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "integrated partial-likelihood estimation and likelihood comparisons for multivariate Cox frailty models"
+        },
+        {
+          "id": "therneau_gramsch_pankratz2003",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "penalised partial likelihood and frailty-model likelihood inference"
+        },
+        {
+          "id": "therneau2000_book",
+          "role": "theoretical-background",
+          "appliesTo": "Cox mixed-effects/frailty model structure and inference, chapter 9"
+        }
+      ],
+      "evidence": [
+        "src/models/coxme.ts"
+      ]
     },
     {
       "id": "rstats.mixed.coxme-predict",
@@ -12692,9 +12710,27 @@
       "area": "mixed",
       "spec": "functions/mixed/coxme-predict.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "ripatti_palmgren2000",
+          "role": "theoretical-background",
+          "appliesTo": "conditional random-effect contribution in multivariate frailty Cox models"
+        },
+        {
+          "id": "therneau_gramsch_pankratz2003",
+          "role": "software-lineage",
+          "appliesTo": "coxme frailty-model predictor Xβ + Zb and relative-risk output"
+        },
+        {
+          "id": "therneau2000_book",
+          "role": "theoretical-background",
+          "appliesTo": "interpretation of fixed and random effects in Cox frailty models, chapter 9"
+        }
+      ],
+      "evidence": [
+        "src/models/coxme.ts"
+      ]
     },
     {
       "id": "rstats.mixed.coxme",
@@ -12730,9 +12766,17 @@
       "area": "mixed",
       "spec": "functions/mixed/glmer-anova.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "bates2015",
+          "role": "software-lineage",
+          "appliesTo": "lme4 glmer ANOVA conventions: sequential Wald table for one fit and likelihood-ratio comparison for nested fits"
+        }
+      ],
+      "evidence": [
+        "src/models/glmerAnova.ts"
+      ]
     },
     {
       "id": "rstats.mixed.glmer-predict",
