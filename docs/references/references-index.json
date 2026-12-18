@@ -12408,20 +12408,35 @@
         {
           "label": "dlaev2",
           "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlaev2.f"
+        },
+        {
+          "label": "dtrsm",
+          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/dtrsm.f"
+        },
+        {
+          "label": "dlange",
+          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlange.f"
+        },
+        {
+          "label": "dlassq",
+          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/dlassq.f"
         }
       ],
       "hasJapaneseAnnotation": true,
       "version": "3.12.0",
-      "noteJa": "<p>rStats.js のソースコメントが直接指定する LAPACK 3.12.0 の参照実装ソース。chol.ts の dpotf2/dpstf2/dpotri、balance.ts の dgebal/dgebak、schur.ts の dlanv2、solve.ts の dgetf2/dgetrs/dgecon/dtrcon/dlacn2 に対応する。LAPACK 3.12.1 を指定する qr.ts の dgeqp3 とは版を区別して登録する。</p>",
+      "noteJa": "<p>rStats.js のソースコメントが直接指定する LAPACK 3.12.0 の参照実装ソース。chol.ts の dpotf2/dpstf2/dpotri、balance.ts の dgebal/dgebak、schur.ts の dlanv2、solve.ts の dgetf2/dgetrs/dgecon/dtrcon/dlacn2、basic.ts の BLAS dtrsm、norm.ts の dlange/dlassq に対応する。LAPACK 3.12.1 を指定する qr.ts の dgeqp3 とは版を区別して登録する。</p>",
       "apiFunctions": [
+        "backsolve",
         "chol",
         "chol2inv",
         "det",
         "determinant",
         "eigen",
         "expm",
+        "forwardsolve",
         "kappa",
         "mvrnorm",
+        "norm",
         "rcond",
         "schur",
         "solve"
@@ -12432,10 +12447,12 @@
       ],
       "sourceFiles": [
         "src/linalg/balance.ts",
+        "src/linalg/basic.ts",
         "src/linalg/chol.ts",
         "src/linalg/eigen.ts",
         "src/linalg/expm.ts",
         "src/linalg/kappa.ts",
+        "src/linalg/norm.ts",
         "src/linalg/schur.ts",
         "src/linalg/solve.ts",
         "src/linalg/svd.ts",
