@@ -59,3 +59,19 @@ The current `validate.mjs` already checks source values, locale paths when prese
 6. The eight-language translation object to have exactly the configured language keys, not merely contain them.
 
 These are candidates, not implemented validator behavior. The validator remains unexecuted in a real repository checkout; do not claim that it passes. Before changing it, obtain a checkout, implement the checks as a small isolated change, and run the validator plus relevant project tests.
+
+
+## Current validator behavior gaps confirmed by static inspection
+
+Inspection of `validate.mjs` against the complete metadata inventory found several places where its current checks are conditional or incomplete:
+
+- For primary entries, it checks `translationPaths` only when the object is present; it does not currently fail when the field is absent. The metadata update means all current primary entries now have the field, but the validator should eventually require it.
+- It does not check the primary `source.path` or validate `source.kind` against the three classified patterns.
+- For explicit labels, it derives the expected English value from `localeMaps.en.labels[source.key]` but does not assert that `source.displayText` equals that value.
+- For identity-fallback labels and term entries, it does not explicitly assert that `displayText` equals `translationKey`.
+- It checks that all configured language values are present/non-empty, but not that the translation object has exactly the configured eight keys.
+- It does not detect duplicate primary term keys, duplicate variant keys, or overlap between those key sets.
+- It does not validate the allowed `reviewStatus` values.
+- It compares placeholders but does not apply the protected-token comparison to glossary translations (the token check currently applies to Japanese API JSON).
+
+These are confirmed static observations, not test failures. The validator remains unchanged and unexecuted because no real checkout/runtime has been established. Implementing these checks should remain a separate, testable tooling change.
