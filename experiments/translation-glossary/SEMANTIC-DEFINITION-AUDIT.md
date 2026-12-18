@@ -273,3 +273,14 @@ The glossary's earlier definition “Regression or model coefficients” was too
 The glossary now states that coefficients may represent intercepts, slopes, or coding-dependent contrasts; for a generalized linear model they are ordinarily expressed on the linear-predictor scale. It explicitly cautions that a coefficient is not automatically a marginal or causal effect, and distinguishes coefficients from the QR-transformed `effects` vector and standardized effect sizes.
 
 No locale translation values or runtime files changed. The existing translations remain transcription-only.
+
+
+## Variance-homogeneity tests: Levene, Fligner–Killeen, and Bartlett
+
+A focused source review separated three procedures that the glossary had described too generically.
+
+- **Levene/Brown–Forsythe:** `src/htest/leveneTest.ts` computes a one-way ANOVA of the absolute deviations from each group's center. The default center is the median (Brown–Forsythe form); `center: "mean"` selects the mean-centered form. The glossary now records both the transformation and the option/default distinction.
+- **Fligner–Killeen:** `src/htest/rankTests.ts` centers each group at its median, pools the absolute deviations, ranks them, transforms ranks to normal scores, and computes the group-score statistic with a chi-squared reference on (k-1) degrees of freedom. The glossary now states this construction and its robustness to non-normality.
+- **Bartlett:** `src/htest/varTest.ts` defines Bartlett's test for several normal samples. The glossary now makes the independent-normal-population assumption explicit and retains the warning that non-normality can distort the test.
+
+The three definitions now distinguish the mean/median centering choice, the rank-based robust procedure, and Bartlett's normality-sensitive calibration. No locale translation values or runtime files changed.
