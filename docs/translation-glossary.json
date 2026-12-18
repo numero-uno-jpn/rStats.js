@@ -8433,6 +8433,40 @@
       "reviewStatus": "transcribed-not-independently-reviewed"
     },
     {
+      "id": "mcregAnalyticalInterval",
+      "concept": "analytical",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "analytical",
+        "translationKey": "analytical",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "The analytical confidence-interval method for intercept and slope estimates in method-comparison regression, using analytical standard errors and t critical values where that method is defined.",
+      "context": "The `methodCi` option and result field of `mcreg`; it is the default except for weighted Deming regression, which does not provide this interval method.",
+      "note": "This is a specific interval-method choice in `mcreg`, not a generic claim that every interval in the analysis is analytical. Weighted Deming rejects this choice; use jackknife or bootstrap there.",
+      "translations": {
+        "en": "analytical",
+        "ja": "解析的",
+        "fr": "analytique",
+        "de": "analytisch",
+        "es": "analítico",
+        "zhHans": "解析的",
+        "ko": "해석적",
+        "ptBR": "analítico"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
       "id": "oneSampleTost",
       "concept": "one-sample TOST",
       "definition": "A two-one-sided-tests procedure for assessing whether one population mean lies within prespecified lower and upper equivalence bounds around a reference value.",
