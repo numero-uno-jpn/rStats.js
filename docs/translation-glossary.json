@@ -906,7 +906,7 @@
         },
         "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
-      "definition": "Observed minus fitted values, as defined by the model",
+      "definition": "A model-defined discrepancy between observed data and fitted values or model-implied quantities. Its exact form depends on the model and residual type; it is not always the raw difference between an observation and its fitted response.",
       "translations": {
         "en": "residuals",
         "ja": "残差",
@@ -918,7 +918,7 @@
         "ptBR": "resíduos"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed in model diagnostics as observed minus fitted values, using the residual definition of the fitted model."
+      "context": "For an ordinary linear model, the response residual is y − fitted. Generalized linear models provide distinct response (y − μ), working, Pearson, and signed deviance residuals; the default `glmResiduals()` type is deviance, whose squared values sum to the model deviance. Other model families may define residuals through their own likelihood, risk-set, or estimating-equation structure, so interpret a residual using the producing function and its selected type."
     },
     {
       "id": "fitted",
