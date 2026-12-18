@@ -909,3 +909,58 @@ Next:
 - Verified 154 primary term concepts + 51 term source variants = 205 covered keys; 36 unselected keys remain.
 - Verified 221 unique concept IDs, 37 variant-host concepts, 272 source records, and no duplicate keys within either source map.
 - The source inventory, overview, handoff, and glossary JSON agree on all current totals. The final WORKLOG/HANDOFF refresh commits follow this content-audit checkpoint; the current branch tip is reported in the chat response.
+
+
+## Concept-boundary and source-variant context audit
+
+Re-established the work branch at `930d14da4a69d2a5ec51f53978f60f021947a7e1`; the comparison branch remains `chatgpt/w147-c1`. The branch is still 3 commits behind the comparison branch (merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`). No merge or rebase was performed.
+
+### TOST concept boundary correction
+
+The previous glossary grouped `One Sample TOST`, `Paired TOST`, and `Welch Two Sample TOST` as source variants of `Two Sample TOST`. That was too broad: the labels denote different inferential targets/designs or variance assumptions, not just alternative renderings of one two-sample procedure. The glossary now gives them separate concept entries:
+
+- `One Sample TOST`: one population mean assessed against a fixed reference value and prespecified equivalence bounds.
+- `Paired TOST`: the population mean of within-pair differences assessed against equivalence bounds.
+- `Welch Two Sample TOST`: two independent population means assessed without assuming equal variances.
+- The original `Two Sample TOST` entry is explicitly the pooled-variance independent two-sample procedure. The exact source key with a leading space (` Two Sample TOST`) remains a source variant because it is the R-compatible method string for that pooled-variance procedure.
+
+This separates the equivalence-test framework from the design-specific estimand and variance model. It avoids implying that a one-sample or paired equivalence test is merely a display spelling of the pooled two-sample test.
+
+The promoted entries preserve the exact original source metadata and all seven existing locale translations. Each of the 21 locale values (3 source keys × 7 locales) was compared directly against its own `src/format/*.ts` dictionary; all 21 matched. No locale was used as a translation pivot.
+
+### Source-variant context precision
+
+Replaced generic “alternate result phrase” and “method/design variant” boilerplate with specific descriptions for:
+- mean differences, including the sign convention of `mean difference (x - y)` and the group ordering in `difference in means between group {a} and group {b}`;
+- sample-specific means of x and y;
+- difference-in-proportion and AUC-difference wording;
+- one-sample t-test spelling variant;
+- log-transformed and bootstrap Welch two-sample t-test labels;
+- exact and continuity-corrected Wilcoxon rank-sum and signed-rank variants;
+- Welch-type one-way analysis without equal-variance assumption;
+- z-reference regression-coefficient testing.
+
+The audit confirms **zero remaining source variants with the generic boilerplate context patterns**. This does not mean every translation has received independent specialist-language review; all entries retain the honest status `transcribed-not-independently-reviewed`.
+
+### Structural and source checks
+
+- 224 concepts: 67 result-property labels + 157 primary `FormatLocale.terms` concepts.
+- 48 source variants attached to 37 concepts.
+- 205 of 241 term keys represented (157 primary + 48 variants); 36 intentionally remain unselected.
+- 272 primary/variant source records (224 + 48); 271 distinct English display strings because the term-map `statistic` key shares its spelling with the label-map host.
+- 224 unique IDs; no missing IDs, empty primary contexts, or empty primary translations in the structural check.
+- All 48 source variants have non-empty, non-boilerplate contexts.
+- No runtime source, locale dictionary, API translation JSON, generated file, or test was modified.
+
+### Validation limits
+
+The 21 newly promoted locale values were directly compared with the seven source dictionaries. The JSON structure and variant-context patterns were checked through the connector-returned file content. The repository validator `experiments/translation-glossary/validate.mjs` was **not run**: there is no actual repository checkout/runtime in this workflow. Do not treat the manual checks as a validator pass or as a full independent linguistic review.
+
+### Authoritative restart point
+
+- Work branch: `chatgpt/statistical-glossary`.
+- Latest branch HEAD after this batch: `0d265437fac1e088f3437267733148b75e314bcd` (the HANDOFF refresh; WORKLOG is being updated in the following commit).
+- Base: `chatgpt/w147-c1`; branch was last compared at the starting tip as 187 commits ahead / 3 behind, merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`. No merge/rebase.
+- Current totals: 224 concepts, 48 variants, 205/241 term keys covered, 36 unselected.
+- Next: inspect the remaining unselected term keys at actual call sites; review the Brunner-Munzel test/statistic boundary and remaining source-variant concept boundaries; continue the cross-locale semantic audit for treatment/TE, spectral phase, trend/remainder, and ROC fixed-coordinate terminology. Do not change runtime/API translations on this branch.
+- Validator remains unexecuted; do not claim it passes.
