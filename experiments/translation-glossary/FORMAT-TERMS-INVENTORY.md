@@ -332,3 +332,13 @@ They are now represented by:
 - `equivalenceDecisionNotRejected`: the null of non-equivalence is not rejected; equivalence has not been demonstrated. This does not prove that the treatments differ or that there is no effect.
 
 These meanings are deliberately context-specific. Do not reuse the definitions as generic interpretations of every “rejected” or “not rejected” label in all hypothesis tests. The unselected-term audit now tracks 30 remaining keys.
+
+
+## Further source-call-site resolutions
+
+The source audit resolved three additional keys:
+- `right` is the upper one-sided interval selector in `binomCI` (`sides: "right"`, interval `[0, upper]`); added as `binomCIUpperSided`.
+- `package` is the legacy `BlandAltmanResult.ciMethod` value selecting the BlandAltmanLeh approximation for limits-of-agreement intervals; added as `blandAltmanPackageInterval`, with a warning that literal translations of “package” may mislead.
+- `analytical` is the analytical standard-error/t-quantile interval method in `mcreg`; added as `mcregAnalyticalInterval`, noting weighted Deming does not support it.
+
+The 32 initially unselected keys now have 5 context-specific entries added, leaving 27 unselected. A separate possible rendering issue was identified for `complete`: `AliasResult.complete` is an object property and should be resolved as a label, not a term. The `terms.complete` entry is not evidence that the property label is translated.
