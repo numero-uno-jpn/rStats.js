@@ -428,8 +428,7 @@ function mlCore(d: ThetaData, name: string): { theta: number; se: number } {
  * likelihood can have more than one local maximum, or one beside the Poisson limit: every one is found, and the one
  * of the largest likelihood is returned (R returns the one its iteration reaches from its start).
  *
- * @param y The counts (non-negative), or a fitted `glm` (its responses, fitted means and prior weights are used).
- * @param mu The means (positive), one per count.
+ * @param fit A fitted `glm` whose response, means, and prior weights are used.
  * @throws RangeError if the lengths differ, a value is out of range, or all the counts are zero.
  *
  * @example
@@ -442,6 +441,12 @@ function mlCore(d: ThetaData, name: string): { theta: number; se: number } {
  * @category Generalized linear models
  */
 export function thetaMl(fit: GlmResult): ThetaMlResult;
+/**
+ * Estimate theta by maximum likelihood from counts and their fitted means.
+ * @param y The observed non-negative counts.
+ * @param mu The positive fitted means, one per count.
+ * @param options See {@link ThetaOptions}; may supply observation weights.
+ */
 export function thetaMl(y: Sample, mu: Sample, options?: ThetaOptions): ThetaMlResult;
 export function thetaMl(first: Sample | GlmResult, mu?: Sample, options?: ThetaOptions): ThetaMlResult {
   checkOptions(options, THETA_ML_KEYS, "thetaMl"); // generated: option-keys.mjs
@@ -476,9 +481,7 @@ function dfrOf(d: { dfr?: number }, dfr: number | undefined, name: string): numb
  * The deviance increases with theta up to the Poisson deviance: when that does not exceed `dfr` there is no root, and
  * the estimate is `Infinity` with a warning (R returns 0 with "estimate truncated at zero").
  *
- * @param y The counts, or a fitted `glm`.
- * @param mu The means.
- * @param dfr The residual degrees of freedom.
+ * @param fit A fitted `glm` whose response, means, and prior weights are used.
  * @throws RangeError if the lengths differ or a value is out of range.
  *
  * @example
@@ -490,6 +493,13 @@ function dfrOf(d: { dfr?: number }, dfr: number | undefined, name: string): numb
  * @category Generalized linear models
  */
 export function thetaMd(fit: GlmResult): ThetaResult;
+/**
+ * Estimate theta by matching the deviance to the residual degrees of freedom.
+ * @param y The observed counts.
+ * @param mu The corresponding fitted means.
+ * @param dfr The residual degrees of freedom.
+ * @param options See {@link ThetaOptions}; may supply observation weights.
+ */
 export function thetaMd(y: Sample, mu: Sample, dfr: number, options?: ThetaOptions): ThetaResult;
 export function thetaMd(first: Sample | GlmResult, mu?: Sample, dfr?: number, options?: ThetaOptions): ThetaResult {
   checkOptions(options, THETA_MD_KEYS, "thetaMd"); // generated: option-keys.mjs
@@ -516,9 +526,7 @@ export function thetaMd(first: Sample | GlmResult, mu?: Sample, dfr?: number, op
  * variance V = mu + mu^2 / theta, equals the residual degrees of freedom. Equivalent to R's `MASS::theta.mm(y, mu, dfr, weights = )`. A fitted `glm`
  * in place of the data is `theta.mm(fit)`, with the fit's prior weights (R's takes the weights as 1 there). `Infinity` when the Poisson statistic does not exceed `dfr`, as R.
  *
- * @param y The counts, or a fitted `glm`.
- * @param mu The means.
- * @param dfr The residual degrees of freedom.
+ * @param fit A fitted `glm` whose response, means, and prior weights are used.
  * @throws RangeError if the lengths differ or a value is out of range.
  *
  * @example
@@ -530,6 +538,13 @@ export function thetaMd(first: Sample | GlmResult, mu?: Sample, dfr?: number, op
  * @category Generalized linear models
  */
 export function thetaMm(fit: GlmResult): ThetaResult;
+/**
+ * Estimate theta by matching the Pearson statistic to the residual degrees of freedom.
+ * @param y The observed counts.
+ * @param mu The corresponding fitted means.
+ * @param dfr The residual degrees of freedom.
+ * @param options See {@link ThetaOptions}; may supply observation weights.
+ */
 export function thetaMm(y: Sample, mu: Sample, dfr: number, options?: ThetaOptions): ThetaResult;
 export function thetaMm(first: Sample | GlmResult, mu?: Sample, dfr?: number, options?: ThetaOptions): ThetaResult {
   checkOptions(options, THETA_MM_KEYS, "thetaMm"); // generated: option-keys.mjs
@@ -634,6 +649,7 @@ export function isGlmNbFit(fit: GlmResult): fit is GlmNbResult {
  *
  * @param formula A formula such as `"y ~ x + f"`; `offset(log(t))` terms are offsets.
  * @param data The data frame: an object of columns.
+ * @param options See {@link GlmNbFormulaOptions}; controls the formula fit and theta estimation.
  * @throws RangeError if a response is negative or all are zero; the errors of `glm`.
  *
  * @example
@@ -653,6 +669,7 @@ export function glmNb(formula: string, data: DataFrame, options?: GlmNbFormulaOp
  *
  * @param x Predictors: a matrix (array of rows) or a vector (one predictor).
  * @param y The counts.
+ * @param options See {@link GlmNbOptions}; controls the matrix-form fit and theta estimation.
  *
  * @example
  * ```ts
