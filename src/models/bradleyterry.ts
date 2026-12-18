@@ -192,6 +192,7 @@ const numberOf = (v: unknown): number => (v === null || v === undefined ? NaN : 
  * Equivalent to `BradleyTerry2::BTm()` in R.
  *
  * @param contests one row per contest, or per pair with the numbers of wins
+ * @param options See {@link BtmOptions}; specifies the player columns, outcome, and model terms.
  * @category Regression
  */
 export function btm(contests: DataFrame, options: BtmOptions): BtmResult {
