@@ -160,6 +160,18 @@ The following references were identified directly in rStats.js source comments a
 | Monotone cubic interpolation | Hyman (1983), `hyman1983`; Fritsch & Carlson (1980), `fritsch_carlson1980` | [src/numerics/interp.ts](../../src/numerics/interp.ts) |
 | Barycentric Lagrange interpolation | Berrut & Trefethen (2004), `berrut_trefethen2004` | [src/numerics/interp.ts](../../src/numerics/interp.ts) |
 
+| Continuous univariate distribution definitions and parameterizations | Johnson, Kotz & Balakrishnan (1994), `johnson_kotz_balakrishnan1994_v1`; Johnson, Kotz & Balakrishnan (1995), `johnson_kotz_balakrishnan1995_v2` | [src/distributions](../../src/distributions) |
+| Discrete univariate distributions | Johnson, Kotz & Kemp (1992), `johnson_kotz_kemp1992_discrete` | [src/distributions](../../src/distributions) |
+| Kumaraswamy double-bounded distribution | Kumaraswamy (1980), `kumaraswamy1980` | [src/distributions/kumaraswamy.ts](../../src/distributions/kumaraswamy.ts) |
+| Bivariate normal probabilities | Drezner & Wesolowsky (1990), `drezner_wesolowsky1990`; Genz (2004), `genz2004` | [src/distributions/bvnorm.ts](../../src/distributions/bvnorm.ts) |
+| Multivariate normal and t probabilities / quantiles | Genz & Bretz (2009), `genz_bretz2009_book`; Genz (2004), `genz2004` | [src/distributions/mvt.ts](../../src/distributions/mvt.ts) |
+| Studentized-range distribution | Copenhaver & Holland (1988), `copenhaver_holland1988`; Tukey (1953), `tukey1953` | [src/distributions/tukey.ts](../../src/distributions/tukey.ts) |
+| Exact two-sample Smirnov distribution | Schröer & Trenkler (1995), `schroer_trenkler1995` | [src/distributions/smirnov.ts](../../src/distributions/smirnov.ts) |
+| Exact Mann–Whitney / Wilcoxon rank-sum distribution | Mann & Whitney (1947), `mann1947`; Harding (1984), `harding1984` | [src/distributions/wilcox.ts](../../src/distributions/wilcox.ts) |
+| Exact Wilcoxon signed-rank distribution | Wilcoxon (1945), `wilcoxon1945`; Pratt (1959), `pratt1959` | [src/distributions/signrank.ts](../../src/distributions/signrank.ts) |
+| Birthday coincidence probabilities | Feller (1968), `feller1968_book`; Diaconis & Mosteller (1989), `diaconis_mosteller1989` | [src/distributions/birthday.ts](../../src/distributions/birthday.ts) |
+| Wishart random matrix generation (Bartlett decomposition) | Wishart (1928), `wishart1928`; Mardia, Kent & Bibby (1979), `mardia_kent_bibby1979_book`; Muirhead (1982), `muirhead1982_book` | [src/random/wishart.ts](../../src/random/wishart.ts) |
+
 ## Additional algorithm citations already visible in source comments
 
 The source comments also name the original Fisher/Jenks class-interval work, optimal one-dimensional clustering, smoothing/forecasting references, numerical optimization and integration algorithms, Kenward–Roger inference, and Cox frailty estimation. Their records and source links are listed above. The API crosswalk records the exact function and method-option scope where it has been confirmed. Hommel (1988) was added because the public `pAdjust` API exposes the `hommel` method even though the brief source comment does not list it by name.
