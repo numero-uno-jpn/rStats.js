@@ -107,3 +107,10 @@ the test run with FUZZ_DUMP=<dir> (the unexpected list).
   centred). Every line then equal to R's to 1e-13; the KNOWN removed (a: fixed).
 - Tests: unresolved147 (the fit at 0.15 halfway between those at 0.1 and 0.2; the old code gave 2.4e-5 off that);
   26 lowess/smoothing/descriptive test files pass.
+
+## smooth-3: backSpline on an offset (2026-12-18)
+
+- The one case (451): an nbSpline of 4 points at x 95.367432 .. 95.367436 (1e8 + x times 2^-20) whose values at the
+  knots are 100, 9.153, 7.493, 4.541: a decreasing spline. R's back spline: an NA row first and the x values paired
+  with the y knots in reverse; that is D0938 (R's garbage for a decreasing spline, known since 1.33.0), not the offset.
+  The KNOWN's condition is now "the spline's values fall" (it matches exactly this case) and cites D0938 (b).
