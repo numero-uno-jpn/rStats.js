@@ -91,3 +91,14 @@ Two further definitions now state the sign convention rather than leaving the di
 - `src/htest/rocTest.ts`: the result identifies `roc1` and `roc2`, sets the null-value name to `difference in AUC`, and forms the contrast as the first curve's AUC minus the second curve's AUC.
 
 The exact locale values and source keys are unchanged. These edits clarify English definitions/contexts only and do not constitute translation review.
+
+
+## Signed-rank pseudomedian
+
+The `pseudomedian` entry was previously circular ("the median or pseudomedian, depending on the test"). It now defines the estimator used by the built-in signed-rank confidence-interval path.
+
+**Implementation evidence:** `src/htest/wilcoxTest.ts` defines `walshAverages(x)` as the sorted values `(xᵢ + xⱼ)/2` for `i ≤ j`. The exact signed-rank interval uses the order statistics of those Walsh averages and reports their median (Hodges-Lehmann estimate) under the label `(pseudo)median`. The conditional and normal-approximation signed-rank paths also report that label.
+
+The glossary now states that the pseudomedian is the median of the Walsh averages for one-sample or paired signed-rank inference. It notes that this coincides with the population median under a symmetric location model, but is not generally interchangeable with the ordinary sample median.
+
+No locale strings or runtime source changed.
