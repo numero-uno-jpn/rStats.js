@@ -9620,7 +9620,7 @@
         },
         "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
-      "definition": "The omnibus Wald test statistic for the moderator coefficients in a meta-regression model, testing the joint null that the tested moderator coefficients are zero. Its reference distribution depends on the selected coefficient-test method: chi-squared for z tests and F for t or Knapp–Hartung tests.",
+      "definition": "The omnibus Wald test statistic for the coefficients in a meta-regression model. When multiple coefficients are fitted, it jointly tests the non-intercept moderator coefficients; in a single-coefficient model, it tests that sole coefficient (the intercept in an intercept-only model). Its reference distribution is chi-squared for z tests and F for t or Knapp–Hartung tests.",
       "translations": {
         "en": "QM",
         "ja": "QM",
@@ -9632,8 +9632,8 @@
         "ptBR": "QM"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "The `QM` field of `RmaResult` from `rma()`. `QMp` is the corresponding p-value; `QM` is the statistic. The intercept is not included among the moderator coefficients tested.",
-      "note": "Keep separate from QE: QM tests moderator effects, whereas QE tests residual heterogeneity remaining after fitting the moderators."
+      "context": "The `QM` field of `RmaResult` from `rma()`. With moderators, the test excludes the intercept and tests the moderator coefficients jointly; with only one fitted coefficient, the implementation tests that coefficient. `QMp` is the corresponding p-value; `QM` is the statistic.",
+      "note": "Keep separate from QE: QM tests model coefficients (moderators when present, or the sole coefficient in a one-coefficient model), whereas QE tests residual heterogeneity remaining after fitting the model."
     },
     {
       "id": "studyEffectEstimatesYi",
