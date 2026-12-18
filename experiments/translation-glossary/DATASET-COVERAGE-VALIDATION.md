@@ -27,7 +27,7 @@ A read-only comparison against the seven non-English format locale dictionaries 
 
 **Recorded result: 0 missing translated values and 0 source-value mismatches.**
 
-The comparison covered 233 primary concepts and 49 source variants. The seven locale dictionaries each have 715 label keys and 241 term keys, with matching key sets. All selected term entries and variants have locale-specific source paths.
+The comparison covered 233 primary concepts and 49 source variants. The seven locale dictionaries each have 715 label keys and 241 term keys, with matching key sets. All 233 primary entries and all 49 source variants now have all seven locale-specific source paths. The 48 explicit English label entries were updated with these provenance paths and an explicit source-kind description; their translation values were not changed.
 
 The most recent glossary-only semantic correction changed the English definition and context of `relativeEffect`; it did not change any translation or source metadata. Therefore the previously recorded source-value comparison remains applicable to the translation/source mapping.
 
