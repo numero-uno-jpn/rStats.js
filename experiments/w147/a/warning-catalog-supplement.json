@@ -51,7 +51,7 @@
     },
     {
       "file": "src/models/glmnet.ts",
-      "line": 1156,
+      "line": 1160,
       "function": "glmnetMultinomial",
       "kind": "variable",
       "text": "FEW_IN_CLASS",

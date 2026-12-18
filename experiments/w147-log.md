@@ -105,3 +105,14 @@
   - glmnet の多項: R の切片は和 0 (02-glmnet)。こちらも和 0 にした。係数の 1e-4 の差は R の既定の閾値 1e-7 (1e-14 の R とは 2e-5)
   - dnbinom(1e100, 1e300, mu 1e100, log): こちら -3.6e34 → Poisson の極限で -116.048 に直した (R は +5e-101 で誤り → 差異の DB)
   - glmConfint の重み ×1e-10・×1e100: R はどちらもエラー、こちらは NaN (未直し、エージェントに)
+- **ユーザーの決定 (D1425 の見直し):** メタ分析の関数 (metagen など 9 つと escalc) は、欠測の研究を R と同じく除いて続ける (k は残り、kAll は全部、
+  dataUsage に記録)。
+- エージェント (dev/w147-num、記録 experiments/w147/w1num/log.md、CHANGELOG の行 experiments/w147/w1num/changelog-lines.md) の W1 の数値の直しを
+  merge (ad847ff1): glmConfint の重みの尺度 (D1495 r-fails)、nls・geeglm の重み 0 の行 (D1447・D1448 → matched)、aovEz の構文でない因子名、
+  mcr の errorRatio (D1364)、lmer の変量効果の列が 2^±500 を超えるときの逸脱度などの誤り (D1095 の調べの途中で見つけた本物の誤り)、D1000・D1102 の分類、
+  2 次元の t (pmvt・qmvt・emmeans の mvt) を 1 次元の求積で 1e-13 に (D1120 → r-inaccurate、pmvt の例の値の誤りも)、gamma の |x| > 33 を double-double、
+  Bessel の範囲外の判定、倍精度の QR の速さ (5.0 → 2.8 秒、ビットは同じ)。
+  - 残したもの: D1110 (emmeans の共変量 1e8 の桁落ち: モデルが中心化した基底で共分散を渡す設計の変更が要る)、Bessel の振動域 (x ≫ ν) の遅さ、
+    wilcox の m = n ≥ 510 (R 4.6.2 も 343 秒の後 NaN)、**glmConfint の根として受け入れている 36 件が実は根でない** (fuzz135-models・degenerate134 の
+    分離や平らな profile)。
+  - エージェントの全体の試験 (Node 24): 2 件の失敗は D1495 の未レビュー (直した) と、警告の台帳の行番号のずれ (私の glmnet の直しで 1156 → 1160、直した)。
