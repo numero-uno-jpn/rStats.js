@@ -8355,3 +8355,18 @@ references:
       AGRIS: "https://agris.fao.org/search/en/providers/122535/records/6513f2e21121d452541f9243"
     note_ja: |
       <p>統計的工程管理の理論と実務を扱う教科書。qcc の qcc.overdispersion.test の公式マニュアルが pp. 216–218 を明示的に引用しており、二項・Poisson データの分散比による過分散検定とカイ二乗近似の根拠として使用する。src/descriptive/qccTools.ts の qccOverdispersionTest に対応。</p>
+
+  sokal_braumann1980:
+    type: article
+    authors: [Sokal RR, Braumann CA]
+    year: 1980
+    title: "Significance Tests for Coefficients of Variation and Variability Profiles"
+    journal: "Systematic Biology"
+    volume: 29
+    issue: 1
+    pages: "50-66"
+    doi: "10.1093/sysbio/29.1.50"
+    links:
+      DOI: "https://doi.org/10.1093/sysbio/29.1.50"
+    note_ja: |
+      <p>標本変動係数の分布、期待値、標準誤差を解析し、係数の比較・変動プロファイルの検定を扱う論文。p. 51 の期待値近似は、src/descriptive/moments.ts の cv における小標本補正の理論的背景として参照する。期待値近似と、その逆変換による不偏補正を同一視しないこと。</p>

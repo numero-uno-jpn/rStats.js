@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 518,
-    "withDOI": 400,
+    "records": 519,
+    "withDOI": 401,
     "withPMID": 80,
     "withISBN": 60,
-    "withJapaneseNotes": 518,
-    "linkedToApi": 411
+    "withJapaneseNotes": 519,
+    "linkedToApi": 413
   },
   "records": [
     {
@@ -4895,9 +4895,15 @@
       ],
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>経験分布関数の中心化過程の弱収束を示す Donsker の不変原理の論文。src/descriptive の ecdf と経験過程の漸近理論の背景資料。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "ecdf"
+      ],
+      "apiAreas": [
+        "descriptive"
+      ],
+      "sourceFiles": [
+        "src/descriptive/hist.ts"
+      ]
     },
     {
       "id": "drasgow1986",
@@ -17401,6 +17407,44 @@
       ],
       "sourceFiles": [
         "src/htest/sampleSize.ts"
+      ]
+    },
+    {
+      "id": "sokal_braumann1980",
+      "citationKey": "sokal_braumann1980",
+      "type": "article",
+      "title": "Significance Tests for Coefficients of Variation and Variability Profiles",
+      "authors": [
+        "Sokal RR",
+        "Braumann CA"
+      ],
+      "year": 1980,
+      "publication": {
+        "journal": "Systematic Biology",
+        "volume": 29,
+        "issue": 1,
+        "pages": "50-66"
+      },
+      "identifiers": {
+        "DOI": "10.1093/sysbio/29.1.50"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/sysbio/29.1.50",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/sysbio/29.1.50"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>標本変動係数の分布、期待値、標準誤差を解析し、係数の比較・変動プロファイルの検定を扱う論文。p. 51 の期待値近似は、src/descriptive/moments.ts の cv における小標本補正の理論的背景として参照する。期待値近似と、その逆変換による不偏補正を同一視しないこと。</p>",
+      "apiFunctions": [
+        "cv"
+      ],
+      "apiAreas": [
+        "descriptive"
+      ],
+      "sourceFiles": [
+        "src/descriptive/moments.ts"
       ]
     },
     {

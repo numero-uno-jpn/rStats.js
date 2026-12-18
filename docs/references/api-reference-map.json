@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 649,
-    "needsMethodReview": 184,
+    "linked": 651,
+    "needsMethodReview": 182,
     "notStatisticalMethod": 90
   },
   "entries": [
@@ -1920,9 +1920,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/cv.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "sokal_braumann1980",
+          "role": "theoretical-background",
+          "appliesTo": "Finite-sample expectation expansion for the sample coefficient of variation underlying the small-sample adjustment; this is an approximation, not a claim of exact unbiasedness (p. 51)"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/moments.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.density",
@@ -1953,9 +1961,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/ecdf.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "donsker1952",
+          "role": "theoretical-background",
+          "appliesTo": "Empirical distribution function as an empirical process; weak convergence and asymptotic theory (not the implementation algorithm)"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/hist.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.ewma-smooth",
