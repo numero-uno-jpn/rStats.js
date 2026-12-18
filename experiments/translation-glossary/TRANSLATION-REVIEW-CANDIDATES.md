@@ -194,3 +194,20 @@ No replacement wording is proposed at this stage. The review concern is contextu
 | ptBR | tamanhos de efeito |
 
 These are established project strings, not independently reviewed replacements. Review whether each locale's usual meta-analysis terminology treats “effect size” broadly enough to include unstandardized and log-scale effect estimates. Do not change the values until each locale is reviewed directly by a statistical-language specialist.
+
+
+### Model scale parameter / robust residual scale — `scale` label
+
+**Context:** The same `FormatLocale.labels.scale` key is used for the parametric error-distribution scale in `SurvregResult` and `TobitSummaryResult`, and for the estimated robust residual scale in `RlmResult`. It does not refer to a nominal/ordinal measurement scale in these result fields.
+
+| Locale | Current value | Review concern |
+|---|---|---|
+| ja | 尺度 | May suggest a measurement scale; check whether it also reads naturally for a residual or distribution scale parameter. |
+| fr | échelle | Confirm it is understood as a distribution/residual scale parameter in model output. |
+| de | Skala | Confirm it is understood as a parameter/estimate of spread rather than a measurement scale. |
+| es | escala | Confirm the model-parameter/residual-spread sense is clear in context. |
+| zhHans | 尺度 | Check for the same possible measurement-scale reading as Japanese. |
+| ko | 척도 | Confirm the residual/distribution-parameter sense in model output. |
+| ptBR | escala | Confirm the model-parameter/residual-spread sense is clear in context. |
+
+No replacement terms are proposed without locale-specific review. The surrounding model name and result context should make the intended sense clear; do not translate through another locale.
