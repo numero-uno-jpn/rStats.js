@@ -1215,3 +1215,20 @@ The glossary overview and format-term inventory now link these audits. No runtim
 3. Continue a language-by-language review of core statistical labels and the highest-risk method variants. Record proposed corrections separately from current runtime values.
 4. Draft a scoped Japanese proposal for network-meta-analysis `treatment` / `TE` across the exact API records and locale key; do not apply it to the runtime branch without a separate approval.
 5. Obtain a real checkout for validator and test execution.
+
+
+## 2026-12-18 — Resolved equivalence decision terms
+
+A targeted source scan found the producers for the previously unresolved `rejected` and `not rejected` keys in `src/htest/equivalence.ts`:
+
+- `TostResult.result` is `rejected` when the equivalence confidence interval lies wholly inside the equivalence bounds; otherwise it is `not rejected`.
+- The binomial-difference equivalence result is `rejected` when both one-sided p-values are below alpha; otherwise it is `not rejected`.
+- `src/format/generic.ts` renders scalar string values through `{ term: v }`, confirming that these values use the locale term dictionary.
+
+Added two entries to `docs/translation-glossary.json`:
+- `equivalenceDecisionRejected`: rejection of the null of non-equivalence, supporting equivalence.
+- `equivalenceDecisionNotRejected`: failure to demonstrate equivalence, not evidence that the treatments differ or proof of no effect.
+
+The existing eight locale values were copied exactly from the current dictionaries; no locale dictionary changed. The entries remain `transcribed-not-independently-reviewed`. This avoids the dangerous ambiguity of interpreting “rejected” as rejection of a no-difference null.
+
+Counts now: 229 entries / 49 source variants; 30 unselected term keys remain. JSON parse and structural counts will be rechecked after the documentation updates.
