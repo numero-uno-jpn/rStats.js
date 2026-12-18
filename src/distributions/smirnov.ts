@@ -69,6 +69,13 @@ function checkAlternative(a: string | undefined, fn: string): SmirnovAlternative
  * @category Distributions
  */
 export function psmirnov(q: number, sizes: readonly number[], options?: PsmirnovOptions): number;
+/**
+ * Vector form: evaluate the distribution function at each observed two-sample Smirnov statistic.
+ *
+ * @param q Observed two-sample Smirnov statistics.
+ * @param sizes The two sample sizes, in the order m and n.
+ * @param options See {@link PsmirnovOptions}; `z` supplies pooled observations when ties are present.
+ */
 export function psmirnov(q: readonly number[], sizes: readonly number[], options?: PsmirnovOptions): number[];
 export function psmirnov(q: number | readonly number[], sizes: readonly number[], options: PsmirnovOptions = {}): number | number[] {
   checkOptions(options, PSMIRNOV_KEYS, "psmirnov"); // generated: option-keys.mjs
@@ -138,6 +145,13 @@ export interface QsmirnovOptions {
  * @category Distributions
  */
 export function qsmirnov(p: number, sizes: readonly number[], options?: QsmirnovOptions): number;
+/**
+ * Vector form: return the quantile for each cumulative probability.
+ *
+ * @param p Cumulative probabilities.
+ * @param sizes The two sample sizes, in the order m and n.
+ * @param options See {@link QsmirnovOptions}; `z` supplies pooled observations when ties are present.
+ */
 export function qsmirnov(p: readonly number[], sizes: readonly number[], options?: QsmirnovOptions): number[];
 export function qsmirnov(p: number | readonly number[], sizes: readonly number[], options: QsmirnovOptions = {}): number | number[] {
   checkOptions(options, QSMIRNOV_KEYS, "qsmirnov"); // generated: option-keys.mjs
