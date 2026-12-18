@@ -3521,11 +3521,6 @@
       "referenceStatus": "linked",
       "references": [
         {
-          "id": "fine_gray1999",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "cumulative incidence and subdistribution hazards / Gray tests for competing risks"
-        },
-        {
           "id": "gray1988",
           "role": "algorithm-or-method-source",
           "appliesTo": "cumulative incidence and subdistribution hazards / Gray tests for competing risks"
