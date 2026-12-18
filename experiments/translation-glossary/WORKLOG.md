@@ -1869,3 +1869,7 @@ The branch comparison against `chatgpt/w147-c1` reports 632 commits ahead / 3 be
 ### Test statistic and sample-moment definitions
 
 Refined `statistic` and `estimate` using `src/htest/types.ts`: the former is the observed value of the test statistic, separate from its name, null-distribution parameters, estimate, and p-value; the latter is the reported parameter quantity, distinct from the estimator rule. Inspected `src/descriptive/moments.ts` and made `skewness`/`kurtosis` definitions estimator-specific, including e1071 type 3 defaults and types 1/2 alternatives. Preserved the explicit excess-kurtosis convention. No locale strings or runtime files changed.
+
+### Descriptive mode and regression coefficient labels
+
+Clarified `mode` from `src/descriptive/moments.ts`: all tied highest-frequency values are returned, and no mode is reported when every value occurs once. Clarified `intercept` as the constant design-matrix coefficient whose interpretation depends on coding, link, and offset; clarified `slope` as a linear-predictor coefficient in GLMs rather than automatically a response-scale marginal effect. No locale strings or runtime files changed.
