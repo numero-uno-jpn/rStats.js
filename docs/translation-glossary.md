@@ -4,7 +4,7 @@ This reference starts from translations that are already present in rStats.js. I
 
 ## Sources and scope
 
-- [`translation-glossary.json`](translation-glossary.json) contains 143 selected statistical and model-output concepts. Each entry records the English source label and the existing translations in all seven non-English locales. English is included as the source-language term, not as a claim that its runtime locale has higher status.
+- [`translation-glossary.json`](translation-glossary.json) contains 162 selected statistical and model-output concepts. Each entry records the English source label and the existing translations in all seven non-English locales. English is included as the source-language term, not as a claim that its runtime locale has higher status.
 - The English labels come from `src/format/locale.ts`; the translations come from `src/format/ja.ts`, `fr.ts`, `de.ts`, `es.ts`, `zh.ts`, `ko.ts`, and `pt.ts`.
 - These are actual `format()` / `print()` result-display strings, not translations generated for this glossary. The JSON records the source path and key for each entry.
 
@@ -57,3 +57,6 @@ The label dictionaries are not fully symmetric with English: all seven non-Engli
 
 
 The test/procedure subset was extended with 20 additional entries: Shapiro-Francia, Cramér-von Mises, Lilliefors, Pearson chi-square normality, Jarque-Bera, Grubbs, Boschloo, Cochran-Mantel-Haenszel, Stuart-Maxwell, linear-by-linear association, correlated DeLong and paired/unpaired Venkatraman ROC tests, Box-Pierce, Phillips-Perron, Phillips-Ouliaris, trend-stationarity KPSS, funnel-plot asymmetry tests, and the exact two-sample Kolmogorov-Smirnov test. These additions are also transcribed from the seven locale dictionaries and remain unreviewed independently.
+
+
+The glossary also includes 19 power-analysis and design labels: one- and two-sample and paired t-test power, proportion comparisons, one-way and repeated-measures ANOVA, chi-squared tests, multiple regression, known-variance normal means, correlation, between/within/interaction effects, ROC performance/comparison, exact McNemar power, and a randomized phase II selection design. Definitions distinguish power calculations from the underlying tests and identify the design context.
