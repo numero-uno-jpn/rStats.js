@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 588,
-    "withDOI": 459,
+    "records": 593,
+    "withDOI": 463,
     "withPMID": 105,
-    "withISBN": 71,
-    "withJapaneseNotes": 588,
-    "linkedToApi": 495
+    "withISBN": 73,
+    "withJapaneseNotes": 593,
+    "linkedToApi": 500
   },
   "records": [
     {
@@ -246,17 +246,25 @@
       "noteJa": "<p>カテゴリカルデータ解析の標準的教科書（第 3 版）。</p>\n<p>第 2 版 (2002) の改訂・拡充版。一般化線形混合モデルや\nベイズ的アプローチなど、より現代的な手法が追加されている。</p>\n<p>2024年に第4版が刊行済み。新規の引用は最新版を確認すること。</p>",
       "apiFunctions": [
         "lblTest",
+        "multinom",
+        "multinomAnova",
+        "multinomConfint",
+        "multinomPredict",
+        "multinomSummary",
+        "multinomVcov",
         "oddsRatio",
         "pairwisePropTest"
       ],
       "apiAreas": [
-        "hypothesis-tests"
+        "hypothesis-tests",
+        "regression"
       ],
       "sourceFiles": [
         "src/htest/core/twoProportions.ts",
         "src/htest/pairwise.ts",
         "src/htest/tableTests.ts",
-        "src/htest/twoByTwo.ts"
+        "src/htest/twoByTwo.ts",
+        "src/models/multinom.ts"
       ]
     },
     {
@@ -418,14 +426,17 @@
         "cvLm",
         "drop1",
         "extractAIC",
+        "mleSummary",
         "step",
         "stepAIC"
       ],
       "apiAreas": [
         "hypothesis-tests",
+        "regression",
         "timeseries"
       ],
       "sourceFiles": [
+        "src/models/mle.ts",
         "src/models/step.ts",
         "src/timeseries/forecastUtils.ts"
       ]
@@ -4936,6 +4947,48 @@
       "sourceFiles": [
         "src/distributions/tukey.ts",
         "src/htest/multipleComparisons.ts"
+      ]
+    },
+    {
+      "id": "cox_snell1989_book",
+      "citationKey": "cox_snell1989_book",
+      "type": "book",
+      "title": "Analysis of Binary Data",
+      "authors": [
+        "Cox DR",
+        "Snell EJ"
+      ],
+      "year": 1989,
+      "publication": {
+        "publisher": "Chapman and Hall",
+        "edition": 2,
+        "series": "Monographs on Statistics and Applied Probability"
+      },
+      "identifiers": {
+        "DOI": "10.1201/9781315137391",
+        "ISBN": "9780412306204"
+      },
+      "canonicalDOI": "https://doi.org/10.1201/9781315137391",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1201/9781315137391"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://www.routledge.com/Analysis-of-Binary-Data-2nd-Edition/Cox-Snell/p/book/9780412306204"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>尤度に基づく二値応答モデルの適合度とモデル比較を扱う第2版。src/models/multinom.ts の Cox–Snell 型擬似決定係数 1 − exp{(2/n)(logLik(null) − logLik(model))} の方法論的出典。</p>",
+      "apiFunctions": [
+        "multinomSummary"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/multinom.ts"
       ]
     },
     {
@@ -10325,6 +10378,52 @@
       "sourceFiles": []
     },
     {
+      "id": "hoerl_kennard1970",
+      "citationKey": "hoerl_kennard1970",
+      "type": "article",
+      "title": "Ridge Regression: Biased Estimation for Nonorthogonal Problems",
+      "authors": [
+        "Hoerl AE",
+        "Kennard RW"
+      ],
+      "year": 1970,
+      "publication": {
+        "journal": "Technometrics",
+        "volume": 12,
+        "issue": 1,
+        "pages": "55-67"
+      },
+      "identifiers": {
+        "DOI": "10.1080/00401706.1970.10488634"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/00401706.1970.10488634",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/00401706.1970.10488634"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://www.tandfonline.com/doi/abs/10.1080/00401706.1970.10488634"
+        },
+        {
+          "label": "PDF",
+          "url": "https://homepages.math.uic.edu/~lreyzin/papers/ridge.pdf"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>説明変数の非直交性に対する L2 ペナルティによる ridge 推定を提案する。src/models/multinom.ts の decay が係数二乗和を尤度から差し引く正則化を行う分岐の方法論的背景。多項ロジットへの適用は nnet の実装系譜と区別する。</p>",
+      "apiFunctions": [
+        "multinom"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/multinom.ts"
+      ]
+    },
+    {
       "id": "hojsgaard2006",
       "citationKey": "hojsgaard2006",
       "type": "article",
@@ -15659,6 +15758,45 @@
       }
     },
     {
+      "id": "mcfadden1974",
+      "citationKey": "mcfadden1974",
+      "type": "book_chapter",
+      "title": "Conditional Logit Analysis of Qualitative Choice Behavior",
+      "authors": [
+        "McFadden D"
+      ],
+      "year": 1974,
+      "publication": {
+        "containerTitle": "Frontiers in Econometrics",
+        "editors": [
+          "Zarembka P"
+        ],
+        "publisher": "Academic Press",
+        "pages": "105-142"
+      },
+      "links": [
+        {
+          "label": "Google Books",
+          "url": "https://books.google.com/books?id=8QkLAQAAIAAJ"
+        },
+        {
+          "label": "Bibliographic record",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2798976/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>条件付きロジットによる質的選択モデルを定式化し、対数尤度に基づく適合度評価を示す。src/models/multinom.ts の McFadden pseudo-R²（1 − logLik(model) / logLik(null)）の出典。基準カテゴリ型多項ロジットのモデル自体は Agresti (2012) を併記する。</p>",
+      "apiFunctions": [
+        "multinomSummary"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/multinom.ts"
+      ]
+    },
+    {
       "id": "mcgraw_wong1996",
       "citationKey": "mcgraw_wong1996",
       "type": "article",
@@ -16073,6 +16211,47 @@
       ],
       "sourceFiles": [
         "src/smoothing/ksmooth.ts"
+      ]
+    },
+    {
+      "id": "nagelkerke1991",
+      "citationKey": "nagelkerke1991",
+      "type": "article",
+      "title": "A Note on a General Definition of the Coefficient of Determination",
+      "authors": [
+        "Nagelkerke NJD"
+      ],
+      "year": 1991,
+      "publication": {
+        "journal": "Biometrika",
+        "volume": 78,
+        "issue": 3,
+        "pages": "691-692"
+      },
+      "identifiers": {
+        "DOI": "10.1093/biomet/78.3.691"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/biomet/78.3.691",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/biomet/78.3.691"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://academic.oup.com/biomet/article-abstract/78/3/691/256225"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>Cox–Snell の一般化決定係数を最大値1となるよう補正する Nagelkerke R² を提案する。src/models/multinom.ts の Nagelkerke 擬似決定係数の原著。</p>",
+      "apiFunctions": [
+        "multinomSummary"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/multinom.ts"
       ]
     },
     {
@@ -17036,6 +17215,48 @@
         "src/meta/metagen.ts",
         "src/meta/rmaMv.ts",
         "src/meta/rmaMvProfile.ts"
+      ]
+    },
+    {
+      "id": "pawitan2001_book",
+      "citationKey": "pawitan2001_book",
+      "type": "book",
+      "title": "In All Likelihood: Statistical Modelling and Inference Using Likelihood",
+      "authors": [
+        "Pawitan Y"
+      ],
+      "year": 2001,
+      "publication": {
+        "publisher": "Oxford University Press"
+      },
+      "identifiers": {
+        "DOI": "10.1093/oso/9780198507659.001.0001",
+        "ISBN": "9780198507659"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/oso/9780198507659.001.0001",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/oso/9780198507659.001.0001"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://academic.oup.com/book/9780198507659"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>尤度関数に基づく統計モデリング、最尤推定、尤度比・Wald・スコア推論、プロファイル尤度と数値計算を体系的に解説する。src/models/mle.ts の汎用最尤推定、profile、summary と信頼区間の理論的背景。</p>",
+      "apiFunctions": [
+        "mle",
+        "mleConfint",
+        "mleProfile",
+        "mleSummary"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/mle.ts"
       ]
     },
     {
@@ -19366,12 +19587,15 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>ベイズ的モデル選択から大標本近似を導き、モデル次元に対する対数標本サイズの罰則を持つ BIC を与える。src/timeseries/forecastUtils.ts の cvLm が返す BIC の原著。</p>",
       "apiFunctions": [
-        "cvLm"
+        "cvLm",
+        "mleSummary"
       ],
       "apiAreas": [
+        "regression",
         "timeseries"
       ],
       "sourceFiles": [
+        "src/models/mle.ts",
         "src/timeseries/forecastUtils.ts"
       ]
     },
@@ -21863,6 +22087,8 @@
         "cpgram",
         "glmNb",
         "glmNbAnova",
+        "multinom",
+        "multinomAnova",
         "specAr",
         "specPgram",
         "specTaper",
@@ -21877,6 +22103,7 @@
       ],
       "sourceFiles": [
         "src/models/glmNb.ts",
+        "src/models/multinom.ts",
         "src/timeseries/forecastUtils.ts",
         "src/timeseries/spectrum.ts"
       ]
@@ -21918,13 +22145,17 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>他のパラメータを再最適化しながら尤度比に基づく区間端点を求めるプロファイル尤度法と、その端点を効率よく計算する modified Newton–Raphson アルゴリズムを示す。src/models/glmConfint.ts のプロファイル尤度区間の数値的な端点探索の方法論的根拠。GLM の符号付き尤度比統計量の定義自体は McCullagh & Nelder (1989) に対応する。</p>",
       "apiFunctions": [
-        "glmConfint"
+        "glmConfint",
+        "mleConfint",
+        "mleProfile"
       ],
       "apiAreas": [
-        "hypothesis-tests"
+        "hypothesis-tests",
+        "regression"
       ],
       "sourceFiles": [
-        "src/models/glmConfint.ts"
+        "src/models/glmConfint.ts",
+        "src/models/mle.ts"
       ]
     },
     {
