@@ -115,6 +115,7 @@ function isNumericColumn(col: ArrayLike<Cell>): boolean {
  *
  * @param formula - `"y ~ ."` or `"y ~ x1 + x2"` (no transformations)
  * @param data - the training rows: the class column and the predictors
+ * @param options - smoothing and prior-probability settings for the classifier
  * @category Multivariate analysis
  * @example
  * ```ts
@@ -127,8 +128,12 @@ export function naiveBayes(formula: string, data: DataFrame, options?: NaiveBaye
 /**
  * A naive Bayes classifier from the predictors (columns of a data frame, or a matrix whose columns are named by
  * `names`) and the classes, as e1071's `naiveBayes(x, y)`.
+ *
+ * @param x Training predictor columns, or a numeric matrix with predictors in columns.
+ * @param y Class label for each training row.
+ * @param options Smoothing and prior-probability settings, with optional names for matrix columns.
  */
-export function naiveBayes(x: DataFrame | readonly (readonly number[])[], y: readonly Cell[], options?: NaiveBayesOptions & { names?: readonly string[] }): NaiveBayesFit;
+export function naiveBayes(x: DataFrame | readonly (readonly number[])[], y: readonly Cell[], options?: NaiveBayesOptions & { /** Predictor names corresponding to the columns of a matrix input. */ names?: readonly string[] }): NaiveBayesFit;
 export function naiveBayes(a: string | DataFrame | readonly (readonly number[])[], b: DataFrame | readonly Cell[], options: NaiveBayesOptions & { names?: readonly string[] } = {}): NaiveBayesFit {
   checkOptions(options, NAIVE_BAYES_KEYS, "naiveBayes"); // generated: option-keys.mjs
   a = naNumbers(a); // generated: na-normalize.mjs
@@ -272,9 +277,17 @@ export function naiveBayes(a: string | DataFrame | readonly (readonly number[])[
  *
  * @param fit - a result of {@link naiveBayes}
  * @param newdata - the new rows: a column per predictor (or rows of a matrix in the order of the predictors)
+ * @param options - prediction settings; `type: "raw"` requests posterior probabilities instead of class labels
  * @category Multivariate analysis
  */
 export function naiveBayesPredict(fit: NaiveBayesFit, newdata: DataFrame | readonly (readonly number[])[], options: NaiveBayesPredictOptions & { type: "raw" }): number[][];
+/**
+ * Predicts class labels for new rows using a fitted naive Bayes classifier.
+ *
+ * @param fit Naive Bayes classifier fit returned by {@link naiveBayes}.
+ * @param newdata New rows as predictor columns or a matrix in predictor order.
+ * @param options Prediction settings, including whether to return posterior probabilities.
+ */
 export function naiveBayesPredict(fit: NaiveBayesFit, newdata: DataFrame | readonly (readonly number[])[], options?: NaiveBayesPredictOptions): (string | null)[];
 export function naiveBayesPredict(fit: NaiveBayesFit, newdata: DataFrame | readonly (readonly number[])[], options: NaiveBayesPredictOptions = {}): (string | null)[] | number[][] {
   checkOptions(options, NAIVE_BAYES_PREDICT_KEYS, "naiveBayesPredict"); // generated: option-keys.mjs
