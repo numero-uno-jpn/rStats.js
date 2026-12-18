@@ -718,3 +718,36 @@ Next:
 3. Continue cross-locale semantic review of the flagged terms.
 4. Run the validator if a repository checkout becomes available.
 5. Refresh `HANDOFF.md` with the exact current branch HEAD before ending.
+
+
+## Hessian and t-test method labels
+
+Added the Hessian matrix concept, grounded in `hessian#summary` and optimization API descriptions: it is the matrix of second-order partial derivatives of a scalar-valued function and is used to characterize curvature and refine/assess optima.
+
+Added five source variants:
+- `t tests with pooled SD` under the pooled-variance Student t-test concept;
+- `" Two Sample t-test"` under the pooled-variance Student t-test;
+- `" Two Sample TOST"` under the pooled-variance two-sample TOST;
+- `Log-transformed Welch Two Sample t-test`;
+- `Bootstrapped Welch Two Sample t-test`.
+
+The two leading-space strings are intentionally emitted by the implementation for R-compatible pooled-variance method labels; source comments explicitly state that the leading space is intentional. They are not treated as accidental whitespace to be trimmed.
+
+The glossary now has **218 concepts** (67 labels + 151 terms) and **39 source variants** attached to 22 concepts. Of the 241 term keys, 190 are covered (151 primary + 39 variants), leaving **51 unselected**. Manual validation checked 257 source phrases across eight locales: 0 source mismatches, 0 placeholder mismatches, 218 unique IDs, no duplicate source keys, and no missing definitions or contexts.
+
+## Current authoritative restart point
+
+- Branch: `chatgpt/statistical-glossary`; base: `chatgpt/w147-c1`.
+- Glossary: 218 concepts (67 labels + 151 terms), 39 source variants attached to 22 concepts.
+- `FormatLocale.terms`: 241 keys; 190 covered (151 primary + 39 variants); 51 remain unselected.
+- Source/placeholder validation: 257 phrases, 0 mismatches, 218 unique IDs, no duplicate source keys, no missing definitions or contexts.
+- API translation inventory: 27 files, 12,201 records, no missing English/Japanese values, one documented protected-token formatting exception.
+- `validate.mjs` includes schema v2 and source variant checks, but remains unexecuted because the container cannot clone the repository.
+- Known review flags: treatment/TE, spectral phase, ROC fixed-coordinate names, `arctangh` source typo, trend/remainder, and context-sensitive Japanese API terms.
+
+Next:
+1. Review the 39 source variants for semantic and contextual correctness.
+2. Continue through the 51 remaining term keys selectively.
+3. Continue cross-locale review of the flagged terms.
+4. Run `validate.mjs` if a repository checkout becomes available.
+5. Refresh `HANDOFF.md` with the exact current branch HEAD.
