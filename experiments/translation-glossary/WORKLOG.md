@@ -903,9 +903,9 @@ Next:
 
 ## Final checkpoint after inventory-file integrity repair
 
-- Verified HEAD: `2870d4f7eed3c2ca6a3d8783e47b2614c0796c85`.
-- Branch comparison: 183 commits ahead and 3 behind `chatgpt/w147-c1`; merge base remains `c78ef2610949a9b676c9eda27c5de31a4016ac27`. No merge/rebase.
+- Last full content-audit tip immediately before the final WORKLOG/HANDOFF refresh: `2870d4f7eed3c2ca6a3d8783e47b2614c0796c85`.
+- At that content-audit tip, branch comparison was 183 commits ahead and 3 behind `chatgpt/w147-c1`; merge base remains `c78ef2610949a9b676c9eda27c5de31a4016ac27`. No merge/rebase.
 - Re-parsed the complete inventory section independently: exactly 241 unique English keys. The decision annotations are now formatted separately and cannot be mistaken for inventory rows.
 - Verified 154 primary term concepts + 51 term source variants = 205 covered keys; 36 unselected keys remain.
 - Verified 221 unique concept IDs, 37 variant-host concepts, 272 source records, and no duplicate keys within either source map.
-- The source inventory, overview, handoff, and glossary JSON agree on all current totals.
+- The source inventory, overview, handoff, and glossary JSON agree on all current totals. The final WORKLOG/HANDOFF refresh commits follow this content-audit checkpoint; the current branch tip is reported in the chat response.
