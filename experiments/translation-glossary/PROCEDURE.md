@@ -180,3 +180,13 @@ It uses the repository's TypeScript compiler API to read static locale dictionar
 - protected-token parity for API descriptions, with the one documented `MetaResult.studlab#summary` formatting exception.
 
 The script is documentation/experiment tooling only and does not modify source files. If the source maps or API descriptions change, review any new validation failures rather than weakening checks or adding exceptions without evidence.
+
+
+## 13. Additional test-name clusters
+
+The current glossary includes additional normality, outlier, categorical-association, ROC, time-series, cointegration, and meta-analysis diagnostic tests. For any further test-name additions:
+- Prefer a distinct inferential target/design, not merely a capitalization or punctuation variant.
+- For ROC procedures, distinguish comparing AUCs (e.g. DeLong) from comparing whole ROC curve shapes (e.g. Venkatraman), and distinguish paired from unpaired samples.
+- For stationarity tests, state the null hypothesis explicitly (KPSS level vs trend stationarity; ADF/Phillips-Perron unit-root null).
+- For funnel-plot tests, state that they assess asymmetry/small-study effects, not publication bias as a proven cause.
+- For goodness-of-fit tests, identify the fitted/estimated parameters and any relevant assumptions when known.
