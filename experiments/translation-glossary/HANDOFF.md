@@ -24,11 +24,11 @@
 
 `docs/translation-glossary.json` is schema version 2.
 
-- 238 concepts: 72 result-property labels and 166 statistical/model-output terms.
+- 239 concepts: 73 result-property labels and 166 statistical/model-output terms.
 - 49 exact source variants, attached to existing concepts.
 - 241 total `FormatLocale.terms` keys: 166 primary concepts + 49 variants + 26 deliberately unselected keys.
 - All 8 language values are populated for each selected concept and variant.
-- All 238 primary entries and 49 variants have all seven exact non-English translation source paths.
+- All 239 primary entries and 49 variants have all seven exact non-English translation source paths.
 - A fresh structural recount found no duplicate IDs/term keys, no primary/variant overlap, and no missing definitions, contexts, language values, or source paths.
 - All selected source keys and locale values were statically compared with their source dictionaries in the previous coverage pass: 0 missing values and 0 mismatches.
 - The seven non-English format dictionaries each contain 241 term keys and 715 label keys.
@@ -49,6 +49,7 @@ The latest source-grounded audits corrected or clarified:
 - Levene/Brown–Forsythe, Fligner–Killeen, and Bartlett: definitions now distinguish the centering choice, rank/normal-score robust construction, and Bartlett's independent-normal-population assumption.
 - Mood and Ansari–Bradley: scale-test definitions now identify their pooled-rank score constructions and distinguish scale ratios from location/mean contrasts.
 - `commonOddsRatio`: the Mantel–Haenszel 2 × 2 × K estimate and exact conditional MLE are distinguished; table orientation and the common-effect interpretation are explicit.
+- `pseudoRSquared`: added as a beta-regression-specific squared weighted correlation between the mean linear predictor and the link-transformed response; explicitly distinguished from McFadden's likelihood-based R-squared.
 
 The locale strings, source code, and tests were not changed. Recent audits also clarified rank-biserial/Hodges-Lehmann estimands, model-summary quantities, GLM family variance functions, the Wilcoxon rank-sum location estimate (median of pairwise x-y differences), and null hypotheses for time-series, normality, categorical, and ROC tests. A separate `spectralFrequency` concept now distinguishes the `freq` spectrum coordinate from the `frequency` count label; current locale mismatches are recorded as candidates, not changed. Separate `varCorr` and `ranef` concepts now distinguish random-effects variance/correlation parameters from group-level conditional estimates; their shared English label is flagged for locale review. A `studyLabels` concept clarifies that `studlab` contains study identifiers, not a numeric study count. A `fixedEffects` concept documents the fixed-effect coefficients in mixed models. See `SEMANTIC-DEFINITION-AUDIT.md`, `TRANSLATION-REVIEW-CANDIDATES.md`, and the latest WORKLOG entries.
 
