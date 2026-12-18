@@ -8,15 +8,15 @@ A read-only static comparison was performed on the current branch data and all s
 
 | Check | Result |
 |---|---:|
-| Glossary entries | 232 |
-| Primary term entries | 165 |
+| Glossary entries | 233 |
+| Primary term entries | 166 |
 | Primary label entries | 67 |
 | Source variants | 49 |
 | Unique primary term keys | 165 |
 | Unique source-variant term keys | 49 |
 | Primary/variant key overlap | 0 |
 | Term dictionary keys per locale | 241 |
-| Unselected term keys | 27 |
+| Unselected term keys | 26 |
 | Label dictionary keys per locale | 715 |
 | Missing translated keys among glossary records | 0 |
 | Value mismatches against locale source | 0 |
@@ -35,10 +35,10 @@ The current `docs/translation-glossary.json` was parsed as JSON. For each of the
 - ordinary label entries and English-identity-fallback label entries against the locale `labels` object;
 - every `sourceVariant` against the locale `terms` object.
 
-Each extracted locale value was compared byte-for-byte (after source string escape decoding) with the corresponding `translations[locale]` value in the glossary. The parser found 715 labels and 241 terms in each locale file. No missing keys or value mismatches were found.
+Each extracted locale value was compared byte-for-byte (after source string escape decoding) with the corresponding `translations[locale]` value in the glossary. The parser found 715 labels and 241 terms in each locale file. An initial mismatch was caught in the new `completeLinkage` Chinese value (the glossary draft had 「完全」 while the locale source has 「完整」); the glossary was corrected to match the source, then the full comparison was rerun. The final result has no missing keys or value mismatches.
 
 A separate JSON-structure check found:
-- 232 unique entry IDs;
+- 233 unique entry IDs;
 - non-empty IDs, concepts, definitions, contexts, and review statuses;
 - all eight language keys present with non-empty values in every primary translation map and variant translation map;
 - all 7 non-English translation paths present for each term entry and source variant;
