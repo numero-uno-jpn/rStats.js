@@ -121,3 +121,8 @@ The Japanese labels for both `varCorr` and `ranef` are currently 「変量効果
 - `ranef`: group-level conditional modes/estimates of the random effects.
 
 Candidate Japanese labels are 「変量効果の分散・相関」 for `varCorr` and 「変量効果の推定値」 or 「変量効果の条件付きモード」 for `ranef`. The Chinese `varCorr` label already distinguishes the variance-covariance structure. See `TRANSLATION-REVIEW-CANDIDATES.md`; no locale dictionary was changed.
+
+
+## Meta-analysis study labels (2026-12-19)
+
+The `studlab` result property is a list of study labels/identifiers, not a count of studies. Its current Japanese label is 「研究」. Consider 「研究ラベル」 or 「研究識別子」 where a more explicit field heading is useful. The glossary now records this separately as `studyLabels`; the current locale value remains unchanged pending review.
