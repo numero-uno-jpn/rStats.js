@@ -29,7 +29,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "pValue",
-        "displayText": "p-value"
+        "displayText": "p-value",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "p-value reported by a statistical test",
       "translations": {
@@ -53,7 +63,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "statistic",
-        "displayText": "statistic"
+        "displayText": "statistic",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "A statistic reported by a test or model",
       "translations": {
@@ -135,7 +155,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "estimate",
-        "displayText": "estimate"
+        "displayText": "estimate",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "An estimated quantity or parameter",
       "translations": {
@@ -157,7 +187,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "confInt",
-        "displayText": "confidence interval"
+        "displayText": "confidence interval",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "An interval estimate for an unknown population parameter, calculated from sample data by a specified interval procedure. Its repeated-sampling coverage is described by the associated confidence level; the realized interval either contains the fixed parameter or it does not.",
       "translations": {
@@ -179,7 +219,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "confLevel",
-        "displayText": "confidence level"
+        "displayText": "confidence level",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "The nominal long-run coverage probability targeted by a confidence-interval procedure under its assumptions.",
       "translations": {
@@ -201,7 +251,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "lower",
-        "displayText": "lower"
+        "displayText": "lower",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Lower endpoint of an interval or range",
       "translations": {
@@ -224,7 +284,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "upper",
-        "displayText": "upper"
+        "displayText": "upper",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Upper endpoint of an interval or range",
       "translations": {
@@ -247,7 +317,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "df",
-        "displayText": "df"
+        "displayText": "df",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Degrees of freedom",
       "translations": {
@@ -270,7 +350,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "nobs",
-        "displayText": "observations"
+        "displayText": "observations",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Number of observations",
       "translations": {
@@ -292,7 +382,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "se",
-        "displayText": "standard error"
+        "displayText": "standard error",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "The standard deviation of an estimator's sampling distribution, or its estimate, quantifying the sampling uncertainty of the estimate under the specified model or procedure.",
       "translations": {
@@ -314,7 +414,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "sd",
-        "displayText": "standard deviation"
+        "displayText": "standard deviation",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "The nonnegative square root of a variance, measuring dispersion on the same scale as the underlying observations or model quantity.",
       "translations": {
@@ -367,7 +477,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "mean",
-        "displayText": "mean"
+        "displayText": "mean",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Arithmetic mean",
       "translations": {
@@ -420,7 +540,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "mode",
-        "displayText": "mode"
+        "displayText": "mode",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Statistical mode (most frequent value)",
       "translations": {
@@ -442,7 +572,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "skewness",
-        "displayText": "skewness"
+        "displayText": "skewness",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Measure of distributional asymmetry",
       "translations": {
@@ -464,7 +604,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "kurtosis",
-        "displayText": "excess kurtosis"
+        "displayText": "excess kurtosis",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Excess kurtosis (kurtosis minus 3 for the usual moment definition)",
       "translations": {
@@ -487,7 +637,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "median",
-        "displayText": "median"
+        "displayText": "median",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Median",
       "translations": {
@@ -540,7 +700,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "variance",
-        "displayText": "variance"
+        "displayText": "variance",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Variance",
       "translations": {
@@ -593,7 +763,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "method",
-        "displayText": "method"
+        "displayText": "method",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Method used by the analysis",
       "translations": {
@@ -615,7 +795,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "alternative",
-        "displayText": "alternative"
+        "displayText": "alternative",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Alternative hypothesis of a test",
       "translations": {
@@ -638,7 +828,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "nullValue",
-        "displayText": "null value"
+        "displayText": "null value",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Value specified by the null hypothesis",
       "translations": {
@@ -660,7 +860,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "coefficients",
-        "displayText": "coefficients"
+        "displayText": "coefficients",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Regression or model coefficients",
       "translations": {
@@ -682,7 +892,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "residuals",
-        "displayText": "residuals"
+        "displayText": "residuals",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Observed minus fitted values, as defined by the model",
       "translations": {
@@ -704,7 +924,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "fitted",
-        "displayText": "fitted values"
+        "displayText": "fitted values",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Values fitted or predicted by a model",
       "translations": {
@@ -726,7 +956,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "sigma",
-        "displayText": "residual standard error"
+        "displayText": "residual standard error",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "An estimate of the residual standard deviation in a fitted regression model. In ordinary least squares it is the square root of residual sum of squares divided by residual degrees of freedom.",
       "translations": {
@@ -748,7 +988,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "rSquared",
-        "displayText": "R-squared"
+        "displayText": "R-squared",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Coefficient of determination",
       "translations": {
@@ -770,7 +1020,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "fStatistic",
-        "displayText": "F statistic"
+        "displayText": "F statistic",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "F test statistic",
       "translations": {
@@ -792,7 +1052,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "deviance",
-        "displayText": "deviance"
+        "displayText": "deviance",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Likelihood-based measure of model lack of fit",
       "translations": {
@@ -815,7 +1085,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "family",
-        "displayText": "family"
+        "displayText": "family",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Distribution family used by a generalized linear model",
       "translations": {
@@ -837,7 +1117,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "link",
-        "displayText": "link"
+        "displayText": "link",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Link function of a generalized linear model",
       "translations": {
@@ -859,7 +1149,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "response",
-        "displayText": "response"
+        "displayText": "response",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Response or dependent variable",
       "translations": {
@@ -881,7 +1181,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "intercept",
-        "displayText": "intercept"
+        "displayText": "intercept",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Regression intercept",
       "translations": {
@@ -903,7 +1213,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "power",
-        "displayText": "power"
+        "displayText": "power",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Probability of rejecting the null hypothesis under a specified alternative",
       "translations": {
@@ -925,7 +1245,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "sigLevel",
-        "displayText": "significance level"
+        "displayText": "significance level",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Significance level of a test",
       "translations": {
@@ -947,7 +1277,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "correlation",
-        "displayText": "correlation"
+        "displayText": "correlation",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Correlation between variables",
       "translations": {
@@ -1000,7 +1340,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "covariance",
-        "displayText": "covariance"
+        "displayText": "covariance",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Covariance between variables",
       "translations": {
@@ -1022,7 +1372,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "observed",
-        "displayText": "observed"
+        "displayText": "observed",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Observed frequency/count in a contingency-table result",
       "translations": {
@@ -1045,7 +1405,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "expected",
-        "displayText": "expected"
+        "displayText": "expected",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Expected frequency/count in a contingency-table result",
       "translations": {
@@ -1068,7 +1438,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "counts",
-        "displayText": "counts"
+        "displayText": "counts",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Frequency counts",
       "translations": {
@@ -1090,7 +1470,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "groups",
-        "displayText": "groups"
+        "displayText": "groups",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Groups in a comparison or analysis",
       "translations": {
@@ -1112,7 +1502,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "scale",
-        "displayText": "scale"
+        "displayText": "scale",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Scale or measurement scale",
       "translations": {
@@ -1135,7 +1535,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "rss",
-        "displayText": "residual sum of squares"
+        "displayText": "residual sum of squares",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Sum of squared residuals",
       "translations": {
@@ -1157,7 +1567,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "effects",
-        "displayText": "effects"
+        "displayText": "effects",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Effects in a model or analysis",
       "translations": {
@@ -1179,7 +1599,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "numdf",
-        "displayText": "numerator df"
+        "displayText": "numerator df",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Degrees of freedom in the numerator",
       "translations": {
@@ -1232,7 +1662,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "dendf",
-        "displayText": "denominator df"
+        "displayText": "denominator df",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Degrees of freedom in the denominator",
       "translations": {
@@ -1285,7 +1725,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "frequency",
-        "displayText": "frequency"
+        "displayText": "frequency",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Frequency/count of observations",
       "translations": {
@@ -1308,7 +1758,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "rank",
-        "displayText": "rank"
+        "displayText": "rank",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Rank assigned to an observation in a rank-based method",
       "translations": {
@@ -1331,7 +1791,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "slope",
-        "displayText": "slope"
+        "displayText": "slope",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Slope coefficient in a regression model",
       "translations": {
@@ -1353,7 +1823,17 @@
       "source": {
         "path": "src/format/locale.ts",
         "key": "sampleSize",
-        "displayText": "sample size"
+        "displayText": "sample size",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
       "definition": "Number of observations or experimental units in a sample",
       "translations": {
