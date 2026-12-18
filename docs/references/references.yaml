@@ -8294,3 +8294,37 @@ references:
       PubMed: "https://pubmed.ncbi.nlm.nih.gov/16467236/"
     note_ja: |
       <p>Egger 回帰検定と、標本数を説明変数とする代替回帰検定を比較した論文。src/models/metaAnalysis.ts の regtest における Peters 検定の根拠。</p>
+
+
+  cameron_miller2015:
+    type: article
+    authors: [Cameron AC, Miller DL]
+    year: 2015
+    title: "A Practitioner's Guide to Cluster-Robust Inference"
+    journal: "The Journal of Human Resources"
+    volume: 50
+    issue: 2
+    pages: "317-372"
+    doi: "10.3368/jhr.50.2.317"
+    links:
+      DOI: "https://doi.org/10.3368/jhr.50.2.317"
+      UC Davis: "https://escholarship.org/uc/item/1jq5d0pq"
+    note_ja: |
+      <p>クラスタ内相関を許す cluster-robust standard errors の推定と推論、少数クラスタ、多方向クラスタリングの実務を体系化した論文。src/models/sandwich.ts の vcovCL の理論的背景。</p>
+
+  cox1974_polyserial:
+    type: article
+    authors: [Cox NR]
+    year: 1974
+    title: "Estimation of the Correlation between a Continuous and a Discrete Variable"
+    journal: "Biometrics"
+    volume: 30
+    issue: 1
+    pages: "171-178"
+    doi: "10.2307/2529626"
+    pmid: "4813380"
+    links:
+      DOI: "https://doi.org/10.2307/2529626"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/4813380/"
+    note_ja: |
+      <p>潜在する連続正規変数を閾値で離散化した観測変数と、別の連続変数との相関を最尤推定する polyserial correlation の原著。src/htest/polycor.ts の polyserial 推定の根拠。</p>
