@@ -396,7 +396,8 @@ interface TslmOptions {
  * multiplicative decompose when seasonal, ses by MSE, mean = ses mean + b/2 (h - 1 + 1/alpha - (1 - alpha)^n / alpha)
  * with b the slope of lm(y ~ t), reseasonalised. Departs from R when seasonal: the interval bounds are reseasonalised
  * (R adds the adjusted-scale width to the reseasonalised mean) and the residuals are y - fitted (R's are on the
- * adjusted scale); the user's decision, log 91-92.
+ * adjusted scale); the user's decision, log 91-92. Missing values are accepted without a seasonal period (ets skips them,
+ * the slope leaves them out, with R's warning "n missing values deleted"; 1.47.0), an error with one, as R's.
  * Equivalent to `forecast::thetaf()` in R.
  *
  * @param y Numeric time-series observations.
@@ -408,11 +409,16 @@ export function thetaf(y: readonly number[], options: ThetafOptions = {}): Simpl
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
   const m = options.frequency ?? 1; const h = horizonOf(options.h ?? (m > 1 ? 2 * m : 10), "thetaf"); const level = [...(options.level ?? [80, 95])];
-  // missing values: an error, as R's (log 107); a frequency of 0 or below and a single value are R's errors (ts(),
-  // lm of one case: experiments/fuzz1351-timeseries-expsmooth.json)
+  // a frequency of 0 or below and a single value are R's errors (ts(), lm of one case:
+  // experiments/fuzz1351-timeseries-expsmooth.json). Missing values (1.47.0, D1443; before, an error: log 107): accepted
+  // without a seasonal period, as R's (ets skips them in its filter, lm leaves them out, with R's warning "n missing
+  // values deleted"; experiments/w147/w1num2/03-end-missing.R, 03b-thetaf-alpha.R); with one, an error as R's (its
+  // seasonality test stops: "missing values in object")
   if (!(m > 0)) throw new RangeError("'frequency' must be positive");
-  y = tsInput(y, "thetaf");
-  if (y.length < 2) throw new RangeError("thetaf: at least two values are needed");
+  y = tsInput(y, "thetaf", { missing: "allow" });
+  const nMissing = y.filter(Number.isNaN).length;
+  if (nMissing > 0 && m > 1) throw new RangeError("missing values in object");
+  if (y.length - nMissing < 2) throw new RangeError("thetaf: at least two values are needed");
   const n = y.length;
   let seasonal = false;
   if (m > 1 && n >= 2 * m) {
@@ -424,14 +430,16 @@ export function thetaf(y: readonly number[], options: ThetafOptions = {}): Simpl
   if (seasonal) { const d = unreported(() => decompose(y, { frequency: m, type: "multiplicative" })); sidx = d.figure; adj = y.map((v, i) => v / sidx[i % m]!); }
   const fit = unreported(() => ets(adj, { model: "ANN", optCrit: "mse" })); const alpha = fit.par.alpha;
   const fc = forecastEts(fit, { h, level });
-  const b = unreported(() => lm(adj.map((_, t) => [t + 1]), adj, {})).coefficients[1]!;
+  const seen = adj.map((v, t) => (Number.isNaN(v) ? -1 : t)).filter((t) => t >= 0);
+  const b = unreported(() => lm(seen.map((t) => [t + 1]), seen.map((t) => adj[t]!), {})).coefficients[1]!;
   const add = Array.from({ length: h }, (_, i) => (b / 2) * (i + 1 - 1 + 1 / alpha - (1 - alpha) ** n / alpha));
   const seasonOf = (k: number): number => (seasonal ? sidx[(n + k) % m]! : 1);
   const mean = fc.mean.map((v, i) => (v + add[i]!) * seasonOf(i));
   const lower = fc.lower.map((row, i) => row.map((v) => (v + add[i]!) * seasonOf(i)));
   const upper = fc.upper.map((row, i) => row.map((v) => (v + add[i]!) * seasonOf(i)));
   const fitted = fit.fitted.map((v, i) => v * (seasonal ? sidx[i % m]! : 1));
-  return reported("thetaf", { mean, lower, upper, level, fitted, residuals: y.map((v, i) => v - fitted[i]!), method: "Theta", warnings: fit.warnings.slice() });
+  const deleted = nMissing > 0 ? [`${nMissing} missing value${nMissing === 1 ? "" : "s"} deleted`] : [];
+  return reported("thetaf", { mean, lower, upper, level, fitted, residuals: y.map((v, i) => v - fitted[i]!), method: "Theta", warnings: [...deleted, ...fit.warnings] });
 }
 
 /**

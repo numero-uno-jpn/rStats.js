@@ -2151,6 +2151,14 @@
     },
     {
       "kind": "entry",
+      "id": "D1502",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
       "id": "D0476",
       "before": {
         "en": [],
@@ -2748,6 +2756,14 @@
     {
       "kind": "entry",
       "id": "D1495",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D1500",
       "before": {
         "en": [],
         "ja": []
@@ -7531,6 +7547,14 @@
     },
     {
       "kind": "entry",
+      "id": "D1503",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
       "id": "D1188",
       "before": {
         "en": [],
@@ -9837,6 +9861,46 @@
     {
       "kind": "entry",
       "id": "D1425",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D1496",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D1497",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D1498",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D1499",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D1501",
       "before": {
         "en": [],
         "ja": []

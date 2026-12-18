@@ -120,7 +120,8 @@
     "drafts": [],
     "reproductions": [],
     "entries": [
-      "D0800"
+      "D0800",
+      "D1444"
     ],
     "summary": "For about one in ten even lengths the robustness weights use a wrong order statistic instead of the median of |R| (6 h scale).",
     "response": "Bugzilla status UNCONFIRMED with no comment as of 2026-12-15 (the fields and the comment list only).",

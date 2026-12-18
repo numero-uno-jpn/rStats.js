@@ -1,0 +1,11 @@
+{
+  "version": "1.47.0",
+  "text": {
+    "en": "- **geeglm's per-row fields** (`geeglm`, `geePredict`; 1.43.0, as geepack's since 1.47.0): `fittedValues`, `linearPredictors`, `residuals` and `pearsonResiduals` have one value per row of the model frame (the input rows without a missing value, the rows of weight 0 included), as geepack's fitted values under na.omit; `geePredict` without new data (and `naResid`) pads them with NaN at the rows left out under `naAction: \"exclude\"`, as R's fitted() of a na.exclude fit. Before 1.47.0 they had one value per input row, NaN at the rows left out, whatever `naAction`. experiments/fuzz1351-na-model.R (1.43.0; compared from 1.47.0).",
+    "ja": "- **geeglm の行ごとのフィールド** (`geeglm`・`geePredict`、1.43.0。1.47.0 から geepack と同じ): `fittedValues`・`linearPredictors`・`residuals`・`pearsonResiduals` はモデルフレームの行 (欠測値のない入力の行。重み 0 の行を含む) ごとに 1 つで、na.omit での geepack の当てはめ値と同じです。新しいデータなしの `geePredict` (と `naResid`) は、`naAction: \"exclude\"` のとき除いた行を NaN で埋めます (R の na.exclude の当てはめの fitted() と同じ)。1.47.0 より前は `naAction` によらず入力の行ごとに 1 つで、除いた行は NaN でした。experiments/fuzz1351-na-model.R (1.43.0。1.47.0 から照合)。"
+  },
+  "classification": "matched",
+  "classSource": "manual",
+  "evidence+": ["experiments/fuzz1351-na-model.R", "test/fuzz1351-na-model.test.ts", "test/gee.test.ts"],
+  "review": {"status": "reviewed", "by": "claude", "date": "2026-12-18"}
+}

@@ -120,13 +120,17 @@ function splitOffsets(formula: string): { meanFormula: string; terms: GeeOffsetT
 export interface GeeResult extends NaActionResult {
   /** Estimated marginal-model coefficients. */
   coefficients: number[];
-  /** Fitted marginal means for the original input rows. */
+  /**
+   * Fitted marginal means, one per row of the model frame: the input rows without a missing value, the rows of weight 0
+   * included, as geepack's (before 1.47.0 one per input row, NaN at the rows left out). {@link geePredict} without new
+   * data pads them with NaN at the rows left out under `naAction: "exclude"`, and `naResid` pads any of these fields.
+   */
   fittedValues: number[];
-  /** Fitted linear predictors for the original input rows. */
+  /** Fitted linear predictors, one per row of the model frame (as `fittedValues`). */
   linearPredictors: number[];
-  /** Response residuals for the original input rows. */
+  /** Response residuals, one per row of the model frame (as `fittedValues`). */
   residuals: number[];
-  /** Pearson residuals for the original input rows. */
+  /** Pearson residuals, one per row of the model frame (as `fittedValues`; 0 at the rows of weight 0). */
   pearsonResiduals: number[];
   /** Robust sandwich covariance matrix of the coefficient estimates. */
   covariance: number[][];
@@ -890,8 +894,11 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
       "independence", [], independentFit.scale, undefined);
     const independenceCovariance = inverse(independentStep.bread);
     const ev = evaluate(x, y, beta, offset, family, weights);
-    const fitted = new Array<number>(inputN).fill(NaN), linear = fitted.slice(), residuals = fitted.slice(), pearson = fitted.slice();
-    rows.forEach((r, i) => { fitted[r] = ev.mu[i]!; linear[r] = ev.eta[i]!; residuals[r] = ev.residuals[i]!; pearson[r] = ev.pearson[i]!; });
+    // one value per row of the model frame (the input rows without a missing value, the rows of weight 0 included), as
+    // geepack's fitted values (1.47.0, D1436: they were per input row with NaN at the rows left out, also under
+    // naAction "omit"); geePredict pads them under "exclude", as R's fitted() of a na.exclude fit
+    const fitted = new Array<number>(frameN).fill(NaN), linear = fitted.slice(), residuals = fitted.slice(), pearson = fitted.slice();
+    active.forEach((r, i) => { fitted[r] = ev.mu[i]!; linear[r] = ev.eta[i]!; residuals[r] = ev.residuals[i]!; pearson[r] = ev.pearson[i]!; });
     // The rows of weight 0 (in the model frame, out of the estimation): their fitted values and linear predictors at
     // their x, their response residuals, and Pearson residuals sqrt(0) (y - mu) / sqrt(V) = 0, as geepack's
     // (experiments/w147/w1num/02-zero-weights; NaN before 1.47.0, D1448). Their x is taken to the fitted columns as
@@ -902,8 +909,7 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
       let xi = d.x[i]!.map((v, j) => v * 2 ** -colExp[j]!);
       if (centred) xi = xi.map((v, j) => v - shift[j]!);
       const z = evaluate([xi], [d.y![i]!], beta, [frameOffset[i]!], family, [0]);
-      const r = frameRows[i]!;
-      fitted[r] = z.mu[0]!; linear[r] = z.eta[0]!; residuals[r] = z.residuals[0]!; pearson[r] = z.pearson[0]!;
+      fitted[i] = z.mu[0]!; linear[i] = z.eta[0]!; residuals[i] = z.residuals[0]!; pearson[i] = z.pearson[0]!;
     }
     const result: GeeResult = {
       coefficients: back(beta), fittedValues: fitted, linearPredictors: linear, residuals, pearsonResiduals: pearson,
@@ -1108,8 +1114,11 @@ export function geeAnova(fit: GeeResult, options: GeeAnovaOptions | GeeResult = 
 export function geeQIC(fit: GeeResult): GeeQICResult {
   const family = makeFamily(fit.model.family, fit.model.link);
   let q = 0;
+  // the per-row fields are per row of the model frame: the input row r is at r less the rows left out before it
+  const omitted = fit.naAction?.omitted ?? [];
+  const frameIndex = (r: number): number => { let k = 0; while (k < omitted.length && omitted[k]! < r) k++; return r - k; };
   for (let i = 0; i < fit.model.y.length; i++) {
-    const y = fit.model.y[i]!, mu = fit.fittedValues[fit.rows[i]!]!, w = fit.model.weights[i]!;
+    const y = fit.model.y[i]!, mu = fit.fittedValues[frameIndex(fit.rows[i]!)]!, w = fit.model.weights[i]!;
     // R's quasi-likelihood for the gaussian family is -RSS / 2 (not divided by the scale)
     if (family.family === "gaussian") q -= 0.5 * w * (y - mu) ** 2;
     else if (family.family === "binomial") q += w * (y * Math.log(mu) + (1 - y) * Math.log(1 - mu));

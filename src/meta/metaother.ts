@@ -50,11 +50,16 @@ const sameLength = (what: string, ...v: readonly (readonly number[])[]): number 
 };
 /** Input checks with clear messages (1.20.0 edge-case review). */
 const check = (ok: boolean, msg: string): void => { if (!ok) throw new RangeError(msg); };
-const finitePos = (v: readonly number[], what: string, name: string): void => check(v.every((x) => Number.isFinite(x) && x > 0), `${what}: ${name} must be finite and positive`);
+// a missing value (NaN) passes the checks: its study is left out of the pooling, as meta (1.47.0, D1425; before, an
+// error); the values given are checked as before
+const isNA = Number.isNaN;
+const finitePos = (v: readonly number[], what: string, name: string): void => check(v.every((x) => isNA(x) || (Number.isFinite(x) && x > 0)), `${what}: ${name} must be finite and positive`);
 const counts = (x: readonly number[], n: readonly number[], what: string): void => {
   finitePos(n, what, "n");
-  check(x.every((e, i) => Number.isFinite(e) && e >= 0 && e <= n[i]!), `${what}: events must lie in 0..n`);
+  check(x.every((e, i) => isNA(e) || (Number.isFinite(e) && e >= 0 && (isNA(n[i]!) || e <= n[i]!))), `${what}: events must lie in 0..n`);
 };
+/** Whether each study has a missing value (NaN) in one of the vectors */
+const missingOf = (...v: readonly (readonly number[])[]): boolean[] => v[0]!.map((_, i) => v.some((x) => isNA(x[i]!)));
 /**
  * The test of the pooled value of a single group (meta's `null.effect` of metaprop, metamean and metarate).
  *
@@ -70,10 +75,14 @@ export interface MetaNullEffectOptions {
   nullEffect?: number;
 }
 
-/** The pooled result of study values (NaN values left out of the pooling, kept in TE / seTE), with R's warnings. */
-function pool(TE: number[], seTE: number[], options: MetaCommonOptions & { nullTE?: number }, warnings: string[] = []): MetaResult {
-  const idx = TE.map((t, i) => (Number.isFinite(t) && Number.isFinite(seTE[i]!) && seTE[i]! > 0 ? i : -1)).filter((i) => i >= 0);
-  if (idx.length === 0) throw new RangeError("meta: no study with a finite estimate and standard error");
+/**
+ * The pooled result of study values (NaN values left out of the pooling, kept in TE / seTE), with R's warnings. With
+ * every study `missing` (a missing input value in each) the pooled values are NaN and k is 0 (R's NA); with no study
+ * left otherwise, an error.
+ */
+function pool(TE: number[], seTE: number[], options: MetaCommonOptions & { nullTE?: number }, warnings: string[] = [], missing?: readonly boolean[]): MetaResult {
+  const idx = TE.map((t, i) => (!missing?.[i] && Number.isFinite(t) && Number.isFinite(seTE[i]!) && seTE[i]! > 0 ? i : -1)).filter((i) => i >= 0);
+  if (idx.length === 0 && !(missing?.length && missing.every(Boolean))) throw new RangeError("meta: no study with a finite estimate and standard error");
   const core = metaCore(idx.map((i) => TE[i]!), idx.map((i) => seTE[i]!), options);
   const spread = (v: readonly number[]): number[] => { const o = new Array<number>(TE.length).fill(0); idx.forEach((i, j) => { o[i] = v[j]!; }); return o; };
   return { ...core, TE, seTE, k: idx.length, "w.common": spread(core["w.common"]), "w.random": spread(core["w.random"]), warnings };
@@ -93,6 +102,8 @@ interface MetaContOptions extends MetaCommonOptions {
  * for sd.e or sd.c get no weight in meta-analysis." is returned in `warnings` (before 1.34.0 its standard error was
  * formed from the other group's sd and the study was pooled). With "ROM", a study whose means have opposite signs
  * has TE and seTE NaN (R's NA, with R's warning "NaNs produced"; before 1.34.0 its seTE was a number) and no weight.
+ * A study with a missing value (NaN) is left out of the pooled values and of k, as in meta (`dataUsage` records it as
+ * missing; before 1.47.0 an error); with every study missing the pooled values are NaN and k is 0 (R's NA).
  * Equivalent to `meta::metacont()` in R.
  *
  * @param n1 Sample sizes in the first group, one value per study.
@@ -114,11 +125,17 @@ export function metacont(n1: readonly number[], m1: readonly number[], sd1: read
   sd2 = naNumbers(sd2); // generated: na-normalize.mjs
   const k = sameLength("metacont", n1, m1, sd1, n2, m2, sd2); const sm = options.sm ?? "MD";
   finitePos(n1, "metacont", "n1"); finitePos(n2, "metacont", "n2");
-  check([...sd1, ...sd2].every((x) => Number.isFinite(x) && x >= 0), "metacont: sd must be finite and non-negative");
-  check([...m1, ...m2].every(Number.isFinite), "metacont: means must be finite");
+  check([...sd1, ...sd2].every((x) => isNA(x) || (Number.isFinite(x) && x >= 0)), "metacont: sd must be finite and non-negative");
+  check([...m1, ...m2].every((x) => isNA(x) || Number.isFinite(x)), "metacont: means must be finite");
+  const missing = missingOf(n1, m1, sd1, n2, m2, sd2);
   const TE: number[] = [], seTE: number[] = [];
   for (let i = 0; i < k; i++) {
     const a = n1[i]!, b = n2[i]!, s1 = sd1[i]!, s2 = sd2[i]!;
+    // a missing value: seTE NaN, TE NaN but for a missing sd with MD and ROM, as meta (R's NA: TE NA where a mean or
+    // a sample size is missing; experiments/w147/w1num2/01-meta-missing.txt)
+    if (missing[i]) {
+      TE.push(isNA(m1[i]!) || isNA(m2[i]!) || isNA(a) || isNA(b) || sm === "SMD" ? NaN : sm === "MD" ? m1[i]! - m2[i]! : Math.log(m1[i]! / m2[i]!)); seTE.push(NaN); continue;
+    }
     // an sd of 0 (in either group): no weight, as meta (seTE NA; TE kept for MD and ROM, NA for SMD), which keeps a
     // standard error from the other group's sd alone out of the pooling (experiments/check134-meta-log.md, 1)
     if (s1 === 0 || s2 === 0) { TE.push(sm === "MD" ? m1[i]! - m2[i]! : sm === "ROM" ? Math.log(m1[i]! / m2[i]!) : NaN); seTE.push(NaN); continue; }
@@ -137,7 +154,7 @@ export function metacont(n1: readonly number[], m1: readonly number[], sd1: read
   // (experiments/check134-meta-log.md, 1: in this order)
   const warnings = sm === "ROM" && m1.some((x, i) => x / m2[i]! < 0) ? ["NaNs produced"] : [];
   if (sd1.some((s, i) => s === 0 || sd2[i] === 0)) warnings.push("Note, studies with non-positive values for sd.e or sd.c get no weight in meta-analysis.");
-  return reported("metacont", withStudies(attachStudyLabels(pool(TE, seTE, options, warnings), options.studlab, k, "metacont")));
+  return reported("metacont", withStudies(attachStudyLabels(pool(TE, seTE, options, warnings, missing), options.studlab, k, "metacont"), { n1, m1, sd1, n2, m2, sd2 }));
 }
 
 
@@ -157,6 +174,10 @@ interface MetaincOptions extends MetaCommonOptions {
  * "IRD"; method "MH" (default; Greenland and Robins 1985, no increments) or "Inverse". Studies with a zero get 0.5 added
  * to the events for the study values (log 67). {@link metacum} and {@link metainf} pool the steps of an MH fit with MH,
  * as meta.
+ * A study with a missing count or time (NaN) is left out of the pooled values and of k, as in meta (`dataUsage` records it as
+ * missing; before 1.47.0 an error); with every study missing the pooled values are NaN and k is 0 (R's NA).
+ * The Mantel-Haenszel estimate is then that of the other studies (meta's counts such a study in one of its two sums,
+ * D1425).
  * Equivalent to `meta::metainc()` in R.
  *
  * @param e1 Number of events in the first group for each study.
@@ -173,40 +194,48 @@ export function metainc(e1: readonly number[], t1: readonly number[], e2: readon
   e2 = naNumbers(e2); // generated: na-normalize.mjs
   t2 = naNumbers(t2); // generated: na-normalize.mjs
   const k = sameLength("metainc", e1, t1, e2, t2); const sm = options.sm ?? "IRR"; const method = options.method ?? "MH"; const incr = options.incr ?? 0.5;
-  finitePos([...t1, ...t2], "metainc", "time"); check([...e1, ...e2].every((x) => Number.isFinite(x) && x >= 0), "metainc: events must be finite and non-negative");
+  finitePos([...t1, ...t2], "metainc", "time"); check([...e1, ...e2].every((x) => isNA(x) || (Number.isFinite(x) && x >= 0)), "metainc: events must be finite and non-negative");
+  const missing = missingOf(e1, t1, e2, t2);
   const TE: number[] = [], seTE: number[] = [];
   for (let i = 0; i < k; i++) {
     const z = e1[i] === 0 || e2[i] === 0 ? incr : 0; const x1 = e1[i]! + z, x2 = e2[i]! + z;
     if (sm === "IRR") { TE.push(Math.log(x1 / t1[i]! / (x2 / t2[i]!))); seTE.push(Math.sqrt(1 / x1 + 1 / x2)); }
     else { TE.push(e1[i]! / t1[i]! - e2[i]! / t2[i]!); seTE.push(Math.hypot(Math.sqrt(x1) / t1[i]!, Math.sqrt(x2) / t2[i]!)); }
   }
-  const res = pool(TE, seTE, options);
+  const res = pool(TE, seTE, options, [], missing);
   if (method === "MH") {
-    const T = t1.map((x, i) => x + t2[i]!); let te: number, se: number, w: number[];
+    // the Mantel-Haenszel sums over the studies without a missing value (meta's sums leave out the NA terms of each sum
+    // apart, so that a study with one missing count is in one of them: D1425, not imitated); a study left out has weight 0
+    const use = e1.map((_, i) => i).filter((i) => !missing[i]);
+    const E1 = use.map((i) => e1[i]!), T1 = use.map((i) => t1[i]!), E2 = use.map((i) => e2[i]!), T2 = use.map((i) => t2[i]!);
+    const spread = (v: readonly number[]): number[] => { const o = new Array<number>(k).fill(0); use.forEach((i, j) => { o[i] = v[j]!; }); return o; };
+    const T = T1.map((x, i) => x + T2[i]!); let te: number, se: number, w: number[];
     if (sm === "IRR") {
       // the person-time as fractions of T (no products of times: times near 1e+-300 work; log 110)
-      const R = e1.map((x, i) => x * (t2[i]! / T[i]!)), S = e2.map((x, i) => x * (t1[i]! / T[i]!));
-      te = Math.log(sum(R) / sum(S)); se = Math.sqrt(sum(T.map((tt, i) => (t1[i]! / tt) * (t2[i]! / tt) * (e1[i]! + e2[i]!))) / (sum(R) * sum(S))); w = S;
+      const R = E1.map((x, i) => x * (T2[i]! / T[i]!)), S = E2.map((x, i) => x * (T1[i]! / T[i]!));
+      te = Math.log(sum(R) / sum(S)); se = Math.sqrt(sum(T.map((tt, i) => (T1[i]! / tt) * (T2[i]! / tt) * (E1[i]! + E2[i]!))) / (sum(R) * sum(S))); w = spread(S);
     } else {
-      const W = t1.map((x, i) => x * (t2[i]! / T[i]!));
-      te = sum(e1.map((x, i) => x * (t2[i]! / T[i]!) - e2[i]! * (t1[i]! / T[i]!))) / sum(W);
+      const W = T1.map((x, i) => x * (T2[i]! / T[i]!));
+      te = sum(E1.map((x, i) => x * (T2[i]! / T[i]!) - E2[i]! * (T1[i]! / T[i]!))) / sum(W);
       // the weights relative to the largest (the ratio does not depend on their scale)
       // e / t^2 = (e / t) / (t / tm) / tm (tm the largest time: no underflow at times near 1e300)
-      const wm = maxOf(W); const Wn = W.map((wi) => wi / wm); const tm = Math.max(maxOf(t1), maxOf(t2));
-      se = Math.sqrt(sum(Wn.map((wi, i) => wi * wi * ((e1[i]! / t1[i]!) / (t1[i]! / tm) + (e2[i]! / t2[i]!) / (t2[i]! / tm))))) / Math.sqrt(tm) / sum(Wn); w = W;
+      const wm = maxOf(W); const Wn = W.map((wi) => wi / wm); const tm = Math.max(maxOf(T1), maxOf(T2));
+      se = Math.sqrt(sum(Wn.map((wi, i) => wi * wi * ((E1[i]! / T1[i]!) / (T1[i]! / tm) + (E2[i]! / T2[i]!) / (T2[i]! / tm))))) / Math.sqrt(tm) / sum(Wn); w = spread(W);
     }
     const level = options.levelMa ?? 0.95; const zq = qnorm(0.5 + level / 2) as number; const st = te / se; // level.ma, not level (experiment 5)
     Object.assign(res, { "TE.common": te, "seTE.common": se, "lower.common": te - zq * se, "upper.common": te + zq * se, "statistic.common": st, "pval.common": 2 * (pnorm(-Math.abs(st)) as number), "w.common": w });
     // metacum and metainf pool the steps with MH (experiments/check134-meta2-log.md, a)
     res.refitInputs = { fn: "metainc", data: [e1, t1, e2, t2].map((v) => v.slice()), options: { ...options } };
   }
-  return reported("metainc", withStudies(attachStudyLabels(res, options.studlab, k, "metainc")));
+  return reported("metainc", withStudies(attachStudyLabels(res, options.studlab, k, "metainc"), { e1, t1, e2, t2 }));
 }
 
 /**
  * Meta-analysis of correlations (meta's `metacor()`): sm "ZCOR" (Fisher's z, variance 1/(n - 3), default) or "COR"
  * (variance (1 - r^2)^2 / (n - 1)). With "ZCOR" a correlation of 1 or -1 is a RangeError: its Fisher z is infinite
  * (R pools it to an infinite estimate).
+ * A study with a missing value (NaN) is left out of the pooled values and of k, as in meta (`dataUsage` records it as
+ * missing; before 1.47.0 an error); with every study missing the pooled values are NaN and k is 0 (R's NA).
  * Equivalent to `meta::metacor()` in R.
  *
  * @param cor Study-level correlations, one per study.
@@ -219,21 +248,22 @@ export function metacor(cor: readonly number[], n: readonly number[], options: M
   cor = naNumbers(cor); // generated: na-normalize.mjs
   n = naNumbers(n); // generated: na-normalize.mjs
   sameLength("metacor", cor, n); const sm = options.sm ?? "ZCOR";
-  check(cor.every((r) => Number.isFinite(r) && r >= -1 && r <= 1), "metacor: cor must lie in [-1, 1]");
-  check(n.every((x) => Number.isFinite(x) && x > (sm === "ZCOR" ? 3 : 1)), `metacor: n must exceed ${sm === "ZCOR" ? 3 : 1}`);
+  check(cor.every((r) => isNA(r) || (Number.isFinite(r) && r >= -1 && r <= 1)), "metacor: cor must lie in [-1, 1]");
+  check(n.every((x) => isNA(x) || (Number.isFinite(x) && x > (sm === "ZCOR" ? 3 : 1))), `metacor: n must exceed ${sm === "ZCOR" ? 3 : 1}`);
   // a correlation of +-1 has an infinite Fisher z: R pools it to +-Inf, the pooling here would leave it out silently
   // (1.34.0, experiments/check134-X3-log.md)
-  check(sm !== "ZCOR" || cor.every((r) => Math.abs(r) < 1), "metacor: a correlation of 1 or -1 has an infinite Fisher z (use sm = \"COR\")");
-  return reported("metacor", withStudies(attachStudyLabels(pool(cor.map((r) => (sm === "ZCOR" ? Math.atanh(r) : r)), cor.map((r, i) => (sm === "ZCOR" ? 1 / Math.sqrt(n[i]! - 3) : (1 - r * r) / Math.sqrt(n[i]! - 1))), options), options.studlab, cor.length, "metacor")));
+  check(sm !== "ZCOR" || cor.every((r) => isNA(r) || Math.abs(r) < 1), "metacor: a correlation of 1 or -1 has an infinite Fisher z (use sm = \"COR\")");
+  return reported("metacor", withStudies(attachStudyLabels(pool(cor.map((r) => (sm === "ZCOR" ? Math.atanh(r) : r)), cor.map((r, i) => (sm === "ZCOR" ? 1 / Math.sqrt(n[i]! - 3) : (1 - r * r) / Math.sqrt(n[i]! - 1))), options, [], missingOf(cor, n)), options.studlab, cor.length, "metacor"), { cor, n }));
 }
 
 /**
  * Meta-analysis of single means (meta's `metamean()`): sm "MRAW" (default; variance sd^2/n) or "MLN" (log mean,
  * variance sd^2 / (n mean^2)). A study with a standard deviation of 0 gets no weight, as in meta: its seTE is NaN
  * (R's NA; before 1.34.0 it was 0), it is left out of the pooled values and of k, and R's note "Studies with
- * non-positive standard deviation get no weight in meta-analysis." is returned in `warnings`. A missing or infinite
- * mean is an error, as a missing value of a study is in the other meta functions (meta leaves the study out; before
- * 1.46.0 a study with a NaN mean was left out without a word).
+ * non-positive standard deviation get no weight in meta-analysis." is returned in `warnings`. A study with a missing n,
+ * mean or sd (NaN) is left out of the pooled values and of k, as in meta (`dataUsage` records it as missing; in 1.46.0 a
+ * missing mean was an error, before it the study was left out without a word); with every study missing the pooled
+ * values are NaN and k is 0 (R's NA). An infinite mean is an error.
  * Equivalent to `meta::metamean()` in R.
  *
  * @param n Study sample sizes.
@@ -248,10 +278,11 @@ export function metamean(n: readonly number[], mean: readonly number[], sd: read
   mean = naNumbers(mean); // generated: na-normalize.mjs
   sd = naNumbers(sd); // generated: na-normalize.mjs
   sameLength("metamean", n, mean, sd); const sm = options.sm ?? "MRAW";
-  finitePos(n, "metamean", "n"); check(sd.every((x) => Number.isFinite(x) && x >= 0), "metamean: sd must be finite and non-negative");
-  // a missing mean is an error, as a study's missing value in metacont and the others (D1425, D1335: meta leaves the
-  // study out). Before 1.46.0 its TE was NaN and the pooling left the study out silently
-  check(mean.every(Number.isFinite), "metamean: means must be finite");
+  finitePos(n, "metamean", "n"); check(sd.every((x) => isNA(x) || (Number.isFinite(x) && x >= 0)), "metamean: sd must be finite and non-negative");
+  // a missing value (NaN) in n, mean or sd: the study is left out, as meta and the other meta functions (1.47.0, D1425;
+  // from 1.46.0 a missing mean was an error, before it the study was left out silently); an infinite mean is an error
+  check(mean.every((m) => isNA(m) || Number.isFinite(m)), "metamean: means must be finite");
+  const missing = missingOf(n, mean, sd);
   // R's warnings (experiments/check134-C-log.md, 2): the log of a negative mean, and the studies with an sd of 0 left
   // out of the pooling (their seTE NaN, R's NA: experiments/check134-meta2-log.md, c); with MLN a negative mean's TE and
   // seTE are both NaN (R's NA; s / (sqrt(n) mean) would be a negative standard error)
@@ -260,12 +291,17 @@ export function metamean(n: readonly number[], mean: readonly number[], sd: read
   if (sd.some((s) => s <= 0)) warnings.push("Studies with non-positive standard deviation get no weight in meta-analysis.");
   const { nullEffect = NaN, ...common } = options;
   const nullTE = sm === "MRAW" ? nullEffect : Math.log(nullEffect);
-  return reported("metamean", withStudies(attachStudyLabels(pool(mean.map((m) => (sm === "MRAW" ? m : Math.log(m))), sd.map((s, i) => (s === 0 || (sm === "MLN" && mean[i]! < 0) ? NaN : sm === "MRAW" ? s / Math.sqrt(n[i]!) : s / (Math.sqrt(n[i]!) * mean[i]!))), { ...common, nullTE }, warnings), options.studlab, n.length, "metamean")));
+  // (a study with a missing value: TE NaN where the mean or n is missing and seTE NaN, R's NA)
+  const TE = mean.map((m, i) => (isNA(n[i]!) ? NaN : sm === "MRAW" ? m : Math.log(m)));
+  const seTE = sd.map((s, i) => (missing[i] || s === 0 || (sm === "MLN" && mean[i]! < 0) ? NaN : sm === "MRAW" ? s / Math.sqrt(n[i]!) : s / (Math.sqrt(n[i]!) * mean[i]!)));
+  return reported("metamean", withStudies(attachStudyLabels(pool(TE, seTE, { ...common, nullTE }, warnings, missing), options.studlab, n.length, "metamean"), { n, mean, sd }));
 }
 
 /**
  * Meta-analysis of single incidence rates (meta's `metarate()`): sm "IRLN" (log rate, default), "IR", "IRS" (square
  * root) or "IRFT" (Freeman-Tukey); 0.5 added to zero counts for IR and IRLN.
+ * A study with a missing value (NaN) is left out of the pooled values and of k, as in meta (`dataUsage` records it as
+ * missing; before 1.47.0 an error); with every study missing the pooled values are NaN and k is 0 (R's NA).
  * Equivalent to `meta::metarate()` in R.
  *
  * @param event Study-level event counts.
@@ -278,7 +314,7 @@ export function metarate(event: readonly number[], time: readonly number[], opti
   event = naNumbers(event); // generated: na-normalize.mjs
   time = naNumbers(time); // generated: na-normalize.mjs
   sameLength("metarate", event, time); const sm = options.sm ?? "IRLN"; const incr = options.incr ?? 0.5;
-  finitePos(time, "metarate", "time"); check(event.every((x) => Number.isFinite(x) && x >= 0), "metarate: events must be finite and non-negative");
+  finitePos(time, "metarate", "time"); check(event.every((x) => isNA(x) || (Number.isFinite(x) && x >= 0)), "metarate: events must be finite and non-negative");
   const TE: number[] = [], seTE: number[] = [];
   event.forEach((e0, i) => {
     const t = time[i]!; const e = (sm === "IR" || sm === "IRLN") && e0 === 0 ? e0 + incr : e0;
@@ -291,13 +327,16 @@ export function metarate(event: readonly number[], time: readonly number[], opti
   // IRFT)
   const { nullEffect = NaN, incr: _incr, sm: _sm, ...common } = options; void _incr; void _sm;
   const nullTE = sm === "IRLN" ? Math.log(nullEffect) : sm === "IR" ? nullEffect : Math.sqrt(nullEffect);
-  return reported("metarate", withStudies(attachStudyLabels(pool(TE, seTE, { ...common, nullTE }), options.studlab, event.length, "metarate")));
+  return reported("metarate", withStudies(attachStudyLabels(pool(TE, seTE, { ...common, nullTE }, [], missingOf(event, time)), options.studlab, event.length, "metarate"), { event, time }));
 }
 
 /**
  * Meta-analysis of single proportions by the inverse variance (meta's `metaprop(method = "Inverse")`): sm "PLOGIT"
  * (default; (x + 0.5)/(n + 1) for 0 or n events), "PFT" (Freeman-Tukey), "PAS" (arcsine), "PRAW" or "PLN"
  * (log((x + 0.5)/(n + 0.5)) for 0; for n events the variance 1/x - 1/(n + 0.5)). The default method of meta, the GLMM, is {@link metapropGlmm}.
+ * A study with a missing value (NaN) is left out of the pooled values and of k, as in meta (`dataUsage` records it as
+ * missing; before 1.47.0 an error); with every study missing the pooled values are NaN and k is 0 (R's NA).
+ * (meta stops on a missing n: "'n' must be a positive integer >= 'x'", D1425.)
  * Equivalent to `meta::metaprop()` in R.
  *
  * @param event Study-level event counts.
@@ -331,7 +370,7 @@ export function metaprop(event: readonly number[], n: readonly number[], options
   const { nullEffect = NaN, incr: _incr, sm: _sm, ...common } = options; void _incr; void _sm;
   const p0 = nullEffect;
   const nullTE = sm === "PLOGIT" ? Math.log(p0 / (1 - p0)) : sm === "PFT" || sm === "PAS" ? Math.asin(Math.sqrt(p0)) : sm === "PRAW" ? p0 : Math.log(p0);
-  return reported("metaprop", withStudies(attachStudyLabels(pool(TE, seTE, { ...common, nullTE }), options.studlab, event.length, "metaprop")));
+  return reported("metaprop", withStudies(attachStudyLabels(pool(TE, seTE, { ...common, nullTE }, [], missingOf(event, n)), options.studlab, event.length, "metaprop"), { event, n }));
 }
 
 /**
@@ -352,7 +391,9 @@ export type MetapropGlmmResult = Omit<MetaResult, "Q" | "df.Q" | "pval.Q"> & {
  * Meta-analysis of single proportions by a random intercept logistic model (meta's `metaprop()` default, method
  * "GLMM"; log 75-76): glmer(x/n ~ 1 + (1 | study), binomial, weights n, nAGQ = 7) for the random effect and tau2,
  * glm(x/n ~ 1) for the common effect; Q = [Wald, LRT]: the Wald test of equal study effects in glm(x/n ~ study) and the
- * common glm's deviance; H and I2 from the Wald Q. Study values are the PLOGIT ones.
+ * common glm's deviance; H and I2 from the Wald Q. Study values are the PLOGIT ones. A study with a missing count is
+ * left out of the fits, with metafor's notes (meta stops on a missing n, D1425); with every study missing the pooled
+ * values are NaN and k is 0 (R's NA; before 1.47.0 an error).
  * Equivalent to `meta::metaprop()` in R.
  *
  * @param event Study-level event counts.
@@ -374,6 +415,14 @@ export function metapropGlmm(event: readonly number[], n: readonly number[], opt
   // studies with a missing count are left out of the fits (kept in TE and seTE), with metafor's notes (1.35.1 P3w,
   // experiments/fuzz1351-tests-Cmeta.json)
   const keep = event.map((_, i) => i).filter((i) => !Number.isNaN(event[i]!) && !Number.isNaN(n[i]!));
+  if (keep.length === 0) {
+    // every study missing: NaN throughout and k 0, R's NA (1.47.0, D1425; before, an error)
+    const r = unreported(() => metaprop(event, n, { sm: "PLOGIT" }));
+    return reported("metapropGlmm", withStudies(attachStudyLabels({
+      ...r, Q: [NaN, NaN], "df.Q": [NaN, NaN], "pval.Q": [NaN, NaN], "w.common": new Array<number>(k0).fill(NaN), "w.random": new Array<number>(k0).fill(NaN),
+      methodTau: "ML", methodRandomCi: options.methodRandomCi ?? "classic", methodTauCi: "QP", levelMa: options.levelMa ?? 0.95, warnings: [],
+    } as MetapropGlmmResult, labels, k0, "metapropGlmm"), { event, n }));
+  }
   if (keep.length < k0) {
     const { studlab: _studlab, ...optionsWithoutStudlab } = options;
     void _studlab;
@@ -384,7 +433,7 @@ export function metapropGlmm(event: readonly number[], n: readonly number[], opt
     return reported("metapropGlmm", withStudies(attachStudyLabels({
       ...r, TE: te, seTE: se, "w.common": new Array<number>(k0).fill(NaN), "w.random": new Array<number>(k0).fill(NaN),
       warnings: [`${omitted} ${omitted === 1 ? "study" : "studies"} with NAs omitted from model fitting.`, "Some yi/vi values are NA.", ...r.warnings],
-    }, labels, k0, "metapropGlmm")));
+    }, labels, k0, "metapropGlmm"), { event, n }));
   }
   const k = k0; counts(event, n, "metapropGlmm");
   if (k < 2) throw new RangeError("metapropGlmm: at least two studies");

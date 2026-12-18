@@ -161,7 +161,8 @@ const KNOWN: KnownFuzz[] = [
     reason: "D1244 (NEW-ts-32, rStats.js): MAM on a series whose first value is 20 times the others: rStats.js finds no admissible fit (\"no model able to be fitted\"); R's fit forecasts values that go negative" },
   // ses, holt, hw, thetaf, croston
   ...(["ses", "holt", "hw", "thetaf"] as const).flatMap((fn): KnownFuzz[] => [
-    { fn, when: (c) => exactConstant(c), reason: CONSTANT },
+    // (thetaf's constant cases with missing values agree with R from 1.47.0, when thetaf stopped refusing them, D1443)
+    ...(fn === "thetaf" ? [] : [{ fn, when: (c: FuzzCase) => exactConstant(c), reason: CONSTANT }]),
     ...(fn === "hw" ? [] : [{ fn, when: short, reason: SHORT }]),
     { fn, when: (c) => farScale(c), reason: D0808 },
     ...(fn === "ses" || fn === "holt" ? [{ fn, when: (c: FuzzCase) => has(c, "na") && rError(c, /No model able to be fitted/), reason: NA_FAIL }] : []),

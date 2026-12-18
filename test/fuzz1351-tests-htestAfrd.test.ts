@@ -45,15 +45,11 @@ const onlyP = (c: FuzzCase, f: (i: Any, o: Any) => { statistic: number[]; p: num
 const rErr = (c: FuzzCase, re: RegExp): boolean => c.r.error !== undefined && re.test(c.r.error);
 
 const KNOWN: KnownFuzz[] = [
-  {
-    fn: "pageTest",
-    when: (c) => blocks(c.input).some((r) => r.some(Number.isNaN)),
-    reason: "D1325 (NEW-htestA-7, R's value has no meaning): pageTest with a missing value: PMCMRplus ranks NA as the largest value of its block (one block 1.6, 2.1, NA, 3.1, 3.6: L = 52 from the ranks 1, 2, 5, 3, 4); rStats.js stops (\"missing or non-finite values are not allowed in a block\")",
-  },
+  // (pageTest with a missing value: ranked largest in its block as PMCMRplus from 1.47.0, D0678)
   ...["frdAllPairsConoverTest", "frdAllPairsNemenyiTest", "frdManyOneNemenyiTest"].map((fn) => ({
     fn,
     when: (c: FuzzCase) => blocks(c.input).length === 1 && rErr(c, /dim\(X\) must have a positive length/),
-    reason: "D1325 (NEW-htestA-8, r-fails): one block: PMCMRplus stops (\"dim(X) must have a positive length\"); rStats.js returns NaN (no degrees of freedom)",
+    reason: "D1325 (NEW-htestA-8, r-fails): one block: PMCMRplus's Friedman-type comparisons stop (\"dim(X) must have a positive length\"); rStats.js returns NaN (no degrees of freedom)",
   })),
   {
     fn: "frdManyOneNemenyiTest",

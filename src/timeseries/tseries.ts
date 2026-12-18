@@ -197,7 +197,9 @@ export function kpssTest(x: readonly number[], options: KpssTestOptions = {}): T
 /**
  * The Phillips-Perron test (tseries' `pp.test()`): y_t on 1, t, y_{t-1}; Phillips and Perron's closed forms with
  * det(X'X) (log 8), type "Z(alpha)" (default, as R) or "Z(t_alpha)", truncation lag trunc(4 (n/100)^0.25) (`lshort`)
- * or trunc(12 (n/100)^0.25); p from Fuller's n(rho - 1) or tau_tau table at n - 1; "explosive" gives 1 - p.
+ * or trunc(12 (n/100)^0.25); p from Fuller's n(rho - 1) or tau_tau table at n - 1; "explosive" gives 1 - p. One missing
+ * value at the end is accepted, as tseries': its regression row is left out and n is the length (1.47.0); other
+ * missing values are an error, as R's.
  * Equivalent to `tseries::pp.test()` in R.
  *
  * @param x Numeric observations of the time series.
@@ -207,10 +209,15 @@ export function kpssTest(x: readonly number[], options: KpssTestOptions = {}): T
 export function ppTest(x: readonly number[], options: PpTestOptions = {}): TseriesTest {
   checkOptions(options, PP_TEST_KEYS, "ppTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
-  const y = standardise(centred(finite(x, "ppTest"))); const n = y.length; const nn = n - 1;
+  // one missing value at the end is accepted, as tseries' (1.47.0, D1443): the regression leaves out its row, and n (in
+  // n - 1, the variances' divisor and det(X'X), whose rows are all observed) is the length including it
+  // (experiments/w147/w1num2/03-end-missing.R, c3-pp.mts: equal to 1e-13); any other missing value is an error, as R's
+  // ("missing value where TRUE/FALSE needed")
+  const lastMissing = x.length > 0 && Number.isNaN(Number(x[x.length - 1]));
+  const y = standardise(centred(lastMissing ? [...finite(x.slice(0, -1), "ppTest"), NaN] : finite(x, "ppTest"))); const n = y.length; const nn = n - 1;
   const l = Math.trunc((options.lshort ?? true ? 4 : 12) * (n / 100) ** 0.25);
   const rows: number[][] = [], resp: number[] = [];
-  for (let t = 1; t < n; t++) { rows.push([t, y[t - 1]!]); resp.push(y[t]!); }
+  for (let t = 1; t < n; t++) if (!Number.isNaN(y[t]!)) { rows.push([t, y[t - 1]!]); resp.push(y[t]!); }
   const f = unreported(() => lm(rows, resp, {})); const rho = f.coefficients[2]!; const tr = (rho - 1) / f.coefTable.stdError[2]!;
   const u = f.residuals; const su2 = u.reduce((a, b) => a + b * b, 0) / nn; const lam = neweyWest(u, l, nn);
   let s00 = 0, s01 = 0, s02 = 0, s11 = 0, s12 = 0, s22 = 0;

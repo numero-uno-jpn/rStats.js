@@ -1,0 +1,12 @@
+{
+  "version": "1.47.0",
+  "text": {
+    "en": "- **meta's functions and escalc with a missing study value** (`metagen`, `metabin`, `metacont`, `metaprop`, `metapropGlmm`, `metamean`, `metarate`, `metacor`, `metainc`, `escalc`; 1.43.0, as meta and metafor since 1.47.0): a study with a missing estimate, standard error, count, mean, standard deviation, sample size or time is left out of the pooling (k counts the rest; `dataUsage` gives k.all as `nInput` and the study as missing in its variable), its TE and seTE are NaN where R's are NA (metacont and metamean: TE NA where a mean or a sample size is missing, seTE NA where any value is) and its weights 0; with every study missing the pooled values are NaN and k is 0 (R's NA). `escalc` gives NaN (R's NA) in the yi and vi the missing value enters (MD with a missing mean keeps its vi, IRR with a missing time its vi, as metafor). Before 1.47.0 rStats.js stopped (\"TE must be finite ...\", \"invalid means, standard deviations, or sample sizes\"; `metamean` left a missing mean out silently before 1.46.0 and stopped in 1.46.0). Infinite and invalid values stay errors. The remaining differences: D1496 (the Mantel-Haenszel sums), D1497 (metaprop's missing n), D1498 (meta's notes). experiments/fuzz1351-na-vec.R (1.43.0), experiments/w147/w1num2/01-meta-missing.R (1.47.0).",
+    "ja": "- **研究の値が欠測の meta の関数と escalc** (`metagen`・`metabin`・`metacont`・`metaprop`・`metapropGlmm`・`metamean`・`metarate`・`metacor`・`metainc`・`escalc`、1.43.0。1.47.0 から meta・metafor と同じ): 推定値・標準誤差・度数・平均・標準偏差・標本の大きさ・時間が欠測の研究は統合から除かれ (k は残りを数え、`dataUsage` の `nInput` が k.all、その研究は変数ごとに欠測として記録)、その TE と seTE は R が NA の所で NaN (metacont と metamean では平均か標本の大きさが欠測なら TE が NA、どれかが欠測なら seTE が NA)、重みは 0 です。すべての研究が欠測なら統合の値は NaN、k は 0 です (R の NA)。`escalc` は欠測の値が入る yi と vi を NaN にします (R の NA。metafor と同じく、平均が欠測の MD や時間が欠測の IRR は vi を保つ)。1.47.0 より前の rStats.js は止まりました (\"TE must be finite ...\"、\"invalid means, standard deviations, or sample sizes\"。`metamean` は 1.46.0 より前は平均の欠測を黙って除き、1.46.0 では止まった)。無限大や不正な値は今もエラーです。残る違いは D1496 (Mantel-Haenszel の和)・D1497 (metaprop の n の欠測)・D1498 (meta の注記)。experiments/fuzz1351-na-vec.R (1.43.0)、experiments/w147/w1num2/01-meta-missing.R (1.47.0)。"
+  },
+  "functions+": ["metapropGlmm"],
+  "classification": "matched",
+  "classSource": "manual",
+  "evidence+": ["experiments/w147/w1num2/01-meta-missing.txt", "test/metaMissing147.test.ts", "test/fuzz1351-na-vec.test.ts"],
+  "review": {"status": "reviewed", "by": "claude", "date": "2026-12-18"}
+}

@@ -81,9 +81,24 @@ const KNOWN: KnownFuzz[] = [
     reason: "D1334 (NEW-Cmeta-7, R's rounding): effects near 1e8 apart by 1e-4 or less with standard errors near 1e-7: R's contributions and influences lose up to 2% in TE - TE.common; rStats.js works on the effects' differences (from 1.35.1)",
   },
   {
+    fn: "baujat",
+    when: (c) => {
+      // checked: rStats.js's coordinates are those of the fit without the missing studies
+      if (!(nums(c.input.TE).some(Number.isNaN) && rError(c, /invalid 'pos' value|singular matrix/))) return false;
+      const keep = nums(c.input.TE).map((v) => !Number.isNaN(v));
+      const sub = { ...c.input, TE: (c.input.TE as unknown[]).filter((_, i) => keep[i]), seTE: (c.input.seTE as unknown[]).filter((_, i) => keep[i]) };
+      return JSON.stringify(CALLS.baujat!.call(c.input, camelOptions(c.opts))) === JSON.stringify({ ...(CALLS.baujat!.call(sub, camelOptions(c.opts)) as object), studlab: (CALLS.baujat!.call(c.input, camelOptions(c.opts)) as unknown as Opts).studlab });
+    },
+    reason: "D1499 (r-fails): meta's baujat stops on a fit with a missing study (\"invalid 'pos' value\"; \"singular matrix 'a' in solve\" at extreme scales); rStats.js gives the coordinates of the studies used (R's baujat of the fit without the missing study)",
+  },
+  {
     fn: "metareg",
-    when: (c) => nums(c.input.TE).some(Number.isNaN),
-    reason: "D1335 (NEW-meta-1, design, 1.35.1 P1's proposal): a missing estimate is an error of rStats.js's metagen; meta keeps the study and metafor leaves it out of the meta-regression (\"1 study with NAs omitted from model fitting.\")",
+    when: (c) => {
+      const te = nums(c.input.TE).filter((v) => !Number.isNaN(v));
+      return ax(c, "offset") && !(constantTE(c) && nums((c.r.value as Opts)?.beta).slice(1).every((v) => Math.abs(v) < 1e-5)) && (Math.max(...te) - Math.min(...te)) <= 1e-13 * Math.abs(te[0]!);
+    },
+    // (cases compared from 1.47.0, when a missing estimate stopped being an error of metagen, D1425)
+    reason: "D1334 (rounding): effects near 1e8 apart by about 1e-6 (offset) with standard errors near 1e-7: the moderators' coefficients are at the rounding level of the effects (1e-15 relative), so QM, QE, z and p are rounding noise in R and rStats.js alike",
   },
   {
     fn: "metareg",

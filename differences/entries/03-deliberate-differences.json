@@ -325,10 +325,10 @@
           "全般"
         ]
       },
-      "version": null,
+      "version": "1.47.0",
       "text": {
-        "en": "- **A missing value at an end of the series in decompose, thetaf and pp.test** (`decompose`, `thetaf`, `ppTest`;\n  1.43.0): R accepts an NA at the start or the end there (decompose refuses only internal NAs; thetaf and tseries's\n  pp.test compute with a last NA and stop otherwise); rStats.js refuses missing values in these functions (D0812).\n  experiments/fuzz1351-na-ts.R (1.43.0).",
-        "ja": "- **decompose・thetaf・pp.test の系列の端の欠測** (`decompose`・`thetaf`・`ppTest`、1.43.0): R はそこでは先頭や末尾の NA を\n  受け付けます (decompose は内部の NA だけを拒み、thetaf と tseries の pp.test は最後の NA なら計算し他では止まる)。rStats.js は\n  これらの関数で欠測を拒みます (D0812)。experiments/fuzz1351-na-ts.R (1.43.0)。"
+        "en": "- **A missing value at an end of the series in decompose, thetaf and pp.test** (`decompose`, `thetaf`, `ppTest`; 1.43.0, as R since 1.47.0): R's decompose accepts missing values at the start and the end (they propagate through the moving average and are left out of the figure's means) and stops on internal ones (\"time series contains internal NAs\"); forecast's thetaf without a seasonal period computes with missing values (ets skips them in its filter, the slope leaves them out, with the warning \"1 missing value deleted\"; with trailing ones the forecasts equal those of the shortened series, but not the intervals) and stops with a seasonal period (\"missing values in object\"); tseries' pp.test accepts one missing value at the end (the regression leaves its row out while n, in n - 1, the variances' divisor and det(X'X), is the length including it) and stops on others (\"missing value where TRUE/FALSE needed\"). From 1.47.0 rStats.js does the same (equal to 1e-13; thetaf to R's optimiser, 1e-5); before, it refused missing values in these functions (D0812). Where R's ets fails under thetaf (a missing first value: \"No model able to be fitted\") rStats.js fits (D1242). experiments/fuzz1351-na-ts.R (1.43.0), experiments/w147/w1num2/03-end-missing.R, experiments/w147/w1num2/03b-thetaf-alpha.R (1.47.0).",
+        "ja": "- **decompose・thetaf・pp.test の系列の端の欠測** (`decompose`・`thetaf`・`ppTest`、1.43.0。1.47.0 から R と同じ): R の decompose は先頭と末尾の欠測を受け付け (移動平均を通じて伝わり、季節の図の平均からは除かれる)、内部の欠測では止まります (\"time series contains internal NAs\")。forecast の thetaf は季節の周期がなければ欠測値のまま計算し (ets はフィルタで飛ばし、傾きはその値を除き、警告 \"1 missing value deleted\" を出す。末尾の欠測では予測値は短くした系列と同じで、区間は違う)、季節の周期があると止まります (\"missing values in object\")。tseries の pp.test は末尾の欠測 1 つを受け付け (回帰はその行を除き、n − 1・分散の割る数・det(X'X) の n はそれを含む長さ)、ほかでは止まります (\"missing value where TRUE/FALSE needed\")。1.47.0 から rStats.js も同じです (1e-13 まで一致。thetaf は R の最適化の精度 1e-5 まで)。以前はこれらの関数で欠測値を拒んでいました (D0812)。thetaf の下で R の ets が失敗する所 (最初の値が欠測: \"No model able to be fitted\") では rStats.js は当てはめます (D1242)。experiments/fuzz1351-na-ts.R (1.43.0)、experiments/w147/w1num2/03-end-missing.R、experiments/w147/w1num2/03b-thetaf-alpha.R (1.47.0)。"
       },
       "functions": [
         "decompose",
@@ -340,26 +340,39 @@
         "paths": [],
         "urls": []
       },
-      "classification": "design-choice",
+      "classification": "matched",
       "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "experiments/w147/w1num2/03-end-missing.txt",
+        "experiments/w147/w1num2/03b-thetaf-alpha.txt",
+        "test/endMissing147.test.ts",
+        "test/fuzz1351-na-ts.test.ts"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-11"
+        "date": "2026-12-18"
       },
       "notes": "",
       "tags": [
         "area:time-series",
+        "pkg:forecast",
         "pkg:tseries",
+        "topic:intervals",
         "topic:missing"
-      ]
+      ],
+      "tagEdits": {
+        "remove": [
+          "topic:convergence",
+          "topic:output"
+        ]
+      }
     },
     {
       "id": "D1444",
@@ -374,46 +387,65 @@
           "全般"
         ]
       },
-      "version": null,
+      "version": "1.47.0",
       "text": {
-        "en": "- **na.interp with several missing values, or one at an end** (`naInterp`, `tsclean`, `nsdiffs`; 1.43.0, unresolved):\n  with one missing value inside the series rStats.js's interpolation agrees with forecast's, but with three in a row,\n  three apart or one at an end it is up to 1e-3 relative from it, and `tsclean` (which replaces outliers found on the\n  interpolated series) and `nsdiffs` (whose seasonal strength comes from it) can then decide otherwise (a value\n  replaced or not; 0 or 1 seasonal difference). Not explained from R's outputs. experiments/fuzz1351-na-ts.R (1.43.0).",
-        "ja": "- **欠測が複数、または端にある na.interp** (`naInterp`・`tsclean`・`nsdiffs`、1.43.0、未解明): 系列の内部に欠測が 1 つなら\n  rStats.js の補間は forecast と一致しますが、3 つ連続・3 つ離れて・端に 1 つでは相対 1e-3 まで違い、補間した系列で外れ値を探す\n  `tsclean` と、そこから季節性の強さを求める `nsdiffs` は判断が分かれることがあります (値を置き換えるかどうか、季節差分 0 か 1 か)。\n  R の出力からは説明できていません。experiments/fuzz1351-na-ts.R (1.43.0)。"
+        "en": "- **na.interp with missing values on series of even length** (`naInterp`, `tsclean`, `tsoutliers`, `nsdiffs`; 1.43.0, resolved in 1.47.0): forecast's na.interp fills the missing values by a regression (Fourier terms K = min(5, floor(m/2)) and a time polynomial of degree min(6, max(1, floor(n/10)))), takes the seasonal component of the robust stl (s.window 11) of that filling, interpolates the seasonally adjusted series linearly and adds the seasonal component back, and falls back to the linear interpolation when the result leaves [min - r/2, max + r/2] of the observed values (r their range); with at most two periods observed it interpolates linearly. Checked step by step on R's output, rStats.js does the same (1.47.0: the degree at least 1, a cycle position never observed counted 0 as R's prediction from a rank-deficient fit, the range check, the observed values kept as given). The remaining difference is R's stl: on some series of even length its robustness scale is a wrong order statistic of |remainder| at some passes (D0800, R Bugzilla 19370; on the regression filling of a 48-value series of the fixture 3 (s_25 + s_18) at the first pass where 6 median is 3 (s_24 + s_25)), so na.interp, and tsclean and nsdiffs through it, can differ by up to 1e-3 relative there; on series of odd length they agree to 1e-12. Also in 1.47.0: tsoutliers' passes work on the series interpolated by the pass before (the outliers and the missing values), so that a second pass can find outliers where the first found none, and its replacements are the last interpolated values, as forecast's; nsdiffs keeps the missing values in place (it dropped them, which moved the later values to other seasons). experiments/fuzz1351-na-ts.R (1.43.0), experiments/w147/w1num2/02-nainterp-steps.R, 02b-nainterp-cases.R, 02c-tsoutliers.R, 02d-nainterp-range.R, 02e-even-fill.R (1.47.0).",
+        "ja": "- **偶数の長さの系列の欠測と na.interp** (`naInterp`・`tsclean`・`tsoutliers`・`nsdiffs`、1.43.0。1.47.0 で解明): forecast の na.interp は欠測を回帰 (Fourier の項 K = min(5, floor(m/2)) と次数 min(6, max(1, floor(n/10))) の時間の多項式) で埋め、その系列の頑健な stl (s.window 11) の季節成分を取り、季節調整した系列を線形補間して季節成分を戻します。結果が観測値の [最小 - r/2, 最大 + r/2] (r は範囲) を出るときは線形補間を使い、観測が 2 周期以下なら線形補間です。R の出力で 1 段ずつ確かめ、rStats.js も同じにしました (1.47.0: 次数は 1 以上、一度も観測のない周期の位置は R の階数落ちの当てはめの予測と同じく 0 と数える、範囲の検査、観測値はそのまま)。残る違いは R の stl です。偶数の長さの一部の系列で、頑健化の尺度が一部の反復で |残差| の違う順序統計量になり (D0800、R Bugzilla 19370。フィクスチャの 48 個の系列の回帰の埋めでは、1 回目の反復で 6 × 中央値 = 3 (s_24 + s_25) のところ 3 (s_25 + s_18))、na.interp と、それを使う tsclean と nsdiffs は相対 1e-3 まで違うことがあります。奇数の長さの系列では 1e-12 まで一致します。1.47.0 ではほかに、tsoutliers の各反復を前の反復が補間した系列 (外れ値と欠測) で行うようにし (最初の反復で外れ値がなくても 2 回目で見つかることがある)、置き換えの値は最後に補間した値にしました (forecast と同じ)。nsdiffs は欠測をその位置に残します (以前は除いていたので、後の値が別の季節にずれていた)。experiments/fuzz1351-na-ts.R (1.43.0)、experiments/w147/w1num2/02-nainterp-steps.R・02b-nainterp-cases.R・02c-tsoutliers.R・02d-nainterp-range.R・02e-even-fill.R (1.47.0)。"
       },
       "functions": [
         "naInterp",
         "nsdiffs",
-        "tsclean"
+        "tsclean",
+        "tsoutliers"
       ],
       "rFunctions": [],
       "links": {
         "paths": [],
         "urls": []
       },
-      "classification": "note",
+      "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R's stl robustness scale (D0800, confirmed by an outside reading of R's source and reported as R Bugzilla 19370), shown here on the regression filling: the implied scale of R's stl weights is 3 (s_25 + s_18) at pass 1 (experiments/w147/w1num2/02b-nainterp-cases.txt); with R's own filling and the true median rStats.js agrees on every odd-length series"
       },
-      "reports": [],
+      "reports": [
+        "R002"
+      ],
       "evidence": [
-        "experiments/na143-chatgpt-answer.md"
+        "experiments/na143-chatgpt-answer.md",
+        "experiments/w147/w1num2/02-nainterp-steps.txt",
+        "experiments/w147/w1num2/02b-nainterp-cases.txt",
+        "experiments/w147/w1num2/02c-tsoutliers.txt",
+        "experiments/w147/w1num2/02d-nainterp-range.txt",
+        "experiments/w147/w1num2/02e-even-fill.txt",
+        "test/naInterp147.test.ts",
+        "test/fuzz1351-na-ts.test.ts"
       ],
-      "followUp": [
-        "The procedure from the outside reader (experiments/na143-chatgpt-answer.md, item 1): a regression start (Fourier terms and a time polynomial), robust MSTL, linear interpolation of the seasonally adjusted series, a range check that falls back to linear interpolation. To implement and compare with R in a later version."
-      ],
+      "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-11"
+        "date": "2026-12-18"
       },
       "notes": "",
       "tags": [
         "area:time-series",
+        "pkg:base-r",
         "pkg:forecast",
         "pkg:outliers",
         "topic:missing"
-      ]
+      ],
+      "tagEdits": {
+        "add": [
+          "pkg:base-r"
+        ],
+        "remove": [
+          "topic:degenerate",
+          "topic:large",
+          "topic:validation"
+        ]
+      }
     },
     {
       "id": "D1446",
@@ -3471,41 +3503,49 @@
           "乱数"
         ]
       },
-      "version": "1.35.1",
+      "version": "1.47.0",
       "text": {
-        "en": "- **ksmooth with a missing value** (`ksmooth`, 1.43.0): R's `ksmooth` gives NA at the evaluation points from some\n  point on (it sorts x with the NA last) and values before it; rStats.js leaves out the pairs with a missing x or y\n  (the grid still spans every x that is not missing, as R's `range(x)`), so that its values are those of the complete\n  pairs. experiments/fuzz1351-na-vec.R (1.43.0).",
-        "ja": "- **欠測値のある ksmooth** (`ksmooth`、1.43.0): R の `ksmooth` は、ある評価点から先が NA になり (NA を最後に並べて x を\n  整列するため)、その手前は値を返します。rStats.js は x か y が欠けた組を除きます (評価点の範囲は R の `range(x)` と同じく、\n  欠けていないすべての x から取ります)。値は欠けていない組だけの値になります。experiments/fuzz1351-na-vec.R (1.43.0)。"
+        "en": "- **ksmooth with a missing value** (`ksmooth`; 1.43.0, revised in 1.47.0): R's `ksmooth` gives NA at the evaluation points whose kernel window holds the x of a missing y; since 1.47.0 rStats.js does the same (before, it left the pair out). A missing x R sorts last and then counts its pair's y at the upper evaluation points: the box kernel's averages there include it (x = c(1, 2.5, 3, NA, 5, ...), bandwidth 1: 5.5 at 12.5 for 7.7 of the other pairs, the mean of 7.7 and the 3.3 whose x is missing) and the normal kernel gives NA there; with `n.points` R stops (\"'from' must be a finite number\", from range(x)). rStats.js leaves out a pair with a missing x (its grid spans the x that are not missing). experiments/fuzz1351-na-vec.R (1.43.0), experiments/w147/w1num2/05-ksmooth.R (1.47.0).",
+        "ja": "- **欠測値のある ksmooth** (`ksmooth`、1.43.0。1.47.0 で見直し): R の `ksmooth` は、欠測の y の x を核の窓に含む評価点で NA を返します。1.47.0 から rStats.js も同じです (以前はその組を除いていました)。欠測の x は R では最後に並べられ、その組の y が上側の評価点で数えられます。箱型の核ではそこの平均にその y が入り (x = c(1, 2.5, 3, NA, 5, ...)、bandwidth 1 で、12.5 の値がほかの組では 7.7 のところ 5.5。7.7 と x が欠測の 3.3 の平均)、正規の核ではそこが NA です。`n.points` では R は止まります (\"'from' must be a finite number\"。range(x) から)。rStats.js は x が欠測の組を除きます (評価点の格子は欠測でない x にわたる)。experiments/fuzz1351-na-vec.R (1.43.0)、experiments/w147/w1num2/05-ksmooth.R (1.47.0)。"
       },
       "functions": [
-        "ksmooth",
-        "mean"
+        "ksmooth"
       ],
       "rFunctions": [],
       "links": {
         "paths": [],
         "urls": []
       },
-      "classification": "design-choice",
+      "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
+        "verdict": "suspected",
         "basis": ""
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "experiments/w147/w1num2/05-ksmooth.txt",
+        "test/smooth130ksmooth.test.ts",
+        "test/fuzz1351-na-vec.test.ts"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-11"
+        "date": "2026-12-18"
       },
       "notes": "",
       "tags": [
-        "area:descriptive-statistics",
         "area:smoothing",
         "pkg:base-r",
         "topic:missing"
-      ]
+      ],
+      "tagEdits": {
+        "remove": [
+          "topic:r-version",
+          "topic:validation"
+        ]
+      }
     },
     {
       "id": "D1432",
@@ -3616,10 +3656,10 @@
           "乱数"
         ]
       },
-      "version": "1.35.1",
+      "version": "1.47.0",
       "text": {
-        "en": "- **geeglm's per-row fields** (`geeglm`, `geePredict`; 1.43.0): `fittedValues`, `linearPredictors`, `residuals` and\n  `pearsonResiduals` have one value per input row, NaN at the rows left out, whatever `naAction` (as R's na.exclude);\n  geepack's fitted values under na.omit have the rows used only. (The fields were documented so before naAction.)\n  experiments/fuzz1351-na-model.R (1.43.0).",
-        "ja": "- **geeglm の行ごとのフィールド** (`geeglm`・`geePredict`、1.43.0): `fittedValues`・`linearPredictors`・`residuals`・\n  `pearsonResiduals` は `naAction` によらず入力の行ごとに 1 つで、除いた行は NaN です (R の na.exclude と同じ)。geepack の\n  na.omit での当てはめ値は使った行だけです (このフィールドは naAction より前からこう文書にしてある)。\n  experiments/fuzz1351-na-model.R (1.43.0)。"
+        "en": "- **geeglm's per-row fields** (`geeglm`, `geePredict`; 1.43.0, as geepack's since 1.47.0): `fittedValues`, `linearPredictors`, `residuals` and `pearsonResiduals` have one value per row of the model frame (the input rows without a missing value, the rows of weight 0 included), as geepack's fitted values under na.omit; `geePredict` without new data (and `naResid`) pads them with NaN at the rows left out under `naAction: \"exclude\"`, as R's fitted() of a na.exclude fit. Before 1.47.0 they had one value per input row, NaN at the rows left out, whatever `naAction`. experiments/fuzz1351-na-model.R (1.43.0; compared from 1.47.0).",
+        "ja": "- **geeglm の行ごとのフィールド** (`geeglm`・`geePredict`、1.43.0。1.47.0 から geepack と同じ): `fittedValues`・`linearPredictors`・`residuals`・`pearsonResiduals` はモデルフレームの行 (欠測値のない入力の行。重み 0 の行を含む) ごとに 1 つで、na.omit での geepack の当てはめ値と同じです。新しいデータなしの `geePredict` (と `naResid`) は、`naAction: \"exclude\"` のとき除いた行を NaN で埋めます (R の na.exclude の当てはめの fitted() と同じ)。1.47.0 より前は `naAction` によらず入力の行ごとに 1 つで、除いた行は NaN でした。experiments/fuzz1351-na-model.R (1.43.0。1.47.0 から照合)。"
       },
       "functions": [
         "geePredict",
@@ -3630,25 +3670,30 @@
         "paths": [],
         "urls": []
       },
-      "classification": "design-choice",
+      "classification": "matched",
       "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "experiments/fuzz1351-na-model.R",
+        "test/fuzz1351-na-model.test.ts",
+        "test/gee.test.ts"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-11"
+        "date": "2026-12-18"
       },
       "notes": "",
       "tags": [
         "area:regression",
         "pkg:geepack",
-        "topic:missing"
+        "topic:missing",
+        "topic:weights"
       ]
     },
     {
@@ -6393,6 +6438,63 @@
         "area:distributions",
         "pkg:base-r"
       ]
+    },
+    {
+      "id": "D1502",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **`dnbinom` with a size far beyond x and mu** (`dnbinom`; 1.47.0): `dnbinom(1e100, size = 1e300, mu = 1e100, log = TRUE)` is +4.9999999999999995e-101 in R, which is not the logarithm of a probability (it is positive); the negative binomial with size 1e200 times x is the Poisson to O(x^2 / size) = 1e-100, and rStats.js gives dpois's -116.04819318290696 (before 1.47.0 -3.6e34). experiments/w147/w1/01-batch.R.",
+        "ja": "- **size が x と mu よりはるかに大きい `dnbinom`** (`dnbinom`、1.47.0): `dnbinom(1e100, size = 1e300, mu = 1e100, log = TRUE)` は R では +4.9999999999999995e-101 で、確率の対数ではありません (正の値)。size が x の 1e200 倍の負の二項分布は O(x^2 / size) = 1e-100 まで Poisson 分布で、rStats.js は dpois の -116.04819318290696 を返します (1.47.0 より前は -3.6e34)。experiments/w147/w1/01-batch.R。"
+      },
+      "functions": [
+        "dnbinom"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w1/01-batch.txt",
+        "experiments/w147/w1num2/c8-batch.mts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "pkg:base-r",
+        "topic:overflow",
+        "topic:tail"
+      ],
+      "tagEdits": {
+        "add": [
+          "pkg:base-r",
+          "topic:tail"
+        ]
+      }
     },
     {
       "id": "D0476",
@@ -9943,6 +10045,69 @@
         "topic:scale",
         "topic:weights"
       ]
+    },
+    {
+      "id": "D1500",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Generalized linear models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "一般化線形モデル"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **`glmConfint`'s limits checked to be roots of the profile** (`glmConfint`; 1.47.0): every limit is checked: the profile is recomputed at the root found and must reach the cutoff (to 1e-4). In the tests' comparisons with R 30 limits had been returned where the computed profile only jumped over the cutoff: on separated or saturated binomial data (and a quasi-separated logit fit) the likelihood ratio statistic stays 0 up to where the fits leave the double range, and the limit was that point (745.14, where exp(-eta) underflows, or up to 2e13); rStats.js now gives an infinite limit there. Where restricted fits from other starts reach other maxima, so that the computed profile jumps over the cutoff (cauchit fits, the inverse Gaussian with the log link, separated poisson data far out: -4.7e14 with z -2.14 at the cutoff -1.96), the limit is NaN (as D0470). For an exact fit with an estimated dispersion (residuals of rounding size, a dispersion of 1e-31) the deviance cannot resolve the profile; rStats.js gives the Wald limits, which the profile's tend to as the interval shrinks. R's confint gives the ends of its grid or of its spline there, or fails. experiments/w147/w1num2/log.md (item 7), experiments/w147/w1num2/c7-profile.mts.",
+        "ja": "- **プロファイルの根であることを確かめた `glmConfint` の限界** (`glmConfint`、1.47.0): すべての限界について、見つけた根でプロファイルを計算し直し、それが閾値に届くこと (1e-4 まで) を確かめます。R との照合の試験では、計算したプロファイルが閾値を飛び越えただけの所を 30 個の限界として返していました。分離した、または飽和した二項のデータ (と準分離したロジットの当てはめ) では、尤度比の統計量は当てはめが倍精度の範囲を出るまで 0 のままで、限界はその点でした (exp(-eta) がアンダーフローする 745.14、または 2e13 まで)。rStats.js はそこで無限大の限界を返すようになりました。制約した当てはめが別の出発点から別の極大に達して、計算したプロファイルが閾値を飛び越える所 (cauchit の当てはめ、log リンクの逆ガウス、遠くの分離した poisson のデータ: 閾値 -1.96 で z -2.14 の -4.7e14) では NaN です (D0470 と同じ)。分散を推定する完全な当てはめ (残差が丸めの大きさ、分散 1e-31) では逸脱度がプロファイルを分解できないので、区間が縮むときプロファイルの限界が近づく Wald の限界を返します。R の confint はそこで格子かスプラインの端を返すか、失敗します。experiments/w147/w1num2/log.md (項目 7)、experiments/w147/w1num2/c7-profile.mts。"
+      },
+      "functions": [
+        "glmConfint"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "test/glmConfint.test.ts",
+        "test/fuzz135-models.test.ts",
+        "test/degenerate134-models.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:intervals",
+        "topic:overflow"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:convergence",
+          "topic:degenerate"
+        ],
+        "remove": [
+          "topic:validation"
+        ]
+      }
     },
     {
       "id": "D0515",

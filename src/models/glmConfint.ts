@@ -164,7 +164,11 @@ export function scoreStatistic(x: number[][], r: number[], v: number[], intercep
 /**
  * Profile likelihood confidence intervals for the coefficients of a generalized linear model (NaN for aliased
  * columns, for a limit that the profile does not reach, and for one beyond where its fits can be computed in double
- * precision, as with prior weights far below 1 under a fixed dispersion), for a `glm` fit. Equivalent to R's `confint()`. With
+ * precision, as with prior weights far below 1 under a fixed dispersion), for a `glm` fit. Every limit is checked to be
+ * a root of the profile (1.47.0): where the profile is flat up to where its fits leave the double range (separated or
+ * saturated binomial data) the limit is infinite; where the computed profile jumps over the cutoff (restricted fits
+ * that reach other maxima) NaN; for an exact fit (an estimated dispersion of rounding residue) the Wald limit, which
+ * the profile's tends to. Equivalent to R's `confint()`. With
  * the exact solutions of the profile equations, where R interpolates a spline through a grid of profile points (and
  * is up to about 5e-4 standard errors from them).
  *
@@ -238,6 +242,13 @@ export function glmConfint(
   piv.forEach((k, m) => (se[cols[k]!] = summary.stdError[m]!));
   const xFull = model.x.map((r) => cols.map((j) => r[j]!));
   const eta0 = full.fit.eta;
+  // an exact fit: an estimated dispersion, a response given as a vector and fitted to 1e-12 of its size (see limitAt)
+  const yv = model.yGiven;
+  const exactFit = !makeFamily(model.familySpec).fixedDispersion && yv.length > 0 && typeof yv[0] === "number" && (() => {
+    let big = 0, res = 0;
+    (yv as number[]).forEach((y, i) => { big = Math.max(big, Math.abs(y)); res = Math.max(res, Math.abs(y - full.fit.mu[i]!)); });
+    return res <= 1e-12 * big;
+  })();
 
   // the coefficients of the last restricted fit of each coefficient's profile, a start where the fit's linear
   // predictor is not one (a refit from it failed, BUG-models-4)
@@ -328,17 +339,32 @@ export function glmConfint(
       if (!unconverged) throw err;
       root = NaN;
     }
-    // With prior weights far below 1 under a fixed dispersion (zScale > 0) the cutoff is 2^zScale times farther out
-    // on the profile (weights of 1e-10: z = 2.6e5, a deviance change of 6.6e10). There the restricted fits leave the
-    // double range (fitted means of 1e-44 next to 1e10) and the least squares steps cancel (as R's, which stops with
-    // an error): the iterations stop at points that are no maximum, whose deviances jump, and the root finder ends at
-    // such a jump (-116.7 for the intercept of experiments/w147/w1num/c1-confint, where the limit is near -8.7e8). A
-    // root is kept only where the profile reaches the cutoff there (to 1e-6), else the limit is NaN: it lies beyond
-    // where the profile can be computed. (Not for the other fits: their profiles stay near the estimate, and the
-    // degenerate ones of the comparisons with R, flat or reached by fits that depend on their starts, are kept as before)
-    if (zScale > 0 && !unconverged && Number.isFinite(root)) {
+    // Every root is checked (1.47.0): the profile is recomputed there and must reach the cutoff (to 1e-4, the precision of
+    // the score statistic of fits converged by the deviance rule). Where it does not, the bracket held a jump of the
+    // computed profile rather than a root (experiments/w147/w1num2/log.md, item 7: 30 such limits in the tests'
+    // comparisons with R had been returned as roots):
+    // - an exact fit (an estimated dispersion of rounding residue, the residuals 1e-12 of the response or less, and an
+    //   interval below 1e-8 of the estimate): the deviance cannot resolve the profile, whose limits tend to the Wald
+    //   ones as the interval shrinks: b_j + c se_j;
+    // - a flat profile (z at the "root" below 1% of the cutoff: the likelihood does not change there, as on separated
+    //   or saturated binomial data, where the estimate is where the iterations stopped): the profile does not reach the
+    //   cutoff before its fits leave the double range, so the limit is infinite (were up to 2e13);
+    // - otherwise (restricted fits that reach other maxima from other starts, or fail, so that z jumps over the cutoff:
+    //   cauchit and inverse Gaussian fits, separated poisson fits far out) NaN, a limit the profile does not give, as
+    //   for the fits that fail (D0470).
+    // With prior weights far below 1 under a fixed dispersion (zScale > 0; 1.47.0's first batch, D1495) the cutoff is
+    // 2^zScale times farther out (weights of 1e-10: z = 2.6e5, a deviance change of 6.6e10), where the restricted fits
+    // leave the double range and stop at points that are no maximum (-116.7 for the intercept of
+    // experiments/w147/w1num/c1-confint, whose limit is near -8.7e8): checked to 1e-6, and a miss is NaN there (the limit
+    // lies beyond where the profile can be computed)
+    if (!unconverged && Number.isFinite(root)) {
       const zr = zStat(j, root);
-      if (!(Math.abs(zr - c) <= 1e-6 * Math.abs(c))) return NaN;
+      const tol = zScale > 0 ? 1e-6 : 1e-4;
+      if (!(Math.abs(zr - c) <= tol * Math.abs(c))) {
+        if (exactFit && Math.abs(c) * se[j]! <= 1e-8 * Math.max(1, Math.abs(B[j]!))) return B[j]! + c * se[j]!;
+        if (zScale === 0 && Math.abs(zr) <= 0.01 * Math.abs(c)) return dir * Infinity;
+        return NaN;
+      }
     }
     return unconverged ? NaN : root;
   };

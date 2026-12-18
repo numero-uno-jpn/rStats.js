@@ -2860,9 +2860,9 @@
     "ja": "少なくとも 2 周期分そろった数値の季節性のある時系列。"
   },
   "decompose#summary": {
-    "hash": "f709008c8efd",
-    "en": "Classical seasonal decomposition by moving averages (stats' `decompose()`). `start` is the position (1..frequency)\nof the first observation in the cycle; `figure` starts at that position, as R's.\nEquivalent to R's `decompose()`.",
-    "ja": "移動平均による古典的な季節分解です (stats の `decompose()`)。`start` は周期内の最初の観測値の位置 (1..frequency) です。`figure` は R と同じくその位置から始まります。\nR の `decompose()` と同等です。"
+    "hash": "d355a04f8074",
+    "en": "Classical seasonal decomposition by moving averages (stats' `decompose()`). `start` is the position (1..frequency)\nof the first observation in the cycle; `figure` starts at that position, as R's. Missing values at the start or the\nend of the series are accepted, as R's (they propagate through the moving average and are left out of the figure's\nmeans; 1.47.0); an internal one is R's error.\nEquivalent to R's `decompose()`.",
+    "ja": "移動平均による古典的な季節分解です (stats の `decompose()`)。`start` は周期内の最初の観測値の位置 (1..frequency) です。`figure` は R と同じくその位置から始まります。系列の先頭や末尾の欠測値は R と同じく受け付けます (移動平均を通じて伝わり、季節の図の平均からは除かれます。1.47.0)。内部の欠測値は R のエラーです。\nR の `decompose()` と同等です。"
   },
   "dfKernel#@example": {
     "hash": "f2167be5edf2",
@@ -3540,9 +3540,9 @@
     "ja": "欠測値を補間する数値の時系列です。"
   },
   "naInterp#summary": {
-    "hash": "d71749a8d37f",
-    "en": "Interpolation of missing values (forecast's `na.interp()`): linear for non-seasonal series (or at most two periods\nobserved); for seasonal series the seasonal component of a robust mstl of a first filling (lm on Fourier terms K =\nmin(5, floor(m/2)) and a polynomial of degree min(6, floor(n/10))), the seasonally adjusted series interpolated\nlinearly.\nEquivalent to `forecast::na.interp()` in R. A frequency of 0 or below is an error (R's ts()).",
-    "ja": "欠測値の補間です (forecast の `na.interp()`): 非季節系列 (または観測された周期が 2 以下) では線形補間します。季節系列では、最初に補完した系列に対するロバストな mstl の季節成分を使用します (Fourier 項 K = min(5, floor(m/2)) と次数 min(6, floor(n/10)) の多項式による lm)。季節調整済み系列は線形補間します。\nR の `forecast::na.interp()` と同等です。0 以下の frequency はエラーです (R の ts())。"
+    "hash": "c5ee40563777",
+    "en": "Interpolation of missing values (forecast's `na.interp()`): linear for non-seasonal series (or at most two periods\nobserved), the ends constant; for seasonal series the seasonal component of a robust mstl (stl with s.window 11) of a\nfirst filling (lm on Fourier terms K = min(5, floor(m/2)) and a polynomial of degree min(6, max(1, floor(n/10))); a\nterm the observed values do not determine counts 0, as R's prediction from a rank-deficient fit), the seasonally\nadjusted series interpolated linearly; when that leaves [min - r/2, max + r/2] of the observed values (r their\nrange) the linear interpolation instead. The same values as forecast's (1.47.0: the steps checked one by one on R's\noutput, experiments/w147/w1num2/02-nainterp-steps.R and 02d; the degree, the rank-deficient fit and the range check\nadded) but where R's stl takes a wrong order statistic for its robustness weights on series of even length (D0800,\nD1444: up to 1e-3 relative).\nEquivalent to `forecast::na.interp()` in R. A frequency of 0 or below is an error (R's ts()).",
+    "ja": "欠測値の補間です (forecast の `na.interp()`): 非季節系列 (または観測された周期が 2 以下) では線形補間し、端は一定にします。季節系列では、最初に補完した系列 (Fourier 項 K = min(5, floor(m/2)) と次数 min(6, max(1, floor(n/10))) の多項式による lm。観測値で決まらない項は、R の階数落ちの当てはめの予測と同じく 0 と数えます) のロバストな mstl (s.window 11 の stl) の季節成分を使い、季節調整済み系列を線形補間します。その結果が観測値の [min - r/2, max + r/2] (r はその範囲) を出るときは、代わりに線形補間を使います。forecast と同じ値です (1.47.0: 各段を R の出力で 1 つずつ確かめました。experiments/w147/w1num2/02-nainterp-steps.R と 02d。次数、階数落ちの当てはめ、範囲の検査を追加) が、偶数の長さの系列で R の stl が頑健化の重みに違う順序統計量をとる所では違います (D0800、D1444: 相対 1e-3 まで)。\nR の `forecast::na.interp()` と同等です。0 以下の frequency はエラーです (R の ts())。"
   },
   "naive#@param options": {
     "hash": "1dba8ba21ae9",
@@ -3690,9 +3690,9 @@
     "ja": "時系列の数値の観測値です。"
   },
   "ppTest#summary": {
-    "hash": "3046b0ce8302",
-    "en": "The Phillips-Perron test (tseries' `pp.test()`): y_t on 1, t, y_{t-1}; Phillips and Perron's closed forms with\ndet(X'X) (log 8), type \"Z(alpha)\" (default, as R) or \"Z(t_alpha)\", truncation lag trunc(4 (n/100)^0.25) (`lshort`)\nor trunc(12 (n/100)^0.25); p from Fuller's n(rho - 1) or tau_tau table at n - 1; \"explosive\" gives 1 - p.\nEquivalent to `tseries::pp.test()` in R.",
-    "ja": "Phillips-Perron 検定です (tseries の `pp.test()`): y_t を 1、t、y_{t-1} に回帰します。det(X'X) を用いた Phillips と Perron の閉形式 (log 8) により、\"Z(alpha)\" (既定、R と同じ) または \"Z(t_alpha)\" を計算します。打ち切りラグは trunc(4 (n/100)^0.25) (`lshort`) または trunc(12 (n/100)^0.25) です。p 値は n - 1 における Fuller の n(rho - 1) または tau_tau 表から求めます。\"explosive\" の場合は 1 - p です。\nR の `tseries::pp.test()` と同等です。"
+    "hash": "3bfb0b78149c",
+    "en": "The Phillips-Perron test (tseries' `pp.test()`): y_t on 1, t, y_{t-1}; Phillips and Perron's closed forms with\ndet(X'X) (log 8), type \"Z(alpha)\" (default, as R) or \"Z(t_alpha)\", truncation lag trunc(4 (n/100)^0.25) (`lshort`)\nor trunc(12 (n/100)^0.25); p from Fuller's n(rho - 1) or tau_tau table at n - 1; \"explosive\" gives 1 - p. One missing\nvalue at the end is accepted, as tseries': its regression row is left out and n is the length (1.47.0); other\nmissing values are an error, as R's.\nEquivalent to `tseries::pp.test()` in R.",
+    "ja": "Phillips-Perron 検定です (tseries の `pp.test()`): y_t を 1、t、y_{t-1} に回帰します。det(X'X) を用いた Phillips と Perron の閉形式 (log 8) により、\"Z(alpha)\" (既定、R と同じ) または \"Z(t_alpha)\" を計算します。打ち切りラグは trunc(4 (n/100)^0.25) (`lshort`) または trunc(12 (n/100)^0.25) です。p 値は n - 1 における Fuller の n(rho - 1) または tau_tau 表から求めます。\"explosive\" の場合は 1 - p です。末尾の欠測値 1 つは tseries と同じく受け付けます: その回帰の行を除き、n は長さです (1.47.0)。ほかの欠測値は R と同じくエラーです。\nR の `tseries::pp.test()` と同等です。"
   },
   "predictAr#@param fit": {
     "hash": "233e94b0c8b4",
@@ -4060,9 +4060,9 @@
     "ja": "数値の時系列の観測値です。"
   },
   "thetaf#summary": {
-    "hash": "8af27b5edeb4",
-    "en": "The theta method (forecast's `thetaf()`): a seasonality test |r_m| > qnorm(0.95) sqrt((1 + 2 sum_{i<m} r_i^2)/n), a\nmultiplicative decompose when seasonal, ses by MSE, mean = ses mean + b/2 (h - 1 + 1/alpha - (1 - alpha)^n / alpha)\nwith b the slope of lm(y ~ t), reseasonalised. Departs from R when seasonal: the interval bounds are reseasonalised\n(R adds the adjusted-scale width to the reseasonalised mean) and the residuals are y - fitted (R's are on the\nadjusted scale); the user's decision, log 91-92.\nEquivalent to `forecast::thetaf()` in R.",
-    "ja": "theta 法です (forecast の `thetaf()`): 季節性検定 |r_m| > qnorm(0.95) sqrt((1 + 2 sum_{i<m} r_i^2)/n)、季節性がある場合は乗法分解、MSE による ses を行います。平均は ses mean + b/2 (h - 1 + 1/alpha - (1 - alpha)^n / alpha) で、b は lm(y ~ t) の傾きです。季節成分を再適用します。季節性がある場合は R と異なります。区間の上下限も季節成分を再適用します (R は調整済み尺度の幅を季節成分を再適用した平均に加えます)。残差は y - fitted です (R の残差は調整済み尺度)。ユーザーの決定については log 91-92 を参照してください。\nR の `forecast::thetaf()` と同等です。"
+    "hash": "d7432c41a5cc",
+    "en": "The theta method (forecast's `thetaf()`): a seasonality test |r_m| > qnorm(0.95) sqrt((1 + 2 sum_{i<m} r_i^2)/n), a\nmultiplicative decompose when seasonal, ses by MSE, mean = ses mean + b/2 (h - 1 + 1/alpha - (1 - alpha)^n / alpha)\nwith b the slope of lm(y ~ t), reseasonalised. Departs from R when seasonal: the interval bounds are reseasonalised\n(R adds the adjusted-scale width to the reseasonalised mean) and the residuals are y - fitted (R's are on the\nadjusted scale); the user's decision, log 91-92. Missing values are accepted without a seasonal period (ets skips them,\nthe slope leaves them out, with R's warning \"n missing values deleted\"; 1.47.0), an error with one, as R's.\nEquivalent to `forecast::thetaf()` in R.",
+    "ja": "theta 法です (forecast の `thetaf()`): 季節性検定 |r_m| > qnorm(0.95) sqrt((1 + 2 sum_{i<m} r_i^2)/n)、季節性がある場合は乗法分解、MSE による ses を行います。平均は ses mean + b/2 (h - 1 + 1/alpha - (1 - alpha)^n / alpha) で、b は lm(y ~ t) の傾きです。季節成分を再適用します。季節性がある場合は R と異なります。区間の上下限も季節成分を再適用します (R は調整済み尺度の幅を季節成分を再適用した平均に加えます)。残差は y - fitted です (R の残差は調整済み尺度)。ユーザーの決定については log 91-92 を参照してください。季節の周期がなければ欠測値を受け付け (ets はそれを飛ばし、傾きはそれを除き、R の警告 \"n missing values deleted\" が付きます。1.47.0)、季節の周期があると R と同じくエラーです。\nR の `forecast::thetaf()` と同等です。"
   },
   "trendcycle#@param dec": {
     "hash": "c81719aa4bf1",
@@ -4190,9 +4190,9 @@
     "ja": "外れ値を調べる数値の時系列です。"
   },
   "tsoutliers#summary": {
-    "hash": "1137c4c4e9b6",
-    "en": "Outliers and their replacements (forecast's `tsoutliers()`): the remainder of seasadj(robust mstl) minus supsmu where the\nstrength of seasonality of the robust mstl is at least 0.6 (else x minus supsmu), points outside [Q1 - 3 IQR, Q3 + 3 IQR], replaced by na.interp with them removed; `iterate` passes\n(default 2; below 1 one pass, as R), the union of the flags.\nEquivalent to `forecast::tsoutliers()` in R. As forecast, fewer than two observed values with missing ones are an error,\nas is a frequency of 0 or below (R's ts()).",
-    "ja": "外れ値とその置換値です (forecast の `tsoutliers()`): ロバストな mstl の季節性の強さが 0.6 以上なら seasadj(ロバストな mstl) から supsmu を差し引いた残差 (0.6 未満なら x から supsmu を差し引いた値) を求め、[Q1 - 3 IQR, Q3 + 3 IQR] の範囲外の点を検出します。検出点を除いて na.interp で置換します。`iterate` 回 (既定 2 回。1 未満は、R と同じく 1 回) の反復で得られたフラグの和集合を返します。\nR の `forecast::tsoutliers()` と同等です。forecast と同じく、欠測値があって観測値が 2 つ未満の場合はエラーで、0 以下の frequency もエラーです (R の ts())。"
+    "hash": "81da81c93e71",
+    "en": "Outliers and their replacements (forecast's `tsoutliers()`): the remainder of seasadj(robust mstl) minus supsmu where the\nstrength of seasonality of the robust mstl is at least 0.6 (else x minus supsmu), points outside [Q1 - 3 IQR, Q3 + 3 IQR], replaced by na.interp with them removed; `iterate` passes\n(default 2; below 1 one pass, as R), the union of the flags. Each pass works on the series of the pass before with the\noutliers found and the missing values interpolated, as forecast's (1.47.0; with missing values a second pass can\nfind outliers where the first found none).\nEquivalent to `forecast::tsoutliers()` in R. As forecast, fewer than two observed values with missing ones are an error,\nas is a frequency of 0 or below (R's ts()).",
+    "ja": "外れ値とその置換値です (forecast の `tsoutliers()`): ロバストな mstl の季節性の強さが 0.6 以上なら seasadj(ロバストな mstl) から supsmu を差し引いた残差 (0.6 未満なら x から supsmu を差し引いた値) を求め、[Q1 - 3 IQR, Q3 + 3 IQR] の範囲外の点を検出します。検出点を除いて na.interp で置換します。`iterate` 回 (既定 2 回。1 未満は、R と同じく 1 回) の反復で得られたフラグの和集合を返します。各反復は、前の反復の系列に、見つけた外れ値と欠測値を補間したものを使います。forecast と同じです (1.47.0。欠測値があると、1 回目に外れ値がなくても 2 回目で見つかることがあります)。\nR の `forecast::tsoutliers()` と同等です。forecast と同じく、欠測値があって観測値が 2 つ未満の場合はエラーで、0 以下の frequency もエラーです (R の ts())。"
   },
   "tsoutliers.index#summary": {
     "hash": "7a6277499f33",

@@ -98,3 +98,37 @@ describe("glmConfint with the prior weights scaled by a common factor", () => {
     }
   });
 });
+
+describe("glmConfint: every limit a root of the profile (1.47.0, D1500)", () => {
+  it("a flat profile (separated data) gives an infinite limit; the other limits are roots as before", () => {
+    // y = 0, 0, 0, 1, 1, 1 on x = 1..6: the slope's upper limit was 745.14 (where exp(-eta) underflows), z 0 there
+    const sep = glmConfint(glm("y ~ x", { y: [0, 0, 0, 1, 1, 1], x: [1, 2, 3, 4, 5, 6] }, { family: "binomial" }));
+    expect(sep.upper[1]).toBe(Infinity);
+    expect(sep.lower[1]).toBeCloseTo(0.7352983031544068, 12);
+    const quasi = glmConfint(glm("y ~ x", { y: [0, 0, 0, 1, 1, 1], x: [1, 2, 3, 3, 4, 5] }, { family: "binomial" }));
+    expect(quasi.lower[0]).toBe(-Infinity);
+    expect(quasi.upper[1]).toBe(Infinity);
+    // an ordinary fit: unchanged (the TSDoc example's limits)
+    const f = glmConfint(glm([1, 2, 3, 4, 5, 6], [0, 0, 1, 0, 1, 1], { family: "binomial" }));
+    expect(f.lower[0]).toBeCloseTo(-15.124, 2);
+    expect(f.upper[1]).toBeCloseTo(4.1592, 3);
+  });
+  it("an exact fit: the Wald limits (the deviance cannot resolve the profile)", () => {
+    const x = [1, 2, 3, 4, 5, 6];
+    const fit = glm("y ~ x", { y: [2, 2, 2, 2, 2, 2], x }, { family: "Gamma" });
+    const c = glmConfint(fit);
+    // symmetric about the estimate of the converged fit (to rounding), the half-width 1.96 standard errors of rounding
+    // residue (were 1.39e-17 and 3.70e-17 about 3.67e-17, z -2 and 3.27 there)
+    const mid = (c.lower[1]! + c.upper[1]!) / 2, half = (c.upper[1]! - c.lower[1]!) / 2;
+    expect(half > 0 && half < 1e-15).toBe(true);
+    expect(Math.abs(mid - fit.coefficients[1]!)).toBeLessThan(1e-15);
+    expect(c.upper[0]! - c.lower[0]!).toBeLessThan(1e-14);
+  });
+  it("a jump of the computed profile over the cutoff gives NaN (separated poisson data far out)", () => {
+    const c = glmConfint(glm("y ~ x", { y: [0, 0, 0, 0, 0, 3], x: [1, 2, 3, 4, 5, 6] }, { family: "poisson" }));
+    // were -4.7e14 and 8.2e13, where z is -2.14 and 1.27 for the cutoffs -1.96 and 1.96
+    expect(c.lower[0]).toBeNaN();
+    expect(c.upper[1]).toBeNaN();
+    expect(c.lower[1]).toBeCloseTo(0.7355939413096605, 10);
+  });
+});
