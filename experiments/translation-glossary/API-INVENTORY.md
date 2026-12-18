@@ -71,3 +71,20 @@ All 247 equal-value cases were inspected sufficiently to identify the equality a
 - The earlier 16 files were previously checked for missing Japanese values and their record counts are retained from the prior work log. A final uniform rerun across all 27 files remains a quality task; do not overstate this inventory as a fresh identical validator run on all files.
 - Presence of a Japanese string does not establish translation quality. Semantic review must compare the Japanese text with the English text in context.
 - Code examples and literal identifiers must remain unchanged where appropriate. A simplistic English/Japanese equality check will produce false positives.
+
+
+## Uniform full-directory validation (all 27 files)
+
+A second pass fetched and parsed all 27 JSON files in three bounded batches, using the same checks for each record:
+- `en` and `ja` are present, non-empty strings;
+- the sorted multiset of protected tokens matches between languages. The token pattern covers `⟦codeN⟧`, `{@link ...}`, and inline-code spans.
+
+Results:
+- Files parsed: 27 / 27.
+- Records checked: 12,201 / 12,201.
+- Missing/empty `en`: 0.
+- Missing/empty `ja`: 0.
+- Protected-token parity: 12,200 / 12,201.
+- The sole mismatch is `meta-analysis.json` → `MetaResult.studlab#summary`. English says “Study labels in the same order as TE and seTE; omitted when not supplied.” without inline-code delimiters around `TE` and `seTE`; Japanese says “`TE` と `seTE` と同じ順序の研究ラベルです。指定しない場合はありません。” and formats the identifiers as inline code. No identifier was lost or altered, but the formatting parity rule in `docs/ja/api/TRANSLATING.md` is not met. Treat this as a documented formatting exception/candidate for a separate translation correction; do not silently edit the API translation as part of this glossary task.
+
+Equal `en`/`ja` values were found in multiple files, but their protected-token content is preserved (examples/code snippets and literal identifiers). Equality is not itself an untranslated-description defect.
