@@ -1856,3 +1856,12 @@ No new concepts were added because the selected source-label inventory does not 
 
 Reviewed `src/models/glmAnova.ts` in detail. Documented the sequential one-fit table (formula terms added in order, factor/interaction columns grouped) versus multi-fit model comparison; same-response, same-prior-weight, same-family/link/variance requirements; nested-pair-only likelihood tests; the separate negative-binomial comparison path when theta is estimated; and the distinct Chisq/LRT, F, Rao score, and Cp columns. Corrected the `fStatistic` glossary definition so an F reference distribution is not conflated with a classical mean-square ratio: GLM F tests use a dispersion-scaled deviance difference per numerator df. No locale strings or runtime files were changed.
 
+### Follow-up consistency and execution checks
+
+After the residual/influence and GLM deviance batches, performed a fresh JSON parse and structural recount: 248 primary entries, 8 language codes, 49 source variants, no duplicate IDs, no duplicate primary term keys, no duplicate variant keys, no primary/variant overlap, and no missing definitions, contexts, or language values. All 248 entries remain correctly marked `transcribed-not-independently-reviewed`.
+
+Corrected a stale count typo in `PROCEDURE.md`: the label concepts are 82 (63 explicit English labels + 19 selected identity-fallback labels), not 72. Updated its semantic-audit index and immediate next actions to include the new audits and current validation requirements.
+
+Attempted to obtain a real checkout for executable validation, but the execution environment cannot resolve GitHub (network/DNS unavailable), and the archive download route was not accessible. Consequently `validate.mjs`, TypeScript, and project tests remain unexecuted; no passing status is claimed. This limitation does not invalidate the JSON parse and custom structural recount above, but it prevents claiming repository-level executable validation.
+
+The branch comparison against `chatgpt/w147-c1` reports 632 commits ahead / 3 behind, with merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`. The compared file set consists only of the glossary/documentation and experiment files in this branch; no runtime source, locale dictionary, API translation JSON, generated file, or test file appears in the cumulative diff.
