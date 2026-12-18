@@ -6,7 +6,7 @@ The package-wide review is recorded in [api-coverage-audit.md](./api-coverage-au
 
 ## What is covered now
 
-The current YAML bibliography contains 579 records: 152 imported records and 427 rStats.js-specific records. This is an inventory count, not a claim that every record has been re-verified in the current audit. The earlier documented additions included three preserved clean-room method papers, eight original random-number/SVD algorithm papers, and 131 method/algorithm sources identified during the initial public-API audit. The current sections cover:
+The current YAML bibliography contains 588 records: 151 imported records and 437 rStats.js-specific records. This is an inventory count, not a claim that every record has been re-verified in the current audit. The earlier documented additions included three preserved clean-room method papers, eight original random-number/SVD algorithm papers, and 131 method/algorithm sources identified during the initial public-API audit. The current sections cover:
 
 - 2×2 contingency tables and McNemar tests
 - propensity-score matching and inverse-probability weighting
@@ -38,7 +38,7 @@ These three papers have now been added as `dufey2020`, `zou2013`, and `obuchowsk
 
 ## Current function-level coverage and important boundary
 
-The crosswalk now contains all 923 function records from the current catalogue: 755 functions have verified reference links (1,569 links), 51 remain `needs-method-review`, and 117 I/O, formatting, locale, data-wrangling, plot-data, or general-purpose matrix utility functions are `not-statistical-method`. The 755 mapped functions are only the verified subset; the remaining 51 statistical functions are deliberately not filled by inference. Fifteen general-purpose functions in `src/linalg/ops.ts` and `src/linalg/basic.ts` (element-wise arithmetic, matrix construction/manipulation, sequence generation, and general matrix products) were separately reviewed and classified as non-statistical utilities; this classification does not assert a statistical-method citation. Core triangular solves and matrix norms are instead linked to their numerical source routines. The normalized JSON index has been regenerated from the YAML and API map: all 579 records have unique IDs, 484 records carry API backlinks, and all 1,569 API-map links resolve. The index counts 450 DOI, 105 PMID, and 71 ISBN identifiers. The `thesis` record type is included in the Draft 2020-12 schema. The map is documentation data and does not add citation fields to runtime declarations or generated bindings.
+The crosswalk now contains all 923 function records from the current catalogue: 769 functions have verified reference links (1,599 links), 36 remain `needs-method-review`, and 118 I/O, formatting, locale, data-wrangling, plot-data, or general-purpose matrix utility functions are `not-statistical-method`. The 769 mapped functions are only the verified subset; the remaining 36 statistical functions are deliberately not filled by inference. Fifteen general-purpose functions in `src/linalg/ops.ts` and `src/linalg/basic.ts` (element-wise arithmetic, matrix construction/manipulation, sequence generation, and general matrix products) were separately reviewed and classified as non-statistical utilities; this classification does not assert a statistical-method citation. Core triangular solves and matrix norms are instead linked to their numerical source routines. The normalized JSON index has been regenerated from the YAML and API map: all 588 records have unique IDs, 495 records carry API backlinks, and all 1,599 API-map links resolve. The index counts 459 DOI, 105 PMID, and 71 ISBN identifiers. The `thesis` record type is included in the Draft 2020-12 schema. The map is documentation data and does not add citation fields to runtime declarations or generated bindings.
 
 A later coverage pass should compare the exported API inventory with the bibliography, identify:
 - methods with a direct primary-paper citation;
@@ -70,6 +70,10 @@ The remaining three functions in the mixed-model catalogue are now linked: `coxm
 ## Distribution summaries and multivariate classification sources added in the current audit
 
 `distSummary` now links the three Johnson–Kotz distribution handbooks for the continuous and discrete distribution families it summarizes, plus QUADPACK for the numerical central-moment integration branches. `covWt` links the official R `stats::cov.wt` manual for the normalized-weight, unbiased and ML scaling semantics. `naiveBayes` and `naiveBayesPredict` link Domingos & Pazzani (1997) and Zhang (2004) for the conditional-independence classifier and its optimality conditions, including Gaussian predictors. `asDist` and `cov2cor` are classified as deterministic data/matrix conversions rather than independent statistical methods.
+
+## Bradley–Terry, quasi-variance, log-linear and negative-binomial sources added in the current audit
+
+The regression pass added primary and software references for Bradley–Terry paired comparisons and its PQL random-effects branch (Bradley & Terry, 1952; Turner & Firth, 2012; Breslow & Clayton, 1993), quasi-variances and their approximation-error bounds (Firth, 2003; Firth & De Menezes, 2004), hierarchical log-linear/IPF fitting and contingency-table diagnostics (Haberman, 1972/1973; Deming & Stephan, 1940; Bishop, Fienberg & Holland, 1975), and negative-binomial count regression and theta estimation (Cameron & Trivedi, 1986; Lawless, 1987; Venables & Ripley, 2002). The duplicate `venables2002_book` record was merged into `venables_ripley2002_book`, preserving its MASS/nnet documentation link and avoiding two records for the same edition.
 
 ## Adding or correcting a record
 
