@@ -2131,7 +2131,8 @@
       "evidence": [
         "src/random/rng.ts",
         "src/random/mt.ts",
-        "src/random/lecuyer.ts"
+        "src/random/lecuyer.ts",
+        "src/random/continuous.ts"
       ]
     },
     {
@@ -2192,7 +2193,8 @@
       "evidence": [
         "src/random/rng.ts",
         "src/random/mt.ts",
-        "src/random/lecuyer.ts"
+        "src/random/lecuyer.ts",
+        "src/random/continuous.ts"
       ]
     },
     {
@@ -2381,7 +2383,8 @@
       "evidence": [
         "src/random/rng.ts",
         "src/random/mt.ts",
-        "src/random/lecuyer.ts"
+        "src/random/lecuyer.ts",
+        "src/random/continuous.ts"
       ]
     },
     {
@@ -2406,7 +2409,8 @@
       "evidence": [
         "src/random/rng.ts",
         "src/random/mt.ts",
-        "src/random/lecuyer.ts"
+        "src/random/lecuyer.ts",
+        "src/random/continuous.ts"
       ]
     },
     {
@@ -2657,7 +2661,8 @@
       "evidence": [
         "src/random/rng.ts",
         "src/random/mt.ts",
-        "src/random/lecuyer.ts"
+        "src/random/lecuyer.ts",
+        "src/random/continuous.ts"
       ]
     },
     {
@@ -2682,7 +2687,8 @@
       "evidence": [
         "src/random/rng.ts",
         "src/random/mt.ts",
-        "src/random/lecuyer.ts"
+        "src/random/lecuyer.ts",
+        "src/random/continuous.ts"
       ]
     },
     {
@@ -2717,7 +2723,8 @@
       "evidence": [
         "src/random/rng.ts",
         "src/random/mt.ts",
-        "src/random/lecuyer.ts"
+        "src/random/lecuyer.ts",
+        "src/random/sample.ts"
       ]
     },
     {
@@ -6230,7 +6237,7 @@
         {
           "id": "lapack3120_source",
           "role": "software-lineage",
-          "appliesTo": "LAPACK 3.12.0 dgetf2/dgetrs factorisation and solve path"
+          "appliesTo": "LAPACK 3.12.0 dgetf2 factorisation used to form the determinant"
         }
       ],
       "evidence": [
@@ -6248,7 +6255,7 @@
         {
           "id": "lapack3120_source",
           "role": "software-lineage",
-          "appliesTo": "LAPACK 3.12.0 dgetf2/dgetrs factorisation and solve path"
+          "appliesTo": "LAPACK 3.12.0 dgetf2 factorisation used to form the determinant"
         }
       ],
       "evidence": [
@@ -6409,11 +6416,6 @@
           "id": "lapack1999_book",
           "role": "algorithm-or-method-source",
           "appliesTo": "LAPACK dgetrf partial-pivoting path"
-        },
-        {
-          "id": "lapack3121_source",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "independently written partial-pivoting LU; follows dgetrf pivot/multiplier conventions, not a source port"
         }
       ],
       "evidence": [
@@ -6802,7 +6804,7 @@
         {
           "id": "lapack3120_source",
           "role": "software-lineage",
-          "appliesTo": "LAPACK 3.12.0 dgetf2/dgetrs factorisation and solve path"
+          "appliesTo": "LAPACK 3.12.0 dgetf2 factorisation and dgetrs solve"
         }
       ],
       "evidence": [
