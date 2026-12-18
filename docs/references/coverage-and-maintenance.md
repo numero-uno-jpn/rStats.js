@@ -2,11 +2,11 @@
 
 ## Public API coverage audit
 
-The package-wide review is recorded in [api-coverage-audit.md](./api-coverage-audit.md). It enumerates the root entry and all 17 statistical subpaths, separates statistical methods from I/O/formatting/locale utilities, records the historical export-inventory count with its version limitation, and lists method families that still need primary-source verification. Do not treat topical coverage as a per-function citation mapping.
+The package-wide review is recorded in [api-coverage-audit.md](./api-coverage-audit.md). The current rStats-CS catalogue supplies 923 function records, and [api-reference-map.json](./api-reference-map.json) provides a function-level crosswalk. The map separates verified links from pending review and non-statistical utilities; do not treat a topical reference as a per-function citation.
 
 ## What is covered now
 
-The imported ReactiveStat bibliography has 152 records in 35 topical sections. Sixty-two rStats.js-specific records are now included (three method papers from preserved research notes, eight original random-number/SVD algorithm papers, and 51 further method/algorithm sources identified during the public-API audit), for 214 records total. The current sections cover:
+The imported ReactiveStat bibliography has 152 records in 35 topical sections. Eighty rStats.js-specific records are now included (three method papers from preserved research notes, eight original random-number/SVD algorithm papers, and 69 further method/algorithm sources identified during the public-API audit), for 232 records total. The current sections cover:
 
 - 2×2 contingency tables and McNemar tests
 - propensity-score matching and inverse-probability weighting
@@ -34,11 +34,11 @@ The clean-room research files already identify at least the following primary pa
 2. Zou (2013), DOI 10.1177/0962280211402548 — repeated-measures Bland–Altman limits of agreement.
 3. Obuchowski & McClish (1997), *Statistics in Medicine*, 16, 1529–1542 — ROC variance and covariance.
 
-These three papers have now been added as `dufey2020`, `zou2013`, and `obuchowski1997`, with DOI/PMID links and method-specific notes. The public-API audit subsequently added sources for multiple-testing procedures, Loader's binomial probability algorithm, optimal 1-D clustering, class-interval styles, mixed-model inference, optimization, numerical integration, time-series algorithms, and Cox frailty models. Existing records such as `passing1983`, `bland1986`, `bland1999`, and `delong1988` should be cross-checked rather than duplicated.
+These three papers have now been added as `dufey2020`, `zou2013`, and `obuchowski1997`, with DOI/PMID links and method-specific notes. The public-API audit subsequently added sources for multiple-testing procedures, Loader's binomial probability algorithm, optimal 1-D clustering, class-interval styles, mixed-model inference, optimization, numerical integration, time-series algorithms, Cox frailty models, matrix factorizations, special-function software lineage, interpolation, ODE methods, post-hoc tests, and generalized-Q meta-analysis. Existing records such as `passing1983`, `bland1986`, `bland1999`, and `delong1988` should be cross-checked rather than duplicated.
 
-## Important boundary: method-to-API coverage is still not exhaustive
+## Current function-level coverage and important boundary
 
-The public-API audit now includes an entry-point and method-family map in `api-coverage-audit.md`, plus source-to-paper links for identified algorithms in `clean-room-algorithms.md`. It does not yet add citation fields to function metadata, generated bindings, or public API declarations, nor does it claim one verified citation per exported function/overload.
+The crosswalk now contains all 923 function records from the current catalogue: 84 functions have verified reference links (160 links), 814 remain `needs-method-review`, and 25 I/O/format/locale functions are `not-statistical-method`. The 84 mapped functions are only the verified subset; the remaining 814 are deliberately not filled by inference. The map is documentation data and does not add citation fields to runtime declarations or generated bindings.
 
 A later coverage pass should compare the exported API inventory with the bibliography, identify:
 - methods with a direct primary-paper citation;
@@ -61,4 +61,12 @@ For each new or corrected record:
 
 ## Provenance
 
-The initial `references.yaml` was copied from `numero-uno-jpn/ReactiveStat` at source revision represented by blob `01989c12bbfb55159600a72f167026915a6cd396`. The import preserves the original text and record IDs. New rStats.js-specific material is kept in separate files until the bibliography's schema and API relationship are designed.
+The initial `references.yaml` was copied from `numero-uno-jpn/ReactiveStat` at source revision represented by blob `01989c12bbfb55159600a72f167026915a6cd396`. The import preserves the original record IDs and annotations. `references-index.json` is the normalized machine lookup layer; `api-reference-map.json` stores only verified API relationships and explicit pending states. Both JSON datasets have accompanying Draft 2020-12 schemas.
+
+## Data maintenance rules
+
+- Keep `references.yaml` and `references-index.json` synchronized; the YAML carries Japanese method notes, while the JSON index is the API-facing normalized record.
+- Never reuse a bibliography ID for a different work. Before adding an ID, check the entire YAML key set for duplicates; merge alternate DOI resolver URLs into the existing record when they identify the same work.
+- Every API link must cite a real implementation source file and state its exact scope in `appliesTo`. A paper for one option must not be presented as support for every option or overload.
+- Preserve uncertainty: use `needs-method-review` until the algorithm and bibliographic record have both been checked. Do not infer a reference from a function name or a nearby topic.
+- Verify bibliographic facts against publisher, DOI registry, PubMed, official standards/library documentation, or the issuing institution; use software commit URLs only when the implementation comment names that exact source revision.
