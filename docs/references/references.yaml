@@ -8789,3 +8789,140 @@ references:
       PubMed: "https://pubmed.ncbi.nlm.nih.gov/9330425/"
     note_ja: |
       <p>連続診断検査の ROC 曲線に対する平滑化ノンパラメトリック推定法を提案した原著。src/htest/smoothRoc.ts の kernel-density smoothing の方法論的根拠。</p>
+
+  # ─── 傾向スコア・重み付け・媒介分析 ───────────────────────────
+
+  austin2009:
+    type: article
+    authors: [Austin PC]
+    year: 2009
+    title: "Balance diagnostics for comparing the distribution of baseline covariates between treatment groups in propensity-score matched samples"
+    journal: "Statistics in Medicine"
+    volume: 28
+    issue: 25
+    pages: "3083-3107"
+    doi: "10.1002/sim.3697"
+    pmid: 19757444
+    links:
+      DOI: "https://doi.org/10.1002/sim.3697"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/19757444/"
+      Publisher: "https://onlinelibrary.wiley.com/doi/10.1002/sim.3697"
+      PMC: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3472075/"
+    note_ja: |
+      <p>傾向スコアマッチング後の共変量バランス診断を論じ、標準化差や分散比など、標本サイズに左右される有意差検定に代わる診断指標を扱う。src/causal/balance.ts の balTab と tableOneSmd の連続変数の標準化差・分散比の方法論的背景。カテゴリ変数の多水準標準化差の式そのものは Yang & Dalton (2012) を参照。</p>
+
+  yang_dalton2012:
+    type: report
+    authors: [Yang D, Dalton JE]
+    year: 2012
+    title: "A unified approach to measuring the effect size between two groups using SAS"
+    publisher: "SAS Global Forum"
+    issue: "335-2012"
+    links:
+      Official PDF: "https://support.sas.com/resources/papers/proceedings12/335-2012.pdf"
+    note_ja: |
+      <p>連続変数とカテゴリ変数の群間標準化差を定義し、カテゴリ変数では多項共分散行列を用いる効果量を示す。src/causal/balance.ts の tableOneSmd と balTab のカテゴリ変数の標準化差（多水準では sqrt(d' S^-1 d)）の直接的な根拠。</p>
+
+  bauer_curran2005:
+    type: article
+    authors: [Bauer DJ, Curran PJ]
+    year: 2005
+    title: "Probing Interactions in Fixed and Multilevel Regression: Inferential and Graphical Techniques"
+    journal: "Multivariate Behavioral Research"
+    volume: 40
+    issue: 3
+    pages: "373-400"
+    doi: "10.1207/s15327906mbr4003_5"
+    pmid: 26794689
+    links:
+      DOI: "https://doi.org/10.1207/s15327906mbr4003_5"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/26794689/"
+      Publisher: "https://www.tandfonline.com/doi/abs/10.1207/s15327906mbr4003_5"
+    note_ja: |
+      <p>交互作用を含む回帰モデルの単純傾斜検定と Johnson–Neyman 法を整理し、条件付き効果の区間を求める式を示す。src/causal/moderation.ts の simSlopes と johnsonNeyman の固定効果モデルにおける方法論的根拠。ここでの引用は実装が対応する lm / glm の単純傾斜・Johnson–Neyman 計算に限る。</p>
+
+  hayes2015:
+    type: article
+    authors: [Hayes AF]
+    year: 2015
+    title: "An Index and Test of Linear Moderated Mediation"
+    journal: "Multivariate Behavioral Research"
+    volume: 50
+    issue: 1
+    pages: "1-22"
+    doi: "10.1080/00273171.2014.962683"
+    pmid: 26609740
+    links:
+      DOI: "https://doi.org/10.1080/00273171.2014.962683"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/26609740/"
+      Publisher: "https://www.tandfonline.com/doi/full/10.1080/00273171.2014.962683"
+    note_ja: |
+      <p>線形媒介モデルにおいて間接効果とモデレーターの関係を表す index of moderated mediation とその区間検定を提案する。src/causal/mediationProcedures.ts の moderatedMediation が返す高低モデレーター値での ACME 差（method = "monteCarlo"）の理論的根拠。method = "mediate" は既存 mediate 関数への委譲であり、本論文をその全シミュレーション手順の出典とはしない。</p>
+
+  mackinnon_lockwood_williams2004:
+    type: article
+    authors: [MacKinnon DP, Lockwood CM, Williams J]
+    year: 2004
+    title: "Confidence Limits for the Indirect Effect: Distribution of the Product and Resampling Methods"
+    journal: "Multivariate Behavioral Research"
+    volume: 39
+    issue: 1
+    pages: "99-128"
+    doi: "10.1207/s15327906mbr3901_4"
+    pmid: 20157642
+    links:
+      DOI: "https://doi.org/10.1207/s15327906mbr3901_4"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/20157642/"
+      PMC: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2821115/"
+      Publisher: "https://www.tandfonline.com/doi/full/10.1207/s15327906mbr3901_4"
+    note_ja: |
+      <p>間接効果の積の分布と再標本化による信頼区間を比較し、係数の正規近似に基づく区間と Monte Carlo 法を評価する。src/causal/mediationProcedures.ts の mediationMonteCarlo における係数分布から a*b を生成する方法の根拠。実装の type-7 分位点という区間端点規則までは本論文の引用範囲に含めない。</p>
+
+  sobel1982:
+    type: book_chapter
+    authors: [Sobel ME]
+    year: 1982
+    title: "Asymptotic Confidence Intervals for Indirect Effects in Structural Equation Models"
+    publication:
+      containerTitle: "Sociological Methodology"
+      publisher: "Jossey-Bass"
+      volume: 13
+      pages: "290-312"
+    doi: "10.2307/270723"
+    links:
+      DOI: "https://doi.org/10.2307/270723"
+      JSTOR: "https://www.jstor.org/stable/270723"
+    note_ja: |
+      <p>構造方程式モデルの間接効果に対する漸近的な標準誤差と信頼区間を扱う章。src/causal/mediationProcedures.ts の sobelTest が用いる積 ab のデルタ法による標準誤差と正規近似の方法論的出典。実装の独立な二モデルの係数に対する分散式に適用範囲を限定する。</p>
+
+  cole_hernan2008:
+    type: article
+    authors: [Cole SR, Hernán MA]
+    year: 2008
+    title: "Constructing Inverse Probability Weights for Marginal Structural Models"
+    journal: "American Journal of Epidemiology"
+    volume: 168
+    issue: 6
+    pages: "656-664"
+    doi: "10.1093/aje/kwn164"
+    pmid: 18682488
+    links:
+      DOI: "https://doi.org/10.1093/aje/kwn164"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/18682488/"
+      PMC: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2732954/"
+      Publisher: "https://academic.oup.com/aje/article/168/6/656/88658"
+    note_ja: |
+      <p>周辺構造モデルの逆確率重みの構成と、バイアス・精度のトレードオフに対処する重みの truncation を解説する。src/causal/weightit.ts の trimWeights が極端な重みを切り詰める実務的背景。実装固有の type-3 分位点、対象群の選択、winsorisation の細かな仕様をこの論文が定義しているとは主張しない。</p>
+
+  kish1965_book:
+    type: book
+    authors: [Kish L]
+    year: 1965
+    title: "Survey Sampling"
+    publisher: "John Wiley & Sons"
+    isbn: "0-471-48900-X"
+    links:
+      Google Books: "https://books.google.com/books?id=yoppAAAAMAAJ"
+      CiNii: "https://ci.nii.ac.jp/ncid/BA07220290"
+    note_ja: |
+      <p>不等確率抽出・重み付けによる標本効率の低下を扱う標準的な標本調査法の専門書。Kish の有効標本サイズ (sum(w)^2 / sum(w^2)) の出典として src/causal/weightit.ts の weightSummary に対応する。これは重みのばらつきに基づく指標であり、層化・クラスター化や重みとアウトカムの相関を考慮した完全な分散推定量ではない。</p>
