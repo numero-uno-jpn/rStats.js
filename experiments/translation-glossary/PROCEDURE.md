@@ -161,3 +161,22 @@ The glossary now includes 29 test/procedure names from `FormatLocale.terms`. Bef
 - Avoid overclaiming assumptions or interpretation. For example, rank tests are not automatically tests of medians without additional distribution-shape/location-shift assumptions.
 - Keep canonical names (e.g. Box-Ljung / Ljung-Box) and locale-specific naming choices as exact transcriptions, with notes when names differ.
 - The current 29 entries are definition-backed summaries but still `transcribed-not-independently-reviewed`; do not mark them reviewed solely because the English definition is plausible.
+
+
+## 12. Reproducible validator
+
+A Node.js validator is available at `experiments/translation-glossary/validate.mjs`. From the repository root, run:
+
+```sh
+node experiments/translation-glossary/validate.mjs
+```
+
+It uses the repository's TypeScript compiler API to read static locale dictionaries and checks:
+- glossary JSON syntax, unique IDs, non-empty definitions/context/language values;
+- exact source-value equality for all glossary entries across the eight languages;
+- placeholder parity in glossary translations;
+- identical seven-locale key sets for `FormatLocale.terms` and non-English `FormatLocale.labels`;
+- every `docs/ja/api/*.json` file parses and has non-empty English/Japanese descriptions;
+- protected-token parity for API descriptions, with the one documented `MetaResult.studlab#summary` formatting exception.
+
+The script is documentation/experiment tooling only and does not modify source files. If the source maps or API descriptions change, review any new validation failures rather than weakening checks or adding exceptions without evidence.
