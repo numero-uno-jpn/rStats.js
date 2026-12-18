@@ -50,7 +50,7 @@ The historical inventory is still useful evidence that the public surface is muc
 
 ## Verified bibliography additions made in this audit
 
-Forty-six new records were added to `references.yaml` during this audit after checking source citations and bibliographic metadata against authoritative publisher, DOI registry, PubMed, university repository, R manual, or original-report pages. The seven records that close the clearest source-comment omissions are:
+Fifty-one new records were added to `references.yaml` during this audit after checking source citations and bibliographic metadata against authoritative publisher, DOI registry, PubMed, university repository, R manual, or original-report pages. The seven records that close the clearest source-comment omissions are:
 
 | Record ID | Source | Public API / implementation relevance |
 |---|---|---|
@@ -72,9 +72,9 @@ The next 39 new records close further gaps found in public source comments and a
 - **Robust and quantile regression:** `huber1981_book`, `hampel1986_book`, `koenker_bassett1978`, `portnoy_koenker1997`.
 - **Survival regression:** `efron1977`, `breslow1974`, `andersen_gill1982`.
 - **Causal inference and weighting:** `imai_keele_tingley2010`, `imai_ratkovic2014`, `graham_pinto_egel2012`, `hainmueller2012`, `li_morgan_zaslavsky2018`.
-- **Meta-analysis and smoothing:** `imhof1961`, `harville1977`, `green_silverman1994_book`.
+- **Meta-analysis and smoothing:** `imhof1961`, `harville1977`, `green_silverman1994_book`, `jackson2013`, `ruecker2012`, `white_barrett_jackson_higgins2012`, `ruecker_schwarzer2015`, `ruecker_petropoulou_schwarzer2020`.
 
-The three preserved clean-room method papers (Dufey 2020, Zou 2013, Obuchowski & McClish 1997) and eight original random-number/SVD papers remain in the corpus. The resulting bibliography has **209 records: 152 imported records and 57 rStats.js-specific additions**.
+The three preserved clean-room method papers (Dufey 2020, Zou 2013, Obuchowski & McClish 1997) and eight original random-number/SVD papers remain in the corpus. The resulting bibliography has **214 records: 152 imported records and 62 rStats.js-specific additions**.
 
 ## Explicit coverage gaps and next references to verify
 
@@ -96,11 +96,11 @@ These are gaps in the *reference audit*, not claims that the corresponding imple
 9. **Multivariate analysis** — Ckmeans and several class-interval styles now have primary references. Verify LDA, canonical correlation, MANOVA statistics, CA/MCA, Sammon mapping, non-metric MDS, silhouette and each clustering linkage.
 10. **Smoothing and splines** — SUPSMU now has its technical report; verify LOWESS/LOESS, PPR, kernel smoothers, isotonic regression, smoothing splines and basis construction separately.
 11. **Causal inference** — CBPS, inverse probability tilting, entropy balancing, overlap weights and mediation now have method papers. Still distinguish matching algorithm/estimand, trimming, balance measures, identification assumptions and sensitivity analysis.
-12. **Meta-analysis** — Imhof (1961) and Harville (1977) now cover the generalized Q integral and variance-component background. Cross-check all `metagen`, `metabin`, `metacont`, `rma*`, network meta-analysis, robust variance, GLMM and publication-bias variants against primary sources; the broad meta-analysis section is not sufficient evidence for every estimator.
+12. **Meta-analysis** — Imhof (1961), Jackson (2013), Harville (1977), Rücker (2012), White et al. (2012), Rücker & Schwarzer (2015), and Rücker et al. (2020) now cover generalized Q intervals and key network-meta-analysis algorithms. Cross-check `metagen`, `metabin`, `metacont`, `rma*`, network meta-analysis, robust variance, GLMM and publication-bias variants against primary sources; the broad meta-analysis section is not sufficient evidence for every estimator. The source comment's `Jackson, White and Riley (2012)` author string does not match the verified White, Barrett, Jackson & Higgins (2012) paper; this attribution needs reconciliation before being treated as definitive.
 
 ## Audit status and interpretation
 
-- **Completed:** all 18 package entry points were enumerated and their functional domains classified; the main public method families were compared against the current bibliography; 46 missing source-cited references were added; the source-to-reference map was expanded for distributions, random generation, p-value adjustment, class intervals, clustering, mixed-model inference, optimization, quadrature, time series and Cox frailty; remaining gaps are recorded above.
+- **Completed:** all 18 package entry points were enumerated and their functional domains classified; the main public method families were compared against the current bibliography; 51 missing source-cited references were added; the source-to-reference map was expanded for distributions, random generation, p-value adjustment, class intervals, clustering, mixed-model inference, optimization, quadrature, time series and Cox frailty; remaining gaps are recorded above.
 - **Not claimed:** a fresh Compiler-API export inventory for version 1.46.0; a one-row-per-overload API/citation matrix; verification of every paper in the inherited 152-record bibliography; proof that every method variant has an adequate primary source.
 - **No runtime source or statistical implementation was changed.** Changes are limited to `docs/references/` on the requested branch.
 
