@@ -8569,7 +8569,7 @@
         "kind": "Exact English FormatLocale.terms key; English locale uses identity fallback."
       },
       "definition": "A statistical method for partitioning variation into components associated with model terms and residual variation, and using an appropriate reference distribution to test effects.",
-      "context": "Result-family name for analysis-of-variance tables produced by the `anova()` and `aovSummary()` model APIs; not a generic label for every test involving group means.",
+      "context": "Result-family name for sequential and model-comparison ANOVA tables returned by the `anova()` model API; do not apply this key to `aov()` or `aovSummary()` results, which carry distinct family identifiers.",
       "translations": {
         "en": "anova",
         "ja": "分散分析",
