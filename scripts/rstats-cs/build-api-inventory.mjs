@@ -251,10 +251,33 @@ function dottedParamDocs(declaration) {
     const text = (ts.getTextOfJSDocComment(tag.comment) ?? "").replace(/^\s*-\s+/, "").trim();
     if (!text) continue;
     const members = out.get(tag.name.left.text) ?? new Map();
-    if (!members.has(tag.name.right.text)) members.set(tag.name.right.text, text);
+    if (!members.has(tag.name.right.text)) members.set(tag.name.right.text, { text, defaults: true });
     out.set(tag.name.left.text, members);
   }
   return out;
+}
+/**
+ * The members an options parameter's @param text documents in the form "`member`: text" (at its start or after a
+ * sentence or clause), as `@param options \`tol\`: relative tolerance ... Default: \`1e-7\`.`: member -> its segment.
+ * Their defaults are not read (the prose may name other values, "whether the default \`ncol\` is ...").
+ */
+function proseMemberDocs(text) {
+  const out = new Map();
+  const starts = [...String(text ?? "").matchAll(/(?:^|(?<=[.;]\s+))`([A-Za-z_$][\w$]*)`:\s+/g)];
+  starts.forEach((match, index) => {
+    const end = index + 1 < starts.length ? starts[index + 1].index : text.length;
+    const segment = text.slice(match.index + match[0].length, end).trim().replace(/;$/, "").trim();
+    if (segment && !out.has(match[1])) out.set(match[1], { text: segment, defaults: false });
+  });
+  return out;
+}
+/** Whether a parameter's type (undefined and null aside) is an object record (an options bag), not an array. */
+function isRecordType(type) {
+  const members = (type.flags & ts.TypeFlags.Union) !== 0 ? type.types : [type];
+  const active = members.filter((member) => (member.flags & (ts.TypeFlags.Undefined | ts.TypeFlags.Null)) === 0);
+  return active.length > 0 && active.every((member) =>
+    (member.flags & (ts.TypeFlags.Object | ts.TypeFlags.Intersection)) !== 0 &&
+    !checker.isArrayType(member) && !checker.isTupleType(member) && member.getCallSignatures().length === 0);
 }
 /**
  * The TSDoc summary of one call signature: the first paragraph of the comment of its own declaration (an overload's
@@ -333,8 +356,9 @@ function documentedDefault(rawDescription, type) {
 }
 
 /**
- * `memberDocs` (member name -> TSDoc, from dotted @param tags) documents the members of this type's own object
- * (through unions and intersections), never those of nested objects.
+ * `memberDocs` (member name -> { text, defaults }, from the parameter's dotted @param tags and "\`member\`: text"
+ * prose) documents the members of this type's own object without TSDoc of their own (through unions and
+ * intersections), never those of nested objects; `defaults` false: no default is read from the text.
  */
 function uiTypeShape(type, location, depth = 0, ancestors = new Set(), memberDocs = undefined) {
   const flags = type.flags;
@@ -455,8 +479,10 @@ function uiTypeShape(type, location, depth = 0, ancestors = new Set(), memberDoc
           (!ts.isPropertyDeclaration(declaration) && !ts.isPropertySignature(declaration))) return [];
       const propertyType = checker.getTypeOfSymbolAtLocation(property, declaration);
       const initializer = ts.isPropertyDeclaration(declaration) ? staticLiteral(declaration.initializer) : { known: false };
-      const description = propertyDocumentation(property, declaration) || memberDocs?.get(property.getName()) || "";
-      const docDefault = documentedDefault(description, propertyType);
+      const own = propertyDocumentation(property, declaration);
+      const fromParameter = own ? undefined : memberDocs?.get(property.getName());
+      const description = own || fromParameter?.text || "";
+      const docDefault = fromParameter && !fromParameter.defaults ? { known: false } : documentedDefault(description, propertyType);
       return [{
         name: property.getName(),
         optional: (property.flags & ts.SymbolFlags.Optional) !== 0,
@@ -519,7 +545,12 @@ for (const entry of entryPoints) {
               ? (() => {
                   const literal = staticLiteral(parameterDeclaration.initializer);
                   const parameterType = checker.getTypeOfSymbolAtLocation(parameter, parameterDeclaration);
-                  const docDefault = documentedDefault(documentationFor(parameter), parameterType);
+                  // an options bag's @param text states its members' defaults ("\`naAction\`: \`"omit"\` (default)"),
+                  // never one for the bag itself (other than an object literal)
+                  const stated = documentedDefault(documentationFor(parameter), parameterType);
+                  const docDefault = isRecordType(parameterType) &&
+                    !(stated.known && stated.value !== null && typeof stated.value === "object" && !Array.isArray(stated.value))
+                    ? { known: false } : stated;
                   return {
                     ...(literal.known ? { defaultValue: literal.value } : {}),
                     ...(!literal.known && docDefault.known ? { documentedDefaultValue: docDefault.value } : {}),
@@ -529,7 +560,7 @@ for (const entry of entryPoints) {
               : {}),
             uiType: parameterDeclaration
               ? uiTypeShape(checker.getTypeOfSymbolAtLocation(parameter, parameterDeclaration), parameterDeclaration,
-                0, new Set(), memberDocs.get(parameter.getName()))
+                0, new Set(), new Map([...proseMemberDocs(documentationFor(parameter)), ...(memberDocs.get(parameter.getName()) ?? [])]))
               : { kind: "unknown", text: "unknown" },
           };
         }),

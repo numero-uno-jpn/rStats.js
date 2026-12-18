@@ -59,7 +59,6 @@
             "type": "typescript-type",
             "required": false,
             "tsType": "undefined | { k?: number; }",
-            "defaultExpression": "q.rank",
             "description": "`k`: the number of pivoted columns to project onto (an integer from 0 to `rank`). Default: `q.rank`.",
             "options": [
               {
@@ -70,21 +69,19 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "description": "the number of pivoted columns to project onto (an integer from 0 to `rank`). Default: `q.rank`.",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
+                  "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "description"
-                ]
+                }
               }
             ],
             "provenance": {
-              "defaultExpression": "tsdoc",
               "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
@@ -151,7 +148,6 @@
             "type": "typescript-type",
             "required": false,
             "tsType": "undefined | { k?: number; }",
-            "defaultExpression": "q.rank",
             "description": "`k`: the number of pivoted columns to project onto (an integer from 0 to `rank`). Default: `q.rank`.",
             "options": [
               {
@@ -162,21 +158,19 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "description": "the number of pivoted columns to project onto (an integer from 0 to `rank`). Default: `q.rank`.",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
+                  "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "description"
-                ]
+                }
               }
             ],
             "provenance": {
-              "defaultExpression": "tsdoc",
               "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
@@ -245,7 +239,6 @@
             "type": "typescript-type",
             "required": false,
             "tsType": "undefined | { k?: number; }",
-            "defaultExpression": "q.rank",
             "description": "`k`: the number of pivoted columns to project onto (an integer from 0 to `rank`). Default: `q.rank`.",
             "options": [
               {
@@ -256,21 +249,19 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "description": "the number of pivoted columns to project onto (an integer from 0 to `rank`). Default: `q.rank`.",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
+                  "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "description"
-                ]
+                }
               }
             ],
             "provenance": {
-              "defaultExpression": "tsdoc",
               "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",

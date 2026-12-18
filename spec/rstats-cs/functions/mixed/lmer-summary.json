@@ -40,7 +40,6 @@
             "type": "typescript-type",
             "required": false,
             "tsType": "LmerSummaryOptions | undefined",
-            "defaultExpression": "Satterthwaite",
             "description": "`ddf`: `\"Satterthwaite\"` (default) or `\"lme4\"`.",
             "options": [
               {
@@ -71,7 +70,6 @@
               }
             ],
             "provenance": {
-              "defaultExpression": "tsdoc",
               "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",

@@ -457,9 +457,7 @@
                 ]
               }
             ],
-            "defaultExpression": "omit",
             "provenance": {
-              "defaultExpression": "tsdoc",
               "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",

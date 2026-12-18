@@ -121,7 +121,6 @@
             "type": "typescript-type",
             "required": false,
             "tsType": "TestNaActionOptions | undefined",
-            "defaultExpression": "omit",
             "description": "`naAction`: `\"omit\"` (default) or `\"fail\"` (R's `na.action`).",
             "options": [
               {
@@ -152,7 +151,6 @@
               }
             ],
             "provenance": {
-              "defaultExpression": "tsdoc",
               "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",

@@ -52,18 +52,17 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "description": "whether the default `ncol` is the number of rows (`true`) or `min(nrow, ncol)` (`false`, the default).",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "default": "typescript",
+                  "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "description"
-                ]
+                }
               },
               {
                 "id": "ncol",
@@ -96,17 +95,16 @@
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
+                "description": "the number of columns to return, from 0 to `max(nrow, ncol)`; columns beyond the original ones are taken\nfrom `Q` (as in R). A larger `ncol` is an error (R pads zero columns).",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "verified",
+                  "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "description"
-                ]
+                }
               }
             ],
             "provenance": {
