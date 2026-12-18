@@ -5,34 +5,51 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態: 1.47.0 作業中 (2026-12-18、セッション 87 の終わり。次のセッションはここから)
+## 今の状態: 1.47.0 を「当面の完成版」にする作業中 (2026-12-18、セッション 87 の終わり。次のセッションはここから)
 
-1.47.0 = A 警告の多言語化 + B 論文の書式の結果文 (report) + C rStats Studio の 1.46.0 の確認結果 5 件 (briefs/w147/studio-feedback-1.46.0.ja.md)。
-計画 ~/.claude/plans/refactored-bouncing-cook.md (承認済み)。**Claude の token 節約が最優先: 設計・実装・訳・レビューは ChatGPT、Claude は検査と取り込みと公開だけ。**
-作業ブランチ dev/w-1.47 (手元だけ、worktree `.claude/worktrees/w147`)。記録 **experiments/w147-log.md** (セッション 87 の節に詳しく)。
-設計 briefs/w147/design-{a-warnings,b-report,c-studio}.ja.md (Choices はすべて推奨どおり)。
+**計画 briefs/w147/completion-plan.ja.md (W0〜W10)**、見直しの表 briefs/w147/completion-triage.ja.md (推奨どおりに決定)、記録
+**experiments/w147-log.md** (時系列。決定もここ)。ユーザーの決定: 範囲は誤り・文書・訳 + 理由不明の差 (UNRESOLVED) + 照合の網羅の残り
+(todo.json のオプションと値) + spec の未記入の欄 + rstats-ui、決定済みの項目はすべて見直す (表のとおり)、小さな機能 (W8) と R への報告の
+仕上げ (W9) は入れ、大きな新分野 (nlme・boot・mgcv など) は入れない、**全部まとめて 1.47.0 と rstats-ui 0.3.0 を 1 回で公開**。
 
-**済んだこと (セッション 87):**
-- B・C (② の実装) と A・C4 (① の実装) を、別の ChatGPT の会話の独立レビューの後に dev/w-1.47 に merge (B 76eb5dea、A 094294ba)。
-  レビューの所見 RB1〜RB9・RA2〜RA4・RC4-1 は確かめて直した (決定は experiments/w147/{a,b}/review-*-verified.md)。
-- 監査 (npm run warning:audit) の 1 回目で見つかったものを直した: C4 の入力の検査が 2^1000 倍の端のケースを拒む (tsEdge120)、report・translateWarning の
-  台帳 (categories・rNames・comparisons・対応表・デモの例 2 つと R の値)、vcalc の例の値、TSDoc の監査の道具 (TypeScript 6 の API、`(not run: …)` の除外)。
-- 手引き 12 章 (英日) に警告の多言語化・report・exponentiate。Studio への返事の文案 ~/.claude/plans/w147/reply-to-studio.ja.md。
-- ブランチの整理 (ユーザーの指示): chatgpt/w147-design・-review-a・-review-b・dev/check-1.35.1 (リモート)、archive/check-1.35・features-1.35 (手元) を削除。
+**作業ブランチ dev/w-1.47** (手元だけ、worktree `.claude/worktrees/w147`、先端 8c304f2d)。取り込み済み: A・B・C (1.47.0 の本体)、W0 (警告の
+カタログ: 監査で見つかった 227 種類)、W1 (誤り・数の違い: Claude と エージェント 2 回)、W2 (文書と訳、format の 6 言語の見直し、zh は半角)、
+W3 の 3 回 (UNRESOLVED 約 60 件のうち約 42 件を解決か記録、差異 D1495〜D1535)、W5 の一部 (TSDoc の説明 2 分野)。
 
-**次にやること (2026-12-18 からの計画: 1.47.0 を当面の完成版に):**
-計画 **briefs/w147/completion-plan.ja.md** (W0〜W10) と決定済みの見直しの表 briefs/w147/completion-triage.ja.md。範囲はユーザーの決定:
-誤り・文書・訳 + UNRESOLVED 50 + 網羅の残り (todo.json のオプションと値) + spec の未記入の欄 + rstats-ui、決定済みの項目はすべて見直す
-(表のとおり)、小さな機能 (W8) と R への報告の仕上げ (W9) は入れる、大きな新分野は入れない、**全部まとめて 1.47.0 と rstats-ui 0.3.0 を 1 回で**。
-- ChatGPT: ① = W0 (chatgpt/w147-a2、訳されない警告 227 種類)、② = W5 の TSDoc の説明 (chatgpt/w147-spec)、③ = W2 の文書と訳と W6 の
-  小さなもの (chatgpt/w147-docs と rstats-ui の chatgpt/ui-147)。指示書 briefs/w147/chatgpt-completion.ja.md、依頼文 experiments/w147/request-*.ja.md。
-  検査は `zsh experiments/w147/tools/check-branch.sh <ブランチ> experiments/w147/<a|spec|docs> <試験…>` (rstats-ui は別に typecheck・vitest)。
-- spec の判断の欄 (制約・条件など) は **llm-fill (claude-haiku-5.5、OpenRouter) で埋める** (ユーザーの決定 2026-12-18)。② の TSDoc を取り込んだ後に流す。
-  警告の欄と結果の欄は Claude がスクリプトで (監査で集めた警告と TypeScript の型から)。
-- Claude: W1 (誤り・数の違いを R で) → W3 (UNRESOLVED 50) → W4 (網羅) → W7・W8 の R の参照値 (イメージに statmod・sp・clubSandwich・
-  logcondens を足して新しいタグ) → W9 の文面 → 段階 4 (監査・全体の試験・Linux・独立レビュー・公開)。
-- 範囲外として残すもの (表): lme4 2.0 の共分散の構造・lsoda・omega のほかの因子法・mjca の JCA・survey の集落と層、複素数・描画・R にもないもの・
-  clm2/clmm2、非整数の y の逸脱度 (正しい式)、日付の iso の範囲外。
+**動いている / 途中のもの (次のセッションで最初に確かめる):**
+1. **W5 の道具のエージェント** (worktree `.claude/worktrees/w147num`、ブランチ dev/w147-num、土台 128b0078f)。項目 1〜8 (overload の要約・宣言の中の型の
+   説明・警告の欄 837・結果の欄 587・形の検査 84 の一覧・保留の既定値 7・"omit" の誤読・--check の 9 契約) と追加 1 (2 つ目以降の overload の引数は
+   同じ名前の @param を使う)。記録 experiments/w147/w5/log.md。**セッションが切れて止まっていたら**、dev/w147-num のコミット (5b9a7003 まで: 項目 1・2・7)
+   と記録を見て、残りの項目を新しいエージェントに頼む。終わっていたら dev/w-1.47 に merge (`git merge --no-ff dev/w147-num`)。
+2. **ChatGPT c1** (1 会話だけ、ブランチ chatgpt/w147-c1、指示書 briefs/w147/chatgpt-c1.ja.md): TSDoc の説明は済み、いまは日本語の API の訳
+   (未訳 135・stale 7) をしている。SHA が来たら `zsh experiments/w147/tools/check-branch.sh chatgpt/w147-c1 experiments/w147/c1 test/rNames.test.ts
+   test/categories.test.ts test/rIndexDoc.test.ts test/docExamples.test.ts`。通ったら dev/w-1.47 に merge し、scaffold で spec を作り直す。
+   **ChatGPT の決まり (ユーザー、2026-12-18): 1 会話ずつ。依頼文の最初に「前の会話の記憶を使わない」と書く。** 渡す文には宛先とブランチを書く。
+3. rstats-ui のブランチ chatgpt/ui-147 (③ の小さな直し・zh の句読点・訳の見直し、試験は通過) は **まだ rstats-ui の main に取り込んでいない**。
+
+**残りの作業 (W ごと):**
+- W1: 「R の規則が分からない差」(D1046・D0909 supsmu の cv・lmer の df2・mcr の TS の同順位・free1way の D0942) は外部の読み手への依頼が要る。
+  wilcox の同順位の区間 (R018: R-devel r91087。oracle/Dockerfile.rdevel で R-devel を作って照合するか、NEWS の記述から)。D0135 (omega の Heywood)、
+  tobit の numericState・arima0 の scaledFit (未判断)、rocTest の 2 曲線の dataUsage の読みやすさ、Node 24.19 の issue179・513。残したもの:
+  D1110 (設計の変更)、Bessel の振動域の遅さ、wilcox の m = n ≥ 510、glmConfint の cauchit・逆ガウスの本当の根。
+- W2 (私の分): Issue #551 (Grubbs) を DB に記録して閉じる、上流で直って公開済みのもの (R003・R008・R044・D1442・R043・R069・D0078・D0101) の追随、
+  D0616 (glm の式は今はある) の訂正、todo.json の $comment、ROADMAP の古い行。
+- W3: 未着手 6 件 (mv-2・plot-2・reg-1・reg-2・reg-3・reg-6) と未解明 2 件 (reg-4、plot-3 の offset #264)。experiments/w147/w3/log.md の続きで。
+- W4: todo.json の関数 1 (naResid)・オプション 236・値 265 を網羅の配列で R と照合 (未着手)。見直しの表の「網羅の配列に 1e±150 と多数の水準」もここ。
+- W5: 道具のエージェントの後、**llm-fill (claude-haiku-5.5、OpenRouter) で判断の欄** (制約・条件・エラーの条件など。ユーザーの決定)。
+- W6 (rstats-ui): 警告の表示 (0.3.0)、既定値を渡さない規則の未確認 108 関数、言語のファイルの分け方 (ユーザーの判断)、ui-147 の取り込み。
+- W7: special1b1 の深い点検、極端な尺度で黙って NaN の本物の残り 2 件、glm.nb の遅い交互の当てはめ、デモの読み込みのタイムアウト (一つ前の版へ)、
+  report の層の照合 (RB2)、RC4-1 (R の 17 桁の係数で厳しい照合)、D1418 (svyglm の負の二項)、D1493、「対応しない」35 件のうち入れる約 28 件 (表)。
+- W8: 決定で外した小さな機能 約 20 件 (表と計画。照合のイメージ rstats-oracle-amd64:4.6.2-w147 に statmod・sp・clubSandwich・logcondens を足した)。
+- W9: R への報告の下書き 48 件・報告のない R の誤り 54 件の文面 (送るのはユーザー)。先に ChatGPT で重複・修正済みを確かめる。
+- W10: CHANGELOG (各エージェントの changelog-lines.md: experiments/w147/{w1num,w1num2,w3,w5}/ をまとめる)、最後の監査 (`npm run warning:audit`、
+  新しい警告: thetaf の "n missing value(s) deleted" など)、全体の試験 Node 24・22、Linux、独立レビュー、版上げ、公開 (rStats.js 1.47.0 と
+  rstats-ui 0.3.0)、Studio への返事 (~/.claude/plans/w147/reply-to-studio.ja.md を最終の内容に)、ブランチの片づけ (chatgpt/w147-*・dev/w147-num・
+  worktree w147num、briefs/fit-state-fields はユーザーに聞く)。
+
+**道具と決まり:** 検査 `experiments/w147/tools/check-branch.sh` (rStats.js) と `check-ui-branch.sh` (rstats-ui)。エージェントは 1 体ずつ、worktree
+w147num で (始める前に `git -C .claude/worktrees/w147num merge --ff-only dev/w-1.47`)、終わったら dev/w-1.47 に merge。エージェントへの依頼は
+前回の依頼 (experiments/w147-log.md と各ログの冒頭) と同じ規則で。警告の台帳の行番号は目安 (前後 200 行)。
 
 ## 前の状態 (2026-12-17、セッション 86 の終わり: 1.46.0・rstats-ui 0.2.0 公開済み)
 
