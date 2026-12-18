@@ -131,3 +131,16 @@ The `studlab` result property is a list of study labels/identifiers, not a count
 ## Hodges-Lehmann estimate wording (2026-12-19)
 
 The existing Japanese API glossary already uses 「Hodges-Lehmann 推定値」 (with the eponym retained in English). This is the preferred candidate for the `differenceInPseudoMedian` label, because the current 「(疑似)中央値の差」 can imply subtracting two sample medians. The candidate table also records 「差の中央値」 as an explanatory alternative where the independent-sample context is explicit.
+
+
+## Japanese API cross-check of glossary candidates — 2026-12-19
+
+Compared five high-risk candidate items with the current Japanese API descriptions:
+
+1. `SpecResult.phase#summary` in `docs/ja/api/time-series.json` uses 「位相」, confirming that the current format label 「段階」 is the wrong semantic sense for the spectral phase angle.
+2. `BinomCIOptions.sides#summary` in `docs/ja/api/hypothesis-tests.json` explicitly glosses `right` as 「上側の限界のみ」.
+3. `oddsRatio#summary` in the same API file identifies the `midp` method as the median-unbiased estimate and mid-p exact interval from the conditional noncentral hypergeometric distribution of x11 given the margins.
+4. `BetaregResult.pseudoRSquared#summary` in `docs/ja/api/regression.json` describes the squared weighted correlation of the linear predictor and link-transformed response.
+5. `LmFormulaResult.effects#summary` in `docs/ja/api/linear-models-and-anova.json` describes the weighted-fit effects as Q'y per nonzero-weight row.
+
+The Japanese API descriptions corroborate the concept and candidate direction, but do not constitute independent native-speaker/statistical review. No API translation or locale dictionary was changed.
