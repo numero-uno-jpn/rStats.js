@@ -63,3 +63,6 @@ The glossary also includes 19 power-analysis and design labels: one- and two-sam
 
 
 The test-name coverage was further extended with 17 procedures: Mood's two-sample scale test, Tamhane T2, Quade, Page's ordered aligned-rank test, Williams trend, Kendall's concordance W, runs test, trend in proportions, exact Poisson and Poisson-rate comparison, exact conditional stratified independence, G tests, Yates-corrected Pearson chi-square, corrected Mantel-Haenszel, and one-/two-sample proportion tests. These entries distinguish the design and correction where the source label specifies one.
+
+
+Two additional distinctions are now explicit: Campbell's Pearson `N-1` chi-squared variant (scaled by `(N - 1) / N`, without continuity correction) and the exact one-sample Kolmogorov-Smirnov test. These are kept separate from the ordinary Pearson test and the exact two-sample Kolmogorov-Smirnov procedure.
