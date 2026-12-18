@@ -149,7 +149,7 @@ exports[`locale zh-Hans > a test and a model in its words 1`] = `
 "	Welch 两样本 t 检验
 
 t = 3.327, df = 14, p 值 = 0.004987
-备择假设: 真实均值之差不等于0
+备择假设: 真实的 均值之差 不等于 0
 95% 置信区间:
  0.2843  1.316
 样本估计值:
