@@ -47,6 +47,8 @@ W3 の 3 回 (UNRESOLVED 約 60 件のうち約 42 件を解決か記録、差�
   rstats-ui 0.3.0)、Studio への返事 (~/.claude/plans/w147/reply-to-studio.ja.md を最終の内容に)、ブランチの片づけ (chatgpt/w147-*・dev/w147-num・
   worktree w147num、briefs/fit-state-fields はユーザーに聞く)。
 
+**token の節約 (ユーザー、2026-12-18): 次のセッションから、ChatGPT (1 会話ずつ) と OpenRouter の claude-haiku-5.5 (使う前に費用の見込みを添えて確認) を積極的に使い、Claude のエージェントは R を流す・試験を回すなど Claude にしかできない所に絞る。**
+
 **道具と決まり:** 検査 `experiments/w147/tools/check-branch.sh` (rStats.js) と `check-ui-branch.sh` (rstats-ui)。エージェントは 1 体ずつ、worktree
 w147num で (始める前に `git -C .claude/worktrees/w147num merge --ff-only dev/w-1.47`)、終わったら dev/w-1.47 に merge。エージェントへの依頼は
 前回の依頼 (experiments/w147-log.md と各ログの冒頭) と同じ規則で。警告の台帳の行番号は目安 (前後 200 行)。
