@@ -26,7 +26,7 @@ Therefore the `terms.complete` translation cannot translate the `AliasResult.com
 
 ## Recommendation
 
-Do not add `complete` as a glossary concept. It is a property label. In a separate, narrowly scoped implementation proposal, consider adding `complete` to the labels dictionary in all locales (and English) or providing an explicit alias-result layout that labels the Complete and Partial components correctly.
+Keep the separate `completeLinkage` glossary concept for the hierarchical-clustering method value. Do not reuse it to represent the alias property label. In a separate, narrowly scoped implementation proposal, consider adding `complete` to the labels dictionary in all locales (and English) or providing an explicit alias-result layout that labels the Complete and Partial components correctly.
 
 Before changing runtime code:
 1. confirm the actual rendered `format(alias(...))` output for Japanese and the other locales in a real checkout;
@@ -36,4 +36,4 @@ Before changing runtime code:
 
 ## Scope
 
-This is a source-based static finding. No runtime file, locale dictionary, generated file, or test was changed or executed in this glossary branch. Treat it as a candidate issue until reproduced in the test environment.
+This is a source-based static finding. The glossary now includes `completeLinkage` for the hclust method value, with the same exact locale values. That does not change the alias property rendering path. No runtime file, locale dictionary, generated file, or test was changed or executed in this glossary branch. Treat the alias label issue as a candidate until reproduced in the test environment.
