@@ -147,3 +147,18 @@ The definitions for `median`, `variance`, and `number of successes` were also st
 - Number of successes is defined as a count of trials producing the designated outcome, with an explicit warning not to confuse trials and observations when one observation can contain multiple trials.
 
 These are definition-only edits; the source translations and review statuses are unchanged.
+
+
+## Core model-summary quantities refined
+
+Further definition checks tightened several commonly displayed result labels:
+- `mean` is explicitly the arithmetic average (sum divided by count).
+- `F statistic` is identified as a statistic compared with an F reference distribution, typically a ratio of mean squares in ANOVA/regression.
+- `degrees of freedom` is described as procedure-specific and linked to the reference distribution, with numerator/denominator/residual forms distinguished.
+- `RSS` is defined as squared observed-minus-fitted residuals, with model weights where applicable.
+- `deviance` is described as a model-specific likelihood-based lack-of-fit measure; the saturated-versus-fitted log-likelihood interpretation is limited to likelihood-based GLMs, with quasi-deviance noted separately.
+- `covariance` now identifies centered cross-products and product units; `correlation` distinguishes Pearson linear association from rank/monotonic coefficients.
+- `pValue` now explicitly says it is not the probability that the null hypothesis is true.
+- `numberOfEvents` is distinguished from an exposure-adjusted event rate.
+
+These definitions are intentionally general where the same display label is reused across model families. No source translation or runtime implementation changed.
