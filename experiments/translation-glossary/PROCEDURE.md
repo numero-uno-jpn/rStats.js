@@ -72,7 +72,7 @@ All entries remain transcription-only, not independently reviewed. The term-key 
 ### FormatLocale.labels
 
 - Labels are result-object property names; terms are scalar string values. These are separate maps and can use the same English spelling for different concepts.
-- The labels map can also contain different property keys with the same English display text but different meanings. For example, `frequency` is an occurrence count while `freq` is a spectral-frequency coordinate; keep these as separate concepts.
+- The labels map can also contain different property keys with the same English display text but different meanings. For example, `frequency` is an occurrence count while `freq` is a spectral-frequency coordinate; keep these as separate concepts. Likewise, `varCorr` is a random-effects variance/correlation structure while `ranef` is the group-level conditional modes/estimates; their English display text is the same, but the statistical objects differ.
 - The generic formatter resolves object property names through labels and scalar strings through terms.
 - English-only keys may fall back to their English spelling; translation-only keys may fall back to the raw property name if no English label exists.
 - Inspect `src/format/render.ts`, result producers, and API property descriptions before classifying a missing translation as a defect.
