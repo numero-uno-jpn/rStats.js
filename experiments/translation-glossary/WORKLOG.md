@@ -1570,3 +1570,14 @@ Inspected `src/models/lm.ts` to ground the glossary's `coefficients` concept. `L
 Expanded the glossary definition and context: coefficients are fitted-model parameter estimates whose interpretation depends on design-matrix coding and parameterization; in GLMs they are ordinarily on the linear-predictor scale. Added an explicit distinction from the QR-transformed `effects` vector and from standardized or causal/treatment effects. Recorded the source evidence in `SEMANTIC-DEFINITION-AUDIT.md`.
 
 No translations, runtime code, API translation JSON, generated files, or tests changed. The locale strings remain transcribed and not independently reviewed.
+
+
+## 2026-12-19 — Refined variance-homogeneity test definitions from implementations
+
+Reviewed `src/htest/leveneTest.ts`, `src/htest/rankTests.ts`, and `src/htest/varTest.ts` together to avoid treating all tests of equal variances as interchangeable.
+
+- Levene's test applies one-way ANOVA to absolute deviations from group centers; the implementation defaults to the median (Brown–Forsythe form) and accepts the mean as an alternative.
+- Fligner–Killeen uses absolute deviations from group medians, pooled ranks, normal-score transforms, and a chi-squared reference with (k-1) degrees of freedom; its rank-based construction is robust to non-normality.
+- Bartlett's test is for equal variances in independent normal populations and is sensitive to departures from normality.
+
+Updated the three definitions and contexts in `docs/translation-glossary.json`, and recorded the source comparison in `SEMANTIC-DEFINITION-AUDIT.md`. No locale values, runtime source, API translation JSON, generated files, or tests changed.
