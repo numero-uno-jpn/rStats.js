@@ -4485,12 +4485,12 @@
         {
           "id": "mantel_haenszel1959",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Mantel–Haenszel common-effect estimation, variance and Tarone heterogeneity test"
+          "appliesTo": "asymptotic 2x2xK Cochran–Mantel–Haenszel statistic"
         },
         {
           "id": "robins_breslow_greenland1986",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Mantel–Haenszel common-effect estimation, variance and Tarone heterogeneity test"
+          "appliesTo": "common odds-ratio confidence interval: Robins–Breslow–Greenland variance"
         },
         {
           "id": "birch1964",
@@ -4714,17 +4714,12 @@
         {
           "id": "greenland_robins1985",
           "role": "algorithm-or-method-source",
-          "appliesTo": "method=MH; Mantel–Haenszel pooled estimates and the matching measure-specific variance estimator"
+          "appliesTo": "method=MH with measure=IRR or IRD; sparse-data estimator and variance"
         },
         {
           "id": "sato_greenland_robins1989",
           "role": "algorithm-or-method-source",
-          "appliesTo": "method=MH with measure=RD; risk-difference variance estimator"
-        },
-        {
-          "id": "breslow_day1980_book",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "method=MH with measure=OR; Breslow–Day conditional heterogeneity statistic"
+          "appliesTo": "method=MH with measure=IRD; risk-difference variance estimator"
         }
       ],
       "evidence": [
@@ -5572,12 +5567,12 @@
         {
           "id": "tarone1985",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Mantel–Haenszel common-effect estimation, variance and Tarone heterogeneity test"
+          "appliesTo": "method=MH with measure=OR; Tarone efficient-score heterogeneity test"
         },
         {
           "id": "greenland_robins1985",
           "role": "algorithm-or-method-source",
-          "appliesTo": "method=MH; Mantel–Haenszel pooled estimates and the matching measure-specific variance estimator"
+          "appliesTo": "method=MH with measure=RR, IRR or IRD; sparse-data estimator and variance"
         },
         {
           "id": "sato_greenland_robins1989",
@@ -5646,7 +5641,12 @@
         {
           "id": "yusuf_peto_lewis_collins_sleight1985",
           "role": "algorithm-or-method-source",
-          "appliesTo": "method=Peto; observed-minus-expected pooled odds ratio"
+          "appliesTo": "Peto observed-minus-expected method for pooled odds ratios"
+        },
+        {
+          "id": "rothman_greenland_lash2008_book",
+          "role": "theoretical-background",
+          "appliesTo": "Peto odds-ratio method in stratified epidemiologic tables"
         }
       ],
       "evidence": [
