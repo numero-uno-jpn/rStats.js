@@ -4,7 +4,7 @@ This reference starts from translations that are already present in rStats.js. I
 
 ## Sources and scope
 
-- [`translation-glossary.json`](translation-glossary.json) contains 225 selected statistical and model-output concepts: 67 result-property labels and 158 result terms, test/procedure names, and power/design labels, plus 47 source-phrase variants attached to existing concepts. Each entry records the English source key/display text, a definition and context, and the existing translations in all seven non-English locales. All entries are marked as transcribed but not independently reviewed. English is included as the source-language term, not as a claim that its runtime locale has higher status.
+- [`translation-glossary.json`](translation-glossary.json) contains 225 selected statistical and model-output concepts: 67 result-property labels and 158 result terms, test/procedure names, and power/design labels, plus 46 source-phrase variants attached to existing concepts. Each entry records the English source key/display text, a definition and context, and the existing translations in all seven non-English locales. All entries are marked as transcribed but not independently reviewed. English is included as the source-language term, not as a claim that its runtime locale has higher status.
 - The English labels come from `src/format/locale.ts`; the translations come from `src/format/ja.ts`, `fr.ts`, `de.ts`, `es.ts`, `zh.ts`, `ko.ts`, and `pt.ts`.
 - These are actual `format()` / `print()` result-display strings, not translations generated for this glossary. The JSON records the source path and key for each entry.
 
@@ -106,7 +106,7 @@ The Kendall concordance entry also preserves the exact result label “Kendall's
 The inventory also preserves exact output-label variants for `median of x` (the median of the x sample), `test statistic` (an explicit form of the general statistic label), and abbreviated numerator/denominator degrees-of-freedom labels (`num df`, `denom df`). These are variants of existing concepts, not additional statistical constructs.
 
 
-The remaining coefficient-symbol keys `rho` and `tau` are represented as separate concepts for Spearman's rho and Kendall's tau, respectively: the symbols denote different rank-correlation coefficients and should not be conflated with a generic Greek-letter parameter. The compact `p` key is recorded as a source variant of `p-value`, because each locale explicitly translates it as a p-value.
+The coefficient-symbol keys `rho` and `tau` are represented as separate concepts for Spearman's rho and Kendall's tau, respectively. The separate `FormatLocale.terms` key `p` remains unselected: its value is the literal symbol `p` in all seven term dictionaries, whereas `FormatLocale.labels.p` is translated as “p-value”. These are different maps and must not be conflated; the term key needs call-site evidence before it can be assigned a statistical concept.
 
 
 Five additional term-map keys (`mean`, `correlation`, `variance`, `standard deviation`, and `statistic`) have the same wording and seven locale values as existing result-property label concepts. They are preserved as term-map source variants under those concepts, so the glossary records both dictionary contexts without duplicating the underlying statistical concepts.
