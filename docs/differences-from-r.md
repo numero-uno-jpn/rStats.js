@@ -19,7 +19,7 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (126)
+- [Where R is in error](#r-bug) (127)
 - [Where R fails and rStats.js returns a value](#r-fails) (400)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (227)
 - [Deliberate differences](#design-choice) (634)
@@ -57,6 +57,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 |---|---|---|---|---|
 | D1190 | 1.35.1 | OC curves of attribute charts with a lower limit that is not an integer | (`ocCurves`, 1.35.1): qcc's beta is P(X ≤ UCL) − P(X ≤ LCL − 1) at fractional limits, so it counts floor(LCL) as in control: a count the chart signals (4 below LCL 4.33) is counted as not detected (beta 0.0159 for 0.00257 at p = 0.05, n = 20); rStats.js's in-control counts are ceiling(LCL) to floor(UCL). | R: qcc; error of R: suspected |
 | D1445 | 1.35.1 | cor of a matrix with a variable that is missing, under use "everything" | (`cor`, 1.43.0): R puts 1 on the diagonal even for a column with missing values (also for one whose values are all missing, while its other entries are NA, and while `use = "pairwise.complete.obs"` gives NA there); rStats.js gives NaN wherever the pair of columns has a missing value, the diagonal included. experiments/fuzz1351-na-matrix.R (1.43.0). | error of R: suspected |
+| D1513 | 1.47.0 | qcc.options set inside a function | (`qcc` with `runLength`; 1.47.0): qcc.options(run.length = 16) called inside a function does not change the run length qcc then uses (the option read back there is still 7, and qcc reports runs of 7); at top level it does. The covering arrays of 1.35.1 set it inside their wrapper, so R's runs in those cases are those of run length 7 (case 665: 12 points above the center, R the runs 7 to 12, rStats.js with runLength 16 none, as R at top level). rStats.js takes the run length as an argument (D0775). experiments/w147/w3/11-qcc-runlength.R, 11c-qcc-options-scope.R. | R: qcc; error of R: suspected |
 
 <a id="r-bug-data-frames"></a>
 

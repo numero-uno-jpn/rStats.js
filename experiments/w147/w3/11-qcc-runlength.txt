@@ -1,0 +1,6 @@
+option before 7 
+wrapped runs 7 8 9 10 11 12 
+option after 7  class of qcc.options('run.length'): numeric 
+direct 16 runs  
+after restoring old: numeric 
+wrapped again runs  

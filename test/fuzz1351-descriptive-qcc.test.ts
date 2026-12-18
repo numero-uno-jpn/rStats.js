@@ -6,7 +6,7 @@
 import { describe, expect, it } from "vitest";
 import { cusum, ewma, ewmaSmooth, qcc, shewhartRules, type QccData } from "../src/descriptive/qcc.js";
 import { mqcc, ocCurves, paretoChart, processCapability, qccGroups, qccOverdispersionTest } from "../src/descriptive/qccTools.js";
-import { checkFuzz, nums, rows, type FuzzCall, type FuzzCase, type KnownFuzz } from "./helpers/fuzz.js";
+import { camelOptions, checkFuzz, nums, rows, type FuzzCall, type FuzzCase, type KnownFuzz } from "./helpers/fuzz.js";
 import type { Fields } from "./helpers/degenerate.js";
 
 const EXP = "fuzz1351-descriptive-qcc";
@@ -292,7 +292,21 @@ const KNOWN: KnownFuzz[] = [
   // empty groups of the R and xbar charts no longer occur in the arrays and their entries are gone)
   { fn: "qcc", when: (c) => chartType(c) === "np" && hasNa(c.input.data) && ["center", "std.dev"].some((k) => [(c.r.value as Any)?.[k]].flat().includes("NA")), reason: "D1187 (NEW-qcc-28, r-fails): an np chart with a missing count and unequal sizes: qcc's pooled proportion is NA, so its center (or, with a center given, its std.dev) is one NA; rStats.js leaves the missing count out (a center and a std.dev per group)" },
   { fn: "qcc", when: rUnderflow, reason: "D0305's kind: data near 1e-300 whose squares underflow: qcc's statistics and std.dev are 0 (an S chart's limits 0 to 0); rStats.js's are scaled" },
-  { fn: "qcc", when: runsBeyondData, reason: "UNRESOLVED-qcc-1 (was NEW-qcc-29; the experiment, not qcc): case 665 (xbar.one, run.length 16, 12 points) records the runs of the default run length 7; the same call alone with qcc.options(run.length = 16) gives none, as rStats.js (experiments/check1351-p3n-qcc-runs1.txt, -runs2.txt). Something of the long run's state, not qcc" },
+  {
+    fn: "qcc",
+    when: (c) => {
+      if (!runsBeyondData(c)) return false;
+      // rStats.js with qcc's default run length 7 gives R's runs
+      const { runLength: _, ...rest } = camelOptions(c.opts, true) as Any;
+      try {
+        const js = CALLS.qcc!.call(c.input, rest) as Any;
+        return JSON.stringify(nums(js.runs)) === JSON.stringify(nums((c.r.value as Any)?.runs));
+      } catch {
+        return false;
+      }
+    },
+    reason: "D1513 (r-bug, suspected; was UNRESOLVED-qcc-1): qcc.options(run.length = ...) called inside a function does not change the run length qcc uses (the option seen there is still 7; experiments/w147/w3/11c-qcc-options-scope.R), and the experiment set it inside its wrapper: case 665 (run.length 16, 12 points) has the runs of run length 7, which rStats.js gives with runLength 7; at top level R gives none, as rStats.js with 16",
+  },
   { fn: "qcc", when: (c) => chartType(c) === "R" && rWarned(c, /convergence failed in 'qtukey'/), reason: QTUKEY },
   { fn: "qcc", when: rOverflow, reason: OVERFLOW },
   { fn: "cusum", when: rOverflow, reason: OVERFLOW },

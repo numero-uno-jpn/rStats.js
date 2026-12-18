@@ -2,7 +2,7 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1512 件 (箇条書き 1070、表の行 442)、報告 79 件。
+項目 1513 件 (箇条書き 1071、表の行 442)、報告 79 件。
 
 ## 分類ごと
 
@@ -10,7 +10,7 @@
 |---|---|---|
 | `r-inaccurate` | 227 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 400 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 126 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `r-bug` | 127 | R の誤り (疑い・確定)。rStats.js は真似ない |
 | `design-choice` | 634 | rStats.js の設計上の選択 |
 | `matched` | 60 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 34 | rStats.js にない R の機能 |
@@ -21,14 +21,14 @@
 | 判定 | 件数 | 意味 |
 |---|---|---|
 | `n/a` | 1374 | 該当しない |
-| `suspected` | 77 | 疑い |
+| `suspected` | 78 | 疑い |
 | `confirmed` | 53 | 確定 |
 | `not-a-bug` | 7 | 誤りではない |
 | `undecided` | 1 | 調査中 |
 
 ## 確認
 
-確認済み 1512 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1513 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -54,7 +54,7 @@
 | 変数選択 (1.15.0) | 7 |  |  |  | 6 | 1 |  |  |
 | 媒介分析と調整分析 (1.16.0) | 11 |  | 2 |  | 9 |  |  |  |
 | Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0) | 38 | 3 | 9 | 4 | 18 | 3 | 1 |  |
-| 管理図と一対比較 (1.18.0) | 34 | 1 | 9 | 1 | 19 | 2 |  | 2 |
+| 管理図と一対比較 (1.18.0) | 35 | 1 | 9 | 2 | 19 | 2 |  | 2 |
 | 時間依存 ROC (1.19.0) | 15 |  | 3 |  | 10 | 1 |  | 1 |
 | 時系列とメタ分析 (1.20.0) | 56 | 3 | 8 | 11 | 26 | 1 | 1 | 6 |
 | 描画用のデータ (1.21.0) | 14 | 1 |  |  | 12 |  | 1 |  |
@@ -81,7 +81,7 @@
 | 確率分布 (`distributions`) | 205 | 85 | 63 | 7 | 41 | 7 | 1 | 1 |
 | 乱数 (`random-numbers`) | 44 |  | 15 |  | 26 |  | 2 | 1 |
 | 特殊関数 (`special-functions`) | 32 | 10 | 16 |  | 2 | 4 |  |  |
-| 記述統計 (`descriptive-statistics`) | 64 | 7 | 21 | 2 | 28 | 5 |  | 1 |
+| 記述統計 (`descriptive-statistics`) | 65 | 7 | 21 | 3 | 28 | 5 |  | 1 |
 | データフレーム (`data-frames`) | 14 |  |  | 1 | 11 |  | 2 |  |
 | データファイル (`data-files`) | 20 |  | 1 | 1 | 18 |  |  |  |
 | 検定 (`hypothesis-tests`) | 180 | 37 | 46 | 20 | 64 | 10 | 1 | 2 |
@@ -119,7 +119,7 @@
 | `emmeans` | 27 | 7 | 7 |  | 11 |  | 2 |  |
 | `survival` | 25 | 1 | 8 | 3 | 9 |  | 3 | 1 |
 | `meta` | 24 | 1 | 6 | 2 | 14 | 1 |  |  |
-| `qcc` | 22 |  | 7 | 1 | 11 | 2 |  | 1 |
+| `qcc` | 23 |  | 7 | 2 | 11 | 2 |  | 1 |
 | `DescTools` | 20 | 8 | 3 | 3 | 5 |  | 1 |  |
 | `epiR` | 17 | 6 | 1 | 4 | 6 |  |  |  |
 | `mvtnorm` | 16 | 6 | 5 |  | 5 |  |  |  |
@@ -212,7 +212,7 @@
 | `random` | 117 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 10 | 19 | 12 | 68 | 3 | 5 |  |
 | `exact` | 46 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 20 | 8 | 3 | 12 | 3 |  |  |
 | `large` | 69 | 大きな規模: 速さ、メモリ、大きさの上限 | 8 | 11 | 10 | 39 | 1 |  |  |
-| `interface` | 99 | 入出力: 名前、引数、オプション、結果の形 | 1 | 18 | 5 | 68 | 4 | 3 |  |
+| `interface` | 100 | 入出力: 名前、引数、オプション、結果の形 | 1 | 18 | 6 | 68 | 4 | 3 |  |
 | `output` | 208 | メッセージ、警告、表示、ラベル | 7 | 40 | 17 | 126 | 9 | 1 | 8 |
 | `intervals` | 143 | 信頼区間と予測区間 | 16 | 35 | 18 | 59 | 8 | 5 | 2 |
 | `p-values` | 98 | p 値と検定統計量 | 18 | 15 | 12 | 47 | 6 |  |  |
@@ -270,7 +270,7 @@
 | 1.45.0 | 6 |  | 2 | 2 | 2 |  |  |  |
 | 1.45.1 | 7 |  | 2 | 1 | 2 | 2 |  |  |
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
-| 1.47.0 | 25 | 2 | 6 | 6 | 4 | 7 |  |  |
+| 1.47.0 | 26 | 2 | 6 | 7 | 4 | 7 |  |  |
 
 ## R やパッケージの作者への報告
 
@@ -434,6 +434,7 @@
 | D1407 | 疑い | MASS | R072 | 重みつきの glm の fit を渡すと重み 1 で推定する theta.ml・theta.md・theta.mm (thetaMl・thetaMd・thetaMm、1.42.0): fit を渡すと、MASS … |
 | D1408 | 疑い | MASS | R073 | 逸脱度が dfr に届かないとき 0 を返す theta.md (thetaMd、1.42.0): 過分散がない (Poisson 極限での逸脱度が dfr より小さい) と 方程式「逸脱度 = … |
 | D1409 | 疑い | MASS | R075 | 0 と 1 の間の応答の負の二項の逸脱度 (negativeBinomial・glmNb、1.42.0): MASS の逸脱度は飽和モデルの項に y log(max(1, y)/mu) を使い、0 < y < 1 では … |
+| D1513 | 疑い | qcc |  | 関数の中で設定した qcc.options (qcc の runLength; 1.47.0): 関数の中で qcc.options(run.length = 16) を呼んでも、そのあと qcc … |
 | D1190 | 疑い | qcc |  | 整数でない下限を持つ計数値管理図の OC 曲線 (ocCurves, 1.35.1): qcc の beta は、小数の限界での P(X ≤ UCL) − P(X ≤ LCL − 1) なので、floor(LCL) … |
 | D0799 | 確定 |  | R001 | predictHoltWinters の乗法の区間: 季節の係数を巡回的にとります (R は固定の位置から読みます。R Bugzilla 19369)。 |
 | D0800 | 確定 |  | R002 | stl の頑健化の重み: \|R\| の正しい中央値の 6 倍 (R は偶数の長さの一部で違う順序統計量をとります。R Bugzilla 19370)。 |
@@ -595,6 +596,7 @@
 - D1393 r-bug (confirmed) without a report: - **classInt's fisher with breaks outside the data** (`classIntervals`, 1.38.0):
 - D1233 r-bug (suspected) without a report: - **The cross-correlation of one observation** (`ccf`, `acf`; 1.35.1): NaN (0/0)
 - D1211 r-bug (suspected) without a report: - **ca with nd in [0, 1) and caCoord of one dimension** (`ca`, `caCoord`; 1.35.1
+- D1513 r-bug (suspected) without a report: - **qcc.options set inside a function** (`qcc` with `runLength`; 1.47.0): qcc.op
 - D1190 r-bug (suspected) without a report: - **OC curves of attribute charts with a lower limit that is not an integer** (`
 - D1249 r-bug (suspected) without a report: - **cvLm on one observation or on a constant response** (`cvLm`, 1.35.1): of one
 - D1251 r-bug (suspected) without a report: - **fourier with h below 1** (`fourier`, 1.35.1): an error in rStats.js; R's row

@@ -163,3 +163,15 @@ the test run with FUZZ_DUMP=<dir> (the unexpected list).
   (stable below x), at 80 and 120 digits: -0.00198684459028049343691834064453 both. rStats.js
   -0.0019868445902804935 (5e-17 relative), R -0.0019868445902805408 (2.4e-14): R is off (D0055, r-inaccurate). The
   test takes this reference beside the mpmath file (EXTRA) and the case falls under the besselJ "R off" rule.
+
+## qcc-1: case 665's runs (2026-12-18)
+
+- 11-qcc-runlength.R: the experiment's own wrappers (run, with_run_length) reproduce the record (runs 7..12 with
+  run.length 16) where a top-level qcc.options(run.length = 16) gives none. 11b: in a fresh session a top-level
+  setting takes effect at once (not "the first qcc call"). 11c: set inside a function (a literal, a variable, around
+  a promise) it does not: qcc.options("run.length") read back inside the function is still 7. So every qcc case of
+  the arrays with run.length was computed by R with 7. D1513 (r-bug, suspected: qcc.options's scope); the KNOWN checks
+  that rStats.js with runLength 7 gives R's runs.
+- FINDING for the maintainer: experiments/fuzz1351-descriptive-qcc.R's with_run_length never reaches qcc (5257 qcc
+  cases carry a run.length, most of them 0 or fractions, which the test leaves out); setting the option at top level
+  (or evaluating qcc.options in the global environment) and making the fixture again would test qcc's runLength.

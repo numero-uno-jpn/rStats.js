@@ -2,7 +2,7 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1512 entries (1070 list items, 442 table rows) and 79 reports.
+1513 entries (1071 list items, 442 table rows) and 79 reports.
 
 ## By class
 
@@ -10,7 +10,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|
 | `r-inaccurate` | 227 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 400 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
-| `r-bug` | 126 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
+| `r-bug` | 127 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
 | `design-choice` | 634 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 60 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 34 | a feature of R that rStats.js does not offer |
@@ -21,14 +21,14 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Verdict | Entries | Meaning |
 |---|---|---|
 | `n/a` | 1374 | not a question of a bug in R |
-| `suspected` | 77 | an error in R is suspected (from the output; not yet confirmed) |
+| `suspected` | 78 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 53 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 7 | R's behaviour is intended or defensible |
 | `undecided` | 1 | under investigation |
 
 ## Review
 
-1512 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1513 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
@@ -54,7 +54,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Stepwise model selection (1.15.0) | 7 |  |  |  | 6 | 1 |  |  |
 | Mediation and moderation (1.16.0) | 11 |  | 2 |  | 9 |  |  |  |
 | Tobit, beta regression and log-linear models (1.17.0) | 38 | 3 | 9 | 4 | 18 | 3 | 1 |  |
-| Control charts and paired comparisons (1.18.0) | 34 | 1 | 9 | 1 | 19 | 2 |  | 2 |
+| Control charts and paired comparisons (1.18.0) | 35 | 1 | 9 | 2 | 19 | 2 |  | 2 |
 | Time-dependent ROC (1.19.0) | 15 |  | 3 |  | 10 | 1 |  | 1 |
 | Time series and meta-analysis (1.20.0) | 56 | 3 | 8 | 11 | 26 | 1 | 1 | 6 |
 | Plot data (1.21.0) | 14 | 1 |  |  | 12 |  | 1 |  |
@@ -81,7 +81,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Distributions (`distributions`) | 205 | 85 | 63 | 7 | 41 | 7 | 1 | 1 |
 | Random numbers (`random-numbers`) | 44 |  | 15 |  | 26 |  | 2 | 1 |
 | Special functions (`special-functions`) | 32 | 10 | 16 |  | 2 | 4 |  |  |
-| Descriptive statistics (`descriptive-statistics`) | 64 | 7 | 21 | 2 | 28 | 5 |  | 1 |
+| Descriptive statistics (`descriptive-statistics`) | 65 | 7 | 21 | 3 | 28 | 5 |  | 1 |
 | Data frames (`data-frames`) | 14 |  |  | 1 | 11 |  | 2 |  |
 | Data files (`data-files`) | 20 |  | 1 | 1 | 18 |  |  |  |
 | Hypothesis tests (`hypothesis-tests`) | 180 | 37 | 46 | 20 | 64 | 10 | 1 | 2 |
@@ -119,7 +119,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `emmeans` | 27 | 7 | 7 |  | 11 |  | 2 |  |
 | `survival` | 25 | 1 | 8 | 3 | 9 |  | 3 | 1 |
 | `meta` | 24 | 1 | 6 | 2 | 14 | 1 |  |  |
-| `qcc` | 22 |  | 7 | 1 | 11 | 2 |  | 1 |
+| `qcc` | 23 |  | 7 | 2 | 11 | 2 |  | 1 |
 | `DescTools` | 20 | 8 | 3 | 3 | 5 |  | 1 |  |
 | `epiR` | 17 | 6 | 1 | 4 | 6 |  |  |  |
 | `mvtnorm` | 16 | 6 | 5 |  | 5 |  |  |  |
@@ -212,7 +212,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `random` | 117 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 10 | 19 | 12 | 68 | 3 | 5 |  |
 | `exact` | 46 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 20 | 8 | 3 | 12 | 3 |  |  |
 | `large` | 69 | large sizes: performance, memory, limits on sizes | 8 | 11 | 10 | 39 | 1 |  |  |
-| `interface` | 99 | the interface: names, arguments, options, the shape of results | 1 | 18 | 5 | 68 | 4 | 3 |  |
+| `interface` | 100 | the interface: names, arguments, options, the shape of results | 1 | 18 | 6 | 68 | 4 | 3 |  |
 | `output` | 208 | messages, warnings, printing and labels | 7 | 40 | 17 | 126 | 9 | 1 | 8 |
 | `intervals` | 143 | confidence and prediction intervals | 16 | 35 | 18 | 59 | 8 | 5 | 2 |
 | `p-values` | 98 | p-values and test statistics | 18 | 15 | 12 | 47 | 6 |  |  |
@@ -270,7 +270,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.45.0 | 6 |  | 2 | 2 | 2 |  |  |  |
 | 1.45.1 | 7 |  | 2 | 1 | 2 | 2 |  |  |
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
-| 1.47.0 | 25 | 2 | 6 | 6 | 4 | 7 |  |  |
+| 1.47.0 | 26 | 2 | 6 | 7 | 4 | 7 |  |  |
 
 ## Reports to R and package authors
 
@@ -434,6 +434,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1407 | suspected | MASS | R072 | theta.ml, theta.md and theta.mm of a weighted glm fit use weights 1 (thetaMl, thetaMd, thetaMm, 1.42.0) … |
 | D1408 | suspected | MASS | R073 | theta.md returns 0 where the deviance stays below dfr (thetaMd, 1.42.0): with no overdispersion (the deviance … |
 | D1409 | suspected | MASS | R075 | The negative binomial deviance of responses between 0 and 1 (negativeBinomial, glmNb, 1.42.0): MASS's … |
+| D1513 | suspected | qcc |  | qcc.options set inside a function (qcc with runLength; 1.47.0): qcc.options(run.length = 16) called inside a … |
 | D1190 | suspected | qcc |  | OC curves of attribute charts with a lower limit that is not an integer (ocCurves, 1.35.1): qcc's beta is P(X … |
 | D0799 | confirmed |  | R001 | predictHoltWinters, multiplicative intervals: the seasonal factors are taken cyclically (R reads them at … |
 | D0800 | confirmed |  | R002 | stl with robustness weights: 6 times the true median of \|R\| (R takes a wrong order statistic for some even … |
@@ -595,6 +596,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - D1393 r-bug (confirmed) without a report: - **classInt's fisher with breaks outside the data** (`classIntervals`, 1.38.0):
 - D1233 r-bug (suspected) without a report: - **The cross-correlation of one observation** (`ccf`, `acf`; 1.35.1): NaN (0/0)
 - D1211 r-bug (suspected) without a report: - **ca with nd in [0, 1) and caCoord of one dimension** (`ca`, `caCoord`; 1.35.1
+- D1513 r-bug (suspected) without a report: - **qcc.options set inside a function** (`qcc` with `runLength`; 1.47.0): qcc.op
 - D1190 r-bug (suspected) without a report: - **OC curves of attribute charts with a lower limit that is not an integer** (`
 - D1249 r-bug (suspected) without a report: - **cvLm on one observation or on a constant response** (`cvLm`, 1.35.1): of one
 - D1251 r-bug (suspected) without a report: - **fourier with h below 1** (`fourier`, 1.35.1): an error in rStats.js; R's row

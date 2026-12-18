@@ -52,6 +52,56 @@
       ]
     },
     {
+      "id": "D1513",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`qcc` and the other control charts"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`qcc` とその他の管理図"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **qcc.options set inside a function** (`qcc` with `runLength`; 1.47.0): qcc.options(run.length = 16) called inside a function does not change the run length qcc then uses (the option read back there is still 7, and qcc reports runs of 7); at top level it does. The covering arrays of 1.35.1 set it inside their wrapper, so R's runs in those cases are those of run length 7 (case 665: 12 points above the center, R the runs 7 to 12, rStats.js with runLength 16 none, as R at top level). rStats.js takes the run length as an argument (D0775). experiments/w147/w3/11-qcc-runlength.R, 11c-qcc-options-scope.R.",
+        "ja": "- **関数の中で設定した qcc.options** (`qcc` の `runLength`; 1.47.0): 関数の中で qcc.options(run.length = 16) を呼んでも、そのあと qcc が使う連の長さは変わりません (そこで読み返した設定は 7 のままで、qcc は長さ 7 の連を報告する)。トップレベルでは変わります。1.35.1 の網羅の配列はこれを包む関数の中で設定していたので、それらの場合の R の連は連の長さ 7 のものです (場合 665: 中心線より上の 12 点で、R は 7 から 12 の連、runLength 16 の rStats.js はトップレベルの R と同じくなし)。rStats.js は連の長さを引数で受け取ります (D0775)。experiments/w147/w3/11-qcc-runlength.R、11c-qcc-options-scope.R。"
+      },
+      "functions": [
+        "qcc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "from the output: the option read back inside a function is unchanged and qcc's runs follow it (experiments/w147/w3/11c-qcc-options-scope.R)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/11c-qcc-options-scope.txt",
+        "test/fuzz1351-descriptive-qcc.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "pkg:qcc",
+        "topic:interface"
+      ]
+    },
+    {
       "id": "D0776",
       "kind": "item",
       "section": {
