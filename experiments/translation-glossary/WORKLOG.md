@@ -1252,3 +1252,19 @@ The 32 initially unselected keys have now yielded five new glossary concepts (`r
 Added `FORMAT-LABEL-GAP-ALIAS-COMPLETE.md` after tracing `AliasResult.complete` through the generic formatter and renderer. The `complete` key is absent from the labels section in all eight locales but present in the seven translated terms dictionaries. Generic object property names are labels, not terms; therefore the term translation cannot fix this property heading. This is a likely small label-category gap, not evidence for centralizing the dictionaries.
 
 The finding is explicitly provisional: actual rendered output has not been reproduced in a checkout, and no runtime code or test was changed. A separate narrow proposal should first confirm the output, inspect `partial`, then add a focused regression test and a label-only fix if needed.
+
+
+## 2026-12-18 — Full glossary-to-locale static coverage check
+
+Added `DATASET-COVERAGE-VALIDATION.md` after comparing every selected glossary record with all seven non-English format locale dictionaries.
+
+Results:
+- 232 unique glossary entries: 165 primary term concepts and 67 label entries.
+- 49 unique source variants, with no overlap with primary term keys.
+- Each locale has 241 term keys and 715 label keys.
+- Exact term inventory accounting: 165 primary + 49 source variants + 27 unselected = 241.
+- All 232 primary translation maps and all 49 variant translation maps matched the corresponding locale dictionary values exactly; 0 missing values and 0 mismatches.
+- All seven locale translation paths were present for every term entry and variant.
+- JSON structural check: 232 unique IDs; all required strings and translation values non-empty; no malformed variants.
+
+This was a custom static source comparison, not execution of `validate.mjs`, TypeScript, or the test suite. It proves dataset-to-current-dictionary fidelity, not semantic correctness or native-speaker approval. All records retain their existing unreviewed translation status. No source or locale dictionary was changed.
