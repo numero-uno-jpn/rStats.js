@@ -1147,3 +1147,12 @@ Reviewed the relevant existing test files without executing them:
 No clear reason was found to alter the runtime API or force complete custom locales. The current ability to supply only selected dictionaries is an intentional usability feature and must be preserved. A report dictionary parity test may be a small future candidate, but first check all existing report-related tests for equivalent assertions.
 
 No source or test files were changed or executed.
+
+
+## 2026-12-18 — Glossary validator static review
+
+Reviewed `experiments/translation-glossary/validate.mjs` without executing it. It uses the TypeScript AST for locale object extraction and checks glossary IDs, definitions/contexts, language coverage, exact dictionary values, source variants, placeholder parity, locale key parity, API en/ja fields, and protected-token parity.
+
+Potential hardening items were identified: validate primary `source.path`; clarify whether primary `translationPaths` are required; validate `source.kind`, review status, and glossary metadata against the configured locale/source inventory. These are not yet changed because the full set of source metadata variants must be classified first. Do not tighten the schema based on a few examples, and do not claim the validator passes: it remains unexecuted in a repository checkout.
+
+Updated `docs/translation-glossary.md` to link the design principles and architecture audit. This makes the non-centralization decision visible to future glossary maintainers.
