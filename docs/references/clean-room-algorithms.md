@@ -48,6 +48,8 @@ The following references were identified directly in rStats.js source comments a
 | Overlap / balancing weights | Li, Morgan & Zaslavsky (2018), `li_morgan_zaslavsky2018` | [src/causal/weightit.ts](../../src/causal/weightit.ts) |
 | Weighted chi-square quadratic-form integration | Imhof (1961), `imhof1961` | [src/meta/metagen.ts](../../src/meta/metagen.ts) |
 | REML variance-component theory | Harville (1977), `harville1977` | [src/meta/rmaMv.ts](../../src/meta/rmaMv.ts) |
+| LAPACK linear solves and reciprocal-condition estimates | LAPACK 3.12.0 `dgetf2`, `dgetrs`, `dgecon`, `dtrcon`, `dlacn2`, `lapack3120_source` | [src/linalg/solve.ts](../../src/linalg/solve.ts) |
+| LINPACK triangular reciprocal-condition estimate | Dongarra et al. (1979), `linpack1979_book` | [src/linalg/kappa.ts](../../src/linalg/kappa.ts) |
 | Smoothing-spline roughness penalty | Green & Silverman (1994), `green_silverman1994_book` | [src/smoothing/smoothSpline.ts](../../src/smoothing/smoothSpline.ts) |
 | Generalized Q confidence interval for between-study variance | Jackson (2013), `jackson2013`; Imhof (1961), `imhof1961` | [src/meta/metagen.ts](../../src/meta/metagen.ts) |
 | Graph-theoretic network meta-analysis | Rücker (2012), `ruecker2012` | [src/meta/netmeta.ts](../../src/meta/netmeta.ts) |
@@ -56,10 +58,10 @@ The following references were identified directly in rStats.js source comments a
 | Component network meta-analysis | Rücker, Petropoulou & Schwarzer (2020), `ruecker_petropoulou_schwarzer2020` | [src/meta/netmeta.ts](../../src/meta/netmeta.ts) |
 
 | LINPACK-style Householder QR and LAPACK pivoted QR | Dongarra et al. (1979), `linpack1979_book`; Anderson et al. (1999), `lapack1999_book`; LAPACK 3.12.1 reference routines, `lapack3121_source` (only the `lapack: true` branch) | [src/linalg/qr.ts](../../src/linalg/qr.ts) |
-| LU and Cholesky factorizations | Anderson et al. (1999), `lapack1999_book`; LAPACK 3.12.1 source, `lapack3121_source` | [src/linalg/lu.ts](../../src/linalg/lu.ts), [src/linalg/chol.ts](../../src/linalg/chol.ts) |
-| Symmetric QL / nonsymmetric Hessenberg–QR eigensolvers | Smith et al. (1976), `eispack1976_book`; LAPACK 3.12.1 balancing routines, `lapack3121_source` (balancing only) | [src/linalg/eigen.ts](../../src/linalg/eigen.ts) |
-| Real Schur form and 2×2 block standardisation | Smith et al. (1976), `eispack1976_book`; LAPACK 3.12.1 `dlanv2`, `lapack3121_source` (block standardisation only) | [src/linalg/schur.ts](../../src/linalg/schur.ts) |
-| Matrix exponential, Higham scaling-and-squaring / Padé | Higham (2005), `higham2005` | [src/linalg/expm.ts](../../src/linalg/expm.ts) |
+| LU and Cholesky factorizations | Anderson et al. (1999), `lapack1999_book`; LAPACK 3.12.0 Cholesky routines, `lapack3120_source`; the independently written LU follows LAPACK's partial-pivoting conventions | [src/linalg/lu.ts](../../src/linalg/lu.ts), [src/linalg/chol.ts](../../src/linalg/chol.ts) |
+| Symmetric QL / nonsymmetric Hessenberg–QR eigensolvers | Smith et al. (1976), `eispack1976_book`; LAPACK 3.12.0 balancing routines, `lapack3120_source` (balancing only) | [src/linalg/eigen.ts](../../src/linalg/eigen.ts) |
+| Real Schur form and 2×2 block standardisation | Smith et al. (1976), `eispack1976_book`; LAPACK 3.12.0 `dlanv2`, `lapack3120_source` (block standardisation only) | [src/linalg/schur.ts](../../src/linalg/schur.ts) |
+| Matrix exponential, Higham scaling-and-squaring / Padé | Higham (2005), `higham2005`; LAPACK 3.12.0 balancing, `lapack3120_source` (balancing only) | [src/linalg/expm.ts](../../src/linalg/expm.ts) |
 | Inverse-normal tail rational approximations | Moshier, Cephes double-precision documentation, `cephes_doubledoc`; SciPy XSF snapshot, `scipy_xsf_c6a3afe` | [src/special/ndtri.ts](../../src/special/ndtri.ts) |
 | Error function and complementary error-function approximations | Moshier, Cephes double-precision documentation, `cephes_doubledoc`; SciPy XSF snapshot, `scipy_xsf_c6a3afe` | [src/special/erf.ts](../../src/special/erf.ts) |
 | Incomplete gamma series / continued fraction | Moshier, Cephes double-precision documentation, `cephes_doubledoc`; SciPy XSF snapshot, `scipy_xsf_c6a3afe` | [src/special/igam.ts](../../src/special/igam.ts) |
