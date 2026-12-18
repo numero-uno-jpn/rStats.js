@@ -7123,3 +7123,44 @@ references:
       DOI: "https://doi.org/10.2307/2528930"
     note_ja: |
       <p>複数用量とゼロ用量対照群を比較する Williams 多重比較検定の原著。src/htest/trendTests.ts の Williams test の根拠。</p>
+
+  kendall1939:
+    type: article
+    authors: [Kendall MG, Smith B]
+    year: 1939
+    title: "The Problem of m Rankings"
+    journal: "The Annals of Mathematical Statistics"
+    volume: 10
+    issue: 3
+    pages: "275-287"
+    doi: "10.1214/aoms/1177732186"
+    links:
+      DOI: "https://doi.org/10.1214/aoms/1177732186"
+    note_ja: |
+      <p>複数評価者の順位一致度を測る Kendall の concordance coefficient W を導入・解析した論文。順位一致度 API の理論的根拠。</p>
+
+  bloomfield1976_book:
+    type: book
+    authors: [Bloomfield P]
+    year: 1976
+    title: "Fourier Analysis of Time Series: An Introduction"
+    publisher: "John Wiley & Sons"
+    series: "Wiley Series in Probability and Mathematical Statistics"
+    isbn: "978-0-471-08256-9"
+    note_ja: |
+      <p>周期図、スペクトル平滑化、AR スペクトル推定と時系列の Fourier 解析を体系化した教科書。src/timeseries/spectrum.ts のスペクトル推定 API の理論的背景。</p>
+
+  venables_ripley2002_book:
+    type: book
+    authors: [Venables WN, Ripley BD]
+    year: 2002
+    title: "Modern Applied Statistics with S"
+    edition: 4
+    publisher: "Springer"
+    series: "Statistics and Computing"
+    doi: "10.1007/978-0-387-21706-2"
+    isbn: "978-0-387-95457-8"
+    links:
+      DOI: "https://doi.org/10.1007/978-0-387-21706-2"
+    note_ja: |
+      <p>R/S における時系列スペクトル解析、回帰、統計計算の実装と使用例をまとめた教科書。src/timeseries/spectrum.ts の互換仕様と実装背景。</p>
