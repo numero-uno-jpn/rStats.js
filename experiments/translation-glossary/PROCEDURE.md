@@ -237,3 +237,8 @@ Network meta-analysis needs explicit terminology care:
 - `treatment` means an intervention/treatment arm in a treatment network. The Japanese API docs mix 「処理」 and 「治療」; the result-term map uses 「処理」.
 - `TE` is a direct treatment-effect contrast (e.g. log OR, log RR, risk difference, mean difference), not a generic standardized effect size. The Japanese `terms` map uses 「効果量」, while API prose uses 「処理効果」; Simplified Chinese 「效应量」 and Korean 「효과 크기」 may also imply generic effect size.
 - Keep these as review flags. Do not modify locale dictionaries on the glossary branch.
+
+
+## 19. Glossary JSON schema version 2
+
+`docs/translation-glossary.json` now uses `schemaVersion: 2`. Version 2 records explicit provenance for identity-fallback labels and permits `sourceVariants` on a concept entry. Every source variant has its own English key, exact seven-locale translations, source paths, and context. The validator requires schema version 2 and checks variants independently; update it if the schema evolves again.
