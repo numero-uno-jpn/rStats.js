@@ -171,7 +171,7 @@
 - `same sample sizes`
 - `difference in means`
 - `mean difference`
-- **`mean`**
+- `mean`
 - `mean of x`
 - `difference in means between group {a} and group {b}`
 - `mean in group {a}`
@@ -188,21 +188,21 @@
 - `ratio of variances`
 - `ratio of scales`
 - `probability of success`
-- **`correlation`**
-- **`rho`**
-- **`tau`**
+- `correlation`
+- `rho`
+- `tau`
 - `event rate`
 - `rate ratio`
 - `prop 1`
 - `prop 2`
-- **`p`**
+- `p`
 - `P(X<Y)+.5*P(X=Y)`
 - `difference in proportions`
 - `AUC difference`
 - `difference in AUC`
-- **`variance`**
-- **`standard deviation`**
-- **`median of x`**
+- `variance`
+- `standard deviation`
+- `median of x`
 - `gaussian`
 - `binomial`
 - `poisson`
@@ -239,12 +239,12 @@
 - `number of successes`
 - `number of events`
 - `number of trials`
-- **`test statistic`**
+- `test statistic`
 - `Brunner-Munzel Test Statistic`
-- **`num df`**
-- **`denom df`**
+- `num df`
+- `denom df`
 - `time base`
-- **`statistic`**
+- `statistic`
 - `increasing`
 - `decreasing`
 - `prop {n}`
@@ -281,3 +281,8 @@ The following five English keys also occur as existing `FormatLocale.labels` con
 - **`statistic`** → `statistic`
 
 This preserves the distinction between dictionary provenance and concept identity. The source key `statistic` already has the separate `test statistic` variant; the additional `statistic` term-map key is not a duplicate within the same dictionary because the host primary entry comes from the label map.
+
+
+### Current coverage after the latest audit
+
+The complete English-key inventory above remains exactly **241 keys**. The glossary currently covers **205** term keys: 154 primary term concepts plus 51 source variants. **36 keys remain unselected**. The decision bullets below this inventory are explanatory annotations, not additional inventory keys.
