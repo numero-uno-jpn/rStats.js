@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "title": "Statistical terminology from existing result-display translations",
-  "purpose": "A source-grounded starting glossary for translation work and audits. These entries are transcribed from the actual format()/print() locale dictionaries; they are not yet independently reviewed as preferred translations.",
+  "title": "Statistical terminology across the eight rStats.js languages",
+  "purpose": "A concept-based, source-grounded glossary for translation and terminology audits. English is the primary development language and the source language for API terminology; the seven non-English library locales are equal-status translations, with no locale designated as the preferred translation.",
   "languages": {
     "en": "English",
     "ja": "Japanese",
@@ -1043,5 +1043,19 @@
       },
       "reviewStatus": "transcribed-not-independently-reviewed"
     }
-  ]
+  ],
+  "languagePolicy": {
+    "developmentLanguage": "en",
+    "sourceLanguage": "en",
+    "translationLanguages": [
+      "ja",
+      "fr",
+      "de",
+      "es",
+      "zhHans",
+      "ko",
+      "ptBR"
+    ],
+    "rule": "English is the source language because rStats.js development and API terminology are English-first. Japanese, French, German, Spanish, Simplified Chinese, Korean, and Brazilian Portuguese are equal-status library locales. No non-English locale is a master translation or subordinate to another."
+  }
 }
