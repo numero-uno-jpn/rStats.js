@@ -87,7 +87,7 @@ Sixty-nine new records were added to `references.yaml` during this audit after c
 | `benjamini_yekutieli2001` | Benjamini & Yekutieli (2001), *The control of the false discovery rate in multiple testing under dependency* | `pAdjust(method: "BY")`. |
 | `wright1992` | Wright (1992), *Adjusted P-values for simultaneous inference* | Interpretation/background for adjusted p-values; not a replacement for each procedure's original paper. |
 
-The next 57 new records close further gaps found in public source comments and algorithm files; the existing `dunn1964` record was reused and its source note was expanded:
+The following grouped list shows additional representative sources added for public source comments and algorithm files; it is not a complete enumeration of all 62 records in this group. The existing `dunn1964` record was reused and its source note was expanded:
 
 - **Clustering and class intervals:** `ckmeans2011` (Wang & Song 2011), `fisher1958`, `jenks1977`, `jiang2013`, `leisch1999`, `wand1997`.
 - **Mixed-model inference:** `kenward_roger1997`, `halekoh_hojsgaard2014`.
@@ -125,7 +125,7 @@ These are gaps in the *reference audit*, not claims that the corresponding imple
 
 ## Audit status and interpretation
 
-- **Completed:** all 18 package entry points were enumerated and their functional domains classified; the main public method families were compared against the current bibliography; 51 missing source-cited references were added; the source-to-reference map was expanded for distributions, random generation, p-value adjustment, class intervals, clustering, mixed-model inference, optimization, quadrature, time series and Cox frailty; remaining gaps are recorded above.
+- **Completed:** all 18 package entry points were enumerated and their functional domains classified; the main public method families were compared against the current bibliography; 69 missing source-cited references were added; the source-to-reference map was expanded for distributions, random generation, p-value adjustment, class intervals, clustering, mixed-model inference, optimization, quadrature, time series and Cox frailty; remaining gaps are recorded above.
 - **Not claimed:** a fresh Compiler-API export inventory for version 1.46.0; a one-row-per-overload API/citation matrix; verification of every paper in the inherited 152-record bibliography; proof that every method variant has an adequate primary source.
 - **No runtime source or statistical implementation was changed.** Changes are limited to `docs/references/` on the requested branch.
 
