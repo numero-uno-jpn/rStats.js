@@ -8380,6 +8380,6 @@ references:
     publisher: "W. H. Freeman and Company"
     isbn: "0-7167-2411-1"
     links:
-      Google Books: "https://books.google.com/books/about/Biometry.html?id=R0H4zQEACAAJ"
+      Google Books: "https://books.google.com/books?id=_yZmmgEACAAJ"
     note_ja: |
       <p>第 4 章 (pp. 39–57) で算術平均、幾何平均・調和平均、中央値、最頻値、平均偏差、標準偏差、加重平均を説明し、4.7 節・8.1 節で標本統計量と分散を扱う。src/descriptive/basic.ts と src/descriptive/moments.ts の基本記述統計の理論的根拠。トリム平均や meanAD の中央値・任意中心オプションまでを直接裏付けるものではない。</p>
