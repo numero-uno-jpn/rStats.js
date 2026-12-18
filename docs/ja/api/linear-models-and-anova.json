@@ -1277,12 +1277,12 @@
   "alias.options.complete#summary": {
     "hash": "4800d5e6a8d1",
     "en": "Whether to compute `complete`. Default `true` (it is still absent without aliasing).",
-    "ja": ""
+    "ja": "`complete` を計算するかどうかです。既定は `true` です (エイリアスがない場合は、引き続き返されません)。"
   },
   "alias.options.partial#summary": {
     "hash": "d004d1f28571",
     "en": "Whether to compute `partial`. Default `false`.",
-    "ja": ""
+    "ja": "`partial` を計算するかどうかです。既定は `false` です。"
   },
   "anova#@example": {
     "hash": "f2167be5edf2",
@@ -1897,8 +1897,7 @@
   "proj(1)#summary": {
     "hash": "1dadba3e0b5c",
     "en": "Project the response onto the terms of an ANOVA fit with multiple error strata (one table per stratum).\nThe columns across all strata add up to the response.",
-    "ja": "誤差層が複数ある ANOVA の当てはめに対する射影。",
-    "stale": true
+    "ja": "複数の誤差層を持つ ANOVA の当てはめについて、応答を各項へ射影します (層ごとに 1 つの表を返します)。すべての層の列を合わせると、応答になります。"
   },
   "replications#@example": {
     "hash": "f2167be5edf2",
