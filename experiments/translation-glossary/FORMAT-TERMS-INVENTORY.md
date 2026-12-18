@@ -342,3 +342,15 @@ The source audit resolved three additional keys:
 - `analytical` is the analytical standard-error/t-quantile interval method in `mcreg`; added as `mcregAnalyticalInterval`, noting weighted Deming does not support it.
 
 The 32 initially unselected keys now have 5 context-specific entries added, leaving 27 unselected. A separate possible rendering issue was identified for `complete`: `AliasResult.complete` is an object property and should be resolved as a label, not a term. The `terms.complete` entry is not evidence that the property label is translated.
+
+
+## Complete-linkage method resolved
+
+The `complete` key is now represented as `completeLinkage`. Source evidence:
+- `src/multivariate/hclust.ts` defines `HclustMethod` with `complete`, uses the maximum of the two cluster distances for the update, and returns the selected method as a scalar result field.
+- `src/multivariate/classIntervals.ts` uses complete linkage as the default method for the `hclust` style.
+- Generic scalar-string formatting uses term resolution, so this is a genuine term-map use.
+
+This is distinct from `AliasResult.complete`, which is an object property and needs label resolution. The possible alias label gap is tracked separately in `FORMAT-LABEL-GAP-ALIAS-COMPLETE.md`.
+
+The 32 initially unselected keys have now yielded six context-specific glossary entries; 26 remain unselected.
