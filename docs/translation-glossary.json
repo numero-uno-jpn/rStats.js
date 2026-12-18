@@ -2119,8 +2119,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "Difference between the location parameters or central positions of two distributions.",
-      "context": "Two-sample location tests.",
+      "definition": "The Hodges-Lehmann location-shift estimate for two independent samples: the median of all pairwise differences xᵢ − yⱼ, estimating the additive shift of the first distribution relative to the second under a location-shift model.",
+      "context": "Wilcoxon rank-sum/Mann-Whitney confidence intervals and estimates. The implementation forms the pairwise xᵢ − yⱼ differences; the reported estimate is their median or the corresponding normal-approximation shift estimate.",
       "translations": {
         "en": "difference in location",
         "ja": "位置の差",
@@ -2131,7 +2131,7 @@
         "ko": "위치 차이",
         "ptBR": "diferença de localização"
       },
-      "note": "Location is broader than the arithmetic mean and may be defined robustly.",
+      "note": "This is not the difference between the two sample means or the two sample medians. Its interpretation as a common location shift assumes the distributions have the same shape apart from their location.",
       "reviewStatus": "transcribed-not-independently-reviewed"
     },
     {
@@ -7342,7 +7342,7 @@
         "ko": "(의사)중앙값의 차이",
         "ptBR": "diferença de (pseudo)medianas"
       },
-      "note": "For two independent samples this is the median of pairwise cross-sample differences, not the difference between the two sample medians. For one sample, the pseudomedian is the median of Walsh averages; under symmetry it coincides with the population median.",
+      "note": "For two independent samples this is the median of pairwise cross-sample differences, not the difference between the two sample medians; the rank-sum result may label this estimate “difference in location”. For paired data it is the median of within-pair differences. For one sample, the pseudomedian is the median of Walsh averages; under symmetry it coincides with the population median.",
       "reviewStatus": "transcribed-not-independently-reviewed"
     },
     {
