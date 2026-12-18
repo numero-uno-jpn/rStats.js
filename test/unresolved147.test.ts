@@ -149,3 +149,18 @@ describe("rma.glmm's AICc and its notes on missing estimates (UNRESOLVED-meta-2,
     expect(rmaGlmm({ measure: "IRLN", xi: [10, 20, 0], ti: [100, 100, 100], method: "EE" }).warnings).toEqual([]);
   });
 });
+
+describe("rma.mv: a correlation that ends on a bound is fitted again from the other side (UNRESOLVED-metamv-7)", () => {
+  it("GEN on equal estimates: rho +1 with R's log-likelihood, not the lower maximum at -1 (fuzz1351-tests-metamv case 91)", () => {
+    const vi = [0.049, 0.0587, 0.0764, 0.0218, 0.04, 0.0615, 0.0859, 0.0165, 0.0133, 0.0619, 0.0146, 0.0394];
+    const data = {
+      study: ["1", "2", "2", "2", "2", "3", "3", "4", "4", "4", "5", "5"],
+      xg: [-0.58, -0.81, -0.01, -0.82, 0.95, 0.64, 0.71, -0.19, 0.38, 1.3, -0.76, 1.02],
+      xm: [-0.64, -0.09, -0.8, -0.03, 2.59, -0.88, 0.22, 1.56, -1.08, -1.09, -0.25, -0.12],
+    };
+    const f = rmaMv(vi.map(() => 0.574), vi, { struct: "GEN", tau2: 2, random: "~ xg | study", mods: "~ xm", data } as never);
+    expect(f.rho![0]).toBeCloseTo(1, 12);
+    // R: -4.333945421371995 (rStats.js before: rho -1, -4.3424)
+    expect(f["fit.stats"].REML.ll).toBeCloseTo(-4.333945421371995, 9);
+  });
+});

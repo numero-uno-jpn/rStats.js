@@ -21,12 +21,12 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 計算した場合は真の値、rStats.js の値を書きます。
 
 - [R の誤り](#r-bug) (129)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (401)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (402)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (228)
 - [意図的な違い](#design-choice) (635)
 - [R に合わせた挙動](#matched) (60)
 - [対応していないもの](#unsupported) (34)
-- [補足](#note) (31)
+- [補足](#note) (32)
 - [付録 A: 補足と参照](#appendix-a)
 - [付録 B: 例](#appendix-b)
 
@@ -729,6 +729,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1346 | 1.35.1 | 多群研究の対比が欠測の netmeta | (`netmeta`, 1.35.1): R は内部で失敗します ("object 'allstudies' not found")。rStats.js は 2 群研究と同じく、netmeta の警告つきでその対比を除外します。 | R: netmeta |
 | D1497 | 1.47.0 | 標本の大きさが欠測の metaprop | (`metaprop`・`metapropGlmm`、1.47.0): meta の metaprop は事象の数が欠測の研究を除きますが (GLMM では metafor の注記つき)、標本の大きさが欠測だと止まります ("'n' must be a positive integer >= 'x'"。事象の数も欠測なら "'x' must be nonnegative and integer")。逆分散法でも GLMM でも同じです。rStats.js は事象の数が欠測のときと同じくその研究を除きます。experiments/w147/w1num2/01-meta-missing.R、experiments/fuzz1351-na-vec.R。 | R: meta, metafor |
 | D1499 | 1.47.0 | 欠測の研究のあるメタ分析の baujat | (`baujat`、1.47.0): meta の baujat は、欠測値のために除いた研究のある当てはめで止まります ("invalid 'pos' value"。極端な尺度では "singular matrix 'a' in solve")。metagen でも metabin でも同じです。rStats.js は使った研究の座標を返し、それは欠測の研究を除いた当てはめの R の baujat と一致します。experiments/w147/w1num2/01c-baujat.R、experiments/fuzz1351-tests-Cmeta (ケース 1・21・32・51)。 | R: meta |
+| D1520 | 1.47.0 | 倍精度の範囲の端での rvars つきの vcalc | (`vcalc`; 1.47.0): metafor のクラスタごとの行列の正定値性の確認は尺度に依存します。diag(1.81e−301, 1.81e−301) に "The var-cov matrix appears to be not positive definite in cluster k." と警告し、共分散が無限大の行列 (1e299 付近で積が溢れた rvars) では止まります ("infinite or missing values in 'x'")。rStats.js は相関の尺度で確かめ (前者に警告なし)、後者は警告とともに返します。experiments/w147/w3/c21-vcalc.mts。 | R: metafor |
 
 <a id="r-fails-estimated-marginal-means"></a>
 
@@ -2514,6 +2515,7 @@ rStats.js にない R の機能。
 |---|---|---|---|---|
 | D1345 | 1.35.1 | データで定まらない rma.mv の当てはめ | (`rmaMv`、`profileRmaMv`、`confintRmaMv`; 1.35.1): 同じ研究に 2 つの内側の項があると、尤度はそれらの間の分割について平坦になり (rho が −0.9 から 0.276 まで同じ対数尤度)、推定値と区間は各最適化のものです。外れ値があると、CS モデルの尤度は rho = −1/(J − 1) 付近で、両方の当てはめが達する最大値より急に上がることがあり (両方とも同じ局所最大)、プロファイルの再当てはめがその尾根に達するかどうかで上限が異なります。 |  |
 | D1349 | 1.35.1 | netleague の −0.00 | (`netleague`, 1.35.1): 0 に丸められる推定値は、一方では "-0.00"、他方では "0.00" です (1e-17 付近の差の符号)。 |  |
+| D1519 | 1.47.0 | 標本分散よりはるかに大きな固定成分の rma.mv | (`rmaMv`; 1.47.0): 標本分散が固定成分の 2^−40 倍のとき (推定値 1e−7・分散 1e−14 に σ² 0.05〜2、<code>~ 1 &#124; study</code> または既知の相関行列)、M = V + Z G Z′ は Z G Z′ の階数に近く (条件数は約 1e15)、標準誤差と対数尤度は両方とも丸めの雑音です。厳密な有理数の計算では標準誤差は 0.7071068 (R 0.7068480、rStats.js 0.7074091)、ML の対数尤度は 105.27277 (R 105.27046、rStats.js 105.26752)、相関行列の例では 0.1839555 (R 0.1839603、rStats.js 0.1839661) です。そこではどちらも 3〜4 桁より先は正しくありません。experiments/w147/w3/c19-metamv-exact.py。 |  |
 
 <a id="note-causal-inference"></a>
 

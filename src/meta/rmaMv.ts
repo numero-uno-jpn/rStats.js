@@ -1152,6 +1152,20 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
     } catch (e) { firstError ??= e; }
   }
   if (opt === null) throw firstError;
+  // 1.47.0 (W3, UNRESOLVED-metamv-7): a correlation that ends on a bound may have stopped on the lower of two maxima, one
+  // at each end (GEN on equal estimates: rho -1 from the start 0 where metafor reaches the higher +1;
+  // experiments/w147/w3/c20-metamv91.mts): one more fit from the other side, the better kept
+  for (const [i, s] of free.entries()) {
+    if ((s.group !== "rho" && s.group !== "phi") || !Number.isFinite(s.upper)) continue;
+    const v = opt.theta[i]!, lo = s.lower, hi = s.upper;
+    if (!(v <= lo || v >= hi)) continue;
+    const st = opt.theta.slice();
+    st[i] = v <= lo ? lo + 0.75 * (hi - lo) : lo + 0.25 * (hi - lo);
+    try {
+      const o = maximise(model, st, lowerB, upperB, maxiter, validG);
+      if (o.cur.ll > opt.cur.ll) opt = o;
+    } catch { /* (the first fit stands) */ }
+  }
   const ev = model.evaluate(opt.theta, false)!;
   const ps = ev.ps;
   // coefficients on the original scale: beta_j = beta'_j c / s_j, the intercept less sum r_j beta_j

@@ -6,3 +6,4 @@
 - `chol` scales each row by the reciprocal of its pivot, as LAPACK behind R, so that a matrix whose leading minor is 0 up to rounding is decided as R decides it; `rWishart` of such a Sigma stops with R's "'scal' matrix is not positive-definite" (it drew from it before).
 - `rmaGlmm` and `rmaMv` compute AICc as metafor, AIC + 2q(q + 1) / max(n − q − 1, 1): with as many parameters as observations (n − q − 1 ≤ 0) it was 2q (q + 1 − n) smaller.
 - `rmaGlmm` notes "Some yi/vi values are NA." after a study estimate escalc recoded from ±Inf or a table drop00 leaves out, and counts the tables left out ("1 study with NAs omitted from model fitting.", as metafor; it said "Studies with NAs omitted ...").
+- `rmaMv`: a correlation (rho, phi) whose fit ends on a bound of its range is fitted once more from the other side and the better fit kept: GEN on equal estimates went to rho −1, a lower maximum than metafor's +1.

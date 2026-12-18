@@ -275,3 +275,24 @@ editing the test.
   EE, DL, REML, ML, PM, SJ without intercept do not change with a shift of yi (also with weights = 1/vi): D1518 (r-bug,
   suspected); the KNOWN checks that rStats.js on yi - mean(yi) gives R's QE and tau2 (b).
 - Tests: unresolved147 (AICc of rma.glmm and rma.mv, the notes); the 31 test files of rma.glmm / rma.mv / AICc pass.
+
+## metamv-6, -7, -8 (rma.mv, vcalc)
+
+- metamv-6 (11 cases, fixed components 2^40 times the sampling variances): c19-metamv-exact.py computes case 315
+  (~ 1 | study, sigma2 2, ML) in exact rationals from the recorded doubles: se 0.7071068 (R 0.7068480, ours
+  0.7074091), ll 105.27277 (R 105.27046, ours 105.26752); case 304 (a known correlation matrix) se 0.1839555 (R
+  0.1839603, ours 0.1839661). M = sigma2 Z Z' + D has condition number about 1e15: both are rounding noise. D1519
+  (note); no change (a structured solve that avoids the cancellation would be needed for each random structure).
+- metamv-7 (case 91, GEN with tau2 2 fixed, equal estimates): c20-metamv91.mts: rStats.js's rho -1 (ll -4.34236);
+  with rho fixed near +1 its ll rises to R's -4.333945 (rho 1 - 4e-15): two maxima, one at each bound, and the search
+  from rho 0 went to the lower. Fixed (a): a correlation (rho, phi of a bounded structure) that ends on a bound is
+  fitted once more from the other side (lo + 3/4 or 1/4 of the range) and the better kept. The metamv fuzz test and
+  the 15 rma.mv test files pass (only the KNOWN became stale).
+- metamv-8 (vcalc, rvars with a subgroup): 22-vcalc-rvars-sub.R: with a subgroup R splits the clusters by it and
+  stops when no split cluster holds as many rows as rvars has variables (A: 1 1 2 2 3 3 / 1 2 1 2 1 2 stops; F, I, J
+  stop; G, H, K work), as rStats.js. The fuzz case's R value had no subgroup: the experiment's R call with rvars passes
+  only the clusters (experiments/fuzz1351-tests-metamv.R, the rvars branch), while the record keeps the subgroup. The
+  test now passes the clusters only for rvars (a: the test's call). Three cases then showed (they had been under the
+  metamv-8 KNOWN): 560 (diag(1.81e-301): R warns "not positive definite"), 472 and 515 (the experiment's covariances
+  overflowed to Inf near 1e299: R stops "infinite or missing values in 'x'"; rStats.js returns V with its warning):
+  D1520 (r-fails), KNOWN.

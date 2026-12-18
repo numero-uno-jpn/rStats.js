@@ -20,12 +20,12 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (129)
-- [Where R fails and rStats.js returns a value](#r-fails) (401)
+- [Where R fails and rStats.js returns a value](#r-fails) (402)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (228)
 - [Deliberate differences](#design-choice) (635)
 - [Behaviour matched to R](#matched) (60)
 - [Not supported](#unsupported) (34)
-- [Notes](#note) (31)
+- [Notes](#note) (32)
 - [Appendix A: notes and references](#appendix-a)
 - [Appendix B: examples](#appendix-b)
 
@@ -728,6 +728,7 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D1346 | 1.35.1 | netmeta with a missing contrast of a multi-arm study | (`netmeta`, 1.35.1): R fails inside ("object 'allstudies' not found"); rStats.js leaves the contrast out with netmeta's warning, as for a two-arm study. | R: netmeta |
 | D1497 | 1.47.0 | metaprop with a missing sample size | (`metaprop`, `metapropGlmm`; 1.47.0): meta's metaprop leaves out a study with a missing event count (with metafor's notes for the GLMM), but stops on a missing sample size ("'n' must be a positive integer >= 'x'"; with the count missing too, "'x' must be nonnegative and integer"), with the inverse variance and the GLMM alike. rStats.js leaves the study out, as for a missing event count. experiments/w147/w1num2/01-meta-missing.R, experiments/fuzz1351-na-vec.R. | R: meta, metafor |
 | D1499 | 1.47.0 | baujat of a meta-analysis with a missing study | (`baujat`; 1.47.0): meta's baujat stops on a fit with a study left out for a missing value ("invalid 'pos' value"; "singular matrix 'a' in solve" at extreme scales), with metagen and metabin alike. rStats.js gives the coordinates of the studies used, which equal R's baujat of the fit without the missing study. experiments/w147/w1num2/01c-baujat.R, experiments/fuzz1351-tests-Cmeta (cases 1, 21, 32 and 51). | R: meta |
+| D1520 | 1.47.0 | vcalc with rvars at the ends of the double range | (`vcalc`; 1.47.0): metafor's check that each cluster's matrix is positive definite is not scale-free: it warns "The var-cov matrix appears to be not positive definite in cluster k." for diag(1.81e−301, 1.81e−301), and stops ("infinite or missing values in 'x'") on a matrix with an infinite covariance (rvars whose products overflowed near 1e299). rStats.js checks the matrix in the correlation scale (no warning for the first) and returns the second with the warning. experiments/w147/w3/c21-vcalc.mts. | R: metafor |
 
 <a id="r-fails-estimated-marginal-means"></a>
 
@@ -2513,6 +2514,7 @@ Background, not a difference by itself.
 |---|---|---|---|---|
 | D1345 | 1.35.1 | rma.mv fits that the data do not determine | (`rmaMv`, `profileRmaMv`, `confintRmaMv`; 1.35.1): with two inner terms on the same studies the likelihood is flat in the split between them (the same log-likelihood for rho from −0.9 to 0.276), so the estimates and intervals are each optimiser's; and with an outlier the likelihood of a CS model can rise sharply near rho = −1/(J − 1) above the maximum both fits reach (both are the same local maximum), so the refits of the profile reach that ridge or not and the upper bounds differ. |  |
 | D1349 | 1.35.1 | netleague's −0.00 | (`netleague`, 1.35.1): an estimate that rounds to 0 is "-0.00" in one and "0.00" in the other (the sign of a difference near 1e-17). |  |
+| D1519 | 1.47.0 | rma.mv with fixed components far above the sampling variances | (`rmaMv`; 1.47.0): with sampling variances 2^−40 times smaller than fixed components (σ² of 0.05 to 2 on estimates of 1e−7 and variances of 1e−14, <code>~ 1 &#124; study</code> or a known correlation matrix), M = V + Z G Z′ is near the rank of Z G Z′ (condition number about 1e15), and the standard errors and log-likelihoods are rounding noise in both: in exact rational arithmetic the standard error is 0.7071068 (R 0.7068480, rStats.js 0.7074091) and the ML log-likelihood 105.27277 (R 105.27046, rStats.js 105.26752); with a correlation matrix 0.1839555 (R 0.1839603, rStats.js 0.1839661). Neither is right to more than 3 or 4 digits there. experiments/w147/w3/c19-metamv-exact.py. |  |
 
 <a id="note-causal-inference"></a>
 
