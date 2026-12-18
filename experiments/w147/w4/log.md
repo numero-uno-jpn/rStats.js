@@ -53,3 +53,22 @@ The 502 items by function and where they go (the experiment, or an exemption wit
   simulate.p.value (D0590: rStats.js requires a positive integer; 8 cases). No change to src.
 - chisqTest's nMinus1 exempt (rStats.js's own option, Campbell 2007; test/tableTests.test.ts).
 - todo.json: options 236 -> 224, values 265 -> 257.
+
+## 3. models (2026-12-18)
+
+- 03a-help-models.R: the help pages of influence.measures (rstandard.glm has no dispersion argument; cooks.distance's
+  glm method has), factanal (covmat, n.obs, start as a matrix of columns, control's lower; scores) and svyglm.
+- fuzz1351-gaps-models (713 cases, 42 s in R): lm (formula form: weights an array or a column, levels with an empty
+  or a missing level; matrix form: weights, intercept), aov (weights, contrasts, levels), glm with the family and the
+  link as strings (20 family/link pairs, a power link, quasi's mu(1-mu), negative.binomial without theta as an error
+  on both sides), anova of two glm fits, cooks.distance, predict (newoffset as the fit's offset evaluated in newdata)
+  and confint (parm, 1-based in R), step and stepAIC with one formula as the scope, svyglm with the family and the
+  link as strings or in the family object, factanal (covmat, n.obs, scores, lower, start), naresid.
+- First run: two faults of the test (R's coef of an aov fit leaves out the aliased coefficients; the table's columns),
+  rStats.js's own separation warning in step's path (D0104, left out as elsewhere). Then only known kinds: R's
+  unconverged or separated glm fits (D0517, D0104: cauchit with weights, a separated quasibinomial fit), a negative
+  dispersion (D0330: an error here; 39 cases of anova, cooks.distance, predict), confint on separated data (D0104,
+  D1500) and R's spline through the profile (D0514: 1.7e-3 and 1.9e-3 standard errors, the test's tolerance 1e-3),
+  svyglm's quasi family (D0732). No change to src.
+- glmRstandard's dispersion exempt (R's rstandard.glm has none).
+- todo.json: options 224 -> 200, values 257 -> 209, functions 1 -> 0 (naResid).
