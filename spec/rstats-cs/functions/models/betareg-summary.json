@@ -61,14 +61,170 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
-        "required": false,
+        "id": "mean",
+        "type": "typescript-type",
+        "tsType": "BetaregCoefficientTable",
+        "description": "Wald table of the mean coefficients.",
+        "required": true,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "precision",
+        "type": "typescript-type",
+        "tsType": "BetaregCoefficientTable",
+        "description": "Wald table of the precision coefficients.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "loglik",
+        "type": "number",
+        "tsType": "number",
+        "description": "Log-likelihood.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "df",
+        "type": "number",
+        "tsType": "number",
+        "description": "Number of coefficients (the degrees of freedom of the log-likelihood).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "aic",
+        "type": "number",
+        "tsType": "number",
+        "description": "Akaike's information criterion.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "pseudoRSquared",
+        "type": "number",
+        "tsType": "number",
+        "description": "Pseudo R².",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "type",
+        "type": "string",
+        "tsType": "BetaregType",
+        "description": "The estimator.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "link",
+        "type": "string",
+        "tsType": "BetaregLink",
+        "description": "Link of the mean.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "linkPhi",
+        "type": "string",
+        "tsType": "BetaregPhiLink",
+        "description": "Link of the precision.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "residuals",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Minimum, quartiles and maximum of the quantile residuals.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -76,10 +232,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [],

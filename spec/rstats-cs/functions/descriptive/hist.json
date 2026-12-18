@@ -154,14 +154,68 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "breaks",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The cell boundaries, one more than the cells.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "counts",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Number of values in each cell.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "density",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "counts / (n * cell width)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "mids",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Cell midpoints.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

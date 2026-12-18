@@ -140,14 +140,96 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "type",
+        "type": "string",
+        "tsType": "import(\"./qcc.js\").QccType",
+        "description": "The chart type.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "beta",
+        "type": "numeric-vector-or-rows",
+        "tsType": "number[] | number[][]",
+        "description": "xbar, R, S: one row per shift (`c`), one column per size (`n`). p, np, c, u: one value per point of `grid`.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "c",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The shifts (xbar: of the mean in sigma units, R and S: ratios of sigma); empty for p, np, c, u.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "n",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The group sizes of the columns; empty for p, np, c, u.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "grid",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "p, np: the proportions 0, 0.01, ..., 1; c, u: the means 0, 1, ... of the counts; empty for xbar, R, S.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

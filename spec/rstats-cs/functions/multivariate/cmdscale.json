@@ -162,14 +162,96 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "points",
+        "type": "typescript-type",
+        "tsType": "CmdscaleInputTable",
+        "description": "Principal coordinate matrix for the retained positive eigenvalues.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "eig",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "All eigenvalues of the double-centered Gram matrix, including negative values.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "x",
+        "type": "typescript-type",
+        "tsType": "CmdscaleInputTable | null",
+        "description": "Double-centered squared-distance matrix when xRet is true; otherwise null.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "ac",
+        "type": "number",
+        "tsType": "number",
+        "description": "Cailliez additive constant, or zero when add is false.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "GOF",
+        "type": "number-pair",
+        "tsType": "[number, number]",
+        "description": "Goodness of fit relative to the absolute-eigenvalue sum and positive-eigenvalue sum.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Warnings such as a request for more positive dimensions than are available.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

@@ -421,14 +421,394 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
+        "id": "formula",
+        "type": "string",
+        "tsType": "string",
+        "description": "The formula.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "coefficients",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The fixed coefficients (R's `fixef`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "coefNames",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Their names.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "vcov",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "The variance matrix of the fixed coefficients (R's `vcov`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "se",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Standard errors of the fixed coefficients.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "z",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Wald z statistics.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "pValue",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Two-sided p-values.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "ranef",
+        "type": "typescript-type",
+        "tsType": "CoxmeRanef[]",
+        "description": "The random coefficients, one entry per term (R's `ranef`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "varCorr",
+        "type": "typescript-type",
+        "tsType": "CoxmeVarCorr[]",
+        "description": "The variances of the random effects, one entry per term (R's `VarCorr`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "loglik",
+        "type": "typescript-type",
+        "tsType": "[number, number, number]",
+        "description": "The log partial likelihoods: null (β = 0, b = 0), integrated (IPL), penalized (PPL) (R's `loglik`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "loglikFitted",
+        "type": "number",
+        "tsType": "number",
+        "description": "The log partial likelihood at the solution, unpenalized (the printout's \"Fitted\").",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "df",
+        "type": "number-pair",
+        "tsType": "[number, number]",
+        "description": "Degrees of freedom of the integrated and of the penalized likelihood (R's `df`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "integrated",
+        "type": "typescript-type",
+        "tsType": "CoxmeTest",
+        "description": "The tests of the printout: the integrated and the penalized likelihood ratio.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "penalized",
+        "type": "typescript-type",
+        "tsType": "CoxmeTest",
+        "description": "See `integrated`.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "nevent",
+        "type": "number",
+        "tsType": "number",
+        "description": "Number of events.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "n",
+        "type": "number",
+        "tsType": "number",
+        "description": "Number of observations used.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "linearPredictors",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The linear predictors Xβ + Zb (not centred, as R's), one per row used, in input order.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "means",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The means of the fixed covariates.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rows",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "0-based rows of the data used.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "variance",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "The full variance matrix of (b, β), random coefficients first in the order of `ranef` (R's `variance`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "converged",
+        "type": "boolean",
+        "tsType": "boolean",
+        "description": "Whether the outer maximisation converged.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Warnings.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "formulaInfo",
+        "type": "typescript-type",
+        "tsType": "FormulaModelInfo",
+        "description": "What the fit's design is rebuilt from on new data (the terms, factor levels, contrasts, the state of calls such as\n`poly()`, the data and the rows used): the predictions on new data and `emmeans` use it. Plain data, so a copy of\nthe fit (a spread or JSON) works as the fit. R has no such element (R keeps the like in `terms` and `xlevels`).",
         "required": false,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "survInfo",
+        "type": "typescript-type",
+        "tsType": "SurvFormulaInfo",
+        "description": "The formula's coefficient names, terms and strata. R has no such element.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "varUnits",
+        "type": "typescript-type",
+        "tsType": "CoxphVarUnits",
+        "description": "The variance of the fixed coefficients in units of powers of 2, vcov_ab = unit_ab 2^(exp_a + exp_b): `emmeans`\nuses it. R has no such element.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "formulaParts",
+        "type": "typescript-type",
+        "tsType": "CoxmeFormulaParts",
+        "description": "The pieces of the formula and the data that `coxmeAnova` refits from. R has no such element.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "naAction",
+        "type": "typescript-type",
+        "tsType": "NaActionInfo",
+        "description": "The input rows left out for a missing value and the action (absent when none was left out). R's `na.action`.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -436,10 +816,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

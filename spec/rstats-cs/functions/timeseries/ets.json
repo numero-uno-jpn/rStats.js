@@ -431,14 +431,278 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "spec",
+        "type": "typescript-type",
+        "tsType": "EtsSpec",
+        "description": "The model that was fitted.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "method",
+        "type": "string",
+        "tsType": "string",
+        "description": "\"ETS(M,Ad,M)\" etc.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "par",
+        "type": "typescript-type",
+        "tsType": "EtsParameters",
+        "description": "The estimated parameters and initial states.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "nParams",
+        "type": "number",
+        "tsType": "number",
+        "description": "Number of estimated parameters (smoothing parameters and initial states).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "loglik",
+        "type": "number",
+        "tsType": "number",
+        "description": "The log-likelihood (NaN for the simple fits of very short series).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "aic",
+        "type": "number",
+        "tsType": "number",
+        "description": "Akaike's information criterion.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "bic",
+        "type": "number",
+        "tsType": "number",
+        "description": "The Bayesian information criterion.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "aicc",
+        "type": "number",
+        "tsType": "number",
+        "description": "The corrected Akaike criterion.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "sigma2",
+        "type": "number",
+        "tsType": "number",
+        "description": "The variance of the errors: the sum of squared errors over (n - nParams).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "mse",
+        "type": "number",
+        "tsType": "number",
+        "description": "The mean squared one-step error.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "amse",
+        "type": "number",
+        "tsType": "number",
+        "description": "The average over horizons 1..nmse of the mean squared h-step error.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "fitted",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The one-step fitted values on the original scale.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "residuals",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The one-step errors (relative errors with multiplicative errors).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "states",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "The states: one row per time 0..n, with the level, the trend (if any) and the seasonal states.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "x",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The series.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "lambda",
+        "type": "number-or-null",
+        "tsType": "null | number",
+        "description": "The Box-Cox lambda used, or null for none.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "biasadj",
+        "type": "boolean",
+        "tsType": "boolean",
+        "description": "Whether the back-transformation was bias-adjusted.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings, each once, in R's order (an empty array when there are none).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "scaledFit",
+        "type": "typescript-type",
+        "tsType": "EtsScaledFit",
+        "description": "The fit of the standardised series (x - sh) / c: `forecastEts` forecasts from it. R has no such element.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

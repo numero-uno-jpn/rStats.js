@@ -154,14 +154,96 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "coefficients",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The regression coefficients.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "coefficientNames",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The names of the coefficients: \"(Intercept)\", \"trend\", \"season2\", ...",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "fitted",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The fitted values.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "residuals",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The residuals.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "forecast",
+        "type": "typescript-type",
+        "tsType": "(h: number, level?: readonly number[]) => { mean: number[]; lower: number[][]; upper: number[][]; level: number[]; }",
+        "description": "Forecasts with t intervals from the regression.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings, each once, in R's order (an empty array when there are none): those of the regression.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

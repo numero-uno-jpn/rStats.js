@@ -360,14 +360,204 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "weights",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The weights, one per unit, in the order of `tr`.",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "ps",
+        "type": "typescript-type",
+        "tsType": "null | number[]",
+        "description": "The propensity scores (null for ebal, which has none): for ipt the score of the tilting that weights the unit's\ngroup (ATE), or of the weighted group for all units (ATT: the controls' tilting; ATC: the treated's).",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "treat",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The treatment, 0 or 1 per unit.",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "estimand",
+        "type": "string",
+        "tsType": "WeightitEstimand",
+        "description": "The estimand.",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "method",
+        "type": "string",
+        "tsType": "\"cbps\" | \"ebal\" | \"glm\" | \"ipt\"",
+        "description": "The method as R reports it (`\"glm\"` for `\"ps\"`).",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "link",
+        "type": "typescript-type",
+        "tsType": "null | string",
+        "description": "The link (null for ebal).",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "stabilized",
+        "type": "boolean",
+        "tsType": "boolean",
+        "description": "Whether the weights were stabilised.",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "focal",
+        "type": "typescript-type",
+        "tsType": "0 | 1 | null",
+        "description": "The focal group of ATT (`1`) and ATC (`0`), null otherwise: its weights are 1.",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "columnNames",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The columns of the model matrix after the intercept: the numeric covariates and, for a string covariate, one 0/1\ncolumn per level after the first (R's treatment contrasts, levels in code-point order).",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "converged",
+        "type": "boolean",
+        "tsType": "boolean",
+        "description": "Whether the estimation converged (the glm, or the solution of the balance conditions).",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings, each once.",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "tsType": "DataUsage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

@@ -1186,25 +1186,444 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
-        "required": false,
+        "id": "strata",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Stratum label for every time row.",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "time",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Distinct observed times, including censoring times.",
+        "required": true,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "nRisk",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Weighted number at risk just before each time.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "nEvent",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Weighted number of events at each time.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "nCensor",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Weighted number censored at each time.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "surv",
+        "type": "typescript-type",
+        "description": "Survival estimate: Kaplan-Meier (`stype: 1`) or exp(-cumhaz) (`stype: 2`).",
+        "required": true,
+        "tsType": "number[] | number[][]",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "stdErr",
+        "type": "typescript-type",
+        "description": "Standard error of the survival estimate (the summary standard error).",
+        "required": true,
+        "tsType": "number[] | number[][]",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "stdError",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Alias of `stdErr`.",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "lower",
+        "type": "typescript-type",
+        "description": "Lower pointwise confidence limit of `surv`.",
+        "required": true,
+        "tsType": "number[] | number[][]",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "upper",
+        "type": "typescript-type",
+        "description": "Upper pointwise confidence limit of `surv`.",
+        "required": true,
+        "tsType": "number[] | number[][]",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "cumhaz",
+        "type": "typescript-type",
+        "description": "Cumulative hazard.",
+        "required": true,
+        "tsType": "number[] | number[][]",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "stdChaz",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Standard error of the cumulative hazard.",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "logse",
+        "type": "boolean",
+        "tsType": "boolean",
+        "description": "Whether the standard error is on the log-survival scale.",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "n",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Number of retained records per stratum.",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "counts",
+        "type": "typescript-type",
+        "tsType": "{ nRisk: number[]; nEvent: number[]; nCensor: number[]; }",
+        "description": "Unweighted risk/event/censor counts, present when case weights were supplied.",
+        "required": false,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "records",
+        "type": "typescript-type",
+        "description": "Per stratum: the number of records (summary table).",
+        "required": true,
+        "tsType": "number | number[]",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "nMax",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Per stratum: the largest number at risk (summary table).",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "nStart",
+        "type": "typescript-type",
+        "description": "Per stratum: the number at risk at the first time (summary table).",
+        "required": true,
+        "tsType": "number | number[]",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "events",
+        "type": "typescript-type",
+        "description": "Per stratum: the weighted total number of events (summary table).",
+        "required": true,
+        "tsType": "number | number[]",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rmean",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Restricted mean survival time per stratum (NaN when rmean is \"none\").",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "seRmean",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Standard error of `rmean` per stratum (NaN when rmean is \"none\").",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "median",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "Per stratum: median, lower median limit, upper median limit.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "medianRows",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The stratum names, labelling the rows of `median`.",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "table",
+        "type": "typescript-type",
+        "tsType": "{ colNames: string[]; rowNames: string[]; table: number[][]; }",
+        "description": "R-style summary table, with column and row names.",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Warnings produced by the fit.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "naAction",
+        "type": "typescript-type",
+        "tsType": "NaActionInfo",
+        "description": "The input rows left out for a missing value and the action (absent when none was left out). R's `na.action`.",
+        "required": false,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
+        }
+      },
+      {
+        "id": "fit",
+        "type": "typescript-type",
+        "tsType": "CoxphResult",
+        "description": "The Cox fit.",
+        "required": true,
+        "conditional": "overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "at",
+        "type": "typescript-type",
+        "tsType": "SurvfitCoxphAt",
+        "description": "With `times`: the curves read at those times (R's `summary(fit, times)`).",
+        "required": false,
+        "conditional": "overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
         }
       }
     ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

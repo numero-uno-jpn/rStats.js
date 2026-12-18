@@ -200,14 +200,166 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "cluster",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "1-based cluster assignment for each observation.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "names",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Observation names, present when the input supplied row names.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "centers",
+        "type": "typescript-type",
+        "tsType": "KmeansTable",
+        "description": "Matrix of final cluster centers.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "totss",
+        "type": "number",
+        "tsType": "number",
+        "description": "Total sum of squares around the overall sample mean.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "withinss",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Within-cluster sums of squares, one per cluster.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "totWithinss",
+        "type": "number",
+        "tsType": "number",
+        "description": "Sum of all within-cluster sums of squares.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "betweenss",
+        "type": "number",
+        "tsType": "number",
+        "description": "Between-cluster sum of squares (totss minus totWithinss).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "size",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Number of observations assigned to each cluster.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "iter",
+        "type": "number",
+        "tsType": "number",
+        "description": "Number of iterations reported by the selected algorithm.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "ifault",
+        "type": "number-or-null",
+        "tsType": "null | number",
+        "description": "Hartigan-Wong fault code, or null for algorithms without one.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Warnings produced during clustering.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

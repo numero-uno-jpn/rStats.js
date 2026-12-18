@@ -396,14 +396,246 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
-        "required": false,
+        "id": "coefficients",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The shifts delta_2..delta_K less mu (R's coef).",
+        "required": true,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "coefNames",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Their names: the group variable's levels after the first.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "levels",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The groups' levels.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "vcov",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "The covariance of the coefficients (inverse of the profile observed information).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "logLik",
+        "type": "number",
+        "tsType": "number",
+        "description": "The log-likelihood at the maximum.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "logLikNull",
+        "type": "number",
+        "tsType": "number",
+        "description": "The log-likelihood at delta = mu.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "link",
+        "type": "string",
+        "tsType": "Free1wayLink",
+        "description": "The link.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "mu",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The null shifts.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "perm",
+        "type": "typescript-type",
+        "tsType": "{ centred: number[]; covariance: number[][]; pValueMC?: number; pValueExact?: number; }",
+        "description": "The permutation statistic: T - E, its covariance, and the Monte Carlo or exact p-value when asked.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rao",
+        "type": "number",
+        "tsType": "number",
+        "description": "The Rao score statistic and the score at the null.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "method",
+        "type": "string",
+        "tsType": "string",
+        "description": "The method (R's title).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "nBlocks",
+        "type": "number",
+        "tsType": "number",
+        "description": "The number of blocks with information.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "jeffreys",
+        "type": "number",
+        "tsType": "number",
+        "description": "The Jeffreys penalty's factor c (0 without it).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Warnings.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "raoScore",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "(pending)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "fitAt",
+        "type": "typescript-type",
+        "tsType": "(mu: readonly number[], fixedIndex?: number) => { logLik: number; rao: number; perm?: { centred: number[]; covariance: number[][]; }; }",
+        "description": "(pending)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -411,10 +643,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

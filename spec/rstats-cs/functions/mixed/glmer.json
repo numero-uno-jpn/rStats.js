@@ -395,14 +395,436 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
+        "id": "formula",
+        "type": "string",
+        "tsType": "string",
+        "description": "The formula.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "family",
+        "type": "string",
+        "tsType": "GlmerFamilyName",
+        "description": "The family.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "link",
+        "type": "glm-link-name",
+        "tsType": "GlmLinkName",
+        "description": "The link.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "nAGQ",
+        "type": "number",
+        "tsType": "number",
+        "description": "1 (the Laplace approximation), 0 (β from the penalised IRLS) or the number of quadrature points (2 to 100).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "nObs",
+        "type": "number",
+        "tsType": "number",
+        "description": "Number of rows used (rows with prior weight 0 included; R's `nobs()`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rows",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "0-based indices of the rows of `data` used (rows with a missing value in a variable, a weight or the offset dropped).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "theta",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The estimate of the covariance parameters θ (R's `getME(fit, \"theta\")`): the lower triangles of the relative covariance factors, by term, column-major.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "fixefNames",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Names of the columns of the fixed-effects model matrix (aliased columns dropped).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "fixef",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The fixed effects β̂ (R's `fixef()`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "coefTable",
+        "type": "typescript-type",
+        "tsType": "{ estimate: number[]; stdError: number[]; zValue: number[]; }",
+        "description": "The coefficient table of the fixed effects (R's `coef(summary(fit))`, without the p-values).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "vcov",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "The covariance matrix of the fixed effects (R's `vcov()`), array of rows.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "vcovFrom",
+        "type": "string",
+        "tsType": "\"RX\" | \"hessian\"",
+        "description": "How `vcov` was computed: `\"hessian\"`, 2 times the block of the fixed effects of the inverse Hessian of the\ndeviance in (θ, β) (R's default for nAGQ = 1 when the fit is not singular, nObs < 10000 and there are fewer than\n20 parameters), or `\"RX\"`, σ² (R_X'R_X)⁻¹ of the penalised IRLS at the conditional mode.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "sigma",
+        "type": "number",
+        "tsType": "number",
+        "description": "R's `sigma()`: 1 for binomial and poisson; otherwise the square root of the sum of the squared Pearson residuals\nplus the squared length of the spherical random effects, over nObs.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "varCorr",
+        "type": "typescript-type",
+        "tsType": "LmerVarCorr[]",
+        "description": "The variance components, one entry per random-effects term (R's `VarCorr()`; not scaled by sigma).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "ranef",
+        "type": "typescript-type",
+        "tsType": "LmerRanef[]",
+        "description": "The conditional modes of the random effects, one entry per grouping factor (R's `ranef()`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "fitted",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The fitted means μ̂, one per row used (R's `fitted()`; for a binomial response the probabilities).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "linearPredictor",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The linear predictor η̂ = offset + Xβ̂ + Zb̂, one per row used (R's `predict()`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "residuals",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The deviance residuals (R's `residuals()`, whose default type for glmer is `\"deviance\"`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "pearsonResiduals",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The Pearson residuals √w (y − μ̂) / √V(μ̂) (R's `residuals(fit, \"pearson\")`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "workingResiduals",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The working residuals (y − μ̂) / μ'(η̂) (R's `residuals(fit, \"working\")`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "responseResiduals",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The response residuals y − μ̂ (R's `residuals(fit, \"response\")`; y the proportion for `cbind(s, f)`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "deviance",
+        "type": "number",
+        "tsType": "number",
+        "description": "The sum of the squared deviance residuals (R's `deviance()`; not −2 logLik).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "logLik",
+        "type": "number",
+        "tsType": "number",
+        "description": "The log-likelihood: of the Laplace approximation, −1/2 times the deviance minimised (R's `logLik()`), or with\nnAGQ > 1 of the quadrature, including the constant of the saturated model that R's `logLik()` leaves out there\n(so that it is comparable with nAGQ = 1 and with glm).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "df",
+        "type": "number",
+        "tsType": "number",
+        "description": "Degrees of freedom of the log-likelihood: the numbers of fixed effects and of θ, plus 1 for the families with a dispersion.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "AIC",
+        "type": "number",
+        "tsType": "number",
+        "description": "Akaike's information criterion (R's `AIC()`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "BIC",
+        "type": "number",
+        "tsType": "number",
+        "description": "Schwarz's Bayesian information criterion (R's `BIC()`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "singular",
+        "type": "boolean",
+        "tsType": "boolean",
+        "description": "Whether the fit is singular: a diagonal element of a relative covariance factor below 1e-4 (R's `isSingular()`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "messages",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's messages (a rank-deficient fixed-effects matrix, a singular fit).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings (predictors on very different scales, the response, the fallback of vcov), and rStats.js's warning of\nseparated data (fitted means at 0 or 1 to the precision of the deviance: no finite estimates), which lme4 does not\ngive.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "naAction",
+        "type": "typescript-type",
+        "tsType": "NaActionInfo",
+        "description": "The input rows left out for a missing value and the action (absent when none was left out). R's `na.action`.",
         "required": false,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -410,10 +832,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

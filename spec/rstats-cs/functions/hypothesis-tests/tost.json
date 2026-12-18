@@ -242,14 +242,184 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
-        "required": false,
+        "id": "method",
+        "type": "string",
+        "tsType": "string",
+        "description": "`\"Welch Two Sample TOST\"`, `\" Two Sample TOST\"` (pooled; the leading space is R's) or `\"Paired TOST\"`.",
+        "required": true,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "parameter",
+        "type": "number",
+        "tsType": "number",
+        "description": "Degrees of freedom of the t tests (`parameterName` `\"df\"`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "parameterName",
+        "type": "string",
+        "tsType": "string",
+        "description": "`\"df\"`.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "pValue",
+        "type": "number",
+        "tsType": "number",
+        "description": "The larger of the two one-sided p-values, `P(T > (epsilon - |d|)/se)` (R's `tost.p.value`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "result",
+        "type": "string",
+        "tsType": "\"not rejected\" | \"rejected\"",
+        "description": "`\"rejected\"` (equivalence shown: `confInt` lies inside (-epsilon, epsilon)) or `\"not rejected\"`, as R.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "confInt",
+        "type": "number-pair",
+        "tsType": "[number, number]",
+        "description": "`d -+ qt(confLevel, df) se`: the 1 - 2(1 - confLevel) interval of the difference (R's `tost.interval`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "confLevel",
+        "type": "number",
+        "tsType": "number",
+        "description": "`confLevel` (or `1 - alpha`), R's `conf.level` attribute of the interval.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "estimate",
+        "type": "numeric-scalar-or-vector",
+        "tsType": "number | number[]",
+        "description": "`[mean of x, mean of y]`, or the mean of the differences for a paired test.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "estimateNames",
+        "type": "string-scalar-or-vector",
+        "tsType": "string | string[]",
+        "description": "Names of `estimate`, as tTest's.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "epsilon",
+        "type": "number",
+        "tsType": "number",
+        "description": "The margin.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "seDiff",
+        "type": "number",
+        "tsType": "number",
+        "description": "Standard error of the difference (R's `se.diff`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Warnings (none: input without a defined result is an error).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -257,10 +427,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

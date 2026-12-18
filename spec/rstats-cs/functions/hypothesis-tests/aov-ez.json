@@ -301,14 +301,114 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
+        "id": "anova",
+        "type": "typescript-type",
+        "tsType": "AovEzTable",
+        "description": "afex's anova table (without the intercept).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "univariate",
+        "type": "typescript-type",
+        "tsType": "AovEzTable",
+        "description": "car's univariate tests (intercept included); without within-subject factors, car's Anova table.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "corrections",
+        "type": "typescript-type",
+        "tsType": "AovEzTable",
+        "description": "Greenhouse-Geisser and Huynh-Feldt corrections of the rows with more than one within-subject df.",
         "required": false,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "sphericity",
+        "type": "typescript-type",
+        "tsType": "AovEzTable",
+        "description": "Mauchly's tests of the same rows.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "within",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The within-subject factors (columns), as given.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "afex's and car's warnings (averaged cells, removed subjects, `HF eps > 1 treated as 1`, ...).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "scaledTable",
+        "type": "typescript-type",
+        "tsType": "ScaledTable",
+        "description": "The table with its sums of squares in the units of the fit (not overflowing): the effect sizes use it. R has no such element.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -316,10 +416,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

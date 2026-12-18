@@ -324,14 +324,212 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
-        "required": false,
+        "id": "trueValue",
+        "type": "string",
+        "tsType": "\"constant\" | \"varying\"",
+        "description": "`\"varying\"` or `\"constant\"`.",
+        "required": true,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "subjects",
+        "type": "number",
+        "tsType": "number",
+        "description": "Number of subjects (with at least one measurement by each method).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "n",
+        "type": "typescript-type",
+        "tsType": "[number, number] | number",
+        "description": "Number of pairs (`\"varying\"`) or of measurements by x and by y (`\"constant\"`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "meanDiff",
+        "type": "number",
+        "tsType": "number",
+        "description": "The mean difference: of all the pairs (`\"varying\"`), or of the subjects' differences of means (`\"constant\"`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "sd",
+        "type": "number",
+        "tsType": "number",
+        "description": "The standard deviation of a difference of single measurements.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "components",
+        "type": "typescript-type",
+        "tsType": "{ between?: number; within?: number; meanDiffs?: number; withinX?: number; withinY?: number; }",
+        "description": "The variance components: between and within subjects (`\"varying\"`: of the differences, σ²_b set to 0 where the\nanalysis of variance gives a negative value); `\"constant\"`: the variance of the subjects' mean differences and the\nwithin-subject variances of x and y.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "lowerLimit",
+        "type": "number",
+        "tsType": "number",
+        "description": "Lower limit of agreement `meanDiff - two sd`.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "upperLimit",
+        "type": "number",
+        "tsType": "number",
+        "description": "Upper limit of agreement `meanDiff + two sd`.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "two",
+        "type": "number",
+        "tsType": "number",
+        "description": "`two`.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "method",
+        "type": "string",
+        "tsType": "\"anova\" | \"zou\"",
+        "description": "The estimates of `\"varying\"`: `\"anova\"` or `\"zou\"` (`\"constant\"`: the option as given, default `\"anova\"`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "lowerLimitConfInt",
+        "type": "typescript-type",
+        "tsType": "[number, number] | null",
+        "description": "Zou's (2013) MOVER interval of the lower limit (`\"constant\"`, and `\"varying\"` with `method` `\"zou\"`; `null`\notherwise).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "upperLimitConfInt",
+        "type": "typescript-type",
+        "tsType": "[number, number] | null",
+        "description": "The interval of the upper limit, as `lowerLimitConfInt`.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "confLevel",
+        "type": "number",
+        "tsType": "number",
+        "description": "The level of the intervals.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Warnings (a negative between-subject variance set to 0).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -339,10 +537,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

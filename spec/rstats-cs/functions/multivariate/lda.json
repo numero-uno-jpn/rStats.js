@@ -1247,25 +1247,407 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
-        "required": false,
+        "id": "prior",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Prior class probabilities in the order of `lev`.",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "counts",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Number of training observations in each class.",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "means",
+        "type": "typescript-type",
+        "tsType": "LdaTable",
+        "description": "Class means, with classes in rows and predictors in columns.",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "scaling",
+        "type": "typescript-type",
+        "tsType": "LdaTable",
+        "description": "Metric-normalised discriminant directions, with predictors in rows and dimensions in columns.",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "svd",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Singular values associated with the discriminant dimensions.",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "N",
+        "type": "number",
+        "tsType": "number",
+        "description": "Number of observations used to fit the model.",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "lev",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Class labels in prediction and prior order.",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Warnings produced while fitting the model.",
+        "required": true,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "_means",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "(pending)",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "_activeLev",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "(pending)",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "_center",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "(pending)",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "_scaling",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "(pending)",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "_covInverse",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "(pending)",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "_scale",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "(pending)",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "_origin",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "(pending)",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "_spread",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "(pending)",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "_x",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "(pending)",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "_xNames",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "(pending)",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "_tol",
+        "type": "number",
+        "tsType": "number",
+        "description": "(pending)",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "naAction",
+        "type": "typescript-type",
+        "tsType": "NaActionInfo",
+        "description": "The input rows left out for a missing value and the action (absent when none was left out). R's `na.action`.",
+        "required": false,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
+        }
+      },
+      {
+        "id": "class",
+        "type": "typescript-type",
+        "tsType": "(null | string)[]",
+        "description": "Leave-one-out predicted class label for each training observation.",
+        "required": true,
+        "conditional": "overload == \"sig-02\" or overload == \"sig-04\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "posterior",
+        "type": "typescript-type",
+        "tsType": "LdaTable",
+        "description": "Leave-one-out posterior class probabilities, with classes in columns.",
+        "required": true,
+        "conditional": "overload == \"sig-02\" or overload == \"sig-04\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
         }
       }
     ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

@@ -342,14 +342,520 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
+        "id": "model",
+        "type": "string",
+        "tsType": "\"rma.mh\" | \"rma.peto\"",
+        "description": "The method that produced the fit.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "measure",
+        "type": "string",
+        "tsType": "\"PETO\" | RmaMhMeasure",
+        "description": "The effect-size measure.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "beta",
+        "type": "number",
+        "tsType": "number",
+        "description": "The pooled estimate (log scale for OR, RR, IRR and PETO).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "se",
+        "type": "number",
+        "tsType": "number",
+        "description": "The standard error of the pooled estimate.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "zval",
+        "type": "number",
+        "tsType": "number",
+        "description": "The z statistic of the pooled estimate.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "pval",
+        "type": "number",
+        "tsType": "number",
+        "description": "The two-sided p-value of the pooled estimate.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "ci.lb",
+        "type": "number",
+        "tsType": "number",
+        "description": "The lower bound of the confidence interval of the pooled estimate.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "ci.ub",
+        "type": "number",
+        "tsType": "number",
+        "description": "The upper bound of the confidence interval of the pooled estimate.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "QE",
+        "type": "number",
+        "tsType": "number",
+        "description": "The test of heterogeneity: Cochran's Q about the pooled estimate (Peto: about the sums of O - E).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "QEp",
+        "type": "number",
+        "tsType": "number",
+        "description": "The p-value of the heterogeneity test.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "I2",
+        "type": "number",
+        "tsType": "number",
+        "description": "The I^2 statistic in percent.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "H2",
+        "type": "number",
+        "tsType": "number",
+        "description": "The H^2 statistic (QE divided by its degrees of freedom).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "MH",
+        "type": "number",
+        "tsType": "number",
+        "description": "Cochran-Mantel-Haenszel (OR, with the continuity correction when `correct`) or Mantel-Haenszel (IRR) test.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "MHp",
+        "type": "number",
+        "tsType": "number",
+        "description": "The p-value of the MH test.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "TA",
+        "type": "number",
+        "tsType": "number",
+        "description": "Tarone's test of heterogeneity (OR).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "TAp",
+        "type": "number",
+        "tsType": "number",
+        "description": "The p-value of Tarone's test.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "BD",
+        "type": "number",
+        "tsType": "number",
+        "description": "The Breslow-Day statistic (OR).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "BDp",
+        "type": "number",
+        "tsType": "number",
+        "description": "The p-value of the Breslow-Day test.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "CO",
+        "type": "number",
+        "tsType": "number",
+        "description": "Cochran's statistic (OR: the CMH statistic with the variances' N^3 denominator).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "COp",
+        "type": "number",
+        "tsType": "number",
+        "description": "The p-value of Cochran's statistic.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "k",
+        "type": "number",
+        "tsType": "number",
+        "description": "Number of tables used by the method.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "k.yi",
+        "type": "number",
+        "tsType": "number",
+        "description": "The number of finite study estimates.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "k.all",
+        "type": "number",
+        "tsType": "number",
+        "description": "The number of tables given.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "yi",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The finite study estimates (of the tables kept).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "vi",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The variances of the finite study estimates.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "yi.f",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The study estimates of all the tables (NaN where not finite).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "vi.f",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The variances of the study estimates of all the tables (NaN where not finite).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "slab",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The study labels.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "fit.stats",
+        "type": "typescript-type",
+        "tsType": "RmaFitStats",
+        "description": "The fit statistics of the equal-effects model.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "level",
+        "type": "number",
+        "tsType": "number",
+        "description": "The confidence level in percent.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "add",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The amounts added to the cells (for the study estimates, then the method).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "to",
+        "type": "typescript-type",
+        "tsType": "RmaCorrectionTo[]",
+        "description": "When `add` was added (for the study estimates, then the method).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "drop00",
+        "type": "boolean-vector",
+        "tsType": "boolean[]",
+        "description": "Whether tables with no events (or only events) in both groups were dropped (for the study estimates, then the method).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "correct",
+        "type": "boolean",
+        "tsType": "boolean",
+        "description": "Whether the continuity correction of the MH test was used.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The warnings of the call.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "mhTables",
+        "type": "typescript-type",
+        "tsType": "RmaTables",
+        "description": "The 2 × 2 tables and options as given (for `labbePlotData` and `baujatPlotData`). R has no such element.",
         "required": false,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -357,10 +863,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

@@ -228,14 +228,72 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
+        "id": "vcov",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "The covariance matrix (k × k, k the number of coefficients that are not aliased), or the meat with `sandwich: false`.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "names",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The names of its rows and columns: the coefficient names of a formula fit, else `\"(Intercept)\"`, `\"x1\"`, `\"x2\"`,\n... (aliased coefficients left out).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "scaledVcov",
+        "type": "typescript-type",
+        "tsType": "ScaledVcov",
+        "description": "The covariance in units of powers of 2 (representable where `vcov` is not, responses near 1e±300): `coeftest` and\n`coefci` take the standard errors from it. Absent where the covariance was formed directly. R has no such element.",
         "required": false,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -243,10 +301,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

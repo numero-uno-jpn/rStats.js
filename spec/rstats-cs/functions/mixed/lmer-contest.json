@@ -565,25 +565,238 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
-        "required": false,
+        "id": "joint",
+        "type": "boolean",
+        "description": "Whether the rows were tested jointly: always `true` here.",
+        "required": true,
+        "tsType": "false | true",
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "sumSq",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "R's `Sum Sq`: F σ² NumDF.",
+        "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "meanSq",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "R's `Mean Sq`: F σ².",
+        "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "numDF",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "R's `NumDF`: the rank of the hypothesis.",
+        "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "denDF",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "R's `DenDF`: Satterthwaite's denominator degrees of freedom.",
+        "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "F",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "R's `F value`.",
+        "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "pValue",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "R's `Pr(>F)`.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "messages",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's messages (none so far).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings (about the Hessian's eigenvalues; `Contrast is rank deficient and test may be affected`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
+        }
+      },
+      {
+        "id": "estimate",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "R's `Estimate`: l'β̂.",
+        "conditional": "overload == \"sig-02\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "stdError",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "R's `Std. Error`.",
+        "conditional": "overload == \"sig-02\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "df",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "R's `df`: Satterthwaite's degrees of freedom.",
+        "conditional": "overload == \"sig-02\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "tValue",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "R's `t value`: (estimate − rhs) / stdError.",
+        "conditional": "overload == \"sig-02\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "lower",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "R's `lower`: the lower limit of the confidence interval of the estimate (unless `confint: false`).",
+        "required": false,
+        "conditional": "overload == \"sig-02\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "upper",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "R's `upper`: the upper limit of the confidence interval (unless `confint: false`).",
+        "required": false,
+        "conditional": "overload == \"sig-02\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
         }
       }
     ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

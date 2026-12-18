@@ -166,14 +166,54 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "rowVars",
+        "type": "typescript-type",
+        "tsType": "{ name: string; levels: string[]; }[]",
+        "description": "The row variables, outermost first (the last varies fastest down the rows).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "colVars",
+        "type": "typescript-type",
+        "tsType": "{ name: string; levels: string[]; }[]",
+        "description": "The column variables, outermost first (the last varies fastest across the columns).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "values",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "The values, one array per row.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

@@ -314,14 +314,352 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
-        "required": false,
+        "id": "coefficients",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The fixed coefficients.",
+        "required": true,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "coefNames",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Their names (`..B` for a player's ability, `x[..]` for a covariate, `..p03` for a separate ability).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "stdError",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Their standard errors.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "statistic",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "z = coefficient / standard error.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "pValue",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The two-sided p-values of the z statistics.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "vcov",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "The covariance matrix of the fixed coefficients (varFix for PQL).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "deviance",
+        "type": "number",
+        "tsType": "number",
+        "description": "Deviance, null deviance and AIC of a model without random effects (NaN with random effects, as BTm).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "nullDeviance",
+        "type": "number",
+        "tsType": "number",
+        "description": "The deviance of the model with all abilities 0 (NaN with random effects).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "aic",
+        "type": "number",
+        "tsType": "number",
+        "description": "Akaike's information criterion (NaN with random effects).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dfResidual",
+        "type": "number",
+        "tsType": "number",
+        "description": "The residual degrees of freedom: contests minus fixed coefficients.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dfNull",
+        "type": "number",
+        "tsType": "number",
+        "description": "The degrees of freedom of the null model: the number of contests.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "iter",
+        "type": "number",
+        "tsType": "number",
+        "description": "Iterations: of the glm, or of the outer PQL search.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "converged",
+        "type": "boolean",
+        "tsType": "boolean",
+        "description": "Whether the fit converged.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "fittedValues",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The fitted probability that player1 wins, and the linear predictor (with the random effects).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "linearPredictors",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The linear predictor of each contest.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "levels",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The players.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "refcat",
+        "type": "string",
+        "tsType": "string",
+        "description": "The reference player.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "link",
+        "type": "string",
+        "tsType": "\"cauchit\" | \"logit\" | \"probit\"",
+        "description": "The link.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "sigma",
+        "type": "number-or-null",
+        "tsType": "null | number",
+        "description": "The standard deviation of the random player effects (null without them; 0 at the boundary; NaN where the\ncovariates saturate the abilities, at least as many as the players of the contests less one: the fit is then the\nglm's, with BTm's warning \"Player ability saturated\", and BTm reports 0.1).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "varSigma",
+        "type": "number-or-null",
+        "tsType": "null | number",
+        "description": "The variance of sigma (null without random effects or at sigma = 0).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "random",
+        "type": "typescript-type",
+        "tsType": "null | number[]",
+        "description": "The predicted random effects, one per player (null without them).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "separate",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Players with a missing covariate, given an ability of their own.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "abilityDesign",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "How each player's ability is formed from the coefficients (for {@link btAbilities}).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -329,10 +667,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

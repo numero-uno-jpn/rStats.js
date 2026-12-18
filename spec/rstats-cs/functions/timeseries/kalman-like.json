@@ -174,14 +174,54 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "Lik",
+        "type": "number",
+        "tsType": "number",
+        "description": "0.5 (log(s2) + sum log F / nu): minus the log-likelihood per observation, concentrated over the scale, less constants.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "s2",
+        "type": "number",
+        "tsType": "number",
+        "description": "The estimate of the scale, sum v^2 / F / nu.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "mod",
+        "type": "typescript-type",
+        "tsType": "StateSpaceModel",
+        "description": "With `update`: the model at the end (a, P filtered, Pn predicted at the last step).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

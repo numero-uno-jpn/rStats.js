@@ -132,14 +132,54 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "pred",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The predictions Z a of the observations.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "var",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Their variances Z P Z' + h (unscaled: multiply by s2 for the variance of a fitted model).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "mod",
+        "type": "typescript-type",
+        "tsType": "StateSpaceModel",
+        "description": "With `update`: the model advanced by nAhead steps (a and P; Pn as given, as R's).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

@@ -98,14 +98,96 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "H",
+        "type": "number",
+        "tsType": "number",
+        "description": "H, the square root of Q / (k - 1), at least 1 (NaN with one study).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "lH",
+        "type": "number",
+        "tsType": "number",
+        "description": "The lower bound of the H interval (NaN with one study, and with two studies unless Q > 2).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "uH",
+        "type": "number",
+        "tsType": "number",
+        "description": "The upper bound of the H interval (NaN with one study, and with two studies unless Q > 2).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "I2",
+        "type": "number",
+        "tsType": "number",
+        "description": "I2 as a proportion, (Q - (k - 1)) / Q, at least 0 (NaN with one study).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "lI2",
+        "type": "number",
+        "tsType": "number",
+        "description": "The lower bound of the I2 interval, from the H bound.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "uI2",
+        "type": "number",
+        "tsType": "number",
+        "description": "The upper bound of the I2 interval, from the H bound.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [],

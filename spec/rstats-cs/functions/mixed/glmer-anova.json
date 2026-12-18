@@ -187,25 +187,258 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
-        "required": false,
+        "id": "terms",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The terms (R's row names), in the order of the columns of the fixed-effects matrix, without `(Intercept)`.",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "npar",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "R's `npar`: the term's number of columns (aliased columns dropped).",
+        "required": true,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "sumSq",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "R's `Sum Sq`: the squared length of the term's part of R_X β̂ (R_X the Cholesky factor of R_X'R_X).",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "meanSq",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "R's `Mean Sq`: Sum Sq / npar.",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "F",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "R's `F value`: Mean Sq / sigma² (Mean Sq for binomial and poisson).",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "messages",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's messages (none).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings (none).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
+        }
+      },
+      {
+        "id": "names",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The models' names (R's row names), in the order of the rows.",
+        "required": true,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "AIC",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Akaike's information criterion, −2 logLik + 2 npar.",
+        "required": true,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "BIC",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Schwarz's criterion, −2 logLik + log(n) npar.",
+        "required": true,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "logLik",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The log-likelihood (of the ML refit, or the fit's own with `refit: false`).",
+        "required": true,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "deviance",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "−2 logLik (R's `-2*log(L)`).",
+        "required": true,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "Chisq",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The likelihood-ratio statistic against the row before (NaN in the first row).",
+        "required": true,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "Df",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The difference of npar from the row before (NaN in the first row).",
+        "required": true,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "pValue",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "R's `Pr(>Chisq)` (NaN in the first row and where Df is 0).",
+        "required": true,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
         }
       }
     ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

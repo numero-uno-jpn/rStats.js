@@ -389,14 +389,522 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
+        "id": "formula",
+        "type": "string",
+        "tsType": "string",
+        "description": "The formula.",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "response",
+        "type": "string",
+        "tsType": "string",
+        "description": "The response's name.",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "coefNames",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Names of the coefficients (the model matrix's column names).",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "assign",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The term of each coefficient (0 for the intercept).",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "termLabels",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Labels of the terms.",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "order",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Degree of each term.",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "variables",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The variables of the formula, the response first.",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "factors",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "R's factors attribute of the terms (one array per variable, one code per term).",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rows",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "0-based indices of the rows of `data` used.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "x",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "The model matrix (rows used).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "y",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The response (rows used).",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "weights",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The weights (rows used), if any.",
         "required": false,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "effects",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The effects Q'y of the (weighted) fit, one per row of non-zero weight.",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rss",
+        "type": "number",
+        "tsType": "number",
+        "description": "The weighted residual sum of squares.",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "nObs",
+        "type": "number",
+        "tsType": "number",
+        "description": "Number of rows of non-zero weight.",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "aov",
+        "type": "boolean",
+        "tsType": "boolean",
+        "description": "Whether this is an `aov` fit.",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings (from the model matrix and from `summary()`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "formulaInfo",
+        "type": "typescript-type",
+        "tsType": "FormulaModelInfo",
+        "description": "What the fit's design is rebuilt from on new data (the terms, factor levels, contrasts, the state of calls such as\n`poly()`, the data and the rows used): `predict`, `emmeans` and the analyses of variance use it. Plain data, so a\ncopy of the fit (a spread or JSON) works as the fit. R keeps the like in `terms`, `xlevels` and `contrasts`.",
+        "required": false,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "fitOptions",
+        "type": "typescript-type",
+        "tsType": "Readonly<LmFormulaOptions>",
+        "description": "The options given to `lm` (a frozen shallow copy), for the refits of `step`, `drop1`, `add1` and `mediate`. R has no such element.",
+        "required": false,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "coefficients",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Coefficients (intercept first); NaN for aliased columns.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "residuals",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Residuals y - fitted (rows with a missing value dropped; rows of weight 0 included).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "fittedValues",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Fitted values, one per residual (R's `fitted.values`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rank",
+        "type": "number",
+        "tsType": "number",
+        "description": "Numerical rank of the model matrix.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dfResidual",
+        "type": "number",
+        "tsType": "number",
+        "description": "Residual degrees of freedom, n - rank (n counts the rows of non-zero weight).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "coefTable",
+        "type": "typescript-type",
+        "tsType": "{ estimate: number[]; stdError: number[]; tValue: number[]; pValue: number[]; }",
+        "description": "The coefficient table of the columns that are not aliased, in their order.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "sigma",
+        "type": "number",
+        "tsType": "number",
+        "description": "Residual standard error.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rSquared",
+        "type": "number",
+        "tsType": "number",
+        "description": "R^2; 0 for a model with nothing beyond the intercept, as in R.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "adjRSquared",
+        "type": "number",
+        "tsType": "number",
+        "description": "Adjusted R^2; 0 for a model with nothing beyond the intercept, as in R.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "fStatistic",
+        "type": "typescript-type",
+        "tsType": "{ value: number; numdf: number; dendf: number; }",
+        "description": "Overall F statistic with its degrees of freedom. Absent (as is `fPValue`) when the model has nothing beyond the\nintercept, where R's `summary(lm)` has no `fstatistic`.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "fPValue",
+        "type": "number",
+        "tsType": "number",
+        "description": "p-value of the overall F test; absent with `fStatistic`.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "intercept",
+        "type": "boolean",
+        "tsType": "boolean",
+        "description": "Whether the model has an intercept.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "qr",
+        "type": "typescript-type",
+        "tsType": "QR",
+        "description": "The QR decomposition of the (weighted) model matrix.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "inputRowCount",
+        "type": "number",
+        "tsType": "number",
+        "description": "The number of input rows given, before the rows with a missing value were dropped (`vcovCL` uses it for a cluster\ngiven per input row). R has no such element.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "naAction",
+        "type": "typescript-type",
+        "tsType": "NaActionInfo",
+        "description": "The input rows left out for a missing value and the action (absent when none was left out). R's `na.action`.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -404,10 +912,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

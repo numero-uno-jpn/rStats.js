@@ -196,14 +196,236 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "sv",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Singular values of the standardized residual matrix.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "nd",
+        "type": "typescript-type",
+        "tsType": "\"NA\" | number",
+        "description": "Number of retained dimensions, or \"NA\" when not specified.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rownames",
+        "type": "typescript-type",
+        "tsType": "null | string[]",
+        "description": "Original row labels.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rowmass",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Row masses in the active table.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rowdist",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Chi-square distances of rows from the column profile centroid.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rowinertia",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Row contributions to total inertia.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rowcoord",
+        "type": "typescript-type",
+        "tsType": "CaMatrix",
+        "description": "Standard row coordinates, including supplementary rows.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rowsup",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "One-based indices of supplementary rows.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "colnames",
+        "type": "typescript-type",
+        "tsType": "null | string[]",
+        "description": "Original column labels.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "colmass",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Column masses in the active table.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "coldist",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Chi-square distances of columns from the row profile centroid.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "colinertia",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Column contributions to total inertia.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "colcoord",
+        "type": "typescript-type",
+        "tsType": "CaMatrix",
+        "description": "Standard column coordinates, including supplementary columns.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "colsup",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "One-based indices of supplementary columns.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "N",
+        "type": "typescript-type",
+        "tsType": "CaMatrix",
+        "description": "Active contingency table after supplementary rows and columns are removed.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings, each once, in R's order (an empty array when there are none).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

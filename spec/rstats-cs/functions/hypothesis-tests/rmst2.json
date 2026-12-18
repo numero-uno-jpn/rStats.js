@@ -320,14 +320,170 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
+        "id": "tau",
+        "type": "number",
+        "tsType": "number",
+        "description": "Restriction time used in the analysis.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "tauDefault",
+        "type": "boolean",
+        "tsType": "boolean",
+        "description": "Whether tau was selected from the follow-up times.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "confLevel",
+        "type": "number",
+        "tsType": "number",
+        "description": "Confidence level.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Warnings, each distinct message once.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "arm1",
+        "type": "typescript-type",
+        "tsType": "{ rmst: RmstEstimate; rmtl: RmstEstimate; }",
+        "description": "Unadjusted per-arm estimates; omitted when covariate adjustment is requested.",
         "required": false,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "arm0",
+        "type": "typescript-type",
+        "tsType": "{ rmst: RmstEstimate; rmtl: RmstEstimate; }",
+        "description": "Unadjusted per-arm estimates for arm 0; omitted when covariate adjustment is requested.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "difference",
+        "type": "typescript-type",
+        "tsType": "RmstContrast",
+        "description": "Unadjusted difference of the restricted mean survival times (arm 1 minus arm 0).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "ratio",
+        "type": "typescript-type",
+        "tsType": "RmstContrast",
+        "description": "Unadjusted ratio of the restricted mean survival times (arm 1 over arm 0).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rmtlRatio",
+        "type": "typescript-type",
+        "tsType": "RmstContrast",
+        "description": "Unadjusted ratio of the restricted mean times lost (arm 1 over arm 0).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "adjusted",
+        "type": "typescript-type",
+        "tsType": "{ difference: RmstContrast; ratio: RmstContrast; rmtlRatio: RmstContrast; }",
+        "description": "Covariate-adjusted between-arm contrasts, present when covariates are supplied.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "coefficients",
+        "type": "typescript-type",
+        "tsType": "{ difference: RmstCoefficientTable; ratio: RmstCoefficientTable; rmtlRatio: RmstCoefficientTable; }",
+        "description": "Coefficient estimates, robust standard errors and Wald tests for the three adjusted models.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -335,10 +491,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

@@ -348,14 +348,60 @@
   },
   "result": {
     "type": "matrix",
-    "fields": [],
+    "fields": [
+      {
+        "id": "r",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "The upper triangular factor `R`, such that `x[pivot, pivot] = t(R) R` for positive semi-definite `x`. Rows from `rank` on are 0.",
+        "required": true,
+        "conditional": "overload == \"sig-02\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "pivot",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The column permutation, 0-based (R's `attr(, \"pivot\")` minus 1).",
+        "required": true,
+        "conditional": "overload == \"sig-02\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rank",
+        "type": "number",
+        "tsType": "number",
+        "description": "The number of columns factored before the decomposition stopped (R's `attr(, \"rank\")`).",
+        "required": true,
+        "conditional": "overload == \"sig-02\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

@@ -471,14 +471,92 @@
   },
   "result": {
     "type": "number",
-    "fields": [],
+    "fields": [
+      {
+        "id": "n",
+        "type": "number",
+        "tsType": "number",
+        "description": "The integer total sample size.",
+        "required": true,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings: always an empty array.",
+        "required": true,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "p",
+        "type": "number",
+        "tsType": "number",
+        "description": "The proportion of subjects with x1 = 1.",
+        "required": true,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rho2",
+        "type": "number",
+        "tsType": "number",
+        "description": "The squared Pearson correlation of x1 and x2.",
+        "required": true,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "psi",
+        "type": "number",
+        "tsType": "number",
+        "description": "The proportion of failures (NaN for numDEpi, which has none).",
+        "required": true,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

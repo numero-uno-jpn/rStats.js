@@ -299,14 +299,184 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
-        "required": false,
+        "id": "test",
+        "type": "typescript-type",
+        "tsType": "WilcoxTOSTTest",
+        "description": "The two-sided test against `mu` (TOSTER's \"NHST\" row).",
+        "required": true,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "lower",
+        "type": "typescript-type",
+        "tsType": "WilcoxTOSTTest",
+        "description": "The test of `mu` + the lower bound: alternative \"greater\" (EQU) or \"less\" (MET).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "upper",
+        "type": "typescript-type",
+        "tsType": "WilcoxTOSTTest",
+        "description": "The test of `mu` + the upper bound: alternative \"less\" (EQU) or \"greater\" (MET).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "pValue",
+        "type": "number",
+        "tsType": "number",
+        "description": "The p-value of the TOST: the larger (EQU) or the smaller (MET) of the p-values of `lower` and `upper`.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "statisticName",
+        "type": "string",
+        "tsType": "\"V\" | \"W\"",
+        "description": "`\"W\"` (two samples) or `\"V\"` (one or paired samples).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "bounds",
+        "type": "number-pair",
+        "tsType": "[number, number]",
+        "description": "The bounds `[low, high]` of the shift.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "location",
+        "type": "typescript-type",
+        "tsType": "{ label: string; estimate: number; confInt: [number, number]; }",
+        "description": "The location minus `mu`: the Hodges-Lehmann estimate (the median of the differences, two or paired samples; the\npseudomedian, one sample) and its 1 − 2 alpha interval, as wilcoxTest's.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "ses",
+        "type": "typescript-type",
+        "tsType": "{ type: \"cstat\" | \"logodds\" | \"odds\" | \"rb\"; label: string; estimate: number; confInt: [number, number]; }",
+        "description": "The standardised effect size of x - `mu` against y (or 0): its type, label (`\"Rank-Biserial Correlation\"`, `\"WMW\nOdds\"`, `\"WMW Log Odds\"`, `\"Concordance\"`), estimate and 1 − 2 alpha interval.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "confLevel",
+        "type": "number",
+        "tsType": "number",
+        "description": "`1 - 2 alpha`.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "method",
+        "type": "string",
+        "tsType": "string",
+        "description": "wilcoxTest's method (`\"Wilcoxon rank sum test with continuity correction\"`, ...).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "hypothesis",
+        "type": "string",
+        "tsType": "\"EQU\" | \"MET\"",
+        "description": "`\"EQU\"` or `\"MET\"`.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "TOSTER's notes and R's warnings of the call, as warnings.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -314,10 +484,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

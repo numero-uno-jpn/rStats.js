@@ -323,14 +323,562 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
-        "required": false,
+        "id": "trts",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The treatment names, sorted.",
+        "required": true,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "studlab",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The study label of each contrast, as given.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "treat1",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The first treatment of each contrast, as given.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "treat2",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The second treatment of each contrast, as given.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "TE",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The contrast estimates (treat1 versus treat2), as given.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "seTE",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The standard errors of the contrasts, as given.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "k",
+        "type": "number",
+        "tsType": "number",
+        "description": "The number of studies.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "n",
+        "type": "number",
+        "tsType": "number",
+        "description": "The number of treatments.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "m",
+        "type": "number",
+        "tsType": "number",
+        "description": "The number of contrasts (pairwise comparisons) in the data.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "TE.common",
+        "type": "typescript-type",
+        "tsType": "TreatmentMatrix",
+        "description": "The common-effect network estimates (row treatment versus column treatment).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "seTE.common",
+        "type": "typescript-type",
+        "tsType": "TreatmentMatrix",
+        "description": "The standard errors of the common-effect network estimates.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "lower.common",
+        "type": "typescript-type",
+        "tsType": "TreatmentMatrix",
+        "description": "The lower bounds of the common-effect intervals (at `levelMa`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "upper.common",
+        "type": "typescript-type",
+        "tsType": "TreatmentMatrix",
+        "description": "The upper bounds of the common-effect intervals (at `levelMa`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "TE.random",
+        "type": "typescript-type",
+        "tsType": "TreatmentMatrix",
+        "description": "The random-effects network estimates (row treatment versus column treatment).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "seTE.random",
+        "type": "typescript-type",
+        "tsType": "TreatmentMatrix",
+        "description": "The standard errors of the random-effects network estimates.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "lower.random",
+        "type": "typescript-type",
+        "tsType": "TreatmentMatrix",
+        "description": "The lower bounds of the random-effects intervals (at `levelMa`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "upper.random",
+        "type": "typescript-type",
+        "tsType": "TreatmentMatrix",
+        "description": "The upper bounds of the random-effects intervals (at `levelMa`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "lower.predict",
+        "type": "typescript-type",
+        "tsType": "TreatmentMatrix",
+        "description": "The lower bounds of the prediction intervals (at `levelPredict`; 0 on the diagonal; NaN when df.Q is below 2).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "upper.predict",
+        "type": "typescript-type",
+        "tsType": "TreatmentMatrix",
+        "description": "The upper bounds of the prediction intervals (at `levelPredict`; 0 on the diagonal; NaN when df.Q is below 2).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "TE.direct.common",
+        "type": "typescript-type",
+        "tsType": "TreatmentMatrix",
+        "description": "The direct (pairwise) common-effect estimates (NaN without direct evidence).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "seTE.direct.common",
+        "type": "typescript-type",
+        "tsType": "TreatmentMatrix",
+        "description": "The standard errors of the direct common-effect estimates.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "TE.direct.random",
+        "type": "typescript-type",
+        "tsType": "TreatmentMatrix",
+        "description": "The direct (pairwise) random-effects estimates (NaN without direct evidence).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "seTE.direct.random",
+        "type": "typescript-type",
+        "tsType": "TreatmentMatrix",
+        "description": "The standard errors of the direct random-effects estimates.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "Q",
+        "type": "number",
+        "tsType": "number",
+        "description": "The total Q statistic of the common-effect model.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "df.Q",
+        "type": "number",
+        "tsType": "number",
+        "description": "Degrees of freedom of Q.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "pval.Q",
+        "type": "number",
+        "tsType": "number",
+        "description": "The p-value of Q (upper tail of chi-square; NaN without degrees of freedom).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "tau2",
+        "type": "number",
+        "tsType": "number",
+        "description": "The between-study variance (NaN when it cannot be estimated).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "I2",
+        "type": "number",
+        "tsType": "number",
+        "description": "I2 as a proportion, from Q and its degrees of freedom.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "lower.I2",
+        "type": "number",
+        "tsType": "number",
+        "description": "The lower bound of the I2 interval (at `level`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "upper.I2",
+        "type": "number",
+        "tsType": "number",
+        "description": "The upper bound of the I2 interval (at `level`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "Q.heterogeneity",
+        "type": "number",
+        "tsType": "number",
+        "description": "Q within designs (NaN for a network of one design, as netmeta's NA; so are the next three).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "df.Q.heterogeneity",
+        "type": "number",
+        "tsType": "number",
+        "description": "Degrees of freedom of the within-design Q.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "Q.inconsistency",
+        "type": "number",
+        "tsType": "number",
+        "description": "Q between designs (total Q minus the within-design Q).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "df.Q.inconsistency",
+        "type": "number",
+        "tsType": "number",
+        "description": "Degrees of freedom of the between-design Q.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "w.common",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The common-effect weight of each contrast.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "w.random",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The random-effects weight of each contrast.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "referenceGroup",
+        "type": "typescript-type",
+        "tsType": "null | string",
+        "description": "The reference treatment, or null when none was given. The one given is matched to a treatment as netmeta does\n(exactly, then ignoring case, then by a unique start); none matching is an error.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "level",
+        "type": "number",
+        "tsType": "number",
+        "description": "The confidence level of the network intervals (`levelMa`, default 0.95).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings, each once, in R's order (an empty array when there are none), among them netmeta's warning for the\ncomparisons with a missing TE or seTE or a seTE of 0, which are left out as netmeta does.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -338,10 +886,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

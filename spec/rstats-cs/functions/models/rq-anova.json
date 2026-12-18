@@ -301,14 +301,124 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "statistic",
+        "type": "number",
+        "tsType": "number",
+        "description": "Joint Wald statistic for the tested slope restrictions across quantiles.",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-02\" or overload == \"sig-04\" or overload == \"sig-05\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "df",
+        "type": "number",
+        "tsType": "number",
+        "description": "Numerator degrees of freedom for the Wald test.",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-02\" or overload == \"sig-04\" or overload == \"sig-05\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dfResidual",
+        "type": "number",
+        "tsType": "number",
+        "description": "Residual degrees of freedom used for the reference distribution.",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-02\" or overload == \"sig-04\" or overload == \"sig-05\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "pValue",
+        "type": "number",
+        "tsType": "number",
+        "description": "P-value for the joint Wald comparison.",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-02\" or overload == \"sig-04\" or overload == \"sig-05\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "method",
+        "type": "string",
+        "tsType": "\"Wald\"",
+        "description": "Wald comparison method used for the multi-quantile test.",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-02\" or overload == \"sig-04\" or overload == \"sig-05\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings, each once, in R's order (an empty array when there are none): those of the fits, then anova.rq's\n\"n non-positive fis\" (experiments/check134-C2-misc2.json; R then stops where its covariance is singular).",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-02\" or overload == \"sig-04\" or overload == \"sig-05\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "tsType": "DataUsage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-02\" or overload == \"sig-04\" or overload == \"sig-05\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

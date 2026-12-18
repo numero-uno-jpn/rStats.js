@@ -135,14 +135,40 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "layers",
+        "type": "typescript-type",
+        "tsType": "{ studies: { x: number; y: number; size: number; id: number; label: string; }[]; identity: { x: number; y: number; }[]; pooled: { x: number; y: number; }[]; }",
+        "description": "The layers to draw.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "meta",
+        "type": "typescript-type",
+        "tsType": "{ measure: \"PETO\" | import(\"../meta/rmaMh.js\").RmaMhMeasure; estimate: number; xLabel: string; yLabel: string; }",
+        "description": "Summary values for annotations.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

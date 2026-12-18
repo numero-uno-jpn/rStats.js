@@ -105,14 +105,40 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "layers",
+        "type": "typescript-type",
+        "tsType": "{ segments: { x1: number; y1: number; x2: number; y2: number; merge: number; }[]; leaves: { x: number; y: number; label: string; index: number; }[]; nodes: { x: number; y: number; merge: number; }[]; }",
+        "description": "The data layers to draw.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "meta",
+        "type": "typescript-type",
+        "tsType": "{ yLabel: string; method: import(\"../multivariate/hclust.js\").HclustMethod; }",
+        "description": "Labels and settings of the clustering.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

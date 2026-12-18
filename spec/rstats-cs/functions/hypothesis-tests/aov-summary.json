@@ -127,25 +127,108 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
-        "required": false,
+        "id": "strata",
+        "type": "typescript-type",
+        "tsType": "AovStratum[]",
+        "description": "The table of each stratum, in order, without the intercept stratum.",
+        "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The fit's warnings (such as \"Error() model is singular\"), each once; R gives them when fitting.",
+        "required": true,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "scaledTable",
+        "type": "typescript-type",
+        "description": "The tables of the strata with their sums of squares in the units of the fit: the effect sizes use them. R has no such element.",
+        "required": false,
+        "tsType": "ScaledTable | ScaledTable[]",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
+        }
+      },
+      {
+        "id": "colNames",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's column names, such as `\"Df\"`, `\"Sum Sq\"`, `\"Mean Sq\"`, `\"F value\"`, `\"Pr(>F)\"`.",
+        "conditional": "overload == \"sig-02\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rowNames",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Row names (term labels and `\"Residuals\"`, or `\"1\"`, `\"2\"`, ... for a comparison).",
+        "conditional": "overload == \"sig-02\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "table",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "One array per row; NaN where R prints nothing or NA.",
+        "conditional": "overload == \"sig-02\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
         }
       }
     ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

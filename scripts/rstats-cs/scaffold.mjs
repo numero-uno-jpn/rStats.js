@@ -18,9 +18,12 @@
  * as drift and the file is left unchanged (--accept-drift drops it and writes the file). A hand-written value that
  * differs from TypeScript (position, required, rest, a literal default) is reported, never overwritten.
  *
- * Result fields: the list stays pending (object-result `fields` need judgement), but the fields every test and fit
- * shares (1.46.0: `dataUsage`, the shared type data-usage) are written from TypeScript when every overload's object
- * result declares them, so that check-exports.mjs checks them on every contract.
+ * Result fields (1.47.0 W5): every data property of the record variants of the overloads' return types, from the
+ * TypeScript program: id, type (a shared type when one fits, the shared data-usage for `dataUsage`, else
+ * typescript-type with its tsType), `required` when it is the same in every overload that has the field, the TSDoc
+ * (else "(pending)", pending description) and `overload == "sig-NN" or ...` when only some overloads have it. A return
+ * without records (a scalar, an array, a map, a function, a data frame's index signature) has none. check-exports.mjs
+ * checks them; a machine list is merged field by field, so a description written later by a person or the LLM stays.
  *
  * --check writes no spec (only generated/scaffold-report.check.json) and exits 1 when a file would change.
  * The report goes to stdout and spec/rstats-cs/generated/scaffold-report.json (git-ignored).
@@ -465,39 +468,122 @@ const DOC_TAGS = { category: "category", example: "examples", returns: "returns"
 
 /** The result fields every test and fit shares, by property name, with their shared types (1.46.0) */
 const SHARED_RESULT_FIELDS = new Map([["dataUsage", "data-usage"]]);
+/** Object types that are containers or built-ins, not result records with fields. */
+const CONTAINER_SYMBOLS = new Set(["Int8Array", "Uint8Array", "Uint8ClampedArray", "Int16Array", "Uint16Array", "Int32Array",
+  "Uint32Array", "Float32Array", "Float64Array", "BigInt64Array", "BigUint64Array", "Map", "Set", "WeakMap", "Date",
+  "Promise", "Array", "ReadonlyArray"]);
+
+/** The contract type of a result field's TypeScript type (as mapResult, plus string domains and primitives). */
+function resultFieldType({ ts, checker }, type, location) {
+  const text = stripUndefinedText(checker.typeToString(type, location, ts.TypeFormatFlags.NoTruncation));
+  if (RESULT_TYPES.has(text)) return RESULT_TYPES.get(text);
+  for (const learnedMap of [learnedResult, learnedArgument]) {
+    if (learnedMap.has(text) && typeById.has(learnedMap.get(text))) return learnedMap.get(text);
+  }
+  const members = ((type.flags & ts.TypeFlags.Union) !== 0 ? type.types : [type])
+    .filter((member) => (member.flags & (ts.TypeFlags.Undefined | ts.TypeFlags.Void)) === 0);
+  if (members.length > 0 && members.every((member) => (member.flags & ts.TypeFlags.StringLiteral) !== 0)) {
+    return semanticByValues.get(members.map((member) => member.value).sort().join("\u0000")) ?? "string";
+  }
+  if (members.length > 0 && members.every((member) => (member.flags & ts.TypeFlags.BooleanLike) !== 0)) return "boolean";
+  if (members.length === 1 && (members[0].flags & ts.TypeFlags.NumberLike) !== 0) return "number";
+  if (members.length === 1 && (members[0].flags & ts.TypeFlags.StringLike) !== 0) return "string";
+  return FALLBACK_TYPE;
+}
 
 /**
- * The shared result fields (SHARED_RESULT_FIELDS) that the object result of every overload declares (each object
- * variant of a union), from the TypeScript program: their requiredness from TypeScript and their description from
- * the property's TSDoc. Arrays and other results without the property get none.
+ * The result fields the TypeScript return types determine (W5, 1.47.0): every data property, declared in src/, of the
+ * record variants of every overload's return type (arrays, typed arrays, maps, functions and other built-ins have
+ * none; a type with only an index signature, as DataFrame, has none). For each field: its id, its type (a shared
+ * type when the TypeScript type maps to one, else typescript-type with its tsType), `required` when it is the same in
+ * every overload that has the field (present and not optional in every record variant of the overload), its TSDoc
+ * (else "(pending)", pending description) and, when only some overloads have it, the condition naming them.
+ * Returns null when the function has no call signature.
  */
-function sharedResultFields(program, found) {
-  if (!found) return [];
+function resultFields(program, found, overloadIds) {
+  if (!found) return null;
   const { ts, checker } = program;
   const declaration = found.symbol.valueDeclaration ?? found.symbol.declarations?.[0];
-  if (!declaration) return [];
+  if (!declaration) return null;
   const signatures = checker.getTypeOfSymbolAtLocation(found.symbol, declaration).getCallSignatures();
-  if (signatures.length === 0) return [];
+  if (signatures.length === 0) return null;
+  const inSource = (node) => relative(root, node.getSourceFile().fileName).startsWith("src/");
+  const isRecord = (type) => (type.flags & (ts.TypeFlags.Object | ts.TypeFlags.Intersection)) !== 0 &&
+    !checker.isArrayType(type) && !checker.isTupleType(type) && !CONTAINER_SYMBOLS.has(type.getSymbol?.()?.getName()) &&
+    type.getCallSignatures().length === 0 && type.getConstructSignatures().length === 0;
+  const byId = new Map(); // id -> { occurrences: [{ overload, required, typeId, text, description }] }
+  signatures.forEach((signature, index) => {
+    let returned = signature.getReturnType();
+    if ((returned.flags & ts.TypeFlags.TypeParameter) !== 0) returned = checker.getBaseConstraintOfType(returned) ?? returned;
+    const records = ((returned.flags & ts.TypeFlags.Union) !== 0 ? returned.types : [returned]).filter(isRecord);
+    const seen = new Map(); // this overload: id -> { present in how many variants, all required, ... }
+    for (const record of records) {
+      for (const property of checker.getPropertiesOfType(record)) {
+        const declarations = property.declarations ?? [];
+        if (declarations.length === 0 || !declarations.some(inSource)) continue;
+        if (declarations.every((item) => ts.isMethodDeclaration(item) || ts.isMethodSignature(item))) continue;
+        const location = property.valueDeclaration ?? declarations[0];
+        const type = checker.getTypeOfSymbolAtLocation(property, location);
+        const id = property.getName();
+        const entry = seen.get(id) ?? { count: 0, required: true, types: new Set(), texts: new Set(), description: "" };
+        entry.count += 1;
+        if ((property.flags & ts.SymbolFlags.Optional) !== 0) entry.required = false;
+        entry.types.add(SHARED_RESULT_FIELDS.get(id) ?? resultFieldType(program, type, location));
+        entry.texts.add(canonType(checker.typeToString(type, location, ts.TypeFormatFlags.NoTruncation)));
+        if (!entry.description) {
+          entry.description = ts.displayPartsToString(property.getDocumentationComment(checker)).trim() ||
+            leadingDocComment(ts, location);
+        }
+        seen.set(id, entry);
+      }
+    }
+    for (const [id, entry] of seen) {
+      const field = byId.get(id) ?? { occurrences: [] };
+      field.occurrences.push({ overload: overloadIds[index], required: entry.required && entry.count === records.length,
+        types: entry.types, texts: entry.texts, description: entry.description });
+      byId.set(id, field);
+    }
+  });
   const fields = [];
-  for (const [id, type] of SHARED_RESULT_FIELDS) {
-    const properties = [];
-    const everywhere = signatures.every((signature) => {
-      const result = signature.getReturnType();
-      const members = (result.flags & ts.TypeFlags.Union) !== 0 ? result.types : [result];
-      const objects = members.filter((member) => (member.flags & (ts.TypeFlags.Object | ts.TypeFlags.Intersection)) !== 0);
-      return objects.length > 0 && objects.every((member) => {
-        const property = checker.getPropertyOfType(member, id);
-        if (property) properties.push(property);
-        return property !== undefined;
-      });
-    });
-    if (!everywhere) continue;
-    const required = properties.some((property) => (property.flags & ts.SymbolFlags.Optional) === 0);
-    const description = ts.displayPartsToString(properties[0].getDocumentationComment(checker)).trim();
-    fields.push(withMeta({ id, type, description: description || "(pending)", required },
-      { id: "typescript", type: "scaffold", description: "tsdoc", required: "typescript" }, description ? [] : ["description"]));
+  for (const [id, { occurrences }] of byId) {
+    const types = new Set(occurrences.flatMap((item) => [...item.types]));
+    const texts = new Set(occurrences.flatMap((item) => [...item.texts]));
+    const type = types.size === 1 ? [...types][0] : FALLBACK_TYPE;
+    const node = { id, type };
+    const provenance = { id: "typescript", type: types.size === 1 && SHARED_RESULT_FIELDS.has(id) ? "scaffold" : "typescript" };
+    const pending = [];
+    // the TypeScript text; where overloads or variants differ, the union of their texts (check-exports.mjs accepts
+    // each overload's text when its members are among the union's)
+    node.tsType = texts.size === 1 ? [...texts][0] : canonType([...texts].join(" | "));
+    provenance.tsType = "typescript";
+    const description = occurrences.map((item) => item.description).find(Boolean);
+    node.description = description || "(pending)";
+    provenance.description = "tsdoc";
+    if (!description) pending.push("description");
+    const required = new Set(occurrences.map((item) => item.required));
+    if (required.size === 1) {
+      node.required = [...required][0];
+      provenance.required = "typescript";
+    }
+    if (occurrences.length < signatures.length) {
+      node.conditional = occurrences.map((item) => `overload == ${JSON.stringify(item.overload)}`).join(" or ");
+      provenance.conditional = "typescript";
+    }
+    fields.push(withMeta(node, provenance, pending));
   }
   return fields;
+}
+
+/** The text of the /** comment *\/ just before a member that the compiler attaches no JSDoc to (inline literals). */
+function leadingDocComment(ts, declaration) {
+  const file = declaration.getSourceFile();
+  const trivia = file.text.slice(declaration.pos, declaration.getStart(file));
+  const comments = [...trivia.matchAll(/\/\*\*(?!\*)([\s\S]*?)\*\//g)];
+  const last = comments.at(-1);
+  if (!last || trivia.slice(last.index + last[0].length).trim() !== "") return "";
+  const lines = last[1].split(/\r?\n/).map((line) => line.replace(/^\s*\* ?/, ""));
+  const tag = lines.findIndex((line) => /^\s*@[A-Za-z]/.test(line));
+  return (tag < 0 ? lines : lines.slice(0, tag)).join("\n").trim();
 }
 
 function buildFresh(fn, identity, verification) {
@@ -538,6 +624,7 @@ function buildFresh(fn, identity, verification) {
   report.overloads += resultNodes.length;
 
   const objectResult = results.some((result) => !SCALAR_RESULTS.has(result.type));
+  const fields = resultFields(program, found, resultNodes.map((node) => node.id));
   const description = fn.description?.trim();
   const docs = {};
   for (const tag of fn.documentationTags ?? []) {
@@ -558,8 +645,10 @@ function buildFresh(fn, identity, verification) {
       { summary: "tsdoc", details: "scaffold" },
       description ? ["details"] : ["details", "summary"],
     ),
-    result: withMeta({ type: results[0].type, fields: sharedResultFields(program, found) }, { type: "typescript", fields: "scaffold" },
-      objectResult ? ["fields"] : []),
+    // fields: those the TypeScript return types determine (none for a scalar, an array or a map); pending only when
+    // there is no signature to read
+    result: withMeta({ type: results[0].type, fields: fields ?? [] }, { type: "typescript", fields: "scaffold" },
+      objectResult && fields === null ? ["fields"] : []),
     errors: withMeta({ conditions: [], warnings: [] }, { conditions: "scaffold", warnings: "scaffold" }, ["conditions", "warnings"]),
     interface: withMeta({ controls: [] }, { controls: "scaffold" }, ["controls"]),
     implementations: {
@@ -914,7 +1003,18 @@ function mergeSpec(old, fresh, drift) {
           typescript: mergeNode(old.implementations.typescript, fresh.implementations.typescript, `${context}.implementation`, drift),
         };
         break;
-      case "function": case "semantics": case "result": case "errors": case "interface": case "documentation": case "verification":
+      case "result": {
+        out.result = mergeNode(old.result, fresh.result, `${context}.result`, drift);
+        // a machine list of fields is merged field by field (a description a person or the LLM wrote is kept); a
+        // hand-written list is left as it is
+        const listSource = sourceOf(old.result, "fields");
+        if (listSource === undefined || MACHINE.has(listSource)) {
+          out.result.fields = mergeList(mergeNode, { label: "result field" })(
+            old.result.fields, fresh.result.fields, `${context}.result.fields`, drift, false);
+        }
+        break;
+      }
+      case "function": case "semantics": case "errors": case "interface": case "documentation": case "verification":
         out[key] = mergeNode(old[key], fresh[key], `${context}.${key}`, drift);
         break;
       default:

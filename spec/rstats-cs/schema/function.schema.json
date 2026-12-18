@@ -541,6 +541,10 @@
                   "type": "string"
                 }
               },
+              "tsType": {
+                "type": "string",
+                "description": "TypeScript type text of the field (the same in every overload and record variant that has it)."
+              },
               "required": {
                 "type": "boolean"
               },

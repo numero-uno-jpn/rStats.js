@@ -281,14 +281,128 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
-        "required": false,
+        "id": "rows",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Covariate names (`\"prop.score\"` first for a weightit result with a score; a string covariate gives a row\n`name_level` per level, one row for the second level when it has two).",
+        "required": true,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "type",
+        "type": "typescript-type",
+        "tsType": "(\"Binary\" | \"Contin.\" | \"Distance\")[]",
+        "description": "`\"Distance\"` (the propensity score), `\"Contin.\"` or `\"Binary\"` (at most two distinct values: 0 and 1, or any two, taken as the indicator of the larger, as cobalt; a constant covariate is binary).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "diffUn",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Difference treated − control before matching: standardised (continuous, or binary with `binary: \"std\"`) or raw.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "diffAdj",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The same after matching (weighted); NaN without weights.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "vRatioUn",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Variance ratio treated / control before matching (NaN for binary covariates).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "vRatioAdj",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The same after matching, with weighted variances; NaN for binary covariates or without weights.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "observations",
+        "type": "typescript-type",
+        "tsType": "{ rows: string[]; control: number[]; treated: number[]; }",
+        "description": "Sample sizes of the control and treated groups (cobalt's `Observations`): all (effective sample size, the same as\nthe count), all (unweighted), matched (effective sample size `(sum w)^2 / sum w^2`), matched (unweighted:\n`w > 0`), unmatched (`w = 0`) and, when `match` has a caliper, discarded (its `indexDropped`, not counted as unmatched).\nFor a weightit result or given `weights`: unadjusted (the count) and adjusted (the effective sample size). Without\nweights: one row `\"All\"` (the count).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings, each once, in R's order (an empty array when there are none): those of `match` or `weightit`.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -296,10 +410,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

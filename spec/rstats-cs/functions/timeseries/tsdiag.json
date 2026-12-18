@@ -115,14 +115,82 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "stdResiduals",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The standardised residuals.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "acf",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Their autocorrelations at lags 0..10 log10(n).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "acfBand",
+        "type": "number",
+        "tsType": "number",
+        "description": "The 95% band of a white noise, qnorm(0.975) / sqrt(n) (n the length, missing values included, as R's).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "pValues",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The Ljung-Box p-values at lags 1..gofLag (fitdf 0, as R; R's 1:gofLag: one lag for a gofLag in (0, 1), the whole part above).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit. tsdiag gives none\nof its own (experiments/check134-C2-misc.json).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

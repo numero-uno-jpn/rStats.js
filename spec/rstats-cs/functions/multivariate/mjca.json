@@ -289,14 +289,488 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "sv",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Singular values or adjusted eigenvalue roots, according to lambda.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "lambda",
+        "type": "string",
+        "tsType": "\"Burt\" | \"adjusted\" | \"indicator\"",
+        "description": "Analysis variant used.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "inertiaE",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Percentage contributions to total inertia for the retained axes.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "inertiaT",
+        "type": "number",
+        "tsType": "number",
+        "description": "Total inertia for the selected analysis variant.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "inertiaEt",
+        "type": "typescript-type",
+        "tsType": "\"NA\" | number",
+        "description": "Inertia adjustment metadata, or \"NA\" when not applicable.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "levelnames",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Category labels in analysis order.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "factors",
+        "type": "typescript-type",
+        "tsType": "MjcaMatrix",
+        "description": "Factor and level names for the complete category set.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "levelsN",
+        "type": "typescript-type",
+        "tsType": "MjcaLevelsN",
+        "description": "Variable names and observed level counts.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "nd",
+        "type": "number",
+        "tsType": "number",
+        "description": "Number of dimensions requested.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "ndMax",
+        "type": "number",
+        "tsType": "number",
+        "description": "Maximum available number of dimensions.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "colnames",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Names of the categorical variables.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "colmass",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Category masses.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "coldist",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Chi-square distances of categories from the centroid.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "colinertia",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Category contributions to inertia.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "colcoord",
+        "type": "typescript-type",
+        "tsType": "MjcaMatrix",
+        "description": "Standard category coordinates.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "colpcoord",
+        "type": "typescript-type",
+        "tsType": "MjcaMatrix",
+        "description": "Principal category coordinates.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "colctr",
+        "type": "typescript-type",
+        "tsType": "MjcaMatrix",
+        "description": "Category contributions by axis.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "colcor",
+        "type": "typescript-type",
+        "tsType": "MjcaMatrix",
+        "description": "Squared correlations of categories with axes.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "colsup",
+        "type": "typescript-type",
+        "tsType": "\"NA\" | number[]",
+        "description": "One-based indices of supplementary categories, or \"NA\".",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "subsetcol",
+        "type": "typescript-type",
+        "tsType": "\"NA\" | number[]",
+        "description": "One-based selected category indices, or \"NA\" for the full set.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "Burt",
+        "type": "typescript-type",
+        "tsType": "MjcaMatrix",
+        "description": "Burt cross-product table.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "BurtUpd",
+        "type": "typescript-type",
+        "tsType": "\"NA\" | number[][]",
+        "description": "Updated Burt table, or \"NA\" when not returned.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "subinertia",
+        "type": "typescript-type",
+        "tsType": "MjcaMatrix",
+        "description": "Within-variable sub-inertia table.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rownames",
+        "type": "typescript-type",
+        "tsType": "null | string[]",
+        "description": "Row labels when row results are available.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rowmass",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Row masses when row results are available.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rowdist",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Row chi-square distances when row results are available.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rowinertia",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Row contributions to inertia when row results are available.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rowcoord",
+        "type": "typescript-type",
+        "tsType": "MjcaMatrix",
+        "description": "Standard row coordinates when available.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rowpcoord",
+        "type": "typescript-type",
+        "tsType": "MjcaMatrix",
+        "description": "Principal row coordinates when available.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rowctr",
+        "type": "typescript-type",
+        "tsType": "\"NA\" | MjcaMatrix",
+        "description": "Row contributions by axis, or \"NA\" for unsupported variants.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rowcor",
+        "type": "typescript-type",
+        "tsType": "\"NA\" | MjcaMatrix",
+        "description": "Squared row correlations by axis, or \"NA\" for unsupported variants.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "indmat",
+        "type": "typescript-type",
+        "tsType": "\"NA\" | MjcaMatrix",
+        "description": "Indicator matrix when reti is true, or \"NA\" otherwise.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "omitted",
+        "type": "number",
+        "tsType": "number",
+        "description": "Number of incomplete rows omitted from the analysis.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings, each once, in R's order (an empty array when there are none).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

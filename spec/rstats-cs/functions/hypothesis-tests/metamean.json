@@ -372,14 +372,646 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
+        "id": "studlab",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Study labels in the same order as TE and seTE; omitted when not supplied.",
         "required": false,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "TE",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The study effect estimates, as given.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "seTE",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The study standard errors, as given.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "k",
+        "type": "number",
+        "tsType": "number",
+        "description": "The number of studies.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "TE.common",
+        "type": "number",
+        "tsType": "number",
+        "description": "The common-effect pooled estimate (inverse variance).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "seTE.common",
+        "type": "number",
+        "tsType": "number",
+        "description": "The standard error of the common-effect estimate.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "lower.common",
+        "type": "number",
+        "tsType": "number",
+        "description": "The lower bound of the common-effect interval (at `levelMa`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "upper.common",
+        "type": "number",
+        "tsType": "number",
+        "description": "The upper bound of the common-effect interval (at `levelMa`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "statistic.common",
+        "type": "number",
+        "tsType": "number",
+        "description": "The z statistic of the common effect, (estimate - null) / standard error with the null 0 (metaprop, metamean and\nmetarate: their `nullEffect`, NaN by default, so NaN).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "pval.common",
+        "type": "number",
+        "tsType": "number",
+        "description": "The two-sided p-value of the common effect (NaN where the statistic is).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "TE.random",
+        "type": "number",
+        "tsType": "number",
+        "description": "The random-effects pooled estimate.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "seTE.random",
+        "type": "number",
+        "tsType": "number",
+        "description": "The standard error of the random-effects estimate (the Hartung-Knapp one with `methodRandomCi` \"HK\").",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "lower.random",
+        "type": "number",
+        "tsType": "number",
+        "description": "The lower bound of the random-effects interval (at `levelMa`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "upper.random",
+        "type": "number",
+        "tsType": "number",
+        "description": "The upper bound of the random-effects interval (at `levelMa`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "statistic.random",
+        "type": "number",
+        "tsType": "number",
+        "description": "The test statistic of the random effect (z, or t with Hartung-Knapp), against the null as `statistic.common`.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "pval.random",
+        "type": "number",
+        "tsType": "number",
+        "description": "The two-sided p-value of the random effect (normal, or t with Hartung-Knapp; NaN where the statistic is).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "df.random",
+        "type": "number-or-null",
+        "tsType": "null | number",
+        "description": "Degrees of freedom of the random interval (k - 1 with Hartung-Knapp, else null).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "seTE.predict",
+        "type": "number",
+        "tsType": "number",
+        "description": "The standard error of the prediction interval, sqrt(tau2 + seTE.random^2) with the classic standard error (NaN\nwith one study, R's NA; before 1.34.0 a number).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "lower.predict",
+        "type": "number",
+        "tsType": "number",
+        "description": "The lower bound of the prediction interval (at `levelPredict`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "upper.predict",
+        "type": "number",
+        "tsType": "number",
+        "description": "The upper bound of the prediction interval (at `levelPredict`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "df.predict",
+        "type": "number",
+        "tsType": "number",
+        "description": "Degrees of freedom of the prediction interval (k - 1; NaN with one study, R's NA; before 1.34.0 0).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "Q",
+        "type": "number",
+        "tsType": "number",
+        "description": "Cochran's Q statistic of heterogeneity.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "df.Q",
+        "type": "number",
+        "tsType": "number",
+        "description": "Degrees of freedom of Q (k - 1).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "pval.Q",
+        "type": "number",
+        "tsType": "number",
+        "description": "The p-value of Q (upper tail of chi-square; NaN with one study).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "tau2",
+        "type": "number",
+        "tsType": "number",
+        "description": "The between-study variance (NaN with one study).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "lower.tau2",
+        "type": "number",
+        "tsType": "number",
+        "description": "The lower bound of the tau2 interval.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "upper.tau2",
+        "type": "number",
+        "tsType": "number",
+        "description": "The upper bound of the tau2 interval.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "tau",
+        "type": "number",
+        "tsType": "number",
+        "description": "The between-study standard deviation, sqrt(tau2).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "lower.tau",
+        "type": "number",
+        "tsType": "number",
+        "description": "The lower bound of the tau interval, sqrt of the tau2 bound.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "upper.tau",
+        "type": "number",
+        "tsType": "number",
+        "description": "The upper bound of the tau interval, sqrt of the tau2 bound.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "H",
+        "type": "number",
+        "tsType": "number",
+        "description": "Higgins and Thompson's H, at least 1 (NaN with one study).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "lower.H",
+        "type": "number",
+        "tsType": "number",
+        "description": "The lower bound of the H interval (at `levelHetstat`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "upper.H",
+        "type": "number",
+        "tsType": "number",
+        "description": "The upper bound of the H interval (at `levelHetstat`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "I2",
+        "type": "number",
+        "tsType": "number",
+        "description": "Higgins and Thompson's I2 as a proportion in [0, 1] (NaN with one study).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "lower.I2",
+        "type": "number",
+        "tsType": "number",
+        "description": "The lower bound of the I2 interval (at `levelHetstat`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "upper.I2",
+        "type": "number",
+        "tsType": "number",
+        "description": "The upper bound of the I2 interval (at `levelHetstat`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "w.common",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The common-effect weights, 1 / seTE^2.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "w.random",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The random-effects weights, 1 / (seTE^2 + tau2).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "methodTau",
+        "type": "string",
+        "tsType": "MetaTauMethod",
+        "description": "The tau2 estimator used.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "methodRandomCi",
+        "type": "string",
+        "tsType": "\"HK\" | \"classic\"",
+        "description": "The random-effects interval method used.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "methodTauCi",
+        "type": "string",
+        "tsType": "\"BJ\" | \"J\" | \"QP\"",
+        "description": "The tau2 interval method used.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "levelMa",
+        "type": "number",
+        "tsType": "number",
+        "description": "The confidence level of the pooled intervals (meta's level.ma), which metainf, metacum and trimfill use.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "sm",
+        "type": "string",
+        "tsType": "string",
+        "description": "The summary measure of {@link metabin } or, when supplied, {@link metagen}; used by {@link metabias } and formatting.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings, each once, in R's order (an empty array when there are none).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "refitInputs",
+        "type": "typescript-type",
+        "tsType": "MetaRefitInputs",
+        "description": "What `metacum` and `metainf` refit the steps of a Mantel-Haenszel or Peto fit from (the function, the tables and\nthe options; absent for the fits pooled by the inverse variance). R has no such element.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -387,10 +1019,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

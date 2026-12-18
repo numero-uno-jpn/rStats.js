@@ -414,14 +414,226 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
+        "id": "method",
+        "type": "string",
+        "tsType": "\"mediate\" | \"monteCarlo\"",
+        "description": "The method used.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "wLow",
+        "type": "number",
+        "tsType": "number",
+        "description": "The moderator's low value.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "wHigh",
+        "type": "number",
+        "tsType": "number",
+        "description": "The moderator's high value.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "treatValue",
+        "type": "number",
+        "tsType": "number",
+        "description": "The treated value.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "controlValue",
+        "type": "number",
+        "tsType": "number",
+        "description": "The control value.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "indirectLow",
+        "type": "typescript-type",
+        "tsType": "MonteCarloEffect",
+        "description": "The indirect effect (ACME; with `mediate`, the average of d0 and d1) at the low moderator value.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "indirectHigh",
+        "type": "typescript-type",
+        "tsType": "MonteCarloEffect",
+        "description": "The indirect effect at the high moderator value.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "directLow",
+        "type": "typescript-type",
+        "tsType": "MonteCarloEffect",
+        "description": "The direct effect (ADE) at the low moderator value.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "directHigh",
+        "type": "typescript-type",
+        "tsType": "MonteCarloEffect",
+        "description": "The direct effect at the high moderator value.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "totalLow",
+        "type": "typescript-type",
+        "tsType": "MonteCarloEffect",
+        "description": "The total effect at the low moderator value.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "totalHigh",
+        "type": "typescript-type",
+        "tsType": "MonteCarloEffect",
+        "description": "The total effect at the high moderator value.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "index",
+        "type": "typescript-type",
+        "tsType": "MonteCarloEffect",
+        "description": "The index of moderated mediation: the indirect effect at the high value minus that at the low value.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "low",
+        "type": "typescript-type",
+        "tsType": "MediateResult",
+        "description": "With `method: \"mediate\"`, the {@link mediate} result at the low moderator value.",
         "required": false,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "high",
+        "type": "typescript-type",
+        "tsType": "MediateResult",
+        "description": "With `method: \"mediate\"`, the {@link mediate} result at the high moderator value.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings, each once, in R's order (an empty array when there are none): those of the two models, then with\n`method: \"mediate\"` those of the two {@link mediate} runs, with `\"monteCarlo\"` and `robustSE` those of the HC3\ncovariances (sandwich's warning for hat values close to 1).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -429,10 +641,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

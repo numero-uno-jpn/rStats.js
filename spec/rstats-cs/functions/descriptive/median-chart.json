@@ -98,14 +98,96 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "groups",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The groups in order of first appearance.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "n",
+        "type": "number",
+        "tsType": "number",
+        "description": "The group size.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "medians",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The group medians.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "ranges",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The group ranges.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "median",
+        "type": "typescript-type",
+        "tsType": "{ center: number; lcl: number; ucl: number; outOfControl: number[]; }",
+        "description": "The median chart: center (mean of the medians) and limits center +- A4 Rbar.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "range",
+        "type": "typescript-type",
+        "tsType": "{ center: number; lcl: number; ucl: number; outOfControl: number[]; }",
+        "description": "The range chart: center Rbar and limits D3 Rbar, D4 Rbar.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

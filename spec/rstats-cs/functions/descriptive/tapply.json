@@ -164,14 +164,54 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "dim",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The number of levels of each factor.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dimnames",
+        "type": "typescript-type",
+        "tsType": "GroupingLevel[][]",
+        "description": "The levels of each factor (numbers as numbers).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "values",
+        "type": "typescript-type",
+        "tsType": "[R] extends [number] ? number[] : (R | null)[]",
+        "description": "The cells in column-major order (the first factor varies fastest). When the function gave a single number for\nevery non-empty cell, numbers with NaN for the empty cells; otherwise the function's results, `null` for the\nempty cells.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [],

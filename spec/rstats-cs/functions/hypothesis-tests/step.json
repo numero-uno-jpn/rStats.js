@@ -211,14 +211,86 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
-        "required": false,
+        "id": "fit",
+        "type": "typescript-type",
+        "tsType": "F",
+        "description": "The selected model: the result of `lm` or `glm` with its formula.",
+        "required": true,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "anova",
+        "type": "typescript-type",
+        "tsType": "{ step: string[]; df: number[]; deviance: number[]; residDf: number[]; residDeviance: number[]; aic: number[]; }",
+        "description": "The path (R's `$anova`): one row for the start (step `\"\"`, df and deviance NaN) and one per move. `df` is the change\nof the residual degrees of freedom (step: −1 for an added term) or its size (stepAIC: positive); `deviance` the\nchange of the residual deviance (positive); `residDf` = nobs − edf; `aic` the criterion.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "criterion",
+        "type": "string",
+        "tsType": "\"AIC\" | \"Cp\"",
+        "description": "`\"AIC\"` or `\"Cp\"`: the name of the criterion's column in R.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "visits",
+        "type": "typescript-type",
+        "tsType": "StepVisit[]",
+        "description": "Each model visited, the start first, with the table examined from it (R's printed trace).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings, each once (those of the refits, of add1's combined fit, of a perfect fit).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -226,10 +298,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

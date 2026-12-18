@@ -59,14 +59,68 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "kind",
+        "type": "string",
+        "tsType": "\"npolySpline\" | \"polySpline\" | \"ppolySpline\"",
+        "description": "\"npolySpline\" (natural), \"ppolySpline\" (periodic) or \"polySpline\" (backSpline's).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "knots",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The knots.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "coefficients",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "One row of 4 coefficients per knot.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "period",
+        "type": "number",
+        "tsType": "number",
+        "description": "The period of a periodic spline.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [],

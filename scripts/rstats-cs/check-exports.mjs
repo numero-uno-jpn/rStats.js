@@ -10,7 +10,7 @@
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { loadPublicProgram, root, collectDirectOptionDefaults } from "./lib/ts-program.mjs";
-import { canonType, canonSignature } from "./lib/type-text.mjs";
+import { canonType, canonSignature, unionMembers } from "./lib/type-text.mjs";
 
 const readJson = async (path) => JSON.parse(await readFile(resolve(root, path), "utf8"));
 const catalog = await readJson("spec/rstats-cs/catalog.json");
@@ -516,6 +516,7 @@ function checkOptionDefaults(defaults, argument, context) {
   return count;
 }
 
+let resultFieldChecks = 0;
 function checkResultFields(signature, resultSpec, context, overloadId) {
   const expected = resultSpec?.fields ?? [];
   if (expected.length === 0) return 0;
@@ -527,9 +528,11 @@ function checkResultFields(signature, resultSpec, context, overloadId) {
   let count = 0;
   for (const field of expected) {
     if (field.conditional) {
-      const overloadCondition = /^overload\s*==\s*([A-Za-z0-9_-]+)$/.exec(field.conditional);
-      // Conditions outside the explicitly supported overload selector are not interpreted here.
-      if (!overloadCondition || overloadCondition[1] !== overloadId) continue;
+      // The overload selector: `overload == name`, or `overload == "id"` alternatives joined by "or" (the scaffold's
+      // fields that only some overloads return). Other conditions are not interpreted here.
+      const alternatives = field.conditional.split(/\s+or\s+/).map((part) =>
+        /^overload\s*==\s*(?:([A-Za-z0-9_-]+)|"([A-Za-z0-9_-]+)")$/.exec(part.trim()));
+      if (alternatives.some((match) => !match) || !alternatives.some((match) => (match[1] ?? match[2]) === overloadId)) continue;
     }
     const matches = objectConstituents.flatMap((type) =>
       checker.getPropertiesOfType(type).filter((property) => property.getName() === field.id),
@@ -563,7 +566,17 @@ function checkResultFields(signature, resultSpec, context, overloadId) {
       const declaration = property.valueDeclaration ?? property.declarations?.[0];
       const actualType = checker.getTypeOfSymbolAtLocation(property, declaration ?? signature.declaration);
       count += checkDeclaredShape(actualType, field.type, `${context}.${field.id}`);
+      // a field whose type differs between overloads or record variants has the union of their texts as tsType
+      const actualText = typeText(actualType, declaration ?? signature.declaration);
+      const specMembers = field.tsType === undefined ? null : new Set(unionMembers(field.tsType));
+      if (specMembers && canonType(field.tsType) !== canonType(actualText) &&
+          unionMembers(actualText).every((member) => specMembers.has(member))) {
+        typeTextChecks += 1;
+      } else {
+        count += checkTypeText(field.tsType, actualText, `${context}.${field.id}`);
+      }
     }
+    resultFieldChecks += 1;
   }
   return count;
 }
@@ -731,6 +744,6 @@ if (failures > 0) {
   process.exitCode = 1;
 } else {
   console.log(
-    `rStats-CS TypeScript API check passed (${catalog.catalog.length} functions, every public function; ${passedScaffold} scaffold contract(s) passed without a PASS line (--verbose prints them); ${entryPoints.size} public entry points; arguments, options, and object-result fields checked; ${typeTextChecks} TypeScript type/signature text(s) compared; ${pendingDefaults} option default(s) pending; ${notGivenDefaults} option(s) whose literal null means "not given" (no default); ${unverifiedShapeChecks} shape check(s) not statically expressible (--unverified lists them); ${Date.now() - started} ms).`,
+    `rStats-CS TypeScript API check passed (${catalog.catalog.length} functions, every public function; ${passedScaffold} scaffold contract(s) passed without a PASS line (--verbose prints them); ${entryPoints.size} public entry points; arguments, options, and object-result fields checked (${resultFieldChecks} result field(s) of single-record overloads); ${typeTextChecks} TypeScript type/signature text(s) compared; ${pendingDefaults} option default(s) pending; ${notGivenDefaults} option(s) whose literal null means "not given" (no default); ${unverifiedShapeChecks} shape check(s) not statically expressible (--unverified lists them); ${Date.now() - started} ms).`,
   );
 }

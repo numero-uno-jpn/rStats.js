@@ -309,14 +309,394 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
+        "id": "levels",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The subgroup labels, in order of first appearance. A subgroup whose studies all have no weight (an NA estimate or\nstandard error) is kept with k.w 0 and NaN values, as in meta (before 1.34.0 it was left out).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "sm",
+        "type": "string",
+        "tsType": "string",
+        "description": "Summary measure inherited from the overall meta-analysis, when present.",
         "required": false,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "TE.common.w",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The common-effect estimate of each subgroup.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "lower.common.w",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Lower bound of the common-effect interval for each subgroup.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "upper.common.w",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Upper bound of the common-effect interval for each subgroup.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "seTE.common.w",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The standard error of the common-effect estimate of each subgroup.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "TE.random.w",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The random-effects estimate of each subgroup.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "lower.random.w",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Lower bound of the random-effects interval for each subgroup.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "upper.random.w",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Upper bound of the random-effects interval for each subgroup.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "seTE.random.w",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The standard error of the random-effects estimate of each subgroup.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "tau2.w",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The between-study variance of each subgroup (the common one with `tauCommon`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "Q.w",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Q within each subgroup.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "I2.w",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "I-squared within each subgroup, as a proportion.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "k.w",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The number of studies in each subgroup.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "Q.w.common",
+        "type": "number",
+        "tsType": "number",
+        "description": "The within-subgroup Q summed over the subgroups.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "pval.Q.w.common",
+        "type": "number",
+        "tsType": "number",
+        "description": "The upper-tail chi-square p-value of Q.w.common.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "Q.w.random",
+        "type": "number",
+        "tsType": "number",
+        "description": "With `tauCommon`: equal to Q.w.common (as meta); otherwise absent.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "Q.b.common",
+        "type": "number",
+        "tsType": "number",
+        "description": "Q between subgroups, from the common-effect subgroup estimates.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "Q.b.random",
+        "type": "number",
+        "tsType": "number",
+        "description": "Q between subgroups, from the random-effects subgroup estimates.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "df.Q.b",
+        "type": "number",
+        "tsType": "number",
+        "description": "Degrees of freedom of Q between subgroups (the number of subgroups with studies - 1).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "df.Q.w",
+        "type": "number",
+        "tsType": "number",
+        "description": "Degrees of freedom of Q within subgroups (the sum of k - 1 over the subgroups with studies).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "pval.Q.b.common",
+        "type": "number",
+        "tsType": "number",
+        "description": "The p-value of `Q.b.common` (upper tail of chi-square).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "pval.Q.b.random",
+        "type": "number",
+        "tsType": "number",
+        "description": "The p-value of `Q.b.random` (upper tail of chi-square).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "tau2",
+        "type": "number",
+        "tsType": "number",
+        "description": "The overall tau2 (of `overall`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "TE.random",
+        "type": "number",
+        "tsType": "number",
+        "description": "The overall random-effects estimate (of `overall`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "seTE.random",
+        "type": "number",
+        "tsType": "number",
+        "description": "The standard error of the overall random-effects estimate (of `overall`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings, each once, in R's order (an empty array when there are none): those of `overall` and of the fits of\nthe subgroups.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -324,10 +704,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

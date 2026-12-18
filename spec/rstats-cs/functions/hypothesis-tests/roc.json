@@ -450,14 +450,156 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
+        "id": "thresholds",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The thresholds, from `-Infinity` up to `Infinity` for direction `\"<\"` and down from `Infinity` for `\">\"`: the\nmidpoints between consecutive distinct values of the predictor.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "sensitivities",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The sensitivity at each threshold (from 1 down to 0).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "specificities",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The specificity at each threshold (from 0 up to 1).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "auc",
+        "type": "number",
+        "tsType": "number",
+        "description": "The area under the curve.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "direction",
+        "type": "string",
+        "tsType": "RocDirection",
+        "description": "The direction used (the one chosen by `\"auto\"`, or the one given).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "levels",
+        "type": "typescript-type",
+        "tsType": "[string, string]",
+        "description": "The control and the case level, as strings (`[\"0\", \"1\"]` for the `{ controls, cases }` form).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "controls",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The predictor values of the controls, in input order (missing values removed).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "cases",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The predictor values of the cases, in input order (missing values removed).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings, each once, in R's order (an empty array when there are none).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rocData",
+        "type": "typescript-type",
+        "tsType": "RocData",
+        "description": "The data the curve was built from (the response, the predictor, the observations used): `rocTest`, `rocCi` and the comparisons pair and resample them. R has no such element (pROC keeps the like in `original.response` and `original.predictor`).",
         "required": false,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -465,10 +607,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

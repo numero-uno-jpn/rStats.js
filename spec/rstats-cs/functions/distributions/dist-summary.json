@@ -108,14 +108,110 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "mean",
+        "type": "number",
+        "tsType": "number",
+        "description": "Mean (NaN when it does not exist, `Infinity` when it is infinite).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "variance",
+        "type": "number",
+        "tsType": "number",
+        "description": "Variance (NaN when it does not exist, `Infinity` when it is infinite).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "sd",
+        "type": "number",
+        "tsType": "number",
+        "description": "Standard deviation, the square root of the variance.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "median",
+        "type": "number",
+        "tsType": "number",
+        "description": "Median: the q function at 0.5 (for discrete distributions the smallest x with F(x) >= 0.5).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "mode",
+        "type": "number",
+        "tsType": "number",
+        "description": "Mode: the maximum of the density (NaN when it is not unique; the larger of two adjacent modes).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "skewness",
+        "type": "number",
+        "tsType": "number",
+        "description": "Skewness, E[(X - mean)^3] / sd^3.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "kurtosis",
+        "type": "number",
+        "tsType": "number",
+        "description": "Excess kurtosis (0 for the normal distribution).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

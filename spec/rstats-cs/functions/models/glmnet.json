@@ -2092,25 +2092,224 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
-        "required": false,
+        "id": "family",
+        "type": "string",
+        "description": "Response distribution used for the penalized fit.",
+        "required": true,
+        "tsType": "\"binomial\" | \"gaussian\" | \"multinomial\" | \"poisson\"",
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "alpha",
+        "type": "number",
+        "tsType": "number",
+        "description": "Elastic-net mixing parameter between ridge and lasso penalties.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "lambda",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Decreasing penalty values defining the fitted regularization path.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "a0",
+        "type": "typescript-type",
+        "description": "Intercept estimates for each penalty value.",
+        "required": true,
+        "tsType": "number[] | number[][]",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "beta",
+        "type": "typescript-type",
+        "description": "Predictor coefficient estimates for each penalty value.",
+        "required": true,
+        "tsType": "Record<string, number[][]> | number[][]",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "df",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Number of nonzero predictor coefficients at each penalty value.",
+        "required": true,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "devRatio",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Fraction of null deviance explained at each penalty value.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "nullDev",
+        "type": "number",
+        "tsType": "number",
+        "description": "Null-model deviance for the fitted family, with the weights as given (as R's `nulldev`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "npasses",
+        "type": "number",
+        "tsType": "number",
+        "description": "Total number of coordinate-descent passes.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "converged",
+        "type": "boolean-vector",
+        "tsType": "boolean[]",
+        "description": "Whether each penalty value met the convergence criterion.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "kktResidual",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Maximum Karush-Kuhn-Tucker residual at each penalty value.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings, each once, in R's order (an empty array when there are none): glmnet's warning on a binomial or\nmultinomial class with fewer than 8 observations. R's warning on a lambda whose fit did not converge (R then\nreturns the path up to it) is not given: rStats.js keeps the whole path and marks each lambda in `converged`.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "model",
+        "type": "typescript-type",
+        "description": "Design, response, and preprocessing information retained by the fit.",
+        "required": true,
+        "tsType": "{ x: number[][]; y: number[]; weights: number[]; offset: number[]; xMean: number[]; xScale: number[]; intercept: boolean; columns: number; } | { x: number[][]; y: string[]; weights: number[]; offset: number[]; xMean: number[]; xScale: number[]; intercept: boolean; columns: number; classes: string[]; typeMultinomial: GlmnetMultiType; }",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
+        }
+      },
+      {
+        "id": "dfmat",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "Class-specific degrees of freedom at each penalty value.",
+        "required": true,
+        "conditional": "overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
         }
       }
     ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

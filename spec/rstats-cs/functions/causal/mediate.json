@@ -405,14 +405,296 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
-        "required": false,
+        "id": "d0",
+        "type": "typescript-type",
+        "tsType": "MediateEffect",
+        "description": "ACME under control: the mean of Y(t0, M(t1)) − Y(t0, M(t0)).",
+        "required": true,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "d1",
+        "type": "typescript-type",
+        "tsType": "MediateEffect",
+        "description": "ACME under treatment: the mean of Y(t1, M(t1)) − Y(t1, M(t0)).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "z0",
+        "type": "typescript-type",
+        "tsType": "MediateEffect",
+        "description": "ADE under control: the mean of Y(t1, M(t0)) − Y(t0, M(t0)).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "z1",
+        "type": "typescript-type",
+        "tsType": "MediateEffect",
+        "description": "ADE under treatment: the mean of Y(t1, M(t1)) − Y(t0, M(t1)).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "tau",
+        "type": "typescript-type",
+        "tsType": "MediateEffect",
+        "description": "The total effect: the mean of Y(t1, M(t1)) − Y(t0, M(t0)).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "n0",
+        "type": "typescript-type",
+        "tsType": "MediateEffect",
+        "description": "Proportion mediated under control, d0 / tau.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "n1",
+        "type": "typescript-type",
+        "tsType": "MediateEffect",
+        "description": "Proportion mediated under treatment, d1 / tau.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dAvg",
+        "type": "typescript-type",
+        "tsType": "MediateEffect",
+        "description": "The average ACME, (d0 + d1) / 2.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "zAvg",
+        "type": "typescript-type",
+        "tsType": "MediateEffect",
+        "description": "The average ADE, (z0 + z1) / 2.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "nAvg",
+        "type": "typescript-type",
+        "tsType": "MediateEffect",
+        "description": "The average proportion mediated, (n0 + n1) / 2.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "treatValue",
+        "type": "number",
+        "tsType": "number",
+        "description": "The treated value used.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "controlValue",
+        "type": "number",
+        "tsType": "number",
+        "description": "The control value used.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "nobs",
+        "type": "number",
+        "tsType": "number",
+        "description": "Number of observations.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "sims",
+        "type": "number",
+        "tsType": "number",
+        "description": "Number of simulations or replicates.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "boot",
+        "type": "boolean",
+        "tsType": "boolean",
+        "description": "Whether the bootstrap was used.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "bootCiType",
+        "type": "string",
+        "tsType": "\"bca\" | \"perc\"",
+        "description": "The bootstrap interval type.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "confLevel",
+        "type": "number",
+        "tsType": "number",
+        "description": "The confidence level.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "robustSE",
+        "type": "boolean",
+        "tsType": "boolean",
+        "description": "Whether HC3 covariances were used (false with the bootstrap, which ignores them).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "INT",
+        "type": "boolean",
+        "tsType": "boolean",
+        "description": "Whether the outcome model has an interaction of the treatment and the mediator (R's `INT`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings, each once, in R's order (an empty array when there are none): those of the two models (before 1.34.0\nleft out), then mediate's own (`'robustSE' is ignored for nonparametric bootstrap`, sandwich's warnings of the HC3\ncovariances, the rank deficiency of a bootstrap refit).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -420,10 +702,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

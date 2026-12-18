@@ -173,14 +173,68 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "values",
+        "type": "number-pair",
+        "tsType": "[number, number]",
+        "description": "Lik and s2 as {@link kalmanLike}.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "resid",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The standardised innovations v / sqrt(F) (NaN at missing values).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "states",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "The filtered state after each observation (the predicted one at a missing value): one row per time.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "mod",
+        "type": "typescript-type",
+        "tsType": "StateSpaceModel",
+        "description": "With `update`: the model at the end.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
