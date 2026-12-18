@@ -3117,3 +3117,290 @@ references:
       DOI: "https://doi.org/10.2307/2532694"
     note_ja: |
       <p>同時推論における adjusted p-value の考え方を解説。pAdjust の調整済み p 値の提示・解釈の背景として参照する。個々の調整手順の原著論文 (Holm、Hochberg、Benjamini–Hochberg 等) の代替ではない。</p>
+
+  # ─── 最適化・積分・時系列・多変量アルゴリズム ─────────────────────────
+
+  ckmeans2011:
+    type: article
+    authors: [Wang H, Song M]
+    year: 2011
+    title: "Ckmeans.1d.dp: Optimal k-means Clustering in One Dimension by Dynamic Programming"
+    journal: "The R Journal"
+    volume: 3
+    issue: 2
+    pages: "29-33"
+    doi: "10.32614/RJ-2011-015"
+    links:
+      DOI: "https://doi.org/10.32614/RJ-2011-015"
+      Full text: "https://journal.r-project.org/articles/RJ-2011-015/"
+    note_ja: |
+      <p>一次元の最適 k-means を動的計画法で求める方法の論文。src/multivariate/ckmeans.ts の Ckmeans.1d.dp 系アルゴリズムの根拠。一般の多次元 k-means の最適性を意味しない。</p>
+
+  jiang2013:
+    type: article
+    authors: [Jiang B]
+    year: 2013
+    title: "Head/Tail Breaks: A New Classification Scheme for Data with a Heavy-Tailed Distribution"
+    journal: "The Professional Geographer"
+    volume: 65
+    issue: 3
+    pages: "482-494"
+    doi: "10.1080/00330124.2012.700499"
+    links:
+      DOI: "https://doi.org/10.1080/00330124.2012.700499"
+    note_ja: |
+      <p>裾の重い分布を持つデータの分類法 head/tail breaks の原著。src/multivariate/classIntervals.ts の headtails スタイルの根拠。</p>
+
+  leisch1999:
+    type: report
+    authors: [Leisch F]
+    year: 1999
+    title: "Bagged clustering"
+    publisher: "SFB Adaptive Information Systems and Modelling in Economics and Management Science, WU Vienna University of Economics and Business"
+    pages: "Working Paper 51"
+    doi: "10.57938/9b129f95-b53b-44ce-a129-5b7a1168d832"
+    links:
+      DOI: "https://doi.org/10.57938/9b129f95-b53b-44ce-a129-5b7a1168d832"
+    note_ja: |
+      <p>ブートストラップ標本上のクラスタリングを集約する bagged clustering の研究報告。src/multivariate/classIntervals.ts の bclust スタイルの出典。</p>
+
+  wand1997:
+    type: article
+    authors: [Wand MP]
+    year: 1997
+    title: "Data-Based Choice of Histogram Bin Width"
+    journal: "The American Statistician"
+    volume: 51
+    issue: 1
+    pages: "59-64"
+    doi: "10.1080/00031305.1997.10473591"
+    links:
+      DOI: "https://doi.org/10.1080/00031305.1997.10473591"
+    note_ja: |
+      <p>データ駆動型のヒストグラム・ビン幅選択法を提案。src/multivariate/classIntervals.ts の dpih スタイルの根拠。</p>
+
+  kenward_roger1997:
+    type: article
+    authors: [Kenward MG, Roger JH]
+    year: 1997
+    title: "Small sample inference for fixed effects from restricted maximum likelihood"
+    journal: "Biometrics"
+    volume: 53
+    issue: 3
+    pages: "983-997"
+    doi: "10.2307/2533558"
+    pmid: 9333350
+    links:
+      DOI: "https://doi.org/10.2307/2533558"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/9333350/"
+    note_ja: |
+      <p>REML による線形混合モデルの固定効果に対する小標本推論と Kenward–Roger 補正の原著。src/models/kenwardRoger.ts の共分散補正・自由度近似の一次資料。</p>
+
+  halekoh_hojsgaard2014:
+    type: article
+    authors: [Halekoh U, Højsgaard S]
+    year: 2014
+    title: "A Kenward-Roger Approximation and Parametric Bootstrap Methods for Tests in Linear Mixed Models: The R Package pbkrtest"
+    journal: "Journal of Statistical Software"
+    volume: 59
+    issue: 9
+    pages: "1-32"
+    doi: "10.18637/jss.v059.i09"
+    links:
+      DOI: "https://doi.org/10.18637/jss.v059.i09"
+      Full text: "https://www.jstatsoft.org/article/view/v059i09"
+    note_ja: |
+      <p>Kenward–Roger 近似とパラメトリック・ブートストラップによる線形混合モデルの検定、および pbkrtest 実装を説明する論文。src/models/kenwardRoger.ts の実装比較・補助的根拠。理論原著の Kenward & Roger (1997) と併記する。</p>
+
+  quadpack1983_book:
+    type: book
+    authors: [Piessens R, de Doncker-Kapenga E, Überhuber CW, Kahaner DK]
+    year: 1983
+    title: "QUADPACK: A Subroutine Package for Automatic Integration"
+    publisher: "Springer"
+    doi: "10.1007/978-3-642-61786-7"
+    links:
+      DOI: "https://doi.org/10.1007/978-3-642-61786-7"
+    note_ja: |
+      <p>自動数値積分ライブラリ QUADPACK のアルゴリズム資料。src/integrate/quadpack.ts の dqagse / dqagie と src/numerics/integrate.ts の有限・無限区間積分の根拠。SciPy の移植元と QUADPACK の数学的出典を区別する。</p>
+
+  byrd_lu_nocedal_zhu1995:
+    type: article
+    authors: [Byrd RH, Lu P, Nocedal J, Zhu C]
+    year: 1995
+    title: "A Limited Memory Algorithm for Bound Constrained Optimization"
+    journal: "SIAM Journal on Scientific Computing"
+    volume: 16
+    issue: 5
+    pages: "1190-1208"
+    doi: "10.1137/0916069"
+    links:
+      DOI: "https://doi.org/10.1137/0916069"
+    note_ja: |
+      <p>境界制約付き大規模最適化の limited-memory BFGS 法の原著。src/optim/lbfgsb.ts の L-BFGS-B の理論的根拠。Fortran 実装論文 Zhu et al. (1997) と併せて参照する。</p>
+
+  zhu_byrd_lu_nocedal1997:
+    type: article
+    authors: [Zhu C, Byrd RH, Lu P, Nocedal J]
+    year: 1997
+    title: "Algorithm 778: L-BFGS-B: Fortran Subroutines for Large-Scale Bound-Constrained Optimization"
+    journal: "ACM Transactions on Mathematical Software"
+    volume: 23
+    issue: 4
+    pages: "550-560"
+    doi: "10.1145/279232.279236"
+    links:
+      DOI: "https://doi.org/10.1145/279232.279236"
+    note_ja: |
+      <p>L-BFGS-B version 2.1 の Fortran サブルーチンと実装上の詳細を示す論文。src/optim/lbfgsb.ts が参照する Netlib 版コードとアルゴリズムの出典。</p>
+
+  dennis_schnabel1983_book:
+    type: book
+    authors: [Dennis JE, Schnabel RB]
+    year: 1983
+    title: "Numerical Methods for Unconstrained Optimization and Nonlinear Equations"
+    publisher: "Prentice-Hall"
+    isbn: "0-13-627216-9"
+    note_ja: |
+      <p>非制約最適化・非線形方程式の数値解法に関する標準的教科書。src/optim/nlm.ts が参照する最適化法の背景資料。第2版・SIAM 再刊 (1996) と初版 (1983) を区別する。</p>
+
+  brent1973_book:
+    type: book
+    authors: [Brent RP]
+    year: 1973
+    title: "Algorithms for Minimization without Derivatives"
+    publisher: "Prentice-Hall"
+    note_ja: |
+      <p>導関数を用いない最小化・一次元求根アルゴリズムの古典的教科書。src/numerics/integrate.ts の Brent 法による optimize / uniroot の根拠。</p>
+
+  nash1990_book:
+    type: book
+    authors: [Nash JC]
+    year: 1990
+    title: "Compact Numerical Methods for Computers: Linear Algebra and Function Minimisation"
+    edition: 2
+    publisher: "Adam Hilger"
+    isbn: "0-85274-318-1"
+    note_ja: |
+      <p>線形代数と関数最小化のコンパクトな数値アルゴリズムをまとめた教科書。src/optim/optim.ts の Nelder–Mead、BFGS、共役勾配法に対応する Algorithms 19・21・22 の出典。</p>
+
+  belisle1992:
+    type: article
+    authors: [Bélisle CJP]
+    year: 1992
+    title: "Convergence theorems for a class of simulated annealing algorithms on R^d"
+    journal: "Journal of Applied Probability"
+    volume: 29
+    issue: 4
+    pages: "885-895"
+    doi: "10.2307/3214721"
+    links:
+      DOI: "https://doi.org/10.2307/3214721"
+    note_ja: |
+      <p>適応的な冷却スケジュールを含む simulated annealing アルゴリズムの収束定理。src/optim/optim.ts の SANN 法の理論的根拠。</p>
+
+  cleveland1990_stl:
+    type: article
+    authors: [Cleveland RB, Cleveland WS, McRae JE, Terpenning I]
+    year: 1990
+    title: "STL: A Seasonal-Trend Decomposition Procedure Based on Loess"
+    journal: "Journal of Official Statistics"
+    volume: 6
+    issue: 1
+    pages: "3-73"
+    links:
+      Full text: "https://www.census.gov/srd/www/x13as/docStl.pdf"
+    note_ja: |
+      <p>LOESS による季節・トレンド分解 STL の原著論文。src/timeseries/stl.ts の stl 実装の一次資料。</p>
+
+  friedman1984_report:
+    type: report
+    authors: [Friedman JH]
+    year: 1984
+    title: "A Variable Span Smoother"
+    publisher: "Stanford Linear Accelerator Center"
+    pages: "LCS 5"
+    links:
+      Full text: "https://www.slac.stanford.edu/pubs/slacpubs/3250/slac-pub-3477.pdf"
+    note_ja: |
+      <p>局所線形近似と局所交差検証によって平滑化幅を変化させる SUPSMU の技術報告。src/timeseries/stl.ts の supsmu 実装の出典。学術誌論文ではなく技術報告として記録。</p>
+
+  hyndman2008_book:
+    type: book
+    authors: [Hyndman RJ, Koehler AB, Ord JK, Snyder RD]
+    year: 2008
+    title: "Forecasting with Exponential Smoothing: The State Space Approach"
+    publisher: "Springer"
+    doi: "10.1007/978-3-540-71918-2"
+    links:
+      DOI: "https://doi.org/10.1007/978-3-540-71918-2"
+    note_ja: |
+      <p>指数平滑法を状態空間モデルとして定式化し、尤度推定・予測区間を扱う教科書。src/timeseries/ets.ts の ETS モデルと予測の主要な根拠。</p>
+
+  brockwell_davis1996_book:
+    type: book
+    authors: [Brockwell PJ, Davis RA]
+    year: 1996
+    title: "Introduction to Time Series and Forecasting"
+    publisher: "Springer"
+    doi: "10.1007/978-1-4757-2526-1"
+    links:
+      DOI: "https://doi.org/10.1007/978-1-4757-2526-1"
+    note_ja: |
+      <p>定常・非定常時系列、ARMA/ARIMA、モデル構築と予測の標準的教科書。src/timeseries/arima.ts のモデル理論の背景。</p>
+
+  durbin_koopman2001_book:
+    type: book
+    authors: [Durbin J, Koopman SJ]
+    year: 2001
+    title: "Time Series Analysis by State Space Methods"
+    publisher: "Oxford University Press"
+    note_ja: |
+      <p>状態空間時系列モデル、カルマンフィルタ、平滑化、尤度計算の体系的教科書。src/timeseries/arima.ts の状態空間表現・カルマンフィルタの理論的根拠。2001 年初版を記録。</p>
+
+  gardner_harvey_phillips1980:
+    type: article
+    authors: [Gardner G, Harvey AC, Phillips GDA]
+    year: 1980
+    title: "An Algorithm for Exact Maximum Likelihood Estimation of Autoregressive-Moving Average Models by Means of Kalman Filtering"
+    journal: "Journal of the Royal Statistical Society: Series C (Applied Statistics)"
+    volume: 29
+    issue: 3
+    pages: "311-322"
+    doi: "10.2307/2346910"
+    links:
+      DOI: "https://doi.org/10.2307/2346910"
+    note_ja: |
+      <p>カルマンフィルタによる ARMA モデルの厳密最尤推定アルゴリズム AS 154。src/timeseries/arima.ts が参照する exact likelihood の出典。</p>
+
+  jones1980_arma:
+    type: article
+    authors: [Jones RH]
+    year: 1980
+    title: "Maximum Likelihood Fitting of ARMA Models to Time Series With Missing Observations"
+    journal: "Technometrics"
+    volume: 22
+    issue: 3
+    pages: "389-395"
+    doi: "10.1080/00401706.1980.10486171"
+    links:
+      DOI: "https://doi.org/10.1080/00401706.1980.10486171"
+    note_ja: |
+      <p>欠測を含む時系列の ARMA 尤度を状態空間表現・カルマン再帰で計算する方法。src/timeseries/arima.ts の欠測対応と初期状態共分散の背景資料。</p>
+
+  ripatti_palmgren2000:
+    type: article
+    authors: [Ripatti S, Palmgren J]
+    year: 2000
+    title: "Estimation of Multivariate Frailty Models Using Penalized Partial Likelihood"
+    journal: "Biometrics"
+    volume: 56
+    issue: 4
+    pages: "1016-1022"
+    doi: "10.1111/j.0006-341x.2000.01016.x"
+    pmid: 11129456
+    links:
+      DOI: "https://doi.org/10.1111/j.0006-341x.2000.01016.x"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/11129456/"
+    note_ja: |
+      <p>多変量対数正規フレイルティモデルを penalized partial likelihood と Laplace 近似で推定する方法。src/models/coxme.ts のランダム効果 Cox モデルの根拠。</p>
