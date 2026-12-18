@@ -100,3 +100,34 @@ The 502 items by function and where they go (the experiment, or an exemption wit
     too; glm's IRLS converges (eta from -0.45 to 0.95); without the offset glmer fits (theta 0). Left as
     UNRESOLVED-W4-1 (2 experiments): the fit there has means passing through infinity between rows.
 - todo.json: options 200 -> 188, values 209 -> 195.
+
+## 5. surv (2026-12-18)
+
+- 04a-help-surv.R: coxph and survreg have no contrasts argument (the experiment sets the factor's contrasts on the
+  column, which model.matrix follows); cox.zph's terms, singledf, global; crr's cov2 and tf; predict.survreg's types.
+- fuzz1351-gaps-surv (401 cases, 31 s in R): coxph on arrays (init, coxph.control's eps, iter.max, toler.chol,
+  toler.inf, timefix, nocenter, strata and cluster columns) and with a formula (tt: x log(t + 20) and x t; contrasts),
+  cox.zph (terms, global, and rStats.js's explicit groups or collapseTerms), crr (cov2 with tf, init, names), survfit
+  of a Cox fit with newdata and times, survfitCoxph on arrays (times, init, control, nocenter, robust, ties), survreg
+  on arrays (right, left, interval, interval2; extreme, loggaussian, rayleigh, t with df or parms, lognormal;
+  offset, strata, no intercept, a fixed scale, init, survreg.control) and with a formula (contrasts),
+  survregPredict (newX, newStrata, newOffset; lp, linear, link, response). The first run had no explicit
+  type = "right" (the value uncovered): a level added, run again (60 rows of survreg per seed).
+- Differences, by kind:
+  - 21 coxph and 7 survfitCoxph cases: R warns "For numerical accuracy, tolerance should be < eps". 06-coxph-control.R
+    (designed: eps 1e-9, 1e-11, 2^-39, 1e-12 against toler.chol default, 1e-13, 2^-39, 1e-11, 1e-6): the warning
+    exactly where toler.chol >= eps (equality too; toler.inf and iter.max 0 give none). Fixed: fitCoxph warns so
+    (src/models/coxph.ts).
+  - survreg with dist rayleigh and a scale: R warns "Rayleigh has a fixed scale, user specified value ignored".
+    07-survreg-fixed-scale.R: as for exponential (already warned by rStats.js), for any scale > 0 (also the fixed
+    value itself), with strata as well (then R's error). Fixed (src/models/survreg.ts).
+  - cox.zph with the user's groups on a formula fit: rows "g2", "x4" where R names the terms "f", "x2". Fixed: a
+    group that is exactly one formula term's columns is named by the term, a single column by its coefficient
+    (src/models/coxzph.ts; the fits from arrays keep g<k> and x<column>).
+  - survfit of a Cox fit read at times: std.err differs (up to 5x). 06-coxph-control.R (b): R's
+    summary(survfit, times)$std.err is the curve's std.err (of the cumulative hazard) times the survival; rStats.js's
+    at.stdErr is the curve's own, as its TSDoc says. New D1537 (design-choice); the KNOWN checks R's value against
+    rStats.js's times R's survival to 1e-6. (Judgement wanted: see the end.)
+  - survregPredict with newOffset: R's predict.survreg with newdata leaves the offset out: D0656 (known).
+- Exempt: survfitCoxph's confLevel (the Cox fit's exp(coef) intervals, no effect on the curves; R has none) and
+  survreg's confLevel (rStats.js's own, not used by the fit).

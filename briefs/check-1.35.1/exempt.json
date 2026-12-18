@@ -570,6 +570,16 @@
       "fn": "glmRstandard",
       "key": "dispersion",
       "reason": "rStats.js's own option (GlmRstandardOptions extends GlmSummaryOptions): R's rstandard.glm has no dispersion argument (it divides by sigma(model) sqrt(1 - h)); the default is compared in fuzz135-models (influence.glm) (1.47.0 W4)"
+    },
+    {
+      "fn": "survfitCoxph",
+      "key": "confLevel",
+      "reason": "no effect on the curves (SurvfitCoxphOptions takes CoxphOptions: confLevel sets the intervals of exp(coef) of the Cox fit in its fit field; the curves' level is confInt); R's survfit.coxph has no counterpart. coxph's confLevel is compared in fuzz135-survival (summary's conf.int) (1.47.0 W4)"
+    },
+    {
+      "fn": "survreg",
+      "key": "confLevel",
+      "reason": "rStats.js's own option, not used by the fit (its TSDoc: the table has no intervals); R's survreg has none (1.47.0 W4)"
     }
   ],
   "values": [

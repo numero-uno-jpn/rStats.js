@@ -23,7 +23,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R の誤り](#r-bug) (131)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (404)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (232)
-- [意図的な違い](#design-choice) (641)
+- [意図的な違い](#design-choice) (642)
 - [R に合わせた挙動](#matched) (61)
 - [対応していないもの](#unsupported) (34)
 - [補足](#note) (33)
@@ -1807,6 +1807,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1530 | 1.47.0 | 症例のない時点での SeSpPPVNPV の PPV | (`seSpPPVNPV`; 1.47.0): その時点までに対象の事象を起こした人がいないと、R の PPV は陽性の人の有無によらず NA です (そこでは TP が NA で、PPV は TP から計算されます)。rStats.js の PPV は陽性の人のうち症例の重みつきの割合で、陽性の人がいれば (全員が対照なので) 0、いなければ NaN です。experiments/w147/w3/31-timeroc-small.R (P1〜P4)。 | R: timeROC |
 | D1531 | 1.47.0 | 時間依存 ROC が競合リスクとみなす条件 | (`timeROC`・`seSpPPVNPV`; 1.47.0): R は、別の原因の事象が最大の評価時点より厳密に前にある場合だけ競合リスクの形 (AUC_1 と AUC_2、FP_1 と FP_2、NPV_1 と NPV_2、他の事象を含む Stats) を返します。そのような事象がその時点以後にしかないと、競合リスクのない形を返します (事象が 5 のとき、時点 (3, 5) と単一の時点 5 ではなし、(3, 6) と 5.5 ではあり)。rStats.js は時点によらず、データ (別の原因の事象があるか) から競合リスクを判断します。R の形が競合リスクなしのとき、その FP・NPV・AUC は rStats.js の FP_1 = FP_2、NPV_1 = NPV_2、AUC_1 = AUC_2 です。experiments/w147/w3/31-timeroc-small.R (C)。 | R: timeROC |
 | D1532 | 1.47.0 | AUC が NA の時点の区間 | (`timeROCConfint`・`timeROCAucCurve`; 1.47.0): R の confint と plotAUCcurve は AUC が NA の時点を区間と信頼帯から除き (case 286 では 3 時点に対して 1 行)、すべての AUC が NA だと空の区間、C.alpha −Inf と警告 "no non-missing arguments to max; returning -Inf" を返します (case 198)。rStats.js は時点ごとに 1 行を保ち、AUC が NaN の行は NaN です (C.alpha は R と同じく他の時点から。時点が 1 つもなければ警告なしで −Inf)。 | R: timeROC |
+| D1537 | 1.47.0 | Cox モデルの曲線を指定の時点で読んだときの標準誤差 | (`times` を付けた `survfitCoxph` と Cox の当てはめの `survfit`; 1.47.0): `at.stdErr` は曲線そのものの `stdErr` (R の `survfit(fit)$std.err`) と同じく累積ハザードの標準誤差です。R の `summary(survfit(fit), times)$std.err` は生存率の標準誤差で、それに生存率を掛けたものです (`at.stdErr[c][k] * at.surv[c][k]` で得られます)。時点で読んだ生存率・限界・件数は R と同じです。experiments/w147/w4/06-coxph-control.txt (b)、experiments/fuzz1351-gaps-surv.R (1.47.0 W4)。 | R: survival |
 
 <a id="design-choice-meta-analysis"></a>
 

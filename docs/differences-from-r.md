@@ -22,7 +22,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 - [Where R is in error](#r-bug) (131)
 - [Where R fails and rStats.js returns a value](#r-fails) (404)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (232)
-- [Deliberate differences](#design-choice) (641)
+- [Deliberate differences](#design-choice) (642)
 - [Behaviour matched to R](#matched) (61)
 - [Not supported](#unsupported) (34)
 - [Notes](#note) (33)
@@ -1806,6 +1806,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1530 | 1.47.0 | SeSpPPVNPV's PPV at a time without a case | (`seSpPPVNPV`; 1.47.0): where no subject has had the event of interest by the time, R's PPV is NA whatever the positive subjects (its TP is NA there, and its PPV is computed from TP); rStats.js's PPV is the weighted share of cases among the positive subjects, 0 when there are positive subjects (all of them controls) and NaN when there are none. experiments/w147/w3/31-timeroc-small.R (P1–P4). | R: timeROC |
 | D1531 | 1.47.0 | When the time-dependent ROC takes competing risks | (`timeROC`, `seSpPPVNPV`; 1.47.0): R gives the competing-risks form (AUC_1 and AUC_2, FP_1 and FP_2, NPV_1 and NPV_2, the Stats with the other events) only when an event of another cause falls strictly before the largest evaluation time; with such events only at or after it, R gives the form without competing risks (event at 5: times (3, 5) and the single time 5 without, (3, 6) and 5.5 with). rStats.js takes competing risks from the data (any event of another cause), whatever the times; where R's form has none, its FP, NPV and AUC are rStats.js's FP_1 = FP_2, NPV_1 = NPV_2 and AUC_1 = AUC_2. experiments/w147/w3/31-timeroc-small.R (C). | R: timeROC |
 | D1532 | 1.47.0 | The intervals of a time whose AUC is NA | (`timeROCConfint`, `timeROCAucCurve`; 1.47.0): R's confint and plotAUCcurve leave the times whose AUC is NA out of the intervals and the band (one row for three times in case 286), and where every AUC is NA give empty intervals, C.alpha −Inf and the warning "no non-missing arguments to max; returning -Inf" (case 198); rStats.js keeps one row per time, NaN where the AUC is NaN (C.alpha over the other times, as R; −Inf without the warning when there is none). | R: timeROC |
+| D1537 | 1.47.0 | The standard error of a Cox model's curves read at given times | (`survfitCoxph` and `survfit` of a Cox fit with `times`; 1.47.0): `at.stdErr` is the standard error of the cumulative hazard, as the curves' own `stdErr` (R's `survfit(fit)$std.err`); R's `summary(survfit(fit), times)$std.err` is the standard error of the survival, that times the survival (`at.stdErr[c][k] * at.surv[c][k]` gives it). The survival, the limits and the counts read at the times are R's. experiments/w147/w4/06-coxph-control.txt (b), experiments/fuzz1351-gaps-surv.R (1.47.0 W4). | R: survival |
 
 <a id="design-choice-meta-analysis"></a>
 

@@ -1006,6 +1006,57 @@
       }
     },
     {
+      "id": "D1537",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **The standard error of a Cox model's curves read at given times** (`survfitCoxph` and `survfit` of a Cox fit with `times`; 1.47.0): `at.stdErr` is the standard error of the cumulative hazard, as the curves' own `stdErr` (R's `survfit(fit)$std.err`); R's `summary(survfit(fit), times)$std.err` is the standard error of the survival, that times the survival (`at.stdErr[c][k] * at.surv[c][k]` gives it). The survival, the limits and the counts read at the times are R's. experiments/w147/w4/06-coxph-control.txt (b), experiments/fuzz1351-gaps-surv.R (1.47.0 W4).",
+        "ja": "- **Cox モデルの曲線を指定の時点で読んだときの標準誤差** (`times` を付けた `survfitCoxph` と Cox の当てはめの `survfit`; 1.47.0): `at.stdErr` は曲線そのものの `stdErr` (R の `survfit(fit)$std.err`) と同じく累積ハザードの標準誤差です。R の `summary(survfit(fit), times)$std.err` は生存率の標準誤差で、それに生存率を掛けたものです (`at.stdErr[c][k] * at.surv[c][k]` で得られます)。時点で読んだ生存率・限界・件数は R と同じです。experiments/w147/w4/06-coxph-control.txt (b)、experiments/fuzz1351-gaps-surv.R (1.47.0 W4)。"
+      },
+      "functions": [
+        "survfit",
+        "survfitCoxph"
+      ],
+      "rFunctions": [
+        "summary.survfit",
+        "survfit.coxph"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w4/06-coxph-control.txt",
+        "test/fuzz1351-gaps-surv.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival"
+      ]
+    },
+    {
       "id": "D1488",
       "kind": "item",
       "section": {

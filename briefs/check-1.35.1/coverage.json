@@ -86,6 +86,10 @@
    "cases": 713
   },
   {
+   "experiment": "fuzz1351-gaps-surv",
+   "cases": 401
+  },
+  {
    "experiment": "fuzz1351-io-delim",
    "cases": 986
   },
@@ -493,15 +497,15 @@
  "totals": {
   "functions": 845,
   "uncoveredFunctions": 0,
-  "keys": 3096,
-  "uncoveredKeys": 188,
+  "keys": 3094,
+  "uncoveredKeys": 138,
   "values": 2069,
-  "uncoveredValues": 195,
+  "uncoveredValues": 183,
   "pairs": 492427,
-  "uncoveredPairs": 99540,
+  "uncoveredPairs": 97371,
   "triples": 185185,
-  "uncoveredTriples": 67500,
-  "axisGaps": 3492,
+  "uncoveredTriples": 66203,
+  "axisGaps": 3490,
   "functionsWithAxisGaps": 614
  },
  "areas": {
@@ -690,15 +694,15 @@
   "tests": {
    "functions": 277,
    "uncoveredFunctions": 0,
-   "keys": 1156,
-   "uncoveredKeys": 102,
+   "keys": 1154,
+   "uncoveredKeys": 52,
    "values": 1042,
-   "uncoveredValues": 50,
+   "uncoveredValues": 38,
    "pairs": 179707,
-   "uncoveredPairs": 51839,
+   "uncoveredPairs": 49670,
    "triples": 55936,
-   "uncoveredTriples": 22160,
-   "axisGaps": 1488,
+   "uncoveredTriples": 20863,
+   "axisGaps": 1486,
    "functionsWithAxisGaps": 234
   },
   "timeseries": {
@@ -1406,82 +1410,6 @@
     "nesting"
    ],
    [
-    "coxph",
-    "tt"
-   ],
-   [
-    "coxph",
-    "contrasts"
-   ],
-   [
-    "coxph",
-    "init"
-   ],
-   [
-    "coxph",
-    "control"
-   ],
-   [
-    "coxph",
-    "control.eps"
-   ],
-   [
-    "coxph",
-    "control.iterMax"
-   ],
-   [
-    "coxph",
-    "control.tolerChol"
-   ],
-   [
-    "coxph",
-    "control.tolerInf"
-   ],
-   [
-    "coxph",
-    "control.timefix"
-   ],
-   [
-    "coxph",
-    "strata"
-   ],
-   [
-    "coxph",
-    "nocenter"
-   ],
-   [
-    "coxph",
-    "cluster"
-   ],
-   [
-    "coxZph",
-    "terms"
-   ],
-   [
-    "coxZph",
-    "collapseTerms"
-   ],
-   [
-    "coxZph",
-    "global"
-   ],
-   [
-    "crr",
-    "cov2"
-   ],
-   [
-    "crr",
-    "tf"
-   ],
-   [
-    "crr",
-    "init"
-   ],
-   [
-    "crr",
-    "names"
-   ],
-   [
     "metabias",
     "counts"
    ],
@@ -1660,130 +1588,6 @@
    [
     "rmaPeto",
     "slab"
-   ],
-   [
-    "survfit",
-    "newdata"
-   ],
-   [
-    "survfit",
-    "times"
-   ],
-   [
-    "survfitCoxph",
-    "times"
-   ],
-   [
-    "survfitCoxph",
-    "init"
-   ],
-   [
-    "survfitCoxph",
-    "control"
-   ],
-   [
-    "survfitCoxph",
-    "nocenter"
-   ],
-   [
-    "survfitCoxph",
-    "confLevel"
-   ],
-   [
-    "survfitCoxph",
-    "robust"
-   ],
-   [
-    "survfitCoxph",
-    "control.eps"
-   ],
-   [
-    "survfitCoxph",
-    "control.iterMax"
-   ],
-   [
-    "survfitCoxph",
-    "control.tolerChol"
-   ],
-   [
-    "survfitCoxph",
-    "control.tolerInf"
-   ],
-   [
-    "survfitCoxph",
-    "control.timefix"
-   ],
-   [
-    "survreg",
-    "contrasts"
-   ],
-   [
-    "survreg",
-    "scale"
-   ],
-   [
-    "survreg",
-    "init"
-   ],
-   [
-    "survreg",
-    "df"
-   ],
-   [
-    "survreg",
-    "parms"
-   ],
-   [
-    "survreg",
-    "control"
-   ],
-   [
-    "survreg",
-    "confLevel"
-   ],
-   [
-    "survreg",
-    "control.maxiter"
-   ],
-   [
-    "survreg",
-    "control.relTolerance"
-   ],
-   [
-    "survreg",
-    "control.tolerChol"
-   ],
-   [
-    "survreg",
-    "type"
-   ],
-   [
-    "survreg",
-    "time2"
-   ],
-   [
-    "survreg",
-    "offset"
-   ],
-   [
-    "survreg",
-    "strata"
-   ],
-   [
-    "survreg",
-    "intercept"
-   ],
-   [
-    "survregPredict",
-    "newX"
-   ],
-   [
-    "survregPredict",
-    "newStrata"
-   ],
-   [
-    "survregPredict",
-    "newOffset"
    ],
    [
     "trimfill",
@@ -2691,66 +2495,6 @@
     "sqrtninv"
    ],
    [
-    "survfitCoxph",
-    "ties",
-    "breslow"
-   ],
-   [
-    "survfitCoxph",
-    "ties",
-    "efron"
-   ],
-   [
-    "survreg",
-    "dist",
-    "extreme"
-   ],
-   [
-    "survreg",
-    "dist",
-    "loggaussian"
-   ],
-   [
-    "survreg",
-    "dist",
-    "rayleigh"
-   ],
-   [
-    "survreg",
-    "dist",
-    "t"
-   ],
-   [
-    "survreg",
-    "type",
-    "interval"
-   ],
-   [
-    "survreg",
-    "type",
-    "interval2"
-   ],
-   [
-    "survreg",
-    "type",
-    "left"
-   ],
-   [
-    "survreg",
-    "type",
-    "right"
-   ],
-   [
-    "survregPredict",
-    "type",
-    "linear"
-   ],
-   [
-    "survregPredict",
-    "type",
-    "link"
-   ],
-   [
     "trimfill",
     "methodTau",
     "EB"
@@ -3623,20 +3367,20 @@
     "f9a6d3dbb933"
    ],
    "coxph": [
-    2374,
-    "3637458459b2"
+    1854,
+    "df1608f99949"
    ],
    "coxphResiduals": [
     5,
     "144541ec6a68"
    ],
    "coxZph": [
-    501,
-    "392665028822"
+    371,
+    "d8457c512905"
    ],
    "crr": [
-    186,
-    "df0b48bd62e5"
+    102,
+    "2e8b59faf97c"
    ],
    "cuminc": [
     32,
@@ -4023,24 +3767,24 @@
     "511467d76ccd"
    ],
    "survfit": [
-    444,
-    "8d4df4aee5b7"
+    389,
+    "c51e1630ef43"
    ],
    "survfitCoxph": [
-    2390,
-    "ba1c47085f42"
+    1981,
+    "3f3180c80dd2"
    ],
    "survivalROC": [
     89,
     "3bced2cf7a0b"
    ],
    "survreg": [
-    4072,
-    "1689ea7baa25"
+    3208,
+    "904a21b108ac"
    ],
    "survregPredict": [
-    608,
-    "6282c84ca9ff"
+    501,
+    "51d4213c74ac"
    ],
    "survregResiduals": [
     299,
@@ -4361,12 +4105,12 @@
     "e464dd5f062f"
    ],
    "coxph": [
-    815,
-    "0502657e45ae"
+    690,
+    "a05374369e5a"
    ],
    "crr": [
-    33,
-    "9b4d91e8686a"
+    29,
+    "7e45b214aea5"
    ],
    "cuminc": [
     4,
@@ -4445,20 +4189,20 @@
     "1ffb7fbc77f6"
    ],
    "survfit": [
-    186,
-    "7c1022dfb9ac"
+    180,
+    "9bce227e06e8"
    ],
    "survivalROC": [
     17,
     "e3cd732cbe54"
    ],
    "survreg": [
-    6461,
-    "64cd4c1aedce"
+    5342,
+    "8b430cfe3a86"
    ],
    "survregPredict": [
-    145,
-    "a61002ac739a"
+    102,
+    "f282c2a94c02"
    ],
    "timeROC": [
     4,
@@ -27827,28 +27571,28 @@
    "r": [
     "survival::coxph"
    ],
-   "direct": 548,
-   "via": 0,
+   "direct": 619,
+   "via": 46,
    "keys": {
-    "tt": 0,
+    "tt": 18,
     "weights": 480,
     "id": 60,
-    "contrasts": 0,
+    "contrasts": 18,
     "naAction": 21,
     "ties": 338,
-    "init": 0,
-    "control": 0,
+    "init": 24,
+    "control": 44,
     "confLevel": 195,
     "robust": 295,
-    "control.eps": 0,
-    "control.iterMax": 0,
-    "control.tolerChol": 0,
-    "control.tolerInf": 0,
-    "control.timefix": 0,
+    "control.eps": 31,
+    "control.iterMax": 30,
+    "control.tolerChol": 19,
+    "control.tolerInf": 21,
+    "control.timefix": 31,
     "start": 60,
-    "strata": 0,
-    "nocenter": 0,
-    "cluster": 0
+    "strata": 20,
+    "nocenter": 29,
+    "cluster": 23
    },
    "values": {
     "naAction=exclude": 7,
@@ -27859,7 +27603,7 @@
    },
    "axes": {
     "na": 28,
-    "ties": 433,
+    "ties": 456,
     "constant": 218,
     "single": 0,
     "smallN": 171,
@@ -27873,7 +27617,7 @@
     "weightsExtreme": 0,
     "weightsFrac": 189,
     "singular": 0,
-    "optionsCombined": 276
+    "optionsCombined": 326
    },
    "axisGaps": [
     "single",
@@ -27890,11 +27634,11 @@
    "groups": 1,
    "pairs": {
     "total": 3746,
-    "uncovered": 2374
+    "uncovered": 1854
    },
    "triples": {
     "total": 1308,
-    "uncovered": 815
+    "uncovered": 690
    }
   },
   "coxphResiduals": {
@@ -27949,13 +27693,13 @@
    "r": [
     "survival::cox.zph"
    ],
-   "direct": 150,
+   "direct": 178,
    "via": 0,
    "keys": {
     "transform": 82,
-    "terms": 0,
-    "collapseTerms": 0,
-    "global": 0
+    "terms": 22,
+    "collapseTerms": 3,
+    "global": 19
    },
    "values": {
     "transform=identity": 17,
@@ -27975,7 +27719,7 @@
     "pow2": 0,
     "offset": 0,
     "outlier": 65,
-    "optionsCombined": 0
+    "optionsCombined": 13
    },
    "axisGaps": [
     "na",
@@ -27984,14 +27728,13 @@
     "scaleHuge",
     "scaleTiny",
     "pow2",
-    "offset",
-    "optionsCombined"
+    "offset"
    ],
    "factors": 16,
    "groups": 0,
    "pairs": {
     "total": 741,
-    "uncovered": 501
+    "uncovered": 371
    },
    "triples": {
     "total": 0,
@@ -28037,19 +27780,19 @@
    "r": [
     "cmprsk::crr"
    ],
-   "direct": 83,
+   "direct": 107,
    "via": 0,
    "keys": {
-    "cov2": 0,
-    "tf": 0,
+    "cov2": 18,
+    "tf": 18,
     "failcode": 39,
     "cencode": 44,
     "gtol": 42,
     "maxiter": 34,
-    "init": 0,
+    "init": 12,
     "variance": 36,
     "confLevel": 40,
-    "names": 0,
+    "names": 12,
     "cengroup": 30
    },
    "values": {},
@@ -28065,7 +27808,7 @@
     "pow2": 23,
     "offset": 26,
     "outlier": 25,
-    "optionsCombined": 53
+    "optionsCombined": 62
    },
    "axisGaps": [
     "constant",
@@ -28076,11 +27819,11 @@
    "groups": 1,
    "pairs": {
     "total": 957,
-    "uncovered": 186
+    "uncovered": 102
    },
    "triples": {
     "total": 240,
-    "uncovered": 33
+    "uncovered": 29
    }
   },
   "cuminc": {
@@ -37802,13 +37545,13 @@
    "r": [
     "survival::survfit"
    ],
-   "direct": 662,
+   "direct": 680,
    "via": 0,
    "keys": {
-    "newdata": 0,
+    "newdata": 18,
     "confType": 436,
     "confInt": 326,
-    "times": 0,
+    "times": 12,
     "group": 108,
     "start": 80,
     "id": 160,
@@ -37863,11 +37606,11 @@
    "groups": 1,
    "pairs": {
     "total": 2470,
-    "uncovered": 444
+    "uncovered": 389
    },
    "triples": {
     "total": 1344,
-    "uncovered": 186
+    "uncovered": 180
    }
   },
   "survfitCoxph": {
@@ -37875,33 +37618,32 @@
    "r": [
     "survival::survfit.coxph"
    ],
-   "direct": 150,
+   "direct": 179,
    "via": 0,
    "keys": {
     "newdata": 150,
     "confType": 97,
     "confInt": 82,
-    "times": 0,
-    "ties": 84,
+    "times": 14,
+    "ties": 103,
     "weights": 150,
-    "init": 0,
-    "control": 0,
-    "nocenter": 0,
-    "confLevel": 0,
-    "robust": 0,
-    "control.eps": 0,
-    "control.iterMax": 0,
-    "control.tolerChol": 0,
-    "control.tolerInf": 0,
-    "control.timefix": 0
+    "init": 13,
+    "control": 16,
+    "nocenter": 15,
+    "robust": 19,
+    "control.eps": 16,
+    "control.iterMax": 16,
+    "control.tolerChol": 16,
+    "control.tolerInf": 16,
+    "control.timefix": 16
    },
    "values": {
     "confType=log": 22,
     "confType=log-log": 23,
     "confType=none": 22,
     "confType=plain": 30,
-    "ties=breslow": 0,
-    "ties=efron": 0
+    "ties=breslow": 9,
+    "ties=efron": 10
    },
    "axes": {
     "na": 0,
@@ -37918,7 +37660,7 @@
     "weights0": 0,
     "weightsExtreme": 0,
     "weightsFrac": 67,
-    "optionsCombined": 54
+    "optionsCombined": 83
    },
    "axisGaps": [
     "na",
@@ -37935,7 +37677,7 @@
    "groups": 0,
    "pairs": {
     "total": 3314,
-    "uncovered": 2390
+    "uncovered": 1981
    },
    "triples": {
     "total": 0,
@@ -37997,46 +37739,45 @@
    "r": [
     "survival::survreg"
    ],
-   "direct": 306,
-   "via": 0,
+   "direct": 513,
+   "via": 24,
    "keys": {
     "weights": 250,
-    "contrasts": 0,
+    "contrasts": 18,
     "naAction": 21,
-    "dist": 278,
-    "scale": 0,
-    "init": 0,
-    "df": 0,
-    "parms": 0,
-    "control": 0,
-    "confLevel": 0,
-    "control.maxiter": 0,
-    "control.relTolerance": 0,
-    "control.tolerChol": 0,
-    "type": 0,
-    "time2": 0,
-    "offset": 0,
-    "strata": 0,
-    "intercept": 0
+    "dist": 446,
+    "scale": 72,
+    "init": 66,
+    "df": 62,
+    "parms": 60,
+    "control": 93,
+    "control.maxiter": 93,
+    "control.relTolerance": 93,
+    "control.tolerChol": 93,
+    "type": 144,
+    "time2": 72,
+    "offset": 90,
+    "strata": 73,
+    "intercept": 71
    },
    "values": {
     "naAction=exclude": 7,
     "naAction=fail": 7,
     "naAction=omit": 7,
     "dist=exponential": 43,
-    "dist=extreme": 0,
+    "dist=extreme": 39,
     "dist=gaussian": 31,
-    "dist=loggaussian": 0,
+    "dist=loggaussian": 30,
     "dist=logistic": 39,
     "dist=loglogistic": 59,
-    "dist=lognormal": 48,
-    "dist=rayleigh": 0,
-    "dist=t": 0,
+    "dist=lognormal": 78,
+    "dist=rayleigh": 30,
+    "dist=t": 39,
     "dist=weibull": 58,
-    "type=interval": 0,
-    "type=interval2": 0,
-    "type=left": 0,
-    "type=right": 0
+    "type=interval": 36,
+    "type=interval2": 36,
+    "type=left": 36,
+    "type=right": 36
    },
    "axes": {
     "na": 28,
@@ -38054,7 +37795,7 @@
     "weightsExtreme": 0,
     "weightsFrac": 102,
     "singular": 0,
-    "optionsCombined": 0
+    "optionsCombined": 189
    },
    "axisGaps": [
     "single",
@@ -38065,18 +37806,17 @@
     "offset",
     "weights0",
     "weightsExtreme",
-    "singular",
-    "optionsCombined"
+    "singular"
    ],
    "factors": 34,
    "groups": 4,
    "pairs": {
     "total": 5191,
-    "uncovered": 4072
+    "uncovered": 3208
    },
    "triples": {
     "total": 6808,
-    "uncovered": 6461
+    "uncovered": 5342
    }
   },
   "survregPredict": {
@@ -38084,23 +37824,23 @@
    "r": [
     "predict.survreg"
    ],
-   "direct": 162,
+   "direct": 186,
    "via": 0,
    "keys": {
-    "type": 150,
+    "type": 174,
     "p": 67,
-    "newX": 0,
-    "newStrata": 0,
-    "newOffset": 0,
+    "newX": 12,
+    "newStrata": 5,
+    "newOffset": 7,
     "seFit": 83,
     "newdata": 162
    },
    "values": {
-    "type=linear": 0,
-    "type=link": 0,
-    "type=lp": 37,
+    "type=linear": 6,
+    "type=link": 6,
+    "type=lp": 43,
     "type=quantile": 50,
-    "type=response": 31,
+    "type=response": 37,
     "type=uquantile": 32
    },
    "axes": {
@@ -38115,7 +37855,7 @@
     "pow2": 0,
     "offset": 0,
     "outlier": 69,
-    "optionsCombined": 105
+    "optionsCombined": 117
    },
    "axisGaps": [
     "single",
@@ -38129,11 +37869,11 @@
    "groups": 1,
    "pairs": {
     "total": 1073,
-    "uncovered": 608
+    "uncovered": 501
    },
    "triples": {
     "total": 176,
-    "uncovered": 145
+    "uncovered": 102
    }
   },
   "survregResiduals": {

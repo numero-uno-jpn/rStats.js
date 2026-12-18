@@ -1285,6 +1285,9 @@ export function fitCoxph(
 
   // 1. the rows used
   const warnings = new Warnings();
+  // R's coxph.control warns when the Cholesky tolerance is not below eps (equality too; toler.chol's default 2^-39
+  // warns with eps at or below it), the fit going on: experiments/w147/w4/06-coxph-control.txt (1.47.0 W4)
+  if (tolerChol >= eps) warnings.add("For numerical accuracy, tolerance should be < eps");
   const keep: number[] = [];
   for (let i = 0; i < nIn; i++) {
     // null and undefined are missing as NaN is (experiments/debug144-log.md S2)
