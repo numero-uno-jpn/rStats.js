@@ -340,7 +340,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `forecast::monthdays()` | `monthdays` | Days in each month or quarter (forecast's `monthdays()`). |
 | `forecast::mstl()` | `mstl` | forecast's `mstl()` for one seasonal period: stl(x, s.window = 11); for a non-seasonal series the trend is supsmu(1:n, x). |
 | `mvfft()` | `mvfft` | The transform of each column. |
-| `forecast::na.interp()` | `naInterp` | Interpolation of missing values (forecast's `na.interp()`): linear for non-seasonal series; for seasonal series the seasonal component of a robust mstl of a first filling (lm on Fourier terms K = min(5, floor(m/2)) and a polynomial of degree min(6, floor(n/10))), the seasonally adjusted series interpolated linearly. |
+| `forecast::na.interp()` | `naInterp` | Interpolation of missing values (forecast's `na.interp()`): linear for non-seasonal series, the ends constant; for seasonal series the seasonal component of a robust mstl of a first filling (lm on Fourier terms K = min(5, floor(m/2)) and a polynomial of degree min(6, max(1, floor(n/10))); a term the observed values do not determine counts 0, as R's prediction from a rank-deficient fit), the seasonally adjusted series interpolated linearly; when that leaves [min - r/2, max + r/2] of the observed values the linear interpolation instead. |
 | `forecast::naive()` | `naive` | Naive forecasts (forecast's `naive()`). |
 | `forecast::ndiffs()` | `ndiffs` | The number of first differences needed for stationarity by a unit root test. |
 | `nextn()` | `nextn` | The smallest integer not less than n that is a product of powers of the factors. |

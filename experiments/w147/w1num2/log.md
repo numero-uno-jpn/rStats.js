@@ -230,3 +230,10 @@ scratch run's (1e-6). Differences entries rewritten with `setentry.py <id> <chan
   qcc.groups "invalid 'type' (list) of argument" (an internal message), not in 01-batch but in
   experiments/levels146/09-fixes/04-qcc-groups.txt. The database has matched entries for errors in both (D0584,
   D0591), so D1503 (matched).
+
+## The whole suite (Node 24, at 6e59333b3)
+
+- 1152 files, 13545 tests, 611 s: 1 failed: rIndexDoc (docs/r-functions.md not the output of scripts/r-index.mjs:
+  naInterp's description changed). Regenerated (`node scripts/r-index.mjs > docs/r-functions.md`; the Japanese one
+  unchanged); the file passes. tsc --noEmit clean; differences check ok (1503 entries); api-ja-extract: 0 stale.
+- New warning text: thetaf's "n missing value(s) deleted" (R's, first in its warnings). None other added.
