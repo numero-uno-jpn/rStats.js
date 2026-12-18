@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 515,
-    "withDOI": 399,
+    "records": 516,
+    "withDOI": 400,
     "withPMID": 80,
     "withISBN": 59,
-    "withJapaneseNotes": 515,
-    "linkedToApi": 408
+    "withJapaneseNotes": 516,
+    "linkedToApi": 409
   },
   "records": [
     {
@@ -3040,13 +3040,19 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Brunner-Munzel 検定の原著論文。</p>\n<p>2群の分布が等しいかどうかを、等分散性も正規性も仮定せずに検定する\nノンパラメトリック手法を提案した。</p>\n<p>「確率的優越性 (stochastic superiority)」— 一方の群からランダムに選んだ値が\n他方の群の値より大きい確率 — を効果量として推定する。</p>\n<p>Wilcoxon 検定と異なり、分布の形状が異なる場合でも\n第1種の過誤をより厳密に制御できる。</p>",
       "apiFunctions": [
-        "brunnerMunzelTest"
+        "brunnerMunzelTest",
+        "free1way",
+        "free1wayConfint",
+        "free1waySummary",
+        "powerFree1wayTest",
+        "rfree1way"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/htest/brunnerMunzelTest.ts"
+        "src/htest/brunnerMunzelTest.ts",
+        "src/htest/free1way.ts"
       ]
     },
     {
@@ -20106,6 +20112,52 @@
       ],
       "sourceFiles": [
         "src/htest/polycor.ts"
+      ]
+    },
+    {
+      "id": "brunner_puri2001",
+      "citationKey": "brunner_puri2001",
+      "type": "article",
+      "title": "Nonparametric Methods in Factorial Designs",
+      "authors": [
+        "Brunner E",
+        "Puri ML"
+      ],
+      "year": 2001,
+      "publication": {
+        "journal": "Statistical Papers",
+        "volume": 42,
+        "issue": 1,
+        "pages": "1-52"
+      },
+      "identifiers": {
+        "DOI": "10.1007/s003620000039"
+      },
+      "canonicalDOI": "https://doi.org/10.1007/s003620000039",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/s003620000039"
+        },
+        {
+          "label": "RePEc",
+          "url": "https://ideas.repec.org/a/spr/stpapr/v42y2001i1p1-52.html"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>分布の連続性や正規性を仮定せず、独立群・反復測定・不均衡デザインを含む factorial designs の相対効果と rank-based 推測を統一的に整理した論文。src/htest/free1way.ts の一元配置ノンパラメトリック推測と検出力計算の根拠。</p>",
+      "apiFunctions": [
+        "free1way",
+        "free1wayConfint",
+        "free1waySummary",
+        "powerFree1wayTest",
+        "rfree1way"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/free1way.ts"
       ]
     }
   ]
