@@ -93,7 +93,7 @@ The `wave` entry was then located in `regression.json`: `geeglm#@param data` cal
 
 ## Next work
 
-1. Inventory the remaining `docs/ja/api/*.json` files and their coverage without assuming the six checked files are exhaustive.
+1. Continue inventorying the remaining `docs/ja/api/*.json` files and their coverage without assuming the 16 checked files (9,346 entries) are exhaustive.
 2. Audit the existing Japanese API glossary against the actual `en`/`ja` descriptions, focusing first on entries marked `(要確認)` and on terms whose meanings vary by domain.
 3. Add domain-specific entries to the multilingual glossary only where real locale translations exist; record exact source paths, keys, definitions, and context.
 4. Review the selected locale terms for conceptual accuracy and consistency. Keep the initial source transcription intact until a review justifies a change.
