@@ -159,6 +159,22 @@ const inconsistentWithinTol = (c: FuzzCase): boolean => {
   const m = st.flatMap((s, i) => (s === "multi" ? [te[i]!] : []));
   return m.length === 3 && Math.abs(m[0]! + m[2]! - m[1]!) > 1e-12;
 };
+/**
+ * The TE of the case with its three-arm study ("multi") closed on its first treatment in sorted order: the contrast
+ * without that treatment replaced by the difference of the two with it (D1533, R's Q.inconsistency)
+ */
+const closedOnFirst = (c: FuzzCase): string[] => {
+  const te = nums(c.input.TE), t1 = strs(c.input.treat1), t2 = strs(c.input.treat2), st = strs(c.input.studlab);
+  const rows = st.flatMap((s, i) => (s === "multi" ? [i] : []));
+  const base = [...new Set(rows.flatMap((i) => [t1[i]!, t2[i]!]))].sort()[0]!;
+  const fromBase = (x: string): number => {
+    const i = rows.find((k) => (t1[k] === base && t2[k] === x) || (t2[k] === base && t1[k] === x))!;
+    return t1[i] === base ? te[i]! : -te[i]!;
+  };
+  const out = te.map(String);
+  for (const i of rows) if (t1[i] !== base && t2[i] !== base) out[i] = String(fromBase(t2[i]!) - fromBase(t1[i]!));
+  return out;
+};
 /** netleague's table equal to R's once a "-" before a number that rounds to 0 is dropped (R's sign of a rounding residue) */
 const signOfZero = (c: FuzzCase): boolean => {
   const z = (t: string): string => t.replace(/-(0\.?0*)(?![0-9])/g, "$1");
@@ -193,8 +209,16 @@ const KNOWN: KnownFuzz[] = [
   })),
   {
     fn: "netmeta",
-    when: (c) => c.r.error === undefined && inconsistentWithinTol(c),
-    reason: "UNRESOLVED-Cnet-1: a multi-arm study inconsistent within tol.multiarm: Q.heterogeneity is R's (its design adds 0), but R's Q.inconsistency is not Q - Q.heterogeneity (2.145476 for 2.145494, case 130): its own computation not found (check: the three-arm study's loop error beyond 1e-12)",
+    when: (c) => {
+      if (c.r.error !== undefined || !inconsistentWithinTol(c)) return false;
+      // checked: rStats.js's Q.inconsistency with the three-arm study's contrasts closed on its first treatment (in
+      // the sorted order) is R's, and its other fields agree with R's as recorded
+      const r = c.r.value as Any, mine = CALLS.netmeta!.call(c.input, c.opts) as Any;
+      const closed = CALLS.netmeta!.call({ ...c.input, TE: closedOnFirst(c) }, c.opts) as Any;
+      const near = (a: number, b: number, t: number): boolean => Math.abs(a - b) <= t * Math.max(1, Math.abs(b));
+      return near(closed["Q.inconsistency"][0], nums(r["Q.inconsistency"])[0]!, 1e-12) && near(mine.Q[0], nums(r.Q)[0]!, 1e-12) && near(mine["Q.heterogeneity"][0], nums(r["Q.heterogeneity"])[0]!, 1e-12);
+    },
+    reason: "D1533 (design; UNRESOLVED-Cnet-1 until 1.47.0): a three-arm study whose contrasts do not close (within tol.multiarm): R's Q.inconsistency is the between-designs Q with that study's contrasts closed on its alphabetically first treatment (it changes with the names: experiments/w147/w3/32-netmeta-qinc.R), so that Q.heterogeneity + Q.inconsistency is not Q (2.145476 for 2.145494, case 130); rStats.js's Q.inconsistency is Q - Q.heterogeneity",
   },
   {
     fn: "netleague",

@@ -23,7 +23,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R の誤り](#r-bug) (131)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (404)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (232)
-- [意図的な違い](#design-choice) (639)
+- [意図的な違い](#design-choice) (640)
 - [R に合わせた挙動](#matched) (60)
 - [対応していないもの](#unsupported) (34)
 - [補足](#note) (32)
@@ -1846,6 +1846,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1473 | 1.44.5 | null や NaN を与えた選択肢はエラー | (null は 1.44.3、NaN は 1.44.5。ユーザーの決定): そこでの R の NA で、R の多くの関数は NA の引数で止まります。関数と選択肢の約 580 組 (null) と 65 組 (NaN) で黙って既定値になっていました (契約の監査の性質 option-null・option-nan で発見)。R が NA の選択肢を結果に伝える所 でも、rStats.js が NaN を返すのは分布・乱数の母数と src/internal/nullableOptions.ts に挙げた少数の選択肢 (`approx` の `yleft` のような NaN の既定値、`rmaMv` の「推定」、haven の `n_max`、`mad`・`meanAD` の `center`) だけで、ほかはエラーです ("option 'eps' of naiveBayesPredict is NaN (R's NA); leave it out for its default")。関数が自分で選択肢を確かめる所は、その文のままです。既定値にするには選択肢を省いてください。 | 数値計算; R: haven |
 | D1498 | 1.47.0 | 欠測値についての meta の注記 | (`metacont`・`metamean`、1.47.0): meta の注記は欠測の標本の大きさを正でない値として数え ("Note, studies with non-positive values for n.e and / or n.c get no weight in meta-analysis."、"Studies with non-positive sample size get no weight in meta-analysis.")、sm が "ROM" や "MLN" のときの欠測の平均を正でない平均として数えます ("Note, studies with negative or zero means get no weight in meta-analysis."、"Studies with negative or zero mean get no weight in meta-analysis.")。rStats.js は欠測値には注記を出さず、`dataUsage` がその研究を変数ごとに欠測として記録します。experiments/w147/w1num2/01-meta-missing.R。 | R: meta |
 | D1501 | 1.47.0 | sm "MLN" で平均が 0 の metamean | (`metamean`、1.47.0 の確認): meta はその研究を k に数え (4 つ中 k = 4)、TE は -Inf、重みは 0 です。rStats.js はその研究を除きます (k = 3、`dataUsage` の理由は TE と seTE の nonFinite)。統合の値は同じです: metamean(n = c(10, 12, 15, 9), mean = c(2.1, 0, 3.4, 2.8), sd = c(1, 0.8, 1.2, 1.1), sm = "MLN") の TE.common は 1.0776058、TE.random は 1.0181601 で、どちらも同じです (rStats.js は 1.0776058027967745 と 1.018160145448533)。experiments/w147/w1/01-batch.R。 | R: meta |
+| D1533 | 1.47.0 | 対比が閉じない多群試験での netmeta の Q.inconsistency | (`netmeta`・`decompDesign`; 1.47.0): 3 群試験の対比が `tol.multiarm` の範囲で整合しないとき (A−B 0.373、A−C 0.634、B−C 0.262、case 130)、R の Q.inconsistency は、その試験の対比をアルファベット順で最初の治療を基準に閉じた (B−C を (A−C) − (A−B) に置き換えた) デザイン間の Q です。治療の名前で値が変わり (記録のまま 2.145476、A を Z に改名すると 2.140823)、Q.heterogeneity + Q.inconsistency は Q になりません (Q − Q.heterogeneity は 2.145494)。rStats.js の Q.inconsistency は Q − Q.heterogeneity で、名前によりません。experiments/w147/w3/32-netmeta-qinc.R。 | R: netmeta |
 
 <a id="design-choice-estimated-marginal-means"></a>
 

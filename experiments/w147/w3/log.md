@@ -464,3 +464,15 @@ From da53e8f5b.
   rStats.js keeps a row per time, NaN there; its cAlpha is over the other times (-Inf, no warning, with none). D1532
   (design-choice). The three KNOWN check that rStats.js's fields so changed agree with R's in every field.
 - Tests: unresolved147 (the warning rule); the 8 timeROC test files pass.
+
+## Cnet-1: netmeta's Q.inconsistency with a three-arm study that does not close
+
+- Case 130: the study "multi" (A-B 0.373, A-C 0.634, B-C 0.262: the loop 0.001, within tol.multiarm). c42-cnet.mts:
+  rStats.js's design-level network (A:B and A:C pooled) gives Q 2.145494 = Q - Q.het; the multi study's own Q
+  (2.4e-6) does not explain R's 2.145476. c43-cnet-gls.py (GLS of the design-level network, the multi study as two
+  contrasts with the covariance of its arm variances): baseline A 2.145476188328764 (R's), B 2.140823, C 2.150293; and
+  rStats.js's netmeta with B-C replaced by (A-C) - (A-B) gives Q.inc 2.1454761883287627.
+- 32-netmeta-qinc.R: R's Q.inc is the same for any order or orientation of the rows, and with A renamed Z it is
+  2.140822561342536 (baseline B): netmeta closes the study on its alphabetically first treatment; Q and Q.het do not
+  change. rStats.js keeps Q.inc = Q - Q.het (names-free, adds up): D1533 (design-choice), comment in netmeta.ts; the
+  KNOWN checks that rStats.js's Q.inc with the study closed on the first treatment is R's.
