@@ -85,6 +85,7 @@ function placeholders(value) {
 }
 
 const glossary = JSON.parse(read("docs/translation-glossary.json"));
+if (glossary.schemaVersion !== 2) fail("Glossary schemaVersion must be 2");
 const ids = new Set();
 let sourceChecks = 0;
 let sourceVariantsChecked = 0;
@@ -209,7 +210,9 @@ for (const exception of KNOWN_API_TOKEN_EXCEPTIONS) {
 }
 
 const summary = {
+  glossarySchemaVersion: glossary.schemaVersion,
   glossaryEntries: glossary.entries?.length ?? 0,
+  sourceVariants: (glossary.entries ?? []).reduce((sum, entry) => sum + (entry.sourceVariants?.length ?? 0), 0),
   uniqueGlossaryIds: ids.size,
   sourceEntriesChecked: sourceChecks,
   sourceVariantsChecked,
