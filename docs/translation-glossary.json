@@ -4754,8 +4754,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A test of equal binary-response probabilities across conditions in an unreplicated complete-block design; it is the Friedman rank test applied to a 0/1 response matrix.",
-      "context": "Repeated or matched binary outcomes, with one binary response per condition and block/subject.",
+      "definition": "A chi-squared test of equal binary-response probabilities across treatments or conditions in an unreplicated complete-block design. It is the Friedman rank test applied to a 0/1 response matrix, with ties handled by the Friedman correction; the statistic is compared with a chi-squared distribution with k − 1 degrees of freedom.",
+      "context": "The `cochranQTest()` result. Rows are blocks/subjects and columns are treatments/conditions; each cell is one binary response. The null is that the marginal success probabilities are equal across conditions. Rows with any missing response are dropped.",
       "translations": {
         "en": "Cochran's Q test",
         "ja": "Cochran の Q 検定",
@@ -4766,7 +4766,8 @@
         "ko": "Cochran의 Q 검정",
         "ptBR": "Teste Q de Cochran"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "note": "This is a repeated/matched binary-outcome test, not an independent-groups test. The implementation uses the asymptotic chi-squared reference and does not provide an exact binomial method."
     },
     {
       "id": "pearsonProductMomentCorrelation",
