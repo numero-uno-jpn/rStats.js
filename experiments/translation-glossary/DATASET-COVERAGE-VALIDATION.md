@@ -19,7 +19,7 @@ The term inventory is fully partitioned:
 
 `166 primary term keys + 49 source-variant keys + 26 unselected keys = 241 term keys`.
 
-The 166 primary term keys and 49 source-variant keys are unique within their respective sets and do not overlap. The glossary has 233 unique concept IDs.
+The 166 primary term keys and 49 source-variant keys are unique within their respective sets and do not overlap. The glossary has 234 unique concept IDs.
 
 ## Static source comparison
 
@@ -27,9 +27,9 @@ A read-only comparison against the seven non-English format locale dictionaries 
 
 **Recorded result: 0 missing translated values and 0 source-value mismatches.**
 
-The comparison covered 233 primary concepts and 49 source variants. The seven locale dictionaries each have 715 label keys and 241 term keys, with matching key sets. All 233 primary entries and all 49 source variants now have all seven locale-specific source paths. The 48 explicit English label entries were updated with these provenance paths and an explicit source-kind description; their translation values were not changed.
+The original comparison covered 233 primary concepts and 49 source variants. A subsequent targeted comparison checked the newly added `FormatLocale.labels.freq` entry against all seven locale dictionaries; all seven values match their source files. The current total is therefore 234 primary concepts and 49 variants with no missing translated values or source-value mismatches. The seven locale dictionaries each have 715 label keys and 241 term keys, with matching key sets. All 234 primary entries and all 49 source variants now have all seven locale-specific source paths. The 48 original explicit English label entries received provenance paths in an earlier metadata update; the new `spectralFrequency` entry was added with its exact paths at creation.
 
-The most recent glossary-only semantic correction changed the English definition and context of `relativeEffect`; it did not change any translation or source metadata. Therefore the previously recorded source-value comparison remains applicable to the translation/source mapping.
+Recent glossary-only work changed English definitions/contexts and source metadata. Existing locale values were not edited; the new `spectralFrequency` translations were copied from and checked against the exact `freq` source values in each locale. The recorded source-value comparison therefore covers the current translation/source mapping.
 
 ## Structural and semantic limits
 
