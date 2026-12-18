@@ -12,7 +12,7 @@ The audit uses source call sites and the formatter's rendering rules. A word app
 |---|---|---|
 | `binary` | `src/htest/sampleSize.ts` defines an internal `EpiMeasure` discriminator (`binary` / `continuous`); `src/meta/netmeta.ts` describes binary outcomes for pairwise meta-analysis. | Data-type descriptor. Keep outside the core statistical concept set unless an actual result layout uses it as a user-facing method/measure label. |
 | `classic` | `src/meta/metagen.ts` defines `methodRandomCi` as `classic` (normal reference) or `HK` (Hartung–Knapp, t on k−1); the default is classic. | Method-choice value, not a general concept. If a result displays it, document the CI method context rather than a context-free “classic” term. |
-| `complete` | `src/models/aovTables.ts` defines `AliasResult.complete` as a matrix of exact linear dependencies among coefficients. However, this is an object property name, not a scalar string value. `src/format/generic.ts` renders property names as labels, while term lookup is used for scalar string values. `complete` is not present in the English `FormatLocale.labels` map; Japanese has it only in `terms`. | **Likely misplaced/unused term key; possible label-coverage defect.** Do not add it as a term concept. Record a separate candidate finding: `alias()` may show the property name `complete` untranslated because it needs a label, not a term. Runtime correction requires a separate scoped proposal. |
+| `complete` | `src/multivariate/hclust.ts` defines `complete` as a linkage method, with cluster distance updated as the maximum of the two distances; the returned `HclustFit.method` is a scalar string and generic formatting resolves scalar strings through terms. `src/multivariate/classIntervals.ts` also uses complete linkage as the default for its hclust style. Separately, `src/models/aovTables.ts` has an `AliasResult.complete` object property. | **Resolved and added** as `completeLinkage` for the hierarchical-clustering method. The alias property is a separate label-path issue: generic property names use labels, so `terms.complete` cannot translate `AliasResult.complete`. |
 | `default` | Used widely in option documentation and defaults; it is not a single statistical procedure or quantity. | Generic option-state descriptor; exclude from the statistical concept glossary. |
 | `flexible` | `src/models/clm.ts` and `src/models/clmm.ts` use `flexible` as one threshold-structure option in cumulative-link models. | Model-configuration value; the statistical concept is the threshold structure, not the adjective alone. |
 | `interpolate` | `src/timeseries/forecastSimple.ts` documents interpolation of missing values in seasonally adjusted series, but the scan did not find an exact scalar result value `"interpolate"` passed to term rendering. | Operation word in documentation, not yet a demonstrated result term. Keep unselected pending a producer/render-path match. |
@@ -47,7 +47,7 @@ The audit uses source call sites and the formatter's rendering rules. A word app
 
 ### 1. Track the `complete` label-path finding separately
 
-The `alias()` API explicitly distinguishes the Complete part (exact linear dependencies among coefficients) from the Partial part (correlations among estimates). The source field is an object property, and `generic()` renders property names with label lookup while terms are applied to scalar string values. `complete` is absent from the English labels map and is present only in locale term maps. Therefore `terms.complete` does not translate this property name; it is likely misplaced/unused as a term. Record a narrow possible missing-label issue for a separate runtime proposal. Do not promote it to a concept entry or change runtime code in this glossary branch.
+The `complete` term is now correctly represented for complete-linkage clustering. Separately, `AliasResult.complete` is an object property, and `generic()` renders property names with label lookup while terms are applied to scalar string values. `complete` is absent from the labels map in all locales, so the term entry does not translate this property name. Keep the `completeLinkage` concept and track the alias property as a possible narrow missing-label issue for a separate runtime proposal.
 
 ### 2. Verify the remaining data/method descriptors
 
@@ -60,9 +60,9 @@ The five sample-size/design strings and four convergence/fit strings have direct
 ## Review status
 
 - Producer or source-role references were identified for most key groups, but this does not mean that the exact `FormatLocale.terms` rendering path has been verified for every key.
-- A source scan covered 176 TypeScript modules under `src/htest/`, `src/models/`, and `src/format/` for exact producers of the remaining keys.
-- Exact producer/render-path tracing remains open for `complete`, `categorical`, `numeric`, and `interpolate`.
+- A source scan covered 336 TypeScript modules across `src/htest/`, `src/models/`, `src/format/`, `src/timeseries/`, `src/meta/`, `src/causal/`, `src/descriptive/`, `src/data/`, `src/multivariate/`, `src/smoothing/`, `src/io/`, `src/entries/`, `src/internal/`, and `src/plot/` for exact producers of the remaining keys.
+- Exact producer/render-path tracing remains open for `categorical`, `numeric`, and `interpolate`.
 - `complete` is likely a label-path issue, not a term concept: `AliasResult.complete` is a property name and generic rendering uses labels for property names. The locale term key does not translate that field.
-- Five formerly unselected keys (`rejected`, `not rejected`, `right`, `package`, `analytical`) were added as context-specific concepts; 27 unselected keys remain.
+- Six formerly unselected keys (`rejected`, `not rejected`, `right`, `package`, `analytical`, `complete`) were added as context-specific concepts; 26 unselected keys remain.
 - No locale dictionary, runtime source, generated file, or test has been changed.
 - This audit is source-structure work, not an independent translation review.
