@@ -1079,6 +1079,8 @@
 | funnel plot | ファンネルプロット | 1.47.0。出版バイアスの評価 |
 | arm (of a study) | 試験群 | 1.47.0。研究内の群。一般的な group の「群」と区別 |
 | inactive treatments | 非活性の治療 (要確認) | 1.47.0。ネットワークメタ分析の `netcomb`。`inactive` は不活性として扱う成分を持つ治療ラベルを指します。現在の API 訳「使用されていない処理」は、計算上の処理と誤解されるおそれがあります。`treatment` は同じファイル内でも「治療」と「処理」が混在しているため、専門用語として確認を続ける |
+| treatment (network meta-analysis) | 治療 (介入も候補) (要確認) | 1.47.0。ネットワークメタ分析の介入・治療アーム。ブロック計画の `treatment` (処理) や `treatment contrasts` (処理対比) とは区別する。API の `pairwise.treat1/treat2` は「治療」、一部の説明では「処理」と表記が揺れている | 
+| treatment effect (TE) | 治療効果 (介入効果も候補) (要確認) | 1.47.0。ネットワークメタ分析の `TE` は `treat1` と `treat2` を比較する直接効果の推定値。効果量一般や標準化効果量と混同しない。API 訳「処理効果」と形式用語辞書の「効果量」が不一致 |
 | fill (trim-and-fill) | 補填 | 1.47.0。trim-and-fill 法 |
 | prespecified | 事前規定された | 1.47.0。解析前に指定した値 |
 | Kaiser normalisation | Kaiser の正規化 | 1.47.0。因子分析 |
