@@ -1197,3 +1197,21 @@ The glossary remains 227 entries / 49 variants. JSON parsing and counts were che
 3. Review the API terminology audit's network-meta-analysis `treatment` and `TE` entries against the netmeta implementation and all relevant API descriptions.
 4. Only after source-pattern classification, propose any validator/schema enhancement. Do not overload the existing free-text source `kind` field.
 5. Obtain a real checkout and execute validator/tests before claiming a clean validation result.
+
+
+## 2026-12-18 — Unselected terms and network-meta-analysis terminology
+
+Added two focused audits:
+
+- `UNSELECTED-TERM-AUDIT.md` records source roles for the 32 terms not yet represented by concept entries. It distinguishes option values, generic descriptors, power-calculation notes, fit-status messages, and directional alternatives. It explicitly leaves producer/render-path tracing open for `complete`, `rejected`, `not rejected`, `analytical`, `categorical`, `numeric`, `interpolate`, `right`, and `package`. No key was promoted or excluded solely by lexical intuition.
+- `NETWORK-META-TERMINOLOGY-AUDIT.md` traces `treatment` and `TE` through `src/meta/netmeta.ts` and `docs/ja/api/meta-analysis.json`. It confirms that TE is a direct treatment-effect contrast on the selected measure's scale, not necessarily a standardized effect size. Japanese API records inconsistently use 「処理」 and 「治療」; the locale dictionary currently uses 「処理」 for treatment and 「効果量」 for TE. The glossary notes now record this without changing runtime translations.
+
+The glossary overview and format-term inventory now link these audits. No runtime source, locale dictionary, API translation JSON, generated file, or test was changed. The 227-entry / 49-variant glossary data count is unchanged; only definitions/notes were refined. All translation review statuses remain unchanged.
+
+### Next exact work
+
+1. Trace actual rendering of the remaining unselected term keys; particularly verify whether `complete` is a visible term or merely an object property, and locate producers for `rejected` / `not rejected`.
+2. Inspect `FormatLocale.terms` usage in formatter families and generic rendering to determine which keys are ever passed through term resolution, rather than relying on dictionary presence.
+3. Continue a language-by-language review of core statistical labels and the highest-risk method variants. Record proposed corrections separately from current runtime values.
+4. Draft a scoped Japanese proposal for network-meta-analysis `treatment` / `TE` across the exact API records and locale key; do not apply it to the runtime branch without a separate approval.
+5. Obtain a real checkout for validator and test execution.
