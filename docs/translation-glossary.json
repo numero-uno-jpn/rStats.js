@@ -4844,8 +4844,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A normality test based on the correlation between ordered sample values and expected normal scores.",
-      "context": "Normality assessment.",
+      "definition": "A test of the null hypothesis of normality based on the correlation between ordered sample values and expected normal scores.",
+      "context": "Normality assessment; like Shapiro-Wilk, it is based on the ordering of the sample, but uses the Shapiro-Francia normal-score correlation statistic.",
       "translations": {
         "en": "Shapiro-Francia normality test",
         "ja": "Shapiro-Francia の正規性検定",
