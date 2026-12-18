@@ -81,3 +81,41 @@
 ## 結論
 
 現状は単一の i18n 辞書ではなく、用途の異なる複数の翻訳面が存在する。これは直ちに設計上の欠陥とはいえない。特に format()、警告、report()、API ドキュメントでは、文字列の単位・文脈・fallback が異なる。現段階での妥当な改善は、各面の境界を維持したまま検査・用語参照・言語追加手順を整えることであり、実行時辞書の全面統合ではない。
+
+
+## 7. 追加監査結果（2026-12-18）
+
+### Warning catalogue のキー集合
+
+8 locale（en / ja / zh-Hans / ko / es / de / fr / pt-BR）の `src/format/warnings/*.ts` を全件取得し、stable ID のキーを機械的に比較した。
+
+- 各 locale は **402 keys**。
+- 英語辞書に対する欠落・余剰は全 locale で 0。
+- 同一辞書内の重複 ID は 0。
+- `warningCatalog.ts` の `warningTemplates` は `WarningId` を定義し、各 locale 辞書が同じ ID 集合を持つことをモジュール初期化時に検査する。
+- 英語テンプレートの重複も初期化時に検出する。
+- 完全一致の原文に加えて、パターン警告は capture 数・値種別を検査し、曖昧一致や不正値では原文を返す。
+
+したがって、警告 ID の集合検査は既に runtime 側に存在する。今後同じ検査を別の中央辞書へ移す必要はない。翻訳品質や placeholder の意味的妥当性は、キー集合一致だけでは保証されないため、別のレビュー課題として扱う。
+
+### report() のキー・placeholder
+
+8 locale の `src/format/report/*.ts` を比較した。
+
+- 各 locale は **18 message keys**。
+- 英語辞書に対する欠落・余剰は全 locale で 0。
+- 英語と各 locale の placeholder 集合の不一致は 0。
+
+これはソース上の静的比較であり、report() の全結果形状・文章品質を検証する実行テストではない。ただし、少なくとも現状では report 専用辞書を独立管理しつつ、キーと placeholder の整合性を維持できている。
+
+### custom FormatLocale と explain の fallback
+
+- `completeLocale` は labels / messages / terms のいずれかが未定義の場合に、その欠けた部分を空オブジェクトで補う。3つが全て定義済みなら元の locale オブジェクトをそのまま返す。
+- `explain` は `completeLocale` の補完対象ではない。解決時に選択 locale の family/property、次に英語の family/property を参照し、どちらにもなければ空文字を返す。
+- `format()` と `resolveText()` は locale に `completeLocale` を適用する。custom locale は全辞書を揃えることを強制されず、部分的な上書きが可能。
+- `report()` は FormatLocale の辞書をそのまま使わず、`locale.tag` の最初の subtag に対応する report 辞書を選択する。8 bundled locales 以外は英語になる。この挙動は report 専用の仕様として保持すべきである。
+- warning catalogue は `locale.tag` を完全一致で辞書選択する（`zh-Hans`、`pt-BR` を含む）。report() の subtag lookup と同一視してはならない。
+
+### 監査上の結論
+
+警告の 402-key parity は既に runtime で保証され、report の 18-key / placeholder parity も現状は成立している。従って、直ちに共通 i18n registry を導入する根拠はさらに弱くなった。必要な次の改善は、report 辞書の parity を検査する軽量なテストの有無を確認すること、および既存テストが実際の locale fallback をどこまで保証しているかを点検することである。
