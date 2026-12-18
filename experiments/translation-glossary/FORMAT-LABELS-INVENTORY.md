@@ -58,3 +58,18 @@ These keys have no explicit English display string in `locale.ts`. Before adding
 - Do not infer the meaning of generic keys such as `term`, `series`, `component`, `phase`, or `error` without their result layout.
 - Do not flag an untranslated abbreviation as an error merely because the locale map omits it; verify intended fallback and capitalization.
 - For each selected entry, preserve exact source key, exact English display value (or explicit identity fallback), and exact locale values.
+
+
+## Fallback behavior and remaining generic keys
+
+The renderer's `label()` in `src/format/render.ts` resolves a label in this order: the selected locale's exact key, the English locale's exact key, the selected locale's trimmed key, the English trimmed key, then the raw property name. Therefore the nine English-only keys are not automatically missing translations: the seven non-English locales fall back to the English display labels (for example, `aic` -> `AIC`, `auc` -> `AUC`). This preserves the intended English abbreviation/capitalization and should not be flagged as a translation defect.
+
+The seven translation-only keys not selected as glossary concepts were inspected against API property descriptions and are deliberately left out of the concept glossary:
+- `note`, `notes`: explanatory notes attached to power-analysis or estimated-marginal-means results; generic presentation labels.
+- `start`: context-dependent initial values or starting times across model-fitting and survival APIs; not one stable statistical concept.
+- `adjusted`: a generic adjective for adjusted contrasts or adjusted p-values; the target of adjustment is context-specific.
+- `inference`: an output grouping for iid representations and standard errors in ROC/diagnostic results, not a reusable label for statistical inference itself.
+- `length`: JavaScript array length in `MixedSimulations`, not a statistical concept.
+- `exact`: a Boolean/result flag indicating whether a p-value is exact; the relevant concept is already covered by the test's exact/approximate method context.
+
+These exclusions are intentional scope decisions, not untranslated items.
