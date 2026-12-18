@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 623,
-    "needsMethodReview": 210,
+    "linked": 642,
+    "needsMethodReview": 191,
     "notStatisticalMethod": 90
   },
   "entries": [
@@ -4721,9 +4721,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/boot-ttost.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "schuirmann1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Equivalence testing by two one-sided tests"
+        },
+        {
+          "id": "efron_tibshirani1993_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Bootstrap-t confidence intervals and resampling-based inference"
+        }
+      ],
+      "evidence": [
+        "src/htest/tostExtra.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.boschloo-test",
@@ -4904,9 +4917,27 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/confint-rma.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "viechtbauer2010",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Confidence intervals and inference for metafor rma model coefficients"
+        },
+        {
+          "id": "hartung_knapp2001",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Hartung–Knapp adjustment for random-effects meta-analysis"
+        },
+        {
+          "id": "knapp_hartung2003",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Small-sample t-based inference for meta-regression coefficients"
+        }
+      ],
+      "evidence": [
+        "src/models/metaAnalysis.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.confint",
@@ -5202,9 +5233,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/decomp-design.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "ruecker2012",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Design-by-treatment decomposition of inconsistency in network meta-analysis"
+        },
+        {
+          "id": "white_barrett_jackson_higgins2012",
+          "role": "theoretical-background",
+          "appliesTo": "Design decomposition and inconsistency assessment in multi-treatment comparisons"
+        }
+      ],
+      "evidence": [
+        "src/meta/netmeta.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.diagnostic-tests",
@@ -5472,9 +5516,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/escalc.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "viechtbauer2010",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Effect-size and sampling-variance calculation and conversion in metafor"
+        }
+      ],
+      "evidence": [
+        "src/models/metaAnalysis.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.eta-squared",
@@ -6857,9 +6909,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/log-tost.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "schuirmann1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Two one-sided tests procedure for equivalence"
+        }
+      ],
+      "evidence": [
+        "src/htest/tostExtra.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.mantelhaen-test",
@@ -7516,9 +7576,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/netconnection.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "ruecker2012",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Connectedness of treatment networks and graph/electrical-network representation"
+        }
+      ],
+      "evidence": [
+        "src/meta/netmeta.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.netleague",
@@ -7526,9 +7594,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/netleague.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "ruecker_schwarzer2015",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Treatment ranking and league-table presentation in frequentist network meta-analysis"
+        }
+      ],
+      "evidence": [
+        "src/meta/netmeta.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.netmeasures",
@@ -7536,9 +7612,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/netmeasures.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "white_barrett_jackson_higgins2012",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Direct and indirect treatment-effect measures in network meta-analysis"
+        },
+        {
+          "id": "jackson2013",
+          "role": "theoretical-background",
+          "appliesTo": "Network meta-analysis estimation and interpretation"
+        }
+      ],
+      "evidence": [
+        "src/meta/netmeta.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.netmeta",
@@ -7564,9 +7653,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/netposet.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "ruecker_schwarzer2015",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Partial-order treatment ranking and handling of incomparable treatments"
+        }
+      ],
+      "evidence": [
+        "src/meta/netmeta.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.netrank",
@@ -7592,9 +7689,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/netsplit.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "ruecker2012",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Direct-versus-indirect evidence decomposition and inconsistency"
+        },
+        {
+          "id": "ruecker_petropoulou_schwarzer2020",
+          "role": "theoretical-background",
+          "appliesTo": "Consistency and local inconsistency assessment in network meta-analysis"
+        }
+      ],
+      "evidence": [
+        "src/meta/netmeta.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.num-d-epi",
@@ -7770,9 +7880,27 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/pairwise-wilcox-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "dunn1964",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Pairwise rank-sum comparisons following a Kruskal–Wallis test"
+        },
+        {
+          "id": "conover1999_book",
+          "role": "theoretical-background",
+          "appliesTo": "Multiple comparisons using rank-based procedures"
+        },
+        {
+          "id": "holm1979",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Holm step-down family-wise error adjustment"
+        }
+      ],
+      "evidence": [
+        "src/htest/pairwise.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.pairwise",
@@ -7780,9 +7908,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/pairwise.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "white_barrett_jackson_higgins2012",
+          "role": "theoretical-background",
+          "appliesTo": "Pairwise treatment contrasts as the input representation for network meta-analysis"
+        }
+      ],
+      "evidence": [
+        "src/meta/netmeta.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.partial-r",
@@ -7887,9 +8023,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/polychor.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "olsson1979",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Maximum-likelihood polychoric correlation and two-step threshold estimation"
+        },
+        {
+          "id": "drasgow1986",
+          "role": "theoretical-background",
+          "appliesTo": "Polychoric correlation definitions and estimation"
+        }
+      ],
+      "evidence": [
+        "src/htest/polycor.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.polyserial",
@@ -7897,9 +8046,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/polyserial.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "cox1974_polyserial",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Maximum-likelihood correlation between an observed continuous and thresholded discrete variable"
+        },
+        {
+          "id": "drasgow1986",
+          "role": "theoretical-background",
+          "appliesTo": "Polyserial correlation model and estimation"
+        }
+      ],
+      "evidence": [
+        "src/htest/polycor.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.power-anova-test",
@@ -8083,9 +8245,27 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/predict-rma.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "viechtbauer2010",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Prediction intervals and predictions from random/mixed-effects meta-analysis"
+        },
+        {
+          "id": "hartung_knapp2001",
+          "role": "theoretical-background",
+          "appliesTo": "Small-sample uncertainty adjustment for random-effects meta-analysis"
+        },
+        {
+          "id": "sidik_jonkman2005",
+          "role": "theoretical-background",
+          "appliesTo": "Between-study variance estimation used in random-effects prediction"
+        }
+      ],
+      "evidence": [
+        "src/models/metaAnalysis.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.predict",
@@ -8407,9 +8587,27 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/regtest.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "egger1997",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Egger regression test for funnel-plot asymmetry"
+        },
+        {
+          "id": "harbord2006",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Modified score-based regression test for binary outcomes"
+        },
+        {
+          "id": "peters2006",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Peters sample-size regression test for small-study effects"
+        }
+      ],
+      "evidence": [
+        "src/models/metaAnalysis.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.rfree1way",
@@ -9774,9 +9972,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/vcov-cl.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "zeileis2004",
+          "role": "theoretical-background",
+          "appliesTo": "Sandwich covariance-estimator implementation architecture"
+        },
+        {
+          "id": "cameron_miller2015",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cluster-robust covariance estimation, small-cluster issues and multiway clustering"
+        }
+      ],
+      "evidence": [
+        "src/models/sandwich.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.vcov-hc",
@@ -9784,9 +9995,27 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/vcov-hc.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "white1980",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "HC0 heteroskedasticity-consistent covariance matrix estimator"
+        },
+        {
+          "id": "mackinnon_white1985",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "HC1/HC2/HC3 finite-sample corrections"
+        },
+        {
+          "id": "zeileis2004",
+          "role": "theoretical-background",
+          "appliesTo": "Reusable implementation architecture for HC/HAC sandwich estimators"
+        }
+      ],
+      "evidence": [
+        "src/models/sandwich.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.wilcox-tost",
@@ -9794,9 +10023,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/wilcox-tost.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "schuirmann1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Two one-sided tests framework applied to a nonparametric signed-rank statistic"
+        }
+      ],
+      "evidence": [
+        "src/htest/tostExtra.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.williams-test",
