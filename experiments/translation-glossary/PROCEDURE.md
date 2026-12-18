@@ -114,7 +114,7 @@ The previous work log also records a verified subset of 16 API JSON files (9,346
 
 1. Run `node experiments/translation-glossary/validate.mjs` from the repository root. The script has been reviewed but not yet executed in a repository checkout; record the actual output and fix any script defects.
 2. Continue the statistical precision review across test/procedure and power/design concepts, especially rank-test interpretation, ROC comparisons, stationarity null hypotheses, funnel-plot diagnostics, and design-specific equivalence procedures.
-3. Continue the remaining 36 `FormatLocale.terms` keys selectively; prioritize distinct concepts and avoid adding near-duplicate method labels without contextual justification.
+3. Continue the remaining 33 `FormatLocale.terms` keys selectively; prioritize distinct concepts and avoid adding near-duplicate method labels without contextual justification.
 4. Continue tracing any unselected property labels only when they represent stable statistical concepts. The 7 generic translation-only keys have been deliberately excluded; the 9 English-only keys correctly fall back through the English label dictionary.
 5. Audit the 224 entries for translation semantics and cross-locale consistency, with particular attention to spectral phase, treatment terminology, trend, remainder, and context-sensitive scale/rank/frequency.
 6. Continue the Japanese API glossary audit, keeping API translation JSON and runtime locale dictionaries unchanged on this branch.
@@ -129,7 +129,7 @@ The repository also has `FormatLocale.terms`, separate from the `labels` map:
 - Each of the seven non-English locale files contains translations under the same English keys.
 - Current inventory: `experiments/translation-glossary/FORMAT-TERMS-INVENTORY.md` records all 241 English keys and confirms that the seven non-English dictionaries have identical key sets.
 - When adding one of these terms, copy the exact value independently from all seven locale files. Record the exact English key and all seven source paths in `source.translationKey` / `source.translationPaths`. Do not designate `ja.ts` as a master source.
-- The current glossary contains 158 primary `terms` concepts and 67 `labels` concepts (225 total), with 47 exact source variants attached to existing concepts. Of the 241 `FormatLocale.terms` keys, 205 are represented and 36 remain unselected. The remaining keys include test names, method labels, model families, messages, and near-synonyms. Review call sites and statistical context before adding them.
+- The current glossary contains 159 primary `terms` concepts and 67 `labels` concepts (226 total), with 49 exact source variants attached to existing concepts. Of the 241 `FormatLocale.terms` keys, 208 are represented and 33 remain unselected. The remaining keys include test names, method labels, model families, messages, and near-synonyms. Review call sites and statistical context before adding them.
 - Keep exact transcription distinct from linguistic/statistical review. In particular, do not merge near-synonymous keys such as `mean difference` and `difference in means` solely because their translations are similar.
 
 
@@ -317,4 +317,4 @@ The `Brunner-Munzel Test Statistic` source phrase is tracked under the Brunner-M
 
 ## 28. Distinguish labels from terms even when the English key is identical
 
-The same English key may occur in both `FormatLocale.labels` and `FormatLocale.terms` with different translations and different functions. The key `p` is a concrete example: `labels.p` is translated as p-value in the seven locales, while `terms.p` is the literal symbol `p` in every locale. Never infer a term-map translation or concept from a same-spelled label-map entry. Audit the correct map independently and leave the term key unselected until its actual result-string call site establishes the meaning.
+The same English key may occur in both `FormatLocale.labels` and `FormatLocale.terms` with different translations and different functions. The key `p` is a concrete example: `labels.p` is translated as p-value, while `terms.p` is the observed sample-proportion estimate name in one-sample `propTest` results. Multi-sample `propTest` results use `prop 1`, `prop 2`, or the `prop {n}` pattern for group-specific observed proportions. Never infer a term-map translation or concept from a same-spelled label-map entry; inspect the correct map and its actual result-string call site independently.
