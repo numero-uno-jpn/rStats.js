@@ -1518,3 +1518,12 @@ A duplicate-English-label audit found that `FormatLocale.labels.varCorr` and `Fo
 Added separate `randomEffectsVarianceComponents` and `randomEffectsConditionalModes` glossary concepts. Their eight-language values were checked directly against all locale source files (zero mismatches). Added candidate locale wording; Chinese already distinguishes the variance-covariance structure, while six locales currently use the same generic label for both.
 
 The dataset now contains 236 concepts: 70 labels (51 explicit English labels + 19 identity-fallback labels) and 166 terms, plus 49 term variants and 26 unselected term keys. The term-key accounting is unchanged.
+
+
+## 2026-12-19 — Added meta-analysis study-label concept
+
+A source review of duplicate English label values found that `studlab` displays as “studies” but is a string array of study labels/identifiers, not a numeric count. `src/meta/studlab.ts` validates one non-empty label per study/contrast record and intentionally permits duplicates; in network meta-analysis repeated labels group contrasts from the same multi-arm study.
+
+Added the `studyLabels` concept and a locale-review candidate for clearer wording (e.g. Japanese 「研究ラベル」). The legacy `k.all` label also displays as “studies”, but no current built-in producer was found, so it remains outside the glossary.
+
+The dataset now contains 237 concepts: 71 labels (52 explicit English labels + 19 identity-fallback labels) and 166 terms, with 49 term variants and 26 unselected term keys.
