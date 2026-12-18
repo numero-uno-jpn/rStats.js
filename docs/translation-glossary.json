@@ -2601,7 +2601,7 @@
         "ko": "순위 이연 상관",
         "ptBR": "Correlação bisserial de postos"
       },
-      "note": "This is not the ordinary Pearson correlation. Reversing the two independent samples, or reversing the sign of all paired differences, reverses the sign of the effect size. In the signed-rank form, zero differences are ranked but contribute to neither T⁺ nor T⁻.",
+      "note": "This is not the ordinary Pearson correlation. Reversing the two independent samples, or reversing the sign of all paired differences, reverses the sign of the effect size. In the signed-rank form, zero differences are ranked but contribute to neither T⁺ nor T⁻. Under the independent-sample convention used here, it equals 1 − 2p for the Brunner-Munzel relative effect p = P(X < Y) + 0.5 P(X = Y).",
       "reviewStatus": "transcribed-not-independently-reviewed"
     },
     {
