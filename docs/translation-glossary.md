@@ -10,7 +10,7 @@ The project uses selective commonality rather than a unified runtime dictionary.
 
 [`translation-glossary.json`](translation-glossary.json) is schema version 2 and currently contains:
 
-- **234 concepts**: 68 result-property label concepts and 166 statistical/model-output term concepts.
+- **236 concepts**: 70 result-property label concepts and 166 statistical/model-output term concepts.
 - **49 exact source variants**, attached to existing concepts where different result layouts or methods use distinct English keys.
 - **26 deliberately unselected FormatLocale.terms keys** for which a reusable statistical concept has not yet been established.
 - **8 language values** per selected concept and variant: English source text plus Japanese, French, German, Spanish, Simplified Chinese, Korean, and Brazilian Portuguese.
