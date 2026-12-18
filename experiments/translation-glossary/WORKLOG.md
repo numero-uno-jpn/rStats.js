@@ -1843,3 +1843,12 @@ Reviewed `src/models/lmerAnova.ts` and `src/models/glmerAnova.ts`. The `anova()`
 For multiple mixed-model fits, the implementation checks common observations/data rows, response, and prior weights. REML fits are refitted by ML by default; disabling refit warns when REML and ML fits are mixed. Fits are sorted by parameter count. A likelihood-ratio test is emitted only for consecutive nested pairs with matching family, link, offset, nested fixed-effect column spaces, and nested random-effect terms within the same grouping factor. Non-nested pairs still receive AIC/BIC/logLik but no LR statistic or p-value. For nested pairs, Chisq = 2 max(0, logLik_large − logLik_small), df is the parameter-count difference, and p is the upper-tail chi-squared probability; zero df gives no p-value.
 
 The one-fit `lmerAnova()` path instead tests each fixed-effect term jointly with Satterthwaite denominator df and an F reference. The one-fit `glmerAnova()` path reports sequential Wald sums of squares without p-values because its statistics need not be F-distributed. Updated the `analysisOfVariance` definition/context and added the distinctions to SEMANTIC-DEFINITION-AUDIT.md. No locale values or runtime source changed.
+
+### Regression residuals and influence diagnostics
+
+Inspected `lm`, `glm`, `lmInfluence`, `influenceMeasures`, and Cox residual implementations. Tightened the shared `residuals` definition: “observed minus fitted” applies to response residuals, but GLMs expose response, working, Pearson, and signed deviance residuals with distinct constructions; Cox score/DFBETA residuals have still different meanings. The default GLM residual is deviance residual, and its squared values sum to the model deviance.
+
+Recorded the hat-matrix leverage interpretation, weighted residual conventions, internally versus externally studentized residuals, Cook's distance, DFBETA/DFBETAS, DFFITS, COVRATIO, and the fact that `influence.measures()` flags are screening rules rather than inferential tests. Also recorded that GLM leverages and influence measures come from the final IRLS weighted least-squares step, GLM DFBETA is a one-step approximation, and the studentized residual calculation uses Pearson residuals while other influence quantities use weighted working residuals.
+
+No new concepts were added because the selected source-label inventory does not support separate primary glossary entries for these diagnostic measures. No locale dictionaries, runtime code, API translation files, generated files, or tests were changed.
+
