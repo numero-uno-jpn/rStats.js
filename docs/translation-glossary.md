@@ -4,7 +4,7 @@ This reference starts from translations that are already present in rStats.js. I
 
 ## Sources and scope
 
-- [`translation-glossary.json`](translation-glossary.json) contains 123 selected statistical and model-output concepts. Each entry records the English source label and the existing translations in all seven non-English locales. English is included as the source-language term, not as a claim that its runtime locale has higher status.
+- [`translation-glossary.json`](translation-glossary.json) contains 143 selected statistical and model-output concepts. Each entry records the English source label and the existing translations in all seven non-English locales. English is included as the source-language term, not as a claim that its runtime locale has higher status.
 - The English labels come from `src/format/locale.ts`; the translations come from `src/format/ja.ts`, `fr.ts`, `de.ts`, `es.ts`, `zh.ts`, `ko.ts`, and `pt.ts`.
 - These are actual `format()` / `print()` result-display strings, not translations generated for this glossary. The JSON records the source path and key for each entry.
 
@@ -54,3 +54,6 @@ A further 19 entries come from property labels whose English locale value is not
 
 The label dictionaries are not fully symmetric with English: all seven non-English files share 715 keys, while English has 698; the union has 724. The nine English-only and 26 translation-only keys are recorded in `experiments/translation-glossary/FORMAT-LABELS-INVENTORY.md`. A missing locale key may be an intentional identity fallback or an unresolved label, so it must be checked in context rather than automatically treated as an error.
 
+
+
+The test/procedure subset was extended with 20 additional entries: Shapiro-Francia, Cramér-von Mises, Lilliefors, Pearson chi-square normality, Jarque-Bera, Grubbs, Boschloo, Cochran-Mantel-Haenszel, Stuart-Maxwell, linear-by-linear association, correlated DeLong and paired/unpaired Venkatraman ROC tests, Box-Pierce, Phillips-Perron, Phillips-Ouliaris, trend-stationarity KPSS, funnel-plot asymmetry tests, and the exact two-sample Kolmogorov-Smirnov test. These additions are also transcribed from the seven locale dictionaries and remain unreviewed independently.
