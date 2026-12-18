@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 469,
-    "withDOI": 363,
-    "withPMID": 60,
-    "withISBN": 50,
-    "withJapaneseNotes": 469,
-    "linkedToApi": 347
+    "records": 476,
+    "withDOI": 369,
+    "withPMID": 62,
+    "withISBN": 51,
+    "withJapaneseNotes": 476,
+    "linkedToApi": 360
   },
   "records": [
     {
@@ -666,9 +666,15 @@
       ],
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>マクネマー検定 (対応のある 2 値データの比較) のサンプルサイズ・検出力の計算式を示した論文。\n不一致の割合 (b/N・c/N) から必要なペア数を求める。</p>\n<p>連続性補正なしのカイ二乗検定を前提とした正規近似の式で、本サイトの McNemar 検定のサンプルサイズ・検出力の計算はこの式による。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "mcnemarSampleSize"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/trialSize.ts"
+      ]
     },
     {
       "id": "fagerland2013",
@@ -874,9 +880,15 @@
       ],
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>統計的検出力解析の古典的教科書（第 2 版）。</p>\n<p>効果量の概念を体系化し、d (平均値差)・f (ANOVA)・\nw (カイ二乗)・r (相関) など多数の効果量指標と、\nそれぞれの「小・中・大」の解釈基準を提示した。</p>\n<p>\"Cohen's d\" という名称の命名元であり、効果量を\n統計報告の必須要素として普及させた。</p>\n<p>t 検定・F 検定・カイ二乗検定・相関分析などの\n検出力・サンプルサイズ計算の理論と計算表を網羅。</p>\n<p>発表から 30 年以上経過した現在も、効果量研究の出発点として\n引用が途絶えない古典的文献。</p>\n<p>ただし「中」効果量の基準 (d=0.5 等) は行動科学データから\n経験的に導出されており、医学・生物学分野では\n文脈に応じた解釈が必要であることに注意。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "partialR"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/agreement.ts"
+      ]
     },
     {
       "id": "nakagawa2007",
@@ -1317,6 +1329,7 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>R の lme4 パッケージの設計・実装を詳述した論文であり、\n線形混合効果モデル (LMM) および一般化線形混合効果モデル (GLMM)\nを R で実装する際の標準的な引用文献。</p>\n<p>lme4 は繰り返し測定・クラスター化データ・階層データに対する\n混合モデルの推定に広く使われており、現在最も引用される\n統計 R パッケージのひとつ。</p>\n<p>制限付き最大尤度法 (REML) による推定、\nランダム効果の共分散構造の柔軟な指定、\n大規模データへのスパース行列演算による効率化など\n実装上の重要な技術的決定を説明している。</p>",
       "apiFunctions": [
+        "ICC",
         "bootMerGlmer",
         "bootMerLmer",
         "confintGlmer",
@@ -1331,9 +1344,11 @@
         "simulateLmer"
       ],
       "apiAreas": [
+        "hypothesis-tests",
         "mixed"
       ],
       "sourceFiles": [
+        "src/htest/iccPsych.ts",
         "src/models/glmer.ts",
         "src/models/lmer.ts"
       ]
@@ -3229,9 +3244,15 @@
       ],
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Mauchly の球面性検定の原著論文。</p>\n<p>繰り返し測定データの共分散行列が球面性の仮定\n(各時点間の分散が等しく、各対の共分散も等しい) を満たすかどうかを\n検定する手法を提案した。</p>\n<p>反復測定 ANOVA の前提条件の確認として標準的に実施される検定であり、\n球面性が棄却された場合は Greenhouse-Geisser 補正または Huynh-Feldt 補正を使用する。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "mauchlyTest"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/mauchly.ts"
+      ]
     },
     {
       "id": "greenhouse1959",
@@ -3468,9 +3489,15 @@
       ],
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Cohen の κ 係数の原著論文。</p>\n<p>2 人の評価者が同じ対象を名義尺度で分類したときの一致の度合いを、\n偶然による一致を差し引いて表す係数を提案した。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "kappa2"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/agreement.ts"
+      ]
     },
     {
       "id": "cohen1968",
@@ -3499,9 +3526,15 @@
       ],
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>重み付き κ 係数の原著論文。</p>\n<p>不一致の重大さ (どのカテゴリとどのカテゴリの取り違えか) に重みを付けて\n一致度を評価する方法を提案した。順序のあるカテゴリで使われる。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "kappa2"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/agreement.ts"
+      ]
     },
     {
       "id": "fleiss1969",
@@ -3563,9 +3596,15 @@
       ],
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Fleiss の κ 係数の原著論文。</p>\n<p>2 人の評価者の κ を、各対象を同じ人数の評価者が評価する場合\n(対象ごとに評価者が同じ人でなくてよい) へ一般化した。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "kappamFleiss"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/agreement.ts"
+      ]
     },
     {
       "id": "fleiss1973",
@@ -9321,6 +9360,7 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>分散成分の ML / REML 推定、階層モデルと分散成分の計算を体系的に扱う教科書。src/meta/rmaMv.ts の分散成分推定の背景資料。</p>",
       "apiFunctions": [
+        "ICC",
         "confintRmaMv",
         "predictRmaMv",
         "profileRmaMv",
@@ -9330,6 +9370,7 @@
         "hypothesis-tests"
       ],
       "sourceFiles": [
+        "src/htest/iccPsych.ts",
         "src/meta/genq.ts",
         "src/meta/metagen.ts",
         "src/meta/rmaMv.ts",
@@ -17922,6 +17963,299 @@
       ],
       "sourceFiles": [
         "src/htest/varTest.ts"
+      ]
+    },
+    {
+      "id": "shrout_fleiss1979",
+      "citationKey": "shrout_fleiss1979",
+      "type": "article",
+      "title": "Intraclass Correlations: Uses in Assessing Rater Reliability",
+      "authors": [
+        "Shrout PE",
+        "Fleiss JL"
+      ],
+      "year": 1979,
+      "publication": {
+        "journal": "Psychological Bulletin",
+        "volume": 86,
+        "issue": 2,
+        "pages": "420-428"
+      },
+      "identifiers": {
+        "DOI": "10.1037/0033-2909.86.2.420",
+        "PMID": "18839484"
+      },
+      "canonicalDOI": "https://doi.org/10.1037/0033-2909.86.2.420",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/18839484/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1037/0033-2909.86.2.420"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18839484/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>一元配置・二元配置、単一測定・平均測定、固定・ランダム評価者の6種類の ICC と信頼区間を整理した原著。src/htest/agreement.ts および src/htest/iccPsych.ts の ICC 分類と推定の基礎。</p>",
+      "apiFunctions": [
+        "ICC",
+        "icc"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/agreement.ts",
+        "src/htest/iccPsych.ts"
+      ]
+    },
+    {
+      "id": "mcgraw_wong1996",
+      "citationKey": "mcgraw_wong1996",
+      "type": "article",
+      "title": "Forming Inferences about Some Intraclass Correlation Coefficients",
+      "authors": [
+        "McGraw KO",
+        "Wong SP"
+      ],
+      "year": 1996,
+      "publication": {
+        "journal": "Psychological Methods",
+        "volume": 1,
+        "issue": 1,
+        "pages": "30-46"
+      },
+      "identifiers": {
+        "DOI": "10.1037/1082-989X.1.1.30"
+      },
+      "canonicalDOI": "https://doi.org/10.1037/1082-989X.1.1.30",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1037/1082-989X.1.1.30"
+        },
+        {
+          "label": "National Diet Library",
+          "url": "https://ndlsearch.ndl.go.jp/books/R100000136-I1364233270249604480"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>各種 ICC の区別、検定および信頼区間の推論手順を整理した論文。src/htest/agreement.ts と src/htest/iccPsych.ts の ICC 推論の根拠。</p>",
+      "apiFunctions": [
+        "ICC",
+        "icc"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/agreement.ts",
+        "src/htest/iccPsych.ts"
+      ]
+    },
+    {
+      "id": "cronbach1951",
+      "citationKey": "cronbach1951",
+      "type": "article",
+      "title": "Coefficient Alpha and the Internal Structure of Tests",
+      "authors": [
+        "Cronbach LJ"
+      ],
+      "year": 1951,
+      "publication": {
+        "journal": "Psychometrika",
+        "volume": 16,
+        "issue": 3,
+        "pages": "297-334"
+      },
+      "identifiers": {
+        "DOI": "10.1007/BF02310555"
+      },
+      "canonicalDOI": "https://doi.org/10.1007/BF02310555",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/BF02310555"
+        },
+        {
+          "label": "Cambridge Core",
+          "url": "https://www.cambridge.org/core/journals/psychometrika/article/abs/coefficient-alpha-and-the-internal-structure-of-tests/81D0CB193FA731FF5220FEB678FC4FAA"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>係数 alpha を全ての折半信頼性係数の平均として定式化し、内的一貫性とテスト構造との関係を示した原著。src/htest/agreement.ts の Cronbach alpha の根拠。</p>",
+      "apiFunctions": [
+        "cronbachAlpha"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/agreement.ts"
+      ]
+    },
+    {
+      "id": "guttman1945",
+      "citationKey": "guttman1945",
+      "type": "article",
+      "title": "A Basis for Analyzing Test-Retest Reliability",
+      "authors": [
+        "Guttman L"
+      ],
+      "year": 1945,
+      "publication": {
+        "journal": "Psychometrika",
+        "volume": 10,
+        "issue": 4,
+        "pages": "255-282"
+      },
+      "identifiers": {
+        "DOI": "10.1007/BF02288892",
+        "PMID": "21007983"
+      },
+      "canonicalDOI": "https://doi.org/10.1007/BF02288892",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/21007983/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/BF02288892"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21007983/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>単一試行から得られる信頼性係数の下限を含む Guttman の信頼性理論を示した原著。src/htest/agreement.ts の Guttman lambda 6 の理論的根拠。</p>",
+      "apiFunctions": [
+        "cronbachAlpha"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/agreement.ts"
+      ]
+    },
+    {
+      "id": "kendall_babington_smith1939",
+      "citationKey": "kendall_babington_smith1939",
+      "type": "article",
+      "title": "The Problem of m Rankings",
+      "authors": [
+        "Kendall MG",
+        "Babington Smith B"
+      ],
+      "year": 1939,
+      "publication": {
+        "journal": "The Annals of Mathematical Statistics",
+        "volume": 10,
+        "issue": 3,
+        "pages": "275-287"
+      },
+      "identifiers": {
+        "DOI": "10.1214/aoms/1177732186"
+      },
+      "canonicalDOI": "https://doi.org/10.1214/aoms/1177732186",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1214/aoms/1177732186"
+        },
+        {
+          "label": "Project Euclid",
+          "url": "https://projecteuclid.org/journals/annals-of-mathematical-statistics/volume-10/issue-3/The-Problem-of-m-Rankings/10.1214/aoms/1177732186.full"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>複数評価者による順位付けの一致度と Kendall の一致係数 W を扱う原著。src/htest/scheffe.ts の kendallW の根拠。</p>",
+      "apiFunctions": [
+        "kendallW"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/scheffe.ts"
+      ]
+    },
+    {
+      "id": "conger1980",
+      "citationKey": "conger1980",
+      "type": "article",
+      "title": "Integration and Generalization of Kappas for Multiple Raters",
+      "authors": [
+        "Conger AJ"
+      ],
+      "year": 1980,
+      "publication": {
+        "journal": "Psychological Bulletin",
+        "volume": 88,
+        "issue": 2,
+        "pages": "322-328"
+      },
+      "identifiers": {
+        "DOI": "10.1037/0033-2909.88.2.322"
+      },
+      "canonicalDOI": "https://doi.org/10.1037/0033-2909.88.2.322",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1037/0033-2909.88.2.322"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>複数評価者の kappa を一般化し、評価者ペア間の一致に基づく指標を整理した論文。src/htest/agreement.ts の Conger exact variant の根拠。</p>",
+      "apiFunctions": [
+        "kappamFleiss"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/agreement.ts"
+      ]
+    },
+    {
+      "id": "robertson_wright_dykstra1988_book",
+      "citationKey": "robertson_wright_dykstra1988_book",
+      "type": "book",
+      "title": "Order Restricted Statistical Inference",
+      "authors": [
+        "Robertson T",
+        "Wright FT",
+        "Dykstra RL"
+      ],
+      "year": 1988,
+      "publication": {
+        "publisher": "Wiley",
+        "series": "Wiley Series in Probability and Mathematical Statistics"
+      },
+      "identifiers": {
+        "ISBN": "0-471-91787-7"
+      },
+      "links": [
+        {
+          "label": "National Diet Library",
+          "url": "https://ci.nii.ac.jp/ncid/BA03873521"
+        },
+        {
+          "label": "Google Books",
+          "url": "https://books.google.com/books?id=sqZfQgAACAAJ"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>不等式制約下の最尤推定と order-restricted inference、isotonic regression を体系化した教科書。src/htest/iccPsych.ts の非負分散成分推定における重み付き isotonic regression の根拠。</p>",
+      "apiFunctions": [
+        "ICC"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/iccPsych.ts"
       ]
     }
   ]
