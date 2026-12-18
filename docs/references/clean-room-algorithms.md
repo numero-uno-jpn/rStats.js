@@ -11,7 +11,7 @@ The following references were identified directly in rStats.js source comments a
 | Beta random variates BB / BC | Cheng (1978), `cheng1978` | [src/random/beta.ts](../../src/random/beta.ts) |
 | Hypergeometric random variates HIN / H2PE | Kachitvichyanukul & Schmeiser (1985), `kachitvichyanukul_schmeiser1985` | [src/random/hyper.ts](../../src/random/hyper.ts) |
 | MT19937 pseudorandom number generator | Matsumoto & Nishimura (1998), `matsumoto_nishimura1998` | [src/random/mt.ts](../../src/random/mt.ts) |
-| Singular value decomposition (Golub–Reinsch) | Golub & Reinsch (1970), `golub_reinsch1970` | [src/linalg/svd.ts](../../src/linalg/svd.ts) |
+| Singular value decomposition and SVD-derived PCA / generalised inverse | Golub & Reinsch (1970), `golub_reinsch1970` | [src/linalg/svd.ts](../../src/linalg/svd.ts) |
 | Accurate binomial probability mass (saddle-point expansion) | Loader (2000), `loader2000` | [src/special/loader.ts](../../src/special/loader.ts), [src/distributions/binomial.ts](../../src/distributions/binomial.ts) |
 | Holm step-down FWER adjustment | Holm (1979), `holm1979` | [src/htest/pAdjust.ts](../../src/htest/pAdjust.ts) |
 | Hochberg step-up FWER adjustment | Hochberg (1988), `hochberg1988` | [src/htest/pAdjust.ts](../../src/htest/pAdjust.ts) |
@@ -54,10 +54,10 @@ The following references were identified directly in rStats.js source comments a
 | Frequentist treatment ranking (P-scores) | Rücker & Schwarzer (2015), `ruecker_schwarzer2015` | [src/meta/netmeta.ts](../../src/meta/netmeta.ts) |
 | Component network meta-analysis | Rücker, Petropoulou & Schwarzer (2020), `ruecker_petropoulou_schwarzer2020` | [src/meta/netmeta.ts](../../src/meta/netmeta.ts) |
 
-| LINPACK-style Householder QR and LAPACK pivoted QR | Dongarra et al. (1979), `linpack1979_book`; Anderson et al. (1999), `lapack1999_book` | [src/linalg/qr.ts](../../src/linalg/qr.ts) |
-| LU and Cholesky factorizations | Anderson et al. (1999), `lapack1999_book` | [src/linalg/lu.ts](../../src/linalg/lu.ts), [src/linalg/chol.ts](../../src/linalg/chol.ts) |
-| Symmetric QL / nonsymmetric Hessenberg–QR eigensolvers | Smith et al. (1976), `eispack1976_book`; Anderson et al. (1999), `lapack1999_book` | [src/linalg/eigen.ts](../../src/linalg/eigen.ts) |
-| Real Schur form and 2×2 block standardisation | Smith et al. (1976), `eispack1976_book`; Anderson et al. (1999), `lapack1999_book` | [src/linalg/schur.ts](../../src/linalg/schur.ts) |
+| LINPACK-style Householder QR and LAPACK pivoted QR | Dongarra et al. (1979), `linpack1979_book`; Anderson et al. (1999), `lapack1999_book`; LAPACK 3.12.1 reference routines, `lapack3121_source` (only the `lapack: true` branch) | [src/linalg/qr.ts](../../src/linalg/qr.ts) |
+| LU and Cholesky factorizations | Anderson et al. (1999), `lapack1999_book`; LAPACK 3.12.1 source, `lapack3121_source` | [src/linalg/lu.ts](../../src/linalg/lu.ts), [src/linalg/chol.ts](../../src/linalg/chol.ts) |
+| Symmetric QL / nonsymmetric Hessenberg–QR eigensolvers | Smith et al. (1976), `eispack1976_book`; LAPACK 3.12.1 balancing routines, `lapack3121_source` (balancing only) | [src/linalg/eigen.ts](../../src/linalg/eigen.ts) |
+| Real Schur form and 2×2 block standardisation | Smith et al. (1976), `eispack1976_book`; LAPACK 3.12.1 `dlanv2`, `lapack3121_source` (block standardisation only) | [src/linalg/schur.ts](../../src/linalg/schur.ts) |
 | Matrix exponential, Higham scaling-and-squaring / Padé | Higham (2005), `higham2005` | [src/linalg/expm.ts](../../src/linalg/expm.ts) |
 | Inverse-normal tail rational approximations | Moshier, Cephes double-precision documentation, `cephes_doubledoc`; SciPy XSF snapshot, `scipy_xsf_c6a3afe` | [src/special/ndtri.ts](../../src/special/ndtri.ts) |
 | Error function and complementary error-function approximations | Moshier, Cephes double-precision documentation, `cephes_doubledoc`; SciPy XSF snapshot, `scipy_xsf_c6a3afe` | [src/special/erf.ts](../../src/special/erf.ts) |
