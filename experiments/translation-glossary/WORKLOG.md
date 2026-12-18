@@ -1724,3 +1724,10 @@ The median-unbiased odds-ratio estimate is the noncentrality ψ of the condition
 ### Locale source parity for the median-unbiased mid-p method label
 
 After correcting the concept's statistical referent to the 2 × 2 odds ratio, rechecked the seven non-English values against the exact `FormatLocale.terms` key in each locale source. All seven values match exactly. This confirms transcription fidelity only, not independent linguistic review.
+
+
+## 2026-12-19 — Fresh full source-parity verification
+
+Fetched all eight current format dictionary files from `chatgpt/statistical-glossary` and performed a fresh direct comparison of every primary concept and source variant against its exact locale source key. The 248 concepts plus 49 variants produced 2,376 language-value comparisons. All 2,376 matched; there were zero missing keys/values and zero mismatches. The check handled English's identity fallback for term phrases and fallback labels, and confirmed the expected dictionary sizes (698 explicit English labels; 715 labels and 241 terms in each non-English dictionary).
+
+This is static source-parity verification only. The repository validator, TypeScript compiler, and tests have not been executed because a real checkout is not available in the working environment.
