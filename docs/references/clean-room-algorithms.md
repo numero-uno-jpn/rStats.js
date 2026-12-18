@@ -182,6 +182,7 @@ The following references were identified from rStats.js source comments, method 
 | Stuart–Maxwell marginal homogeneity and Goodman–Kruskal gamma | Stuart (1955), `stuart1955`; Maxwell (1970), `maxwell1970`; Goodman & Kruskal (1954), `goodman1954`; Agresti (2010), `agresti_ordinal2010_book` | [src/htest/tableTests.ts](../../src/htest/tableTests.ts) |
 | Linear-by-linear association for ordinal tables | Mantel (1963), `mantel1963`; Agresti (2013), `agresti2012` | [src/htest/tableTests.ts](../../src/htest/tableTests.ts) |
 | F test for the ratio of two independent variances | Fisher (1924), `fisher1924_fdistribution` | [src/htest/varTest.ts](../../src/htest/varTest.ts) |
+| Welch one-way test for several means | Welch (1951), `welch1951` | [src/htest/onewayTest.ts](../../src/htest/onewayTest.ts) |
 | Brunner–Munzel relative-effect test | Brunner & Munzel (2000), `brunner2000` | [src/htest/brunnerMunzelTest.ts](../../src/htest/brunnerMunzelTest.ts) |
 | Cohen/Fleiss kappa, ICC, and internal-consistency reliability | Cohen (1960, 1968), `cohen1960`, `cohen1968`; Fleiss (1971), `fleiss1971`; Conger (1980), `conger1980`; Shrout & Fleiss (1979), `shrout_fleiss1979`; McGraw & Wong (1996), `mcgraw_wong1996`; Cronbach (1951), `cronbach1951`; Guttman (1945), `guttman1945` | [src/htest/agreement.ts](../../src/htest/agreement.ts), [src/htest/iccPsych.ts](../../src/htest/iccPsych.ts) |
 | Kendall coefficient of concordance W | Kendall & Babington Smith (1939), `kendall_babington_smith1939` | [src/htest/scheffe.ts](../../src/htest/scheffe.ts) |
