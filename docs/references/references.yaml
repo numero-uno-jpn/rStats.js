@@ -3016,3 +3016,104 @@ references:
       DOI: "https://doi.org/10.1007/BF02163327"
     note_ja: |
       <p>特異値分解を Householder 変換による二重対角化と暗黙的 QR 法で計算する古典的論文。rStats.js の SVD 実装で Golub–Reinsch 法の根拠として明記されている。</p>
+
+  # ─── 数値計算・多重性調整 ─────────────────────────────────────────
+
+  loader2000:
+    type: report
+    authors: [Loader C]
+    year: 2000
+    title: "Fast and Accurate Computation of Binomial Probabilities"
+    publisher: "Bell Laboratories"
+    links:
+      PDF: "https://www.r-project.org/doc/reports/CLoader-dbinom-2002.pdf"
+    note_ja: |
+      <p>二項確率質量関数を saddle-point expansion で高精度に計算する方法。rStats.js の dbinom 系内部関数で使う Loader 法の数値計算上の根拠。2000 年の原稿であり、公開 PDF のファイル名・再掲年 (2002) と原稿年を混同しない。</p>
+
+  holm1979:
+    type: article
+    authors: [Holm S]
+    year: 1979
+    title: "A simple sequentially rejective multiple test procedure"
+    journal: "Scandinavian Journal of Statistics"
+    volume: 6
+    pages: "65-70"
+    links:
+      JSTOR: "https://www.jstor.org/stable/4615733"
+    note_ja: |
+      <p>Holm の step-down 法による family-wise error rate (FWER) 制御の原著論文。pAdjust の holm 法の根拠。</p>
+
+  hochberg1988:
+    type: article
+    authors: [Hochberg Y]
+    year: 1988
+    title: "A sharper Bonferroni procedure for multiple tests of significance"
+    journal: "Biometrika"
+    volume: 75
+    issue: 4
+    pages: "800-802"
+    doi: "10.1093/biomet/75.4.800"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/75.4.800"
+    note_ja: |
+      <p>Hochberg の step-up 型 Bonferroni 手順の原著論文。pAdjust の hochberg 法の根拠。依存構造に関する適用条件は原著と実装の双方で確認する。</p>
+
+  hommel1988:
+    type: article
+    authors: [Hommel G]
+    year: 1988
+    title: "A stagewise rejective multiple test procedure based on a modified Bonferroni test"
+    journal: "Biometrika"
+    volume: 75
+    issue: 2
+    pages: "383-386"
+    doi: "10.1093/biomet/75.2.383"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/75.2.383"
+    note_ja: |
+      <p>Hommel の stagewise rejective procedure の原著論文。pAdjust の hommel 法の根拠。</p>
+
+  benjamini_hochberg1995:
+    type: article
+    authors: [Benjamini Y, Hochberg Y]
+    year: 1995
+    title: "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing"
+    journal: "Journal of the Royal Statistical Society: Series B (Methodological)"
+    volume: 57
+    issue: 1
+    pages: "289-300"
+    doi: "10.1111/j.2517-6161.1995.tb02031.x"
+    links:
+      DOI: "https://doi.org/10.1111/j.2517-6161.1995.tb02031.x"
+    note_ja: |
+      <p>独立な検定統計量の下で false discovery rate (FDR) を制御する Benjamini–Hochberg 法の原著論文。pAdjust の BH / fdr 法の根拠。依存性がある場合の保証をこの論文だけから一般化しない。</p>
+
+  benjamini_yekutieli2001:
+    type: article
+    authors: [Benjamini Y, Yekutieli D]
+    year: 2001
+    title: "The control of the false discovery rate in multiple testing under dependency"
+    journal: "The Annals of Statistics"
+    volume: 29
+    issue: 4
+    pages: "1165-1188"
+    doi: "10.1214/aos/1013699998"
+    links:
+      DOI: "https://doi.org/10.1214/aos/1013699998"
+    note_ja: |
+      <p>依存関係のある検定に対する FDR 制御を扱う論文。pAdjust の BY 法の根拠。</p>
+
+  wright1992:
+    type: article
+    authors: [Wright SP]
+    year: 1992
+    title: "Adjusted P-values for simultaneous inference"
+    journal: "Biometrics"
+    volume: 48
+    issue: 4
+    pages: "1005-1013"
+    doi: "10.2307/2532694"
+    links:
+      DOI: "https://doi.org/10.2307/2532694"
+    note_ja: |
+      <p>同時推論における adjusted p-value の考え方を解説。pAdjust の調整済み p 値の提示・解釈の背景として参照する。個々の調整手順の原著論文 (Holm、Hochberg、Benjamini–Hochberg 等) の代替ではない。</p>
