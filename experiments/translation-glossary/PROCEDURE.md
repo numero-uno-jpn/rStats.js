@@ -117,3 +117,15 @@ The previous work log also records a verified subset of 16 API JSON files (9,346
 3. Audit the Japanese API glossary's unresolved/context-sensitive terms against English/Japanese source descriptions.
 4. Expand the multilingual glossary with high-value, evidence-backed statistical concepts from the API documentation and runtime locale dictionaries.
 5. Keep the work log and this procedure synchronized whenever the workflow changes.
+
+
+## 8. Result terminology dictionary workflow
+
+The repository also has `FormatLocale.terms`, separate from the `labels` map:
+- English source strings are the dictionary keys themselves.
+- The English locale has an empty `terms` map and uses identity fallback.
+- Each of the seven non-English locale files contains translations under the same English keys.
+- Current inventory: `experiments/translation-glossary/FORMAT-TERMS-INVENTORY.md` records all 241 English keys and confirms that the seven non-English dictionaries have identical key sets.
+- When adding one of these terms, copy the exact value independently from all seven locale files. Record the exact English key and all seven source paths in `source.translationKey` / `source.translationPaths`. Do not designate `ja.ts` as a master source.
+- The current glossary contains 27 selected `terms` entries (75 total entries, including the initial 48 labels). The remaining keys include test names, method labels, model families, messages, and near-synonyms. Review call sites and statistical context before adding them.
+- Keep exact transcription distinct from linguistic/statistical review. In particular, do not merge near-synonymous keys such as `mean difference` and `difference in means` solely because their translations are similar.
