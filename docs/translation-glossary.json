@@ -9699,6 +9699,72 @@
       "reviewStatus": "transcribed-not-independently-reviewed",
       "context": "The `vi` vector returned by `escalc()` and consumed by inverse-variance meta-analysis procedures such as `rma()`. It is paired element-by-element with `yi`.",
       "note": "Distinguish sampling variance vi from between-study variance tau² and from the standard error seTE or sqrt(vi)."
+    },
+    {
+      "id": "metaAnalysisH",
+      "concept": "H heterogeneity statistic",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "H",
+        "displayText": "H",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
+      },
+      "definition": "Higgins and Thompson's H statistic for meta-analysis heterogeneity. In `metagen()`, H = max(1, sqrt(Q / (k − 1))), where Q is Cochran's heterogeneity statistic and k is the number of studies; it is at least 1 and is undefined with one study.",
+      "translations": {
+        "en": "H",
+        "ja": "H",
+        "fr": "H",
+        "de": "H",
+        "es": "H",
+        "zhHans": "H",
+        "ko": "H",
+        "ptBR": "H"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "The `H` field in `MetaResult` from `metagen()`. Its confidence interval is derived on the log-H scale; H = 1 corresponds to Q no greater than its degrees of freedom.",
+      "note": "This is a heterogeneity measure, not a hypothesis-test statistic named H or a study effect. Keep distinct from H² in `RmaResult` and I²."
+    },
+    {
+      "id": "metaAnalysisH2",
+      "concept": "H-squared heterogeneity statistic",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "H2",
+        "displayText": "H²",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
+      },
+      "definition": "A squared heterogeneity measure in meta-regression. In `RmaResult`, H² is QE / df for equal-effects/fixed-effects fits, and (tau² + ṽ) / ṽ for random-effects fits, where df = k − p and ṽ is the model's residual sampling-variance scale. It is at least 1 under these definitions.",
+      "translations": {
+        "en": "H²",
+        "ja": "H²",
+        "fr": "H²",
+        "de": "H²",
+        "es": "H²",
+        "zhHans": "H²",
+        "ko": "H²",
+        "ptBR": "H²"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "The `H2` field of `RmaResult` from `rma()`. When the residual degrees of freedom are zero, the implementation reports 1; for random-effects fits the value depends on tau² and the residual sampling-variance scale.",
+      "note": "H² is not the same field or convention as H in `metagen()`, although the measures are related. Interpret it with its result family and estimator."
     }
   ],
   "languagePolicy": {
