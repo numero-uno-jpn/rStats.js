@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 594,
-    "needsMethodReview": 239,
+    "linked": 623,
+    "needsMethodReview": 210,
     "notStatisticalMethod": 90
   },
   "entries": [
@@ -65,9 +65,22 @@
       "area": "generalized-linear-models",
       "spec": "functions/models/glm.json",
       "status": "draft",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "mccullagh1989_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Likelihood-based fitting, deviance, residuals and inference for generalized linear models"
+        },
+        {
+          "id": "williams1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Deviance and single-case-deletion diagnostics for generalized linear models"
+        }
+      ],
+      "evidence": [
+        "src/models/glm.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.p-adjust",
@@ -4419,9 +4432,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/add1.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "akaike1974",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Akaike information criterion and its asymptotic information-theoretic derivation"
+        },
+        {
+          "id": "burnham_anderson2002_book",
+          "role": "theoretical-background",
+          "appliesTo": "Stepwise and information-theoretic model selection, candidate sets and model uncertainty"
+        }
+      ],
+      "evidence": [
+        "src/models/step.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.anova-upper",
@@ -5214,9 +5240,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/drop1.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "akaike1974",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Akaike information criterion and its asymptotic information-theoretic derivation"
+        },
+        {
+          "id": "burnham_anderson2002_book",
+          "role": "theoretical-background",
+          "appliesTo": "Stepwise and information-theoretic model selection, candidate sets and model uncertainty"
+        }
+      ],
+      "evidence": [
+        "src/models/step.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.dscf-all-pairs-test",
@@ -5466,9 +5505,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/extract-aic.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "akaike1974",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Akaike information criterion and its asymptotic information-theoretic derivation"
+        },
+        {
+          "id": "burnham_anderson2002_book",
+          "role": "theoretical-background",
+          "appliesTo": "Stepwise and information-theoretic model selection, candidate sets and model uncertainty"
+        }
+      ],
+      "evidence": [
+        "src/models/step.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.factanal",
@@ -5703,9 +5755,27 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/glm-cooks-distance.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "mccullagh1989_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Likelihood-based fitting, deviance, residuals and inference for generalized linear models"
+        },
+        {
+          "id": "williams1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Deviance and single-case-deletion diagnostics for generalized linear models"
+        },
+        {
+          "id": "pregibon1981",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Leverage and case-deletion diagnostics specific to logistic regression"
+        }
+      ],
+      "evidence": [
+        "src/models/glm.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.glm-covratio",
@@ -5713,9 +5783,27 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/glm-covratio.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "mccullagh1989_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Likelihood-based fitting, deviance, residuals and inference for generalized linear models"
+        },
+        {
+          "id": "williams1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Deviance and single-case-deletion diagnostics for generalized linear models"
+        },
+        {
+          "id": "pregibon1981",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Leverage and case-deletion diagnostics specific to logistic regression"
+        }
+      ],
+      "evidence": [
+        "src/models/influenceMeasures.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.glm-dfbeta",
@@ -5723,9 +5811,27 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/glm-dfbeta.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "mccullagh1989_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Likelihood-based fitting, deviance, residuals and inference for generalized linear models"
+        },
+        {
+          "id": "williams1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Deviance and single-case-deletion diagnostics for generalized linear models"
+        },
+        {
+          "id": "pregibon1981",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Leverage and case-deletion diagnostics specific to logistic regression"
+        }
+      ],
+      "evidence": [
+        "src/models/influenceMeasures.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.glm-dfbetas",
@@ -5733,9 +5839,27 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/glm-dfbetas.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "mccullagh1989_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Likelihood-based fitting, deviance, residuals and inference for generalized linear models"
+        },
+        {
+          "id": "williams1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Deviance and single-case-deletion diagnostics for generalized linear models"
+        },
+        {
+          "id": "pregibon1981",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Leverage and case-deletion diagnostics specific to logistic regression"
+        }
+      ],
+      "evidence": [
+        "src/models/influenceMeasures.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.glm-dffits",
@@ -5743,9 +5867,27 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/glm-dffits.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "mccullagh1989_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Likelihood-based fitting, deviance, residuals and inference for generalized linear models"
+        },
+        {
+          "id": "williams1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Deviance and single-case-deletion diagnostics for generalized linear models"
+        },
+        {
+          "id": "pregibon1981",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Leverage and case-deletion diagnostics specific to logistic regression"
+        }
+      ],
+      "evidence": [
+        "src/models/influenceMeasures.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.glm-hatvalues",
@@ -5753,9 +5895,27 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/glm-hatvalues.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "mccullagh1989_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Likelihood-based fitting, deviance, residuals and inference for generalized linear models"
+        },
+        {
+          "id": "williams1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Deviance and single-case-deletion diagnostics for generalized linear models"
+        },
+        {
+          "id": "pregibon1981",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Leverage and case-deletion diagnostics specific to logistic regression"
+        }
+      ],
+      "evidence": [
+        "src/models/glm.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.glm-influence-measures",
@@ -5763,9 +5923,27 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/glm-influence-measures.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "mccullagh1989_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Likelihood-based fitting, deviance, residuals and inference for generalized linear models"
+        },
+        {
+          "id": "williams1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Deviance and single-case-deletion diagnostics for generalized linear models"
+        },
+        {
+          "id": "pregibon1981",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Leverage and case-deletion diagnostics specific to logistic regression"
+        }
+      ],
+      "evidence": [
+        "src/models/influenceMeasures.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.glm-influence",
@@ -5773,9 +5951,27 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/glm-influence.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "mccullagh1989_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Likelihood-based fitting, deviance, residuals and inference for generalized linear models"
+        },
+        {
+          "id": "williams1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Deviance and single-case-deletion diagnostics for generalized linear models"
+        },
+        {
+          "id": "pregibon1981",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Leverage and case-deletion diagnostics specific to logistic regression"
+        }
+      ],
+      "evidence": [
+        "src/models/influenceMeasures.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.glm-predict",
@@ -5783,9 +5979,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/glm-predict.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "mccullagh1989_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Likelihood-based fitting, deviance, residuals and inference for generalized linear models"
+        },
+        {
+          "id": "williams1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Deviance and single-case-deletion diagnostics for generalized linear models"
+        }
+      ],
+      "evidence": [
+        "src/models/glm.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.glm-residuals",
@@ -5793,9 +6002,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/glm-residuals.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "mccullagh1989_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Likelihood-based fitting, deviance, residuals and inference for generalized linear models"
+        },
+        {
+          "id": "williams1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Deviance and single-case-deletion diagnostics for generalized linear models"
+        }
+      ],
+      "evidence": [
+        "src/models/glm.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.glm-rstandard",
@@ -5803,9 +6025,27 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/glm-rstandard.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "mccullagh1989_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Likelihood-based fitting, deviance, residuals and inference for generalized linear models"
+        },
+        {
+          "id": "williams1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Deviance and single-case-deletion diagnostics for generalized linear models"
+        },
+        {
+          "id": "pregibon1981",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Leverage and case-deletion diagnostics specific to logistic regression"
+        }
+      ],
+      "evidence": [
+        "src/models/glm.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.glm-rstudent",
@@ -5813,9 +6053,27 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/glm-rstudent.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "mccullagh1989_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Likelihood-based fitting, deviance, residuals and inference for generalized linear models"
+        },
+        {
+          "id": "williams1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Deviance and single-case-deletion diagnostics for generalized linear models"
+        },
+        {
+          "id": "pregibon1981",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Leverage and case-deletion diagnostics specific to logistic regression"
+        }
+      ],
+      "evidence": [
+        "src/models/influenceMeasures.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.glm-summary",
@@ -5823,9 +6081,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/glm-summary.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "mccullagh1989_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Likelihood-based fitting, deviance, residuals and inference for generalized linear models"
+        },
+        {
+          "id": "williams1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Deviance and single-case-deletion diagnostics for generalized linear models"
+        }
+      ],
+      "evidence": [
+        "src/models/glm.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.goodman-kruskal-gamma",
@@ -6346,9 +6617,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/lm-cooks-distance.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "belsley_kuh_welsch1980_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Leverage, studentized residuals, DFFITS, DFBETAS and COVRATIO diagnostics"
+        },
+        {
+          "id": "cook_weisberg1982_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Residual and case-deletion influence measures including Cook's distance"
+        }
+      ],
+      "evidence": [
+        "src/models/lmInfluence.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.lm-covratio",
@@ -6356,9 +6640,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/lm-covratio.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "belsley_kuh_welsch1980_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Leverage, studentized residuals, DFFITS, DFBETAS and COVRATIO diagnostics"
+        },
+        {
+          "id": "cook_weisberg1982_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Residual and case-deletion influence measures including Cook's distance"
+        }
+      ],
+      "evidence": [
+        "src/models/influenceMeasures.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.lm-dfbeta",
@@ -6366,9 +6663,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/lm-dfbeta.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "belsley_kuh_welsch1980_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Leverage, studentized residuals, DFFITS, DFBETAS and COVRATIO diagnostics"
+        },
+        {
+          "id": "cook_weisberg1982_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Residual and case-deletion influence measures including Cook's distance"
+        }
+      ],
+      "evidence": [
+        "src/models/influenceMeasures.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.lm-dfbetas",
@@ -6376,9 +6686,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/lm-dfbetas.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "belsley_kuh_welsch1980_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Leverage, studentized residuals, DFFITS, DFBETAS and COVRATIO diagnostics"
+        },
+        {
+          "id": "cook_weisberg1982_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Residual and case-deletion influence measures including Cook's distance"
+        }
+      ],
+      "evidence": [
+        "src/models/influenceMeasures.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.lm-dffits",
@@ -6386,9 +6709,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/lm-dffits.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "belsley_kuh_welsch1980_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Leverage, studentized residuals, DFFITS, DFBETAS and COVRATIO diagnostics"
+        },
+        {
+          "id": "cook_weisberg1982_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Residual and case-deletion influence measures including Cook's distance"
+        }
+      ],
+      "evidence": [
+        "src/models/influenceMeasures.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.lm-hatvalues",
@@ -6396,9 +6732,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/lm-hatvalues.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "belsley_kuh_welsch1980_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Leverage, studentized residuals, DFFITS, DFBETAS and COVRATIO diagnostics"
+        },
+        {
+          "id": "cook_weisberg1982_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Residual and case-deletion influence measures including Cook's distance"
+        }
+      ],
+      "evidence": [
+        "src/models/lmInfluence.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.lm-influence-measures",
@@ -6406,9 +6755,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/lm-influence-measures.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "belsley_kuh_welsch1980_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Leverage, studentized residuals, DFFITS, DFBETAS and COVRATIO diagnostics"
+        },
+        {
+          "id": "cook_weisberg1982_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Residual and case-deletion influence measures including Cook's distance"
+        }
+      ],
+      "evidence": [
+        "src/models/influenceMeasures.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.lm-influence",
@@ -6416,9 +6778,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/lm-influence.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "belsley_kuh_welsch1980_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Leverage, studentized residuals, DFFITS, DFBETAS and COVRATIO diagnostics"
+        },
+        {
+          "id": "cook_weisberg1982_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Residual and case-deletion influence measures including Cook's distance"
+        }
+      ],
+      "evidence": [
+        "src/models/influenceMeasures.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.lm-rstandard",
@@ -6426,9 +6801,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/lm-rstandard.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "belsley_kuh_welsch1980_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Leverage, studentized residuals, DFFITS, DFBETAS and COVRATIO diagnostics"
+        },
+        {
+          "id": "cook_weisberg1982_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Residual and case-deletion influence measures including Cook's distance"
+        }
+      ],
+      "evidence": [
+        "src/models/lmInfluence.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.lm-rstudent",
@@ -6436,9 +6824,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/lm-rstudent.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "belsley_kuh_welsch1980_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Leverage, studentized residuals, DFFITS, DFBETAS and COVRATIO diagnostics"
+        },
+        {
+          "id": "cook_weisberg1982_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Residual and case-deletion influence measures including Cook's distance"
+        }
+      ],
+      "evidence": [
+        "src/models/lmInfluence.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.lm",
@@ -8542,9 +8943,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/step-aic.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "akaike1974",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Akaike information criterion and its asymptotic information-theoretic derivation"
+        },
+        {
+          "id": "burnham_anderson2002_book",
+          "role": "theoretical-background",
+          "appliesTo": "Stepwise and information-theoretic model selection, candidate sets and model uncertainty"
+        }
+      ],
+      "evidence": [
+        "src/models/step.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.step",
@@ -8552,9 +8966,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/step.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "akaike1974",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Akaike information criterion and its asymptotic information-theoretic derivation"
+        },
+        {
+          "id": "burnham_anderson2002_book",
+          "role": "theoretical-background",
+          "appliesTo": "Stepwise and information-theoretic model selection, candidate sets and model uncertainty"
+        }
+      ],
+      "evidence": [
+        "src/models/step.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.stuart-maxwell-test",
