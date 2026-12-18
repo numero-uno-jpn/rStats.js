@@ -21,7 +21,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 計算した場合は真の値、rStats.js の値を書きます。
 
 - [R の誤り](#r-bug) (130)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (403)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (404)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (231)
 - [意図的な違い](#design-choice) (636)
 - [R に合わせた挙動](#matched) (60)
@@ -711,6 +711,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1367 | 1.35.1 | 最初の時刻より小さい数値の rmean を指定した survfit の制限平均 | (`survfit`, 1.35.1): survival は停止します ("Truncation point for the mean time in state is < smallest survival")。rStats.js はそこまでの制限平均 (1 での曲線の面積) を返します。 | R: survival |
 | D1369 | 1.35.1 | 小標本で cengroup を使う cmprsk の crr | (`crr`, 1.35.1): cmprsk は停止します ("missing value where TRUE/FALSE needed": cencode 2、failcode 2、maxiter 2)。rStats.js は当てはめます。 | R: cmprsk |
 | D1370 | 1.35.1 | リスク集合の中でマーカーの値が 1 つの survivalROC | (`survivalROC`, 1.35.1): R は停止します (エラー "0")。rStats.js は曲線を返します。 | R: survivalROC |
+| D1527 | 1.47.0 | 極端または一定のマーカーでの timeROC の Cox と Aalen の打ち切りの重み | (`timeROC`・`seSpPPVNPV` の `weighting: "cox"` または `"aalen"`; 1.47.0): そこでは R の打ち切りのモデルが失敗します。1e−300 付近のマーカーでは coxph が "Loglik converged before variable 1; coefficient may be infinite" と警告し、1e294 付近では当てはめが止まります ("missing value where TRUE/FALSE needed")。同じマーカーを 2^k 倍すると警告なしに rStats.js の AUC と生存率に全桁で一致します。一定のマーカー (1e8 ですべて同順位) や外れ値のあるずれたマーカーでは Aalen の重みが 1 になり、R の生存率は生存している人の素の割合になります (Aalen の重みつきの生存率 0.6056、Kaplan-Meier の 0.6236 に対し 0.4915 = 29/59)。一定のマーカーでは Cox の重みはしばしば止まります ("invalid formula "NULL": not a call")。rStats.js は打ち切りのモデルをマーカーのまま当てはめます (単位に依存しない)。experiments/w147/w3/29-timeroc-units.R。 | R: survival, timeROC |
 
 <a id="r-fails-meta-analysis"></a>
 

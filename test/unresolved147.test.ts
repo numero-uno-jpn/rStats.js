@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { constrOptim, integrate, nlm, spline, splinefun } from "../src/entries/numerics.js";
 import { chol, density, rWishart } from "../src/index.js";
 import { lowess } from "../src/entries/descriptive.js";
-import { powerRocTest, rmaGlmm, rmaMv } from "../src/entries/tests.js";
+import { powerRocTest, rmaGlmm, rmaMv, timeROC } from "../src/entries/tests.js";
 
 describe("splines of knots about 1e+-300 apart (UNRESOLVED-num-2, D1504)", () => {
   it("builds a hyman spline of knots 1e300 apart in x / 2^k: its value at a knot is the knot's", () => {
@@ -191,3 +191,11 @@ describe("density with a bandwidth near 1e-306 or 1e300 (UNRESOLVED-roc-2, D1524
 
 // (Venkatraman's exact ties, UNRESOLVED-roc-5 / D1523: fuzz1351-tests-roc case 185 agrees with R only with the ties
 // counted, and test/rocTest.test.ts's case 16 is the known difference the other way)
+
+describe("timeROC: the bottom cut of an empty group is NaN (UNRESOLVED-Ctd-2, narrowed)", () => {
+  it("no case of cause 2 by the time: TP NaN at every cut, as R's NA (fuzz1351-tests-Ctdroc case 34)", () => {
+    const f = timeROC([18.435, 1.189, 6.633, 6.491, 9.97], [2, 1, 1, 1, 0], [NaN, 1e8, 1e8, 1e8, 1e8], { times: [6.63], cause: 2 } as never) as unknown as { tp: number[][] };
+    // R: TP NA, NA (rStats.js gave NaN, 1)
+    expect(f.tp.flat().filter((v) => !Number.isNaN(v))).toEqual([]);
+  });
+});

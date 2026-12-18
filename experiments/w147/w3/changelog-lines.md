@@ -10,3 +10,4 @@
 - `powerRocTest` of binormal parameters refuses some but not all of `FPR11`, `FPR12`, `FPR21`, `FPR22` ("FPR11, FPR12, FPR21 and FPR22 must all be given for partial areas (or none of them)", as pROC's help requires): it took a missing upper limit as 1 and a missing lower one as 0 (D1522).
 - `density` (and `smoothRoc`'s density smoothing) with a bandwidth outside [2^−100, 2^100] computes on the data times a power of 2 and brings the result back exactly: near 1e−306 the kernel's 1/bw overflowed to NaN; the result no longer depends on the units (D1524).
 - Venkatraman's tests in `rocTest` count a permutation whose E ties the observed E (up to rounding) as at least as extreme: the side of an exact tie was the sums' rounding before (pROC has the same, D1523).
+- `timeROC`'s TP and FP at the cut below every marker are NaN (R's NA) when the group is empty at that time (no case of the cause, or no control left); they were 1.

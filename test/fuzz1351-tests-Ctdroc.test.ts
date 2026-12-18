@@ -207,7 +207,7 @@ const KNOWN: KnownFuzz[] = [
   ...(["timeROC", "SeSpPPVNPV"] as const).map((fn) => ({
     fn,
     when: (c: FuzzCase) => weighted(c) && extremeMarker(c),
-    reason: "UNRESOLVED-Ctd-1 (1.35.1 P3u): the Cox and Aalen weights of a marker that is constant, of 1e±300, offset by 1e8 or with an outlier: R's fits stop (\"invalid formula NULL: not a call\", \"missing value where TRUE/FALSE needed\"), warn (\"Ran out of iterations\", \"Loglik converged before variable 1\") or give weights of 1 (its survival the raw proportions, case 73: experiments/check1351-p3u-aalen1.txt; R's values change with the marker's scale), D0793 for the Cox weights",
+    reason: "D1527 (r-fails; was UNRESOLVED-Ctd-1): the Cox and Aalen censoring weights of a marker that is constant, of 1e+-300, offset by 1e8 or with an outlier: R's fits stop (\"invalid formula NULL: not a call\", \"missing value where TRUE/FALSE needed\"), warn (\"Loglik converged before variable 1\") or give weights of 1 (its survival the raw proportion: case 5, 0.4915 = 29/59); on the markers times 2^k R gives rStats.js's values (cases 41, 45: experiments/w147/w3/29-timeroc-units.R); D0793 for the Cox weights",
   })),
   ...(["SeSpPPVNPV", "confint.timeROC", "compare.timeROC", "plotAUCcurve"] as const).map((fn) => ({
     fn,
@@ -219,10 +219,10 @@ const KNOWN: KnownFuzz[] = [
     when: (c: FuzzCase) => constantMarker(c),
     reason: "D1362 (NEW-Ctd-4, R inaccurate, degenerate): a constant marker gives AUCs of 0.5 with standard errors of 0 up to rounding, so the band's quantile C.alpha (a maximum of 0/0 ratios) and the intervals are rounding noise in R and in rStats.js",
   })),
-  ...ALL_FNS.map((fn) => ({
+  ...(["SeSpPPVNPV", "confint.timeROC", "plotAUCcurve"] as const).map((fn) => ({
     fn,
     when: (c: FuzzCase) => nums(c.input.T).length <= 5 && (nums(c.input.marker).some(Number.isNaN) || constantMarker(c) || nums(c.input.delta).filter((d) => d === 1).length === 0),
-    reason: "UNRESOLVED-Ctd-2 (1.35.1 P3u, not examined): 4 or 5 subjects with a missing or constant marker or no event of cause 1: R's TP or PPV NA where rStats.js gives 1 or 0, R's intervals for fewer times or none (\"no non-missing arguments to max\"), R's Stats without the counts of the controls",
+    reason: "UNRESOLVED-Ctd-2 (narrowed in 1.47.0: the TP and FP at the bottom cut of an empty group are NaN as R's NA now): 4 or 5 subjects with a missing or constant marker or no event of the cause: R's PPV NA where its TP is NA (no case) though PPV = 0 / (0 + controls positive) = 0 (case 97); with iid R's warnings \"no non-missing arguments to max\" are not given at every time without a case (case 86: rStats.js's rule gives them); R takes case 120 (a cause-2 event after the time) as one without competing risks (its Stats without the counts of the controls); confint and plotAUCcurve give R's intervals for fewer times or none (cases 198, 286); the rules behind these are not determined from R's output",
   })),
 ];
 

@@ -379,6 +379,64 @@
       ]
     },
     {
+      "id": "D1527",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time-dependent ROC (1.19.0)",
+          "`timeROC`, `timeROCConfint`, `timeROCCompare`, `seSpPPVNPV`"
+        ],
+        "ja": [
+          "時間依存 ROC (1.19.0)",
+          "`timeROC`・`timeROCConfint`・`timeROCCompare`・`seSpPPVNPV`"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **timeROC's Cox and Aalen censoring weights with an extreme or constant marker** (`timeROC`, `seSpPPVNPV` with `weighting: \"cox\"` or `\"aalen\"`; 1.47.0): R's censoring models fail there: with markers near 1e−300 coxph warns \"Loglik converged before variable 1; coefficient may be infinite\" and with markers near 1e294 the fit stops (\"missing value where TRUE/FALSE needed\"), where the same markers times 2^k give, without the warning, rStats.js's AUC and survival to all printed digits; with a constant marker (1e8, every value tied) or an offset marker with an outlier the Aalen weights are 1, so that R's survival is the raw proportion alive (0.4915 = 29/59 where the Aalen-weighted survival is 0.6056 and the Kaplan-Meier one 0.6236); with a constant marker the Cox weights often stop (\"invalid formula \"NULL\": not a call\"). rStats.js fits the censoring models on the marker as it is (unit-free). experiments/w147/w3/29-timeroc-units.R.",
+        "ja": "- **極端または一定のマーカーでの timeROC の Cox と Aalen の打ち切りの重み** (`timeROC`・`seSpPPVNPV` の `weighting: \"cox\"` または `\"aalen\"`; 1.47.0): そこでは R の打ち切りのモデルが失敗します。1e−300 付近のマーカーでは coxph が \"Loglik converged before variable 1; coefficient may be infinite\" と警告し、1e294 付近では当てはめが止まります (\"missing value where TRUE/FALSE needed\")。同じマーカーを 2^k 倍すると警告なしに rStats.js の AUC と生存率に全桁で一致します。一定のマーカー (1e8 ですべて同順位) や外れ値のあるずれたマーカーでは Aalen の重みが 1 になり、R の生存率は生存している人の素の割合になります (Aalen の重みつきの生存率 0.6056、Kaplan-Meier の 0.6236 に対し 0.4915 = 29/59)。一定のマーカーでは Cox の重みはしばしば止まります (\"invalid formula \"NULL\": not a call\")。rStats.js は打ち切りのモデルをマーカーのまま当てはめます (単位に依存しない)。experiments/w147/w3/29-timeroc-units.R。"
+      },
+      "functions": [
+        "seSpPPVNPV",
+        "timeROC"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/29-timeroc-units.txt",
+        "test/fuzz1351-tests-Ctdroc.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival",
+        "pkg:timeROC",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:missing",
+        "topic:output",
+        "topic:scale",
+        "topic:ties",
+        "topic:weights"
+      ]
+    },
+    {
       "id": "D0794",
       "kind": "item",
       "section": {

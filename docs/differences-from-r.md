@@ -20,7 +20,7 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (130)
-- [Where R fails and rStats.js returns a value](#r-fails) (403)
+- [Where R fails and rStats.js returns a value](#r-fails) (404)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (231)
 - [Deliberate differences](#design-choice) (636)
 - [Behaviour matched to R](#matched) (60)
@@ -710,6 +710,7 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D1367 | 1.35.1 | survfit's restricted mean with a numeric rmean below the first time | (`survfit`, 1.35.1): survival stops ("Truncation point for the mean time in state is < smallest survival"); rStats.js gives the restricted mean up to it (the area of the curve at 1). | R: survival |
 | D1369 | 1.35.1 | cmprsk's crr on small samples with cengroup | (`crr`, 1.35.1): cmprsk stops ("missing value where TRUE/FALSE needed": cencode 2, failcode 2, maxiter 2); rStats.js fits. | R: cmprsk |
 | D1370 | 1.35.1 | survivalROC where the marker has one value among those at risk | (`survivalROC`, 1.35.1): R stops (error "0"); rStats.js gives the curve. | R: survivalROC |
+| D1527 | 1.47.0 | timeROC's Cox and Aalen censoring weights with an extreme or constant marker | (`timeROC`, `seSpPPVNPV` with `weighting: "cox"` or `"aalen"`; 1.47.0): R's censoring models fail there: with markers near 1e−300 coxph warns "Loglik converged before variable 1; coefficient may be infinite" and with markers near 1e294 the fit stops ("missing value where TRUE/FALSE needed"), where the same markers times 2^k give, without the warning, rStats.js's AUC and survival to all printed digits; with a constant marker (1e8, every value tied) or an offset marker with an outlier the Aalen weights are 1, so that R's survival is the raw proportion alive (0.4915 = 29/59 where the Aalen-weighted survival is 0.6056 and the Kaplan-Meier one 0.6236); with a constant marker the Cox weights often stop ("invalid formula "NULL": not a call"). rStats.js fits the censoring models on the marker as it is (unit-free). experiments/w147/w3/29-timeroc-units.R. | R: survival, timeROC |
 
 <a id="r-fails-meta-analysis"></a>
 

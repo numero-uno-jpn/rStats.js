@@ -440,7 +440,9 @@ function curve(data: Data, at: AtTime, inGroup: (r: number) => boolean, cuts: re
     while (p < idx.length && marker[idx[p]!]! > c) acc += at.w[idx[p++]!]!;
     out.push(acc / tot);
   }
-  out.push(1);
+  // the cut below every marker: 1, or 0/0 (NaN, as timeROC's NA) when the group is empty at that time (no case of
+  // the cause, no control left; 1.47.0, W3 UNRESOLVED-Ctd-2: it was 1 whatever the group)
+  out.push(tot > 0 ? 1 : NaN);
   return out;
 }
 
