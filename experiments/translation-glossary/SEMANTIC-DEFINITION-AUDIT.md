@@ -352,3 +352,14 @@ The glossary previously identified `rSquared` only as the coefficient of determi
 For `LmResult`, R² is model sum of squares divided by model sum of squares plus residual sum of squares. With an intercept, the model sum of squares is the weighted (or unweighted) sum of squared deviations of fitted values from their weighted (or ordinary) mean. Without an intercept, the implementation uses the uncentered sum of squared fitted values. The fit excludes zero-weight rows and applies observation weights when supplied. The glossary now records these distinctions and cautions against assuming that every model family uses the same R² definition.
 
 No locale translations or runtime source changed.
+
+
+## The `scale` label spans distribution and robust-residual scales
+
+The previous glossary definition mentioned a generic measurement scale and a distribution scale parameter. A source scan of model result types shows the active uses are more specific:
+
+- `src/models/survreg.ts`: `SurvregResult.scale` is the scale of each parametric survival/AFT error distribution; stratified fits can have one scale per stratum, and the option can fix it.
+- `src/models/tobit.ts`: `TobitSummaryResult.scale` is the scale parameter inherited from the Tobit error-distribution fit.
+- `src/models/rlm.ts`: `RlmResult.scale` is explicitly the estimated robust residual scale; its estimator may be MAD, Huber, or proposal 2.
+
+The glossary now identifies these producer-specific meanings and removes the unsupported suggestion that this label denotes a nominal/ordinal measurement scale. The shared label does not imply that the underlying parameters or estimators are interchangeable.
