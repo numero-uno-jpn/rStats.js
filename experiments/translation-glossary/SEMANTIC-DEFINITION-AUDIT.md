@@ -524,3 +524,22 @@ The implementation supports a general tested space: `M` spans the space tested, 
 In `aovEz()`, Greenhouse–Geisser and Huynh–Feldt epsilons provide degrees-of-freedom corrections to the univariate repeated-measures F tests. They are not alternative definitions of Mauchly's W and can be computed when the error SSP matrix is singular even when Mauchly's test cannot be computed. The default/reporting path distinguishes these corrections from the sphericity test itself.
 
 Updated the glossary definition and context to state the covariance null, W, the tested contrast-space interpretation, and the role of between-subject groups. No locale values, runtime source, API translations, generated files, or tests changed. The entry remains transcription-only pending independent locale review.
+
+
+## Greenhouse–Geisser and Huynh–Feldt corrections: epsilon and degrees of freedom
+
+A follow-up review of the within-subject correction loop in `src/models/aovEz.ts` specifies the corrections that accompany Mauchly's test. For a within-subject term with p contrast columns, let A be the error cross-product matrix expressed in the term's contrast coordinates, and let d be the between-subject residual degrees of freedom. The implementation computes the Greenhouse–Geisser epsilon as
+
+`epsilon_GG = trace(A)^2 / (p * trace(A^2))`.
+
+When defined, it lies between 1/p and 1 for a positive-semidefinite nonzero A. The univariate F statistic is retained, while both numerator and denominator degrees of freedom are multiplied by epsilon_GG.
+
+The Huynh–Feldt estimate is
+
+`epsilon_HF = ((d + 1) * p * epsilon_GG - 2) / (p * (d - p * epsilon_GG))`.
+
+The p-value calculation caps epsilon_HF at 1. If the denominator condition `d - p * epsilon_GG > 0` fails, the HF epsilon is undefined; selecting the HF correction then falls back to the GG-adjusted degrees of freedom and emits a warning. These epsilons are degrees-of-freedom corrections to the univariate F test, not alternative test statistics or tests of the sphericity null.
+
+The source also distinguishes computability conditions. GG can be defined for a nonzero error matrix even when it is singular; HF additionally requires its denominator condition. Mauchly's W requires a nonsingular error SSP matrix. Thus a singular error matrix can leave epsilon corrections available while making Mauchly's test unavailable. If the error SSP matrix is zero or only at the rounding level of the data, the implementation reports no sphericity corrections and leaves p-values uncorrected. The source warns when an HF epsilon is undefined and when an HF estimate exceeds 1 (the p-value calculation uses 1).
+
+This supplements the Mauchly entry's distinction between testing sphericity and correcting the univariate F approximation. No new locale term was added: the existing glossary has no selected source concept for the `GG eps` and `HF eps` table headings, and no new concept is justified without a separate source-key/inventory review. No locale values or runtime source changed.
