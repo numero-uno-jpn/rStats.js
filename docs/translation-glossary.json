@@ -2839,8 +2839,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A rank-based test of equality of scale/variance across groups that is robust to non-normality.",
-      "context": "Homogeneity of variance across groups.",
+      "definition": "A rank-based Fligner-Killeen test of homogeneity of variances across groups, using deviations from group medians and remaining robust under non-normality.",
+      "context": "Comparing group variances when normality is doubtful.",
       "translations": {
         "en": "Fligner-Killeen test of homogeneity of variances",
         "ja": "分散の均一性の Fligner-Killeen 検定",
@@ -2938,8 +2938,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A two-sample test of stochastic equality/relative effects that does not require equal variances or identical distribution shapes.",
-      "context": "Two independent samples; nonparametric comparison.",
+      "definition": "A two-sample test of the relative effect P(X < Y) + P(X = Y)/2, with null value 1/2. It does not assume equal variances or equal distribution shapes.",
+      "context": "Two independent samples; the estimated relative effect and its interval are reported.",
       "translations": {
         "en": "Brunner-Munzel Test",
         "ja": "Brunner-Munzel 検定",
@@ -3070,8 +3070,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A rank-based test comparing multiple independent groups.",
-      "context": "More than two independent groups.",
+      "definition": "A rank-sum test of the null hypothesis that the distributions are equal across multiple independent groups. A pure location interpretation requires additional assumptions about distribution shapes.",
+      "context": "More than two independent groups; rank-based omnibus comparison.",
       "translations": {
         "en": "Kruskal-Wallis rank sum test",
         "ja": "Kruskal-Wallis の順位和検定",
@@ -3103,8 +3103,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A rank-based test for differences among related treatments or conditions across blocks/subjects.",
-      "context": "Blocked or repeated-measures design.",
+      "definition": "A rank-based test of treatment/condition effects in an unreplicated complete-block design, with blocks representing matched subjects or experimental units.",
+      "context": "Repeated or blocked design with one observation per treatment-condition-by-block cell.",
       "translations": {
         "en": "Friedman rank sum test",
         "ja": "Friedman の順位和検定",
@@ -3136,8 +3136,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A rank-based test for an ordered trend across multiple independent groups.",
-      "context": "Ordered group alternatives.",
+      "definition": "A rank-based test of the null hypothesis that group distributions are equal against an ordered alternative across multiple independent groups.",
+      "context": "Independent groups with a prespecified ordering; the alternative is increasing or decreasing across that order.",
       "translations": {
         "en": "Jonckheere-Terpstra test",
         "ja": "Jonckheere-Terpstra 検定",
@@ -3235,8 +3235,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A Pearson chi-squared test for categorical count data; the specific null hypothesis depends on the table/design.",
-      "context": "Contingency tables and goodness-of-fit tests.",
+      "definition": "Pearson's chi-squared test using count data: a goodness-of-fit test for a vector of counts, or a test of independence for a contingency table.",
+      "context": "Categorical count data; the null hypothesis depends on whether the input is a count vector or a contingency table.",
       "translations": {
         "en": "Pearson's Chi-squared test",
         "ja": "Pearson のカイ二乗検定",
@@ -3268,8 +3268,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "An exact conditional test for association in categorical count data.",
-      "context": "Contingency-table analysis.",
+      "definition": "An exact conditional test of association in categorical count data, conditioning on the table margins under the null hypothesis.",
+      "context": "Contingency-table analysis; for 2-by-2 tables the odds ratio and one-/two-sided alternatives are also reported.",
       "translations": {
         "en": "Fisher's Exact Test for Count Data",
         "ja": "Fisher の正確検定 (度数データ)",
@@ -3334,8 +3334,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A test of marginal homogeneity for paired binary outcomes, based on discordant pairs.",
-      "context": "Paired binary data.",
+      "definition": "A chi-squared test of symmetry of the off-diagonal counts in a square table, commonly used to test marginal homogeneity for paired categorical outcomes.",
+      "context": "Paired classifications or matched observations in a square contingency table.",
       "translations": {
         "en": "McNemar's Chi-squared test",
         "ja": "McNemar のカイ二乗検定",
@@ -3367,8 +3367,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A test comparing related binary outcomes across more than two conditions or treatments.",
-      "context": "Repeated or matched binary outcomes.",
+      "definition": "A test of equal binary-response probabilities across conditions in an unreplicated complete-block design; it is the Friedman rank test applied to a 0/1 response matrix.",
+      "context": "Repeated or matched binary outcomes, with one binary response per condition and block/subject.",
       "translations": {
         "en": "Cochran's Q test",
         "ja": "Cochran の Q 検定",
@@ -3731,8 +3731,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A chi-square goodness-of-fit test for normality based on grouped frequency counts.",
-      "context": "Normality assessment.",
+      "definition": "A chi-squared goodness-of-fit test for normality using classes with equal probability under the fitted normal distribution.",
+      "context": "Normality assessment from grouped sample frequencies.",
       "translations": {
         "en": "Pearson chi-square normality test",
         "ja": "Pearson のカイ二乗正規性検定",
@@ -3896,8 +3896,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A test of marginal homogeneity for paired multinomial outcomes in a square contingency table.",
-      "context": "Paired categorical outcomes with more than two categories.",
+      "definition": "A test of marginal homogeneity for paired classifications into the same multiple categories, based on differences between row and column marginal totals.",
+      "context": "Paired multinomial outcomes in a square contingency table; the 2-by-2 case reduces to McNemar's test without continuity correction.",
       "translations": {
         "en": "Stuart-Maxwell test",
         "ja": "Stuart-Maxwell 検定",
@@ -3929,8 +3929,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A test for linear association or trend between two ordinal categorical variables.",
-      "context": "Ordinal contingency tables.",
+      "definition": "A test for linear-by-linear association between two ordered categorical variables in a contingency table.",
+      "context": "Ordinal-by-ordinal contingency tables; tests an ordered association rather than arbitrary nominal dependence.",
       "translations": {
         "en": "Linear-by-Linear Association Test",
         "ja": "線形と線形の連関の検定",
