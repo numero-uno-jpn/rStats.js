@@ -1,0 +1,24 @@
+lm       slopes from the coefficients: 0.1900822039 0.4921219954
+   offset none  trend 0.1900822039 0.4921219954
+   offset 0     trend 0.1900822039 0.4921219954
+   offset 0.5   trend 0.6900822039 0.9921219954
+   offset 1     trend 1.190082204 1.492121995
+   offset -2    trend -1.809917796 -1.507878005
+lmoff    slopes from the coefficients: 0.1778939858 0.5473311412
+   offset none  trend 0.1778939858 0.5473311412
+   offset 0     trend 0.1778939858 0.5473311412
+   offset 0.5   trend 0.6778939858 1.0473311412
+   offset 1     trend 1.177893986 1.547331141
+   offset -2    trend -1.822106014 -1.452668859
+pois     slopes from the coefficients: 0.121376799 0.266589416
+   offset none  trend 0.121376799 0.266589416
+   offset 0     trend 0.121376799 0.266589416
+   offset 0.5   trend 0.621376799 0.766589416
+   offset 1     trend 1.121376799 1.266589416
+   offset -2    trend -1.878623201 -1.733410584
+poisoff  slopes from the coefficients: 0.1063198187 0.2955100510
+   offset none  trend 0.1063198187 0.2955100510
+   offset 0     trend 0.1063198187 0.2955100510
+   offset 0.5   trend 0.6063198187 0.7955100510
+   offset 1     trend 1.106319819 1.295510051
+   offset -2    trend -1.893680181 -1.704489949

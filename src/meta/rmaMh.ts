@@ -213,8 +213,13 @@ function prepare(measure: RmaMhMeasure | "PETO", options: RmaMhOptions) {
   } else {
     if (options.ai === undefined || options.ci === undefined) throw new TypeError("missing required arguments (ai, bi, ci and di, or ai, ci, n1i and n2i)");
     a = Array.from(options.ai, Number); c = Array.from(options.ci, Number);
-    if (options.bi !== undefined && options.di !== undefined) { b = Array.from(options.bi, Number); d = Array.from(options.di, Number); }
-    else if (options.n1i !== undefined && options.n2i !== undefined) { b = Array.from(options.n1i, (n, i) => Number(n) - a[i]!); d = Array.from(options.n2i, (n, i) => Number(n) - c[i]!); }
+    // (each group's non-events or its size, independently: bi with n2i as metafor; 1.47.0 W4, fuzz1351-gaps-meta: the
+    // mixed forms were an error)
+    if (options.bi !== undefined) b = Array.from(options.bi, Number);
+    else if (options.n1i !== undefined) b = Array.from(options.n1i, (n, i) => Number(n) - a[i]!);
+    else throw new TypeError("missing required arguments (ai, bi, ci and di, or ai, ci, n1i and n2i)");
+    if (options.di !== undefined) d = Array.from(options.di, Number);
+    else if (options.n2i !== undefined) d = Array.from(options.n2i, (n, i) => Number(n) - c[i]!);
     else throw new TypeError("missing required arguments (ai, bi, ci and di, or ai, ci, n1i and n2i)");
   }
   const kAll = a.length;

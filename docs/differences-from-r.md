@@ -19,13 +19,13 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (131)
-- [Where R fails and rStats.js returns a value](#r-fails) (404)
+- [Where R is in error](#r-bug) (132)
+- [Where R fails and rStats.js returns a value](#r-fails) (405)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (232)
-- [Deliberate differences](#design-choice) (642)
+- [Deliberate differences](#design-choice) (647)
 - [Behaviour matched to R](#matched) (61)
-- [Not supported](#unsupported) (34)
-- [Notes](#note) (33)
+- [Not supported](#unsupported) (35)
+- [Notes](#note) (34)
 - [Appendix A: notes and references](#appendix-a)
 - [Appendix B: examples](#appendix-b)
 
@@ -213,6 +213,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
 | D0845 | 1.24.0 | mvt for equivalence tests uses the correlation of the statistics | (R's error not imitated). With `delta` and `side` 0 the statistics are (\|Q − θ₀\| − δ)/SE; near the boundary they behave as s_j (Q_j − θ_j)/SE_j, s_j the sign of Q_j − θ₀, so their correlation is s_i s_j ρ_ij. R uses ρ_ij, the correlation of the estimates; when ρ_ij > 0 and the signs differ this makes its adjusted p values too small (the familywise error rate is not controlled). The two agree when the estimates have one sign (two contrasts of opposite signs: 0.0027574 in R, 0.0025922 in rStats.js). The signs are those of the estimates (a plug-in): near θ₀ they can change with the data, and the p values with them. | R: equivalence; error of R: confirmed; reports: R003 |
+| D1538 | 1.47.0 | emtrends with emmeans' offset argument | (`emtrends`; 1.47.0): emmeans adds the value of `offset` to the trends (for an lm, a poisson glm, with or without an offset term: the slope plus 0.5 for `offset = 0.5`, plus 1 for 1, minus 2 for −2; experiments/w147/w4/11-emtrends-offset.txt). A trend is a derivative, which a constant offset does not change: rStats.js gives the slope whatever the offset. | R: emmeans; error of R: suspected |
 
 <a id="r-bug-multivariate-analysis"></a>
 
@@ -750,6 +751,7 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D1112 | 1.35.1 | joint tests by a factor of a fit with an empty cell and a covariate at 1e300 | (`jointTests`, 1.35.1): emmeans' joint_tests(by = "B") stops ("factor level [2] is duplicated"); rStats.js gives the table. | R: emmeans |
 | D1114 | 1.35.1 | Counterfactual means of a fit with non-estimable combinations | : R gives NA for every mean and contrast of the grid (the regrid of a grid with an NA row, as D1040), with asymptotic columns; rStats.js gives the estimable ones. | R: base R |
 | D1229 | 1.35.1 | Counterfactual means of an lmer fit | (`emmeans` with counterfactuals, 1.35.1): emmeans stops ("argument \"options\" is missing, with no default"); rStats.js gives them. | R: emmeans |
+| D1544 | 1.47.0 | emmeans' joint_tests stops where jointTests tests | : with `regrid` (any transformation) and with the ordinal probability modes (cum.prob, exc.prob, prob, mean.class) R stops with "numbers of columns of arguments do not match", with `nesting` given with "Nonexistent variables specified in 'nesting'"; rStats.js tests the terms. experiments/fuzz1351-gaps-emm.R. | R: emmeans, ordinal |
 
 <a id="r-fails-causal-inference"></a>
 
@@ -1848,6 +1850,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1498 | 1.47.0 | meta's notes on a missing value | (`metacont`, `metamean`; 1.47.0): meta's notes count a missing sample size as a non-positive one ("Note, studies with non-positive values for n.e and / or n.c get no weight in meta-analysis.", "Studies with non-positive sample size get no weight in meta-analysis.") and a missing mean with sm "ROM" or "MLN" as a non-positive mean ("Note, studies with negative or zero means get no weight in meta-analysis.", "Studies with negative or zero mean get no weight in meta-analysis."). rStats.js gives no note for a missing value: `dataUsage` records the study as missing in its variable. experiments/w147/w1num2/01-meta-missing.R. | R: meta |
 | D1501 | 1.47.0 | metamean with sm "MLN" and a mean of 0 | (`metamean`; 1.47.0 check): meta counts the study in k (k = 4 of 4) with TE -Inf and weight 0; rStats.js leaves it out (k = 3, `dataUsage` reason nonFinite for TE and seTE). The pooled values are the same: metamean(n = c(10, 12, 15, 9), mean = c(2.1, 0, 3.4, 2.8), sd = c(1, 0.8, 1.2, 1.1), sm = "MLN") gives TE.common 1.0776058 and TE.random 1.0181601 in both (rStats.js 1.0776058027967745 and 1.018160145448533). experiments/w147/w1/01-batch.R. | R: meta |
 | D1533 | 1.47.0 | netmeta's Q.inconsistency with a multi-arm study whose contrasts do not close | (`netmeta`, `decompDesign`; 1.47.0): where a three-arm study's contrasts are inconsistent within `tol.multiarm` (A−B 0.373, A−C 0.634, B−C 0.262, case 130), R's Q.inconsistency is the between-designs Q with the study's contrasts closed on its alphabetically first treatment (B−C replaced by (A−C) − (A−B)): it changes with the treatments' names (2.145476 as recorded, 2.140823 with A renamed Z) and Q.heterogeneity + Q.inconsistency is not Q (2.145494 = Q − Q.heterogeneity). rStats.js's Q.inconsistency is Q − Q.heterogeneity, which does not depend on the names. experiments/w147/w3/32-netmeta-qinc.R. | R: netmeta |
+| D1546 | 1.47.0 | netmeta's reference group when none is given | (`netmeta`; 1.47.0): netmeta stores the first treatment (in its order of the treatments) as `reference.group`; rStats.js's `referenceGroup` stays null (none given). A reference given is matched as netmeta matches it. | R: netmeta |
 
 <a id="design-choice-estimated-marginal-means"></a>
 
@@ -1870,6 +1873,10 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1045 | 1.35.0 | sigma of contrasts and regridded grids; multLevs | : as R, contrasts and regridded grids have no sigma (a bias adjustment of their back-transformation needs one given). `multLevs` together with `multName` is an error (R renames the first factor, although its help page says `mult.levs` is then ignored); a factor of `multLevs` named as a model variable is an error (R: an empty grid), and so are repeated levels. | R: emmeans |
 | D1110 | 1.35.1 | emmeans with a covariate at 1e8 + x | (1.35.1; a limitation): the grid's covariance is held as an explicit matrix whose entries are 1e16 times the variances of the means, so l'Vl cancels and the standard errors keep only a few digits (in R too, whose lm and glm lose digits there, D0121, D0122, D0839), and rows whose covariate is nearly aliased with the intercept (a relative spread of 2e-8) are not estimable in rStats.js's check. | R: emmeans |
 | D1228 | 1.35.1 | emmeans and emmip options that do not apply | (`emmeans`, `emmipData`; 1.35.1): rStats.js stops on options that do not apply to the fit (mode and rescale but for ordinal fits, multLevs and multName but for multivariate responses, counterfactuals of ordinal or multivariate fits or with nuisance, nesting or regrid) and on a nuisance factor that the formula or by names; emmeans ignores or combines them. rStats.js takes regrid "identity", which emmeans 2.0.4 refuses. | Plot data; R: emmeans, ordinal |
+| D1539 | 1.47.0 | reverse in contrast with pairwise and revpairwise | (`contrast`; 1.47.0): rStats.js reverses the pairwise differences (as `pairs(reverse = TRUE)` does); emmeans' `contrast(method = "pairwise", reverse = TRUE)` ignores `reverse` (pairwise.emmc and revpairwise.emmc take none), also in interaction contrasts. For trt.vs.ctrl, trt.vs.ctrl1, trt.vs.ctrlk, dunnett, consec and mean_chg, `reverse` is emmeans' since 1.47.0 (the control minus each treatment, each level minus the next, the mean changes negated; it was ignored), and eff, del.eff, poly and identity ignore it as emmeans. experiments/w147/w4/10-contrast-reverse.txt. | R: emmeans |
+| D1540 | 1.47.0 | regrid "identity" | (`regrid`, and the `regrid` option of `emmeans`, `refGrid`, `jointTests`; 1.47.0): rStats.js takes "identity" as another name of "response"; emmeans has no "identity" among its transformations and stops ("'arg' should be one of ..."). | R: emmeans |
+| D1542 | 1.47.0 | The df of a joint test | (`emmTest` with `joint: true` and `df`; 1.47.0): rStats.js uses the given df as the denominator df of the joint F test; emmeans' `test(joint = TRUE, df = )` ignores it (the model's df). Since 1.47.0 a group with non-estimable rows is tested on its estimable part with the note "e", as emmeans (it was NaN with the note "nonEst"). | R: emmeans |
+| D1545 | 1.47.0 | The static offset of a reference grid | (`refGrid` of a glm with an `offset` argument; 1.47.0): R's summary of the grid has a column `.static.offset.`; rStats.js's summary does not (its predictions include the offset, as R's). | R: emmeans |
 
 <a id="design-choice-causal-inference"></a>
 
@@ -2368,6 +2375,7 @@ Features of R that rStats.js does not offer.
 | D1111 | 1.35.1 | emmeans of a multivariate lm with fewer residual degrees of freedom than responses | : rStats.js's multivariate fit is manova's, which needs residuals of full rank; R's lm(cbind()) gives the grid. | R: emmeans |
 | D1113 | 1.35.1 | joint tests with by where the empty cells nest a factor in the by variable | (`jointTests`, 1.35.1): rStats.js stops ("'by' is not supported with nested factors"); R gives the table. | R: base R |
 | D1230 | 1.35.1 | A covariate kept as a factor that is nested in the other factors | (`emmeans` with covKeep, 1.35.1): emmeans detects that x is nested in A:B (each value in one cell) and averages over each cell's own values; rStats.js averages over all values (3.1946 against 3.1453). | R: emmeans |
+| D1541 | 1.47.0 | Not supported in the contrasts and trends | (1.47.0; an error, not a result): `contrast`'s and `pairs`' `simple = "each"` (and `"all"`; before 1.47.0 an empty table), `exclude` and `include` with interaction contrasts, `emtrends`' trends of the ordinal probability modes (cum.prob, exc.prob, prob, mean.class) and of a clm with a scale model (before 1.47.0 trends of 0), and `emtrends`' `regrid` other than "response". emmeans gives all of them. experiments/fuzz1351-gaps-emm.R. | R: emmeans, ordinal |
 
 <a id="unsupported-causal-inference"></a>
 
@@ -2531,6 +2539,14 @@ Background, not a difference by itself.
 | D1345 | 1.35.1 | rma.mv fits that the data do not determine | (`rmaMv`, `profileRmaMv`, `confintRmaMv`; 1.35.1): with two inner terms on the same studies the likelihood is flat in the split between them (the same log-likelihood for rho from −0.9 to 0.276), so the estimates and intervals are each optimiser's; and with an outlier the likelihood of a CS model can rise sharply near rho = −1/(J − 1) above the maximum both fits reach (both are the same local maximum), so the refits of the profile reach that ridge or not and the upper bounds differ. |  |
 | D1349 | 1.35.1 | netleague's −0.00 | (`netleague`, 1.35.1): an estimate that rounds to 0 is "-0.00" in one and "0.00" in the other (the sign of a difference near 1e-17). |  |
 | D1519 | 1.47.0 | rma.mv with fixed components far above the sampling variances | (`rmaMv`; 1.47.0): with sampling variances 2^−40 times smaller than fixed components (σ² of 0.05 to 2 on estimates of 1e−7 and variances of 1e−14, <code>~ 1 &#124; study</code> or a known correlation matrix), M = V + Z G Z′ is near the rank of Z G Z′ (condition number about 1e15), and the standard errors and log-likelihoods are rounding noise in both: in exact rational arithmetic the standard error is 0.7071068 (R 0.7068480, rStats.js 0.7074091) and the ML log-likelihood 105.27277 (R 105.27046, rStats.js 105.26752); with a correlation matrix 0.1839555 (R 0.1839603, rStats.js 0.1839661). Neither is right to more than 3 or 4 digits there. experiments/w147/w3/c19-metamv-exact.py. |  |
+
+<a id="note-estimated-marginal-means"></a>
+
+### Estimated marginal means
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D1543 | 1.47.0 | The class probabilities averaged over the classes | (`emmeans` of an ordinal fit with `mode: "prob"`; 1.47.0): their mean is 1/K exactly, and its standard error is rounding residue: R gives 0, rStats.js about 1e-10, or NaN where the residue is negative. | R: emmeans, ordinal |
 
 <a id="note-causal-inference"></a>
 

@@ -20,13 +20,13 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (131)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (404)
+- [R の誤り](#r-bug) (132)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (405)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (232)
-- [意図的な違い](#design-choice) (642)
+- [意図的な違い](#design-choice) (647)
 - [R に合わせた挙動](#matched) (61)
-- [対応していないもの](#unsupported) (34)
-- [補足](#note) (33)
+- [対応していないもの](#unsupported) (35)
+- [補足](#note) (34)
 - [付録 A: 補足と参照](#appendix-a)
 - [付録 B: 例](#appendix-b)
 
@@ -214,6 +214,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D0845 | 1.24.0 | 同等性の検定の mvt は統計量の相関を使います | (R の誤りは模倣しません)。`delta` と `side` 0 の統計量は (\|Q − θ₀\| − δ)/SE で、境界の近くでは s_j (Q_j − θ_j)/SE_j (s_j は Q_j − θ₀ の符号) のようにふるまうので、相関は s_i s_j ρ_ij です。R は推定値の相関ρ_ij を使い、ρ_ij > 0 で符号が違うときに調整した p 値が小さくなりすぎます (族ごとの第一種の過誤率を守れません)。推定値の符号がそろっていれば同じです (符号の違う 2 つの対比で R は 0.0027574、rStats.js は 0.0025922)。符号は推定値のもので (プラグイン)、θ₀ の近くではデータで変わり、p 値もそれに伴って変わります。 | R: equivalence; R の誤り: 確定; 報告: R003 |
+| D1538 | 1.47.0 | emmeans の offset 引数を付けた emtrends | (`emtrends`; 1.47.0): emmeans は `offset` の値を傾きに足します (lm でも poisson の glm でも、offset の項の有無にかかわらず、`offset = 0.5` で傾き + 0.5、1 で + 1、−2 で − 2。experiments/w147/w4/11-emtrends-offset.txt)。傾きは微分なので一定の offset では変わりません。rStats.js は offset にかかわらず傾きを返します。 | R: emmeans; R の誤り: 疑い |
 
 <a id="r-bug-multivariate-analysis"></a>
 
@@ -751,6 +752,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1112 | 1.35.1 | 空のセルがあり共変量が 1e300 の当てはめの因子ごとの同時検定 | (`jointTests`, 1.35.1): emmeans の joint_tests(by = "B") は停止します ("factor level [2] is duplicated")。rStats.js は表を返します。 | R: emmeans |
 | D1114 | 1.35.1 | 推定できない組み合わせがある当てはめの反事実の平均 | : R はグリッドのすべての平均と対比に NA を返し (NA の行があるグリッドの regrid。D1040 と同じ)、漸近の列があります。rStats.js は推定可能なものを返します。 | R: R 本体 |
 | D1229 | 1.35.1 | lmer の当てはめの反事実の平均 | (counterfactuals を指定する `emmeans`, 1.35.1): emmeans は停止します ("argument \"options\" is missing, with no default")。rStats.js は返します。 | R: emmeans |
+| D1544 | 1.47.0 | jointTests が検定するところで emmeans の joint_tests が止まる | : `regrid` (どの変換でも) と順序のある応答の確率のモード (cum.prob・exc.prob・prob・mean.class) で R は "numbers of columns of arguments do not match"、`nesting` を与えると "Nonexistent variables specified in 'nesting'" で止まります。rStats.js は項を検定します。experiments/fuzz1351-gaps-emm.R。 | R: emmeans, ordinal |
 
 <a id="r-fails-causal-inference"></a>
 
@@ -1849,6 +1851,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1498 | 1.47.0 | 欠測値についての meta の注記 | (`metacont`・`metamean`、1.47.0): meta の注記は欠測の標本の大きさを正でない値として数え ("Note, studies with non-positive values for n.e and / or n.c get no weight in meta-analysis."、"Studies with non-positive sample size get no weight in meta-analysis.")、sm が "ROM" や "MLN" のときの欠測の平均を正でない平均として数えます ("Note, studies with negative or zero means get no weight in meta-analysis."、"Studies with negative or zero mean get no weight in meta-analysis.")。rStats.js は欠測値には注記を出さず、`dataUsage` がその研究を変数ごとに欠測として記録します。experiments/w147/w1num2/01-meta-missing.R。 | R: meta |
 | D1501 | 1.47.0 | sm "MLN" で平均が 0 の metamean | (`metamean`、1.47.0 の確認): meta はその研究を k に数え (4 つ中 k = 4)、TE は -Inf、重みは 0 です。rStats.js はその研究を除きます (k = 3、`dataUsage` の理由は TE と seTE の nonFinite)。統合の値は同じです: metamean(n = c(10, 12, 15, 9), mean = c(2.1, 0, 3.4, 2.8), sd = c(1, 0.8, 1.2, 1.1), sm = "MLN") の TE.common は 1.0776058、TE.random は 1.0181601 で、どちらも同じです (rStats.js は 1.0776058027967745 と 1.018160145448533)。experiments/w147/w1/01-batch.R。 | R: meta |
 | D1533 | 1.47.0 | 対比が閉じない多群試験での netmeta の Q.inconsistency | (`netmeta`・`decompDesign`; 1.47.0): 3 群試験の対比が `tol.multiarm` の範囲で整合しないとき (A−B 0.373、A−C 0.634、B−C 0.262、case 130)、R の Q.inconsistency は、その試験の対比をアルファベット順で最初の治療を基準に閉じた (B−C を (A−C) − (A−B) に置き換えた) デザイン間の Q です。治療の名前で値が変わり (記録のまま 2.145476、A を Z に改名すると 2.140823)、Q.heterogeneity + Q.inconsistency は Q になりません (Q − Q.heterogeneity は 2.145494)。rStats.js の Q.inconsistency は Q − Q.heterogeneity で、名前によりません。experiments/w147/w3/32-netmeta-qinc.R。 | R: netmeta |
+| D1546 | 1.47.0 | 基準の群を与えないときの netmeta | (`netmeta`; 1.47.0): netmeta は (処理の順で) 最初の処理を `reference.group` に入れます。rStats.js の `referenceGroup` は null (与えられていない) のままです。与えた基準は netmeta と同じ規則で処理に対応させます。 | R: netmeta |
 
 <a id="design-choice-estimated-marginal-means"></a>
 
@@ -1871,6 +1874,10 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1045 | 1.35.0 | 対比と regrid の sigma、multLevs | : R と同じく、対比と regrid したグリッドは sigma を持ちません (その逆変換の偏りの補正には sigma を与えます)。`multLevs` と `multName` の併用はエラーです (R はヘルプに反して最初の因子の名前を変えます)。モデルの変数と同じ名前の `multLevs` の因子もエラー (R は空のグリッド)、重複した水準もエラーです。 | R: emmeans |
 | D1110 | 1.35.1 | 共変量が 1e8 + x の emmeans | (1.35.1; 制限事項): グリッドの共分散は、成分が平均の分散の 1e16 倍の明示的な行列で保持されるので、l'Vl が桁落ちし、標準誤差は数桁しか保てません (R でも同じで、その lm と glm はそこで桁を失います。D0121、D0122、D0839)。共変量が切片とほぼ別名になる行 (相対的な広がり 2e-8) は、rStats.js の検査では推定できません。 | R: emmeans |
 | D1228 | 1.35.1 | 適用されない emmeans と emmip のオプション | (`emmeans`、`emmipData`; 1.35.1): rStats.js は、当てはめに適用されないオプション (順序の当てはめ以外での mode と rescale、多変量の応答以外での multLevs と multName、順序または多変量の当てはめ、あるいは nuisance、nesting、regrid を伴う counterfactuals) と、式または by が挙げる nuisance 因子で停止します。emmeans はそれらを無視するか組み合わせます。rStats.js は regrid "identity" を受け付けますが、emmeans 2.0.4 は拒否します。 | 描画用のデータ; R: emmeans, ordinal |
+| D1539 | 1.47.0 | pairwise と revpairwise の contrast での reverse | (`contrast`; 1.47.0): rStats.js は対ごとの差を (`pairs(reverse = TRUE)` と同じく) 逆にします。emmeans の `contrast(method = "pairwise", reverse = TRUE)` は `reverse` を無視します (pairwise.emmc と revpairwise.emmc は受け取らない)。交互作用の対比でも同じです。trt.vs.ctrl・trt.vs.ctrl1・trt.vs.ctrlk・dunnett・consec・mean_chg の `reverse` は 1.47.0 から emmeans と同じです (対照 − 各処理、各水準 − 次の水準、平均の変化の符号を逆に。以前は無視していました)。eff・del.eff・poly・identity は emmeans と同じく無視します。experiments/w147/w4/10-contrast-reverse.txt。 | R: emmeans |
+| D1540 | 1.47.0 | regrid の "identity" | (`regrid`、`emmeans`・`refGrid`・`jointTests` の `regrid`; 1.47.0): rStats.js は "identity" を "response" の別名として受け取ります。emmeans の変換に "identity" はなく、エラーで止まります ("'arg' should be one of ...")。 | R: emmeans |
+| D1542 | 1.47.0 | 同時検定の自由度 | (`joint: true` と `df` を付けた `emmTest`; 1.47.0): rStats.js は与えた df を同時 F 検定の分母の自由度にします。emmeans の `test(joint = TRUE, df = )` はそれを無視します (モデルの自由度)。1.47.0 から、推定できない行を含む群は emmeans と同じく推定できる部分で検定し、注 "e" を付けます (以前は NaN と注 "nonEst")。 | R: emmeans |
+| D1545 | 1.47.0 | 参照グリッドの固定の offset | (`offset` 引数を付けた glm の `refGrid`; 1.47.0): R のグリッドの summary には `.static.offset.` の列がありますが、rStats.js の summary にはありません (予測値は R と同じく offset を含みます)。 | R: emmeans |
 
 <a id="design-choice-causal-inference"></a>
 
@@ -2369,6 +2376,7 @@ rStats.js にない R の機能。
 | D1111 | 1.35.1 | 応答の数より残差の自由度が少ない多変量 lm の emmeans | : rStats.js の多変量の当てはめは manova のもので、フルランクの残差が必要です。R の lm(cbind()) はグリッドを返します。 | R: emmeans |
 | D1113 | 1.35.1 | 空のセルによって by 変数の中に因子が入れ子になる場合の by つきの同時検定 | (`jointTests`, 1.35.1): rStats.js は停止します ("'by' is not supported with nested factors")。R は表を返します。 | R: R 本体 |
 | D1230 | 1.35.1 | ほかの因子の中に入れ子になった因子として保持された共変量 | (covKeep を指定する `emmeans`, 1.35.1): emmeans は x が A:B に入れ子になっている (各値が 1 つのセルにある) ことを検出し、各セル自身の値で平均します。rStats.js はすべての値で平均します (3.1453 に対して 3.1946)。 | R: emmeans |
+| D1541 | 1.47.0 | 対比と傾きで使えないもの | (1.47.0; 結果ではなくエラー): `contrast` と `pairs` の `simple = "each"` (と `"all"`。1.47.0 より前は空の表)、交互作用の対比での `exclude`・`include`、順序のある応答の確率のモード (cum.prob・exc.prob・prob・mean.class) と尺度のモデルのある clm での `emtrends` の傾き (1.47.0 より前は 0 の傾き)、`emtrends` の "response" 以外の `regrid`。emmeans はどれも結果を返します。experiments/fuzz1351-gaps-emm.R。 | R: emmeans, ordinal |
 
 <a id="unsupported-causal-inference"></a>
 
@@ -2532,6 +2540,14 @@ rStats.js にない R の機能。
 | D1345 | 1.35.1 | データで定まらない rma.mv の当てはめ | (`rmaMv`、`profileRmaMv`、`confintRmaMv`; 1.35.1): 同じ研究に 2 つの内側の項があると、尤度はそれらの間の分割について平坦になり (rho が −0.9 から 0.276 まで同じ対数尤度)、推定値と区間は各最適化のものです。外れ値があると、CS モデルの尤度は rho = −1/(J − 1) 付近で、両方の当てはめが達する最大値より急に上がることがあり (両方とも同じ局所最大)、プロファイルの再当てはめがその尾根に達するかどうかで上限が異なります。 |  |
 | D1349 | 1.35.1 | netleague の −0.00 | (`netleague`, 1.35.1): 0 に丸められる推定値は、一方では "-0.00"、他方では "0.00" です (1e-17 付近の差の符号)。 |  |
 | D1519 | 1.47.0 | 標本分散よりはるかに大きな固定成分の rma.mv | (`rmaMv`; 1.47.0): 標本分散が固定成分の 2^−40 倍のとき (推定値 1e−7・分散 1e−14 に σ² 0.05〜2、<code>~ 1 &#124; study</code> または既知の相関行列)、M = V + Z G Z′ は Z G Z′ の階数に近く (条件数は約 1e15)、標準誤差と対数尤度は両方とも丸めの雑音です。厳密な有理数の計算では標準誤差は 0.7071068 (R 0.7068480、rStats.js 0.7074091)、ML の対数尤度は 105.27277 (R 105.27046、rStats.js 105.26752)、相関行列の例では 0.1839555 (R 0.1839603、rStats.js 0.1839661) です。そこではどちらも 3〜4 桁より先は正しくありません。experiments/w147/w3/c19-metamv-exact.py。 |  |
+
+<a id="note-estimated-marginal-means"></a>
+
+### 推定周辺平均
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D1543 | 1.47.0 | クラスで平均したクラスの確率 | (`mode: "prob"` の順序のある当てはめの `emmeans`; 1.47.0): その平均はちょうど 1/K で、標準誤差は丸めの残りです。R は 0、rStats.js は 1e-10 程度か、残りが負のとき NaN です。 | R: emmeans, ordinal |
 
 <a id="note-causal-inference"></a>
 

@@ -131,3 +131,95 @@ The 502 items by function and where they go (the experiment, or an exemption wit
   - survregPredict with newOffset: R's predict.survreg with newdata leaves the offset out: D0656 (known).
 - Exempt: survfitCoxph's confLevel (the Cox fit's exp(coef) intervals, no effect on the curves; R has none) and
   survreg's confLevel (rStats.js's own, not used by the fit).
+
+## 6. meta (2026-12-18)
+
+- 08a-help-meta.R: the help pages (metainf and metacum take the settings of the meta object, their `...` ignored;
+  trimfill's default method takes method.tau and the levels; metabias's default test is Harbord for the odds ratio of a
+  binary outcome, Egger otherwise; rma.uni's control: tau2.init, threshold, maxiter, stepadj for Fisher scoring,
+  tol and tau2.max for PM, PMM and GENQM).
+- fuzz1351-gaps-meta (559 cases, 21 min in R; the first run stopped at netmeta, a sample size below 0 in the
+  experiment, fixed): metainf and metacum (R: the settings in metagen; rStats.js: its options of the steps on a
+  default metagen fit), trimfill's default method with n.iter.max, metabias of a metabin fit with the counts,
+  null.effect of metaprop, metamean and metarate, netmeta's reference.group (B, lower case, C, "", Z), rma's control,
+  rma.mh and rma.peto with n1i, n2i (also mixed with bi, di), slab, rma.mv with three random terms (~ 1 | esid,
+  ~ inner | study, ~ inner2 | lab: sigma2, tau2 and rho, gamma2 and phi) with btt, slab and control, predict.rma's
+  predtype "default", ranktest's sei, regtest's predictors, ret.fit and level.
+- Fixed in src: rmaMh and rmaPeto take bi or n1i and di or n2i independently (the mixed forms were an error);
+  rma's EB no longer bounds its root search by control.tau2Max (NaN where the root lay beyond; metafor's EB is Fisher
+  scoring, tau2.max is PM's); metabias's default test is Harbord where counts are given and m.sm is "OR", as meta
+  (Egger always before).
+- Known: the differences of metainf, metacum, trimfill, null.effect, predict.rma and regtest come only with the
+  iterative estimators (REML, ML, EB, PM): counted by estimator, DL, HE, HS and SJ never differ (D0806, D0666, D0829:
+  meta passes no tight control here; fuzz135-meta did). rma.mv: nlminb's non-convergence (D1340) and its early stops
+  (D0874). netmeta stores the first treatment as reference.group when none is given: new D1546 (design-choice).
+- UNRESOLVED-W4-7 (1 experiment): trimfill stopped by n.iter.max = 1: the filled studies differ (the converged ones
+  agree).
+
+## 7. emm (2026-12-18)
+
+- 09a-help-emmeans.R, 10a-help-contrast-methods.R: ref_grid's arguments (mult.names, cov.keep as names or numbers,
+  nuisance and wt.nuis, counterfactuals), the contrast methods' arguments (reverse only for tukey, trt.vs.ctrl and
+  its variants, consec, mean_chg).
+- fuzz1351-gaps-emm (1920 cases, 12 min in R, run twice: the first lacked the offset column of the fits with an offset
+  argument and B of the scale models): emmeans, emtrends, ref_grid and joint_tests on lm (cov.reduce, cov.keep, at,
+  df, nuisance, wt.nuis, by, weights, counterfactuals, sigma and bias.adjust), poisson glm with an offset term or
+  argument (offset), binomial and poisson glm (regrid, type), manova (mult.names, mult.levs), a nested factor
+  (nesting as a string or a record), clm with and without a scale model (every mode, rescale), lmer (lmer.df);
+  contrast and pairs (interaction with every method, by, simple, exclude, include, reverse, adjust, ref), summary,
+  confint and test (every spelling of side, null, delta, df, cross.adjust, joint, level, adjust), regrid's transform.
+- e1-emm-case.mts prints R's and rStats.js's tables of a case column by column. Fixed in src:
+  - the summaries' notes: "Results are averaged over the levels of: 1 nuisance factors" (the nuisance factors
+    counted, as emmeans) and "Degrees-of-freedom method: user-specified" where a df is given;
+  - a covariate kept as a factor (cov.keep) takes part in the data's rule of nesting, its nests restricted to the
+    data's combinations (emmeans: "x %in% (A*B)"; the grid of 288 rows was R's 48), the nuisance factors left out of
+    that detection (y ~ A + B + x, nuisance B, cov.keep x: R's means; a nuisance factor that is a factor's nest stays
+    an error, test/emmeans124edge.test.ts);
+  - contrast's reverse for trt.vs.ctrl, trt.vs.ctrl1, trt.vs.ctrlk, dunnett, consec and mean_chg as emmeans
+    (10-contrast-reverse.R: control minus treatment, each level minus the next, the mean changes negated; it was
+    ignored). pairwise and revpairwise keep rStats.js's reversal, which R's contrast ignores: D1539;
+  - simple = "each" (and "all", or a name that is not a variable) is an error (it gave an empty table): D1541;
+  - emtrends of the ordinal probability modes and of a clm with a scale model is an error (it gave trends of 0 with
+    standard errors 0: the regridded grid's rows are the identity): D1541, and the computation in Remaining;
+  - emmTest(joint: true) tests a group with non-estimable rows on its estimable part (note "e", as emmeans and
+    jointTests; it was NaN, note "nonEst").
+- 11-emtrends-offset.R: emmeans' emtrends adds the offset argument to the trends (lm and poisson, with and without an
+  offset term): D1538 (r-bug, suspected). Other new entries: D1540 (regrid "identity" is rStats.js's name of
+  "response"; R errors), D1542 (test(joint) ignores df in R), D1543 (the mean of the class probabilities over the
+  classes: SE rounding residue, R 0, rStats.js NaN), D1544 (R's joint_tests stops with regrid, the probability
+  modes and nesting), D1545 (R's ref_grid summary column .static.offset.).
+- UNRESOLVED (1 experiment each, e1-emm-case.mts): W4-2 joint tests of clm fits in the linear.predictor and
+  probability modes and of fits with a scale model ("(confounded)" against R's "cut", F statistics); W4-3 emmeans
+  of a clm with a scale model averaged over the scale model's factor (up to 3%; the reference grid itself agrees);
+  W4-4 jointTests with counterfactuals (one term against R's three or four; an error with nuisance) and with cov.keep
+  (R's note "d"); W4-5 jointTests of a fit with an offset argument (rStats.js's "linearly dependent rows need null =
+  0 (and no offsets)"; R's "Irregular reference grid" with the offset option); W4-6 emtrends of a covariate kept as a
+  factor (R NA with by, rStats.js the slope; rStats.js NaN with nuisance or weights).
+
+## Judgement wanted (recommendations)
+
+1. D1537: survfitCoxph's `at.stdErr` (times given) stays the standard error of the cumulative hazard, as its TSDoc and
+   the curves' stdErr; R's summary(fit, times) gives that of the survival. Recommended: keep, documented (changing it
+   would change a documented field); the alternative is R's (stdErr times surv).
+2. D1539: contrast's `reverse` with pairwise and revpairwise reverses them (R's contrast ignores it there).
+   Recommended: keep (as pairs; documented).
+3. D1542: emmTest(joint) uses a given df as df2 (R's test(joint = TRUE) ignores df). Recommended: keep.
+4. D1540: regrid "identity" accepted as "response" (R errors). Recommended: keep.
+5. D1546: netmeta's referenceGroup stays null when none is given (R stores the first treatment). Recommended: keep.
+6. Behaviour changes made to match R (to confirm): metabias's default test Harbord for the odds ratio with counts
+   (was Egger); contrast's reverse for trt.vs.ctrl*, dunnett, consec, mean_chg (was ignored); coxZph's names of the
+   user's groups of a formula fit; emmTest(joint)'s estimable part (was NaN); rma's EB without tau2Max.
+7. simple = "each" and emtrends of the ordinal probability modes are errors now; recommended next: implement them
+   (Remaining 1 and 2) rather than leave the errors.
+
+## Remaining (not done here: implementations of tens of lines)
+
+1. emtrends of the ordinal probability modes and of clm fits with a scale model: the difference quotients of the
+   values (the regridded grid's estimates) with the Jacobians of both grids (ordinalRowsFor's jac) for the
+   covariance; the grid would need to keep its Jacobian (src/models/emmGrid.ts ordinalGrid).
+2. contrast and pairs with simple = "each" / "all": emmeans binds the simple contrasts of each variable into one
+   table, "." in the columns of the other variables.
+3. exclude and include with interaction contrasts; emtrends with regrid other than "response" (D1541).
+4. The unresolved items W4-1 to W4-7 above (glmer's PIRLS with the inverse link through 0; joint tests and averaging
+   of ordinal fits; jointTests with counterfactuals and with an offset argument; emtrends of a kept covariate;
+   trimfill stopped by n.iter.max).

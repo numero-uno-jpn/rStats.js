@@ -11,5 +11,23 @@
 - `coxZph` of a fit from a formula with the user's `terms` groups: a group that is exactly the columns of one formula
   term is named by the term and a single column by its coefficient's name, as R names them (they were `g<k>` and
   `x<column>`, the names of a fit from arrays).
+- `contrast`: `reverse` now reverses trt.vs.ctrl, trt.vs.ctrl1, trt.vs.ctrlk and dunnett (the control minus each
+  treatment), consec (each level minus the next) and mean_chg (the changes negated), as emmeans; it was ignored there.
+  `simple = "each"` (or `"all"`, or a name that is not a variable of the grid) is an error (it gave an empty table).
+- `emtrends`: the trends of the ordinal probability modes (cum.prob, exc.prob, prob, mean.class) and of a clm with a
+  scale model are an error (they were 0 with standard errors 0).
+- `emmTest` with `joint: true`: a group with non-estimable rows is tested on its estimable part, with the note "e",
+  as emmeans and `jointTests` (it was NaN, "nonEst").
+- `emmeans`, `refGrid` and the other grids: a covariate kept as a factor (`covKeep`) takes part in the detection of
+  nesting from the data, as emmeans (`x %in% (A*B)` for a covariate whose values each occur with one combination);
+  the summaries say "Results are averaged over the levels of: 1 nuisance factors" and "Degrees-of-freedom method:
+  user-specified" as emmeans.
+- `rmaMh` and `rmaPeto` take `bi` or `n1i` and `di` or `n2i` independently, as metafor (a mixed form was an error);
+  `rma`'s EB estimator no longer bounds its root by `control.tau2Max` (PM's and PMM's bound in metafor; a root beyond
+  it gave NaN); `metabias` defaults to the Harbord test for the odds ratio when `counts` are given, as meta (Egger
+  before).
 - Differences from R: D1536 (`glmer` fits where lme4's penalised IRLS ends in NaN), D1537 (`survfitCoxph`'s
-  `at.stdErr` is the standard error of the cumulative hazard; R's `summary(fit, times)` gives that of the survival).
+  `at.stdErr` is the standard error of the cumulative hazard; R's `summary(fit, times)` gives that of the survival), D1538 (emmeans' emtrends adds the offset argument to the
+  trends), D1539 to D1545 (emmeans: contrast's reverse with pairwise, regrid "identity", the contrasts and trends not
+  supported, the df of a joint test, the mean of the class probabilities, joint_tests' errors, the static offset
+  column), D1546 (netmeta's reference group when none is given).
