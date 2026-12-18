@@ -110,3 +110,6 @@ The locale strings, source code, and tests were not changed. Recent audits also 
 4. Reproduce the AliasResult label gap in a real checkout; no runtime fix on this branch.
 5. Obtain a real checkout before running or hardening the validator; do not claim unrun tests.
 6. Reconcile counts and update WORKLOG/HANDOFF after each substantial batch.
+
+- Regression residuals and influence diagnostics: `residuals` now explicitly describes model- and type-specific discrepancies. The audit distinguishes OLS response residuals; GLM response, working, Pearson, and signed deviance residuals; and Cox score/DFBETA residuals. It also records leverage, Cook's distance, DFBETA/DFBETAS, DFFITS, COVRATIO, GLM's final-IRLS-step basis, and the one-step approximate nature of GLM DFBETA. See the latest regression diagnostics section in `SEMANTIC-DEFINITION-AUDIT.md`. No new glossary concepts or locale changes were made.
+
