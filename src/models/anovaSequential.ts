@@ -347,7 +347,11 @@ export function aovSummary(fit: AovStrataFit): AovStrataSummary;
  * @param fit Formula-based ANOVA or linear-model fit to summarize.
  */
 export function aovSummary(fit: LmFormulaResult): AnovaTable;
-/** Summarize either a formula-based ANOVA fit or a fit with error strata. */
+/**
+ * Summarize either a formula-based ANOVA fit or a fit with error strata.
+ *
+ * @param fit Formula-based ANOVA or error-strata fit to summarize.
+ */
 export function aovSummary(fit: LmFormulaResult | AovStrataFit): AnovaTable | AovStrataSummary;
 export function aovSummary(fit: LmFormulaResult | AovStrataFit): AnovaTable | AovStrataSummary {
   if (typeof fit === "object" && fit !== null && (fit as AovStrataFit).multistratum === true) {
