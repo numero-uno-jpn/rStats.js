@@ -1619,3 +1619,17 @@ Updated current dataset counts from 238 to 239 concepts and from 72 to 73 select
 A source inventory found that the explicit `FormatLocale.labels.adjRSquared` label was not represented in the glossary. `src/models/lm.ts` exposes `LmResult.adjRSquared` and computes it as `1 - (1 - R²) × ((n - d) / dfResidual)`, with `d = 1` for an intercept and 0 otherwise, `n` the number of nonzero-weight rows, and `dfResidual = n - rank`. The ordinary R² is based on the model's weighted or unweighted sums of squares as appropriate; the intercept-only result is 0, as in R.
 
 Added the `adjRSquared` concept with the exact English display label, seven locale values, source paths, definition, and context. Recorded the formula and distinction from pseudo-R-squared in the semantic audit and label inventory. No runtime source, locale dictionary, API translation JSON, generated file, or test changed.
+
+
+## 2026-12-19 — Added six core meta-analysis result concepts
+
+Inspected `src/meta/metagen.ts` and `src/models/metaAnalysis.ts` and added six previously unselected but high-value explicit result labels:
+
+- `I2`: Higgins–Thompson heterogeneity statistic; documented the important scale difference (proportion in `metagen()`, percentage in `rma()`) and the producer-specific estimators.
+- `tau2`: estimated between-study variance, distinguished from tau (standard deviation) and vi (sampling variance).
+- `QE`: residual heterogeneity statistic in meta-regression, with k − p degrees of freedom.
+- `QM`: omnibus Wald test statistic for moderator coefficients, with chi-squared versus F reference depending on the selected test.
+- `yi`: study-level effect estimates, including raw or log-scale measures and not necessarily standardized effects.
+- `vi`: within-study sampling variances paired with yi and used for inverse-variance weighting.
+
+Added exact source keys, all seven locale values and source paths, detailed definitions/contexts, and an explicit locale-review candidate for the broad “effect sizes” wording of yi. Updated all current dataset counts and the label/coverage inventories. No runtime code, locale dictionaries, API translation JSON, generated files, or tests changed.
