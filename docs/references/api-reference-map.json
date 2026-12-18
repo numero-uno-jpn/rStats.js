@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 534,
-    "needsMethodReview": 299,
+    "linked": 535,
+    "needsMethodReview": 298,
     "notStatisticalMethod": 90
   },
   "entries": [
@@ -4703,9 +4703,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/brunner-munzel-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "brunner2000",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Brunner–Munzel relative-effect test, including the small-sample approximation implemented by the API"
+        }
+      ],
+      "evidence": [
+        "src/htest/brunnerMunzelTest.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.ci-auc",
