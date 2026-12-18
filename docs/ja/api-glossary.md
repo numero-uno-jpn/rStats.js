@@ -1110,7 +1110,7 @@
 | Michaelis constant | ミカエリス定数 | 1.47.0。Michaelis-Menten モデル |
 | precision (parameter of beta regression) | 精度パラメータ | 1.47.0。ベータ回帰。分散と区別 |
 | working correlation | 作業相関 | 1.47.0。GEE |
-| wave (column) | 時点 (要確認) | 1.47.0。縦断データの列。wave の意味はデータ設計により異なる |
+| wave (column / value) | ウェーブ列 (列)・時点 (値) (要確認) | 1.47.0。GEE の `geeglm` のデータ列は「ウェーブ列」 (`geeglm#@param data`)、クラスター内の観測順序や wave の値は「時点」 (`GeeOptions.waves`、`GeeResult.waves`)。列名と値を区別する |
 | log-linear model | 対数線形モデル | 1.47.0。対数線形分析 |
 | negative log-likelihood | 負の対数尤度 | 1.47.0。最尤推定 |
 | fixed parameters (in mle) | 固定パラメータ | 1.47.0。最尤推定 |
