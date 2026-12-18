@@ -245,3 +245,9 @@ The 502 items by function and where they go (the experiment, or an exemption wit
   confLevel (rStats.js's own), glmRstandard dispersion (R's rstandard.glm has none), survfitCoxph confLevel (no effect
   on the curves, R has none).
 - Six experiments in the new area gaps: 4450 cases (htest 668, models 713, mixed 189, surv 401, meta 559, emm 1920).
+
+## The whole suite (Node 24, no environment variables, at the commit after 0f22353c2)
+
+- 1158 files passed, 1 skipped; 13572 tests passed, 36 skipped (10 min 34 s). The gaps fixture made from the six
+  experiments of this branch (fuzz-fixture-check: all six the same), todo.json written by --write-todo from the
+  fixtures. Node 22 and Linux not run here.
