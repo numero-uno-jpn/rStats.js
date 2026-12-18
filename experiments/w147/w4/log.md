@@ -196,6 +196,64 @@ The 502 items by function and where they go (the experiment, or an exemption wit
   0 (and no offsets)"; R's "Irregular reference grid" with the offset option); W4-6 emtrends of a covariate kept as a
   factor (R NA with by, rStats.js the slope; rStats.js NaN with nuisance or weights).
 
+## 8. simple = "each" and the emtrends of the ordinal modes (2026-12-18, the user's decision; base 136d94723)
+
+8.1 contrast's simple = "each". Probe 12 (12-contrast-simple-each.R/.txt; help text of contrast in
+  scratch/w4/help-emm.txt): emmeans returns an emm_list, one grid per variable ("simple contrasts for A", ...), each
+  with by = the other variables; summary() gives a list (summary_eml) whose data frame binds the parts: the by columns
+  of all parts in order of appearance (B, A; with three variables B, C, A), then the label columns (contrast, or
+  A_pairwise and B_pairwise for interaction contrasts), "." in the columns a part has none of, the rows part by part.
+  Each part keeps its own families and adjustment (tukey within B for the part of A; the part of B, one contrast per
+  family, unadjusted); the printed data frame lists the notes common to all parts, then "The following messages apply
+  only to some rows:" with "* <note>" (its mesg attribute is empty; the fuzz cases recorded none). With one variable
+  the plain summary with its notes. combine = TRUE: one family, bonferroni by default, tukey changed to sidak. A list
+  for simple: the same parts in the list's order. simple = "all": not documented; R treats it as a name that is not
+  a variable (by all the variables: "(nothing)" rows).
+  Implemented: contrast with simple "each" (no variable named "each") makes each variable's simple contrasts and
+  binds them (bindSimple, src/models/emmeans.ts) with the rows of each part in EmmGrid.simpleParts (@internal); the
+  summaries take each part's by groups in order as families (familyGroups, without the empty combinations of the
+  by columns) and the annotation of the adjustment per part: notes the same in every part stay as they are, the others
+  go after "The following messages apply only to some rows:". "all" or any other name not in the grid: the error
+  "'<name>' in 'simple' is not a variable of the grid" (R's empty table not imitated). combine and a list for simple
+  not implemented (Remaining). Probe 14 (14-contrast-simple-each-values.R/.txt, deterministic data): pairs, eff,
+  trt.vs.ctrl with holm, interaction, confint, three variables, one variable: every column to 1e-9 and the printed
+  notes equal (test/emmeansSimpleEach.test.ts). fuzz1351-gaps-emm: the 14 cases with "each" not listed before agree
+  but for (a) the mesg (R's list keeps none: skipped for those cases), (b) exclude 1 / include c(1, 3) where the part
+  of B (two levels) has fewer than two levels or a position out of range: R's "(nothing)" rows, rStats.js's error
+  (D0847, 1.24.0), (c) one mvt case whose tolerance was not applied (R records no mvt note: the tolerance now also
+  where adjust is "mvt").
+8.2 emtrends of the ordinal modes. The regridded ordinal grid keeps the Jacobian of its values in the model's
+  coefficients (EmmGrid.valueBase: those coefficients, their covariance and the Jacobian; ordinalGrid), and regrid()
+  keeps D times the rows (through the grid's own Jacobian when it has one). emtrends makes each shifted grid linear in
+  the model's coefficients at its values (linearAtValues: rows L = linfct x Jacobian, offsets value - L b) and then
+  goes on as before: the divided differences are those of the values, the covariance the delta method's, maxDegree
+  works. The same mechanism gives regrid other than "response" (the grids built with the regrid; "identity" taken as
+  "response", D1540): the old error of E4 (debug144) gone, its test rewritten (log and sqrt of a poisson fit; logit of
+  counts NaN as R).
+  fuzz1351-gaps-emm: every emtrends.regrid case agrees with R (sqrt, log, logit, probit, cloglog, response; NaN where
+  R's are); emtrends.mode of the plain clm agrees in every mode (cum.prob, exc.prob, mean.class; prob 0 within 1e-15).
+  The clm with a scale model differs in latent (the default), linear.predictor and mean.class (R's mean.class trends
+  -22.7, 32.4, -28.2 with SE 18 to 65).
+  Probe 13 (13-emtrends-clm-scale.R/.txt, case 361's data; 13b-...-365 the same on case 365's): R's emtrends against
+  the difference quotient of R's own emmeans at x0 and x0 + h (at), by A and by A * B. cum.prob, exc.prob, prob: R's
+  trends are the quotients, and rStats.js's equal them. latent, linear.predictor, mean.class: R's trends are not
+  (mean.class -22.7 against -0.0033; in latent and linear.predictor every level of B gets the trend at b1; R's note
+  "averaged over the levels of: x"). rStats.js's trends equal the quotients of its own emmeans in every mode, by A and
+  by A * B (e3-emtrends-scale.mts), and those equal R's quotients except linear.predictor by A, the mean over B: R's
+  quotient is that of the latent mode negated (R's emmeans of linear.predictor averaged over the scale model's factor
+  divides by the averaged scale), rStats.js's the mean of the two levels' (0.006848 = (0.003919 + 0.009776) / 2; R
+  0.006190). That is the mechanism of UNRESOLVED-W4-3 for linear.predictor (narrowed, not changed: 2 experiments).
+  New D1548 (r-bug, suspected: R's emtrends of a clm with a scale model is not the quotient of its own emmeans).
+  Probe 15 (15-emtrends-polr-clmm.R/.txt, case 331's data with S = s1..s6; polr fails on A * x there, so A + x):
+  polr and clmm in every mode agree to 4e-6 (the fits' own agreement, latent's too), prob 0 within 3e-12; the clm with
+  maxDegree 2: trends to 3e-9, the degree-2 standard errors to 6e-6 (divided differences over h^2 of the Jacobians;
+  rStats.js's Jacobians are analytic; not pursued). test/emtrendsOrdinalModes.test.ts (polr, clmm, maxDegree 2, and
+  the quotient property of the scale model in every mode).
+8.3 D1541 rewritten: exclude/include with interaction contrasts, simple as a list, combine (not supported); the form
+  of simple = "each" (one grid as R's data frame of its list) and "all" (an error). The KNOWN of gaps-emm:
+  emtrends.regrid "identity" under D1540; emtrends.mode of the scaled clm (latent, linear.predictor, mean.class, and
+  prob for its note) under D1548.
+
 ## Judgement wanted (recommendations)
 
 1. D1537: survfitCoxph's `at.stdErr` (times given) stays the standard error of the cumulative hazard, as its TSDoc and
@@ -212,14 +270,22 @@ The 502 items by function and where they go (the experiment, or an exemption wit
 7. simple = "each" and emtrends of the ordinal probability modes are errors now; recommended next: implement them
    (Remaining 1 and 2) rather than leave the errors.
 
+Decision (the user, 2026-12-18; closed): 1 to 6 as recommended (D1537, D1539, D1542, D1540 and D1546 stay as they
+are; the behaviour changes made to match R stay). 7: implement simple = "each" (and "all") and the emtrends of the
+ordinal probability modes now (section 8).
+
 ## Remaining (not done here: implementations of tens of lines)
 
-1. emtrends of the ordinal probability modes and of clm fits with a scale model: the difference quotients of the
+1. [done, section 8] emtrends of the ordinal probability modes and of clm fits with a scale model: the difference quotients of the
    values (the regridded grid's estimates) with the Jacobians of both grids (ordinalRowsFor's jac) for the
    covariance; the grid would need to keep its Jacobian (src/models/emmGrid.ts ordinalGrid).
-2. contrast and pairs with simple = "each" / "all": emmeans binds the simple contrasts of each variable into one
+2. [done, section 8; "all" stays an error, emmeans does not document it] contrast and pairs with simple = "each" / "all": emmeans binds the simple contrasts of each variable into one
    table, "." in the columns of the other variables.
-3. exclude and include with interaction contrasts; emtrends with regrid other than "response" (D1541).
+3. exclude and include with interaction contrasts (D1541; emmeans applies them to each variable's contrasts, a
+   variable left with fewer than two levels giving "(nothing)" rows: the exclude/include code of the plain contrasts
+   per variable, not the mechanism of section 8); emtrends with regrid other than "response" [done, section 8].
+5. (section 8) contrast's simple as a list of sets of variables and combine = TRUE (one family, bonferroni by
+   default, tukey changed to sidak with emmeans' note; probe 12).
 4. The unresolved items W4-1 to W4-7 above (glmer's PIRLS with the inverse link through 0; joint tests and averaging
    of ordinal fits; jointTests with counterfactuals and with an offset argument; emtrends of a kept covariate;
    trimfill stopped by n.iter.max).
@@ -229,10 +295,13 @@ The 502 items by function and where they go (the experiment, or an exemption wit
 - Warning, coxph (and survfitCoxph): "For numerical accuracy, tolerance should be < eps" (control.tolerChol >=
   control.eps), as R's coxph.control.
 - Warning, survreg: "Rayleigh has a fixed scale, user specified value ignored" (a scale > 0 with dist "rayleigh").
-- Error, contrast and pairs: `contrast: simple = "each" is not supported (give the variables)` (also "all");
-  `contrast: '<name>' in 'simple' is not a variable of the grid`.
-- Error, emtrends: `emtrends: the trends of the ordinal mode "<mode>"[ of a fit with a scale model] are not
-  supported (those of latent and linear.predictor without a scale model are)`.
+- Error, contrast and pairs: `contrast: '<name>' in 'simple' is not a variable of the grid` (also for "all").
+  (Section 8: `simple = "each" is not supported` and the emtrends error of the ordinal modes, both added earlier in
+  W4, are gone.)
+- Error, emtrends: `emtrends: 'regrid' is not supported with 'maxDegree' above 1` (was `'regrid' "response" is not
+  supported with ...`, now for every regrid); `'regrid' must be "response" ...` gone (section 8).
+- Note of the summaries of contrast's simple = "each": "The following messages apply only to some rows:", then
+  "* <note>" for each note of only some parts.
 - Notes of the summaries (emmSummary and the others): "Results are averaged over the levels of: <k> nuisance
   factors[, ...]" (in place of the nuisance factors' names); "Degrees-of-freedom method: user-specified" (a df given);
   emmTest(joint): "e: df1 reduced due to non-estimability" with the note "e" (in place of "nonEst: not estimable").
@@ -251,3 +320,11 @@ The 502 items by function and where they go (the experiment, or an exemption wit
 - 1158 files passed, 1 skipped; 13572 tests passed, 36 skipped (10 min 34 s). The gaps fixture made from the six
   experiments of this branch (fuzz-fixture-check: all six the same), todo.json written by --write-todo from the
   fixtures. Node 22 and Linux not run here.
+
+## The whole suite after section 8 (Node 24, no environment variables)
+
+- 1160 files passed, 1 skipped; 13602 tests passed, 36 skipped (10 min 55 s). No fixture remade (the gaps-emm cases
+  already held R's values; the new fixed tests read probes 14 and 15). TSDoc changed (ContrastOptions.simple,
+  contrast, emtrends): r-index unchanged; api-ja-extract: 1 untranslated (EmmGrid.nuisance, as before), stale 3 -> 5
+  (contrast#summary and emtrends#summary new; ContrastOptions.simple was stale already); docs/ja/api reverted.
+  Node 22 and Linux not run here.

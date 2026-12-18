@@ -20,7 +20,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (132)
+- [R の誤り](#r-bug) (133)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (405)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (233)
 - [意図的な違い](#design-choice) (647)
@@ -215,6 +215,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 |---|---|---|---|---|
 | D0845 | 1.24.0 | 同等性の検定の mvt は統計量の相関を使います | (R の誤りは模倣しません)。`delta` と `side` 0 の統計量は (\|Q − θ₀\| − δ)/SE で、境界の近くでは s_j (Q_j − θ_j)/SE_j (s_j は Q_j − θ₀ の符号) のようにふるまうので、相関は s_i s_j ρ_ij です。R は推定値の相関ρ_ij を使い、ρ_ij > 0 で符号が違うときに調整した p 値が小さくなりすぎます (族ごとの第一種の過誤率を守れません)。推定値の符号がそろっていれば同じです (符号の違う 2 つの対比で R は 0.0027574、rStats.js は 0.0025922)。符号は推定値のもので (プラグイン)、θ₀ の近くではデータで変わり、p 値もそれに伴って変わります。 | R: equivalence; R の誤り: 確定; 報告: R003 |
 | D1538 | 1.47.0 | emmeans の offset 引数を付けた emtrends | (`emtrends`; 1.47.0): emmeans は `offset` の値を傾きに足します (lm でも poisson の glm でも、offset の項の有無にかかわらず、`offset = 0.5` で傾き + 0.5、1 で + 1、−2 で − 2。experiments/w147/w4/11-emtrends-offset.txt)。傾きは微分なので一定の offset では変わりません。rStats.js は offset にかかわらず傾きを返します。 | R: emmeans; R の誤り: 疑い |
+| D1548 | 1.47.0 | 尺度のモデルのある clm の emtrends | (`emtrends`; 1.47.0): emmeans の latent・linear.predictor・mean.class のモードの傾きは、自身の `emmeans` の x0 と x0 + h (`at`) での値の差分商になりません: あるデータで mean.class の傾き−22.7、32.4、−28.2 (標準誤差 18〜65) に対して差分商は −0.0033、0.34、0.23。latent と linear.predictor では尺度のモデルの因子のどの水準にも最初の水準での傾きを返し、平均したのは尺度のモデルの因子なのに注記は傾きの変数を挙げます("averaged over the levels of: x")。cum.prob・exc.prob・prob の傾きは差分商です。rStats.js の傾きはどのモードでも自身の `emmeans` の差分商で、emmeans のそれと一致します (尺度のモデルの因子で平均した linear.predictor は除く。そこでは平均そのものが違い、未解明)。experiments/w147/w4/13-emtrends-clm-scale.txt と 13b-emtrends-clm-scale-365.txt。 | R: emmeans, ordinal; R の誤り: 疑い |
 
 <a id="r-bug-multivariate-analysis"></a>
 
@@ -2377,7 +2378,7 @@ rStats.js にない R の機能。
 | D1111 | 1.35.1 | 応答の数より残差の自由度が少ない多変量 lm の emmeans | : rStats.js の多変量の当てはめは manova のもので、フルランクの残差が必要です。R の lm(cbind()) はグリッドを返します。 | R: emmeans |
 | D1113 | 1.35.1 | 空のセルによって by 変数の中に因子が入れ子になる場合の by つきの同時検定 | (`jointTests`, 1.35.1): rStats.js は停止します ("'by' is not supported with nested factors")。R は表を返します。 | R: R 本体 |
 | D1230 | 1.35.1 | ほかの因子の中に入れ子になった因子として保持された共変量 | (covKeep を指定する `emmeans`, 1.35.1): emmeans は x が A:B に入れ子になっている (各値が 1 つのセルにある) ことを検出し、各セル自身の値で平均します。rStats.js はすべての値で平均します (3.1453 に対して 3.1946)。 | R: emmeans |
-| D1541 | 1.47.0 | 対比と傾きで使えないもの | (1.47.0; 結果ではなくエラー): `contrast` と `pairs` の `simple = "each"` (と `"all"`。1.47.0 より前は空の表)、交互作用の対比での `exclude`・`include`、順序のある応答の確率のモード (cum.prob・exc.prob・prob・mean.class) と尺度のモデルのある clm での `emtrends` の傾き (1.47.0 より前は 0 の傾き)、`emtrends` の "response" 以外の `regrid`。emmeans はどれも結果を返します。experiments/fuzz1351-gaps-emm.R。 | R: emmeans, ordinal |
+| D1541 | 1.47.0 | 対比で使えないもの | (1.47.0; 結果ではなくエラー): 交互作用の対比での `exclude`・`include` (emmeans は各変数の対比に当てます。exclude/include の値の確かめも参照)、変数の組のリストとしての `simple` と `combine` (emmeans のグリッドのリストと、それを 1 つの族にまとめる rbind)。`simple = "each"` は各変数の単純対比を 1 つのグリッドにまとめて返し、emmeans が返すグリッドのリストのデータフレームと同じ形です: すべての部分の `by` の列 (その列のない部分は ".")、各部分の族と調整。一部の部分だけの注記は "The following messages apply only to some rows:" の後に並べます (R がそのデータフレームを表示するときと同じ。R の要約は注記を持ちません)。emmeans の文書にない `simple = "all"` は、グリッドの変数でない名前と同じくエラーです (R: すべての変数で by にし、"(nothing)" の行の表)。experiments/fuzz1351-gaps-emm.R、experiments/w147/w4/12-contrast-simple-each.txt。 | R: emmeans |
 
 <a id="unsupported-causal-inference"></a>
 

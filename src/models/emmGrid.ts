@@ -911,6 +911,14 @@ export interface EmmGrid extends DataUsageResult {
   counterfactuals?: { vars: string[]; actual: Record<string, string>; averaged: string[] };
   /** @internal The factors of a multivariate response (rep.meas, or those of multLevs) */
   multVars?: string[];
+  /**
+   * @internal A grid whose estimates are values (an ordinal fit's probability modes, a regridded grid): the
+   * coefficients they come from (the model's), their covariance, and the Jacobian of `bhat` in them, so that emtrends
+   * can take the differences of the values with their delta-method covariance (1.47.0 W4)
+   */
+  valueBase?: { bhat: number[]; jac: number[][]; cov: number[][]; covExp: number[]; sd: number; nullBasis: EmmGrid["nullBasis"] };
+  /** @internal contrast's `simple: "each"`: the rows of each variable's simple contrasts (the summaries' families and notes) */
+  simpleParts?: number[][];
 }
 
 /**
@@ -1410,6 +1418,8 @@ function ordinalGrid(g: EmmGrid, ord: OrdinalInfo, mode: OrdinalMode, r: ReturnT
     regridded: true,
     rowDf: new Array<number>(n).fill(Infinity),
     estName: mode === "latent" ? "prediction" : mode === "linear.predictor" ? "prediction" : mode,
+    // (for emtrends: the values' Jacobian in the model's coefficients; 1.47.0 W4)
+    valueBase: { bhat: g.bhat, jac: r.jac, cov: g.cov, covExp: g.covExp, sd: g.sd, nullBasis: g.nullBasis },
   };
   delete (out as Partial<EmmGrid>).tran;
   if (mode === "linear.predictor") { out.tran = linkTran; out.invLabel = "cum.prob"; }

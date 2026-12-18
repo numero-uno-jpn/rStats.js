@@ -86,11 +86,14 @@ const rMesg = (c: FuzzCase): string[] => [((c.r.value ?? {}) as Any).mesg ?? []]
 // adjusted by mvt within 2e-3, as test/helpers/fuzzEmmixed.ts; R's test(joint = TRUE) rounds F to 3 decimals as
 // joint_tests (D0842)
 const MVT_TOL = 2e-3;
+// contrast's simple = "each": R's summary is a list of summaries (an emm_list's), recorded as its data frame without
+// messages (the notes of only some of them are printed, not kept): rStats.js's notes are checked in
+// test/emmeansSimpleEach.test.ts
 function tolOf(c: FuzzCase): Any {
   const fieldTol: Record<string, number> = {};
-  if (rMesg(c).some((m) => /mvt method/.test(m))) Object.assign(fieldTol, { "p.value": MVT_TOL, "lower.CL": MVT_TOL, "upper.CL": MVT_TOL, "asymp.LCL": MVT_TOL, "asymp.UCL": MVT_TOL });
+  if (rMesg(c).some((m) => /mvt method/.test(m)) || c.opts.adjust === "mvt") Object.assign(fieldTol, { "p.value": MVT_TOL, "lower.CL": MVT_TOL, "upper.CL": MVT_TOL, "asymp.LCL": MVT_TOL, "asymp.UCL": MVT_TOL });
   if (c.opts.joint === true || c.fn.startsWith("joint_tests.")) Object.assign(fieldTol, JOINT_TOL.fieldTol);
-  return { fieldTol };
+  return { fieldTol, ...(c.opts.simple === "each" ? { skip: ["mesg"] } : {}) };
 }
 
 const CALLS: Record<string, FuzzCall> = onceEach({
@@ -145,27 +148,27 @@ const jsError = (c: FuzzCase): string => {
 };
 const GRIDS = ["emmeans", "emtrends", "ref_grid", "joint_tests"];
 const each = (topic: string, k: Omit<KnownFuzz, "fn">): KnownFuzz[] => GRIDS.map((g) => ({ fn: `${g}.${topic}`, ...k }));
-const D1541 = "D1541: not supported (an error): simple = \"each\", exclude or include with interaction contrasts, emtrends' trends of the ordinal probability modes and of a fit with a scale model, emtrends' regrid other than \"response\"; emmeans gives them";
+const D1541 = "D1541: not supported (an error): exclude or include with interaction contrasts; emmeans applies them to each variable's contrasts";
 const R_COLUMNS = /numbers of columns of arguments do not match/;
 
 const KNOWN: KnownFuzz[] = [
-  ...["contrast.w4", "pairs.w4"].map((fn) => ({ fn, when: (c: FuzzCase) => c.opts.simple === "each", reason: D1541 })),
   { fn: "contrast.w4", when: (c) => c.opts.interaction !== undefined && (c.opts.exclude !== undefined || c.opts.include !== undefined) && /not supported with 'interaction'/.test(jsError(c)), reason: D1541 },
+  // (simple = "each": the part of B, two levels, with exclude 1 or include c(1, 3))
+  ...["contrast.w4", "pairs.w4"].map((fn) => ({ fn, when: (c: FuzzCase) => c.opts.simple === "each" && /fewer than 2 levels left|invalid position 3 in 'include'/.test(jsError(c)), reason: "D0847: exclude/include check their values: R ignores a position out of range and gives \"(nothing)\" rows with NA when fewer than two levels are left; rStats.js throws" })),
   { fn: "contrast.w4", when: (c) => c.opts.reverse === true && (c.opts.interaction === undefined || c.opts.interaction === "pairwise" || c.opts.interaction === "revpairwise"), reason: "D1539: contrast's reverse with pairwise and revpairwise reverses the differences (as pairs); emmeans' contrast ignores reverse for those methods (pairwise.emmc takes none)" },
   { fn: "test.w4", when: (c) => c.opts.joint === true && c.opts.df !== undefined, reason: "D1542: emmTest(joint: true) with df: rStats.js takes the given df as the joint test's df2; emmeans' test(joint = TRUE) ignores df (the model's df)" },
-  ...["emmeans.regrid", "ref_grid.regrid", "joint_tests.regrid"].map((fn) => ({ fn, when: (c: FuzzCase) => c.opts.regrid === "identity" && rError(/'arg' should be one of/)(c), reason: "D1540: regrid \"identity\" is rStats.js's name of \"response\"; emmeans takes no \"identity\" (an error)" })),
+  ...["emmeans.regrid", "ref_grid.regrid", "joint_tests.regrid", "emtrends.regrid"].map((fn) => ({ fn, when: (c: FuzzCase) => c.opts.regrid === "identity" && rError(/'arg' should be one of/)(c), reason: "D1540: regrid \"identity\" is rStats.js's name of \"response\"; emmeans takes no \"identity\" (an error)" })),
   { fn: "regrid.w4", when: (c) => c.opts.transform === "identity" && rError(/'arg' should be one of/)(c), reason: "D1540: regrid \"identity\" is rStats.js's name of \"response\"; emmeans takes no \"identity\" (an error)" },
   { fn: "joint_tests.regrid", when: rError(R_COLUMNS), reason: "D1544: emmeans' joint_tests stops with \"numbers of columns of arguments do not match\" for a regridded grid (any regrid) and for the ordinal probability modes; rStats.js tests" },
   { fn: "joint_tests.mode", when: rError(R_COLUMNS), reason: "D1544: emmeans' joint_tests stops with \"numbers of columns of arguments do not match\" for the ordinal probability modes; rStats.js tests" },
   { fn: "joint_tests.nest", when: rError(/Nonexistent variables specified in 'nesting'/), reason: "D1544: emmeans' joint_tests with nesting stops (\"Nonexistent variables specified in 'nesting'\"); rStats.js tests" },
-  { fn: "emtrends.mode", when: (c) => /trends of the ordinal mode/.test(jsError(c)), reason: D1541 },
-  { fn: "emtrends.regrid", when: (c) => /'regrid' must be "response"/.test(jsError(c)), reason: D1541 },
+  { fn: "emtrends.mode", when: (c) => c.input.kind === "clmScaled" && (c.opts.mode === undefined || ["latent", "linear.predictor", "mean.class", "prob"].includes(c.opts.mode)), reason: "D1548: emtrends of a clm with a scale model: emmeans' trends in the latent, linear.predictor and mean.class modes are not the difference quotients of its own emmeans at x0 and x0 + h (rStats.js's are, but for linear.predictor averaged over the scale model's factor, UNRESOLVED-W4-3), and its note names x where the averaging is over B (prob too)" },
   { fn: "emtrends.offset", when: (c) => c.opts.offset !== undefined, reason: "D1538: emmeans' emtrends adds the offset argument to the trends (the trend plus 0.5 for offset = 0.5, experiments/w147/w4/11-emtrends-offset.txt); rStats.js's trend is the derivative, which a constant offset does not change" },
   { fn: "ref_grid.offset", when: (c) => c.input.kind === "poissonArg", reason: "D1545: the reference grid of a fit with an offset argument: R's summary has a column .static.offset.; refGrid's summary does not (the predictions include the offset, as R's)" },
   { fn: "emmeans.mode", when: (c) => c.opts.mode === "prob" && c.input.kind === "clm", reason: "D1543: the class probabilities averaged over the classes are 1/K exactly; their standard error is rounding residue: R 0, rStats.js about 1e-10 or NaN (a negative residue)" },
   { fn: "emtrends.regrid", when: (c) => c.r.warnings.some((w) => /fitted probabilities numerically 0 or 1/.test(w)), reason: "D0104: separated binomial data (glm's warning): the trends' standard errors near 1e4 differ in the sixth digit" },
   // ---- narrowed, not resolved (1.47.0 W4; experiments/w147/w4/log.md) ----
-  ...["emmeans.mode", "ref_grid.mode"].map((fn) => ({ fn, when: (c: FuzzCase) => c.input.kind === "clmScaled", reason: "UNRESOLVED-W4-3 (1 experiment, e1-emm-case.mts): emmeans and refGrid of a clm fit with a scale model: averaged over the scale model's factor (linear.predictor, mean.class, prob) the values differ by up to 3% (and R's SE NA for mean.class with rescale, its means near -48 where rStats.js's are near -5e4 for linear.predictor with rescale); the reference grid itself agrees but for 2 cases (5e-6). The plain clm agrees in every mode" })),
+  ...["emmeans.mode", "ref_grid.mode"].map((fn) => ({ fn, when: (c: FuzzCase) => c.input.kind === "clmScaled", reason: "UNRESOLVED-W4-3 (2 experiments, e1-emm-case.mts, probe 13 of log.md 8.2): emmeans and refGrid of a clm fit with a scale model: averaged over the scale model's factor (linear.predictor, mean.class, prob) the values differ by up to 3% (linear.predictor: R's mean divides by the averaged scale, rStats.js's averages the levels' values) (and R's SE NA for mean.class with rescale, its means near -48 where rStats.js's are near -5e4 for linear.predictor with rescale); the reference grid itself agrees but for 2 cases (5e-6). The plain clm agrees in every mode" })),
   { fn: "joint_tests.mode", when: (c) => c.r.error === undefined, reason: "UNRESOLVED-W4-2 (1 experiment): joint tests of clm fits in the linear.predictor and probability modes and of fits with a scale model: rStats.js labels the threshold term \"(confounded)\" where R tests \"cut\" (or \"B\"), and the F statistics differ (latent and scale of the plain clm agree)" },
   { fn: "joint_tests.cov", when: (c) => c.opts.counterfactuals !== undefined || c.opts["cov.keep"] === "x", reason: "UNRESOLVED-W4-4 (1 experiment): jointTests with counterfactuals (rStats.js one term, R three or four; an error with nuisance, where R tests; R's \"subscript out of bounds\" with cov.keep x) and with cov.keep of the covariate (R's note \"d\")" },
   { fn: "joint_tests.offset", when: (c) => /linearly dependent rows need null = 0/.test(jsError(c)) || rError(/Irregular reference grid/)(c), reason: "UNRESOLVED-W4-5 (1 experiment): jointTests of a fit with an offset argument: rStats.js stops (\"linearly dependent rows need null = 0 (and no offsets)\") where R tests, and R stops (\"Irregular reference grid\") where rStats.js tests with the offset option" },
