@@ -6692,7 +6692,7 @@
         "ko": "처치",
         "ptBR": "tratamento"
       },
-      "note": "The current Japanese terms dictionary uses 「処理」 and Simplified Chinese uses 「处理」; Korean uses 「처치」. API descriptions inconsistently use 「処理」 and 「治療」 for network-meta-analysis treatments. Review whether 「治療」 or the broader 「介入」 is the preferred Japanese term.",
+      "note": "In network meta-analysis, a treatment is an intervention arm/node being compared, not a computational process. The current locale dictionaries use ja 「処理」 and zh 「处理」; the API documentation is inconsistent, using 「治療」 in NetmetaResult and pairwise.treat1/treat2 descriptions but 「処理」 in netmeta parameter descriptions. Japanese candidates are 「治療」 for clinical treatment arms or the broader 「介入」 when the API intends to cover non-therapeutic interventions. Keep distinct from block-design treatment and treatment contrasts, where 「処理」 is established. No runtime locale value is changed by this glossary note.",
       "reviewStatus": "transcribed-not-independently-reviewed"
     },
     {
@@ -6726,7 +6726,7 @@
         "ko": "효과 크기",
         "ptBR": "efeito do tratamento"
       },
-      "note": "The API defines TE as a direct treatment-effect estimate. Current Japanese 「効果量」, Simplified Chinese 「效应量」, and Korean 「효과 크기」 can be read as generic effect size; API Japanese prose also uses 「処理効果」. Review terminology across these locales.",
+      "note": "In netmeta, TE is the direct pairwise treatment-effect contrast estimate comparing treat1 with treat2; its scale depends on the chosen measure (for example, a log ratio, risk difference, or mean difference). It is not a generic standardized effect size. The current locale dictionaries use ja 「効果量」, zh 「效应量」, and ko 「효과 크기」, which can be read as effect size; the Japanese API parameter description says 「処理効果」 while other API descriptions use 「治療」 for treatment. Japanese candidates are 「治療効果」 or the broader 「介入効果」. Preserve the exact runtime key TE and the current dictionary values until a coordinated locale/API translation decision is made.",
       "reviewStatus": "transcribed-not-independently-reviewed"
     },
     {
